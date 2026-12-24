@@ -9,8 +9,8 @@
 ## Урок `como_has_cambiado/caja_fotos` — «¿Ese eres tú?»
 
 - **Цель:** понять, кто на старых фотографиях.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** con el tiempo, la apariencia, verse, acostumbrarse a.
-- **Интерактив:** выбор 6, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** con el tiempo, la apariencia, verse, acostumbrarse a.
+- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,18 +25,20 @@
 | 9 | W | новое слово: acostumbrarse a — привыкать к | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (verse — выглядеть; видеть себя…) | — |
 | 11 | I~: диктант | на слух «con el tiempo» → con el tiempo | — |
-| 12 | M: пары | Соедините пары: 4 пар (con el tiempo — со временем…) | — |
-| 13 | T: text | Пакита говорит: Me he puesto roja — «покраснела» (это пройдёт) — и Esa se hizo mayor — «п… | — |
-| 14 | C: выбор | Se puso nerviosa. → На время. | — |
-| 15 | I: ввод | Вспомните по карточке: привыкать к → acostumbrarse a | — |
-| 16 | I: ввод | Он очень следит за внешностью. Cuida mucho su ___. → apariencia | — |
-| 17 | I: ввод | Я плохо выгляжу на фотографиях. Me ___ mal en las fotos. → veo | — |
-| 18 | B: сборка | Con el tiempo aprendí a callarme. | — |
-| 19 | B: сборка | No me acostumbro al ruido. | — |
-| 20 | C~: выбор на слух | на слух «Cuida mucho su apariencia.» → Он очень следит за внешностью. | — |
-| 21 | C~: выбор на слух | на слух «Te ves cansado.» → Ты выглядишь уставшим. | — |
+| 12 | I: ввод | внешность, внешний вид → la apariencia | — |
+| 13 | M: пары | Соедините пары: 4 пар (con el tiempo — со временем…) | — |
+| 14 | T: text | Пакита говорит: Me he puesto roja — «покраснела» (это пройдёт) — и Esa se hizo mayor — «п… | — |
+| 15 | C: выбор | Se puso nerviosa. → На время. | — |
+| 16 | I: ввод | привыкать к → acostumbrarse a | — |
+| 17 | I: ввод | выглядеть; видеть себя → verse | — |
+| 18 | I: ввод | Он очень следит за внешностью. Cuida mucho su ___. → apariencia | — |
+| 19 | I: ввод | Я плохо выгляжу на фотографиях. Me ___ mal en las fotos. → veo | — |
+| 20 | B: сборка | Con el tiempo aprendí a callarme. | — |
+| 21 | B: сборка | No me acostumbro al ruido. | — |
+| 22 | C~: выбор на слух | на слух «Cuida mucho su apariencia.» → Он очень следит за внешностью. | — |
+| 23 | C~: выбор на слух | на слух «Te ves cansado.» → Ты выглядишь уставшим. | — |
 
-Сигнатура: `T(text+dialogue) C@sotano×3 W×2 M W×2 M I~ M T(text) C I×3 B×2 C~×2`
+Сигнатура: `T(text+dialogue) C@sotano×3 W×2 M W×2 M I~ I M T(text) C I×4 B×2 C~×2`
 
 ## Урок `como_has_cambiado/ponerse` — «Se puso rojo y se quedó callado»
 
@@ -69,8 +71,8 @@
 ## Урок `como_has_cambiado/vocab_fisico` — «Ni flaco ni grueso»
 
 - **Цель:** описать внешность.
-- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la estatura, flaco/a, atractivo/a, parecer más joven de lo que es, no tener más que, el pelo rizado natural, el cabello.
-- **Интерактив:** выбор 8, ввод 8, сборка 5, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** la estatura, flaco/a, atractivo/a, parecer más joven de lo que es, no tener más que, el pelo rizado natural, el cabello.
+- **Интерактив:** выбор 8, ввод 10, сборка 5, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -81,7 +83,7 @@
 | 5 | W | новое слово: atractivo/a — привлекательный | — |
 | 6 | W | новое слово: parecer más joven de lo que es — выглядеть моложе своих лет | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (atractivo/a — привлекательный…) | — |
-| 8 | I: ввод | Вспомните по карточке: рост (человека) (с артиклем) → la estatura | — |
+| 8 | I: ввод | рост (человека) → la estatura | — |
 | 9 | M: пары | Соедините пары: 4 пар (la estatura — рост (человека)…) | — |
 | 10 | W | новое слово: no tener más que — иметь только, не больше | — |
 | 11 | W | новое слово: el pelo rizado natural — от природы вьющиеся волосы | — |
@@ -91,25 +93,27 @@
 | 15 | C: выбор | No ___ más que una pregunta. — У меня только один вопрос. → tengo | — |
 | 16 | C: выбор | ¿Tu ___ es rizado natural? — Твои волосы вьются от природы? → pelo | — |
 | 17 | C: выбор | Tenía el ___ largo. — У него были длинные волосы. → cabello | — |
-| 18 | I: ввод | Вспомните по карточке: волосы (на голове) (с артиклем) → el cabello | — |
-| 19 | T: dialogue | Подписи к снимкам | — |
-| 20 | C: выбор | ¿Qué dice don Antonio de su foto? → Que la ropa engaña. | `pies_foto` |
-| 21 | C: выбор | ¿Por qué parece baja la señora? → No estaba de pie. | `pies_foto` |
-| 22 | C: выбор | ¿Quién es el «niño» de la foto? → Un perro. | `pies_foto` |
-| 23 | I: ввод | Женщина среднего роста. Una mujer de ___ regular. → estatura | — |
-| 24 | I: ввод | В молодости он был худым. De joven era ___. → flaco | — |
-| 25 | I: ввод | Очень привлекательный план. Es un plan muy ___. → atractivo | — |
-| 26 | I: ввод | У него были длинные волосы. Tenía el ___ largo. → cabello | — |
-| 27 | B: сборка | Pareces más joven de lo que eres. | — |
-| 28 | B: сборка | No tenía más que veinte años. | — |
-| 29 | B: сборка | Tiene el pelo rizado natural. | — |
-| 30 | I: ввод | El pelo de la cabeza: el ___. → cabello | — |
-| 31 | I: ввод | No es alto ni bajo: es de ___ regular. → estatura | — |
-| 32 | C~: выбор на слух | на слух «De joven era flaco.» → В молодости он был худым. | — |
-| 33 | C~: выбор на слух | на слух «No tengo más que una pregunta.» → У меня только один вопрос. | — |
-| 34 | B: сборка | No tengo más que una pregunta. | — |
+| 18 | I: ввод | волосы (на голове) → el cabello | — |
+| 19 | I: ввод | от природы вьющиеся волосы → el pelo rizado natural | — |
+| 20 | I: ввод | иметь только, не больше → no tener más que | — |
+| 21 | T: dialogue | Подписи к снимкам | — |
+| 22 | C: выбор | ¿Qué dice don Antonio de su foto? → Que la ropa engaña. | `pies_foto` |
+| 23 | C: выбор | ¿Por qué parece baja la señora? → No estaba de pie. | `pies_foto` |
+| 24 | C: выбор | ¿Quién es el «niño» de la foto? → Un perro. | `pies_foto` |
+| 25 | I: ввод | Женщина среднего роста. Una mujer de ___ regular. → estatura | — |
+| 26 | I: ввод | В молодости он был худым. De joven era ___. → flaco | — |
+| 27 | I: ввод | Очень привлекательный план. Es un plan muy ___. → atractivo | — |
+| 28 | I: ввод | У него были длинные волосы. Tenía el ___ largo. → cabello | — |
+| 29 | B: сборка | Pareces más joven de lo que eres. | — |
+| 30 | B: сборка | No tenía más que veinte años. | — |
+| 31 | B: сборка | Tiene el pelo rizado natural. | — |
+| 32 | I: ввод | El pelo de la cabeza: el ___. → cabello | — |
+| 33 | I: ввод | No es alto ni bajo: es de ___ regular. → estatura | — |
+| 34 | C~: выбор на слух | на слух «De joven era flaco.» → В молодости он был худым. | — |
+| 35 | C~: выбор на слух | на слух «No tengo más que una pregunta.» → У меня только один вопрос. | — |
+| 36 | B: сборка | No tengo más que una pregunta. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×3 M B C×3 I T(dialogue) C@pies_foto×3 I×4 B×3 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×3 M B C×3 I×3 T(dialogue) C@pies_foto×3 I×4 B×3 I×2 C~×2 B`
 
 ## Урок `como_has_cambiado/escucha_fisico` — «На слух · Внешность»
 
@@ -149,7 +153,7 @@
 | 5 | W | новое слово: vago/a — ленивый | — |
 | 6 | W | новое слово: hablador/a — разговорчивый, болтливый | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (vago/a — ленивый…) | — |
-| 8 | I: ввод | Вспомните по карточке: быть добрым → ser de buen corazón | — |
+| 8 | I: ввод | быть добрым → ser de buen corazón | — |
 | 9 | M: пары | Соедините пары: 4 пар (ser de buen corazón — быть добрым…) | — |
 | 10 | W | новое слово: modesto/a — скромный | — |
 | 11 | W | новое слово: estúpido/a — глупый, дурацкий | — |
@@ -207,8 +211,8 @@
 ## Урок `como_has_cambiado/hacerse` — «Se hizo médico, se volvió loco»
 
 - **Цель:** сказать «стал» — навсегда.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** convertirse en, transformarse, la etapa.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** convertirse en, transformarse, la etapa.
+- **Интерактив:** выбор 5, ввод 10, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -227,21 +231,23 @@
 | 13 | I: ввод | Когда она поёт, она преображается. Cuando canta, se ___. → transforma | — |
 | 14 | I: ввод | Начинается новый этап. Empieza una nueva ___. → etapa | — |
 | 15 | I~: диктант | на слух «transformarse» → transformarse | — |
-| 16 | B: сборка | El garaje se convirtió en un bar. | — |
-| 17 | C~: выбор на слух | на слух «Se hizo rica vendiendo flores.» → Она разбогатела, продавая цветы. | — |
-| 18 | C~: выбор на слух | на слух «¿Te has vuelto loco?» → Ты с ума сошёл? | — |
-| 19 | B: сборка | Llegó a ser el mejor cocinero del país. | — |
-| 20 | I: ввод | Моя сестра стала врачом. → Mi hermana se hizo médica | — |
-| 21 | I: ввод | Он стал очень серьёзным. → Se ha vuelto muy serio | — |
-| 22 | O: письмо по признакам | Что стало с тремя вашими одноклассниками?; образец: El peor de la clase se hizo profesor y … | — |
+| 16 | I: ввод | этап → la etapa | — |
+| 17 | I: ввод | превращаться в → convertirse en | — |
+| 18 | B: сборка | El garaje se convirtió en un bar. | — |
+| 19 | C~: выбор на слух | на слух «Se hizo rica vendiendo flores.» → Она разбогатела, продавая цветы. | — |
+| 20 | C~: выбор на слух | на слух «¿Te has vuelto loco?» → Ты с ума сошёл? | — |
+| 21 | B: сборка | Llegó a ser el mejor cocinero del país. | — |
+| 22 | I: ввод | Моя сестра стала врачом. → Mi hermana se hizo médica | — |
+| 23 | I: ввод | Он стал очень серьёзным. → Se ha vuelto muy serio | — |
+| 24 | O: письмо по признакам | Что стало с тремя вашими одноклассниками?; образец: El peor de la clase se hizo profesor y … | — |
 
-Сигнатура: `T(compare+table+note) C×3 I×3 W×3 M×2 I×2 I~ B C~×2 B I×2 O`
+Сигнатура: `T(compare+table+note) C×3 I×3 W×3 M×2 I×2 I~ I×2 B C~×2 B I×2 O`
 
 ## Урок `como_has_cambiado/vocab_barberia` — «¿Qué va a ser, el pelo o la barba?»
 
 - **Цель:** объяснить мастеру, чего вы хотите.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** la barbería, el peinado, teñirse, ¿qué va a ser?, la manicura, el pintalabios.
-- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** la barbería, el peinado, teñirse, ¿qué va a ser?, la manicura, el pintalabios.
+- **Интерактив:** выбор 5, ввод 11, сборка 2, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -255,32 +261,34 @@
 | 8 | W | новое слово: la manicura — маникюр | — |
 | 9 | W | новое слово: el pintalabios — губная помада | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (¿qué va a ser? — что будем делать? что же……) | — |
-| 11 | I: ввод | Вспомните по карточке: краситься (о волосах) → teñirse | — |
-| 12 | M: пары | Соедините пары: 3 пар (¿qué va a ser? — что будем делать? что же……) | — |
-| 13 | I: ввод | Вспомните по карточке: что будем делать? что желаете? → ¿qué va a ser? | — |
-| 14 | T: text + dialogue | Что ещё спросит мастер: ¿Con la raya a la derecha o en medio? — «пробор справа или посере… | — |
-| 15 | C: выбор | ¿Cómo quiere quedar Pablo? → Como hace seis años. | `barberos` |
-| 16 | C: выбор | ¿Dónde estaban las tijeras? → En la mano de Hugo. | `barberos` |
-| 17 | C: выбор | ¿Qué problema hay entre los hermanos? → No se hablan. | `barberos` |
-| 18 | I: ввод | Барберия закрывается в два. La ___ cierra a las dos. → barbería | — |
-| 19 | I: ввод | Мне нравится твоя новая причёска. Me gusta tu nuevo ___. → peinado | — |
-| 20 | I: ввод | Я хочу покраситься. Quiero ___. → teñirme | — |
-| 21 | I: ввод | Маникюр стоит пятнадцать евро. La ___ cuesta quince euros. → manicura | — |
-| 22 | I: ввод | На чашке помада. Hay ___ en la taza. → pintalabios | — |
-| 23 | B: сборка | ¿Qué va a ser, el pelo o la barba? | — |
-| 24 | I: ввод | Me corto el pelo y la barba en la ___. → barbería | — |
-| 25 | I: ввод | Se lo pone en los labios: el ___. → pintalabios | — |
-| 26 | C~: выбор на слух | на слух «¡Qué peinado tan raro!» → Какая странная причёска! | — |
-| 27 | C~: выбор на слух | на слух «Quiero teñirme.» → Я хочу покраситься. | — |
-| 28 | B: сборка | Hay pintalabios en la taza. | — |
+| 11 | I: ввод | краситься (о волосах) → teñirse | — |
+| 12 | I: ввод | барбершоп, мужская парикмахерская → la barbería | — |
+| 13 | M: пары | Соедините пары: 3 пар (¿qué va a ser? — что будем делать? что же……) | — |
+| 14 | I: ввод | что будем делать? что желаете? → ¿qué va a ser? | — |
+| 15 | I: ввод | причёска → el peinado | — |
+| 16 | T: text + dialogue | Что ещё спросит мастер: ¿Con la raya a la derecha o en medio? — «пробор справа или посере… | — |
+| 17 | C: выбор | ¿Cómo quiere quedar Pablo? → Como hace seis años. | `barberos` |
+| 18 | C: выбор | ¿Dónde estaban las tijeras? → En la mano de Hugo. | `barberos` |
+| 19 | C: выбор | ¿Qué problema hay entre los hermanos? → No se hablan. | `barberos` |
+| 20 | I: ввод | Барберия закрывается в два. La ___ cierra a las dos. → barbería | — |
+| 21 | I: ввод | Мне нравится твоя новая причёска. Me gusta tu nuevo ___. → peinado | — |
+| 22 | I: ввод | Я хочу покраситься. Quiero ___. → teñirme | — |
+| 23 | I: ввод | Маникюр стоит пятнадцать евро. La ___ cuesta quince euros. → manicura | — |
+| 24 | I: ввод | На чашке помада. Hay ___ en la taza. → pintalabios | — |
+| 25 | B: сборка | ¿Qué va a ser, el pelo o la barba? | — |
+| 26 | I: ввод | Me corto el pelo y la barba en la ___. → barbería | — |
+| 27 | I: ввод | Se lo pone en los labios: el ___. → pintalabios | — |
+| 28 | C~: выбор на слух | на слух «¡Qué peinado tan raro!» → Какая странная причёска! | — |
+| 29 | C~: выбор на слух | на слух «Quiero teñirme.» → Я хочу покраситься. | — |
+| 30 | B: сборка | Hay pintalabios en la taza. | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M I T(text+dialogue) C@barberos×3 I×5 B I×2 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M I×2 T(text+dialogue) C@barberos×3 I×5 B I×2 C~×2 B`
 
 ## Урок `como_has_cambiado/prefijos_neg` — «Injusto, imposible, irresponsable»
 
 - **Цель:** превратить слово в противоположное.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** injusto/a, irresponsable, organizado, desorganizado, indeciso/a.
-- **Интерактив:** выбор 6, ввод 9, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** injusto/a, irresponsable, organizado, desorganizado, indeciso/a.
+- **Интерактив:** выбор 6, ввод 10, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -296,21 +304,22 @@
 | 10 | I: ввод | Жизнь несправедлива. La vida es ___. → injusta | — |
 | 11 | I: ввод | Это был безответственный поступок. Fue un acto ___. → irresponsable | — |
 | 12 | C: выбор |  → indeciso/a | — |
-| 13 | I: ввод | Я сплошная катастрофа, очень неорганизованный. Soy un desas… → desorganizado | — |
-| 14 | I: ввод | Я всё ещё в нерешительности. Sigo ___. → indecisa | — |
-| 15 | C: выбор | No es justo: es ___. → injusto | — |
-| 16 | C: выбор | No es legal: es ___. → ilegal | — |
-| 17 | C: выбор | No es responsable: es ___. → irresponsable | — |
-| 18 | I: ввод | posible → ___ → imposible | — |
-| 19 | I: ввод | seguro → ___ → inseguro | — |
-| 20 | I: ввод | ordenado → ___ → desordenado | — |
-| 21 | C~: выбор на слух | на слух «Es un verbo irregular.» → Это неправильный глагол. | — |
-| 22 | B: сборка | Es una decisión injusta. | — |
-| 23 | I: ввод | Это невозможно. → Es imposible | — |
-| 24 | I: ввод | Это несправедливо. → Es injusto | — |
-| 25 | O: письмо по признакам | Опишите худшего в мире начальника. Минимум три слова с прис…; образец: Mi jefe es desorganizado: perdió la ofi… | — |
+| 13 | I: ввод | организованный, неорганизованный → organizado, desorganizado | — |
+| 14 | I: ввод | Я сплошная катастрофа, очень неорганизованный. Soy un desas… → desorganizado | — |
+| 15 | I: ввод | Я всё ещё в нерешительности. Sigo ___. → indecisa | — |
+| 16 | C: выбор | No es justo: es ___. → injusto | — |
+| 17 | C: выбор | No es legal: es ___. → ilegal | — |
+| 18 | C: выбор | No es responsable: es ___. → irresponsable | — |
+| 19 | I: ввод | posible → ___ → imposible | — |
+| 20 | I: ввод | seguro → ___ → inseguro | — |
+| 21 | I: ввод | ordenado → ___ → desordenado | — |
+| 22 | C~: выбор на слух | на слух «Es un verbo irregular.» → Это неправильный глагол. | — |
+| 23 | B: сборка | Es una decisión injusta. | — |
+| 24 | I: ввод | Это невозможно. → Es imposible | — |
+| 25 | I: ввод | Это несправедливо. → Es injusto | — |
+| 26 | O: письмо по признакам | Опишите худшего в мире начальника. Минимум три слова с прис…; образец: Mi jefe es desorganizado: perdió la ofi… | — |
 
-Сигнатура: `T(table+note) W×2 M W×2 M V M I×2 V I×2 C×3 I×3 C~ B I×2 O`
+Сигнатура: `T(table+note) W×2 M W×2 M V M I×2 V I×3 C×3 I×3 C~ B I×2 O`
 
 ## Урок `como_has_cambiado/repaso_2` — «Вспоминаем · крыса · связь»
 
@@ -366,8 +375,8 @@
 ## Урок `como_has_cambiado/vocab_virtudes` — «Una cualidad y un defecto»
 
 - **Цель:** назвать сильные и слабые стороны.
-- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** la cualidad, la paciencia, tolerante, comunicativo/a, independiente, activo, pasivo, sensible, el caballero.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** la cualidad, la paciencia, tolerante, comunicativo/a, independiente, activo, pasivo, sensible, el caballero.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -378,38 +387,40 @@
 | 5 | W | новое слово: tolerante — терпимый | — |
 | 6 | W | новое слово: comunicativo/a — общительный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (tolerante — терпимый…) | — |
-| 8 | I: ввод | Вспомните по карточке: терпение (с артиклем) → la paciencia | — |
-| 9 | M: пары | Соедините пары: 4 пар (la cualidad — качество (человека)…) | — |
-| 10 | W | новое слово: independiente — независимый, самостоятельный | — |
-| 11 | W | новое слово: activo, pasivo — активный, пассивный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (independiente — независимый, самостоятел……) | — |
-| 13 | I~: диктант | на слух «tolerante» → tolerante | — |
-| 14 | W | новое слово: sensible — чувствительный | — |
-| 15 | W | новое слово: el caballero — джентльмен, кавалер; рыцарь | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (sensible — чувствительный…) | — |
-| 17 | I: ввод | Вспомните по карточке: активный, пассивный → activo, pasivo | — |
-| 18 | C: выбор | Vive sola, es muy ___. — Она живёт одна, очень самостоятель… → independiente | — |
-| 19 | C: выбор | Un alumno ___. — Пассивный ученик. → pasivo | — |
-| 20 | C: выбор | Tengo los dientes ___. — У меня чувствительные зубы. → sensibles | — |
-| 21 | I: ввод | Es un niño muy ___.Он очень чувствительный ребёнок. → sensible | — |
-| 22 | C: выбор | Ropa de ___. — Мужская одежда. → caballero | — |
-| 23 | T: dialogue | Анкета | — |
-| 24 | C: выбор | ¿Es verdad lo que dice Pablo de su paciencia? → No, pregunta enseguida si falta mucho. | `encuesta` |
-| 25 | C: выбор | ¿Cuándo se vuelve activo don Antonio? → Cuando hay ruido. | `encuesta` |
-| 26 | C: выбор | ¿Qué no quiere que escriba Ana? → Que es amable. | `encuesta` |
-| 27 | I: ввод | У него нет ни одного достоинства. No tiene ninguna ___. → cualidad | — |
-| 28 | I: ввод | У меня кончается терпение. Se me acaba la ___. → paciencia | — |
-| 29 | I: ввод | Ищем общительного человека. Buscamos a alguien ___. → comunicativo | — |
-| 30 | I: ввод | Она живёт одна, очень самостоятельная. Vive sola, es muy __… → independiente | — |
-| 31 | I: ввод | У меня чувствительные зубы. Tengo los dientes ___. → sensibles | — |
-| 32 | I: ввод | Sabe esperar: tiene ___. → paciencia | — |
-| 33 | I: ввод | Acepta a todo el mundo: es ___. → tolerante | — |
-| 34 | C~: выбор на слух | на слух «Mi abuela es muy activa.» → Моя бабушка очень активная. | — |
-| 35 | C~: выбор на слух | на слух «Tengo los dientes sensibles.» → У меня чувствительные зубы. | — |
-| 36 | B: сборка | Es todo un caballero. | — |
-| 37 | B: сборка | No es muy tolerante con el ruido. | — |
+| 8 | I: ввод | терпение → la paciencia | — |
+| 9 | I: ввод | качество (человека) → la cualidad | — |
+| 10 | M: пары | Соедините пары: 4 пар (la cualidad — качество (человека)…) | — |
+| 11 | W | новое слово: independiente — независимый, самостоятельный | — |
+| 12 | W | новое слово: activo, pasivo — активный, пассивный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (independiente — независимый, самостоятел……) | — |
+| 14 | I~: диктант | на слух «tolerante» → tolerante | — |
+| 15 | W | новое слово: sensible — чувствительный | — |
+| 16 | W | новое слово: el caballero — джентльмен, кавалер; рыцарь | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (sensible — чувствительный…) | — |
+| 18 | I: ввод | активный, пассивный → activo, pasivo | — |
+| 19 | C: выбор | Vive sola, es muy ___. — Она живёт одна, очень самостоятель… → independiente | — |
+| 20 | C: выбор | Un alumno ___. — Пассивный ученик. → pasivo | — |
+| 21 | C: выбор | Tengo los dientes ___. — У меня чувствительные зубы. → sensibles | — |
+| 22 | I: ввод | Es un niño muy ___.Он очень чувствительный ребёнок. → sensible | — |
+| 23 | I: ввод | джентльмен, кавалер; рыцарь → el caballero | — |
+| 24 | C: выбор | Ropa de ___. — Мужская одежда. → caballero | — |
+| 25 | T: dialogue | Анкета | — |
+| 26 | C: выбор | ¿Es verdad lo que dice Pablo de su paciencia? → No, pregunta enseguida si falta mucho. | `encuesta` |
+| 27 | C: выбор | ¿Cuándo se vuelve activo don Antonio? → Cuando hay ruido. | `encuesta` |
+| 28 | C: выбор | ¿Qué no quiere que escriba Ana? → Que es amable. | `encuesta` |
+| 29 | I: ввод | У него нет ни одного достоинства. No tiene ninguna ___. → cualidad | — |
+| 30 | I: ввод | У меня кончается терпение. Se me acaba la ___. → paciencia | — |
+| 31 | I: ввод | Ищем общительного человека. Buscamos a alguien ___. → comunicativo | — |
+| 32 | I: ввод | Она живёт одна, очень самостоятельная. Vive sola, es muy __… → independiente | — |
+| 33 | I: ввод | У меня чувствительные зубы. Tengo los dientes ___. → sensibles | — |
+| 34 | I: ввод | Sabe esperar: tiene ___. → paciencia | — |
+| 35 | I: ввод | Acepta a todo el mundo: es ___. → tolerante | — |
+| 36 | C~: выбор на слух | на слух «Mi abuela es muy activa.» → Моя бабушка очень активная. | — |
+| 37 | C~: выбор на слух | на слух «Tengo los dientes sensibles.» → У меня чувствительные зубы. | — |
+| 38 | B: сборка | Es todo un caballero. | — |
+| 39 | B: сборка | No es muy tolerante con el ruido. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@encuesta×3 I×7 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I C×3 I×2 C T(dialogue) C@encuesta×3 I×7 C~×2 B×2`
 
 ## Урок `como_has_cambiado/escucha_caracter` — «На слух · Характер»
 
@@ -456,7 +467,7 @@
 | 12 | M: пары | Соедините пары: 2 пар (inseguro/a — неуверенный; небезопасный…) | — |
 | 13 | I: ввод | Этот район небезопасен. Este barrio es ___. → inseguro | — |
 | 14 | I: ввод | Жить в неуверенности утомительно. Vivir con ___ cansa. → inseguridad | — |
-| 15 | I: ввод | Вспомните по карточке: неуверенность (с артиклем) → la inseguridad | — |
+| 15 | I: ввод | неуверенность → la inseguridad | — |
 | 16 | C~: выбор на слух | на слух «Estoy aburrida.» → Мне скучно. | — |
 | 17 | C~: выбор на слух | на слух «¿Estás listo?» → Ты готов? | — |
 | 18 | B: сборка | Es muy callado, pero hoy está hablador. | — |
@@ -469,8 +480,8 @@
 ## Урок `como_has_cambiado/vocab_confianza` — «En el fondo te aprecio»
 
 - **Цель:** рассказать о дружбе и доверии.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** fiarse de, apreciar, verdadero/a, amistoso/a, la personalidad, en el fondo.
-- **Интерактив:** выбор 5, ввод 8, сборка 3, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** fiarse de, apreciar, verdadero/a, amistoso/a, la personalidad, en el fondo.
+- **Интерактив:** выбор 5, ввод 10, сборка 3, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -484,26 +495,28 @@
 | 8 | W | новое слово: la personalidad — личность, индивидуальность | — |
 | 9 | W | новое слово: en el fondo — в глубине души, по сути | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (amistoso/a — дружеский…) | — |
-| 11 | I: ввод | Вспомните по карточке: доверять, полагаться на → fiarse de | — |
-| 12 | M: пары | Соедините пары: 3 пар (amistoso/a — дружеский…) | — |
-| 13 | I~: диктант | на слух «la personalidad» → la personalidad | — |
-| 14 | T: dialogue | Письмо со дна коробки | — |
-| 15 | C: выбор | ¿A quién iba dirigida la carta? → A don Antonio. | `carta_caja` |
-| 16 | C: выбор | ¿Qué sentía de verdad el autor? → Cariño. | `carta_caja` |
-| 17 | C: выбор | ¿Por qué no llegó la carta? → Olvidó entregarla. | `carta_caja` |
-| 18 | I: ввод | Я тебя ценю, но ухожу. Te ___, pero me voy. → aprecio | — |
-| 19 | I: ввод | Верно или неверно? ¿___ o falso? → Verdadero | — |
-| 20 | I: ввод | Он говорил со мной дружески. Me habló en tono ___. → amistoso | — |
-| 21 | I: ввод | У моего кота есть характер. Mi gato tiene ___. → personalidad | — |
-| 22 | B: сборка | No me fío de él. | — |
-| 23 | B: сборка | En el fondo es bueno. | — |
-| 24 | I: ввод | No confío en él: no me ___ de él. → fío | — |
-| 25 | I: ввод | Un amigo de verdad: un amigo ___. → verdadero | — |
-| 26 | C~: выбор на слух | на слух «¿Te fías de mí?» → Ты мне доверяешь? | — |
-| 27 | C~: выбор на слух | на слух «Un partido amistoso.» → Товарищеский матч. | — |
-| 28 | B: сборка | En el fondo me gusta. | — |
+| 11 | I: ввод | доверять, полагаться на → fiarse de | — |
+| 12 | I: ввод | ценить, уважать → apreciar | — |
+| 13 | M: пары | Соедините пары: 3 пар (amistoso/a — дружеский…) | — |
+| 14 | I~: диктант | на слух «la personalidad» → la personalidad | — |
+| 15 | I: ввод | в глубине души, по сути → en el fondo | — |
+| 16 | T: dialogue | Письмо со дна коробки | — |
+| 17 | C: выбор | ¿A quién iba dirigida la carta? → A don Antonio. | `carta_caja` |
+| 18 | C: выбор | ¿Qué sentía de verdad el autor? → Cariño. | `carta_caja` |
+| 19 | C: выбор | ¿Por qué no llegó la carta? → Olvidó entregarla. | `carta_caja` |
+| 20 | I: ввод | Я тебя ценю, но ухожу. Te ___, pero me voy. → aprecio | — |
+| 21 | I: ввод | Верно или неверно? ¿___ o falso? → Verdadero | — |
+| 22 | I: ввод | Он говорил со мной дружески. Me habló en tono ___. → amistoso | — |
+| 23 | I: ввод | У моего кота есть характер. Mi gato tiene ___. → personalidad | — |
+| 24 | B: сборка | No me fío de él. | — |
+| 25 | B: сборка | En el fondo es bueno. | — |
+| 26 | I: ввод | No confío en él: no me ___ de él. → fío | — |
+| 27 | I: ввод | Un amigo de verdad: un amigo ___. → verdadero | — |
+| 28 | C~: выбор на слух | на слух «¿Te fías de mí?» → Ты мне доверяешь? | — |
+| 29 | C~: выбор на слух | на слух «Un partido amistoso.» → Товарищеский матч. | — |
+| 30 | B: сборка | En el fondo me gusta. | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M I~ T(dialogue) C@carta_caja×3 I×4 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M I~ I T(dialogue) C@carta_caja×3 I×4 B×2 I×2 C~×2 B`
 
 ## Урок `como_has_cambiado/repaso_3` — «Вспоминаем · дно · вдали»
 
@@ -597,9 +610,9 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | «Está lloviendo». → Dijo que (estar) ___ lloviendo. → estaba | — |
-| 2 | I: ввод | «Iré solo». → Dijo que (ir) ___ solo. → iría | — |
-| 3 | C~: выбор на слух | на слух «Me preguntó si estaba casada.» → Он спросил, замужем ли я. | — |
+| 1 | I: ввод | Она сказала, что купила машину. → Dijo que había comprado un coche | — |
+| 2 | I: ввод | «Tendremos frío». → Dijeron que (tener) ___ frío. → tendrían | — |
+| 3 | C~: выбор на слух | на слух «¿Cómo que no hay café?» → Как это нет кофе? | — |
 | 4 | C: выбор | Al oír la noticia, ___ muy contenta. → se puso | — |
 | 5 | C: выбор | Vendieron la casa y ___ sin nada. → se quedaron | — |
 | 6 | C: выбор | Con la fama ___ insoportable. → se volvió | — |

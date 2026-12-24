@@ -9,8 +9,8 @@
 ## Урок `en_el_monte/brujula` — «Recalculando»
 
 - **Цель:** выйти в горы с компасом, телефоном и двумя мнениями.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la brújula, el rumbo, el macuto, la peripecia.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la brújula, el rumbo, el macuto, la peripecia.
+- **Интерактив:** выбор 5, ввод 10, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,21 +25,23 @@
 | 9 | W | новое слово: la peripecia — приключение, перипетия | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el macuto — рюкзак, вещмешок…) | — |
 | 11 | I~: диктант | на слух «el rumbo» → el rumbo | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la brújula — компас…) | — |
-| 13 | I: ввод | Она подарила компас двоюродному брату, который терялся даже… → brújula | — |
-| 14 | I: ввод | Он отправился в булочную, а вернулся в сентябре. Salió ___ … → rumbo | — |
-| 15 | I: ввод | ___ pesa mucho.Рюкзак очень тяжёлый. → el macuto | — |
-| 16 | I: ввод | В рюкзаке он нёс три книги о том, как путешествовать налегк… → macuto | — |
-| 17 | I: ввод | Он рассказал о приключениях в дороге: два поезда, корова и … → peripecias | — |
-| 18 | B: сборка | La brújula señala el norte. | — |
-| 19 | B: сборка | Cambiamos de rumbo. | — |
-| 20 | C~: выбор на слух | на слух «Salió rumbo a la panadería y volvió en …» → Он отправился в булочную, а вернулся в … | — |
-| 21 | C~: выбор на слух | на слух «En el macuto llevaba tres libros sobre …» → В рюкзаке он нёс три книги о том, как п… | — |
-| 22 | I: ввод | Rubén y su hija llegan al pozo medio (dormir) ___. → dormidos | — |
-| 23 | I: ввод | Mateo ya tiene (preparar) ___ los once bocadillos. → preparados | — |
-| 24 | F: мастер фраз | La aguja no se distrae. | — |
+| 12 | I: ввод | ¿Cómo se dice «компас»? (con el o la) → la brújula | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la brújula — компас…) | — |
+| 14 | I: ввод | Она подарила компас двоюродному брату, который терялся даже… → brújula | — |
+| 15 | I: ввод | Он отправился в булочную, а вернулся в сентябре. Salió ___ … → rumbo | — |
+| 16 | I: ввод | ___ pesa mucho.Рюкзак очень тяжёлый. → el macuto | — |
+| 17 | I: ввод | ¿Cómo se dice «приключение, перипетия»? (con el o la) → la peripecia | — |
+| 18 | I: ввод | В рюкзаке он нёс три книги о том, как путешествовать налегк… → macuto | — |
+| 19 | I: ввод | Он рассказал о приключениях в дороге: два поезда, корова и … → peripecias | — |
+| 20 | B: сборка | La brújula señala el norte. | — |
+| 21 | B: сборка | Cambiamos de rumbo. | — |
+| 22 | C~: выбор на слух | на слух «Salió rumbo a la panadería y volvió en …» → Он отправился в булочную, а вернулся в … | — |
+| 23 | C~: выбор на слух | на слух «En el macuto llevaba tres libros sobre …» → В рюкзаке он нёс три книги о том, как п… | — |
+| 24 | I: ввод | Rubén y su hija llegan al pozo medio (dormir) ___. → dormidos | — |
+| 25 | I: ввод | Mateo ya tiene (preparar) ___ los once bocadillos. → preparados | — |
+| 26 | F: мастер фраз | La aguja no se distrae. | — |
 
-Сигнатура: `T(text+table+dialogue) C@brujula_87×3 W×2 M W×2 M I~ M I×5 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@brujula_87×3 W×2 M W×2 M I~ I M I×6 B×2 C~×2 I×2 F`
 
 ## Урок `en_el_monte/cuanto_mas` — «Cuanto más subimos»
 
@@ -74,8 +76,8 @@
 ## Урок `en_el_monte/vocab_carga` — «Por si acaso hay enchufe»
 
 - **Цель:** собрать рюкзак и сказать, как не заблудиться.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** el aliento, el manantial, la carga, la navaja, desplazarse, orientarse, despistarse, la escalada.
-- **Интерактив:** выбор 8, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** el aliento, el manantial, la carga, la navaja, desplazarse, orientarse, despistarse, la escalada.
+- **Интерактив:** выбор 8, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -90,40 +92,42 @@
 | 9 | W | новое слово: la navaja — складной нож | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la carga — груз…) | — |
 | 11 | I: ввод | ¿Cómo se dice «источник, родник»? (con el o la) → el manantial | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el aliento — дыхание…) | — |
-| 13 | I: ввод | У актёра так пахло изо рта, что Джульетта умирала по-настоя… → aliento | — |
-| 14 | I: ввод | Он продавал родниковую воду; родник был у него на кухне, на… → manantial | — |
-| 15 | I: ввод | Конь посмотрел на груз, посмотрел на хозяина и сел. El caba… → carga | — |
-| 16 | I: ввод | Его складной нож умел двенадцать вещей, и резать в их число… → navaja | — |
-| 17 | W | новое слово: desplazarse — перемещаться, передвигаться | — |
-| 18 | W | новое слово: orientarse — ориентироваться | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (desplazarse — перемещаться, передвигат……) | — |
-| 20 | I~: диктант | на слух «la carga» → la carga | — |
-| 21 | W | новое слово: despistarse — отвлечься, быть рассеянным | — |
-| 22 | W | новое слово: la escalada — скалолазание | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (despistarse — отвлечься, быть рассеянн……) | — |
-| 24 | I: ввод | ¿Cómo se dice «ориентироваться»? → orientarse | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (desplazarse — перемещаться, передвигат……) | — |
-| 26 | I: ввод | Кот перемещается только с дивана к холодильнику, и то в раб… → desplaza | — |
-| 27 | I: ввод | Он так плохо ориентировался, что просил карту, чтобы вернут… → orientaba | — |
-| 28 | I: ввод | ¿Cómo se dice «отвлечься, быть рассеянным»? → despistarse | — |
-| 29 | I: ввод | Он на минутку отвлёкся и оказался женат на двоюродной сестр… → despistó | — |
-| 30 | I: ввод | Он бросил скалолазание, когда обнаружил, что потом надо сле… → escalada | — |
-| 31 | C: выбор | Tienes que cortar una cuerda. → Una navaja. | — |
-| 32 | C: выбор | Se ha acabado el agua y hace mucho calor. → Un manantial. | — |
-| 33 | C: выбор | No sabes dónde está el norte. → Una brújula. | — |
-| 34 | I: ввод | Sin móvil, mis padres se (orientar) ___ por los bares. → orientan | — |
-| 35 | I: ввод | Os (despistar) ___ un minuto y el perro se comió la tarta. → despistasteis | — |
-| 36 | I: ввод | Llegó al último piso sin ___: el ascensor estaba de vacacio… → aliento | — |
-| 37 | I~: диктант | на слух «El actor tenía tan mal aliento que Juli…» → aliento | — |
-| 38 | I~: диктант | на слух «Se orientaba tan mal que pedía un mapa …» → orientaba | — |
-| 39 | B: сборка | Se desplaza en bicicleta. | — |
-| 40 | B: сборка | Me oriento por el sol. | — |
-| 41 | C~: выбор на слух | на слух «El caballo miró la carga, miró al dueño…» → Конь посмотрел на груз, посмотрел на хо… | — |
-| 42 | C~: выбор на слух | на слух «Dejó la escalada cuando descubrió que l…» → Он бросил скалолазание, когда обнаружил… | — |
-| 43 | F: мастер фраз | El campanario no cambia de opinión. | — |
+| 12 | I: ввод | ¿Cómo se dice «дыхание»? (con el o la) → el aliento | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el aliento — дыхание…) | — |
+| 14 | I: ввод | У актёра так пахло изо рта, что Джульетта умирала по-настоя… → aliento | — |
+| 15 | I: ввод | Он продавал родниковую воду; родник был у него на кухне, на… → manantial | — |
+| 16 | I: ввод | Конь посмотрел на груз, посмотрел на хозяина и сел. El caba… → carga | — |
+| 17 | I: ввод | Его складной нож умел двенадцать вещей, и резать в их число… → navaja | — |
+| 18 | W | новое слово: desplazarse — перемещаться, передвигаться | — |
+| 19 | W | новое слово: orientarse — ориентироваться | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (desplazarse — перемещаться, передвигат……) | — |
+| 21 | I~: диктант | на слух «la carga» → la carga | — |
+| 22 | I: ввод | ¿Cómo se dice «складной нож»? (con el o la) → la navaja | — |
+| 23 | W | новое слово: despistarse — отвлечься, быть рассеянным | — |
+| 24 | W | новое слово: la escalada — скалолазание | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (despistarse — отвлечься, быть рассеянн……) | — |
+| 26 | I: ввод | ¿Cómo se dice «ориентироваться»? → orientarse | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (desplazarse — перемещаться, передвигат……) | — |
+| 28 | I: ввод | Кот перемещается только с дивана к холодильнику, и то в раб… → desplaza | — |
+| 29 | I: ввод | Он так плохо ориентировался, что просил карту, чтобы вернут… → orientaba | — |
+| 30 | I: ввод | ¿Cómo se dice «отвлечься, быть рассеянным»? → despistarse | — |
+| 31 | I: ввод | Он на минутку отвлёкся и оказался женат на двоюродной сестр… → despistó | — |
+| 32 | I: ввод | Он бросил скалолазание, когда обнаружил, что потом надо сле… → escalada | — |
+| 33 | C: выбор | Tienes que cortar una cuerda. → Una navaja. | — |
+| 34 | C: выбор | Se ha acabado el agua y hace mucho calor. → Un manantial. | — |
+| 35 | C: выбор | No sabes dónde está el norte. → Una brújula. | — |
+| 36 | I: ввод | Sin móvil, mis padres se (orientar) ___ por los bares. → orientan | — |
+| 37 | I: ввод | Os (despistar) ___ un minuto y el perro se comió la tarta. → despistasteis | — |
+| 38 | I: ввод | Llegó al último piso sin ___: el ascensor estaba de vacacio… → aliento | — |
+| 39 | I~: диктант | на слух «El actor tenía tan mal aliento que Juli…» → aliento | — |
+| 40 | I~: диктант | на слух «Se orientaba tan mal que pedía un mapa …» → orientaba | — |
+| 41 | B: сборка | Se desplaza en bicicleta. | — |
+| 42 | B: сборка | Me oriento por el sol. | — |
+| 43 | C~: выбор на слух | на слух «El caballo miró la carga, miró al dueño…» → Конь посмотрел на груз, посмотрел на хо… | — |
+| 44 | C~: выбор на слух | на слух «Dejó la escalada cuando descubrió que l…» → Он бросил скалолазание, когда обнаружил… | — |
+| 45 | F: мастер фраз | El campanario no cambia de opinión. | — |
 
-Сигнатура: `T(text+table+dialogue) C@carga_87×3 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@carga_87×3 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `en_el_monte/a_medida` — «A medida que subíamos»
 
@@ -177,8 +181,8 @@
 ## Урок `en_el_monte/vocab_prado` — «El dueño del prado»
 
 - **Цель:** назвать, что растёт и кто живёт на лугу, — и что из этого не есть.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el prado, el pasto, la margarita, la violeta, la baya, la mora, el carnero, abundar.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el prado, el pasto, la margarita, la violeta, la baya, la mora, el carnero, abundar.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -192,40 +196,42 @@
 | 8 | W | новое слово: la violeta — фиалка | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la margarita — ромашка…) | — |
 | 10 | I: ввод | Las vacas están en ___.Коровы на лугу. → el prado | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el prado — луг…) | — |
-| 12 | I: ввод | Он купил луг, чтобы побыть одному, и теперь у него восемнад… → prado | — |
-| 13 | I: ввод | Он запустил сад, и теперь это пастбище для шести овец и одн… → pasto | — |
-| 14 | I: ввод | Он спросил у ромашки, любит ли его она, и ромашка вызвала а… → margarita | — |
-| 15 | I: ввод | Он подарил ей фиалки в январе: они были из мыла. Le regaló … → violetas | — |
-| 16 | W | новое слово: la baya — ягода | — |
-| 17 | W | новое слово: la mora — ежевика | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la baya — ягода…) | — |
-| 19 | I~: диктант | на слух «la violeta» → la violeta | — |
-| 20 | W | новое слово: el carnero — баран | — |
-| 21 | W | новое слово: abundar — быть в изобилии | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el carnero — баран…) | — |
-| 23 | I: ввод | ¿Cómo se dice «ягода»? (con el o la) → la baya | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la baya — ягода…) | — |
-| 25 | I: ввод | Медведь попробовал ягоду, скривился и вернулся к мусору оте… → baya | — |
-| 26 | I: ввод | Он сказал, что не трогал ежевику, а рот у него был чёрный. … → moras | — |
-| 27 | I: ввод | ¿Cómo se dice «быть в изобилии»? → abundar | — |
-| 28 | I: ввод | Баран выиграл спор, не сказав ни слова. El ___ ganó la disc… → carnero | — |
-| 29 | I: ввод | В их семье было полно поваров, и они всегда заказывали пицц… → abundaban | — |
-| 30 | C: выбор | Es una flor blanca con el centro amarillo. → La margarita. | — |
-| 31 | C: выбор | Es lo que comen las ovejas. → El pasto. | — |
-| 32 | C: выбор | Tiene lana, cuernos y muy poca paciencia. → El carnero. | — |
-| 33 | I: ввод | En este río (abundar) ___ las truchas, pero ninguna quiere … → abundan | — |
-| 34 | I: ввод | Hizo mermelada con las (mora) ___ del camino y con dos mosc… → moras | — |
-| 35 | I: ввод | Donde el abuelo ve un ___, el sobrino ve un campo de fútbol… → prado | — |
-| 36 | I~: диктант | на слух «Compró un prado para estar solo, y ahor…» → prado | — |
-| 37 | I~: диктант | на слух «Dijo que no había tocado las moras, con…» → moras | — |
-| 38 | B: сборка | Cogió una margarita. | — |
-| 39 | B: сборка | Las violetas huelen muy bien. | — |
-| 40 | C~: выбор на слух | на слух «El oso probó una baya, puso mala cara y…» → Медведь попробовал ягоду, скривился и в… | — |
-| 41 | C~: выбор на слух | на слух «Dijo que no había tocado las moras, con…» → Он сказал, что не трогал ежевику, а рот… | — |
-| 42 | F: мастер фраз | No muerde. Empuja. | — |
+| 11 | I: ввод | ¿Cómo se dice «пастбище, трава для скота»? (con el o la) → el pasto | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el prado — луг…) | — |
+| 13 | I: ввод | Он купил луг, чтобы побыть одному, и теперь у него восемнад… → prado | — |
+| 14 | I: ввод | Он запустил сад, и теперь это пастбище для шести овец и одн… → pasto | — |
+| 15 | I: ввод | Он спросил у ромашки, любит ли его она, и ромашка вызвала а… → margarita | — |
+| 16 | I: ввод | Он подарил ей фиалки в январе: они были из мыла. Le regaló … → violetas | — |
+| 17 | W | новое слово: la baya — ягода | — |
+| 18 | W | новое слово: la mora — ежевика | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la baya — ягода…) | — |
+| 20 | I~: диктант | на слух «la violeta» → la violeta | — |
+| 21 | I: ввод | ¿Cómo se dice «ромашка»? (con el o la) → la margarita | — |
+| 22 | W | новое слово: el carnero — баран | — |
+| 23 | W | новое слово: abundar — быть в изобилии | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el carnero — баран…) | — |
+| 25 | I: ввод | ¿Cómo se dice «ягода»? (con el o la) → la baya | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la baya — ягода…) | — |
+| 27 | I: ввод | Медведь попробовал ягоду, скривился и вернулся к мусору оте… → baya | — |
+| 28 | I: ввод | Он сказал, что не трогал ежевику, а рот у него был чёрный. … → moras | — |
+| 29 | I: ввод | ¿Cómo se dice «быть в изобилии»? → abundar | — |
+| 30 | I: ввод | Баран выиграл спор, не сказав ни слова. El ___ ganó la disc… → carnero | — |
+| 31 | I: ввод | В их семье было полно поваров, и они всегда заказывали пицц… → abundaban | — |
+| 32 | C: выбор | Es una flor blanca con el centro amarillo. → La margarita. | — |
+| 33 | C: выбор | Es lo que comen las ovejas. → El pasto. | — |
+| 34 | C: выбор | Tiene lana, cuernos y muy poca paciencia. → El carnero. | — |
+| 35 | I: ввод | En este río (abundar) ___ las truchas, pero ninguna quiere … → abundan | — |
+| 36 | I: ввод | Hizo mermelada con las (mora) ___ del camino y con dos mosc… → moras | — |
+| 37 | I: ввод | Donde el abuelo ve un ___, el sobrino ve un campo de fútbol… → prado | — |
+| 38 | I~: диктант | на слух «Compró un prado para estar solo, y ahor…» → prado | — |
+| 39 | I~: диктант | на слух «Dijo que no había tocado las moras, con…» → moras | — |
+| 40 | B: сборка | Cogió una margarita. | — |
+| 41 | B: сборка | Las violetas huelen muy bien. | — |
+| 42 | C~: выбор на слух | на слух «El oso probó una baya, puso mala cara y…» → Медведь попробовал ягоду, скривился и в… | — |
+| 43 | C~: выбор на слух | на слух «Dijo que no había tocado las moras, con…» → Он сказал, что не трогал ежевику, а рот… | — |
+| 44 | F: мастер фраз | No muerde. Empuja. | — |
 
-Сигнатура: `T(text+table+dialogue) C@prado_87×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@prado_87×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `en_el_monte/escucha_uno` — «На слух · Рюкзак и луг»
 
@@ -283,8 +289,8 @@
 ## Урок `en_el_monte/guia` — «Página 84»
 
 - **Цель:** прочитать страницу старого путеводителя и найти то, чего в нём нет.
-- **Длина:** 34 шага, около 19 минут. **Новая лексика:** la extensión, la cadena montañosa, la meseta, la llanura, occidental, el desnivel, perpetuo.
-- **Интерактив:** выбор 7, ввод 9, сборка 3, пары 5, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 36 шагов, около 20 минут. **Новая лексика:** la extensión, la cadena montañosa, la meseta, la llanura, occidental, el desnivel, perpetuo.
+- **Интерактив:** выбор 7, ввод 11, сборка 3, пары 5, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -300,36 +306,38 @@
 | 10 | W | новое слово: la llanura — равнина | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (la meseta — плоскогорье…) | — |
 | 12 | B: сборка | la cadena montañosa | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (la extensión — площадь, протяжённость…) | — |
-| 14 | I: ввод | Судя по карте, площадь его сада равнялась площади ковра. Vi… → extensión | — |
-| 15 | I: ввод | Немытые тарелки образовали горную цепь, а альпинистов в дом… → cadena montañosa | — |
-| 16 | I: ввод | На плоскогорье, как там говорят, девять месяцев зима и три … → meseta | — |
-| 17 | I: ввод | На равнине приближение тёщи видно за три дня. En la ___ se … → llanura | — |
-| 18 | W | новое слово: occidental — западный | — |
-| 19 | W | новое слово: el desnivel — перепад высот | — |
-| 20 | W | новое слово: perpetuo — вечный, постоянный | — |
-| 21 | M: пары | Relaciona de memoria: 3 пар (occidental — западный…) | — |
-| 22 | I~: диктант | на слух «la meseta» → la meseta | — |
-| 23 | M: пары | Relaciona las parejas: 3 пар (occidental — западный…) | — |
-| 24 | I: ввод | Он занимал западную часть кровати, а пёс — всё остальное. O… → occidental | — |
-| 25 | I: ввод | «Это прогулка», — сказал он. О перепаде высот он промолчал … → desnivel | — |
-| 26 | I: ввод | ¿Cómo se dice «вечный, постоянный»? → perpetuo | — |
-| 27 | I: ввод | Он жил в вечном переезде: книги шесть лет в коробках. Vivía… → perpetua | — |
-| 28 | C~: выбор на слух | на слух «En la llanura se ve venir a la suegra c…» → На равнине приближение тёщи видно за тр… | — |
-| 29 | C~: выбор на слух | на слух «Ocupaba la parte occidental de la cama;…» → Он занимал западную часть кровати, а пё… | — |
-| 30 | C~: выбор на слух | на слух ««Es un paseo», dijo. No habló del desni…» → «Это прогулка», — сказал он. О перепаде… | — |
-| 31 | B: сборка | Madrid está en una meseta. | — |
-| 32 | B: сборка | Vive en la parte occidental. | — |
-| 33 | O: письмо по признакам | Describe tu barrio, tu casa o tu oficina como en una guía a…; образец: La cocina está en la parte occidental d… | — |
-| 34 | F: мастер фраз | Se hizo un silencio. | — |
+| 13 | I: ввод | ¿Cómo se dice «площадь, протяжённость»? (con el o la) → la extensión | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (la extensión — площадь, протяжённость…) | — |
+| 15 | I: ввод | Судя по карте, площадь его сада равнялась площади ковра. Vi… → extensión | — |
+| 16 | I: ввод | Немытые тарелки образовали горную цепь, а альпинистов в дом… → cadena montañosa | — |
+| 17 | I: ввод | На плоскогорье, как там говорят, девять месяцев зима и три … → meseta | — |
+| 18 | I: ввод | На равнине приближение тёщи видно за три дня. En la ___ se … → llanura | — |
+| 19 | W | новое слово: occidental — западный | — |
+| 20 | W | новое слово: el desnivel — перепад высот | — |
+| 21 | W | новое слово: perpetuo — вечный, постоянный | — |
+| 22 | M: пары | Relaciona de memoria: 3 пар (occidental — западный…) | — |
+| 23 | I~: диктант | на слух «la meseta» → la meseta | — |
+| 24 | I: ввод | ¿Cómo se dice «равнина»? (con el o la) → la llanura | — |
+| 25 | M: пары | Relaciona las parejas: 3 пар (occidental — западный…) | — |
+| 26 | I: ввод | Он занимал западную часть кровати, а пёс — всё остальное. O… → occidental | — |
+| 27 | I: ввод | «Это прогулка», — сказал он. О перепаде высот он промолчал … → desnivel | — |
+| 28 | I: ввод | ¿Cómo se dice «вечный, постоянный»? → perpetuo | — |
+| 29 | I: ввод | Он жил в вечном переезде: книги шесть лет в коробках. Vivía… → perpetua | — |
+| 30 | C~: выбор на слух | на слух «En la llanura se ve venir a la suegra c…» → На равнине приближение тёщи видно за тр… | — |
+| 31 | C~: выбор на слух | на слух «Ocupaba la parte occidental de la cama;…» → Он занимал западную часть кровати, а пё… | — |
+| 32 | C~: выбор на слух | на слух ««Es un paseo», dijo. No habló del desni…» → «Это прогулка», — сказал он. О перепаде… | — |
+| 33 | B: сборка | Madrid está en una meseta. | — |
+| 34 | B: сборка | Vive en la parte occidental. | — |
+| 35 | O: письмо по признакам | Describe tu barrio, tu casa o tu oficina como en una guía a…; образец: La cocina está en la parte occidental d… | — |
+| 36 | F: мастер фраз | Se hizo un silencio. | — |
 
-Сигнатура: `T(text+table+reading) C@guia_87×4 W×2 M W×2 M B M I×4 W×3 M I~ M I×4 C~×3 B×2 O F`
+Сигнатура: `T(text+table+reading) C@guia_87×4 W×2 M W×2 M B I M I×4 W×3 M I~ I M I×4 C~×3 B×2 O F`
 
 ## Урок `en_el_monte/vocab_peligro` — «De uno en uno»
 
 - **Цель:** назвать опасность и предупредить о ней раньше, чем она случится.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** angosto, el abismo, la imprudencia, el equilibrio, estrellarse, rocoso, lanzarse, el obstáculo.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** angosto, el abismo, la imprudencia, el equilibrio, estrellarse, rocoso, lanzarse, el obstáculo.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -343,40 +351,42 @@
 | 8 | W | новое слово: el equilibrio — равновесие | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la imprudencia — неосторожность, безрассу……) | — |
 | 10 | I~: диктант | на слух «angosto» → angosto | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (angosto — узкий, тесный…) | — |
-| 12 | I: ввод | Коридор был такой узкий, что дедушка и окорок проходили по … → angosto | — |
-| 13 | I: ввод | Между его расписанием и моим пропасть: он ужинает, когда я … → abismo | — |
-| 14 | I: ввод | Самым безрассудным было сказать «выбирай сам», когда принес… → imprudencia | — |
-| 15 | I: ввод | Он искал равновесие между работой и семьёй и спал в машине.… → equilibrio | — |
-| 16 | W | новое слово: estrellarse — разбиться, врезаться | — |
-| 17 | W | новое слово: rocoso — скалистый, каменистый | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (estrellarse — разбиться, врезаться…) | — |
-| 19 | I: ввод | Perdió ___.Он потерял равновесие. → el equilibrio | — |
-| 20 | W | новое слово: lanzarse — броситься, решиться | — |
-| 21 | W | новое слово: el obstáculo — препятствие | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (lanzarse — броситься, решиться…) | — |
-| 23 | I: ввод | ¿Cómo se dice «разбиться, врезаться»? → estrellarse | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (estrellarse — разбиться, врезаться…) | — |
-| 25 | I: ввод | Торт разбился об пол, и пёс сказал спасибо. La tarta se ___… → estrelló | — |
-| 26 | I: ввод | Они сняли пляж, «тихий и скалистый»: полотенце положить был… → rocosa | — |
-| 27 | I~: диктант | на слух «el obstáculo» → el obstáculo | — |
-| 28 | I: ввод | Он решился выступить перед публикой и с марта не замолкает.… → lanzó | — |
-| 29 | I: ввод | В беге с препятствиями по их коридору последним всегда был … → obstáculos | — |
-| 30 | C: выбор | Cruza el paso mirando el móvil. → Es una imprudencia. | — |
-| 31 | C: выбор | Una vaca duerme en medio de la carretera. → Hay un obstáculo. | — |
-| 32 | C: выбор | Por esta calle no cabe ni una bici. → Es muy angosta. | — |
-| 33 | I: ввод | Ayer nos (lanzar) ___ al agua y entendimos por qué no había… → lanzamos | — |
-| 34 | I: ввод | Perdí el ___ y me cogí del brazo de un señor que también lo… → equilibrio | — |
-| 35 | I: ввод | Anoche dos aviones de papel se (estrellar) ___ contra la je… → estrellaron | — |
-| 36 | I~: диктант | на слух «Su mayor imprudencia fue decir «elige t…» → imprudencia | — |
-| 37 | I~: диктант | на слух «En la carrera de obstáculos de su pasil…» → obstáculos | — |
-| 38 | B: сборка | El paso es angosto. | — |
-| 39 | B: сборка | Se lanzó al agua. | — |
-| 40 | C~: выбор на слух | на слух «Entre su horario y el mío hay un abismo…» → Между его расписанием и моим пропасть: … | — |
-| 41 | C~: выбор на слух | на слух «La tarta se estrelló contra el suelo, y…» → Торт разбился об пол, и пёс сказал спас… | — |
-| 42 | F: мастер фраз | Ha llegado a su destino. | — |
+| 11 | I: ввод | ¿Cómo se dice «пропасть, бездна»? (con el o la) → el abismo | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (angosto — узкий, тесный…) | — |
+| 13 | I: ввод | Коридор был такой узкий, что дедушка и окорок проходили по … → angosto | — |
+| 14 | I: ввод | Между его расписанием и моим пропасть: он ужинает, когда я … → abismo | — |
+| 15 | I: ввод | Самым безрассудным было сказать «выбирай сам», когда принес… → imprudencia | — |
+| 16 | I: ввод | Он искал равновесие между работой и семьёй и спал в машине.… → equilibrio | — |
+| 17 | W | новое слово: estrellarse — разбиться, врезаться | — |
+| 18 | W | новое слово: rocoso — скалистый, каменистый | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (estrellarse — разбиться, врезаться…) | — |
+| 20 | I: ввод | Perdió ___.Он потерял равновесие. → el equilibrio | — |
+| 21 | I: ввод | ¿Cómo se dice «неосторожность, безрассудство»? (con el o la) → la imprudencia | — |
+| 22 | W | новое слово: lanzarse — броситься, решиться | — |
+| 23 | W | новое слово: el obstáculo — препятствие | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (lanzarse — броситься, решиться…) | — |
+| 25 | I: ввод | ¿Cómo se dice «разбиться, врезаться»? → estrellarse | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (estrellarse — разбиться, врезаться…) | — |
+| 27 | I: ввод | Торт разбился об пол, и пёс сказал спасибо. La tarta se ___… → estrelló | — |
+| 28 | I: ввод | Они сняли пляж, «тихий и скалистый»: полотенце положить был… → rocosa | — |
+| 29 | I~: диктант | на слух «el obstáculo» → el obstáculo | — |
+| 30 | I: ввод | Он решился выступить перед публикой и с марта не замолкает.… → lanzó | — |
+| 31 | I: ввод | В беге с препятствиями по их коридору последним всегда был … → obstáculos | — |
+| 32 | C: выбор | Cruza el paso mirando el móvil. → Es una imprudencia. | — |
+| 33 | C: выбор | Una vaca duerme en medio de la carretera. → Hay un obstáculo. | — |
+| 34 | C: выбор | Por esta calle no cabe ni una bici. → Es muy angosta. | — |
+| 35 | I: ввод | Ayer nos (lanzar) ___ al agua y entendimos por qué no había… → lanzamos | — |
+| 36 | I: ввод | Perdí el ___ y me cogí del brazo de un señor que también lo… → equilibrio | — |
+| 37 | I: ввод | Anoche dos aviones de papel se (estrellar) ___ contra la je… → estrellaron | — |
+| 38 | I~: диктант | на слух «Su mayor imprudencia fue decir «elige t…» → imprudencia | — |
+| 39 | I~: диктант | на слух «En la carrera de obstáculos de su pasil…» → obstáculos | — |
+| 40 | B: сборка | El paso es angosto. | — |
+| 41 | B: сборка | Se lanzó al agua. | — |
+| 42 | C~: выбор на слух | на слух «Entre su horario y el mío hay un abismo…» → Между его расписанием и моим пропасть: … | — |
+| 43 | C~: выбор на слух | на слух «La tarta se estrelló contra el suelo, y…» → Торт разбился об пол, и пёс сказал спас… | — |
+| 44 | F: мастер фраз | Ha llegado a su destino. | — |
 
-Сигнатура: `T(text+table+dialogue) C@paso_87×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@paso_87×2 W×2 M W×2 M I~ I M I×4 W×2 M I×2 W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `en_el_monte/repaso_dos` — «Вспоминаем · резкий · хвастун»
 
@@ -402,8 +412,8 @@
 ## Урок `en_el_monte/niebla` — «Aquí no hay izquierda»
 
 - **Цель:** пересчитать людей в тумане и не потерять голову.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la neblina, oscurecer, en vano, el extremo.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** la neblina, oscurecer, en vano, el extremo.
+- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -418,28 +428,29 @@
 | 9 | W | новое слово: el extremo — край, крайность | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (en vano — напрасно, впустую…) | — |
 | 11 | I: ввод | ¿Cómo se dice «дымка, утренний туман»? (con el o la) → la neblina | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la neblina — дымка, утренний туман…) | — |
-| 13 | I: ввод | Стояла такая дымка, что он трижды поздоровался с одним и те… → neblina | — |
-| 14 | I: ввод | Тесть обещал уехать, когда стемнеет; был июнь, и была Швеци… → oscureciera | — |
-| 15 | I~: диктант | на слух «el extremo» → el extremo | — |
-| 16 | I: ввод | Он весь вечер напрасно искал очки: их носил пёс. Buscó las … → en vano | — |
-| 17 | I: ввод | Он доводил порядок до крайности: хранил крошки по размерам.… → extremo | — |
-| 18 | C~: выбор на слух | на слух «El suegro prometió irse cuando oscureci…» → Тесть обещал уехать, когда стемнеет; бы… | — |
-| 19 | C~: выбор на слух | на слух «Buscó las gafas en vano toda la tarde: …» → Он весь вечер напрасно искал очки: их н… | — |
-| 20 | B: сборка | Ya está oscureciendo. | — |
-| 21 | B: сборка | Lo llamé en vano. | — |
-| 22 | I: ввод | No se separen mientras no (ver, ustedes) ___ la casa. → vean | — |
-| 23 | I: ввод | A medida que (cruzar, ellos) ___ el prado, el techo se hací… → cruzaban | — |
-| 24 | O: письмо по признакам | Escribe el mensaje de Mateo a Nuria. Saldrá solo cuando hay…; образец: Nuria: somos once y estamos todos bien.… | — |
-| 25 | F: мастер фраз | Falta el que cuenta. | — |
+| 12 | I: ввод | ¿Cómo se dice «темнеть, смеркаться»? → oscurecer | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la neblina — дымка, утренний туман…) | — |
+| 14 | I: ввод | Стояла такая дымка, что он трижды поздоровался с одним и те… → neblina | — |
+| 15 | I: ввод | Тесть обещал уехать, когда стемнеет; был июнь, и была Швеци… → oscureciera | — |
+| 16 | I~: диктант | на слух «el extremo» → el extremo | — |
+| 17 | I: ввод | Он весь вечер напрасно искал очки: их носил пёс. Buscó las … → en vano | — |
+| 18 | I: ввод | Он доводил порядок до крайности: хранил крошки по размерам.… → extremo | — |
+| 19 | C~: выбор на слух | на слух «El suegro prometió irse cuando oscureci…» → Тесть обещал уехать, когда стемнеет; бы… | — |
+| 20 | C~: выбор на слух | на слух «Buscó las gafas en vano toda la tarde: …» → Он весь вечер напрасно искал очки: их н… | — |
+| 21 | B: сборка | Ya está oscureciendo. | — |
+| 22 | B: сборка | Lo llamé en vano. | — |
+| 23 | I: ввод | No se separen mientras no (ver, ustedes) ___ la casa. → vean | — |
+| 24 | I: ввод | A medida que (cruzar, ellos) ___ el prado, el techo se hací… → cruzaban | — |
+| 25 | O: письмо по признакам | Escribe el mensaje de Mateo a Nuria. Saldrá solo cuando hay…; образец: Nuria: somos once y estamos todos bien.… | — |
+| 26 | F: мастер фраз | Falta el que cuenta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@niebla_87×3 W×2 M W×2 M I M I×2 I~ I×2 C~×2 B×2 I×2 O F`
+Сигнатура: `T(text+table+dialogue) C@niebla_87×3 W×2 M W×2 M I×2 M I×2 I~ I×2 C~×2 B×2 I×2 O F`
 
 ## Урок `en_el_monte/vocab_juego` — «El que pierda lleva el macuto»
 
 - **Цель:** вспомнить школьную географию, сидя в тумане.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el archipiélago, el golfo, el cabo, el hemisferio, la marea, la brisa, desértico, navegable.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el archipiélago, el golfo, el cabo, el hemisferio, la marea, la brisa, desértico, navegable.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -453,40 +464,42 @@
 | 8 | W | новое слово: el hemisferio — полушарие | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el cabo — мыс…) | — |
 | 10 | I~: диктант | на слух «el golfo» → el golfo | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el archipiélago — архипелаг…) | — |
-| 12 | I: ввод | Его стол был архипелагом чашек: двадцать островов и ни капл… → archipiélago | — |
-| 13 | I: ввод | Он спросил про Бискайский залив, а его познакомили с племян… → golfo | — |
-| 14 | I: ввод | На мысе был такой ветер, что фотографии получились без шляп… → cabo | — |
-| 15 | I: ввод | Рождество он проводит в другом полушарии: там тёща приезжае… → hemisferio | — |
-| 16 | W | новое слово: la marea — прилив и отлив | — |
-| 17 | W | новое слово: la brisa — лёгкий ветер, бриз | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la marea — прилив и отлив…) | — |
-| 19 | I: ввод | Hay una casa en ___.На мысе стоит дом. → el cabo | — |
-| 20 | W | новое слово: desértico — пустынный | — |
-| 21 | W | новое слово: navegable — судоходный | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (desértico — пустынный…) | — |
-| 23 | I: ввод | Me gusta ___ del mar.Я люблю морской бриз. → la brisa | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la marea — прилив и отлив…) | — |
-| 25 | I: ввод | Он оставил полотенце у воды, и прилив унёс его в Португалию… → marea | — |
-| 26 | I: ввод | Он попросил номер с ветерком, и ему дали с разбитым окном. … → brisa | — |
-| 27 | I~: диктант | на слух «desértico» → desértico | — |
-| 28 | I: ввод | Он открыл холодильник: пустынная местность, вдали — лимон. … → desértica | — |
-| 29 | I: ввод | После грозы кухня стала судоходной. Después de la tormenta,… → navegable | — |
-| 30 | C: выбор | Mallorca, Menorca, Ibiza y Formentera forman… → un archipiélago. | — |
-| 31 | C: выбор | Un río por el que pasan barcos es… → navegable. | — |
-| 32 | C: выбор | El mar ha dejado la playa el doble de grande. ¿Por qué? → Ha bajado la marea. | — |
-| 33 | I: ввод | Esta zona es tan (desértico) ___ que las moscas llevan agua. → desértica | — |
-| 34 | I: ввод | La ciudad tiene dos ríos (navegable) ___ y ningún barco. → navegables | — |
-| 35 | I: ввод | Cuando sube la ___, la isla se queda sin playa y sin turist… → marea | — |
-| 36 | I~: диктант | на слух «Su mesa era un archipiélago de tazas: v…» → archipiélago | — |
-| 37 | I~: диктант | на слух «Dejó la toalla cerca del agua, y la mar…» → marea | — |
-| 38 | B: сборка | El barco entró en el golfo. | — |
-| 39 | B: сборка | El río es navegable. | — |
-| 40 | C~: выбор на слух | на слух «Preguntó por el golfo de Vizcaya y le p…» → Он спросил про Бискайский залив, а его … | — |
-| 41 | C~: выбор на слух | на слух «Dejó la toalla cerca del agua, y la mar…» → Он оставил полотенце у воды, и прилив у… | — |
-| 42 | F: мастер фраз | Punto para Berta. | — |
+| 11 | I: ввод | ¿Cómo se dice «архипелаг»? (con el o la) → el archipiélago | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el archipiélago — архипелаг…) | — |
+| 13 | I: ввод | Его стол был архипелагом чашек: двадцать островов и ни капл… → archipiélago | — |
+| 14 | I: ввод | Он спросил про Бискайский залив, а его познакомили с племян… → golfo | — |
+| 15 | I: ввод | На мысе был такой ветер, что фотографии получились без шляп… → cabo | — |
+| 16 | I: ввод | Рождество он проводит в другом полушарии: там тёща приезжае… → hemisferio | — |
+| 17 | W | новое слово: la marea — прилив и отлив | — |
+| 18 | W | новое слово: la brisa — лёгкий ветер, бриз | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la marea — прилив и отлив…) | — |
+| 20 | I: ввод | Hay una casa en ___.На мысе стоит дом. → el cabo | — |
+| 21 | I: ввод | ¿Cómo se dice «полушарие»? (con el o la) → el hemisferio | — |
+| 22 | W | новое слово: desértico — пустынный | — |
+| 23 | W | новое слово: navegable — судоходный | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (desértico — пустынный…) | — |
+| 25 | I: ввод | Me gusta ___ del mar.Я люблю морской бриз. → la brisa | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la marea — прилив и отлив…) | — |
+| 27 | I: ввод | Он оставил полотенце у воды, и прилив унёс его в Португалию… → marea | — |
+| 28 | I: ввод | Он попросил номер с ветерком, и ему дали с разбитым окном. … → brisa | — |
+| 29 | I~: диктант | на слух «desértico» → desértico | — |
+| 30 | I: ввод | Он открыл холодильник: пустынная местность, вдали — лимон. … → desértica | — |
+| 31 | I: ввод | После грозы кухня стала судоходной. Después de la tormenta,… → navegable | — |
+| 32 | C: выбор | Mallorca, Menorca, Ibiza y Formentera forman… → un archipiélago. | — |
+| 33 | C: выбор | Un río por el que pasan barcos es… → navegable. | — |
+| 34 | C: выбор | El mar ha dejado la playa el doble de grande. ¿Por qué? → Ha bajado la marea. | — |
+| 35 | I: ввод | Esta zona es tan (desértico) ___ que las moscas llevan agua. → desértica | — |
+| 36 | I: ввод | La ciudad tiene dos ríos (navegable) ___ y ningún barco. → navegables | — |
+| 37 | I: ввод | Cuando sube la ___, la isla se queda sin playa y sin turist… → marea | — |
+| 38 | I~: диктант | на слух «Su mesa era un archipiélago de tazas: v…» → archipiélago | — |
+| 39 | I~: диктант | на слух «Dejó la toalla cerca del agua, y la mar…» → marea | — |
+| 40 | B: сборка | El barco entró en el golfo. | — |
+| 41 | B: сборка | El río es navegable. | — |
+| 42 | C~: выбор на слух | на слух «Preguntó por el golfo de Vizcaya y le p…» → Он спросил про Бискайский залив, а его … | — |
+| 43 | C~: выбор на слух | на слух «Dejó la toalla cerca del agua, y la mar…» → Он оставил полотенце у воды, и прилив у… | — |
+| 44 | F: мастер фраз | Punto para Berta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@juego_87×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@juego_87×2 W×2 M W×2 M I~ I M I×4 W×2 M I×2 W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `en_el_monte/escucha_dos` — «На слух · Путеводитель и туман»
 
@@ -514,8 +527,8 @@
 ## Урок `en_el_monte/senda` — «La senda que no está en el mapa»
 
 - **Цель:** прочитать, как одиннадцать человек спустились с горы по картине.
-- **Длина:** 21 шаг, около 13 минут. **Новая лексика:** hallarse, arrastrarse, el refugio.
-- **Интерактив:** выбор 7, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 23 шага, около 14 минут. **Новая лексика:** hallarse, arrastrarse, el refugio.
+- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -533,21 +546,23 @@
 | 12 | I: ввод | Он пребывал в мире с собой, пока не зазвонил телефон. Se __… → hallaba | — |
 | 13 | I: ввод | В понедельник он тащился в офис, в пятницу вылетал пулей. E… → arrastraba | — |
 | 14 | I: ввод | ¿Cómo se dice «находиться, оказаться»? → hallarse | — |
-| 15 | I: ввод | Ванная была его убежищем: десять минут без детей и на задви… → refugio | — |
-| 16 | C~: выбор на слух | на слух «El lunes se arrastraba a la oficina; el…» → В понедельник он тащился в офис, в пятн… | — |
-| 17 | C~: выбор на слух | на слух «El baño era su refugio: diez minutos si…» → Ванная была его убежищем: десять минут … | — |
-| 18 | B: сборка | El hotel se halla en un valle. | — |
-| 19 | B: сборка | Dormimos en un refugio. | — |
-| 20 | O: письмо по признакам | Cuenta una vez que te perdiste: dónde te hallabas, qué camb…; образец: Con doce años me perdí en unos grandes … | — |
-| 21 | F: мастер фраз | También contó. | — |
+| 15 | I: ввод | ¿Cómo se dice «тащиться, ползти»? → arrastrarse | — |
+| 16 | I: ввод | ¿Cómo se dice «приют, убежище»? (con el o la) → el refugio | — |
+| 17 | I: ввод | Ванная была его убежищем: десять минут без детей и на задви… → refugio | — |
+| 18 | C~: выбор на слух | на слух «El lunes se arrastraba a la oficina; el…» → В понедельник он тащился в офис, в пятн… | — |
+| 19 | C~: выбор на слух | на слух «El baño era su refugio: diez minutos si…» → Ванная была его убежищем: десять минут … | — |
+| 20 | B: сборка | El hotel se halla en un valle. | — |
+| 21 | B: сборка | Dormimos en un refugio. | — |
+| 22 | O: письмо по признакам | Cuenta una vez que te perdiste: dónde te hallabas, qué camb…; образец: Con doce años me perdí en unos grandes … | — |
+| 23 | F: мастер фраз | También contó. | — |
 
-Сигнатура: `T(text+table+reading) C@senda_87×5 W×3 M×2 I×4 C~×2 B×2 O F`
+Сигнатура: `T(text+table+reading) C@senda_87×5 W×3 M×2 I×6 C~×2 B×2 O F`
 
 ## Урок `en_el_monte/vocab_lejos` — «Tulipanes en la nevera»
 
 - **Цель:** понять гостью из Мексики и не посадить тюльпаны в воду.
-- **Длина:** 32 шага, около 13 минут. **Новая лексика:** infinito, el tulipán, la botánica, sumergir, el rancho, estacionado.
-- **Интерактив:** выбор 8, ввод 10, сборка 2, пары 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 34 шага, около 14 минут. **Новая лексика:** infinito, el tulipán, la botánica, sumergir, el rancho, estacionado.
+- **Интерактив:** выбор 8, ввод 12, сборка 2, пары 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -564,27 +579,29 @@
 | 11 | W | новое слово: estacionado — припаркованный (в Америке) | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (sumergir — погружать (в воду)…) | — |
 | 13 | I~: диктант | на слух «el tulipán» → el tulipán | — |
-| 14 | M: пары | Relaciona las parejas: 3 пар (sumergir — погружать (в воду)…) | — |
-| 15 | I: ввод | Коридор в аэропорту был бесконечным, а время до самолёта — … → infinito | — |
-| 16 | I: ввод | Он полгода поливал тюльпан: это был закрытый зонт. Regó el … → tulipán | — |
-| 17 | I: ввод | El carro está ___.Машина припаркована. → estacionado | — |
-| 18 | I: ввод | Она так хорошо знает ботанику, что в парке не отдыхает: исп… → botánica | — |
-| 19 | I: ввод | Он окунул печенье в кофе, а вынул только пальцы. ___ la gal… → Sumergió | — |
-| 20 | C: выбор | Se compró un ___ en el norte de México y una hamaca para mi… → rancho | — |
-| 21 | C: выбор | Dejó el carro ___ tan lejos que volvió a casa en taxi. — Он… → estacionado | — |
-| 22 | C: выбор | «El carro está estacionado». → El coche está aparcado. | — |
-| 23 | C: выбор | «Tengo un rancho». → Tengo una finca. | — |
-| 24 | I: ввод | El anuncio duró una hora: su paciencia era (infinito) ___; … → infinita | — |
-| 25 | I: ввод | Yo primero (sumergir) ___ un pie y luego lo pienso. → sumerjo | — |
-| 26 | I~: диктант | на слух «El pasillo del aeropuerto era infinito;…» → infinito | — |
-| 27 | I~: диктант | на слух «Regó el tulipán seis meses: era un para…» → tulipán | — |
-| 28 | B: сборка | Tiene una paciencia infinita. | — |
-| 29 | B: сборка | Es profesora de botánica. | — |
-| 30 | C~: выбор на слух | на слух «Regó el tulipán seis meses: era un para…» → Он полгода поливал тюльпан: это был зак… | — |
-| 31 | C~: выбор на слух | на слух «Sumergió la galleta en el café y sacó s…» → Он окунул печенье в кофе, а вынул тольк… | — |
-| 32 | F: мастер фраз | Ni en agua ni en la mermelada. | — |
+| 14 | I: ввод | ¿Cómo se dice «ботаника»? (con el o la) → la botánica | — |
+| 15 | M: пары | Relaciona las parejas: 3 пар (sumergir — погружать (в воду)…) | — |
+| 16 | I: ввод | Коридор в аэропорту был бесконечным, а время до самолёта — … → infinito | — |
+| 17 | I: ввод | Он полгода поливал тюльпан: это был закрытый зонт. Regó el … → tulipán | — |
+| 18 | I: ввод | El carro está ___.Машина припаркована. → estacionado | — |
+| 19 | I: ввод | ¿Cómo se dice «погружать (в воду)»? → sumergir | — |
+| 20 | I: ввод | Она так хорошо знает ботанику, что в парке не отдыхает: исп… → botánica | — |
+| 21 | I: ввод | Он окунул печенье в кофе, а вынул только пальцы. ___ la gal… → Sumergió | — |
+| 22 | C: выбор | Se compró un ___ en el norte de México y una hamaca para mi… → rancho | — |
+| 23 | C: выбор | Dejó el carro ___ tan lejos que volvió a casa en taxi. — Он… → estacionado | — |
+| 24 | C: выбор | «El carro está estacionado». → El coche está aparcado. | — |
+| 25 | C: выбор | «Tengo un rancho». → Tengo una finca. | — |
+| 26 | I: ввод | El anuncio duró una hora: su paciencia era (infinito) ___; … → infinita | — |
+| 27 | I: ввод | Yo primero (sumergir) ___ un pie y luego lo pienso. → sumerjo | — |
+| 28 | I~: диктант | на слух «El pasillo del aeropuerto era infinito;…» → infinito | — |
+| 29 | I~: диктант | на слух «Regó el tulipán seis meses: era un para…» → tulipán | — |
+| 30 | B: сборка | Tiene una paciencia infinita. | — |
+| 31 | B: сборка | Es profesora de botánica. | — |
+| 32 | C~: выбор на слух | на слух «Regó el tulipán seis meses: era un para…» → Он полгода поливал тюльпан: это был зак… | — |
+| 33 | C~: выбор на слух | на слух «Sumergió la galleta en el café y sacó s…» → Он окунул печенье в кофе, а вынул тольк… | — |
+| 34 | F: мастер фраз | Ni en agua ni en la mermelada. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lupe_87×2 W×3 M×2 W×3 M I~ M I×5 C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@lupe_87×2 W×3 M×2 W×3 M I~ I M I×6 C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `en_el_monte/avisos` — «Se ruega no correr»
 

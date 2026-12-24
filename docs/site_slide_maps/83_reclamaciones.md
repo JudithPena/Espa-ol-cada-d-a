@@ -9,8 +9,8 @@
 ## Урок `reclamaciones/libro` — «Algo saldrá»
 
 - **Цель:** понять, зачем гость просит жалобную книгу до того, как открыл чемодан.
-- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** el libro de reclamaciones, hospedarse, la estancia, el ruego, ¿Tendría la bondad de…?.
-- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** el libro de reclamaciones, hospedarse, la estancia, el ruego, ¿Tendría la bondad de…?.
+- **Интерактив:** выбор 9, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: ¿Tendría la bondad de…? — Не будете ли вы добры…? | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el ruego — просьба, мольба…) | — |
 | 12 | I: ввод | Quiero ___.Дайте жалобную книгу. → el libro de reclamaciones | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (el libro de reclamaciones — жалобная книга…) | — |
-| 14 | I: ввод | Он остановился на одну ночь и оставил тут зонт, кота и брат… → hospedó | — |
-| 15 | I: ввод | За время пребывания в больнице он научился играть в покер и… → estancia | — |
-| 16 | C: выбор |  → ¿Tendría la bondad de…? | — |
-| 17 | C: выбор | Pidió el ___ y escribió que faltaba una coma en la primera … → libro de reclamaciones | — |
-| 18 | C: выбор | A pesar de los ___ de la familia, volvió a cantar. — Несмот… → ruegos | — |
-| 19 | C: выбор | ___ sacar su pie de mi sopa? — Не будете ли вы добры вынуть… → ¿Tendría la bondad de | — |
-| 20 | B: сборка | Quiero el libro de reclamaciones. | — |
-| 21 | B: сборка | Fue una estancia muy agradable. | — |
-| 22 | C~: выбор на слух | на слух «Se hospedó una noche y dejó aquí el par…» → Он остановился на одну ночь и оставил т… | — |
-| 23 | C~: выбор на слух | на слух «A pesar de los ruegos de la familia, vo…» → Несмотря на мольбы родных, он снова зап… | — |
-| 24 | I: ввод | ¿Tendría la ___ de cerrar la puerta? Hay corriente. → bondad | — |
-| 25 | I: ввод | Esperamos que su ___ entre nosotros sea agradable. (de «est… → estancia | — |
-| 26 | F: мастер фраз | Algo saldrá. | — |
+| 13 | I: ввод | ¿Cómo se dice «остановиться (в гостинице)»? → hospedarse | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (el libro de reclamaciones — жалобная книга…) | — |
+| 15 | I: ввод | Он остановился на одну ночь и оставил тут зонт, кота и брат… → hospedó | — |
+| 16 | I: ввод | За время пребывания в больнице он научился играть в покер и… → estancia | — |
+| 17 | C: выбор |  → ¿Tendría la bondad de…? | — |
+| 18 | I: ввод | ¿Cómo se dice «пребывание»? (con el o la) → la estancia | — |
+| 19 | C: выбор | Pidió el ___ y escribió que faltaba una coma en la primera … → libro de reclamaciones | — |
+| 20 | C: выбор | A pesar de los ___ de la familia, volvió a cantar. — Несмот… → ruegos | — |
+| 21 | C: выбор | ___ sacar su pie de mi sopa? — Не будете ли вы добры вынуть… → ¿Tendría la bondad de | — |
+| 22 | B: сборка | Quiero el libro de reclamaciones. | — |
+| 23 | B: сборка | Fue una estancia muy agradable. | — |
+| 24 | C~: выбор на слух | на слух «Se hospedó una noche y dejó aquí el par…» → Он остановился на одну ночь и оставил т… | — |
+| 25 | C~: выбор на слух | на слух «A pesar de los ruegos de la familia, vo…» → Несмотря на мольбы родных, он снова зап… | — |
+| 26 | I: ввод | ¿Tendría la ___ de cerrar la puerta? Hay corriente. → bondad | — |
+| 27 | I: ввод | Esperamos que su ___ entre nosotros sea agradable. (de «est… → estancia | — |
+| 28 | F: мастер фраз | Algo saldrá. | — |
 
-Сигнатура: `T(text+table+dialogue) C@libro_83×3 W×3 M W×2 M I M I×2 V C×3 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@libro_83×3 W×3 M W×2 M I×2 M I×2 V I C×3 B×2 C~×2 I×2 F`
 
 ## Урок `reclamaciones/haber_de` — «Hemos de avisarles»
 
@@ -76,8 +78,8 @@
 ## Урок `reclamaciones/vocab_pagina` — «¿De qué escribo ahora?»
 
 - **Цель:** сказать, что еда жирная, жара невыносимая, а терпение кончилось.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** decepcionante, grasiento, sofocante, ¡Esto es un atraco!, ordinario, desafortunado, desagradar, harto de.
-- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 42 шага, около 18 минут. **Новая лексика:** decepcionante, grasiento, sofocante, ¡Esto es un atraco!, ordinario, desafortunado, desagradar, harto de.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -108,22 +110,23 @@
 | 25 | C: выбор | Es tan ___ que se suena con la servilleta… del de al lado. … → ordinario | — |
 | 26 | I: ввод | День выдался неудачный: он выиграл в лотерею и потерял пидж… → desafortunado | — |
 | 27 | I: ввод | Estoy ___ esperar.Я сыт по горло ожиданием. → harto de | — |
-| 28 | I: ввод | До кофе ему не нравилось ничего, включая кофе. Le ___ todo … → desagradaba | — |
-| 29 | I: ввод | Ей надоело, что её будят колокола, и она вышла замуж за зво… → harta de | — |
-| 30 | C: выбор | Te cobran nueve euros por un vaso de agua. → ¡Esto es un atraco! | — |
-| 31 | C: выбор | La película tenía cinco estrellas, y te has dormido dos vec… → Es decepcionante. | — |
-| 32 | C: выбор | El vecino te despierta por quinta vez esta semana. → Estoy harto. | — |
-| 33 | I: ввод | Estoy (harto, ella) ___ de que me llamen a la hora de comer. → harta | — |
-| 34 | I: ввод | Me (desagradar) ___ los hoteles donde huele a sopa y no hay… → desagradan | — |
-| 35 | I~: диктант | на слух «El menú era tan grasiento que se le esc…» → grasiento | — |
-| 36 | I~: диктант | на слух «Tuvo un día desafortunado: le tocó la l…» → desafortunado | — |
-| 37 | B: сборка | Hace un calor sofocante. | — |
-| 38 | B: сборка | Estoy harto de esperar. | — |
-| 39 | C~: выбор на слух | на слух «El fantasma resultó decepcionante: pidi…» → Привидение разочаровало: извинилось и з… | — |
-| 40 | C~: выбор на слух | на слух «Tuvo un día desafortunado: le tocó la l…» → День выдался неудачный: он выиграл в ло… | — |
-| 41 | F: мастер фраз | El atraco lo hago yo. | — |
+| 28 | I: ввод | ¿Cómo se dice «не нравиться, быть неприятным»? → desagradar | — |
+| 29 | I: ввод | До кофе ему не нравилось ничего, включая кофе. Le ___ todo … → desagradaba | — |
+| 30 | I: ввод | Ей надоело, что её будят колокола, и она вышла замуж за зво… → harta de | — |
+| 31 | C: выбор | Te cobran nueve euros por un vaso de agua. → ¡Esto es un atraco! | — |
+| 32 | C: выбор | La película tenía cinco estrellas, y te has dormido dos vec… → Es decepcionante. | — |
+| 33 | C: выбор | El vecino te despierta por quinta vez esta semana. → Estoy harto. | — |
+| 34 | I: ввод | Estoy (harto, ella) ___ de que me llamen a la hora de comer. → harta | — |
+| 35 | I: ввод | Me (desagradar) ___ los hoteles donde huele a sopa y no hay… → desagradan | — |
+| 36 | I~: диктант | на слух «El menú era tan grasiento que se le esc…» → grasiento | — |
+| 37 | I~: диктант | на слух «Tuvo un día desafortunado: le tocó la l…» → desafortunado | — |
+| 38 | B: сборка | Hace un calor sofocante. | — |
+| 39 | B: сборка | Estoy harto de esperar. | — |
+| 40 | C~: выбор на слух | на слух «El fantasma resultó decepcionante: pidi…» → Привидение разочаровало: извинилось и з… | — |
+| 41 | C~: выбор на слух | на слух «Tuvo un día desafortunado: le tocó la l…» → День выдался неудачный: он выиграл в ло… | — |
+| 42 | F: мастер фраз | El atraco lo hago yo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@pagina_83×2 W×2 M W×2 M I M I×3 C W×2 M I W×2 M I~ M C I×4 C×3 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@pagina_83×2 W×2 M W×2 M I M I×3 C W×2 M I W×2 M I~ M C I×5 C×3 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `reclamaciones/deber_de` — «Debe de ser el metro»
 
@@ -183,8 +186,8 @@
 ## Урок `reclamaciones/vocab_bata` — «Una es rosa»
 
 - **Цель:** рассказать, как ведут себя гости в халате и в тапочках.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el albornoz, las chancletas, las pantuflas, tomar el fresco, la manía, la travesura, la chuchería, mimar.
-- **Интерактив:** выбор 10, ввод 13, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el albornoz, las chancletas, las pantuflas, tomar el fresco, la manía, la travesura, la chuchería, mimar.
+- **Интерактив:** выбор 10, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -198,39 +201,41 @@
 | 8 | W | новое слово: tomar el fresco — дышать свежим воздухом | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (las pantuflas — тёплые домашние тапочки…) | — |
 | 10 | I: ввод | ¿Cómo se dice «шлёпанцы»? (con el o la) → las chancletas | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el albornoz — махровый халат…) | — |
-| 12 | C: выбор | Subió al Teide en ___ y bajó en helicóptero. — На Тейде он … → chancletas | — |
-| 13 | C: выбор | Las vecinas sacan las sillas para ___ y el pueblo para toma… → tomar el fresco | — |
-| 14 | I: ввод | Он спустился на совещание в махровом халате, и никто не реш… → albornoz | — |
-| 15 | I: ввод | У дедушки есть парадные тапочки — на приход врача. El abuel… → pantuflas | — |
-| 16 | W | новое слово: la manía — пунктик, причуда | — |
-| 17 | W | новое слово: la travesura — шалость | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la manía — пунктик, причуда…) | — |
-| 19 | I: ввод | ¿Cómo se dice «тёплые домашние тапочки»? (con el o la) → las pantuflas | — |
-| 20 | W | новое слово: la chuchería — конфетка, мелкая сладость; безделушка | — |
-| 21 | W | новое слово: mimar — баловать | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la chuchería — конфетка, мелкая сладост……) | — |
-| 23 | I~: диктант | на слух «la travesura» → la travesura | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la manía — пунктик, причуда…) | — |
-| 25 | I: ввод | У неё пунктик — считать ступеньки, и в лифтах она страдает.… → manía | — |
-| 26 | I: ввод | В семьдесят лет она впервые нашалила: оставила телефон дома… → travesura | — |
-| 27 | I: ввод | ¿Cómo se dice «конфетка, мелкая сладость; безделушка»? (con… → la chuchería | — |
-| 28 | I: ввод | Она так балует цветок, что ему уже и дневной свет не хорош.… → Mima | — |
-| 29 | C: выбор | Guardaba las ___ en la caja fuerte y las joyas en la cocina… → chucherías | — |
-| 30 | C: выбор | Sales de la ducha y te lo pones. → El albornoz | — |
-| 31 | C: выбор | Limpia tres veces el mismo vaso antes de beber. → Es una manía. | — |
-| 32 | C: выбор | Los niños han puesto sal en el azúcar. → Es una travesura. | — |
-| 33 | I: ввод | No me des más tarta, que me estás (mimar) ___ demasiado. → mimando | — |
-| 34 | I: ввод | De noche, los vecinos sacan las sillas a la calle para toma… → fresco | — |
-| 35 | I~: диктант | на слух «Tiene la manía de contar los escalones,…» → manía | — |
-| 36 | I~: диктант | на слух «A los setenta años hizo su primera trav…» → travesura | — |
-| 37 | B: сборка | El albornoz está en el baño. | — |
-| 38 | B: сборка | Salimos a tomar el fresco. | — |
-| 39 | C~: выбор на слух | на слух «Subió al Teide en chancletas y bajó en …» → На Тейде он поднялся в шлёпанцах, а спу… | — |
-| 40 | C~: выбор на слух | на слух «Tiene la manía de contar los escalones,…» → У неё пунктик — считать ступеньки, и в … | — |
-| 41 | F: мастер фраз | Los estoy comprando. | — |
+| 11 | I: ввод | ¿Cómo se dice «махровый халат»? (con el o la) → el albornoz | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el albornoz — махровый халат…) | — |
+| 13 | C: выбор | Subió al Teide en ___ y bajó en helicóptero. — На Тейде он … → chancletas | — |
+| 14 | C: выбор | Las vecinas sacan las sillas para ___ y el pueblo para toma… → tomar el fresco | — |
+| 15 | I: ввод | Он спустился на совещание в махровом халате, и никто не реш… → albornoz | — |
+| 16 | I: ввод | У дедушки есть парадные тапочки — на приход врача. El abuel… → pantuflas | — |
+| 17 | W | новое слово: la manía — пунктик, причуда | — |
+| 18 | W | новое слово: la travesura — шалость | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la manía — пунктик, причуда…) | — |
+| 20 | I: ввод | ¿Cómo se dice «тёплые домашние тапочки»? (con el o la) → las pantuflas | — |
+| 21 | W | новое слово: la chuchería — конфетка, мелкая сладость; безделушка | — |
+| 22 | W | новое слово: mimar — баловать | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la chuchería — конфетка, мелкая сладост……) | — |
+| 24 | I~: диктант | на слух «la travesura» → la travesura | — |
+| 25 | I: ввод | ¿Cómo se dice «пунктик, причуда»? (con el o la) → la manía | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la manía — пунктик, причуда…) | — |
+| 27 | I: ввод | У неё пунктик — считать ступеньки, и в лифтах она страдает.… → manía | — |
+| 28 | I: ввод | В семьдесят лет она впервые нашалила: оставила телефон дома… → travesura | — |
+| 29 | I: ввод | ¿Cómo se dice «конфетка, мелкая сладость; безделушка»? (con… → la chuchería | — |
+| 30 | I: ввод | Она так балует цветок, что ему уже и дневной свет не хорош.… → Mima | — |
+| 31 | C: выбор | Guardaba las ___ en la caja fuerte y las joyas en la cocina… → chucherías | — |
+| 32 | C: выбор | Sales de la ducha y te lo pones. → El albornoz | — |
+| 33 | C: выбор | Limpia tres veces el mismo vaso antes de beber. → Es una manía. | — |
+| 34 | C: выбор | Los niños han puesto sal en el azúcar. → Es una travesura. | — |
+| 35 | I: ввод | No me des más tarta, que me estás (mimar) ___ demasiado. → mimando | — |
+| 36 | I: ввод | De noche, los vecinos sacan las sillas a la calle para toma… → fresco | — |
+| 37 | I~: диктант | на слух «Tiene la manía de contar los escalones,…» → manía | — |
+| 38 | I~: диктант | на слух «A los setenta años hizo su primera trav…» → travesura | — |
+| 39 | B: сборка | El albornoz está en el baño. | — |
+| 40 | B: сборка | Salimos a tomar el fresco. | — |
+| 41 | C~: выбор на слух | на слух «Subió al Teide en chancletas y bajó en …» → На Тейде он поднялся в шлёпанцах, а спу… | — |
+| 42 | C~: выбор на слух | на слух «Tiene la manía de contar los escalones,…» → У неё пунктик — считать ступеньки, и в … | — |
+| 43 | F: мастер фраз | Los estoy comprando. | — |
 
-Сигнатура: `T(text+table+dialogue) C@bata_83×2 W×2 M W×2 M I M C×2 I×2 W×2 M I W×2 M I~ M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@bata_83×2 W×2 M W×2 M I×2 M C×2 I×2 W×2 M I W×2 M I~ I M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `reclamaciones/escucha_uno` — «На слух · Книга и халат»
 
@@ -258,8 +263,8 @@
 ## Урок `reclamaciones/vocab_futbol` — «Cuatro a dos»
 
 - **Цель:** обсудить дворовый матч и понять, кем был дон Антонио.
-- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** el árbitro, la portería, la cancha, ganar por cuatro a dos, gesticular, escupir, la colilla, consentir.
-- **Интерактив:** выбор 7, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el árbitro, la portería, la cancha, ganar por cuatro a dos, gesticular, escupir, la colilla, consentir.
+- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -273,44 +278,46 @@
 | 8 | W | новое слово: ganar por cuatro a dos — выиграть со счётом 4:2 | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la cancha — площадка, корт…) | — |
 | 10 | I~: диктант | на слух «la portería» → la portería | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el árbitro — судья (в спорте)…) | — |
-| 12 | I: ввод | Судья попросил липового чаю и карточку для дедушки в первом… → árbitro | — |
-| 13 | I: ввод | Он так хорошо защищал ворота, что команда забыла забить. De… → portería | — |
-| 14 | I: ввод | На площадке было два кольца и корова — хозяйка поля. La ___… → cancha | — |
-| 15 | C: выбор | ___ y lo celebraron por seis. — Они выиграли 4:2, а праздно… → Ganaron por cuatro a dos | — |
-| 16 | W | новое слово: gesticular — жестикулировать | — |
-| 17 | W | новое слово: escupir — плевать, выплюнуть | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (gesticular — жестикулировать…) | — |
-| 19 | I: ввод | Jugamos en ___ del colegio.Мы играем на школьной площадке. → la cancha | — |
-| 20 | W | новое слово: la colilla — окурок | — |
-| 21 | W | новое слово: consentir — позволять, допускать | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la colilla — окурок…) | — |
-| 23 | I: ввод | Prohibido ___.Плевать запрещено. → escupir | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (gesticular — жестикулировать…) | — |
-| 25 | I: ввод | Он так жестикулировал, говоря по телефону, что остановились… → Gesticulaba | — |
-| 26 | I: ввод | Он попробовал вино, очень элегантно его выплюнул и купил ше… → escupió | — |
-| 27 | I~: диктант | на слух «la colilla» → la colilla | — |
-| 28 | I: ввод | Он пошёл по окуркам через лес и нашёл лесника, который с по… → colillas | — |
-| 29 | I: ввод | Она никому не позволяла садиться на свой стул, даже себе са… → consentía | — |
-| 30 | C: выбор | «¡Eso no ha sido mano, ha sido la cabeza!» → Un jugador al árbitro. | — |
-| 31 | C: выбор | «No consiento que se tiren colillas en mi jardín». → Una vecina enfadada. | — |
-| 32 | I: ввод | No consiento que (fumar, ustedes) ___ delante de los niños. → fumen | — |
-| 33 | I: ввод | ¡Gol! El balón ha entrado en la ___. → portería | — |
-| 34 | I~: диктант | на слух «Defendió tan bien la portería que el eq…» → portería | — |
-| 35 | I~: диктант | на слух «Gesticulaba tanto por teléfono que para…» → Gesticulaba | — |
-| 36 | B: сборка | El balón entró en la portería. | — |
-| 37 | B: сборка | Ganamos por cuatro a dos. | — |
-| 38 | C~: выбор на слух | на слух «El árbitro pidió una tila y tarjeta par…» → Судья попросил липового чаю и карточку … | — |
-| 39 | C~: выбор на слух | на слух «Gesticulaba tanto por teléfono que para…» → Он так жестикулировал, говоря по телефо… | — |
-| 40 | F: мастер фраз | No estoy acostumbrado. | — |
+| 11 | I: ввод | ¿Cómo se dice «судья (в спорте)»? (con el o la) → el árbitro | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el árbitro — судья (в спорте)…) | — |
+| 13 | I: ввод | Судья попросил липового чаю и карточку для дедушки в первом… → árbitro | — |
+| 14 | I: ввод | Он так хорошо защищал ворота, что команда забыла забить. De… → portería | — |
+| 15 | I: ввод | На площадке было два кольца и корова — хозяйка поля. La ___… → cancha | — |
+| 16 | C: выбор | ___ y lo celebraron por seis. — Они выиграли 4:2, а праздно… → Ganaron por cuatro a dos | — |
+| 17 | W | новое слово: gesticular — жестикулировать | — |
+| 18 | W | новое слово: escupir — плевать, выплюнуть | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (gesticular — жестикулировать…) | — |
+| 20 | I: ввод | Jugamos en ___ del colegio.Мы играем на школьной площадке. → la cancha | — |
+| 21 | W | новое слово: la colilla — окурок | — |
+| 22 | W | новое слово: consentir — позволять, допускать | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la colilla — окурок…) | — |
+| 24 | I: ввод | Prohibido ___.Плевать запрещено. → escupir | — |
+| 25 | I: ввод | ¿Cómo se dice «жестикулировать»? → gesticular | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (gesticular — жестикулировать…) | — |
+| 27 | I: ввод | Он так жестикулировал, говоря по телефону, что остановились… → Gesticulaba | — |
+| 28 | I: ввод | Он попробовал вино, очень элегантно его выплюнул и купил ше… → escupió | — |
+| 29 | I~: диктант | на слух «la colilla» → la colilla | — |
+| 30 | I: ввод | Он пошёл по окуркам через лес и нашёл лесника, который с по… → colillas | — |
+| 31 | I: ввод | Она никому не позволяла садиться на свой стул, даже себе са… → consentía | — |
+| 32 | C: выбор | «¡Eso no ha sido mano, ha sido la cabeza!» → Un jugador al árbitro. | — |
+| 33 | C: выбор | «No consiento que se tiren colillas en mi jardín». → Una vecina enfadada. | — |
+| 34 | I: ввод | No consiento que (fumar, ustedes) ___ delante de los niños. → fumen | — |
+| 35 | I: ввод | ¡Gol! El balón ha entrado en la ___. → portería | — |
+| 36 | I~: диктант | на слух «Defendió tan bien la portería que el eq…» → portería | — |
+| 37 | I~: диктант | на слух «Gesticulaba tanto por teléfono que para…» → Gesticulaba | — |
+| 38 | B: сборка | El balón entró en la portería. | — |
+| 39 | B: сборка | Ganamos por cuatro a dos. | — |
+| 40 | C~: выбор на слух | на слух «El árbitro pidió una tila y tarjeta par…» → Судья попросил липового чаю и карточку … | — |
+| 41 | C~: выбор на слух | на слух «Gesticulaba tanto por teléfono que para…» → Он так жестикулировал, говоря по телефо… | — |
+| 42 | F: мастер фраз | No estoy acostumbrado. | — |
 
-Сигнатура: `T(text+table+dialogue) C@futbol_83×2 W×2 M W×2 M I~ M I×3 C W×2 M I W×2 M I M I×2 I~ I×2 C×2 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@futbol_83×2 W×2 M W×2 M I~ I M I×3 C W×2 M I W×2 M I×2 M I×2 I~ I×2 C×2 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `reclamaciones/paginas` — «Las seis mejores páginas»
 
 - **Цель:** прочитать жалобы дона Антонио и ответы отеля.
-- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** desesperar, eres el colmo, suavizar, satisfacer.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** desesperar, eres el colmo, suavizar, satisfacer.
+- **Интерактив:** выбор 10, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -333,22 +340,23 @@
 | 17 | I: ввод | Его спокойствие выводило из себя даже черепах. Su calma ___… → desesperaba | — |
 | 18 | I: ввод | Он смягчил письмо: вместо «никогда» написал «может быть, в … → Suavizó | — |
 | 19 | I: ввод | Queremos ___ a los clientes.Мы хотим, чтобы клиенты были до… → satisfacer | — |
-| 20 | I: ввод | Ответ никого не удовлетворил, значит, это была, видимо, пра… → satisfizo | — |
-| 21 | C: выбор | ___: llegas tarde y encima traes un reloj de regalo. — Ты н… → Eres el colmo | — |
-| 22 | C~: выбор на слух | на слух «Su calma desesperaba hasta a las tortug…» → Его спокойствие выводило из себя даже ч… | — |
-| 23 | C~: выбор на слух | на слух «Suavizó la carta: donde ponía «jamás» p…» → Он смягчил письмо: вместо «никогда» нап… | — |
-| 24 | B: сборка | ¡Eres el colmo! | — |
-| 25 | B: сборка | Hay que suavizar el tono. | — |
-| 26 | O: письмо по признакам | Escribe tu página, como la última de don Antonio: quéjate m…; образец: Han de saber ustedes que el postre de a… | — |
-| 27 | F: мастер фраз | Es usted el colmo. | — |
+| 20 | I: ввод | ¿Cómo se dice «смягчать»? → suavizar | — |
+| 21 | I: ввод | Ответ никого не удовлетворил, значит, это была, видимо, пра… → satisfizo | — |
+| 22 | C: выбор | ___: llegas tarde y encima traes un reloj de regalo. — Ты н… → Eres el colmo | — |
+| 23 | C~: выбор на слух | на слух «Su calma desesperaba hasta a las tortug…» → Его спокойствие выводило из себя даже ч… | — |
+| 24 | C~: выбор на слух | на слух «Suavizó la carta: donde ponía «jamás» p…» → Он смягчил письмо: вместо «никогда» нап… | — |
+| 25 | B: сборка | ¡Eres el colmo! | — |
+| 26 | B: сборка | Hay que suavizar el tono. | — |
+| 27 | O: письмо по признакам | Escribe tu página, como la última de don Antonio: quéjate m…; образец: Han de saber ustedes que el postre de a… | — |
+| 28 | F: мастер фраз | Es usted el colmo. | — |
 
-Сигнатура: `T(text+table+reading) C@paginas_83×5 C×2 W×2 M W×2 M I M I×4 C C~×2 B×2 O F`
+Сигнатура: `T(text+table+reading) C@paginas_83×5 C×2 W×2 M W×2 M I M I×5 C C~×2 B×2 O F`
 
 ## Урок `reclamaciones/vocab_pelo` — «Me quedan once pelos»
 
 - **Цель:** объяснить парикмахеру, чего ты хочешь, и понять, что он уже решил.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** inclinar, recortar, enjabonar, la raya al lado, las patillas en punta, el tinte, el fijador, la permanente.
-- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** inclinar, recortar, enjabonar, la raya al lado, las patillas en punta, el tinte, el fijador, la permanente.
+- **Интерактив:** выбор 9, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -362,46 +370,48 @@
 | 8 | W | новое слово: la raya al lado — пробор сбоку | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (enjabonar — намыливать…) | — |
 | 10 | I: ввод | ¿Cómo se dice «подровнять, подрезать»? → recortar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (inclinar — наклонять…) | — |
-| 12 | I: ввод | Он чуть наклонил картину, и весь дом показался кривым. ___ … → Inclinó | — |
-| 13 | I: ввод | Она попросила его сократить речь, и осталось только «Добрый… → recortara | — |
-| 14 | I: ввод | Он намылил собаку, а собака намылила его. ___ al perro, y e… → Enjabonó | — |
-| 15 | C: выбор | Se cambió la ___ contrario, y el perro le ladró. — Он смени… → raya al lado | — |
-| 16 | W | новое слово: las patillas en punta — косые виски | — |
-| 17 | W | новое слово: el tinte — краска для волос; химчистка | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (las patillas en punta — косые виски…) | — |
-| 19 | I~: диктант | на слух «enjabonar» → enjabonar | — |
-| 20 | W | новое слово: el fijador — лак, гель для укладки | — |
-| 21 | W | новое слово: la permanente — химическая завивка | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el fijador — лак, гель для укладки…) | — |
-| 23 | I: ввод | ¿Cómo se dice «краска для волос; химчистка»? (con el o la) → el tinte | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (las patillas en punta — косые виски…) | — |
-| 25 | C: выбор | Con las ___ parecía cantante, hasta que cantó. — С косыми в… → patillas en punta | — |
-| 26 | I: ввод | С этой краской её не узнало даже собственное зеркало. Con a… → tinte | — |
-| 27 | I: ввод | ¿Cómo se dice «лак, гель для укладки»? (con el o la) → el fijador | — |
-| 28 | I: ввод | Он брал столько лака, что ветер его огибал. Usaba tanto ___… → fijador | — |
-| 29 | I: ввод | Завивка продержалась у неё дольше, чем первый муж. La ___ l… → permanente | — |
-| 30 | C: выбор | Quieres el pelo un poco más corto, solo un poco. → Recórtemelo un pelín. | — |
-| 31 | C: выбор | Quieres rizos que duren tres meses. → Hágame la permanente. | — |
-| 32 | C: выбор | Quieres dejar de ser rubia. → Póngame tinte. | — |
-| 33 | I: ввод | La peluquera me pidió que (inclinar) ___ la cabeza y ya no … → inclinara | — |
-| 34 | I: ввод | ¿La raya, en medio o al ___? → lado | — |
-| 35 | I~: диктант | на слух «Inclinó un poco el cuadro, y toda la ca…» → Inclinó | — |
-| 36 | I~: диктант | на слух «Le pidió que recortara el discurso, y s…» → recortara | — |
-| 37 | I~: диктант | на слух «Enjabonó al perro, y el perro lo enjabo…» → Enjabonó | — |
-| 38 | B: сборка | Llevo la raya al lado. | — |
-| 39 | B: сборка | Mi abuela se hizo la permanente. | — |
-| 40 | C~: выбор на слух | на слух «Le pidió que recortara el discurso, y s…» → Она попросила его сократить речь, и ост… | — |
-| 41 | C~: выбор на слух | на слух «Con aquel tinte no la reconoció ni su e…» → С этой краской её не узнало даже собств… | — |
-| 42 | F: мастер фраз | Ninguno. | — |
+| 11 | I: ввод | ¿Cómo se dice «наклонять»? → inclinar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (inclinar — наклонять…) | — |
+| 13 | I: ввод | Он чуть наклонил картину, и весь дом показался кривым. ___ … → Inclinó | — |
+| 14 | I: ввод | Она попросила его сократить речь, и осталось только «Добрый… → recortara | — |
+| 15 | I: ввод | Он намылил собаку, а собака намылила его. ___ al perro, y e… → Enjabonó | — |
+| 16 | C: выбор | Se cambió la ___ contrario, y el perro le ladró. — Он смени… → raya al lado | — |
+| 17 | W | новое слово: las patillas en punta — косые виски | — |
+| 18 | W | новое слово: el tinte — краска для волос; химчистка | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (las patillas en punta — косые виски…) | — |
+| 20 | I~: диктант | на слух «enjabonar» → enjabonar | — |
+| 21 | I: ввод | ¿Cómo se dice «пробор сбоку»? (con el o la) → la raya al lado | — |
+| 22 | W | новое слово: el fijador — лак, гель для укладки | — |
+| 23 | W | новое слово: la permanente — химическая завивка | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el fijador — лак, гель для укладки…) | — |
+| 25 | I: ввод | ¿Cómo se dice «краска для волос; химчистка»? (con el o la) → el tinte | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (las patillas en punta — косые виски…) | — |
+| 27 | C: выбор | Con las ___ parecía cantante, hasta que cantó. — С косыми в… → patillas en punta | — |
+| 28 | I: ввод | С этой краской её не узнало даже собственное зеркало. Con a… → tinte | — |
+| 29 | I: ввод | ¿Cómo se dice «лак, гель для укладки»? (con el o la) → el fijador | — |
+| 30 | I: ввод | Он брал столько лака, что ветер его огибал. Usaba tanto ___… → fijador | — |
+| 31 | I: ввод | Завивка продержалась у неё дольше, чем первый муж. La ___ l… → permanente | — |
+| 32 | C: выбор | Quieres el pelo un poco más corto, solo un poco. → Recórtemelo un pelín. | — |
+| 33 | C: выбор | Quieres rizos que duren tres meses. → Hágame la permanente. | — |
+| 34 | C: выбор | Quieres dejar de ser rubia. → Póngame tinte. | — |
+| 35 | I: ввод | La peluquera me pidió que (inclinar) ___ la cabeza y ya no … → inclinara | — |
+| 36 | I: ввод | ¿La raya, en medio o al ___? → lado | — |
+| 37 | I~: диктант | на слух «Inclinó un poco el cuadro, y toda la ca…» → Inclinó | — |
+| 38 | I~: диктант | на слух «Le pidió que recortara el discurso, y s…» → recortara | — |
+| 39 | I~: диктант | на слух «Enjabonó al perro, y el perro lo enjabo…» → Enjabonó | — |
+| 40 | B: сборка | Llevo la raya al lado. | — |
+| 41 | B: сборка | Mi abuela se hizo la permanente. | — |
+| 42 | C~: выбор на слух | на слух «Le pidió que recortara el discurso, y s…» → Она попросила его сократить речь, и ост… | — |
+| 43 | C~: выбор на слух | на слух «Con aquel tinte no la reconoció ni su e…» → С этой краской её не узнало даже собств… | — |
+| 44 | F: мастер фраз | Ninguno. | — |
 
-Сигнатура: `T(text+table+dialogue) C@pelo_83×2 W×2 M W×2 M I M I×3 C W×2 M I~ W×2 M I M C I×4 C×3 I×2 I~×3 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@pelo_83×2 W×2 M W×2 M I×2 M I×3 C W×2 M I~ I W×2 M I M C I×4 C×3 I×2 I~×3 B×2 C~×2 F`
 
 ## Урок `reclamaciones/vocab_belleza` — «Detrás de la cortina»
 
 - **Цель:** понять, что предлагает салон, где есть всё и немного больше.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** el cosmetólogo, la pedicura, el esmalte para las uñas, los polvos, perfumar, el tarot, la cuchilla, el rasurador eléctrico.
-- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el cosmetólogo, la pedicura, el esmalte para las uñas, los polvos, perfumar, el tarot, la cuchilla, el rasurador eléctrico.
+- **Интерактив:** выбор 9, ввод 15, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -415,39 +425,41 @@
 | 8 | W | новое слово: los polvos — пудра | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el esmalte para las uñas — лак для ногтей…) | — |
 | 10 | I~: диктант | на слух «el cosmetólogo» → el cosmetólogo | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el cosmetólogo — косметолог…) | — |
-| 12 | I: ввод | Косметолог убрал ей десять лет, а она потребовала их назад.… → cosmetólogo | — |
-| 13 | I: ввод | Она сделала педикюр в январе: к лету надо готовиться. Se hi… → pedicura | — |
-| 14 | I: ввод | На ней было столько пудры, что, чихнув, она исчезла. Llevab… → polvos | — |
-| 15 | C: выбор | Arregló el coche con ___, y ahora hacen juego. — Она подкра… → esmalte para las uñas | — |
-| 16 | W | новое слово: perfumar — надушить | — |
-| 17 | W | новое слово: el tarot — таро | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (perfumar — надушить…) | — |
-| 19 | I: ввод | ¿Cómo se dice «пудра»? (con el o la) → los polvos | — |
-| 20 | W | новое слово: la cuchilla — лезвие, бритвенный станок | — |
-| 21 | W | новое слово: el rasurador eléctrico — электробритва | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la cuchilla — лезвие, бритвенный станок…) | — |
-| 23 | I: ввод | ¿Cómo se dice «надушить»? → perfumar | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (perfumar — надушить…) | — |
-| 25 | I: ввод | Она надушила письмо, и почтальон влюбился. ___ la carta, y … → Perfumó | — |
-| 26 | I: ввод | Таро предсказало ему долгий путь, и он опоздал на автобус. … → tarot | — |
-| 27 | B: сборка | el rasurador eléctrico | — |
-| 28 | I: ввод | Он зашёл купить бритву, а вышел с бородой и гитарой. Entró … → cuchilla | — |
-| 29 | C: выбор | El ___ hacía tanto ruido que la barba se rendía sola. — Эле… → rasurador eléctrico | — |
-| 30 | C: выбор | Se va a la playa y mira sus pies con pena. → Una pedicura | — |
-| 31 | C: выбор | Quiere las manos rojas, pero elegantes. → Un esmalte para las uñas | — |
-| 32 | C: выбор | Le brilla la nariz en todas las fotos. → Unos polvos | — |
-| 33 | I: ввод | Se afeita con ___, no con máquina: es de los que leen el pe… → cuchilla | — |
-| 34 | I: ввод | Hay ___ en el piano: no lo ha limpiado nadie desde Navidad. → polvo | — |
-| 35 | I~: диктант | на слух «El cosmetólogo le quitó diez años, y el…» → cosmetólogo | — |
-| 36 | I~: диктант | на слух «Llevaba tantos polvos que, al estornuda…» → polvos | — |
-| 37 | B: сборка | Me hice la pedicura. | — |
-| 38 | B: сборка | No creo en el tarot. | — |
-| 39 | C~: выбор на слух | на слух «El cosmetólogo le quitó diez años, y el…» → Косметолог убрал ей десять лет, а она п… | — |
-| 40 | C~: выбор на слух | на слух «El tarot le anunció un viaje largo, y p…» → Таро предсказало ему долгий путь, и он … | — |
-| 41 | F: мастер фраз | Hay tinte. | — |
+| 11 | I: ввод | ¿Cómo se dice «педикюр»? (con el o la) → la pedicura | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el cosmetólogo — косметолог…) | — |
+| 13 | I: ввод | Косметолог убрал ей десять лет, а она потребовала их назад.… → cosmetólogo | — |
+| 14 | I: ввод | Она сделала педикюр в январе: к лету надо готовиться. Se hi… → pedicura | — |
+| 15 | I: ввод | На ней было столько пудры, что, чихнув, она исчезла. Llevab… → polvos | — |
+| 16 | C: выбор | Arregló el coche con ___, y ahora hacen juego. — Она подкра… → esmalte para las uñas | — |
+| 17 | W | новое слово: perfumar — надушить | — |
+| 18 | W | новое слово: el tarot — таро | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (perfumar — надушить…) | — |
+| 20 | I: ввод | ¿Cómo se dice «пудра»? (con el o la) → los polvos | — |
+| 21 | W | новое слово: la cuchilla — лезвие, бритвенный станок | — |
+| 22 | W | новое слово: el rasurador eléctrico — электробритва | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la cuchilla — лезвие, бритвенный станок…) | — |
+| 24 | I: ввод | ¿Cómo se dice «надушить»? → perfumar | — |
+| 25 | I: ввод | ¿Cómo se dice «таро»? (con el o la) → el tarot | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (perfumar — надушить…) | — |
+| 27 | I: ввод | Она надушила письмо, и почтальон влюбился. ___ la carta, y … → Perfumó | — |
+| 28 | I: ввод | Таро предсказало ему долгий путь, и он опоздал на автобус. … → tarot | — |
+| 29 | B: сборка | el rasurador eléctrico | — |
+| 30 | I: ввод | Он зашёл купить бритву, а вышел с бородой и гитарой. Entró … → cuchilla | — |
+| 31 | C: выбор | El ___ hacía tanto ruido que la barba se rendía sola. — Эле… → rasurador eléctrico | — |
+| 32 | C: выбор | Se va a la playa y mira sus pies con pena. → Una pedicura | — |
+| 33 | C: выбор | Quiere las manos rojas, pero elegantes. → Un esmalte para las uñas | — |
+| 34 | C: выбор | Le brilla la nariz en todas las fotos. → Unos polvos | — |
+| 35 | I: ввод | Se afeita con ___, no con máquina: es de los que leen el pe… → cuchilla | — |
+| 36 | I: ввод | Hay ___ en el piano: no lo ha limpiado nadie desde Navidad. → polvo | — |
+| 37 | I~: диктант | на слух «El cosmetólogo le quitó diez años, y el…» → cosmetólogo | — |
+| 38 | I~: диктант | на слух «Llevaba tantos polvos que, al estornuda…» → polvos | — |
+| 39 | B: сборка | Me hice la pedicura. | — |
+| 40 | B: сборка | No creo en el tarot. | — |
+| 41 | C~: выбор на слух | на слух «El cosmetólogo le quitó diez años, y el…» → Косметолог убрал ей десять лет, а она п… | — |
+| 42 | C~: выбор на слух | на слух «El tarot le anunció un viaje largo, y p…» → Таро предсказало ему долгий путь, и он … | — |
+| 43 | F: мастер фраз | Hay tinte. | — |
 
-Сигнатура: `T(text+table+dialogue) C@belleza_83×2 W×2 M W×2 M I~ M I×3 C W×2 M I W×2 M I M I×2 B I C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@belleza_83×2 W×2 M W×2 M I~ I M I×3 C W×2 M I W×2 M I×2 M I×2 B I C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `reclamaciones/repaso_dos` — «Вспоминаем · народ · ни души»
 
@@ -509,8 +521,8 @@
 ## Урок `reclamaciones/resena` — «Una respuesta a la una y cuarto»
 
 - **Цель:** увидеть, как один ответ испортил то, что не испортил отель.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la reseña, la plataforma, la valoración, tomarse la molestia de.
-- **Интерактив:** выбор 8, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la reseña, la plataforma, la valoración, tomarse la molestia de.
+- **Интерактив:** выбор 8, ввод 9, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -527,21 +539,23 @@
 | 11 | W | новое слово: tomarse la molestia de — потрудиться, не полениться | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (la valoración — оценка…) | — |
 | 13 | I~: диктант | на слух «la plataforma» → la plataforma | — |
-| 14 | M: пары | Relaciona las parejas: 4 пар (la reseña — отзыв, рецензия…) | — |
-| 15 | I: ввод | Он написал такую хорошую рецензию, что пошёл покупать книгу… → reseña | — |
-| 16 | I: ввод | Сервис просил фото с улыбкой, и он отправил фото собаки. En… → plataforma | — |
-| 17 | I: ввод | ¿Cómo se dice «оценка»? (con el o la) → la valoración | — |
-| 18 | I: ввод | Он поставил солнцу одну звезду — за то, что заслоняет остал… → valoración | — |
-| 19 | C: выбор | Se ___ aprender chino para leer el menú, y el menú tenía fo… → tomó la molestia de | — |
-| 20 | C~: выбор на слух | на слух «Dejó una valoración de una estrella al …» → Он поставил солнцу одну звезду — за то,… | — |
-| 21 | C~: выбор на слух | на слух «Se tomó la molestia de aprender chino p…» → Он не поленился выучить китайский, чтоб… | — |
-| 22 | B: сборка | Leí una reseña del libro. | — |
-| 23 | B: сборка | El hotel tiene buenas valoraciones. | — |
-| 24 | I: ввод | «El agua no estaba fría, estaba fresca». → «Tiene ___: dos … → razón | — |
-| 25 | I: ввод | «No es culpa mía». → «Lo ___ de verdad». (pedir perdón, yo) → lamento | — |
-| 26 | F: мастер фраз | El agua se cansa. | — |
+| 14 | I: ввод | ¿Cómo se dice «отзыв, рецензия»? (con el o la) → la reseña | — |
+| 15 | M: пары | Relaciona las parejas: 4 пар (la reseña — отзыв, рецензия…) | — |
+| 16 | I: ввод | Он написал такую хорошую рецензию, что пошёл покупать книгу… → reseña | — |
+| 17 | I: ввод | Сервис просил фото с улыбкой, и он отправил фото собаки. En… → plataforma | — |
+| 18 | I: ввод | ¿Cómo se dice «оценка»? (con el o la) → la valoración | — |
+| 19 | I: ввод | ¿Cómo se dice «потрудиться, не полениться»? → tomarse la molestia de | — |
+| 20 | I: ввод | Он поставил солнцу одну звезду — за то, что заслоняет остал… → valoración | — |
+| 21 | C: выбор | Se ___ aprender chino para leer el menú, y el menú tenía fo… → tomó la molestia de | — |
+| 22 | C~: выбор на слух | на слух «Dejó una valoración de una estrella al …» → Он поставил солнцу одну звезду — за то,… | — |
+| 23 | C~: выбор на слух | на слух «Se tomó la molestia de aprender chino p…» → Он не поленился выучить китайский, чтоб… | — |
+| 24 | B: сборка | Leí una reseña del libro. | — |
+| 25 | B: сборка | El hotel tiene buenas valoraciones. | — |
+| 26 | I: ввод | «El agua no estaba fría, estaba fresca». → «Tiene ___: dos … → razón | — |
+| 27 | I: ввод | «No es culpa mía». → «Lo ___ de verdad». (pedir perdón, yo) → lamento | — |
+| 28 | F: мастер фраз | El agua se cansa. | — |
 
-Сигнатура: `T(text+table+reading) C@resena_83×5 W×2 M W×2 M I~ M I×4 C C~×2 B×2 I×2 F`
+Сигнатура: `T(text+table+reading) C@resena_83×5 W×2 M W×2 M I~ I M I×5 C C~×2 B×2 I×2 F`
 
 ## Урок `reclamaciones/trato` — «No sale ningún autobús»
 

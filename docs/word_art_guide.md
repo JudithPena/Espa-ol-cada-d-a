@@ -10,6 +10,15 @@
 
 Лист из ChatGPT — сетка 3×3. Режем его по сетке слева направо, сверху вниз, затем вписываем слова в `ART_SLUGS`.
 
+## Заглушки B1–B2
+
+В задании «Напишите по-испански» рядом с переводом стоит картинка слова. У слов B1–B2 картинок пока нет, поэтому там
+серый квадрат: `content/art/zaglushki/<уровень>_<тема>_<слово>.webp`. Список с переводами — `content/art/zaglushki/README.md`,
+соответствие слов и файлов — `content/art/zaglushki.json`. Готовую картинку (webp 360×360) кладём на место заглушки
+с тем же именем: она появится и в задании, и на карточке слова (до этого на карточке — значок). Лист можно нарезать сразу
+в папку: `python tools/art/slice_words.py лист.png 3x3 zaglushki/b1_43_el_yerno …`. После замены или новых уроков —
+`node tools/art/zaglushki.cjs --write`: обновит список и заведёт недостающие.
+
 ## Общий стиль (в начало промпта)
 
 > Flat vector illustration, warm pastel colours, soft rounded shapes, simple friendly faces, same style for every

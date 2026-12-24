@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Карта экранов темы (docs/site_slide_maps/NN_тема.md), собранная из сценария уроков так, как их строит движок.
 //   node tools/site_map_gen.cjs --unit 24            — напечатать карту
+//   node tools/site_map_gen.cjs --all --write        — все темы разом (кроме написанных вручную A0–A1)
 //   node tools/site_map_gen.cjs --unit 24 --write    — записать docs/site_slide_maps/24_<id>.md
 // Для уровня A2 порядок шагов проектируется в docs/a2_c2_curriculum_map.md и docs/a2_pilot_blueprint.md, а карта
 // фиксирует то, что получилось: шаги, длину, новую лексику и «Сигнатуру» (её сверяет tests/site_course.test.cjs).
@@ -10,12 +11,14 @@ const path = require('node:path');
 const {ROOT, SIG_CODE, siteData, context} = require('./site_vm.cjs');
 
 const args = process.argv.slice(2);
-const unit = +args[args.indexOf('--unit') + 1];
-if (!args.includes('--unit') || Number.isNaN(unit)) { console.error('нужен --unit N'); process.exit(1); }
+const all = args.includes('--all');
+const only = +args[args.indexOf('--unit') + 1];
+if (!all && (!args.includes('--unit') || Number.isNaN(only))) { console.error('нужен --unit N или --all'); process.exit(1); }
 const data = siteData();
-const U = data.units.find(u => u.number === unit);
-if (!U) { console.error(`нет темы ${unit}`); process.exit(1); }
-if ((U.level === 'A0' || U.level === 'A1') && !args.includes('--allow-a0-a1')) { console.error('карты A0–A1 написаны вручную: передайте --allow-a0-a1 для перегенерации'); process.exit(1); }
+const manual = u => (u.level === 'A0' || u.level === 'A1') && !args.includes('--allow-a0-a1');
+const chosen = data.units.filter(u => all ? u.number !== 0 && !manual(u) : u.number === only);
+if (!chosen.length) { console.error(`нет темы ${only}`); process.exit(1); }
+if (manual(chosen[0])) { console.error('карты A0–A1 написаны вручную: передайте --allow-a0-a1 для перегенерации'); process.exit(1); }
 const run = context(data);
 run(SIG_CODE);
 
@@ -51,6 +54,8 @@ function describe(st, L) {
   return [st.type, '', '—'];
 }
 
+for (const U of chosen) {
+const unit = U.number;
 let out = `# Тема ${U.number} «${U.title}» · ${U.level} — карта экранов\n\n`;
 out += `Цели темы: ${U.goals.join('; ')}.\n\n`;
 out += 'Карта собрана из сценария уроков (`node tools/site_map_gen.cjs --unit ' + U.number + ' --write`): для A2 порядок шагов\n' +
@@ -83,3 +88,4 @@ if (args.includes('--write')) {
   fs.writeFileSync(file, out);
   console.log(`записано: ${path.relative(ROOT, file)}`);
 } else process.stdout.write(out);
+}

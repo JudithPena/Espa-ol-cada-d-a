@@ -9,8 +9,8 @@
 ## Урок `noche_de_bar/abre` — «Baje la cabeza»
 
 - **Цель:** понять, что открывают в погребе и до скольких.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la taberna, la tasca, el bar de copas, guardar cola, ni un alma.
-- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la taberna, la tasca, el bar de copas, guardar cola, ni un alma.
+- **Интерактив:** выбор 9, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: ni un alma — ни души | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (guardar cola — стоять в очереди…) | — |
 | 12 | I~: диктант | на слух «la tasca» → la tasca | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (la taberna — таверна, кабачок…) | — |
-| 14 | C: выбор | En la ___ del pueblo hay dos mesas y tres versiones de cada… → taberna | — |
-| 15 | C: выбор | En esa ___ el camarero no pregunta qué quieres: te lo dice.… → tasca | — |
-| 16 | I: ввод | En la calle no había ___.На улице не было ни души. → ni un alma | — |
-| 17 | C: выбор | Abrió un ___ enfrente de la iglesia, y el cura pidió la sil… → bar de copas | — |
-| 18 | C: выбор | Llegó puntual a la fiesta y no había ___: era en agosto, de… → ni un alma | — |
-| 19 | I: ввод | Он отстоял в очереди два часа, а подойдя, забыл зачем. ___ … → Guardó cola | — |
-| 20 | B: сборка | Comimos en una taberna. | — |
-| 21 | B: сборка | Guardamos cola una hora. | — |
-| 22 | C~: выбор на слух | на слух «En esa tasca el camarero no pregunta qu…» → В этой закусочной официант не спрашивае… | — |
-| 23 | C~: выбор на слух | на слух «Guardó cola dos horas y, al llegar, se …» → Он отстоял в очереди два часа, а подойд… | — |
-| 24 | I: ввод | A las tres de la tarde, en agosto, no hay nadie en las call… → alma | — |
-| 25 | I: ввод | Para ver el cuadro famoso hay que guardar ___ con mil perso… → cola | — |
-| 26 | F: мастер фраз | Lo he escrito yo. | — |
+| 13 | I: ввод | ¿Cómo se dice «таверна, кабачок»? (con el o la) → la taberna | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (la taberna — таверна, кабачок…) | — |
+| 15 | C: выбор | En la ___ del pueblo hay dos mesas y tres versiones de cada… → taberna | — |
+| 16 | C: выбор | En esa ___ el camarero no pregunta qué quieres: te lo dice.… → tasca | — |
+| 17 | I: ввод | En la calle no había ___.На улице не было ни души. → ni un alma | — |
+| 18 | I: ввод | ¿Cómo se dice «ночной бар с коктейлями»? (con el o la) → el bar de copas | — |
+| 19 | C: выбор | Abrió un ___ enfrente de la iglesia, y el cura pidió la sil… → bar de copas | — |
+| 20 | C: выбор | Llegó puntual a la fiesta y no había ___: era en agosto, de… → ni un alma | — |
+| 21 | I: ввод | Он отстоял в очереди два часа, а подойдя, забыл зачем. ___ … → Guardó cola | — |
+| 22 | B: сборка | Comimos en una taberna. | — |
+| 23 | B: сборка | Guardamos cola una hora. | — |
+| 24 | C~: выбор на слух | на слух «En esa tasca el camarero no pregunta qu…» → В этой закусочной официант не спрашивае… | — |
+| 25 | C~: выбор на слух | на слух «Guardó cola dos horas y, al llegar, se …» → Он отстоял в очереди два часа, а подойд… | — |
+| 26 | I: ввод | A las tres de la tarde, en agosto, no hay nadie en las call… → alma | — |
+| 27 | I: ввод | Para ver el cuadro famoso hay que guardar ___ con mil perso… → cola | — |
+| 28 | F: мастер фраз | Lo he escrito yo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@abre_82×3 W×3 M W×2 M I~ M C×2 I C×2 I B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@abre_82×3 W×3 M W×2 M I~ I M C×2 I×2 C×2 I B×2 C~×2 I×2 F`
 
 ## Урок `noche_de_bar/que_de_gente` — «¡Lo mal que canta!»
 
@@ -82,8 +84,8 @@
 ## Урок `noche_de_bar/vocab_picar` — «Eran cuarenta»
 
 - **Цель:** заказать что-нибудь к пиву и похвалить повара.
-- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** el pincho, el bocata, la birra, algo para picar, ponerse morado, de chuparse los dedos, de primera.
-- **Интерактив:** выбор 12, ввод 8, сборка 3, пары 5, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 40 шагов, около 19 минут. **Новая лексика:** el pincho, el bocata, la birra, algo para picar, ponerse morado, de chuparse los dedos, de primera.
+- **Интерактив:** выбор 12, ввод 10, сборка 3, пары 5, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -97,42 +99,44 @@
 | 8 | W | новое слово: algo para picar — что-нибудь перекусить | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la birra — пивко…) | — |
 | 10 | I: ввод | ¿Cómo se dice «пинчо, закуска на хлебе со шпажкой»? (con el… → el pincho | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el pincho — пинчо, закуска на хлебе ……) | — |
-| 12 | C: выбор | Pidió un solo ___ y pagó catorce palillos. — Он заказал оди… → pincho | — |
-| 13 | C: выбор | Dejó el ___ en una silla del museo, y la gente le hacía fot… → bocata | — |
-| 14 | C: выбор | Sacó ___, y nadie volvió a hablar de la cena. — Она вынесла… → algo para picar | — |
-| 15 | I: ввод | Они встретились быстро выпить пивка, а в мае была свадьба. … → birra | — |
-| 16 | W | новое слово: ponerse morado — объесться, наесться до отвала | — |
-| 17 | W | новое слово: de chuparse los dedos — пальчики оближешь | — |
-| 18 | W | новое слово: de primera — первоклассный, отличный | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (ponerse morado — объесться, наесться до о……) | — |
-| 20 | B: сборка | algo para picar | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (ponerse morado — объесться, наесться до о……) | — |
-| 22 | C: выбор | Se ___ en la boda de su ex: alguna alegría tenía que llevar… → puso morado | — |
-| 23 | C: выбор | El pollo estaba ___; los guantes, no tanto. — Курица была —… → de chuparse los dedos | — |
-| 24 | I: ввод | Es un hotel ___.Это первоклассный отель. → de primera | — |
-| 25 | I: ввод | Врач был отличный: вылечивал за один визит, а брал за пять.… → de primera | — |
-| 26 | C: выбор | Quieres comer un poco, pero no cenar. → ¿Hay algo para picar? | — |
-| 27 | C: выбор | Has comido tres platos, dos postres y el pan del vecino. → Me he puesto morado. | — |
-| 28 | C: выбор | El cocinero sale y te mira. Todo estaba perfecto. → ¡De chuparse los dedos! | — |
-| 29 | I: ввод | ¿Me pone una birra? → ¿Me pone una ___? → cerveza | — |
-| 30 | I: ввод | Un bocata de queso. → Un ___ de queso. → bocadillo | — |
-| 31 | C~: выбор на слух | на слух «Dejó el bocata en una silla del museo, …» → Он оставил бутерброд на стуле в музее, … | — |
-| 32 | C~: выбор на слух | на слух «Se puso morado en la boda de su ex: alg…» → На свадьбе своей бывшей он наелся до от… | — |
-| 33 | I~: диктант | на слух «Quedaron para una birra rápida, y la bo…» → birra | — |
-| 34 | I~: диктант | на слух «Era un médico de primera: te curaba en …» → de primera | — |
-| 35 | B: сборка | Un pincho de tortilla, por favor. | — |
-| 36 | B: сборка | ¿Hay algo para picar? | — |
-| 37 | O: письмо по признакам | Recomienda a un amigo un bar donde se come muy bien: qué pe…; образец: Ve a la tasca de mi calle y no comas en… | — |
-| 38 | F: мастер фраз | Eran cuarenta. | — |
+| 11 | I: ввод | ¿Cómo se dice «бутерброд (в багете)»? (con el o la) → el bocata | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el pincho — пинчо, закуска на хлебе ……) | — |
+| 13 | C: выбор | Pidió un solo ___ y pagó catorce palillos. — Он заказал оди… → pincho | — |
+| 14 | C: выбор | Dejó el ___ en una silla del museo, y la gente le hacía fot… → bocata | — |
+| 15 | C: выбор | Sacó ___, y nadie volvió a hablar de la cena. — Она вынесла… → algo para picar | — |
+| 16 | I: ввод | Они встретились быстро выпить пивка, а в мае была свадьба. … → birra | — |
+| 17 | W | новое слово: ponerse morado — объесться, наесться до отвала | — |
+| 18 | W | новое слово: de chuparse los dedos — пальчики оближешь | — |
+| 19 | W | новое слово: de primera — первоклассный, отличный | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (ponerse morado — объесться, наесться до о……) | — |
+| 21 | B: сборка | algo para picar | — |
+| 22 | I: ввод | ¿Cómo se dice «пивко»? (con el o la) → la birra | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (ponerse morado — объесться, наесться до о……) | — |
+| 24 | C: выбор | Se ___ en la boda de su ex: alguna alegría tenía que llevar… → puso morado | — |
+| 25 | C: выбор | El pollo estaba ___; los guantes, no tanto. — Курица была —… → de chuparse los dedos | — |
+| 26 | I: ввод | Es un hotel ___.Это первоклассный отель. → de primera | — |
+| 27 | I: ввод | Врач был отличный: вылечивал за один визит, а брал за пять.… → de primera | — |
+| 28 | C: выбор | Quieres comer un poco, pero no cenar. → ¿Hay algo para picar? | — |
+| 29 | C: выбор | Has comido tres platos, dos postres y el pan del vecino. → Me he puesto morado. | — |
+| 30 | C: выбор | El cocinero sale y te mira. Todo estaba perfecto. → ¡De chuparse los dedos! | — |
+| 31 | I: ввод | ¿Me pone una birra? → ¿Me pone una ___? → cerveza | — |
+| 32 | I: ввод | Un bocata de queso. → Un ___ de queso. → bocadillo | — |
+| 33 | C~: выбор на слух | на слух «Dejó el bocata en una silla del museo, …» → Он оставил бутерброд на стуле в музее, … | — |
+| 34 | C~: выбор на слух | на слух «Se puso morado en la boda de su ex: alg…» → На свадьбе своей бывшей он наелся до от… | — |
+| 35 | I~: диктант | на слух «Quedaron para una birra rápida, y la bo…» → birra | — |
+| 36 | I~: диктант | на слух «Era un médico de primera: te curaba en …» → de primera | — |
+| 37 | B: сборка | Un pincho de tortilla, por favor. | — |
+| 38 | B: сборка | ¿Hay algo para picar? | — |
+| 39 | O: письмо по признакам | Recomienda a un amigo un bar donde se come muy bien: qué pe…; образец: Ve a la tasca de mi calle y no comas en… | — |
+| 40 | F: мастер фраз | Eran cuarenta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@picar_82×2 W×2 M W×2 M I M C×3 I W×3 M B M C×2 I×2 C×3 I×2 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@picar_82×2 W×2 M W×2 M I×2 M C×3 I W×3 M B I M C×2 I×2 C×3 I×2 C~×2 I~×2 B×2 O F`
 
 ## Урок `noche_de_bar/vocab_pena` — «Algo de este siglo»
 
 - **Цель:** понять, что говорят у стойки, и не путать с тем, что пишут в отчёте.
-- **Длина:** 42 шага, около 20 минут. **Новая лексика:** la peña, la panda, pinchar discos, mogollón de, de miedo, flipar con, la piba, chungo.
-- **Интерактив:** выбор 12, ввод 12, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 44 шага, около 21 минут. **Новая лексика:** la peña, la panda, pinchar discos, mogollón de, de miedo, flipar con, la piba, chungo.
+- **Интерактив:** выбор 12, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -146,40 +150,42 @@
 | 8 | W | новое слово: mogollón de — куча, уйма | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (pinchar discos — ставить пластинки, дидже……) | — |
 | 10 | I~: диктант | на слух «la panda» → la panda | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la peña — народ, компания…) | — |
-| 12 | C: выбор | Allí la ___ se acuesta cuando mi abuelo se levanta. — Там н… → peña | — |
-| 13 | C: выбор | De aquella ___ de ladrones de manzanas salieron un juez y d… → panda | — |
-| 14 | I: ввод | Он ставил пластинки на свадьбах и на разводах: одни и те же… → Pinchaba discos | — |
-| 15 | I: ввод | Он знает уйму народу, и почти половина с ним здоровается. C… → mogollón de | — |
-| 16 | W | новое слово: de miedo — потрясающе; жутко хорошо | — |
-| 17 | W | новое слово: flipar con — обалдевать от | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (de miedo — потрясающе; жутко хорошо…) | — |
-| 19 | I: ввод | ¿Cómo se dice «ставить пластинки, диджеить»? → pinchar discos | — |
-| 20 | W | новое слово: la piba — девчонка | — |
-| 21 | W | новое слово: chungo — стрёмный, паршивый | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la piba — девчонка…) | — |
-| 23 | I: ввод | ¿Cómo se dice «обалдевать от»? → flipar con | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (de miedo — потрясающе; жутко хорошо…) | — |
-| 25 | C: выбор | En Buenos Aires, «___» es lo normal; en Burgos, todos te mi… → piba | — |
-| 26 | C: выбор | El barrio era ___, pero el pan era de primera. — Район был … → chungo | — |
-| 27 | I~: диктант | на слух «la piba» → la piba | — |
-| 28 | I: ввод | Готовит он жутко хорошо: иногда жутко из-за вкуса, иногда —… → de miedo | — |
-| 29 | I: ввод | Врач обалдел от его сердца: оно билось в ритме кумбии. El m… → flipó con | — |
-| 30 | C: выбор | «El examen de mañana es chungo». → Es difícil. | — |
-| 31 | C: выбор | «Tu hermano toca la guitarra de miedo». → Toca muy bien. | — |
-| 32 | C: выбор | «Había mogollón de peña». → Había mucha gente. | — |
-| 33 | C: выбор | «¡Flipo con los precios!» → Los precios le sorprenden. | — |
-| 34 | I: ввод | Vino mogollón de peña. → Vino ___ gente. → mucha | — |
-| 35 | I: ввод | Lo pasamos de miedo. → Lo pasamos muy ___. → bien | — |
-| 36 | C~: выбор на слух | на слух «Pinchaba discos en las bodas y en los d…» → Он ставил пластинки на свадьбах и на ра… | — |
-| 37 | C~: выбор на слух | на слух «El médico flipó con su corazón: iba al …» → Врач обалдел от его сердца: оно билось … | — |
-| 38 | I~: диктант | на слух «Conoce a mogollón de gente, y casi la m…» → mogollón de | — |
-| 39 | I~: диктант | на слух «Cocina de miedo: unas veces por el sabo…» → de miedo | — |
-| 40 | B: сборка | Vino toda la peña. | — |
-| 41 | B: сборка | Lo pasamos de miedo. | — |
-| 42 | F: мастер фраз | Murió en 1963. | — |
+| 11 | I: ввод | ¿Cómo se dice «народ, компания»? (con el o la) → la peña | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la peña — народ, компания…) | — |
+| 13 | C: выбор | Allí la ___ se acuesta cuando mi abuelo se levanta. — Там н… → peña | — |
+| 14 | C: выбор | De aquella ___ de ladrones de manzanas salieron un juez y d… → panda | — |
+| 15 | I: ввод | Он ставил пластинки на свадьбах и на разводах: одни и те же… → Pinchaba discos | — |
+| 16 | I: ввод | Он знает уйму народу, и почти половина с ним здоровается. C… → mogollón de | — |
+| 17 | W | новое слово: de miedo — потрясающе; жутко хорошо | — |
+| 18 | W | новое слово: flipar con — обалдевать от | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (de miedo — потрясающе; жутко хорошо…) | — |
+| 20 | I: ввод | ¿Cómo se dice «ставить пластинки, диджеить»? → pinchar discos | — |
+| 21 | W | новое слово: la piba — девчонка | — |
+| 22 | W | новое слово: chungo — стрёмный, паршивый | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la piba — девчонка…) | — |
+| 24 | I: ввод | ¿Cómo se dice «обалдевать от»? → flipar con | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (de miedo — потрясающе; жутко хорошо…) | — |
+| 26 | C: выбор | En Buenos Aires, «___» es lo normal; en Burgos, todos te mi… → piba | — |
+| 27 | C: выбор | El barrio era ___, pero el pan era de primera. — Район был … → chungo | — |
+| 28 | I~: диктант | на слух «la piba» → la piba | — |
+| 29 | I: ввод | ¿Cómo se dice «стрёмный, паршивый»? → chungo | — |
+| 30 | I: ввод | Готовит он жутко хорошо: иногда жутко из-за вкуса, иногда —… → de miedo | — |
+| 31 | I: ввод | Врач обалдел от его сердца: оно билось в ритме кумбии. El m… → flipó con | — |
+| 32 | C: выбор | «El examen de mañana es chungo». → Es difícil. | — |
+| 33 | C: выбор | «Tu hermano toca la guitarra de miedo». → Toca muy bien. | — |
+| 34 | C: выбор | «Había mogollón de peña». → Había mucha gente. | — |
+| 35 | C: выбор | «¡Flipo con los precios!» → Los precios le sorprenden. | — |
+| 36 | I: ввод | Vino mogollón de peña. → Vino ___ gente. → mucha | — |
+| 37 | I: ввод | Lo pasamos de miedo. → Lo pasamos muy ___. → bien | — |
+| 38 | C~: выбор на слух | на слух «Pinchaba discos en las bodas y en los d…» → Он ставил пластинки на свадьбах и на ра… | — |
+| 39 | C~: выбор на слух | на слух «El médico flipó con su corazón: iba al …» → Врач обалдел от его сердца: оно билось … | — |
+| 40 | I~: диктант | на слух «Conoce a mogollón de gente, y casi la m…» → mogollón de | — |
+| 41 | I~: диктант | на слух «Cocina de miedo: unas veces por el sabo…» → de miedo | — |
+| 42 | B: сборка | Vino toda la peña. | — |
+| 43 | B: сборка | Lo pasamos de miedo. | — |
+| 44 | F: мастер фраз | Murió en 1963. | — |
 
-Сигнатура: `T(text+table+dialogue) C@pena_82×2 W×2 M W×2 M I~ M C×2 I×2 W×2 M I W×2 M I M C×2 I~ I×2 C×4 I×2 C~×2 I~×2 B×2 F`
+Сигнатура: `T(text+table+dialogue) C@pena_82×2 W×2 M W×2 M I~ I M C×2 I×2 W×2 M I W×2 M I M C×2 I~ I×3 C×4 I×2 C~×2 I~×2 B×2 F`
 
 ## Урок `noche_de_bar/escucha_uno` — «На слух · Стойка и пластинки»
 
@@ -263,8 +269,8 @@
 ## Урок `noche_de_bar/baja` — «Comprobar los datos»
 
 - **Цель:** понять, зачем Пилар спустилась в погреб в два часа ночи.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** el chiringuito, un pelín.
-- **Интерактив:** выбор 9, ввод 4, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el chiringuito, un pelín.
+- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -280,17 +286,18 @@
 | 10 | I: ввод | Он открыл пляжный бар и обнаружил, что зима тоже существует… → chiringuito | — |
 | 11 | C: выбор | Estoy ___ ocupado: se me está quemando la casa. — Я капельк… → un pelín | — |
 | 12 | I: ввод | Es ___ caro.Это чуточку дорого. → un pelín | — |
-| 13 | B: сборка | Comimos en un chiringuito. | — |
-| 14 | B: сборка | Es un pelín caro. | — |
-| 15 | C~: выбор на слух | на слух «Montó un chiringuito en la playa y desc…» → Он открыл пляжный бар и обнаружил, что … | — |
-| 16 | C~: выбор на слух | на слух «Estoy un pelín ocupado: se me está quem…» → Я капельку занят: у меня горит дом. | — |
-| 17 | I: ввод | ¿Cómo ___ que Pilar conoce el disco? → es | — |
-| 18 | I: ввод | ¡___ callada que se quedó Valeria! → Lo | — |
-| 19 | C: выбор | Pilar dice: «Está un pelín alta la música». → Está muy alta. | — |
-| 20 | C: выбор | Pilar dice: «No he dicho eso». → La música puede seguir. | — |
-| 21 | F: мастер фраз | A comprobar los datos. | — |
+| 13 | I: ввод | ¿Cómo se dice «пляжный бар»? (con el o la) → el chiringuito | — |
+| 14 | B: сборка | Comimos en un chiringuito. | — |
+| 15 | B: сборка | Es un pelín caro. | — |
+| 16 | C~: выбор на слух | на слух «Montó un chiringuito en la playa y desc…» → Он открыл пляжный бар и обнаружил, что … | — |
+| 17 | C~: выбор на слух | на слух «Estoy un pelín ocupado: se me está quem…» → Я капельку занят: у меня горит дом. | — |
+| 18 | I: ввод | ¿Cómo ___ que Pilar conoce el disco? → es | — |
+| 19 | I: ввод | ¡___ callada que se quedó Valeria! → Lo | — |
+| 20 | C: выбор | Pilar dice: «Está un pelín alta la música». → Está muy alta. | — |
+| 21 | C: выбор | Pilar dice: «No he dicho eso». → La música puede seguir. | — |
+| 22 | F: мастер фраз | A comprobar los datos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@baja_82×4 W×2 M×2 I C I B×2 C~×2 I×2 C×2 F`
+Сигнатура: `T(text+table+dialogue) C@baja_82×4 W×2 M×2 I C I×2 B×2 C~×2 I×2 C×2 F`
 
 ## Урок `noche_de_bar/intensificar` — «Mogollón de gente, supercaro»
 
@@ -328,8 +335,8 @@
 ## Урок `noche_de_bar/vocab_jerga` — «Hay brochetas»
 
 - **Цель:** понять грубое и жаргонное слово и сказать то же обычными словами.
-- **Длина:** 39 шагов, около 16 минут. **Новая лексика:** el altercado, el estupefaciente, mangar, pirarse, a todo gas, a todo cristo, la calada.
-- **Интерактив:** выбор 17, ввод 7, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** el altercado, el estupefaciente, mangar, pirarse, a todo gas, a todo cristo, la calada.
+- **Интерактив:** выбор 17, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -344,36 +351,38 @@
 | 9 | W | новое слово: pirarse — смыться, свалить | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (mangar — стащить, спереть…) | — |
 | 11 | I~: диктант | на слух «el estupefaciente» → el estupefaciente | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el altercado — стычка, перебранка…) | — |
-| 13 | I: ввод | Это была очень вежливая перебранка: оскорбляли друг друга н… → altercado | — |
-| 14 | C: выбор | El perro policía encontró ___ y un bocadillo; del bocadillo… → estupefacientes | — |
-| 15 | C: выбор | Alguien ___ el cartel de «Cuidado con los ladrones». — Кто-… → mangó | — |
-| 16 | C: выбор | Dijo «___» a las nueve, y a las dos seguía despidiéndose. —… → me piro | — |
-| 17 | W | новое слово: a todo gas — на полной скорости | — |
-| 18 | W | новое слово: a todo cristo — всем подряд, всех | — |
-| 19 | W | новое слово: la calada — затяжка (сигаретой) | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (a todo gas — на полной скорости…) | — |
-| 21 | I: ввод | ¿Cómo se dice «стащить, спереть»? → mangar | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (a todo gas — на полной скорости…) | — |
-| 23 | C: выбор | Salió ___ y se paró en el primer semáforo, al lado de una s… → a todo gas | — |
-| 24 | C: выбор | Debe dinero ___, y hasta la hucha lo llama los lunes. — Он … → a todo cristo | — |
-| 25 | I: ввод | Iba ___.Он нёсся на полной скорости. → a todo gas | — |
-| 26 | C: выбор | Le dio una ___ al cigarrillo, tosió diez minutos y dijo que… → calada | — |
-| 27 | C: выбор | «Me piro». → Me voy ya, que es tarde. | — |
-| 28 | C: выбор | «Me han mangado la bici». → Me han robado la bicicleta. | — |
-| 29 | C: выбор | «Invitó a todo cristo». → Invitó a todo el mundo. | — |
-| 30 | C: выбор | «Vinieron a todo gas». → Vinieron muy rápido. | — |
-| 31 | C: выбор | «Se ha producido un altercado entre dos varones». → Un informe de la policía. | — |
-| 32 | C: выбор | «Esos dos casi se pegan por una canción, tío». → Un amigo en el bar. | — |
-| 33 | I: ввод | Me han mangado el móvil. → Me han ___ el móvil. → robado | — |
-| 34 | I: ввод | Se piraron sin pagar. → Se ___ sin pagar. → fueron | — |
-| 35 | C~: выбор на слух | на слух «Alguien mangó el cartel de «Cuidado con…» → Кто-то спёр табличку «Осторожно, воры». | — |
-| 36 | C~: выбор на слух | на слух «Salió a todo gas y se paró en el primer…» → Он рванул на полной скорости и встал на… | — |
-| 37 | I~: диктант | на слух «Fue un altercado muy educado: se insult…» → altercado | — |
-| 38 | B: сборка | Hubo un altercado en el bar. | — |
-| 39 | F: мастер фраз | Huele correctamente. | — |
+| 12 | I: ввод | ¿Cómo se dice «стычка, перебранка»? (con el o la) → el altercado | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el altercado — стычка, перебранка…) | — |
+| 14 | I: ввод | Это была очень вежливая перебранка: оскорбляли друг друга н… → altercado | — |
+| 15 | C: выбор | El perro policía encontró ___ y un bocadillo; del bocadillo… → estupefacientes | — |
+| 16 | C: выбор | Alguien ___ el cartel de «Cuidado con los ladrones». — Кто-… → mangó | — |
+| 17 | C: выбор | Dijo «___» a las nueve, y a las dos seguía despidiéndose. —… → me piro | — |
+| 18 | W | новое слово: a todo gas — на полной скорости | — |
+| 19 | W | новое слово: a todo cristo — всем подряд, всех | — |
+| 20 | W | новое слово: la calada — затяжка (сигаретой) | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (a todo gas — на полной скорости…) | — |
+| 22 | I: ввод | ¿Cómo se dice «стащить, спереть»? → mangar | — |
+| 23 | I: ввод | ¿Cómo se dice «смыться, свалить»? → pirarse | — |
+| 24 | M: пары | Relaciona las parejas: 3 пар (a todo gas — на полной скорости…) | — |
+| 25 | C: выбор | Salió ___ y se paró en el primer semáforo, al lado de una s… → a todo gas | — |
+| 26 | C: выбор | Debe dinero ___, y hasta la hucha lo llama los lunes. — Он … → a todo cristo | — |
+| 27 | I: ввод | Iba ___.Он нёсся на полной скорости. → a todo gas | — |
+| 28 | C: выбор | Le dio una ___ al cigarrillo, tosió diez minutos y dijo que… → calada | — |
+| 29 | C: выбор | «Me piro». → Me voy ya, que es tarde. | — |
+| 30 | C: выбор | «Me han mangado la bici». → Me han robado la bicicleta. | — |
+| 31 | C: выбор | «Invitó a todo cristo». → Invitó a todo el mundo. | — |
+| 32 | C: выбор | «Vinieron a todo gas». → Vinieron muy rápido. | — |
+| 33 | C: выбор | «Se ha producido un altercado entre dos varones». → Un informe de la policía. | — |
+| 34 | C: выбор | «Esos dos casi se pegan por una canción, tío». → Un amigo en el bar. | — |
+| 35 | I: ввод | Me han mangado el móvil. → Me han ___ el móvil. → robado | — |
+| 36 | I: ввод | Se piraron sin pagar. → Se ___ sin pagar. → fueron | — |
+| 37 | C~: выбор на слух | на слух «Alguien mangó el cartel de «Cuidado con…» → Кто-то спёр табличку «Осторожно, воры». | — |
+| 38 | C~: выбор на слух | на слух «Salió a todo gas y se paró en el primer…» → Он рванул на полной скорости и встал на… | — |
+| 39 | I~: диктант | на слух «Fue un altercado muy educado: se insult…» → altercado | — |
+| 40 | B: сборка | Hubo un altercado en el bar. | — |
+| 41 | F: мастер фраз | Huele correctamente. | — |
 
-Сигнатура: `T(text+table+dialogue) C@jerga_82×3 W×2 M W×2 M I~ M I C×3 W×3 M I M C×2 I C×7 I×2 C~×2 I~ B F`
+Сигнатура: `T(text+table+dialogue) C@jerga_82×3 W×2 M W×2 M I~ I M I C×3 W×3 M I×2 M C×2 I C×7 I×2 C~×2 I~ B F`
 
 ## Урок `noche_de_bar/repaso_dos` — «Вспоминаем · ритм · лангуст»
 
@@ -401,8 +410,8 @@
 ## Урок `noche_de_bar/grupo` — «Buenos días a los vivos»
 
 - **Цель:** прочитать утреннюю переписку и вычислить похитителя.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la borrachera, no falla, el botellón, la chorrada, salir por piernas.
-- **Интерактив:** выбор 10, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** la borrachera, no falla, el botellón, la chorrada, salir por piernas.
+- **Интерактив:** выбор 10, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -419,23 +428,25 @@
 | 11 | W | новое слово: salir por piernas — дать дёру | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (la chorrada — ерунда, чушь…) | — |
 | 13 | I: ввод | ¿Cómo se dice «опьянение, пьянка»? (con el o la) → la borrachera | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (la borrachera — опьянение, пьянка…) | — |
-| 15 | C: выбор | Fue al ___ con una botella de agua y volvió con tres amigos… → botellón | — |
-| 16 | C: выбор | Discutieron por una ___ y luego se repartieron la casa. — О… → chorrada | — |
-| 17 | I~: диктант | на слух «la chorrada» → la chorrada | — |
-| 18 | C: выбор | El ladrón vio al perro, el perro vio al ladrón, y los dos _… → salieron por piernas | — |
-| 19 | I: ввод | От той пьянки у него остались татуировка и сосед по квартир… → borrachera | — |
-| 20 | I: ввод | Приём безотказный: помоешь машину — пойдёт дождь. El truco … → no falla | — |
-| 21 | C~: выбор на слух | на слух «De aquella borrachera le quedaron un ta…» → От той пьянки у него остались татуировк… | — |
-| 22 | C~: выбор на слух | на слух «El truco no falla: si lavas el coche, l…» → Приём безотказный: помоешь машину — пой… | — |
-| 23 | C~: выбор на слух | на слух «El ladrón vio al perro, el perro vio al…» → Вор увидел собаку, собака — вора, и оба… | — |
-| 24 | B: сборка | Agua y dormir: no falla. | — |
-| 25 | B: сборка | Salimos por piernas. | — |
-| 26 | I: ввод | Eso es una chorrada. → Eso es una ___. → tontería | — |
-| 27 | I: ввод | Los clientes salieron por piernas. → Los clientes salieron … → corriendo | — |
-| 28 | F: мастер фраз | Con respeto. | — |
+| 14 | I: ввод | ¿Cómo se dice «уличная попойка молодёжи»? (con el o la) → el botellón | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (la borrachera — опьянение, пьянка…) | — |
+| 16 | C: выбор | Fue al ___ con una botella de agua y volvió con tres amigos… → botellón | — |
+| 17 | C: выбор | Discutieron por una ___ y luego se repartieron la casa. — О… → chorrada | — |
+| 18 | I~: диктант | на слух «la chorrada» → la chorrada | — |
+| 19 | I: ввод | ¿Cómo se dice «дать дёру»? → salir por piernas | — |
+| 20 | C: выбор | El ladrón vio al perro, el perro vio al ladrón, y los dos _… → salieron por piernas | — |
+| 21 | I: ввод | От той пьянки у него остались татуировка и сосед по квартир… → borrachera | — |
+| 22 | I: ввод | Приём безотказный: помоешь машину — пойдёт дождь. El truco … → no falla | — |
+| 23 | C~: выбор на слух | на слух «De aquella borrachera le quedaron un ta…» → От той пьянки у него остались татуировк… | — |
+| 24 | C~: выбор на слух | на слух «El truco no falla: si lavas el coche, l…» → Приём безотказный: помоешь машину — пой… | — |
+| 25 | C~: выбор на слух | на слух «El ladrón vio al perro, el perro vio al…» → Вор увидел собаку, собака — вора, и оба… | — |
+| 26 | B: сборка | Agua y dormir: no falla. | — |
+| 27 | B: сборка | Salimos por piernas. | — |
+| 28 | I: ввод | Eso es una chorrada. → Eso es una ___. → tontería | — |
+| 29 | I: ввод | Los clientes salieron por piernas. → Los clientes salieron … → corriendo | — |
+| 30 | F: мастер фраз | Con respeto. | — |
 
-Сигнатура: `T(text+table+reading) C@grupo_82×4 W×3 M W×2 M I M C×2 I~ C I×2 C~×3 B×2 I×2 F`
+Сигнатура: `T(text+table+reading) C@grupo_82×4 W×3 M W×2 M I×2 M C×2 I~ I C I×2 C~×3 B×2 I×2 F`
 
 ## Урок `noche_de_bar/notas` — «Tres hojas en un sobre»
 

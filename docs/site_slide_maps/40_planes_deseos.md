@@ -9,8 +9,8 @@
 ## Урок `planes_deseos/verano` — «¿Qué piensas hacer en verano?»
 
 - **Цель:** понять на слух разговор о планах на лето.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** pensar, tener ganas de, reservar, ahorrar, el deseo.
-- **Интерактив:** выбор 8, ввод 2, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** pensar, tener ganas de, reservar, ahorrar, el deseo.
+- **Интерактив:** выбор 8, ввод 4, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,20 +25,22 @@
 | 9 | W | новое слово: el deseo — желание | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (ahorrar — копить, экономить…) | — |
 | 11 | B: сборка | tener ganas de | — |
-| 12 | I: ввод | Este año quiero ___ dinero.В этом году хочу накопить денег. → ahorrar | — |
-| 13 | C: выбор | ¿Con quién va a ir Irina a Mallorca? → Con Olga. | `planes_verano` |
-| 14 | C: выбор | ¿Qué problema tienen los vuelos a México? → Son carísimos. | `planes_verano` |
-| 15 | C: выбор | ¿Cuándo son más baratos los vuelos? → En enero. | `planes_verano` |
-| 16 | C: выбор | ¿Qué va a hacer Diego si encuentra algo barato? → Lo va a reservar. | `planes_verano` |
-| 17 | T: text + examples | О планах говорят по-разному: pienso ir — «собираюсь», tengo ganas de ver — «очень хочется… | — |
-| 18 | M: пары | Соедините пары: 5 пар (pensar — собираться (что-то сдела……) | — |
-| 19 | I~: диктант | на слух «Pienso ir a la playa si hace buen tiemp…» → Pienso ir a la playa si hace buen tiempo | — |
-| 20 | C: выбор | Скажите, что собираетесь отдохнуть дома. → Pienso descansar en casa. | — |
-| 21 | C~: выбор на слух | на слух «Tengo muchas ganas de ver el mar.» → Мне очень хочется увидеть море. | — |
-| 22 | B: сборка | Este año quiero ahorrar para ir a México. | — |
-| 23 | B: сборка | Si encuentro un vuelo barato, lo reservo. | — |
+| 12 | I: ввод | думать; собираться (pensar + инфинитив) → pensar | — |
+| 13 | I: ввод | Este año quiero ___ dinero.В этом году хочу накопить денег. → ahorrar | — |
+| 14 | I: ввод | бронировать → reservar | — |
+| 15 | C: выбор | ¿Con quién va a ir Irina a Mallorca? → Con Olga. | `planes_verano` |
+| 16 | C: выбор | ¿Qué problema tienen los vuelos a México? → Son carísimos. | `planes_verano` |
+| 17 | C: выбор | ¿Cuándo son más baratos los vuelos? → En enero. | `planes_verano` |
+| 18 | C: выбор | ¿Qué va a hacer Diego si encuentra algo barato? → Lo va a reservar. | `planes_verano` |
+| 19 | T: text + examples | О планах говорят по-разному: pienso ir — «собираюсь», tengo ganas de ver — «очень хочется… | — |
+| 20 | M: пары | Соедините пары: 5 пар (pensar — собираться (что-то сдела……) | — |
+| 21 | I~: диктант | на слух «Pienso ir a la playa si hace buen tiemp…» → Pienso ir a la playa si hace buen tiempo | — |
+| 22 | C: выбор | Скажите, что собираетесь отдохнуть дома. → Pienso descansar en casa. | — |
+| 23 | C~: выбор на слух | на слух «Tengo muchas ganas de ver el mar.» → Мне очень хочется увидеть море. | — |
+| 24 | B: сборка | Este año quiero ahorrar para ir a México. | — |
+| 25 | B: сборка | Si encuentro un vuelo barato, lo reservo. | — |
 
-Сигнатура: `T(text+dialogue) C@planes_verano×2 W×3 M W×2 M B I C@planes_verano×4 T(text+examples) M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@planes_verano×2 W×3 M W×2 M B I×3 C@planes_verano×4 T(text+examples) M I~ C C~ B×2`
 
 ## Урок `planes_deseos/si` — «Si llueve, nos quedamos en casa»
 
@@ -135,8 +137,8 @@
 ## Урок `planes_deseos/fiestas` — «¿Cómo celebráis la Navidad?»
 
 - **Цель:** рассказать о праздниках и выходных.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** la Navidad, la Nochevieja, los Reyes Magos, celebrar, el puente, las uvas.
-- **Интерактив:** выбор 5, ввод 4, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 24 шага, около 13 минут. **Новая лексика:** la Navidad, la Nochevieja, los Reyes Magos, celebrar, el puente, las uvas.
+- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -149,21 +151,23 @@
 | 7 | W | новое слово: el puente — мост; длинные выходные | — |
 | 8 | W | новое слово: las uvas — виноград | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (celebrar — праздновать…) | — |
-| 10 | I: ввод | Вспомните по карточке: Рождество (с артиклем) → la Navidad | — |
-| 11 | I~: диктант | на слух «el puente» → el puente | — |
-| 12 | T: text + dialogue | Том спрашивает Лусию об испанских праздниках. | — |
-| 13 | C: выбор | ¿Qué hace la familia de Lucía el veinticuatro de diciembre? → Cenan todos juntos. | `navidad` |
-| 14 | C: выбор | ¿Qué comen en Nochevieja a las doce? → Doce uvas. | `navidad` |
-| 15 | C: выбор | ¿Cuándo abren muchos niños los regalos? → El seis de enero. | `navidad` |
-| 16 | C: выбор | ¿Qué piensa hacer Lucía en los puentes de diciembre? → Ir a la montaña. | `navidad` |
-| 17 | T: note | El puente — «мост», но в Испании так называют и длинные выходные: если праздник во вторни… | — |
-| 18 | I: ввод | Как вы празднуете Рождество? (вопрос к семье, на «вы» во мн… → ¿Cómo celebráis la Navidad? | — |
-| 19 | I: ввод | В эти длинные выходные я собираюсь в горы. → Este puente pienso ir a la montaña | — |
-| 20 | C~: выбор на слух | на слух «En Nochevieja comemos doce uvas con la …» → В новогоднюю ночь мы едим двенадцать ви… | — |
-| 21 | B: сборка | Los niños abren los regalos el día de Reyes. | — |
-| 22 | O: письмо по признакам | Расскажите, как у вас празднуют Новый год или другой праздн…; образец: En Ucrania celebramos el Año Nuevo con … | — |
+| 10 | I: ввод | Рождество → la Navidad | — |
+| 11 | I: ввод | новогодняя ночь (31 декабря) → la Nochevieja | — |
+| 12 | I~: диктант | на слух «el puente» → el puente | — |
+| 13 | I: ввод | волхвы; праздник 6 января → los Reyes Magos | — |
+| 14 | T: text + dialogue | Том спрашивает Лусию об испанских праздниках. | — |
+| 15 | C: выбор | ¿Qué hace la familia de Lucía el veinticuatro de diciembre? → Cenan todos juntos. | `navidad` |
+| 16 | C: выбор | ¿Qué comen en Nochevieja a las doce? → Doce uvas. | `navidad` |
+| 17 | C: выбор | ¿Cuándo abren muchos niños los regalos? → El seis de enero. | `navidad` |
+| 18 | C: выбор | ¿Qué piensa hacer Lucía en los puentes de diciembre? → Ir a la montaña. | `navidad` |
+| 19 | T: note | El puente — «мост», но в Испании так называют и длинные выходные: если праздник во вторни… | — |
+| 20 | I: ввод | Как вы празднуете Рождество? (вопрос к семье, на «вы» во мн… → ¿Cómo celebráis la Navidad? | — |
+| 21 | I: ввод | В эти длинные выходные я собираюсь в горы. → Este puente pienso ir a la montaña | — |
+| 22 | C~: выбор на слух | на слух «En Nochevieja comemos doce uvas con la …» → В новогоднюю ночь мы едим двенадцать ви… | — |
+| 23 | B: сборка | Los niños abren los regalos el día de Reyes. | — |
+| 24 | O: письмо по признакам | Расскажите, как у вас празднуют Новый год или другой праздн…; образец: En Ucrania celebramos el Año Nuevo con … | — |
 
-Сигнатура: `W×3 M×2 W×3 M I I~ T(text+dialogue) C@navidad×4 T(note) I×2 C~ B O`
+Сигнатура: `W×3 M×2 W×3 M I×2 I~ I T(text+dialogue) C@navidad×4 T(note) I×2 C~ B O`
 
 ## Урок `planes_deseos/uso_de_compras_vocab_ropa_invierno` — «Одежда в поездку»
 
@@ -187,8 +191,8 @@
 ## Урок `planes_deseos/lectura` — «Las doce uvas»
 
 - **Цель:** понять текст о новогодней традиции.
-- **Длина:** 14 шагов, около 8 минут. **Новая лексика:** la campanada, la medianoche, la tradición.
-- **Интерактив:** выбор 5, ввод 3, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 16 шагов, около 9 минут. **Новая лексика:** la campanada, la medianoche, la tradición.
+- **Интерактив:** выбор 5, ввод 5, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -196,18 +200,20 @@
 | 2 | W | новое слово: la medianoche — полночь | — |
 | 3 | W | новое слово: la tradición — традиция | — |
 | 4 | M: пары | Найдите пары по памяти: 3 пар (la campanada — удар колокола, часов…) | — |
-| 5 | I: ввод | Вспомните по карточке: традиция (с артиклем) → la tradición | — |
-| 6 | T: text + reading | Текст из учебного журнала об одной новогодней традиции. | — |
-| 7 | C: выбор | ¿Dónde pasa mucha gente la Nochevieja? → En casa, con la familia. | `uvas` |
-| 8 | C: выбор | ¿Qué pasa si comes las doce uvas a tiempo? → Vas a tener suerte todo el año. | `uvas` |
-| 9 | C: выбор | ¿Cuántos años tiene la tradición? → Más de cien. | `uvas` |
-| 10 | C: выбор | ¿Qué hacen muchos jóvenes después? → Salen de fiesta hasta la mañana. | `uvas` |
-| 11 | I: ввод | ¿Cuántas campanadas se oyen a medianoche? → Doce | `uvas` |
-| 12 | I: ввод | ¿Qué dice la gente después de las uvas? → ¡Feliz Año Nuevo! | `uvas` |
-| 13 | C~: выбор на слух | на слух «Si comes las doce uvas a tiempo, vas a …» → Если успеешь съесть двенадцать виноград… | — |
-| 14 | O: письмо по признакам | Расскажите о новогодней или праздничной традиции вашей стра…; образец: En mi país, en Nochevieja la gente cena… | — |
+| 5 | I: ввод | традиция → la tradición | — |
+| 6 | I: ввод | удар колокола, часов → la campanada | — |
+| 7 | I: ввод | полночь → la medianoche | — |
+| 8 | T: text + reading | Текст из учебного журнала об одной новогодней традиции. | — |
+| 9 | C: выбор | ¿Dónde pasa mucha gente la Nochevieja? → En casa, con la familia. | `uvas` |
+| 10 | C: выбор | ¿Qué pasa si comes las doce uvas a tiempo? → Vas a tener suerte todo el año. | `uvas` |
+| 11 | C: выбор | ¿Cuántos años tiene la tradición? → Más de cien. | `uvas` |
+| 12 | C: выбор | ¿Qué hacen muchos jóvenes después? → Salen de fiesta hasta la mañana. | `uvas` |
+| 13 | I: ввод | ¿Cuántas campanadas se oyen a medianoche? → Doce | `uvas` |
+| 14 | I: ввод | ¿Qué dice la gente después de las uvas? → ¡Feliz Año Nuevo! | `uvas` |
+| 15 | C~: выбор на слух | на слух «Si comes las doce uvas a tiempo, vas a …» → Если успеешь съесть двенадцать виноград… | — |
+| 16 | O: письмо по признакам | Расскажите о новогодней или праздничной традиции вашей стра…; образец: En mi país, en Nochevieja la gente cena… | — |
 
-Сигнатура: `W×3 M I T(text+reading) C@uvas×4 I@uvas×2 C~ O`
+Сигнатура: `W×3 M I×3 T(text+reading) C@uvas×4 I@uvas×2 C~ O`
 
 ## Урок `planes_deseos/repaso_mi_trabajo_4` — «Вспоминаем · провалить · детская больница»
 
@@ -235,8 +241,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «No me cae bien porque es maleducado y m…» → Он мне не нравится, потому что невоспит… | — |
-| 2 | I: ввод | Los niños (estar) ___ aburridos: quieren salir. → están | — |
+| 1 | C~: выбор на слух | на слух «Al principio no nos llevábamos bien, pe…» → Сначала мы не ладили, но теперь мы очен… | — |
+| 2 | I: ввод | Mi madre (estar) ___ muy orgullosa de mí. → está | — |
 | 3 | T: dialogue | Сообщение от Ольги | — |
 | 4 | C: выбор | ¿Cuánto cuesta el hotel? → Cincuenta euros la noche. | `audio_olga` |
 | 5 | C: выбор | ¿Qué días prefiere Olga? → Del diez al diecisiete de julio. | `audio_olga` |
@@ -274,8 +280,8 @@
 ## Урок `planes_deseos/vocab_tiempo_fiestas` — «Погода для планов и праздники»
 
 - **Цель:** выучить 8 слов про погоду, праздничные дни и Сочельник.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la niebla, la tormenta, caluroso/a, lluvioso/a, soleado/a, el festivo, la Nochebuena, de maravilla.
-- **Интерактив:** выбор 6, ввод 5, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la niebla, la tormenta, caluroso/a, lluvioso/a, soleado/a, el festivo, la Nochebuena, de maravilla.
+- **Интерактив:** выбор 6, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -286,27 +292,29 @@
 | 5 | W | новое слово: caluroso/a — жаркий | — |
 | 6 | W | новое слово: lluvioso/a — дождливый | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (caluroso/a — жаркий…) | — |
-| 8 | I: ввод | Вспомните по карточке: туман (с артиклем) → la niebla | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la niebla — туман…) | — |
-| 10 | W | новое слово: soleado/a — солнечный | — |
-| 11 | W | новое слово: el festivo — праздничный день | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (soleado/a — солнечный…) | — |
-| 13 | C: выбор |  → lluvioso/a | — |
-| 14 | W | новое слово: la Nochebuena — Сочельник (канун Рождества) | — |
-| 15 | W | новое слово: de maravilla — чудесно, замечательно | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la Nochebuena — Сочельник (канун Рождест……) | — |
-| 17 | C: выбор |  → soleado/a | — |
-| 18 | M: пары | Соедините пары: 6 пар (la niebla — туман…) | — |
-| 19 | C~: выбор на слух | на слух «En Nochebuena cenamos todos juntos en c…» → В Сочельник мы все вместе ужинаем дома … | — |
-| 20 | C~: выбор на слух | на слух «Todo salió de maravilla durante el puen…» → Всё прошло чудесно во время длинных вых… | — |
-| 21 | I: ввод | Las vacaciones en Mallorca fueron ___.Отпуск на Майорке про… → de maravilla | — |
-| 22 | C: выбор | Si hace un día ___ y sin nubes, vamos de excursión. → soleado | — |
-| 23 | I: ввод | Сочельник → la Nochebuena | — |
-| 24 | I: ввод | чудесно, замечательно → de maravilla | — |
-| 25 | I: ввод | жаркий (м. р.) → caluroso | — |
-| 26 | C~: выбор на слух | на слух «lluvioso, lluviosa» → дождливый | — |
+| 8 | I: ввод | туман → la niebla | — |
+| 9 | I: ввод | гроза → la tormenta | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la niebla — туман…) | — |
+| 11 | W | новое слово: soleado/a — солнечный | — |
+| 12 | W | новое слово: el festivo — праздничный день | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (soleado/a — солнечный…) | — |
+| 14 | C: выбор |  → lluvioso/a | — |
+| 15 | W | новое слово: la Nochebuena — Сочельник (канун Рождества) | — |
+| 16 | W | новое слово: de maravilla — чудесно, замечательно | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la Nochebuena — Сочельник (канун Рождест……) | — |
+| 18 | C: выбор |  → soleado/a | — |
+| 19 | I: ввод | праздничный день → el festivo | — |
+| 20 | M: пары | Соедините пары: 6 пар (la niebla — туман…) | — |
+| 21 | C~: выбор на слух | на слух «En Nochebuena cenamos todos juntos en c…» → В Сочельник мы все вместе ужинаем дома … | — |
+| 22 | C~: выбор на слух | на слух «Todo salió de maravilla durante el puen…» → Всё прошло чудесно во время длинных вых… | — |
+| 23 | I: ввод | Las vacaciones en Mallorca fueron ___.Отпуск на Майорке про… → de maravilla | — |
+| 24 | C: выбор | Si hace un día ___ y sin nubes, vamos de excursión. → soleado | — |
+| 25 | I: ввод | Сочельник → la Nochebuena | — |
+| 26 | I: ввод | чудесно, замечательно → de maravilla | — |
+| 27 | I: ввод | жаркий (м. р.) → caluroso | — |
+| 28 | C~: выбор на слух | на слух «lluvioso, lluviosa» → дождливый | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V W×2 M V M C~×2 I C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M V W×2 M V I M C~×2 I C I×3 V~`
 
 ## Урок `planes_deseos/repaso_la_gente_1` — «Вспоминаем · ладить · характер»
 
@@ -327,8 +335,8 @@
 ## Урок `planes_deseos/vocab_conectores_a2` — «Связки речи и уточнения»
 
 - **Цель:** выучить 8 важнейших союзов и связок уровня A2 для связной речи.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** quizás, aunque, además, además de, sin embargo, contra, cualquier, los demás.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** quizás, aunque, además, además de, sin embargo, contra, cualquier, los demás.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -340,25 +348,27 @@
 | 6 | W | новое слово: además de — кроме | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (además — к тому же, кроме того…) | — |
 | 8 | I: ввод | ___ vamos a Valencia este puente.Возможно, мы поедем в Вале… → quizás | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (quizás — возможно, может быть…) | — |
-| 10 | W | новое слово: sin embargo — однако, тем не менее | — |
-| 11 | W | новое слово: contra — против | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (sin embargo — однако, тем не менее…) | — |
-| 13 | I: ввод | ___ español, estudio inglés.Кроме испанского, я учу английс… → además de | — |
-| 14 | W | новое слово: cualquier — любой | — |
-| 15 | W | новое слово: los demás — остальные | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (cualquier — любой…) | — |
-| 17 | I~: диктант | на слух «sin embargo» → sin embargo | — |
-| 18 | M: пары | Соедините пары: 6 пар (quizás — возможно…) | — |
-| 19 | C~: выбор на слух | на слух «Puedes llamarme a cualquier hora el dom…» → Можешь позвонить мне в любое время в во… | — |
-| 20 | C~: выбор на слух | на слух «Ana ya llegó; los demás vienen en metro.» → Ана уже пришла, а остальные едут на мет… | — |
-| 21 | I: ввод | Yo voy en tren y ___ vienen en coche.Я еду на поезде, а ост… → los demás | — |
-| 22 | C: выбор | El hotel era muy bonito; ___, estaba lejos del centro. → sin embargo | — |
-| 23 | I: ввод | любой (перед существительным) → cualquier | — |
-| 24 | I: ввод | остальные → los demás | — |
-| 25 | I: ввод | однако, тем не менее → sin embargo | — |
+| 9 | I: ввод | хотя → aunque | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (quizás — возможно, может быть…) | — |
+| 11 | W | новое слово: sin embargo — однако, тем не менее | — |
+| 12 | W | новое слово: contra — против | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (sin embargo — однако, тем не менее…) | — |
+| 14 | I: ввод | ___ español, estudio inglés.Кроме испанского, я учу английс… → además de | — |
+| 15 | I: ввод | к тому же, кроме того → además | — |
+| 16 | W | новое слово: cualquier — любой | — |
+| 17 | W | новое слово: los demás — остальные | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (cualquier — любой…) | — |
+| 19 | I~: диктант | на слух «sin embargo» → sin embargo | — |
+| 20 | M: пары | Соедините пары: 6 пар (quizás — возможно…) | — |
+| 21 | C~: выбор на слух | на слух «Puedes llamarme a cualquier hora el dom…» → Можешь позвонить мне в любое время в во… | — |
+| 22 | C~: выбор на слух | на слух «Ana ya llegó; los demás vienen en metro.» → Ана уже пришла, а остальные едут на мет… | — |
+| 23 | I: ввод | Yo voy en tren y ___ vienen en coche.Я еду на поезде, а ост… → los demás | — |
+| 24 | C: выбор | El hotel era muy bonito; ___, estaba lejos del centro. → sin embargo | — |
+| 25 | I: ввод | любой (перед существительным) → cualquier | — |
+| 26 | I: ввод | остальные → los demás | — |
+| 27 | I: ввод | однако, тем не менее → sin embargo | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `planes_deseos/escucha_vocab_tiempo_fiestas` — «На слух · Праздники и погода»
 

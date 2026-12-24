@@ -1215,6 +1215,26 @@ test('Э5: A0 and A1 exams match the spec on every attempt and change on retake'
   }
 });
 
+test('word recall: a plain instruction, the translation and the picture (or a grey placeholder) in one row', () => {
+  const run = context(site);
+  const w = '{es: "el café", ru: "кофе; кафе", say: "el café", emoji: "", ex: []}';
+  const at = level => run(`LESSONS.findIndex((L, i) => levelOf(i) === "${level}")`);
+  const step = (word, level, variant = 0) => J(run, `practicePrompt(${word}, ${variant}, ${at(level)})`);
+  assert.equal(step(w, 'A0').title, 'Напишите по-испански с артиклем');
+  assert.equal(step(w, 'A0').q, 'кофе; кафе');
+  assert.equal(step(w.replaceAll('el café', 'juntar'), 'B1').title, 'Напишите по-испански');
+  assert.equal(step(w, 'B2').q, '¿Cómo se dice «кофе; кафе»? (con el o la)');
+  // Диктант без звука превращается в то же задание.
+  const silent = J(run, `altStep(practicePrompt({...${w}, img: "i/x.webp"}, 1, ${at('A0')}))`);
+  assert.equal(silent.title, 'Напишите по-испански с артиклем');
+  assert.equal(silent.img, 'el café');
+  const view = (extra, level) => run(`(() => { const i = ${at(level)}, w = {...${w}, ...${extra}}; WORDS.set(w.es, w);
+    startLesson(i); S.steps = [practicePrompt(w, 0, i)]; S.at = 0; S.state = null; render(); return playerView(); })()`);
+  assert.match(view('{img: "i/x.webp"}', 'A0'), /class="qrow"><button[^>]*folio-art-qpic.*<\/button><div class="q qtext">кофе; кафе/s);
+  assert.match(view('{ph: "b1_43_x"}', 'B1'), /class="qrow"><span class="qpic qph" data-ph="b1_43_x"/);
+  assert.doesNotMatch(view('{}', 'B1'), /qrow/);
+});
+
 // Приёмка 13: у каждого перестроенного урока есть карта слайдов (docs/site_slide_maps), и её сигнатура совпадает
 // с шагами, которые строит движок (node tools/site_steps.cjs <урок> --done).
 test('приёмка 13: slide maps match what the engine builds', () => {
@@ -1527,6 +1547,36 @@ test('Every vocabulary card has spaced practice; new runs are limited to three c
     for(const w of L.words.filter(w=>w.srs))assert.ok(seen.has(w.es),L.id+' / '+w.es);
   }
   assert.equal(seen.size,new Set(site.lessons.flatMap(l=>l.words.map(w=>w.es))).size);
+});
+
+test('up to two more words per lesson are written from the translation, never the same word twice', () => {
+  const run = context(site);
+  let total = 0;
+  for (const [i, L] of site.lessons.entries()) {
+    run('P=fresh();startLesson(' + i + ')');
+    const steps = J(run, 'S.steps.map(st => ({type: st.type, more: !!st.more, practice: !!st.practice, a: st.a, es: st.es, q: st.q, img: st.img, chat: !!st.chat, word: st.word?.es}))');
+    const more = steps.filter(st => st.more);
+    total += more.length;
+    assert.ok(more.length <= 2, L.id);
+    for (const st of more) {
+      assert.equal(st.type, 'write', L.id);
+      const same = steps.filter(x => x.type === 'write' && x.a?.[0] === st.a[0]);
+      assert.equal(same.length, 1, `${L.id}: «${st.a[0]}» спросили дважды`);
+      const k = steps.indexOf(st);
+      assert.ok(steps.findIndex(x => x.word === st.a[0]) < k, L.id);
+      assert.ok(!(steps[k - 1]?.chat && steps[k + 1]?.chat), `${L.id}: задание разорвало разговор`);
+    }
+  }
+  assert.ok(total > 1000, String(total));
+});
+
+test('a lesson left unfinished before the extra words appeared goes on from the same step', () => {
+  const run = context(site);
+  const i = site.lessons.findIndex((L, k) => { run(`P=fresh();startLesson(${k})`); return run('S.steps.some(st => st.more)'); });
+  const was = run('S.steps.filter(st => !st.more).length');
+  run(`globalThis.__d = {id: LESSONS[${i}].id, v: LESSONS[${i}].version || 1, n: ${was}, at: 3}; localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify(__d)); startLesson(${i})`);
+  assert.equal(run('S.at'), 3);
+  assert.equal(run('S.steps.length'), was);
 });
 
 test('progress page shows the route by level, grammar and a hint for a new student', () => {

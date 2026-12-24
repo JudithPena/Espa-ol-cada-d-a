@@ -9,8 +9,8 @@
 ## Урок `por_la_ciudad/perdone` — «Perdone, ¿cómo voy al museo?»
 
 - **Цель:** понять на слух, как пройти.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** seguir, girar, la esquina, el semáforo, cruzar, enfrente de.
-- **Интерактив:** выбор 7, ввод 3, сборка 2, пары 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** seguir, girar, la esquina, el semáforo, cruzar, enfrente de.
+- **Интерактив:** выбор 7, ввод 5, сборка 2, пары 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,25 +27,27 @@
 | 11 | W | новое слово: enfrente de — напротив | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el semáforo — светофор…) | — |
 | 13 | I: ввод | La farmacia está en ___.Аптека на углу. → la esquina | — |
-| 14 | I: ввод | Cruce en ___.Переходите на светофоре. → el semáforo | — |
-| 15 | C: выбор | ¿Hasta dónde tiene que seguir todo recto? → Hasta el semáforo. | `prado` |
-| 16 | C: выбор | ¿Qué hay en la esquina? → Una farmacia. | `prado` |
-| 17 | C: выбор | ¿Qué calle tiene que tomar después? → La segunda a la izquierda. | `prado` |
-| 18 | C: выбор | ¿Dónde está el museo? → Al final de la calle, enfrente de un pa… | `prado` |
-| 19 | T: compare | Дорогу объясняют на «ты» и на «вы» | — |
-| 20 | S: группы | «Ты» или «вы»?: tú / usted | — |
-| 21 | I~: диктант | на слух «Siga todo recto hasta el semáforo.» → Siga todo recto hasta el semáforo | — |
-| 22 | C~: выбор на слух | на слух «Gira a la izquierda en la esquina.» → Поверни налево на углу. | — |
-| 23 | B: сборка | Cruce la calle y gire a la derecha. | — |
-| 24 | B: сборка | El museo está enfrente de un parque. | — |
+| 14 | I: ввод | продолжать (путь), идти дальше → seguir | — |
+| 15 | I: ввод | Cruce en ___.Переходите на светофоре. → el semáforo | — |
+| 16 | I: ввод | повернуть → girar | — |
+| 17 | C: выбор | ¿Hasta dónde tiene que seguir todo recto? → Hasta el semáforo. | `prado` |
+| 18 | C: выбор | ¿Qué hay en la esquina? → Una farmacia. | `prado` |
+| 19 | C: выбор | ¿Qué calle tiene que tomar después? → La segunda a la izquierda. | `prado` |
+| 20 | C: выбор | ¿Dónde está el museo? → Al final de la calle, enfrente de un pa… | `prado` |
+| 21 | T: compare | Дорогу объясняют на «ты» и на «вы» | — |
+| 22 | S: группы | «Ты» или «вы»?: tú / usted | — |
+| 23 | I~: диктант | на слух «Siga todo recto hasta el semáforo.» → Siga todo recto hasta el semáforo | — |
+| 24 | C~: выбор на слух | на слух «Gira a la izquierda en la esquina.» → Поверни налево на углу. | — |
+| 25 | B: сборка | Cruce la calle y gire a la derecha. | — |
+| 26 | B: сборка | El museo está enfrente de un parque. | — |
 
-Сигнатура: `T(text+dialogue) C@prado×2 W×3 M×2 W×3 M I×2 C@prado×4 T(compare) S I~ C~ B×2`
+Сигнатура: `T(text+dialogue) C@prado×2 W×3 M×2 W×3 M I×4 C@prado×4 T(compare) S I~ C~ B×2`
 
 ## Урок `por_la_ciudad/indicaciones` — «Al lado de, enfrente de, entre…»
 
 - **Цель:** объяснить дорогу и сказать, где что находится.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** la avenida, principal, la oficina de turismo.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la avenida, principal, la oficina de turismo.
+- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -57,27 +59,29 @@
 | 6 | I: ввод | Sigue todo recto. → (usted) ___ todo recto. → Siga | — |
 | 7 | I: ввод | Cruza la avenida. → (usted) ___ la avenida. → Cruce | — |
 | 8 | I: ввод | Cruza ___.Перейди проспект. → la avenida | — |
-| 9 | I: ввод | Gira a la izquierda. → (usted) ___ a la izquierda. → Gire | — |
-| 10 | I: ввод | Toma la segunda calle. → (usted) ___ la segunda calle. → Tome | — |
-| 11 | T: table + note | Где находится | — |
-| 12 | C: выбор | El café está ___ el banco y el cine. → entre | — |
-| 13 | C: выбор | La parada está ___ hotel, al otro lado de la calle. → enfrente del | — |
-| 14 | C: выбор | Hay una farmacia ___ esquina. → en la | — |
-| 15 | C~: выбор на слух | на слух «La oficina de turismo está al lado del …» → Туристический офис рядом с музеем. | — |
-| 16 | B: сборка | La oficina de turismo está en la avenida principal. | — |
-| 17 | B: сборка | Toma la primera calle a la izquierda. | — |
-| 18 | I: ввод | Банк напротив гостиницы. → El banco está enfrente del hotel | — |
-| 19 | O: письмо по признакам | Объясните другу на «ты», как пройти от вашего дома до ближа…; образец: Sal de casa y gira a la derecha. Sigue … | — |
-| 20 | Q: тест | El cine está ___ final de la calle. → al | — |
-| 21 | Q: тест | Señora, ___ la avenida y gire a la izquierda. → cruce | — |
+| 9 | I: ввод | туристический офис → la oficina de turismo | — |
+| 10 | I: ввод | главный → principal | — |
+| 11 | I: ввод | Gira a la izquierda. → (usted) ___ a la izquierda. → Gire | — |
+| 12 | I: ввод | Toma la segunda calle. → (usted) ___ la segunda calle. → Tome | — |
+| 13 | T: table + note | Где находится | — |
+| 14 | C: выбор | El café está ___ el banco y el cine. → entre | — |
+| 15 | C: выбор | La parada está ___ hotel, al otro lado de la calle. → enfrente del | — |
+| 16 | C: выбор | Hay una farmacia ___ esquina. → en la | — |
+| 17 | C~: выбор на слух | на слух «La oficina de turismo está al lado del …» → Туристический офис рядом с музеем. | — |
+| 18 | B: сборка | La oficina de turismo está en la avenida principal. | — |
+| 19 | B: сборка | Toma la primera calle a la izquierda. | — |
+| 20 | I: ввод | Банк напротив гостиницы. → El banco está enfrente del hotel | — |
+| 21 | O: письмо по признакам | Объясните другу на «ты», как пройти от вашего дома до ближа…; образец: Sal de casa y gira a la derecha. Sigue … | — |
+| 22 | Q: тест | El cine está ___ final de la calle. → al | — |
+| 23 | Q: тест | Señora, ___ la avenida y gire a la izquierda. → cruce | — |
 
-Сигнатура: `W×3 M T(table) I×5 T(table+note) C×3 C~ B×2 I O Q×2`
+Сигнатура: `W×3 M T(table) I×7 T(table+note) C×3 C~ B×2 I O Q×2`
 
 ## Урок `por_la_ciudad/metro` — «¿Qué línea va a Sol?»
 
 - **Цель:** спросить и объяснить, как доехать на метро.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** la línea, bajarse, hacer transbordo, andando.
-- **Интерактив:** выбор 8, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** la línea, bajarse, hacer transbordo, andando.
+- **Интерактив:** выбор 8, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -88,23 +92,25 @@
 | 5 | W | новое слово: andando — пешком (разг.) | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (hacer transbordo — сделать пересадку…) | — |
 | 7 | I~: диктант | на слух «la línea» → la línea | — |
-| 8 | I: ввод | Desde allí puedes ir ___.Оттуда можно дойти пешком. → andando | — |
-| 9 | T: text + dialogue | Ирина объясняет Тому, как доехать до площади Пуэрта-дель-Соль. | — |
-| 10 | C: выбор | ¿Qué línea tiene que tomar Tom? → La línea uno. | `linea` |
-| 11 | C: выбор | ¿Cuántas paradas son? → Cuatro. | `linea` |
-| 12 | C: выбор | ¿Tiene que hacer transbordo? → No, es directo. | `linea` |
-| 13 | C: выбор | ¿Dónde se baja Tom? → En Sol. | `linea` |
-| 14 | C: выбор | ¿Cómo va de Sol al restaurante? → Andando. | `linea` |
-| 15 | T: note | Bajarse — «выходить из транспорта», subir — «садиться». В инструкции местоимение пишется … | — |
-| 16 | I: ввод | Выходи на Соль. (на «ты») → Bájate en Sol | — |
-| 17 | I: ввод | Это в десяти минутах пешком. → Está a diez minutos a pie | — |
-| 18 | C~: выбор на слух | на слух «Toma la línea dos y haz transbordo en S…» → Садись на вторую линию и сделай пересад… | — |
-| 19 | B: сборка | Son cuatro paradas: bájate en Sol. | — |
-| 20 | O: письмо по признакам | Объясните другу на «ты», как доехать от вашего дома до цент…; образец: Toma el metro, la línea tres, y bájate … | — |
-| 21 | Q: тест | En Sol tienes que hacer ___ a la línea tres. → transbordo | — |
-| 22 | Q: тест | La estación está ___ cinco minutos a pie. → a | — |
+| 8 | I: ввод | выходить (из транспорта) → bajarse | — |
+| 9 | I: ввод | Desde allí puedes ir ___.Оттуда можно дойти пешком. → andando | — |
+| 10 | I: ввод | сделать пересадку → hacer transbordo | — |
+| 11 | T: text + dialogue | Ирина объясняет Тому, как доехать до площади Пуэрта-дель-Соль. | — |
+| 12 | C: выбор | ¿Qué línea tiene que tomar Tom? → La línea uno. | `linea` |
+| 13 | C: выбор | ¿Cuántas paradas son? → Cuatro. | `linea` |
+| 14 | C: выбор | ¿Tiene que hacer transbordo? → No, es directo. | `linea` |
+| 15 | C: выбор | ¿Dónde se baja Tom? → En Sol. | `linea` |
+| 16 | C: выбор | ¿Cómo va de Sol al restaurante? → Andando. | `linea` |
+| 17 | T: note | Bajarse — «выходить из транспорта», subir — «садиться». В инструкции местоимение пишется … | — |
+| 18 | I: ввод | Выходи на Соль. (на «ты») → Bájate en Sol | — |
+| 19 | I: ввод | Это в десяти минутах пешком. → Está a diez minutos a pie | — |
+| 20 | C~: выбор на слух | на слух «Toma la línea dos y haz transbordo en S…» → Садись на вторую линию и сделай пересад… | — |
+| 21 | B: сборка | Son cuatro paradas: bájate en Sol. | — |
+| 22 | O: письмо по признакам | Объясните другу на «ты», как доехать от вашего дома до цент…; образец: Toma el metro, la línea tres, y bájate … | — |
+| 23 | Q: тест | En Sol tienes que hacer ___ a la línea tres. → transbordo | — |
+| 24 | Q: тест | La estación está ___ cinco minutos a pie. → a | — |
 
-Сигнатура: `W×2 M W×2 M I~ I T(text+dialogue) C@linea×5 T(note) I×2 C~ B O Q×2`
+Сигнатура: `W×2 M W×2 M I~ I×3 T(text+dialogue) C@linea×5 T(note) I×2 C~ B O Q×2`
 
 ## Урок `por_la_ciudad/uso_como_era_vocab_materiales` — «Выбираем подарок»
 
@@ -128,8 +134,8 @@
 ## Урок `por_la_ciudad/permiso` — «¿Puedo…? ¿Te importa…?»
 
 - **Цель:** попросить разрешения и о небольшой услуге.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** ¿te importa…?, por supuesto, prohibido/a, aparcar, repetir.
-- **Интерактив:** выбор 9, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** ¿te importa…?, por supuesto, prohibido/a, aparcar, repetir.
+- **Интерактив:** выбор 9, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -141,24 +147,26 @@
 | 6 | W | новое слово: repetir — повторять | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (aparcar — парковаться…) | — |
 | 8 | C: выбор |  → ¿te importa…? | — |
-| 9 | T: table | Как попросить | — |
-| 10 | C: выбор | Вы в гостях, в комнате жарко. Как попросить разрешения откр… → ¿Puedo abrir la ventana? | — |
-| 11 | C: выбор | Вы не расслышали продавца. Как попросить повторить, на «вы»? → ¿Puede repetir, por favor? | — |
-| 12 | I~: диктант | на слух «repetir» → repetir | — |
-| 13 | C: выбор | Разрешите. → Por supuesto. | — |
-| 14 | C: выбор | ¿Se puede aparcar aquí? — No, lo siento, está ___. → prohibido | — |
-| 15 | T: table + note | Как ответить | — |
-| 16 | C: выбор | Согласитесь. → No, claro que no. | — |
-| 17 | C~: выбор на слух | на слух «¿Te importa hablar más despacio?» → Тебе не трудно говорить помедленнее? | — |
-| 18 | I: ввод | Можно мне заплатить картой? → ¿Puedo pagar con tarjeta? | — |
-| 19 | I: ввод | Вы можете мне помочь? (на «вы») → ¿Me puede ayudar? | — |
-| 20 | I: ввод | Тебе не трудно повторить? → ¿Te importa repetir? | — |
-| 21 | B: сборка | Lo siento, aquí está prohibido aparcar. | — |
-| 22 | O: письмо по признакам | Напишите две вежливые просьбы: соседу по квартире (на «ты»)…; образец: Pablo, ¿te importa cerrar la ventana? H… | — |
-| 23 | Q: тест | — ¿Te importa ayudarme? — No, ___. → claro que no | — |
-| 24 | Q: тест | Señor, ¿___ repetir, por favor? → puede | — |
+| 9 | I: ввод | разумеется, конечно → por supuesto | — |
+| 10 | T: table | Как попросить | — |
+| 11 | C: выбор | Вы в гостях, в комнате жарко. Как попросить разрешения откр… → ¿Puedo abrir la ventana? | — |
+| 12 | C: выбор | Вы не расслышали продавца. Как попросить повторить, на «вы»? → ¿Puede repetir, por favor? | — |
+| 13 | I~: диктант | на слух «repetir» → repetir | — |
+| 14 | I: ввод | парковаться → aparcar | — |
+| 15 | C: выбор | Разрешите. → Por supuesto. | — |
+| 16 | C: выбор | ¿Se puede aparcar aquí? — No, lo siento, está ___. → prohibido | — |
+| 17 | T: table + note | Как ответить | — |
+| 18 | C: выбор | Согласитесь. → No, claro que no. | — |
+| 19 | C~: выбор на слух | на слух «¿Te importa hablar más despacio?» → Тебе не трудно говорить помедленнее? | — |
+| 20 | I: ввод | Можно мне заплатить картой? → ¿Puedo pagar con tarjeta? | — |
+| 21 | I: ввод | Вы можете мне помочь? (на «вы») → ¿Me puede ayudar? | — |
+| 22 | I: ввод | Тебе не трудно повторить? → ¿Te importa repetir? | — |
+| 23 | B: сборка | Lo siento, aquí está prohibido aparcar. | — |
+| 24 | O: письмо по признакам | Напишите две вежливые просьбы: соседу по квартире (на «ты»)…; образец: Pablo, ¿te importa cerrar la ventana? H… | — |
+| 25 | Q: тест | — ¿Te importa ayudarme? — No, ___. → claro que no | — |
+| 26 | Q: тест | Señor, ¿___ repetir, por favor? → puede | — |
 
-Сигнатура: `W×3 M W×2 M V T(table) C×2 I~ C×2 T(table+note) C C~ I×3 B O Q×2`
+Сигнатура: `W×3 M W×2 M V I T(table) C×2 I~ I C×2 T(table+note) C C~ I×3 B O Q×2`
 
 ## Урок `por_la_ciudad/repaso_quedamos_2` — «Вспоминаем · а что если…? · увидимся»
 
@@ -180,8 +188,8 @@
 ## Урок `por_la_ciudad/se_impersonal` — «Se habla español, se vende piso»
 
 - **Цель:** понять вывески и объявления и сказать, что где можно.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** vender, alquilar, el cartel.
-- **Интерактив:** выбор 7, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** vender, alquilar, el cartel.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -193,19 +201,21 @@
 | 6 | M: пары | Что написано на вывеске?: 5 пар (Se habla inglés — здесь говорят по-английс……) | — |
 | 7 | C: выбор | Se ___ pisos en el centro. → alquilan | — |
 | 8 | I: ввод | ¿Qué dice ___?Что написано на вывеске? → el cartel | — |
-| 9 | C: выбор | Aquí no se ___ fumar. → puede | — |
-| 10 | C: выбор | El cartel dice «Se alquila». ¿Qué significa? → Сдаётся. | — |
-| 11 | C: выбор | Perdone, ¿cómo se ___ al aeropuerto? → va | — |
-| 12 | C~: выбор на слух | на слух «En esta tienda se alquilan bicis por ho…» → В этом магазине можно взять велосипед н… | — |
-| 13 | I: ввод | Здесь говорят по-испански. → Aquí se habla español | — |
-| 14 | I: ввод | Продаётся машина. → Se vende coche | — |
-| 15 | I: ввод | Как пройти к вокзалу? → ¿Cómo se va a la estación? | — |
-| 16 | B: сборка | No se puede aparcar delante de la puerta. | — |
-| 17 | O: письмо по признакам | Какие правила у вас дома или на работе? Напишите две-три фр…; образец: En mi casa no se puede fumar. Se puede … | — |
-| 18 | Q: тест | Se ___ bicis por horas. → alquilan | — |
-| 19 | Q: тест | Что значит «Se vende»? → Продаётся. | — |
+| 9 | I: ввод | продавать → vender | — |
+| 10 | I: ввод | снимать, сдавать (в аренду) → alquilar | — |
+| 11 | C: выбор | Aquí no se ___ fumar. → puede | — |
+| 12 | C: выбор | El cartel dice «Se alquila». ¿Qué significa? → Сдаётся. | — |
+| 13 | C: выбор | Perdone, ¿cómo se ___ al aeropuerto? → va | — |
+| 14 | C~: выбор на слух | на слух «En esta tienda se alquilan bicis por ho…» → В этом магазине можно взять велосипед н… | — |
+| 15 | I: ввод | Здесь говорят по-испански. → Aquí se habla español | — |
+| 16 | I: ввод | Продаётся машина. → Se vende coche | — |
+| 17 | I: ввод | Как пройти к вокзалу? → ¿Cómo se va a la estación? | — |
+| 18 | B: сборка | No se puede aparcar delante de la puerta. | — |
+| 19 | O: письмо по признакам | Какие правила у вас дома или на работе? Напишите две-три фр…; образец: En mi casa no se puede fumar. Se puede … | — |
+| 20 | Q: тест | Se ___ bicis por horas. → alquilan | — |
+| 21 | Q: тест | Что значит «Se vende»? → Продаётся. | — |
 
-Сигнатура: `W×3 M T(text+table+note) M C I C×3 C~ I×3 B O Q×2`
+Сигнатура: `W×3 M T(text+table+note) M C I×3 C×3 C~ I×3 B O Q×2`
 
 ## Урок `por_la_ciudad/uso_que_paso_vocab_emergencias` — «Рассказываем, что случилось»
 
@@ -229,8 +239,8 @@
 ## Урок `por_la_ciudad/lectura` — «Cómo llegar a mi casa»
 
 - **Цель:** понять объяснение дороги в письме и ответить.
-- **Длина:** 15 шагов, около 9 минут. **Новая лексика:** la iglesia, el ayuntamiento, el portal.
-- **Интерактив:** выбор 5, ввод 3, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 17 шагов, около 10 минут. **Новая лексика:** la iglesia, el ayuntamiento, el portal.
+- **Интерактив:** выбор 5, ввод 5, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -240,17 +250,19 @@
 | 4 | M: пары | Найдите пары по памяти: 3 пар (la iglesia — церковь…) | — |
 | 5 | M: пары | Соедините пары: 3 пар (la iglesia — церковь…) | — |
 | 6 | I~: диктант | на слух «el ayuntamiento» → el ayuntamiento | — |
-| 7 | T: text + reading | Ольга пишет двоюродной сестре Наталье, как дойти до её квартиры в Валенсии. | — |
-| 8 | C: выбор | ¿Qué tiene que hacer Natalia al salir de la estación? → Girar a la derecha. | `camino` |
-| 9 | C: выбор | ¿Qué hay en la segunda esquina? → Un banco. | `camino` |
-| 10 | C: выбор | ¿Dónde está la casa de Olga? → Enfrente de la iglesia, al lado de una … | `camino` |
-| 11 | C: выбор | ¿Cuántos minutos son andando? → Quince. | `camino` |
-| 12 | I: ввод | ¿En qué piso vive Olga? → En el tercero | `camino` |
-| 13 | I: ввод | Как в письме сказано «поднимись на лифте»? → sube en el ascensor | `camino` |
-| 14 | C~: выбор на слух | на слух «Al salir de la estación, gira a la dere…» → Выйдя из вокзала, поверни направо. | — |
-| 15 | O: письмо по признакам | Вы — Наталья. Ответьте Ольге: поблагодарите, скажите, во ск…; образец: ¡Gracias, Olga! Llego a las siete. ¿Te … | — |
+| 7 | I: ввод | церковь → la iglesia | — |
+| 8 | I: ввод | подъезд, вход в дом → el portal | — |
+| 9 | T: text + reading | Ольга пишет двоюродной сестре Наталье, как дойти до её квартиры в Валенсии. | — |
+| 10 | C: выбор | ¿Qué tiene que hacer Natalia al salir de la estación? → Girar a la derecha. | `camino` |
+| 11 | C: выбор | ¿Qué hay en la segunda esquina? → Un banco. | `camino` |
+| 12 | C: выбор | ¿Dónde está la casa de Olga? → Enfrente de la iglesia, al lado de una … | `camino` |
+| 13 | C: выбор | ¿Cuántos minutos son andando? → Quince. | `camino` |
+| 14 | I: ввод | ¿En qué piso vive Olga? → En el tercero | `camino` |
+| 15 | I: ввод | Как в письме сказано «поднимись на лифте»? → sube en el ascensor | `camino` |
+| 16 | C~: выбор на слух | на слух «Al salir de la estación, gira a la dere…» → Выйдя из вокзала, поверни направо. | — |
+| 17 | O: письмо по признакам | Вы — Наталья. Ответьте Ольге: поблагодарите, скажите, во ск…; образец: ¡Gracias, Olga! Llego a las siete. ¿Te … | — |
 
-Сигнатура: `W×3 M×2 I~ T(text+reading) C@camino×4 I@camino×2 C~ O`
+Сигнатура: `W×3 M×2 I~ I×2 T(text+reading) C@camino×4 I@camino×2 C~ O`
 
 ## Урок `por_la_ciudad/repaso_quedamos_4` — «Вспоминаем · связь · предлагать»
 
@@ -275,12 +287,12 @@
 
 - **Цель:** понять объявление в метро и объяснить дорогу туристу.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 4, сборка 1, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 5, ввод 4, письмо 2; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | Ven a casa y ayuda a tu hermano. | — |
-| 2 | I: ввод | (usted, pasar) ___, la médica le espera. → Pase | — |
+| 1 | C~: выбор на слух | на слух «No te preocupes, pregúntame si tienes p…» → Не беспокойся, спроси меня, если есть в… | — |
+| 2 | I: ввод | (rellenar) ___ este formulario. → Rellene | — |
 | 3 | T: text + dialogue | Вы едете в метро. Послушайте объявление: текста нет. | — |
 | 4 | C: выбор | ¿Cuál es la próxima parada? → Sol. | `anuncio` |
 | 5 | C: выбор | ¿A qué líneas puede hacer transbordo? → A la dos y a la tres. | `anuncio` |
@@ -299,8 +311,8 @@
 ## Урок `por_la_ciudad/vocab_servicios_ciudad` — «Магазины, услуги и банкомат»
 
 - **Цель:** выучить 8 слов про городские магазины, прачечную, киоск и банкомат.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la papelería, la lavandería, la zapatería, el quiosco, el almacén, los grandes almacenes, el cajero automático, el local.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la papelería, la lavandería, la zapatería, el quiosco, el almacén, los grandes almacenes, el cajero automático, el local.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -312,25 +324,27 @@
 | 6 | W | новое слово: el quiosco — киоск | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la zapatería — обувной магазин…) | — |
 | 8 | I~: диктант | на слух «la lavandería» → la lavandería | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la papelería — канцтовары, магазин канц……) | — |
-| 10 | W | новое слово: el almacén — магазин, склад | — |
-| 11 | W | новое слово: los grandes almacenes — универмаг | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el almacén — магазин, склад…) | — |
-| 13 | I: ввод | Вспомните по карточке: обувной магазин (с артиклем) → la zapatería | — |
-| 14 | W | новое слово: el cajero automático — банкомат | — |
-| 15 | W | новое слово: el local — помещение, заведение | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el cajero automático — банкомат…) | — |
-| 17 | I: ввод | En ___ puedes comprar ropa y comida.В универмаге можно купи… → los grandes almacenes | — |
-| 18 | M: пары | Соедините пары: 6 пар (la papelería — магазин канцтоваров…) | — |
-| 19 | C~: выбор на слух | на слух «Necesito sacar dinero del cajero automá…» → Мне нужно снять деньги в банкомате. | — |
-| 20 | C~: выбор на слух | на слух «En esta esquina se vende un local muy g…» → На этом углу продаётся очень большое по… | — |
-| 21 | I~: диктант | на слух «el cajero automático» → el cajero automático | — |
-| 22 | C: выбор | Para comprar cuadernos y bolígrafos voy a la ___. → papelería | — |
-| 23 | I: ввод | банкомат → el cajero automático | — |
-| 24 | I: ввод | помещение → el local | — |
-| 25 | I: ввод | универмаг → los grandes almacenes | — |
+| 9 | I: ввод | канцтовары, магазин канцтоваров → la papelería | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la papelería — канцтовары, магазин канц……) | — |
+| 11 | W | новое слово: el almacén — магазин, склад | — |
+| 12 | W | новое слово: los grandes almacenes — универмаг | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el almacén — магазин, склад…) | — |
+| 14 | I: ввод | обувной магазин → la zapatería | — |
+| 15 | I: ввод | киоск → el quiosco | — |
+| 16 | W | новое слово: el cajero automático — банкомат | — |
+| 17 | W | новое слово: el local — помещение, заведение | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el cajero automático — банкомат…) | — |
+| 19 | I: ввод | En ___ puedes comprar ropa y comida.В универмаге можно купи… → los grandes almacenes | — |
+| 20 | M: пары | Соедините пары: 6 пар (la papelería — магазин канцтоваров…) | — |
+| 21 | C~: выбор на слух | на слух «Necesito sacar dinero del cajero automá…» → Мне нужно снять деньги в банкомате. | — |
+| 22 | C~: выбор на слух | на слух «En esta esquina se vende un local muy g…» → На этом углу продаётся очень большое по… | — |
+| 23 | I~: диктант | на слух «el cajero automático» → el cajero automático | — |
+| 24 | C: выбор | Para comprar cuadernos y bolígrafos voy a la ___. → papelería | — |
+| 25 | I: ввод | банкомат → el cajero automático | — |
+| 26 | I: ввод | помещение → el local | — |
+| 27 | I: ввод | универмаг → los grandes almacenes | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `por_la_ciudad/escucha_vocab_servicios_ciudad` — «На слух · Дела в центре города»
 
@@ -389,8 +403,8 @@
 ## Урок `por_la_ciudad/vocab_peluqueria_ciudad` — «Парикмахерская и сервис»
 
 - **Цель:** выучить 8 слов и выражений для визита в парикмахерскую и общения с персоналом.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la peluquería, el peluquero, cortarse el pelo, el champú, las tijeras, arreglarse, el servicio, atender.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** la peluquería, el peluquero, cortarse el pelo, el champú, las tijeras, arreglarse, el servicio, atender.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -401,32 +415,34 @@
 | 5 | W | новое слово: cortarse el pelo — стричься, подстригаться | — |
 | 6 | W | новое слово: el champú — шампунь | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (cortarse el pelo — стричься, подстригаться…) | — |
-| 8 | I: ввод | Вспомните по карточке: парикмахер (с артиклем) → el peluquero | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la peluquería — парикмахерская…) | — |
-| 10 | W | новое слово: las tijeras — ножницы | — |
-| 11 | W | новое слово: arreglarse — приводить себя в порядок | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (las tijeras — ножницы…) | — |
-| 13 | I: ввод | Вспомните по карточке: стричься, подстригаться → cortarse el pelo | — |
-| 14 | W | новое слово: el servicio — обслуживание, сервис | — |
-| 15 | W | новое слово: atender — обслуживать, принимать | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el servicio — обслуживание, сервис…) | — |
-| 17 | I~: диктант | на слух «arreglarse» → arreglarse | — |
-| 18 | M: пары | Соедините пары: 6 пар (la peluquería — парикмахерская…) | — |
-| 19 | C~: выбор на слух | на слух «En esta peluquería el servicio es muy b…» → В этой парикмахерской очень хороший сер… | — |
-| 20 | C~: выбор на слух | на слух «Voy a arreglarme rápido porque ya nos e…» → Я быстро приведу себя в порядок, потому… | — |
-| 21 | I: ввод | En este hotel ___ es excelente.В этом отеле отличное обслуж… → el servicio | — |
-| 22 | C: выбор | Necesito ir a la peluquería para ___. → cortarme el pelo | — |
-| 23 | I: ввод | обслуживание, сервис → el servicio | — |
-| 24 | I: ввод | обслуживать, принимать (инфинитив) → atender | — |
-| 25 | I: ввод | подстричься (инфинитив) → cortarse el pelo | — |
+| 8 | I: ввод | парикмахер → el peluquero | — |
+| 9 | I: ввод | парикмахерская → la peluquería | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la peluquería — парикмахерская…) | — |
+| 11 | W | новое слово: las tijeras — ножницы | — |
+| 12 | W | новое слово: arreglarse — приводить себя в порядок | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (las tijeras — ножницы…) | — |
+| 14 | I: ввод | стричься, подстригаться → cortarse el pelo | — |
+| 15 | I: ввод | шампунь → el champú | — |
+| 16 | W | новое слово: el servicio — обслуживание, сервис | — |
+| 17 | W | новое слово: atender — обслуживать, принимать | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el servicio — обслуживание, сервис…) | — |
+| 19 | I~: диктант | на слух «arreglarse» → arreglarse | — |
+| 20 | M: пары | Соедините пары: 6 пар (la peluquería — парикмахерская…) | — |
+| 21 | C~: выбор на слух | на слух «En esta peluquería el servicio es muy b…» → В этой парикмахерской очень хороший сер… | — |
+| 22 | C~: выбор на слух | на слух «Voy a arreglarme rápido porque ya nos e…» → Я быстро приведу себя в порядок, потому… | — |
+| 23 | I: ввод | En este hotel ___ es excelente.В этом отеле отличное обслуж… → el servicio | — |
+| 24 | C: выбор | Necesito ir a la peluquería para ___. → cortarme el pelo | — |
+| 25 | I: ввод | обслуживание, сервис → el servicio | — |
+| 26 | I: ввод | обслуживать, принимать (инфинитив) → atender | — |
+| 27 | I: ввод | подстричься (инфинитив) → cortarse el pelo | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `por_la_ciudad/vocab_lugares_direcciones` — «Городские объекты и очереди»
 
 - **Цель:** выучить 8 слов про достопримечательности, очередь и разрешения в городе.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la fuente, el muro, la mezquita, el estadio, la cola, hacer cola, el permiso, dirigir.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** la fuente, el muro, la mezquita, el estadio, la cola, hacer cola, el permiso, dirigir.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -438,25 +454,27 @@
 | 6 | W | новое слово: el estadio — стадион | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la mezquita — мечеть…) | — |
 | 8 | I: ввод | Quedamos delante de ___ de la plaza.Встретимся перед фонтан… → la fuente | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la fuente — фонтан…) | — |
-| 10 | W | новое слово: la cola — очередь | — |
-| 11 | W | новое слово: hacer cola — стоять в очереди | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la cola — очередь…) | — |
-| 13 | I~: диктант | на слух «el estadio» → el estadio | — |
-| 14 | W | новое слово: el permiso — разрешение | — |
-| 15 | W | новое слово: dirigir — направлять, руководить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el permiso — разрешение…) | — |
-| 17 | I: ввод | Вспомните по карточке: очередь (с артиклем) → la cola | — |
-| 18 | M: пары | Соедините пары: 6 пар (la fuente — фонтан…) | — |
-| 19 | C~: выбор на слух | на слух «Para entrar allí hace falta pedir permi…» → Чтобы туда войти, нужно попросить разре… | — |
-| 20 | C~: выбор на слух | на слух «El director dirige todo el servicio del…» → Директор руководит всем обслуживанием с… | — |
-| 21 | I: ввод | Вспомните по карточке: направлять, руководить → dirigir | — |
-| 22 | C: выбор | No me gusta ___ en el súper los sábados. → hacer cola | — |
-| 23 | I: ввод | разрешение → el permiso | — |
-| 24 | I: ввод | руководить, направлять (инфинитив) → dirigir | — |
-| 25 | I: ввод | стоять в очереди (инфинитив) → hacer cola | — |
+| 9 | I: ввод | стена (каменная, городская) → el muro | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la fuente — фонтан…) | — |
+| 11 | W | новое слово: la cola — очередь | — |
+| 12 | W | новое слово: hacer cola — стоять в очереди | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la cola — очередь…) | — |
+| 14 | I~: диктант | на слух «el estadio» → el estadio | — |
+| 15 | I: ввод | мечеть → la mezquita | — |
+| 16 | W | новое слово: el permiso — разрешение | — |
+| 17 | W | новое слово: dirigir — направлять, руководить | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el permiso — разрешение…) | — |
+| 19 | I: ввод | очередь → la cola | — |
+| 20 | M: пары | Соедините пары: 6 пар (la fuente — фонтан…) | — |
+| 21 | C~: выбор на слух | на слух «Para entrar allí hace falta pedir permi…» → Чтобы туда войти, нужно попросить разре… | — |
+| 22 | C~: выбор на слух | на слух «El director dirige todo el servicio del…» → Директор руководит всем обслуживанием с… | — |
+| 23 | I: ввод | направлять, руководить → dirigir | — |
+| 24 | C: выбор | No me gusta ___ en el súper los sábados. → hacer cola | — |
+| 25 | I: ввод | разрешение → el permiso | — |
+| 26 | I: ввод | руководить, направлять (инфинитив) → dirigir | — |
+| 27 | I: ввод | стоять в очереди (инфинитив) → hacer cola | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 I C I×3`
 
 ## Урок `por_la_ciudad/repaso_recomiendo_3` — «Вспоминаем · свет · одалживать»
 
@@ -555,8 +573,8 @@
 ## Урок `por_la_ciudad/vocab_orientacion_a2` — «Ориентиры и использование сервисов»
 
 - **Цель:** выучить 6 выражений про расположение в пространстве и пользование банкоматом.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** junto a, al fondo, atrás, para atrás, el número secreto, utilizar.
-- **Интерактив:** выбор 3, ввод 4, сборка 1, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** junto a, al fondo, atrás, para atrás, el número secreto, utilizar.
+- **Интерактив:** выбор 3, ввод 6, сборка 1, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -571,16 +589,18 @@
 | 9 | W | новое слово: utilizar — использовать, пользоваться | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (para atrás — назад…) | — |
 | 11 | I: ввод | El quiosco está ___ la salida del metro.Киоск находится ряд… → junto a | — |
-| 12 | M: пары | Соедините пары: 6 пар (junto a — рядом с…) | — |
-| 13 | C~: выбор на слух | на слух «La papelería está al fondo de la calle,…» → Магазин канцтоваров в конце улицы, рядо… | — |
-| 14 | C~: выбор на слух | на слух «Para utilizar el cajero automático nece…» → Чтобы воспользоваться банкоматом, нужен… | — |
-| 15 | B: сборка | el número secreto | — |
-| 16 | C: выбор | Si giraste mal, da un paso ___ y mira el mapa. → para atrás | — |
-| 17 | I: ввод | рядом с фонтаном → junto a la fuente | — |
-| 18 | I: ввод | в глубине справа → al fondo a la derecha | — |
-| 19 | I: ввод | использовать (инфинитив) → utilizar | — |
+| 12 | I: ввод | в глубине, в конце → al fondo | — |
+| 13 | M: пары | Соедините пары: 6 пар (junto a — рядом с…) | — |
+| 14 | C~: выбор на слух | на слух «La papelería está al fondo de la calle,…» → Магазин канцтоваров в конце улицы, рядо… | — |
+| 15 | C~: выбор на слух | на слух «Para utilizar el cajero automático nece…» → Чтобы воспользоваться банкоматом, нужен… | — |
+| 16 | B: сборка | el número secreto | — |
+| 17 | I: ввод | сзади → atrás | — |
+| 18 | C: выбор | Si giraste mal, da un paso ___ y mira el mapa. → para atrás | — |
+| 19 | I: ввод | рядом с фонтаном → junto a la fuente | — |
+| 20 | I: ввод | в глубине справа → al fondo a la derecha | — |
+| 21 | I: ввод | использовать (инфинитив) → utilizar | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M C~×2 B C I×3`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M C~×2 B I C I×3`
 
 ## Урок `por_la_ciudad/drill_ciudad` — «Практика: город, сервисы и вывески»
 

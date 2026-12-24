@@ -9,8 +9,8 @@
 ## Урок `quiero_que/nevera` — «Solo un mes»
 
 - **Цель:** понять, о чём спорят братья.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el orden, el desorden, quejarse de, de una vez.
-- **Интерактив:** выбор 7, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el orden, el desorden, quejarse de, de una vez.
+- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: de una vez — наконец, уже | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (quejarse de — жаловаться на…) | — |
 | 11 | I: ввод | Me gusta ___.Я люблю порядок. → el orden | — |
-| 12 | M: пары | Соедините пары: 4 пар (el orden — порядок…) | — |
-| 13 | T: text | Пабло говорит: Quiero lavar — «хочу помыть» сам. Но: Quiero que laves — «хочу, чтобы ты п… | — |
-| 14 | C: выбор | Quiero lavar el coche. → Тот, кто говорит. | — |
-| 15 | B: сборка | de una vez | — |
-| 16 | C: выбор | Quiero que laves el coche. → Тот, с кем говорят. | — |
-| 17 | I: ввод | Всё в порядке. Todo está en ___. → orden | — |
-| 18 | I: ввод | Извини за беспорядок. Perdona el ___. → desorden | — |
-| 19 | I: ввод | Реши уже наконец. Decídelo ___. → de una vez | — |
-| 20 | C~: выбор на слух | на слух «Se queja de todo.» → Он жалуется на всё. | — |
-| 21 | C~: выбор на слух | на слух «¡Cállate de una vez!» → Замолчи уже наконец! | — |
-| 22 | B: сборка | Perdona el desorden. | — |
+| 12 | I: ввод | беспорядок → el desorden | — |
+| 13 | M: пары | Соедините пары: 4 пар (el orden — порядок…) | — |
+| 14 | T: text | Пабло говорит: Quiero lavar — «хочу помыть» сам. Но: Quiero que laves — «хочу, чтобы ты п… | — |
+| 15 | C: выбор | Quiero lavar el coche. → Тот, кто говорит. | — |
+| 16 | B: сборка | de una vez | — |
+| 17 | I: ввод | жаловаться на → quejarse de | — |
+| 18 | C: выбор | Quiero que laves el coche. → Тот, с кем говорят. | — |
+| 19 | I: ввод | Всё в порядке. Todo está en ___. → orden | — |
+| 20 | I: ввод | Извини за беспорядок. Perdona el ___. → desorden | — |
+| 21 | I: ввод | Реши уже наконец. Decídelo ___. → de una vez | — |
+| 22 | C~: выбор на слух | на слух «Se queja de todo.» → Он жалуется на всё. | — |
+| 23 | C~: выбор на слух | на слух «¡Cállate de una vez!» → Замолчи уже наконец! | — |
+| 24 | B: сборка | Perdona el desorden. | — |
 
-Сигнатура: `T(text+dialogue) C@hermanos×3 W×2 M W×2 M I M T(text) C B C I×3 C~×2 B`
+Сигнатура: `T(text+dialogue) C@hermanos×3 W×2 M W×2 M I×2 M T(text) C B I C I×3 C~×2 B`
 
 ## Урок `quiero_que/quiero_que` — «Quiero que vengas»
 
@@ -69,8 +71,8 @@
 ## Урок `quiero_que/vocab_casa` — «El polvo no se quita solo»
 
 - **Цель:** назвать домашние дела и разделить их.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** quitar el polvo, tender la ropa, regar, doméstico/a, ensuciar, la mancha, manchar, el ama de casa.
-- **Интерактив:** выбор 10, ввод 8, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** quitar el polvo, tender la ropa, regar, doméstico/a, ensuciar, la mancha, manchar, el ama de casa.
+- **Интерактив:** выбор 10, ввод 10, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -87,30 +89,32 @@
 | 11 | W | новое слово: la mancha — пятно | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (ensuciar — пачкать…) | — |
 | 13 | C: выбор |  → doméstico/a | — |
-| 14 | W | новое слово: manchar — посадить пятно | — |
-| 15 | W | новое слово: el ama de casa — домохозяйка | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (manchar — посадить пятно…) | — |
-| 17 | I~: диктант | на слух «ensuciar» → ensuciar | — |
-| 18 | C: выбор | El perro ha ___ el sofá. — Собака испачкала диван. → ensuciado | — |
-| 19 | C: выбор | Tienes una ___ de vino. — У тебя пятно от вина. → mancha | — |
-| 20 | C: выбор | ___ el mantel de café. — Он залил скатерть кофе. → Manchó | — |
-| 21 | B: сборка | el ama de casa | — |
-| 22 | C: выбор | Ser ___ también es un trabajo. — Быть домохозяйкой — тоже р… → ama de casa | — |
-| 23 | T: dialogue | Делим обязанности | — |
-| 24 | C: выбор | ¿Qué va a hacer Álex? → Quitar el polvo. | `lista` |
-| 25 | C: выбор | ¿Qué no sabía Pablo de las plantas? → No son de verdad. | `lista` |
-| 26 | C: выбор | ¿Qué ha manchado Álex? → El techo. | `lista` |
-| 27 | I: ввод | Он развешивает бельё. Está ___ la ropa. → tendiendo | — |
-| 28 | I: ввод | Я поливаю сад по вторникам. ___ el jardín los martes. → Riego | — |
-| 29 | I: ввод | Собака испачкала диван. El perro ha ___ el sofá. → ensuciado | — |
-| 30 | I: ввод | Он залил скатерть кофе. ___ el mantel de café. → Manchó | — |
-| 31 | I: ввод | La ropa está mojada: hay que ___. → tenderla | — |
-| 32 | I: ввод | Las plantas están secas: hay que ___. → regarlas | — |
-| 33 | C~: выбор на слух | на слух «Las tareas domésticas no se acaban nunc…» → Домашние дела никогда не кончаются. | — |
-| 34 | C~: выбор на слух | на слух «Mi abuela era ama de casa.» → Бабушка была домохозяйкой. | — |
-| 35 | B: сборка | La mancha no sale. | — |
+| 14 | I: ввод | поливать → regar | — |
+| 15 | W | новое слово: manchar — посадить пятно | — |
+| 16 | W | новое слово: el ama de casa — домохозяйка | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (manchar — посадить пятно…) | — |
+| 18 | I~: диктант | на слух «ensuciar» → ensuciar | — |
+| 19 | I: ввод | пятно → la mancha | — |
+| 20 | C: выбор | El perro ha ___ el sofá. — Собака испачкала диван. → ensuciado | — |
+| 21 | C: выбор | Tienes una ___ de vino. — У тебя пятно от вина. → mancha | — |
+| 22 | C: выбор | ___ el mantel de café. — Он залил скатерть кофе. → Manchó | — |
+| 23 | B: сборка | el ama de casa | — |
+| 24 | C: выбор | Ser ___ también es un trabajo. — Быть домохозяйкой — тоже р… → ama de casa | — |
+| 25 | T: dialogue | Делим обязанности | — |
+| 26 | C: выбор | ¿Qué va a hacer Álex? → Quitar el polvo. | `lista` |
+| 27 | C: выбор | ¿Qué no sabía Pablo de las plantas? → No son de verdad. | `lista` |
+| 28 | C: выбор | ¿Qué ha manchado Álex? → El techo. | `lista` |
+| 29 | I: ввод | Он развешивает бельё. Está ___ la ropa. → tendiendo | — |
+| 30 | I: ввод | Я поливаю сад по вторникам. ___ el jardín los martes. → Riego | — |
+| 31 | I: ввод | Собака испачкала диван. El perro ha ___ el sofá. → ensuciado | — |
+| 32 | I: ввод | Он залил скатерть кофе. ___ el mantel de café. → Manchó | — |
+| 33 | I: ввод | La ropa está mojada: hay que ___. → tenderla | — |
+| 34 | I: ввод | Las plantas están secas: hay que ___. → regarlas | — |
+| 35 | C~: выбор на слух | на слух «Las tareas domésticas no se acaban nunc…» → Домашние дела никогда не кончаются. | — |
+| 36 | C~: выбор на слух | на слух «Mi abuela era ama de casa.» → Бабушка была домохозяйкой. | — |
+| 37 | B: сборка | La mancha no sale. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V W×2 M I~ C×3 B C T(dialogue) C@lista×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V I W×2 M I~ I C×3 B C T(dialogue) C@lista×3 I×6 C~×2 B`
 
 ## Урок `quiero_que/escucha_casa` — «На слух · Домашние дела»
 
@@ -168,8 +172,8 @@
 ## Урок `quiero_que/vocab_conducta` — «Pórtate bien»
 
 - **Цель:** говорить о поведении.
-- **Длина:** 36 шагов, около 15 минут. **Новая лексика:** portarse, comportarse, el comportamiento, la conducta, la mala educación, hacer caso, obedecer, la pereza.
-- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** portarse, comportarse, el comportamiento, la conducta, la mala educación, hacer caso, obedecer, la pereza.
+- **Интерактив:** выбор 9, ввод 14, сборка 1, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -180,37 +184,39 @@
 | 5 | W | новое слово: el comportamiento — поведение | — |
 | 6 | W | новое слово: la conducta — поведение | — |
 | 7 | I~: диктант | на слух «el comportamiento» → el comportamiento | — |
-| 8 | I: ввод | Вспомните по карточке: поведение (с артиклем) → la conducta | — |
-| 9 | I: ввод | Вспомните по карточке: вести себя (официальнее) → comportarse | — |
-| 10 | C: выбор | Los niños ___ muy bien. — Дети вели себя очень хорошо. → se han portado | — |
-| 11 | C: выбор | Hay que saber ___. — Надо уметь себя вести. → comportarse | — |
-| 12 | C: выбор | Estudia el ___ de los osos. — Она изучает поведение медведе… → comportamiento | — |
-| 13 | C: выбор | Una ___ así no se perdona. — Такое поведение не прощают. → conducta | — |
-| 14 | W | новое слово: la mala educación — невоспитанность | — |
-| 15 | W | новое слово: hacer caso — слушаться, обращать внимание | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la mala educación — невоспитанность…) | — |
-| 17 | I: ввод | Вспомните по карточке: поведение (с артиклем) → el comportamiento | — |
-| 18 | W | новое слово: obedecer — подчиняться, слушаться | — |
-| 19 | W | новое слово: la pereza — лень | — |
-| 20 | M: пары | Найдите пары по памяти: 3 пар (obedecer — подчиняться, слушаться…) | — |
-| 21 | I~: диктант | на слух «hacer caso» → hacer caso | — |
-| 22 | M: пары | Соедините пары: 4 пар (la mala educación — невоспитанность…) | — |
-| 23 | I: ввод | Вспомните по карточке: подчиняться, слушаться → obedecer | — |
-| 24 | T: dialogue | Мама спрашивает | — |
-| 25 | C: выбор | ¿Cómo se porta Álex? → No hace caso a nadie. | `mama` |
-| 26 | C: выбор | ¿Cómo era Pablo de pequeño? → Muy perezoso. | `mama` |
-| 27 | C: выбор | ¿A quién obedece Pablo? → A su madre. | `mama` |
-| 28 | I: ввод | Надо уметь себя вести. Hay que saber ___. → comportarse | — |
-| 29 | I: ввод | Она изучает поведение медведей. Estudia el ___ de los osos. → comportamiento | — |
-| 30 | I: ввод | Он всегда слушался дедушку. Siempre ___ a su abuelo. → obedecía | — |
-| 31 | I: ввод | Мне лень готовить. Me da ___ cocinar. → pereza | — |
-| 32 | I: ввод | Come con la boca abierta: es de mala ___. → educación | — |
-| 33 | I: ввод | No quiere hacer nada: tiene ___. → pereza | — |
-| 34 | C~: выбор на слух | на слух «Los niños se han portado muy bien.» → Дети вели себя очень хорошо. | — |
-| 35 | C~: выбор на слух | на слух «Hazle caso a tu madre.» → Слушайся маму. | — |
-| 36 | B: сборка | Tiene mala conducta en clase. | — |
+| 8 | I: ввод | поведение → la conducta | — |
+| 9 | I: ввод | вести себя (официальнее) → comportarse | — |
+| 10 | I: ввод | вести себя → portarse | — |
+| 11 | C: выбор | Los niños ___ muy bien. — Дети вели себя очень хорошо. → se han portado | — |
+| 12 | C: выбор | Hay que saber ___. — Надо уметь себя вести. → comportarse | — |
+| 13 | C: выбор | Estudia el ___ de los osos. — Она изучает поведение медведе… → comportamiento | — |
+| 14 | C: выбор | Una ___ así no se perdona. — Такое поведение не прощают. → conducta | — |
+| 15 | W | новое слово: la mala educación — невоспитанность | — |
+| 16 | W | новое слово: hacer caso — слушаться, обращать внимание | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la mala educación — невоспитанность…) | — |
+| 18 | I: ввод | поведение → el comportamiento | — |
+| 19 | W | новое слово: obedecer — подчиняться, слушаться | — |
+| 20 | W | новое слово: la pereza — лень | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (obedecer — подчиняться, слушаться…) | — |
+| 22 | I~: диктант | на слух «hacer caso» → hacer caso | — |
+| 23 | I: ввод | невоспитанность → la mala educación | — |
+| 24 | M: пары | Соедините пары: 4 пар (la mala educación — невоспитанность…) | — |
+| 25 | I: ввод | подчиняться, слушаться → obedecer | — |
+| 26 | T: dialogue | Мама спрашивает | — |
+| 27 | C: выбор | ¿Cómo se porta Álex? → No hace caso a nadie. | `mama` |
+| 28 | C: выбор | ¿Cómo era Pablo de pequeño? → Muy perezoso. | `mama` |
+| 29 | C: выбор | ¿A quién obedece Pablo? → A su madre. | `mama` |
+| 30 | I: ввод | Надо уметь себя вести. Hay que saber ___. → comportarse | — |
+| 31 | I: ввод | Она изучает поведение медведей. Estudia el ___ de los osos. → comportamiento | — |
+| 32 | I: ввод | Он всегда слушался дедушку. Siempre ___ a su abuelo. → obedecía | — |
+| 33 | I: ввод | Мне лень готовить. Me da ___ cocinar. → pereza | — |
+| 34 | I: ввод | Come con la boca abierta: es de mala ___. → educación | — |
+| 35 | I: ввод | No quiere hacer nada: tiene ___. → pereza | — |
+| 36 | C~: выбор на слух | на слух «Los niños se han portado muy bien.» → Дети вели себя очень хорошо. | — |
+| 37 | C~: выбор на слух | на слух «Hazle caso a tu madre.» → Слушайся маму. | — |
+| 38 | B: сборка | Tiene mala conducta en clase. | — |
 
-Сигнатура: `T(text) W×2 M W×2 I~ I×2 C×4 W×2 M I W×2 M I~ M I T(dialogue) C@mama×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 I~ I×3 C×4 W×2 M I W×2 M I~ I M I T(dialogue) C@mama×3 I×6 C~×2 B`
 
 ## Урок `quiero_que/repaso_1` — «Вспоминаем · кокос · желать»
 
@@ -236,8 +242,8 @@
 ## Урок `quiero_que/notas` — «La guerra de la nevera»
 
 - **Цель:** прочитать переписку на холодильнике и понять, кто победил.
-- **Длина:** 23 шага, около 11 минут. **Новая лексика:** repartir, ¡hoy no paras!, dejar en paz, la promesa.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** repartir, ¡hoy no paras!, dejar en paz, la promesa.
+- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -249,23 +255,25 @@
 | 6 | W | новое слово: la promesa — обещание | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (dejar en paz — оставить в покое…) | — |
 | 8 | B: сборка | ¡hoy no paras! | — |
-| 9 | M: пары | Соедините пары: 4 пар (repartir — распределять, раздавать…) | — |
-| 10 | I: ввод | Вспомните по карточке: оставить в покое → dejar en paz | — |
-| 11 | T: reading + table | Notas de febrero | — |
-| 12 | C: выбор | ¿Qué no lavó Álex el lunes? → Los cubiertos. | `guerra` |
-| 13 | C: выбор | ¿Por qué tiene Pablo un pelo raro? → Usa un producto para cristales. | `guerra` |
-| 14 | C: выбор | ¿Qué pide la madre? → Que Álex la llame. | `guerra` |
-| 15 | C: выбор | ¿Por qué estaba ocupado Álex el viernes? → Preparaba una sorpresa. | `guerra` |
-| 16 | C: выбор | ¿Qué quiere Álex que haga Pablo el sábado? → Que se siente. | `guerra` |
-| 17 | I: ввод | Он раздал конфеты всем. ___ los caramelos entre todos. → Repartió | — |
-| 18 | I: ввод | Оставь кота в покое. Deja en ___ al gato. → paz | — |
-| 19 | I: ввод | Он не выполнил обещание. No ha cumplido su ___. → promesa | — |
-| 20 | I: ввод | Pablo dice que Álex (sacar) ___ la basura. → saque | — |
-| 21 | I: ввод | Álex pide que Pablo le (prestar) ___ dinero. → preste | — |
-| 22 | C~: выбор на слух | на слух «¡Hoy no paras! ¡Siéntate un poco!» → Ты сегодня ни минуты не посидел! Присяд… | — |
-| 23 | B: сборка | Vamos a repartir las tareas. | — |
+| 9 | I: ввод | распределять, раздавать → repartir | — |
+| 10 | M: пары | Соедините пары: 4 пар (repartir — распределять, раздавать…) | — |
+| 11 | I: ввод | оставить в покое → dejar en paz | — |
+| 12 | I: ввод | обещание → la promesa | — |
+| 13 | T: reading + table | Notas de febrero | — |
+| 14 | C: выбор | ¿Qué no lavó Álex el lunes? → Los cubiertos. | `guerra` |
+| 15 | C: выбор | ¿Por qué tiene Pablo un pelo raro? → Usa un producto para cristales. | `guerra` |
+| 16 | C: выбор | ¿Qué pide la madre? → Que Álex la llame. | `guerra` |
+| 17 | C: выбор | ¿Por qué estaba ocupado Álex el viernes? → Preparaba una sorpresa. | `guerra` |
+| 18 | C: выбор | ¿Qué quiere Álex que haga Pablo el sábado? → Que se siente. | `guerra` |
+| 19 | I: ввод | Он раздал конфеты всем. ___ los caramelos entre todos. → Repartió | — |
+| 20 | I: ввод | Оставь кота в покое. Deja en ___ al gato. → paz | — |
+| 21 | I: ввод | Он не выполнил обещание. No ha cumplido su ___. → promesa | — |
+| 22 | I: ввод | Pablo dice que Álex (sacar) ___ la basura. → saque | — |
+| 23 | I: ввод | Álex pide que Pablo le (prestar) ___ dinero. → preste | — |
+| 24 | C~: выбор на слух | на слух «¡Hoy no paras! ¡Siéntate un poco!» → Ты сегодня ни минуты не посидел! Присяд… | — |
+| 25 | B: сборка | Vamos a repartir las tareas. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B M I T(reading+table) C@guerra×5 I×5 C~ B`
+Сигнатура: `T(text) W×2 M W×2 M B I M I×2 T(reading+table) C@guerra×5 I×5 C~ B`
 
 ## Урок `quiero_que/dejar_que` — «Déjame dormir»
 
@@ -283,7 +291,7 @@
 | 6 | I: ввод | Esa película me hizo (llorar) ___. → llorar | — |
 | 7 | I: ввод | No dejes que el niño (salir) ___ sin abrigo. → salga | — |
 | 8 | W | новое слово: hacer esperar — заставить ждать | — |
-| 9 | I: ввод | Вспомните по карточке: заставить ждать → hacer esperar | — |
+| 9 | I: ввод | заставить ждать → hacer esperar | — |
 | 10 | I: ввод | Врач заставил нас ждать два часа. El médico nos ___ dos hor… → hizo esperar | — |
 | 11 | C: выбор | Этот комик очень смешной. → Me hace reír. | — |
 | 12 | C: выбор | Родители разрешают ей ездить одной. → Dejan que viaje sola. | — |
@@ -298,8 +306,8 @@
 ## Урок `quiero_que/vocab_exigir` — «Exijo, insisto, sugiero»
 
 - **Цель:** просить мягко и требовать твёрдо.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** insistir en, negarse a, exigir, sugerir, obligar a, permitir, apropiado/a, tratar de.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** insistir en, negarse a, exigir, sugerir, obligar a, permitir, apropiado/a, tratar de.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -310,36 +318,38 @@
 | 5 | W | новое слово: exigir — требовать | — |
 | 6 | W | новое слово: sugerir — предлагать, советовать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (exigir — требовать…) | — |
-| 8 | I: ввод | Вспомните по карточке: отказываться → negarse a | — |
-| 9 | C: выбор | Si ___, me quedo. — Если ты настаиваешь, останусь. → insistes | — |
-| 10 | C: выбор | ___ contestar. — Я отказываюсь отвечать. → Me niego a | — |
-| 11 | C: выбор | El jefe ___ que lleguemos a las ocho. — Начальник требует, … → exige | — |
-| 12 | C: выбор | ¿Qué me ___? — Что ты мне предлагаешь? → sugieres | — |
-| 13 | W | новое слово: obligar a — заставлять, обязывать | — |
-| 14 | W | новое слово: permitir — разрешать | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (obligar a — заставлять, обязывать…) | — |
-| 16 | I~: диктант | на слух «exigir» → exigir | — |
-| 17 | W | новое слово: apropiado/a — подходящий, уместный | — |
-| 18 | W | новое слово: tratar de — пытаться | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (apropiado/a — подходящий, уместный…) | — |
-| 20 | I: ввод | Вспомните по карточке: разрешать → permitir | — |
-| 21 | M: пары | Соедините пары: 4 пар (obligar a — заставлять, обязывать…) | — |
-| 22 | C: выбор |  → apropiado/a | — |
-| 23 | T: dialogue | Переговоры | — |
-| 24 | C: выбор | ¿Qué le molesta a Pablo? → La ropa en la cocina. | `negociacion` |
-| 25 | C: выбор | ¿Por qué no puede Álex guardar su ropa? → No tiene habitación. | `negociacion` |
-| 26 | C: выбор | ¿De qué no quiere hablar Pablo? → De la música. | `negociacion` |
-| 27 | I: ввод | Начальник требует, чтобы мы приходили в восемь. El jefe ___… → exige | — |
-| 28 | I: ввод | Что ты мне предлагаешь? ¿Qué me ___? → sugieres | — |
-| 29 | I: ввод | Здесь не разрешается курить. Aquí no se ___ fumar. → permite | — |
-| 30 | I: ввод | Я ищу подходящий момент. Busco el momento ___. → apropiado | — |
-| 31 | I: ввод | Exijo que vengas. → ___ que vengas. (sugerir) → Sugiero | — |
-| 32 | I: ввод | Te ordeno que pares. → Te ___ que pares. (pedir) → pido | — |
-| 33 | C~: выбор на слух | на слух «Insistió en pagar.» → Он настоял на том, чтобы заплатить. | — |
-| 34 | C~: выбор на слух | на слух «Traté de llamarte.» → Я пытался тебе позвонить. | — |
-| 35 | B: сборка | Nadie te obliga a venir. | — |
+| 8 | I: ввод | отказываться → negarse a | — |
+| 9 | I: ввод | настаивать на → insistir en | — |
+| 10 | C: выбор | Si ___, me quedo. — Если ты настаиваешь, останусь. → insistes | — |
+| 11 | C: выбор | ___ contestar. — Я отказываюсь отвечать. → Me niego a | — |
+| 12 | C: выбор | El jefe ___ que lleguemos a las ocho. — Начальник требует, … → exige | — |
+| 13 | C: выбор | ¿Qué me ___? — Что ты мне предлагаешь? → sugieres | — |
+| 14 | W | новое слово: obligar a — заставлять, обязывать | — |
+| 15 | W | новое слово: permitir — разрешать | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (obligar a — заставлять, обязывать…) | — |
+| 17 | I~: диктант | на слух «exigir» → exigir | — |
+| 18 | I: ввод | предлагать, советовать → sugerir | — |
+| 19 | W | новое слово: apropiado/a — подходящий, уместный | — |
+| 20 | W | новое слово: tratar de — пытаться | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (apropiado/a — подходящий, уместный…) | — |
+| 22 | I: ввод | разрешать → permitir | — |
+| 23 | M: пары | Соедините пары: 4 пар (obligar a — заставлять, обязывать…) | — |
+| 24 | C: выбор |  → apropiado/a | — |
+| 25 | T: dialogue | Переговоры | — |
+| 26 | C: выбор | ¿Qué le molesta a Pablo? → La ropa en la cocina. | `negociacion` |
+| 27 | C: выбор | ¿Por qué no puede Álex guardar su ropa? → No tiene habitación. | `negociacion` |
+| 28 | C: выбор | ¿De qué no quiere hablar Pablo? → De la música. | `negociacion` |
+| 29 | I: ввод | Начальник требует, чтобы мы приходили в восемь. El jefe ___… → exige | — |
+| 30 | I: ввод | Что ты мне предлагаешь? ¿Qué me ___? → sugieres | — |
+| 31 | I: ввод | Здесь не разрешается курить. Aquí no se ___ fumar. → permite | — |
+| 32 | I: ввод | Я ищу подходящий момент. Busco el momento ___. → apropiado | — |
+| 33 | I: ввод | Exijo que vengas. → ___ que vengas. (sugerir) → Sugiero | — |
+| 34 | I: ввод | Te ordeno que pares. → Te ___ que pares. (pedir) → pido | — |
+| 35 | C~: выбор на слух | на слух «Insistió en pagar.» → Он настоял на том, чтобы заплатить. | — |
+| 36 | C~: выбор на слух | на слух «Traté de llamarte.» → Я пытался тебе позвонить. | — |
+| 37 | B: сборка | Nadie te obliga a venir. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M V T(dialogue) C@negociacion×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M I M V T(dialogue) C@negociacion×3 I×6 C~×2 B`
 
 ## Урок `quiero_que/escucha_conducta` — «На слух · Поведение и требования»
 
@@ -388,8 +398,8 @@
 ## Урок `quiero_que/vocab_pelea` — «La gran discusión»
 
 - **Цель:** рассказать о ссоре.
-- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** la discusión, pelearse, insultar, el insulto, burlarse de, ofender, la culpa, echar de.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la discusión, pelearse, insultar, el insulto, burlarse de, ofender, la culpa, echar de.
+- **Интерактив:** выбор 11, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -400,42 +410,44 @@
 | 5 | W | новое слово: insultar — оскорблять | — |
 | 6 | W | новое слово: el insulto — оскорбление | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (insultar — оскорблять…) | — |
-| 8 | I: ввод | Вспомните по карточке: спор, ссора (с артиклем) → la discusión | — |
-| 9 | M: пары | Соедините пары: 4 пар (la discusión — спор, ссора…) | — |
-| 10 | W | новое слово: burlarse de — насмехаться над | — |
-| 11 | W | новое слово: ofender — обидеть | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (burlarse de — насмехаться над…) | — |
-| 13 | I~: диктант | на слух «el insulto» → el insulto | — |
-| 14 | W | новое слово: la culpa — вина | — |
-| 15 | W | новое слово: echar de — выгнать из | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la culpa — вина…) | — |
-| 17 | I: ввод | Вспомните по карточке: насмехаться над → burlarse de | — |
-| 18 | C: выбор | No ___ tu hermano. — Не смейся над братом. → te burles de | — |
-| 19 | C: выбор | Tus palabras la ___. — Твои слова её обидели. → ofendieron | — |
-| 20 | C: выбор | Todos tenemos un poco de ___. — Мы все немного виноваты. → culpa | — |
-| 21 | I: ввод | Вспомните по карточке: выгнать из → echar de | — |
-| 22 | C: выбор | Lo ___ casa. — Его выгнали из дома. → echaron de | — |
-| 23 | T: dialogue | Последний йогурт | — |
-| 24 | C: выбор | ¿Cómo empezó la discusión? → Por un yogur. | `yogur` |
-| 25 | C: выбор | ¿Qué escribe Pablo en sus cosas? → Su nombre. | `yogur` |
-| 26 | C: выбор | ¿Quién decide que Álex se va? → Álex mismo. | `yogur` |
-| 27 | I: ввод | Спор длился час. La ___ duró una hora. → discusión | — |
-| 28 | I: ввод | Я поссорился с лучшим другом. ___ con mi mejor amigo. → Me he peleado | — |
-| 29 | I: ввод | Он оскорбил его при всех. Lo ___ delante de todos. → insultó | — |
-| 30 | I: ввод | Мы все немного виноваты. Todos tenemos un poco de ___. → culpa | — |
-| 31 | C: выбор | «Vives como un viejo». → Es una burla. | — |
-| 32 | C: выбор | «No quería ofenderte». → Es una disculpa. | — |
-| 33 | C~: выбор на слух | на слух «Tus palabras la ofendieron.» → Твои слова её обидели. | — |
-| 34 | C~: выбор на слух | на слух «Lo echaron de casa.» → Его выгнали из дома. | — |
-| 35 | B: сборка | «Pareces mamá» no es un insulto. | — |
+| 8 | I: ввод | спор, ссора → la discusión | — |
+| 9 | I: ввод | подраться, поссориться → pelearse | — |
+| 10 | M: пары | Соедините пары: 4 пар (la discusión — спор, ссора…) | — |
+| 11 | W | новое слово: burlarse de — насмехаться над | — |
+| 12 | W | новое слово: ofender — обидеть | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (burlarse de — насмехаться над…) | — |
+| 14 | I~: диктант | на слух «el insulto» → el insulto | — |
+| 15 | I: ввод | оскорблять → insultar | — |
+| 16 | W | новое слово: la culpa — вина | — |
+| 17 | W | новое слово: echar de — выгнать из | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la culpa — вина…) | — |
+| 19 | I: ввод | насмехаться над → burlarse de | — |
+| 20 | C: выбор | No ___ tu hermano. — Не смейся над братом. → te burles de | — |
+| 21 | C: выбор | Tus palabras la ___. — Твои слова её обидели. → ofendieron | — |
+| 22 | C: выбор | Todos tenemos un poco de ___. — Мы все немного виноваты. → culpa | — |
+| 23 | I: ввод | выгнать из → echar de | — |
+| 24 | C: выбор | Lo ___ casa. — Его выгнали из дома. → echaron de | — |
+| 25 | T: dialogue | Последний йогурт | — |
+| 26 | C: выбор | ¿Cómo empezó la discusión? → Por un yogur. | `yogur` |
+| 27 | C: выбор | ¿Qué escribe Pablo en sus cosas? → Su nombre. | `yogur` |
+| 28 | C: выбор | ¿Quién decide que Álex se va? → Álex mismo. | `yogur` |
+| 29 | I: ввод | Спор длился час. La ___ duró una hora. → discusión | — |
+| 30 | I: ввод | Я поссорился с лучшим другом. ___ con mi mejor amigo. → Me he peleado | — |
+| 31 | I: ввод | Он оскорбил его при всех. Lo ___ delante de todos. → insultó | — |
+| 32 | I: ввод | Мы все немного виноваты. Todos tenemos un poco de ___. → culpa | — |
+| 33 | C: выбор | «Vives como un viejo». → Es una burla. | — |
+| 34 | C: выбор | «No quería ofenderte». → Es una disculpa. | — |
+| 35 | C~: выбор на слух | на слух «Tus palabras la ofendieron.» → Твои слова её обидели. | — |
+| 36 | C~: выбор на слух | на слух «Lo echaron de casa.» → Его выгнали из дома. | — |
+| 37 | B: сборка | «Pareces mamá» no es un insulto. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@yogur×3 I×4 C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(dialogue) C@yogur×3 I×4 C×2 C~×2 B`
 
 ## Урок `quiero_que/vocab_perdon` — «Hacer las paces»
 
 - **Цель:** извиниться так, чтобы простили.
-- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** la disculpa, disculpar, la molestia, castigar, el castigo, ¡déjalo!, tratar de tú, de usted.
-- **Интерактив:** выбор 5, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 32 шага, около 14 минут. **Новая лексика:** la disculpa, disculpar, la molestia, castigar, el castigo, ¡déjalo!, tratar de tú, de usted.
+- **Интерактив:** выбор 5, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -447,30 +459,32 @@
 | 6 | W | новое слово: castigar — наказывать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la molestia — беспокойство, неудобство…) | — |
 | 8 | I~: диктант | на слух «disculpar» → disculpar | — |
-| 9 | M: пары | Соедините пары: 4 пар (la disculpa — извинение…) | — |
-| 10 | W | новое слово: el castigo — наказание | — |
-| 11 | W | новое слово: ¡déjalo! — брось!, оставь! | — |
-| 12 | W | новое слово: tratar de tú, de usted — обращаться на «ты», на «вы» | — |
-| 13 | M: пары | Найдите пары по памяти: 3 пар (el castigo — наказание…) | — |
-| 14 | I: ввод | Perdone ___.Простите за беспокойство. → la molestia | — |
-| 15 | M: пары | Соедините пары: 3 пар (el castigo — наказание…) | — |
-| 16 | I: ввод | Вспомните по карточке: наказание (с артиклем) → el castigo | — |
-| 17 | T: dialogue | На лестнице | — |
-| 18 | C: выбор | ¿Quién pide perdón primero? → Pablo. | `escalera` |
-| 19 | C: выбор | ¿Qué castigo propone Pablo? → Una semana sin su música. | `escalera` |
-| 20 | C: выбор | ¿Dónde estaba el yogur? → En la maleta de Álex. | `escalera` |
-| 21 | I: ввод | Он не принял моих извинений. No aceptó mis ___. → disculpas | — |
-| 22 | I: ввод | Извини за опоздание. ___ el retraso. → Disculpa | — |
-| 23 | I: ввод | Никакого беспокойства. No es ninguna ___. → molestia | — |
-| 24 | I: ввод | Не наказывай его, он не нарочно. No lo ___, no lo hizo a pr… → castigues | — |
-| 25 | I: ввод | Мыть посуду месяц — вот твоё наказание. Fregar un mes: ese … → castigo | — |
-| 26 | I: ввод | Siento llegar tarde. Le pido ___. → disculpas | — |
-| 27 | I: ввод | La ___ es mía: no miré la hora. → culpa | — |
-| 28 | C~: выбор на слух | на слух «¡Déjalo, no importa!» → Брось, не важно! | — |
-| 29 | C~: выбор на слух | на слух «A mi suegra la trato de usted.» → С тёщей я на «вы». | — |
-| 30 | B: сборка | Perdone la molestia. | — |
+| 9 | I: ввод | извинение → la disculpa | — |
+| 10 | M: пары | Соедините пары: 4 пар (la disculpa — извинение…) | — |
+| 11 | W | новое слово: el castigo — наказание | — |
+| 12 | W | новое слово: ¡déjalo! — брось!, оставь! | — |
+| 13 | W | новое слово: tratar de tú, de usted — обращаться на «ты», на «вы» | — |
+| 14 | M: пары | Найдите пары по памяти: 3 пар (el castigo — наказание…) | — |
+| 15 | I: ввод | Perdone ___.Простите за беспокойство. → la molestia | — |
+| 16 | I: ввод | наказывать → castigar | — |
+| 17 | M: пары | Соедините пары: 3 пар (el castigo — наказание…) | — |
+| 18 | I: ввод | наказание → el castigo | — |
+| 19 | T: dialogue | На лестнице | — |
+| 20 | C: выбор | ¿Quién pide perdón primero? → Pablo. | `escalera` |
+| 21 | C: выбор | ¿Qué castigo propone Pablo? → Una semana sin su música. | `escalera` |
+| 22 | C: выбор | ¿Dónde estaba el yogur? → En la maleta de Álex. | `escalera` |
+| 23 | I: ввод | Он не принял моих извинений. No aceptó mis ___. → disculpas | — |
+| 24 | I: ввод | Извини за опоздание. ___ el retraso. → Disculpa | — |
+| 25 | I: ввод | Никакого беспокойства. No es ninguna ___. → molestia | — |
+| 26 | I: ввод | Не наказывай его, он не нарочно. No lo ___, no lo hizo a pr… → castigues | — |
+| 27 | I: ввод | Мыть посуду месяц — вот твоё наказание. Fregar un mes: ese … → castigo | — |
+| 28 | I: ввод | Siento llegar tarde. Le pido ___. → disculpas | — |
+| 29 | I: ввод | La ___ es mía: no miré la hora. → culpa | — |
+| 30 | C~: выбор на слух | на слух «¡Déjalo, no importa!» → Брось, не важно! | — |
+| 31 | C~: выбор на слух | на слух «A mi suegra la trato de usted.» → С тёщей я на «вы». | — |
+| 32 | B: сборка | Perdone la molestia. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×3 M I M I T(dialogue) C@escalera×3 I×7 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×3 M I×2 M I T(dialogue) C@escalera×3 I×7 C~×2 B`
 
 ## Урок `quiero_que/repaso_3` — «Вспоминаем · пот · смесь»
 
@@ -567,14 +581,14 @@
 ## Урок `quiero_que/drill` — «Сам или другой?»
 
 - **Цель:** выбрать между инфинитивом, обычной формой и subjuntivo.
-- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 8, ввод 7, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 7, ввод 7, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | (Dejar) ___ descansar la masa. → Se deja | — |
-| 2 | I: ввод | No (volver, tú) ___ tarde. → vuelvas | — |
-| 3 | C~: выбор на слух | на слух «Ojalá se vaya la niebla.» → Хоть бы туман рассеялся. | — |
+| 1 | I: ввод | Se (lavar) ___ las berenjenas. → lavan | — |
+| 2 | I: ввод | No (pedir, vosotros) ___ más postres. → pidáis | — |
+| 3 | B: сборка | Ojalá nos veamos el fin de semana. | — |
 | 4 | C: выбор | Necesito ___ un poco. (я сам) → descansar | — |
 | 5 | C: выбор | Necesito que ___ un poco. (ты) → descanses | — |
 | 6 | C: выбор | Dice que ___ hambre. (он) → tiene | — |

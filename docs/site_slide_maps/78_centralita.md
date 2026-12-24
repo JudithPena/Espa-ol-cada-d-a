@@ -9,8 +9,8 @@
 ## Урок `centralita/central` — «Hotel Universo, dígame»
 
 - **Цель:** понять странный звонок и ещё более странный ответ.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** poner con, sonoro, incomprensible, el pretexto, el interlocutor.
-- **Интерактив:** выбор 10, ввод 3, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** poner con, sonoro, incomprensible, el pretexto, el interlocutor.
+- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: el interlocutor — собеседник | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el pretexto — предлог, отговорка…) | — |
 | 12 | I: ввод | ¿Cómo se dice «соединить с (по телефону)»? → poner con | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (poner con — соединить с (по телефону)…) | — |
-| 14 | T: note + more | «Había tres personas en la habitación. Fue Pilar quien contestó». Nuria no. Ignacio, tamp… | — |
-| 15 | C: выбор | «Fue Ignacio quien tocó el cable». → Lo tocó él, y no otra persona. | — |
-| 16 | I~: диктант | на слух «el pretexto» → el pretexto | — |
-| 17 | C: выбор | Le ___ tres personas, y las tres le pusieron música. — Его … → pusieron con | — |
-| 18 | C: выбор | Le dio un beso ___, para que lo oyera su suegra. — Он поцел… → sonoro | — |
-| 19 | C: выбор | Volvió con el ___ del paraguas. No llovía desde marzo. — Он… → pretexto | — |
-| 20 | C: выбор | Su mejor ___ es el gato: nunca le da la razón. — Лучший её … → interlocutor | — |
-| 21 | I: ввод | Инструкция была непонятной на двенадцати языках. Las instru… → incomprensibles | — |
-| 22 | B: сборка | Tiene una voz muy sonora. | — |
-| 23 | B: сборка | Es un mensaje incomprensible. | — |
-| 24 | C~: выбор на слух | на слух «Le dio un beso sonoro, para que lo oyer…» → Он поцеловал её звонко, чтобы слышала т… | — |
-| 25 | C~: выбор на слух | на слух «Volvió con el pretexto del paraguas. No…» → Она вернулась под предлогом зонта. Дожд… | — |
-| 26 | F: мастер фраз | Es el cable. | — |
+| 13 | I: ввод | ¿Cómo se dice «звучный, звонкий»? → sonoro | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (poner con — соединить с (по телефону)…) | — |
+| 15 | T: note + more | «Había tres personas en la habitación. Fue Pilar quien contestó». Nuria no. Ignacio, tamp… | — |
+| 16 | C: выбор | «Fue Ignacio quien tocó el cable». → Lo tocó él, y no otra persona. | — |
+| 17 | I~: диктант | на слух «el pretexto» → el pretexto | — |
+| 18 | I: ввод | ¿Cómo se dice «собеседник»? (con el o la) → el interlocutor | — |
+| 19 | C: выбор | Le ___ tres personas, y las tres le pusieron música. — Его … → pusieron con | — |
+| 20 | C: выбор | Le dio un beso ___, para que lo oyera su suegra. — Он поцел… → sonoro | — |
+| 21 | C: выбор | Volvió con el ___ del paraguas. No llovía desde marzo. — Он… → pretexto | — |
+| 22 | C: выбор | Su mejor ___ es el gato: nunca le da la razón. — Лучший её … → interlocutor | — |
+| 23 | I: ввод | Инструкция была непонятной на двенадцати языках. Las instru… → incomprensibles | — |
+| 24 | B: сборка | Tiene una voz muy sonora. | — |
+| 25 | B: сборка | Es un mensaje incomprensible. | — |
+| 26 | C~: выбор на слух | на слух «Le dio un beso sonoro, para que lo oyer…» → Он поцеловал её звонко, чтобы слышала т… | — |
+| 27 | C~: выбор на слух | на слух «Volvió con el pretexto del paraguas. No…» → Она вернулась под предлогом зонта. Дожд… | — |
+| 28 | F: мастер фраз | Es el cable. | — |
 
-Сигнатура: `T(text+table+dialogue) C@suena_78×3 W×3 M W×2 M I M T(note+more) C I~ C×4 I B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@suena_78×3 W×3 M W×2 M I×2 M T(note+more) C I~ I C×4 I B×2 C~×2 F`
 
 ## Урок `centralita/fue_quien` — «Fue en 1969 cuando empezó todo»
 
@@ -78,8 +80,8 @@
 ## Урок `centralita/vocab_voz` — «Dos narices detrás de la puerta»
 
 - **Цель:** говорить шёпотом и о том, что чувствуешь без доказательств.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** susurrar, murmurar, el murmullo, espiar, percibir, intuir, la sospecha, el presentimiento.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** susurrar, murmurar, el murmullo, espiar, percibir, intuir, la sospecha, el presentimiento.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -103,29 +105,31 @@
 | 18 | W | новое слово: intuir — предчувствовать, угадывать чутьём | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (percibir — воспринимать, ощущать…) | — |
 | 20 | I: ввод | ¿Cómo se dice «шёпот, гул голосов»? (con el o la) → el murmullo | — |
-| 21 | W | новое слово: la sospecha — подозрение | — |
-| 22 | W | новое слово: el presentimiento — предчувствие | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la sospecha — подозрение…) | — |
-| 24 | I~: диктант | на слух «intuir» → intuir | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (percibir — воспринимать, ощущать…) | — |
-| 26 | I: ввод | У него было предчувствие, что он что-то забыл, и это был ре… → presentimiento | — |
-| 27 | C: выбор | ___ cierta tensión: había dos personas y tres maletas en la… → Percibió | — |
-| 28 | I: ввод | ¿Cómo se dice «подозрение»? (con el o la) → la sospecha | — |
-| 29 | C: выбор | ___ que era lunes por la cara de la gente. — По лицам людей… → Intuyó | — |
-| 30 | C: выбор | Su ___ tenía bigote, sombrero y desayunaba con ella. — Её п… → sospecha | — |
-| 31 | I: ввод | Hablar muy bajo, casi sin voz: ___. → susurrar | — |
-| 32 | I: ввод | Crees que alguien ha hecho algo, pero no puedes probarlo: t… → sospecha | — |
-| 33 | I: ввод | Sientes que va a pasar algo malo: tienes un mal ___. → presentimiento | — |
-| 34 | C~: выбор на слух | на слух «Le susurró «te quiero» tan bajo que ell…» → Он прошептал «я тебя люблю» так тихо, ч… | — |
-| 35 | C~: выбор на слух | на слух «Intuyó que era lunes por la cara de la …» → По лицам людей он догадался, что сегодн… | — |
-| 36 | I~: диктант | на слух «La vecina no espía: riega las plantas n…» → espía | — |
-| 37 | I~: диктант | на слух «Su sospecha tenía bigote, sombrero y de…» → sospecha | — |
-| 38 | B: сборка | Me susurró algo al oído. | — |
-| 39 | B: сборка | Los perros perciben el miedo. | — |
-| 40 | O: письмо по признакам | Tu vecino hace algo raro cada noche. Di qué percibes, qué s…; образец: Cada noche, a las once, percibo un murm… | — |
-| 41 | F: мастер фраз | Han sido las galletas. | — |
+| 21 | I: ввод | ¿Cómo se dice «подсматривать, шпионить»? → espiar | — |
+| 22 | W | новое слово: la sospecha — подозрение | — |
+| 23 | W | новое слово: el presentimiento — предчувствие | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (la sospecha — подозрение…) | — |
+| 25 | I~: диктант | на слух «intuir» → intuir | — |
+| 26 | I: ввод | ¿Cómo se dice «воспринимать, ощущать»? → percibir | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (percibir — воспринимать, ощущать…) | — |
+| 28 | I: ввод | У него было предчувствие, что он что-то забыл, и это был ре… → presentimiento | — |
+| 29 | C: выбор | ___ cierta tensión: había dos personas y tres maletas en la… → Percibió | — |
+| 30 | I: ввод | ¿Cómo se dice «подозрение»? (con el o la) → la sospecha | — |
+| 31 | C: выбор | ___ que era lunes por la cara de la gente. — По лицам людей… → Intuyó | — |
+| 32 | C: выбор | Su ___ tenía bigote, sombrero y desayunaba con ella. — Её п… → sospecha | — |
+| 33 | I: ввод | Hablar muy bajo, casi sin voz: ___. → susurrar | — |
+| 34 | I: ввод | Crees que alguien ha hecho algo, pero no puedes probarlo: t… → sospecha | — |
+| 35 | I: ввод | Sientes que va a pasar algo malo: tienes un mal ___. → presentimiento | — |
+| 36 | C~: выбор на слух | на слух «Le susurró «te quiero» tan bajo que ell…» → Он прошептал «я тебя люблю» так тихо, ч… | — |
+| 37 | C~: выбор на слух | на слух «Intuyó que era lunes por la cara de la …» → По лицам людей он догадался, что сегодн… | — |
+| 38 | I~: диктант | на слух «La vecina no espía: riega las plantas n…» → espía | — |
+| 39 | I~: диктант | на слух «Su sospecha tenía bigote, sombrero y de…» → sospecha | — |
+| 40 | B: сборка | Me susurró algo al oído. | — |
+| 41 | B: сборка | Los perros perciben el miedo. | — |
+| 42 | O: письмо по признакам | Tu vecino hace algo raro cada noche. Di qué percibes, qué s…; образец: Cada noche, a las once, percibo un murm… | — |
+| 43 | F: мастер фраз | Han sido las galletas. | — |
 
-Сигнатура: `T(text+table+dialogue) C@puerta_78×3 W×2 M W×2 M I M C×3 I W×2 M I W×2 M I~ M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@puerta_78×3 W×2 M W×2 M I M C×3 I W×2 M I×2 W×2 M I~ I M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `centralita/escucha_uno` — «На слух · Голоса»
 
@@ -153,8 +157,8 @@
 ## Урок `centralita/conectar` — «Cómo conectábamos a la gente»
 
 - **Цель:** понять рассказ, в котором главное сказано между делом.
-- **Длина:** 29 шагов, около 16 минут. **Новая лексика:** limitarse a, ocultar, simultáneo, sucesivamente, el revisor.
-- **Интерактив:** выбор 12, ввод 4, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 31 шаг, около 17 минут. **Новая лексика:** limitarse a, ocultar, simultáneo, sucesivamente, el revisor.
+- **Интерактив:** выбор 12, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -172,23 +176,25 @@
 | 12 | W | новое слово: el revisor — контролёр (в поезде) | — |
 | 13 | M: пары | Relaciona de memoria: 3 пар (sucesivamente — последовательно, один за……) | — |
 | 14 | I~: диктант | на слух «ocultar» → ocultar | — |
-| 15 | M: пары | Relaciona las parejas: 5 пар (limitarse a — ограничиваться чем-либо…) | — |
-| 16 | C: выбор | No opinó: se ___ levantar una ceja. Bastó. — Он не высказал… → limitó a | — |
-| 17 | C: выбор | ___ su edad tan bien que ya no la sabía ni ella. — Она так … → Ocultó | — |
-| 18 | I: ввод | Llamó ___ a los tres.Он по очереди позвонил всем троим. → sucesivamente | — |
-| 19 | C: выбор | La boda y el divorcio fueron casi ___. — Свадьба и развод с… → simultáneos | — |
-| 20 | I: ввод | Понедельник, ещё понедельник — и так далее до самой пенсии.… → sucesivamente | — |
-| 21 | I: ввод | Когда прошёл контролёр, полвагона уснуло. Cuando pasó el __… → revisor | — |
-| 22 | C: выбор | La primera llamada. → Fue por error. | — |
-| 23 | C: выбор | El cable. → Fue Pilar quien lo quitó. | — |
-| 24 | B: сборка | Me limito a escuchar. | — |
-| 25 | B: сборка | El revisor pide los billetes. | — |
-| 26 | C~: выбор на слух | на слух «No opinó: se limitó a levantar una ceja…» → Он не высказал мнения: только поднял бр… | — |
-| 27 | C~: выбор на слух | на слух «Ocultó su edad tan bien que ya no la sa…» → Она так хорошо скрывала свой возраст, ч… | — |
-| 28 | O: письмо по признакам | Escribe una de aquellas llamadas: qué pregunta él, qué cont…; образец: —Hotel Universo, dígame. —¿Está el seño… | — |
-| 29 | F: мастер фраз | Me equivoqué, he dicho. Pon eso. | — |
+| 15 | I: ввод | ¿Cómo se dice «ограничиваться чем-либо»? → limitarse a | — |
+| 16 | M: пары | Relaciona las parejas: 5 пар (limitarse a — ограничиваться чем-либо…) | — |
+| 17 | C: выбор | No opinó: se ___ levantar una ceja. Bastó. — Он не высказал… → limitó a | — |
+| 18 | C: выбор | ___ su edad tan bien que ya no la sabía ni ella. — Она так … → Ocultó | — |
+| 19 | I: ввод | Llamó ___ a los tres.Он по очереди позвонил всем троим. → sucesivamente | — |
+| 20 | I: ввод | ¿Cómo se dice «контролёр (в поезде)»? (con el o la) → el revisor | — |
+| 21 | C: выбор | La boda y el divorcio fueron casi ___. — Свадьба и развод с… → simultáneos | — |
+| 22 | I: ввод | Понедельник, ещё понедельник — и так далее до самой пенсии.… → sucesivamente | — |
+| 23 | I: ввод | Когда прошёл контролёр, полвагона уснуло. Cuando pasó el __… → revisor | — |
+| 24 | C: выбор | La primera llamada. → Fue por error. | — |
+| 25 | C: выбор | El cable. → Fue Pilar quien lo quitó. | — |
+| 26 | B: сборка | Me limito a escuchar. | — |
+| 27 | B: сборка | El revisor pide los billetes. | — |
+| 28 | C~: выбор на слух | на слух «No opinó: se limitó a levantar una ceja…» → Он не высказал мнения: только поднял бр… | — |
+| 29 | C~: выбор на слух | на слух «Ocultó su edad tan bien que ya no la sa…» → Она так хорошо скрывала свой возраст, ч… | — |
+| 30 | O: письмо по признакам | Escribe una de aquellas llamadas: qué pregunta él, qué cont…; образец: —Hotel Universo, dígame. —¿Está el seño… | — |
+| 31 | F: мастер фраз | Me equivoqué, he dicho. Pon eso. | — |
 
-Сигнатура: `T(text+table+reading) C@conectar_78×5 W×3 M W×2 M I~ M C×2 I C I×2 C×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@conectar_78×5 W×3 M W×2 M I~ I M C×2 I×2 C I×2 C×2 B×2 C~×2 O F`
 
 ## Урок `centralita/a_quien` — «Fue a ella a quien buscaba»
 
@@ -248,8 +254,8 @@
 ## Урок `centralita/vocab_correo` — «Sin remitente no hay carta»
 
 - **Цель:** отправить письмо, перевод и телеграмму.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el remitente, el destinatario, el remite, certificar, la carta certificada, el giro postal, el apartado de correos, el telégrafo.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el remitente, el destinatario, el remite, certificar, la carta certificada, el giro postal, el apartado de correos, el telégrafo.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -264,44 +270,46 @@
 | 9 | W | новое слово: certificar — отправлять заказным; удостоверять | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el remite — обратный адрес…) | — |
 | 11 | I~: диктант | на слух «el remitente» → el remitente | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el remitente — отправитель…) | — |
-| 13 | C: выбор | El ___ era su propio marido, desde el salón. — Отправителем… → remitente | — |
-| 14 | C: выбор | El ___ se había mudado; la carta, también, detrás de él. — … → destinatario | — |
-| 15 | C: выбор | En el ___ ponía «ya sabes quién». Y no lo sabía. — Вместо о… → remite | — |
-| 16 | I: ввод | Любовное письмо он отправил заказным, чтобы никто не говори… → Certificó | — |
-| 17 | W | новое слово: la carta certificada — заказное письмо | — |
-| 18 | W | новое слово: el giro postal — почтовый перевод | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la carta certificada — заказное письмо…) | — |
-| 20 | I: ввод | Quiero ___ esta carta.Хочу отправить это письмо заказным. → certificar | — |
-| 21 | W | новое слово: el apartado de correos — абонентский ящик | — |
-| 22 | W | новое слово: el telégrafo — телеграф | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el apartado de correos — абонентский ящик…) | — |
-| 24 | I: ввод | ¿Cómo se dice «заказное письмо»? (con el o la) → la carta certificada | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la carta certificada — заказное письмо…) | — |
-| 26 | C: выбор | La abuela mandaba un ___ de diez euros y once consejos. — Б… → giro postal | — |
-| 27 | C: выбор | Vivía en un pueblo, pero su verdadera casa era un ___. — Жи… → apartado de correos | — |
-| 28 | I~: диктант | на слух «el telégrafo» → el telégrafo | — |
-| 29 | C: выбор | Con el ___ se pagaba por palabra, y la gente aprendió a cal… → telégrafo | — |
-| 30 | I: ввод | В заказных письмах поцелуев не бывает: там бывают сроки. La… → cartas certificadas | — |
-| 31 | I: ввод | Quien escribe y manda la carta es el ___. → remitente | — |
-| 32 | I: ввод | Quien la recibe es el ___. → destinatario | — |
-| 33 | I: ввод | Si es importante, mejor ___la: así firma quien la recibe. → certificar | — |
-| 34 | C~: выбор на слух | на слух «El destinatario se había mudado; la car…» → Адресат переехал, и письмо тоже — следо… | — |
-| 35 | C~: выбор на слух | на слух «Vivía en un pueblo, pero su verdadera c…» → Жил он в деревне, но настоящим его домо… | — |
-| 36 | I~: диктант | на слух «El remitente era su propio marido, desd…» → remitente | — |
-| 37 | I~: диктант | на слух «Con el telégrafo se pagaba por palabra,…» → telégrafo | — |
-| 38 | B: сборка | El destinatario no está en casa. | — |
-| 39 | B: сборка | Quiero certificar esta carta. | — |
-| 40 | O: письмо по признакам | Te envías una carta para abrirla dentro de diez años. ¿Qué …; образец: Destinatario: yo. Remitente: también yo… | — |
-| 41 | F: мастер фраз | «Ya sabes quién». | — |
+| 12 | I: ввод | ¿Cómo se dice «адресат, получатель»? (con el o la) → el destinatario | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el remitente — отправитель…) | — |
+| 14 | C: выбор | El ___ era su propio marido, desde el salón. — Отправителем… → remitente | — |
+| 15 | C: выбор | El ___ se había mudado; la carta, también, detrás de él. — … → destinatario | — |
+| 16 | C: выбор | En el ___ ponía «ya sabes quién». Y no lo sabía. — Вместо о… → remite | — |
+| 17 | I: ввод | Любовное письмо он отправил заказным, чтобы никто не говори… → Certificó | — |
+| 18 | W | новое слово: la carta certificada — заказное письмо | — |
+| 19 | W | новое слово: el giro postal — почтовый перевод | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la carta certificada — заказное письмо…) | — |
+| 21 | I: ввод | Quiero ___ esta carta.Хочу отправить это письмо заказным. → certificar | — |
+| 22 | I: ввод | ¿Cómo se dice «обратный адрес»? (con el o la) → el remite | — |
+| 23 | W | новое слово: el apartado de correos — абонентский ящик | — |
+| 24 | W | новое слово: el telégrafo — телеграф | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (el apartado de correos — абонентский ящик…) | — |
+| 26 | I: ввод | ¿Cómo se dice «заказное письмо»? (con el o la) → la carta certificada | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la carta certificada — заказное письмо…) | — |
+| 28 | C: выбор | La abuela mandaba un ___ de diez euros y once consejos. — Б… → giro postal | — |
+| 29 | C: выбор | Vivía en un pueblo, pero su verdadera casa era un ___. — Жи… → apartado de correos | — |
+| 30 | I~: диктант | на слух «el telégrafo» → el telégrafo | — |
+| 31 | C: выбор | Con el ___ se pagaba por palabra, y la gente aprendió a cal… → telégrafo | — |
+| 32 | I: ввод | В заказных письмах поцелуев не бывает: там бывают сроки. La… → cartas certificadas | — |
+| 33 | I: ввод | Quien escribe y manda la carta es el ___. → remitente | — |
+| 34 | I: ввод | Quien la recibe es el ___. → destinatario | — |
+| 35 | I: ввод | Si es importante, mejor ___la: así firma quien la recibe. → certificar | — |
+| 36 | C~: выбор на слух | на слух «El destinatario se había mudado; la car…» → Адресат переехал, и письмо тоже — следо… | — |
+| 37 | C~: выбор на слух | на слух «Vivía en un pueblo, pero su verdadera c…» → Жил он в деревне, но настоящим его домо… | — |
+| 38 | I~: диктант | на слух «El remitente era su propio marido, desd…» → remitente | — |
+| 39 | I~: диктант | на слух «Con el telégrafo se pagaba por palabra,…» → telégrafo | — |
+| 40 | B: сборка | El destinatario no está en casa. | — |
+| 41 | B: сборка | Quiero certificar esta carta. | — |
+| 42 | O: письмо по признакам | Te envías una carta para abrirla dentro de diez años. ¿Qué …; образец: Destinatario: yo. Remitente: también yo… | — |
+| 43 | F: мастер фраз | «Ya sabes quién». | — |
 
-Сигнатура: `T(text+table+dialogue) C@correos_78×3 W×2 M W×2 M I~ M C×3 I W×2 M I W×2 M I M C×2 I~ C I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@correos_78×3 W×2 M W×2 M I~ I M C×3 I W×2 M I×2 W×2 M I M C×2 I~ C I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `centralita/normas` — «Si escuchan, no entienden»
 
 - **Цель:** разобраться в правилах старого отеля и узнать слова, которых больше нет.
-- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** la conferencia telefónica, Conferencias, la Central, el locutorio, el distrito postal, enviar como impreso, el Palacio de Comunicaciones, el buró de información.
-- **Интерактив:** выбор 8, ввод 3, сборка 1, пары 6, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 31 шаг, около 16 минут. **Новая лексика:** la conferencia telefónica, Conferencias, la Central, el locutorio, el distrito postal, enviar como impreso, el Palacio de Comunicaciones, el buró de información.
+- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 6, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -316,32 +324,34 @@
 | 9 | W | новое слово: el locutorio — переговорный пункт, телефонная кабина | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la Central — телефонная станция…) | — |
 | 11 | I: ввод | En la puerta pone «___».На двери написано «Междугородная св… → Conferencias | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la conferencia telefónica — междугородный разговор…) | — |
-| 13 | W | новое слово: el distrito postal — почтовый округ | — |
-| 14 | W | новое слово: enviar como impreso — посылать бандеролью | — |
-| 15 | M: пары | Relaciona de memoria: 3 пар (el distrito postal — почтовый округ…) | — |
-| 16 | I: ввод | Llamó a ___.Она позвонила на станцию. → la Central | — |
-| 17 | W | новое слово: el Palacio de Comunicaciones — бывший Главпочтамт Мадрида | — |
-| 18 | W | новое слово: el buró de información — справочное бюро | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el Palacio de Comunicaci… — бывший Главпочтамт Мадри……) | — |
-| 20 | B: сборка | enviar como impreso | — |
-| 21 | M: пары | Relaciona las parejas: 4 пар (el distrito postal — почтовый округ…) | — |
-| 22 | C~: выбор на слух | на слух «En el locutorio se lloraba en seis idio…» → В переговорном пункте плакали на шести … | — |
-| 23 | C~: выбор на слух | на слух «Sabía el distrito postal de su novia, p…» → Он знал почтовый округ своей девушки, н… | — |
-| 24 | I: ввод | Nos vemos en ___.Встретимся у Главпочтамта. → el Palacio de Comunicaciones | — |
-| 25 | C: выбор | «Quiero pedir una conferencia con Vigo». → Quiero llamar a Vigo. | — |
-| 26 | C: выбор | «Madrid, distrito postal 14». → El código postal. | — |
-| 27 | C: выбор | «Lo mandé como impreso». → Mandó un libro, barato. | — |
-| 28 | O: письмо по признакам | Escribe tres normas de teléfono para tu casa o tu oficina, …; образец: Uno. En la mesa no se contesta, aunque … | — |
-| 29 | F: мастер фраз | «Recuerdo todo. P.» | — |
+| 12 | I: ввод | ¿Cómo se dice «междугородный разговор»? (con el o la) → la conferencia telefónica | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la conferencia telefónica — междугородный разговор…) | — |
+| 14 | W | новое слово: el distrito postal — почтовый округ | — |
+| 15 | W | новое слово: enviar como impreso — посылать бандеролью | — |
+| 16 | M: пары | Relaciona de memoria: 3 пар (el distrito postal — почтовый округ…) | — |
+| 17 | I: ввод | Llamó a ___.Она позвонила на станцию. → la Central | — |
+| 18 | I: ввод | ¿Cómo se dice «переговорный пункт, телефонная кабина»? (con… → el locutorio | — |
+| 19 | W | новое слово: el Palacio de Comunicaciones — бывший Главпочтамт Мадрида | — |
+| 20 | W | новое слово: el buró de información — справочное бюро | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (el Palacio de Comunicaci… — бывший Главпочтамт Мадри……) | — |
+| 22 | B: сборка | enviar como impreso | — |
+| 23 | M: пары | Relaciona las parejas: 4 пар (el distrito postal — почтовый округ…) | — |
+| 24 | C~: выбор на слух | на слух «En el locutorio se lloraba en seis idio…» → В переговорном пункте плакали на шести … | — |
+| 25 | C~: выбор на слух | на слух «Sabía el distrito postal de su novia, p…» → Он знал почтовый округ своей девушки, н… | — |
+| 26 | I: ввод | Nos vemos en ___.Встретимся у Главпочтамта. → el Palacio de Comunicaciones | — |
+| 27 | C: выбор | «Quiero pedir una conferencia con Vigo». → Quiero llamar a Vigo. | — |
+| 28 | C: выбор | «Madrid, distrito postal 14». → El código postal. | — |
+| 29 | C: выбор | «Lo mandé como impreso». → Mandó un libro, barato. | — |
+| 30 | O: письмо по признакам | Escribe tres normas de teléfono para tu casa o tu oficina, …; образец: Uno. En la mesa no se contesta, aunque … | — |
+| 31 | F: мастер фраз | «Recuerdo todo. P.» | — |
 
-Сигнатура: `T(text+table+reading) C@normas_78×3 W×2 M W×2 M I M W×2 M I W×2 M B M C~×2 I C×3 O F`
+Сигнатура: `T(text+table+reading) C@normas_78×3 W×2 M W×2 M I×2 M W×2 M I×2 W×2 M B M C~×2 I C×3 O F`
 
 ## Урок `centralita/repeticion` — «Café café»
 
 - **Цель:** усилить слово, просто повторив его.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** bien cargado, la reduplicación, una carta a enviar.
-- **Интерактив:** выбор 10, ввод 5, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** bien cargado, la reduplicación, una carta a enviar.
+- **Интерактив:** выбор 10, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -363,22 +373,24 @@
 | 16 | I: ввод | Он выпил такой крепкий чай, что вымыл даже потолок. Se tomó… → bien cargado | — |
 | 17 | C: выбор | «Asuntos a tratar» en un papel de la oficina. → Cosas de las que hay que hablar. | — |
 | 18 | I: ввод | Un café ___.Крепкий кофе. → bien cargado | — |
-| 19 | C: выбор | «Tengo dos cartas por enviar». → Todavía no las he mandado. | — |
-| 20 | I: ввод | Tengo hambre de verdad, no ganas de picar: tengo hambre ___. → hambre | — |
-| 21 | I: ввод | ___, llama; pero nunca dice para qué. (llamar) → Llamar | — |
-| 22 | I: ввод | ¿El tren? Ha llegado casi ___: está entrando en la estación. → casi | — |
-| 23 | B: сборка | Vivir, vivo en Burgos, pero duermo en los trenes. | — |
-| 24 | C~: выбор на слух | на слух «Entender, lo entiendo; perdonarlo, no.» → Понять-то я его понимаю, а простить — н… | — |
-| 25 | O: письмо по признакам | ¿Qué es para ti un domingo domingo, un amigo amigo o una ca…; образец: Un domingo domingo no tiene planes. Se … | — |
-| 26 | F: мастер фраз | Que la cuchara se quede de pie. | — |
+| 19 | I: ввод | ¿Cómo se dice «удвоение, повтор слова»? (con el o la) → la reduplicación | — |
+| 20 | I: ввод | ¿Cómo se dice «письмо, которое нужно отправить»? → una carta a enviar | — |
+| 21 | C: выбор | «Tengo dos cartas por enviar». → Todavía no las he mandado. | — |
+| 22 | I: ввод | Tengo hambre de verdad, no ganas de picar: tengo hambre ___. → hambre | — |
+| 23 | I: ввод | ___, llama; pero nunca dice para qué. (llamar) → Llamar | — |
+| 24 | I: ввод | ¿El tren? Ha llegado casi ___: está entrando en la estación. → casi | — |
+| 25 | B: сборка | Vivir, vivo en Burgos, pero duermo en los trenes. | — |
+| 26 | C~: выбор на слух | на слух «Entender, lo entiendo; perdonarlo, no.» → Понять-то я его понимаю, а простить — н… | — |
+| 27 | O: письмо по признакам | ¿Qué es para ti un domingo domingo, un amigo amigo o una ca…; образец: Un domingo domingo no tiene planes. Se … | — |
+| 28 | F: мастер фраз | Que la cuchara se quede de pie. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cafe_78×2 T(table+more) T(note+more) C×5 W×3 M×2 I C I C I×3 B C~ O F`
+Сигнатура: `T(text+table+dialogue) C@cafe_78×2 T(table+more) T(note+more) C×5 W×3 M×2 I C I×3 C I×3 B C~ O F`
 
 ## Урок `centralita/vocab_detective` — «Nuria deduce»
 
 - **Цель:** делать выводы по мелочам и признавать, что они неверны.
-- **Длина:** 32 шага, около 15 минут. **Новая лексика:** deducir, la suposición, la obsesión, el individuo, el abonado, el telefonillo.
-- **Интерактив:** выбор 8, ввод 9, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 34 шага, около 16 минут. **Новая лексика:** deducir, la suposición, la obsesión, el individuo, el abonado, el telefonillo.
+- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -398,24 +410,26 @@
 | 14 | W | новое слово: el telefonillo — домофон | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (el individuo — индивид, лицо; субъект…) | — |
 | 16 | I~: диктант | на слух «la suposición» → la suposición | — |
-| 17 | M: пары | Relaciona las parejas: 3 пар (el individuo — индивид, лицо; субъект…) | — |
-| 18 | C: выбор | «Un ___ sospechoso», escribió el vecino. Era el cartero nue… → individuo | — |
-| 19 | C: выбор | Por el ___ todos somos «yo». — В домофоне все мы — «я». → telefonillo | — |
-| 20 | I: ввод | Suena ___.Звонит домофон. → el telefonillo | — |
-| 21 | I: ввод | Он был самым давним абонентом театра и всегда аплодировал в… → abonado | — |
-| 22 | I: ввод | No tengo pruebas; es solo una ___. → suposición | — |
-| 23 | I: ввод | Tiene las botas mojadas: ___ que ha llovido. (deducir, yo) → deduzco | — |
-| 24 | I: ввод | ¿Quién es? Contesta al ___. → telefonillo | — |
-| 25 | C~: выбор на слух | на слух «Por las migas dedujo quién, cuándo y co…» → По крошкам он заключил, кто, когда и с … | — |
-| 26 | C~: выбор на слух | на слух ««Un individuo sospechoso», escribió el …» → «Подозрительный субъект», — написал сос… | — |
-| 27 | I~: диктант | на слух «Entre su suposición y la verdad había d…» → suposición | — |
-| 28 | I~: диктант | на слух «Era el abonado más antiguo del teatro y…» → abonado | — |
-| 29 | B: сборка | Su obsesión por la puntualidad lo hacía llegar ayer. | — |
-| 30 | B: сборка | Por el telefonillo todos somos «yo». | — |
-| 31 | O: письмо по признакам | Un detective mira tu mesa y tu bolsa. ¿Qué deduce de ti? ¿E…; образец: Ve tres tazas y deduce que somos tres. … | — |
-| 32 | F: мастер фраз | Mire los labios. | — |
+| 17 | I: ввод | ¿Cómo se dice «заключать, делать вывод»? → deducir | — |
+| 18 | M: пары | Relaciona las parejas: 3 пар (el individuo — индивид, лицо; субъект…) | — |
+| 19 | C: выбор | «Un ___ sospechoso», escribió el vecino. Era el cartero nue… → individuo | — |
+| 20 | C: выбор | Por el ___ todos somos «yo». — В домофоне все мы — «я». → telefonillo | — |
+| 21 | I: ввод | Suena ___.Звонит домофон. → el telefonillo | — |
+| 22 | I: ввод | ¿Cómo se dice «навязчивая идея, мания»? (con el o la) → la obsesión | — |
+| 23 | I: ввод | Он был самым давним абонентом театра и всегда аплодировал в… → abonado | — |
+| 24 | I: ввод | No tengo pruebas; es solo una ___. → suposición | — |
+| 25 | I: ввод | Tiene las botas mojadas: ___ que ha llovido. (deducir, yo) → deduzco | — |
+| 26 | I: ввод | ¿Quién es? Contesta al ___. → telefonillo | — |
+| 27 | C~: выбор на слух | на слух «Por las migas dedujo quién, cuándo y co…» → По крошкам он заключил, кто, когда и с … | — |
+| 28 | C~: выбор на слух | на слух ««Un individuo sospechoso», escribió el …» → «Подозрительный субъект», — написал сос… | — |
+| 29 | I~: диктант | на слух «Entre su suposición y la verdad había d…» → suposición | — |
+| 30 | I~: диктант | на слух «Era el abonado más antiguo del teatro y…» → abonado | — |
+| 31 | B: сборка | Su obsesión por la puntualidad lo hacía llegar ayer. | — |
+| 32 | B: сборка | Por el telefonillo todos somos «yo». | — |
+| 33 | O: письмо по признакам | Un detective mira tu mesa y tu bolsa. ¿Qué deduce de ti? ¿E…; образец: Ve tres tazas y deduce que somos tres. … | — |
+| 34 | F: мастер фраз | Mire los labios. | — |
 
-Сигнатура: `T(text+table+dialogue) C@deduce_78×2 W×3 M×2 C×2 I W×3 M I~ M C×2 I×5 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@deduce_78×2 W×3 M×2 C×2 I W×3 M I~ I M C×2 I×6 C~×2 I~×2 B×2 O F`
 
 ## Урок `centralita/repaso_dos` — «Вспоминаем · зреть · кинза»
 

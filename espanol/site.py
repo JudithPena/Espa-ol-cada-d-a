@@ -52,6 +52,9 @@ def _html(text: str | None) -> str:
 SITE_API = "https://espanol-cada-dia-bot.zhurnal.workers.dev"
 ART = Path(__file__).resolve().parent.parent / "content" / "art"
 WORD_ART = json.loads((ART / "palabras.json").read_text(encoding="utf-8"))
+# Слова B1–B2 без картинки → имя файла в content/art/zaglushki. Пока там серая заглушка, картинки у слова нет;
+# как только файл заменён, он работает как обычная картинка слова (tools/art/zaglushki.cjs, docs/word_art_guide.md).
+PLACEHOLDERS = json.loads((ART / "zaglushki.json").read_text(encoding="utf-8"))
 # Cover illustrations by course topic number, reusing the vocabulary artwork.
 ACADEMY_ART = (
     "espana hola como_te_llamas escuela reloj universidad mochila oficina familia "
@@ -140,10 +143,24 @@ def _art_file(slug: str) -> str:
     return "data:image/webp;base64," + base64.b64encode((ART / f"{slug}.webp").read_bytes()).decode()
 
 
+@lru_cache(maxsize=1)
+def _blank_art() -> bytes:
+    return (ART / "zaglushka.webp").read_bytes()
+
+
+def placeholder(es: str) -> str | None:
+    """Имя заглушки, если картинку к слову ещё не нарисовали."""
+    name = PLACEHOLDERS.get(es)
+    path = ART / "zaglushki" / f"{name}.webp"
+    return name if name and (not path.exists() or path.read_bytes() == _blank_art()) else None
+
+
 def art_uri(es: str) -> str | None:
     """Картинка слова из content/art (лист из нейросети, нарезанный на части) как data-URI."""
     if picture := WORD_ART["cards"].get(es):
         return _art_file(f"palabras/{picture}")
+    if es in PLACEHOLDERS and not placeholder(es):
+        return _art_file(f"zaglushki/{PLACEHOLDERS[es]}")
     slug = ART_SLUGS.get(es)
     path = ART / f"{slug}.webp" if slug else None
     if not path or not path.exists():
@@ -205,6 +222,8 @@ def _word(item: VocabItem, card: WordCard | None, unknown=lambda text: []) -> di
         data["img"] = img
         if ART_SLUGS.get(data["es"]) in ART_BIG:
             data["imgBig"] = True
+    elif blank := placeholder(data["es"]):
+        data["ph"] = blank
     if note := site_note(item.note, unknown):
         data["note"] = _html(note)
     examples = card.examples if card and card.examples else (

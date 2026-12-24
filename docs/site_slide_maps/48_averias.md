@@ -9,8 +9,8 @@
 ## Урок `averias/grifo` — «El fontanero viene mañana»
 
 - **Цель:** понять разговор Пабло с сантехником.
-- **Длина:** 31 шаг, около 13 минут. **Новая лексика:** el grifo, la avería, estropear, lo que pasa es que, el fontanero / la fontanera, el cubo, el técnico / la técnica.
-- **Интерактив:** выбор 7, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 32 шага, около 14 минут. **Новая лексика:** el grifo, la avería, estropear, lo que pasa es que, el fontanero / la fontanera, el cubo, el técnico / la técnica.
+- **Интерактив:** выбор 7, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,29 +24,30 @@
 | 8 | W | новое слово: estropear — сломать, испортить | — |
 | 9 | W | новое слово: lo que pasa es que — дело в том, что | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (estropear — сломать, испортить…) | — |
-| 11 | I: ввод | Вспомните по карточке: поломка, авария (с артиклем) → la avería | — |
-| 12 | M: пары | Соедините пары: 4 пар (el grifo — кран…) | — |
-| 13 | W | новое слово: el fontanero / la fontanera — сантехник | — |
-| 14 | W | новое слово: el cubo — ведро | — |
-| 15 | W | новое слово: el técnico / la técnica — мастер, техник | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el fontanero / la fontan… — сантехник…) | — |
-| 17 | I: ввод | Вспомните по карточке: сломать, испортить → estropear | — |
-| 18 | M: пары | Соедините пары: 3 пар (el fontanero / la fontan… — сантехник…) | — |
-| 19 | T: text | Пабло просит вежливо: ¿Podría venir hoy? А мастер советует: Yo, en su lugar, pondría un c… | — |
-| 20 | C: выбор | ¿Podría repetir su dirección? → Просьба. | — |
-| 21 | I~: диктант | на слух «el cubo» → el cubo | — |
-| 22 | C: выбор | Yo llamaría a otro fontanero. → Совет. | — |
-| 23 | I: ввод | Ты закрыл кран? ¿Has cerrado el ___? → grifo | — |
-| 24 | I: ввод | Когда починят поломку? ¿Cuándo van a arreglar la ___? → avería | — |
-| 25 | I: ввод | Дождь испортил праздник. La lluvia ___ la fiesta. → estropeó | — |
-| 26 | I: ввод | Ты знаешь хорошего сантехника? ¿Conoces a un buen ___? → fontanero | — |
-| 27 | I: ввод | Поставь под кран ведро. Pon un ___ debajo del grifo. → cubo | — |
-| 28 | I: ввод | Нам надо вызвать мастера. Tenemos que llamar al ___. → técnico | — |
-| 29 | C~: выбор на слух | на слух «El grifo de la cocina no cierra bien.» → Кухонный кран плохо закрывается. | — |
-| 30 | C~: выбор на слух | на слух «La lluvia estropeó la fiesta.» → Дождь испортил праздник. | — |
-| 31 | B: сборка | Hay una avería en el edificio. | — |
+| 11 | I: ввод | поломка, авария → la avería | — |
+| 12 | I: ввод | кран → el grifo | — |
+| 13 | M: пары | Соедините пары: 4 пар (el grifo — кран…) | — |
+| 14 | W | новое слово: el fontanero / la fontanera — сантехник | — |
+| 15 | W | новое слово: el cubo — ведро | — |
+| 16 | W | новое слово: el técnico / la técnica — мастер, техник | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el fontanero / la fontan… — сантехник…) | — |
+| 18 | I: ввод | сломать, испортить → estropear | — |
+| 19 | M: пары | Соедините пары: 3 пар (el fontanero / la fontan… — сантехник…) | — |
+| 20 | T: text | Пабло просит вежливо: ¿Podría venir hoy? А мастер советует: Yo, en su lugar, pondría un c… | — |
+| 21 | C: выбор | ¿Podría repetir su dirección? → Просьба. | — |
+| 22 | I~: диктант | на слух «el cubo» → el cubo | — |
+| 23 | C: выбор | Yo llamaría a otro fontanero. → Совет. | — |
+| 24 | I: ввод | Ты закрыл кран? ¿Has cerrado el ___? → grifo | — |
+| 25 | I: ввод | Когда починят поломку? ¿Cuándo van a arreglar la ___? → avería | — |
+| 26 | I: ввод | Дождь испортил праздник. La lluvia ___ la fiesta. → estropeó | — |
+| 27 | I: ввод | Ты знаешь хорошего сантехника? ¿Conoces a un buen ___? → fontanero | — |
+| 28 | I: ввод | Поставь под кран ведро. Pon un ___ debajo del grifo. → cubo | — |
+| 29 | I: ввод | Нам надо вызвать мастера. Tenemos que llamar al ___. → técnico | — |
+| 30 | C~: выбор на слух | на слух «El grifo de la cocina no cierra bien.» → Кухонный кран плохо закрывается. | — |
+| 31 | C~: выбор на слух | на слух «La lluvia estropeó la fiesta.» → Дождь испортил праздник. | — |
+| 32 | B: сборка | Hay una avería en el edificio. | — |
 
-Сигнатура: `T(text+dialogue) C@llamada×3 W×2 M W×2 M I M W×3 M I M T(text) C I~ C I×6 C~×2 B`
+Сигнатура: `T(text+dialogue) C@llamada×3 W×2 M W×2 M I×2 M W×3 M I M T(text) C I~ C I×6 C~×2 B`
 
 ## Урок `averias/podria` — «¿Podría venir hoy?»
 
@@ -76,8 +77,8 @@
 ## Урок `averias/vocab_luz` — «¡No hay luz!»
 
 - **Цель:** объяснить, что случилось с электричеством.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** la electricidad, eléctrico/a, la bombilla, el enchufe, enchufar, desenchufar, desconectar, el humo.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la electricidad, eléctrico/a, la bombilla, el enchufe, enchufar, desenchufar, desconectar, el humo.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -89,35 +90,37 @@
 | 6 | W | новое слово: el enchufe — розетка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la bombilla — лампочка…) | — |
 | 8 | C: выбор |  → eléctrico/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (la electricidad — электричество…) | — |
-| 10 | W | новое слово: enchufar — включить в розетку | — |
-| 11 | W | новое слово: desenchufar — выключить из розетки | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (enchufar — включить в розетку…) | — |
-| 13 | I: ввод | Hay que cambiar ___.Надо поменять лампочку. → la bombilla | — |
-| 14 | W | новое слово: desconectar — отключить; отвлечься | — |
-| 15 | W | новое слово: el humo — дым | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (desconectar — отключить; отвлечься…) | — |
-| 17 | I: ввод | Вспомните по карточке: выключить из розетки → desenchufar | — |
-| 18 | C: выбор | No funciona porque no está ___. — Не работает, потому что н… → enchufado | — |
-| 19 | C: выбор | He ___ la tele. — Я выдернул телевизор из розетки. → desenchufado | — |
-| 20 | C: выбор | En vacaciones necesito ___. — В отпуске мне надо отключитьс… → desconectar | — |
-| 21 | I~: диктант | на слух «desconectar» → desconectar | — |
-| 22 | C: выбор | Huele a ___. — Пахнет дымом. → humo | — |
-| 23 | T: dialogue | Ана советует по телефону | — |
-| 24 | C: выбор | ¿Qué hizo Pablo antes del apagón? → Enchufó una lámpara. | `apagado` |
-| 25 | C: выбор | ¿Dónde está el problema? → En el enchufe. | `apagado` |
-| 26 | C: выбор | ¿Qué le aconseja Ana? → Desconectar todo y llamar a alguien. | `apagado` |
-| 27 | I: ввод | В ванной перегорела лампочка. Se ha fundido la ___ del baño. → bombilla | — |
-| 28 | I: ввод | Нет ни одной свободной розетки. No hay ningún ___ libre. → enchufe | — |
-| 29 | I: ввод | Не работает, потому что не включён в розетку. No funciona p… → enchufado | — |
-| 30 | I: ввод | Пахнет дымом. Huele a ___. → humo | — |
-| 31 | I: ввод | Enchufar ↔ ___ → desenchufar | — |
-| 32 | I: ввод | Conectar ↔ ___ → desconectar | — |
-| 33 | C~: выбор на слух | на слух «Desenchufa la plancha antes de salir.» → Выключи утюг из розетки перед уходом. | — |
-| 34 | C~: выбор на слух | на слух «En vacaciones necesito desconectar.» → В отпуске мне надо отключиться от дел. | — |
-| 35 | B: сборка | La electricidad es cada vez más cara. | — |
+| 9 | I: ввод | электричество → la electricidad | — |
+| 10 | M: пары | Соедините пары: 4 пар (la electricidad — электричество…) | — |
+| 11 | W | новое слово: enchufar — включить в розетку | — |
+| 12 | W | новое слово: desenchufar — выключить из розетки | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (enchufar — включить в розетку…) | — |
+| 14 | I: ввод | Hay que cambiar ___.Надо поменять лампочку. → la bombilla | — |
+| 15 | I: ввод | розетка → el enchufe | — |
+| 16 | W | новое слово: desconectar — отключить; отвлечься | — |
+| 17 | W | новое слово: el humo — дым | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (desconectar — отключить; отвлечься…) | — |
+| 19 | I: ввод | выключить из розетки → desenchufar | — |
+| 20 | C: выбор | No funciona porque no está ___. — Не работает, потому что н… → enchufado | — |
+| 21 | C: выбор | He ___ la tele. — Я выдернул телевизор из розетки. → desenchufado | — |
+| 22 | C: выбор | En vacaciones necesito ___. — В отпуске мне надо отключитьс… → desconectar | — |
+| 23 | I~: диктант | на слух «desconectar» → desconectar | — |
+| 24 | C: выбор | Huele a ___. — Пахнет дымом. → humo | — |
+| 25 | T: dialogue | Ана советует по телефону | — |
+| 26 | C: выбор | ¿Qué hizo Pablo antes del apagón? → Enchufó una lámpara. | `apagado` |
+| 27 | C: выбор | ¿Dónde está el problema? → En el enchufe. | `apagado` |
+| 28 | C: выбор | ¿Qué le aconseja Ana? → Desconectar todo y llamar a alguien. | `apagado` |
+| 29 | I: ввод | В ванной перегорела лампочка. Se ha fundido la ___ del baño. → bombilla | — |
+| 30 | I: ввод | Нет ни одной свободной розетки. No hay ningún ___ libre. → enchufe | — |
+| 31 | I: ввод | Не работает, потому что не включён в розетку. No funciona p… → enchufado | — |
+| 32 | I: ввод | Пахнет дымом. Huele a ___. → humo | — |
+| 33 | I: ввод | Enchufar ↔ ___ → desenchufar | — |
+| 34 | I: ввод | Conectar ↔ ___ → desconectar | — |
+| 35 | C~: выбор на слух | на слух «Desenchufa la plancha antes de salir.» → Выключи утюг из розетки перед уходом. | — |
+| 36 | C~: выбор на слух | на слух «En vacaciones necesito desconectar.» → В отпуске мне надо отключиться от дел. | — |
+| 37 | B: сборка | La electricidad es cada vez más cara. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@apagado×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M V I M W×2 M I×2 W×2 M I C×3 I~ C T(dialogue) C@apagado×3 I×6 C~×2 B`
 
 ## Урок `averias/escucha_averia` — «На слух · Авария дома»
 
@@ -171,8 +174,8 @@
 ## Урок `averias/vocab_oficios` — «¿Quién lo arregla?»
 
 - **Цель:** назвать мастеров и инструменты.
-- **Длина:** 34 шага, около 16 минут. **Новая лексика:** el albañil / la albañil, el carpintero / la carpintera, las herramientas, el clavo, el ladrillo, hacer reformas, entender de, la pieza.
-- **Интерактив:** выбор 10, ввод 7, сборка 1, пары 5, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 36 шагов, около 17 минут. **Новая лексика:** el albañil / la albañil, el carpintero / la carpintera, las herramientas, el clavo, el ladrillo, hacer reformas, entender de, la pieza.
+- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -191,27 +194,29 @@
 | 13 | W | новое слово: el ladrillo — кирпич | — |
 | 14 | W | новое слово: hacer reformas — делать ремонт | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (el ladrillo — кирпич…) | — |
-| 16 | I: ввод | Вспомните по карточке: гвоздь (с артиклем) → el clavo | — |
-| 17 | W | новое слово: entender de — разбираться в | — |
-| 18 | W | новое слово: la pieza — деталь | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (entender de — разбираться в…) | — |
-| 20 | I: ввод | Вспомните по карточке: кирпич (с артиклем) → el ladrillo | — |
-| 21 | M: пары | Соедините пары: 4 пар (el ladrillo — кирпич…) | — |
-| 22 | I~: диктант | на слух «la pieza» → la pieza | — |
-| 23 | T: reading | Paco lo mira | — |
-| 24 | C: выбор | ¿Qué arregló Paco? → Nada. | `paco` |
-| 25 | C: выбор | ¿Por qué no traía herramientas? → Solo quería ver la avería. | `paco` |
-| 26 | C: выбор | ¿Qué pasó con el clavo? → Se cayó con parte de la pared. | `paco` |
-| 27 | I: ввод | Одолжишь мне свои инструменты? ¿Me dejas tus ___? → herramientas | — |
-| 28 | I: ввод | Не могу найти ни одного гвоздя. No encuentro ni un ___. → clavo | — |
-| 29 | I: ввод | Моя сестра разбирается в компьютерах. Mi hermana ___ ordena… → entiende de | — |
-| 30 | I: ввод | Такую деталь больше не выпускают. Esta ___ ya no se fabrica. → pieza | — |
-| 31 | S: группы | Кого позвать?: el fontanero / el carpintero | — |
-| 32 | C~: выбор на слух | на слух «El carpintero hizo esta mesa.» → Этот стол сделал столяр. | — |
-| 33 | C~: выбор на слух | на слух «Los vecinos hacen reformas.» → Соседи делают ремонт. | — |
-| 34 | B: сборка | El albañil ha roto la pared. | — |
+| 16 | I: ввод | гвоздь → el clavo | — |
+| 17 | I: ввод | инструменты → las herramientas | — |
+| 18 | W | новое слово: entender de — разбираться в | — |
+| 19 | W | новое слово: la pieza — деталь | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (entender de — разбираться в…) | — |
+| 21 | I: ввод | кирпич → el ladrillo | — |
+| 22 | I: ввод | делать ремонт → hacer reformas | — |
+| 23 | M: пары | Соедините пары: 4 пар (el ladrillo — кирпич…) | — |
+| 24 | I~: диктант | на слух «la pieza» → la pieza | — |
+| 25 | T: reading | Paco lo mira | — |
+| 26 | C: выбор | ¿Qué arregló Paco? → Nada. | `paco` |
+| 27 | C: выбор | ¿Por qué no traía herramientas? → Solo quería ver la avería. | `paco` |
+| 28 | C: выбор | ¿Qué pasó con el clavo? → Se cayó con parte de la pared. | `paco` |
+| 29 | I: ввод | Одолжишь мне свои инструменты? ¿Me dejas tus ___? → herramientas | — |
+| 30 | I: ввод | Не могу найти ни одного гвоздя. No encuentro ni un ___. → clavo | — |
+| 31 | I: ввод | Моя сестра разбирается в компьютерах. Mi hermana ___ ordena… → entiende de | — |
+| 32 | I: ввод | Такую деталь больше не выпускают. Esta ___ ya no se fabrica. → pieza | — |
+| 33 | S: группы | Кого позвать?: el fontanero / el carpintero | — |
+| 34 | C~: выбор на слух | на слух «El carpintero hizo esta mesa.» → Этот стол сделал столяр. | — |
+| 35 | C~: выбор на слух | на слух «Los vecinos hacen reformas.» → Соседи делают ремонт. | — |
+| 36 | B: сборка | El albañil ha roto la pared. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V C×4 W×2 M I W×2 M I M I~ T(reading) C@paco×3 I×4 S C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M V C×4 W×2 M I×2 W×2 M I×2 M I~ T(reading) C@paco×3 I×4 S C~×2 B`
 
 ## Урок `averias/repaso_1` — «Вспоминаем · гром · ящик»
 
@@ -237,8 +242,8 @@
 ## Урок `averias/instrucciones` — «Antes de usar la cafetera»
 
 - **Цель:** понять инструкцию и выполнить её по порядку.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la cafetera, la instrucción, se utiliza para, programar.
-- **Интерактив:** выбор 8, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la cafetera, la instrucción, se utiliza para, programar.
+- **Интерактив:** выбор 8, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -250,31 +255,32 @@
 | 6 | W | новое слово: programar — программировать, настраивать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (se utiliza para — используется для…) | — |
 | 8 | I: ввод | ___ está encendida.Кофеварка включена. → la cafetera | — |
-| 9 | M: пары | Соедините пары: 4 пар (la cafetera — кофеварка…) | — |
-| 10 | I~: диктант | на слух «programar» → programar | — |
-| 11 | T: reading + table | Cafetera Aurora 3000 | — |
-| 12 | C: выбор | ¿Con qué se lava la cafetera? → Con agua caliente. | `manual` |
-| 13 | C: выбор | ¿Para qué sirve el botón verde? → Para la leche. | `manual` |
-| 14 | C: выбор | ¿Qué hay que hacer si solo sale agua? → Poner café. | `manual` |
-| 15 | C: выбор | ¿Qué hace la cafetera por la mañana? → Saluda. | `manual` |
-| 16 | C: выбор | Что нужно сделать раньше всего? → Llenar de agua la parte de abajo. | — |
-| 17 | C: выбор | Что — сразу после кофе? → Cerrar bien la tapa. | — |
-| 18 | I: ввод | Я разбил мамину кофеварку. He roto la ___ de mi madre. → cafetera | — |
-| 19 | I: ввод | Инструкция на японском. Las ___ están en japonés. → instrucciones | — |
-| 20 | I: ввод | Эта кнопка служит, чтобы остановить машину. Este botón ___ … → se utiliza para | — |
-| 21 | I: ввод | Я не умею настраивать телевизор. No sé ___ la tele. → programar | — |
-| 22 | I: ввод | El cuchillo se utiliza ___ cortar. → para | — |
-| 23 | C~: выбор на слух | на слух «La cafetera está encendida.» → Кофеварка включена. | — |
-| 24 | C~: выбор на слух | на слух «Programa la lavadora para las siete.» → Поставь стирку на семь. | — |
-| 25 | B: сборка | Se utiliza para limpiar el metal. | — |
+| 9 | I: ввод | инструкция, указание → la instrucción | — |
+| 10 | M: пары | Соедините пары: 4 пар (la cafetera — кофеварка…) | — |
+| 11 | I~: диктант | на слух «programar» → programar | — |
+| 12 | T: reading + table | Cafetera Aurora 3000 | — |
+| 13 | C: выбор | ¿Con qué se lava la cafetera? → Con agua caliente. | `manual` |
+| 14 | C: выбор | ¿Para qué sirve el botón verde? → Para la leche. | `manual` |
+| 15 | C: выбор | ¿Qué hay que hacer si solo sale agua? → Poner café. | `manual` |
+| 16 | C: выбор | ¿Qué hace la cafetera por la mañana? → Saluda. | `manual` |
+| 17 | C: выбор | Что нужно сделать раньше всего? → Llenar de agua la parte de abajo. | — |
+| 18 | C: выбор | Что — сразу после кофе? → Cerrar bien la tapa. | — |
+| 19 | I: ввод | Я разбил мамину кофеварку. He roto la ___ de mi madre. → cafetera | — |
+| 20 | I: ввод | Инструкция на японском. Las ___ están en japonés. → instrucciones | — |
+| 21 | I: ввод | Эта кнопка служит, чтобы остановить машину. Este botón ___ … → se utiliza para | — |
+| 22 | I: ввод | Я не умею настраивать телевизор. No sé ___ la tele. → programar | — |
+| 23 | I: ввод | El cuchillo se utiliza ___ cortar. → para | — |
+| 24 | C~: выбор на слух | на слух «La cafetera está encendida.» → Кофеварка включена. | — |
+| 25 | C~: выбор на слух | на слух «Programa la lavadora para las siete.» → Поставь стирку на семь. | — |
+| 26 | B: сборка | Se utiliza para limpiar el metal. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M I~ T(reading+table) C@manual×4 C×2 I×5 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M I~ T(reading+table) C@manual×4 C×2 I×5 C~×2 B`
 
 ## Урок `averias/vocab_aparatos` — «Una especie de…»
 
 - **Цель:** описать прибор, названия которого не знаете.
-- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** el electrodoméstico, la tostadora, el secador, la antena, instalar, la instalación, una especie de, práctico/a.
-- **Интерактив:** выбор 11, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** el electrodoméstico, la tostadora, el secador, la antena, instalar, la instalación, una especie de, práctico/a.
+- **Интерактив:** выбор 11, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -286,36 +292,38 @@
 | 6 | W | новое слово: la antena — антенна | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el secador — фен; сушилка…) | — |
 | 8 | I~: диктант | на слух «la tostadora» → la tostadora | — |
-| 9 | M: пары | Соедините пары: 4 пар (el electrodoméstico — бытовой прибор…) | — |
-| 10 | W | новое слово: instalar — установить | — |
-| 11 | W | новое слово: la instalación — установка; оборудование, проводка | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (instalar — установить…) | — |
-| 13 | I: ввод | ___ hace mucho ruido.Фен очень шумит. → el secador | — |
-| 14 | W | новое слово: una especie de — что-то вроде | — |
-| 15 | W | новое слово: práctico/a — практичный, удобный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (una especie de — что-то вроде…) | — |
-| 17 | I: ввод | ___ es gratis.Установка бесплатная. → la instalación | — |
-| 18 | C: выбор | ¿Quién te ___ la antena? — Кто тебе установил антенну? → instaló | — |
-| 19 | C: выбор | La ___ eléctrica es muy vieja. — Электропроводка очень стар… → instalación | — |
-| 20 | C: выбор | Llevaba ___ sombrero. — На нём было что-то вроде шляпы. → una especie de | — |
-| 21 | I~: диктант | на слух «una especie de» → una especie de | — |
-| 22 | C: выбор | Esta mochila es fea, pero ___. — Рюкзак некрасивый, но удоб… → práctica | — |
-| 23 | T: dialogue | Подарок тёти Пили | — |
-| 24 | C: выбор | ¿Qué hace el aparato? → Nada: está roto. | `pili` |
-| 25 | C: выбор | ¿Para qué es la antena? → Para la radio. | `pili` |
-| 26 | C: выбор | ¿Qué hay que pagar? → La visita de Paco. | `pili` |
-| 27 | I: ввод | Холодильник — бытовой прибор. La nevera es un ___. → electrodoméstico | — |
-| 28 | I: ввод | В гостинице есть фен? ¿Hay ___ en el hotel? → secador | — |
-| 29 | I: ввод | Кто тебе установил антенну? ¿Quién te ___ la antena? → instaló | — |
-| 30 | I: ввод | Рюкзак некрасивый, но удобный. Esta mochila es fea, pero __… → práctica | — |
-| 31 | C: выбор | Es una especie de armario, pero hace frío dentro. → La nevera. | — |
-| 32 | C: выбор | Se utiliza para secar el pelo. → El secador. | — |
-| 33 | I: ввод | Это что-то вроде стола. → Es una especie de mesa | — |
-| 34 | C~: выбор на слух | на слух «El viento ha tirado la antena.» → Ветер повалил антенну. | — |
-| 35 | C~: выбор на слух | на слух «La instalación eléctrica es muy vieja.» → Электропроводка очень старая. | — |
-| 36 | B: сборка | Llevaba una especie de sombrero. | — |
+| 9 | I: ввод | бытовой прибор → el electrodoméstico | — |
+| 10 | M: пары | Соедините пары: 4 пар (el electrodoméstico — бытовой прибор…) | — |
+| 11 | W | новое слово: instalar — установить | — |
+| 12 | W | новое слово: la instalación — установка; оборудование, проводка | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (instalar — установить…) | — |
+| 14 | I: ввод | ___ hace mucho ruido.Фен очень шумит. → el secador | — |
+| 15 | I: ввод | антенна → la antena | — |
+| 16 | W | новое слово: una especie de — что-то вроде | — |
+| 17 | W | новое слово: práctico/a — практичный, удобный | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (una especie de — что-то вроде…) | — |
+| 19 | I: ввод | ___ es gratis.Установка бесплатная. → la instalación | — |
+| 20 | C: выбор | ¿Quién te ___ la antena? — Кто тебе установил антенну? → instaló | — |
+| 21 | C: выбор | La ___ eléctrica es muy vieja. — Электропроводка очень стар… → instalación | — |
+| 22 | C: выбор | Llevaba ___ sombrero. — На нём было что-то вроде шляпы. → una especie de | — |
+| 23 | I~: диктант | на слух «una especie de» → una especie de | — |
+| 24 | C: выбор | Esta mochila es fea, pero ___. — Рюкзак некрасивый, но удоб… → práctica | — |
+| 25 | T: dialogue | Подарок тёти Пили | — |
+| 26 | C: выбор | ¿Qué hace el aparato? → Nada: está roto. | `pili` |
+| 27 | C: выбор | ¿Para qué es la antena? → Para la radio. | `pili` |
+| 28 | C: выбор | ¿Qué hay que pagar? → La visita de Paco. | `pili` |
+| 29 | I: ввод | Холодильник — бытовой прибор. La nevera es un ___. → electrodoméstico | — |
+| 30 | I: ввод | В гостинице есть фен? ¿Hay ___ en el hotel? → secador | — |
+| 31 | I: ввод | Кто тебе установил антенну? ¿Quién te ___ la antena? → instaló | — |
+| 32 | I: ввод | Рюкзак некрасивый, но удобный. Esta mochila es fea, pero __… → práctica | — |
+| 33 | C: выбор | Es una especie de armario, pero hace frío dentro. → La nevera. | — |
+| 34 | C: выбор | Se utiliza para secar el pelo. → El secador. | — |
+| 35 | I: ввод | Это что-то вроде стола. → Es una especie de mesa | — |
+| 36 | C~: выбор на слух | на слух «El viento ha tirado la antena.» → Ветер повалил антенну. | — |
+| 37 | C~: выбор на слух | на слух «La instalación eléctrica es muy vieja.» → Электропроводка очень старая. | — |
+| 38 | B: сборка | Llevaba una especie de sombrero. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@pili×3 I×4 C×2 I C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 I~ C T(dialogue) C@pili×3 I×4 C×2 I C~×2 B`
 
 ## Урок `averias/esta_roto` — «Está roto, está arreglado»
 
@@ -369,8 +377,8 @@
 ## Урок `averias/vocab_apagon` — «A la luz de las velas»
 
 - **Цель:** рассказать, как вы пережили вечер без света.
-- **Длина:** 33 шага, около 14 минут. **Новая лексика:** la vela, la cerilla, el encendedor, la situación, fallar, el fallo, inútil, solucionar.
-- **Интерактив:** выбор 9, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** la vela, la cerilla, el encendedor, la situación, fallar, el fallo, inútil, solucionar.
+- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -382,33 +390,35 @@
 | 6 | W | новое слово: la situación — ситуация | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el encendedor — зажигалка…) | — |
 | 8 | I~: диктант | на слух «la vela» → la vela | — |
-| 9 | C: выбор | Cenamos a la luz de las ___. — Мы ужинали при свечах. → velas | — |
-| 10 | C: выбор | Solo queda una ___. — Осталась одна спичка. → cerilla | — |
-| 11 | C: выбор | Perdí mi ___ en el tren. — Я потерял зажигалку в поезде. → encendedor | — |
-| 12 | C: выбор | ¡Qué ___ tan rara! — Какая странная ситуация! → situación | — |
-| 13 | W | новое слово: fallar — подвести, дать сбой | — |
-| 14 | W | новое слово: el fallo — сбой, ошибка | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (fallar — подвести, дать сбой…) | — |
-| 16 | I: ввод | Вспомните по карточке: ситуация (с артиклем) → la situación | — |
-| 17 | W | новое слово: inútil — бесполезный | — |
-| 18 | W | новое слово: solucionar — решить, уладить | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (inútil — бесполезный…) | — |
-| 20 | I: ввод | Вспомните по карточке: подвести, дать сбой → fallar | — |
-| 21 | M: пары | Соедините пары: 4 пар (fallar — подвести, дать сбой…) | — |
-| 22 | I~: диктант | на слух «solucionar» → solucionar | — |
-| 23 | T: reading + table | La mejor noche del edificio | — |
-| 24 | C: выбор | ¿Por qué no había luz? → Por un problema de la compañía. | `noche` |
-| 25 | C: выбор | ¿Qué hacían los vecinos a las diez? → Cantaban. | `noche` |
-| 26 | C: выбор | ¿Por qué apagó Rosa la luz? → Estaban muy a gusto así. | `noche` |
-| 27 | I: ввод | Мы ужинали при свечах. Cenamos a la luz de las ___. → velas | — |
-| 28 | I: ввод | Осталась одна спичка. Solo queda una ___. → cerilla | — |
-| 29 | I: ввод | Друзья не подводят. Los amigos no ___. → fallan | — |
-| 30 | I: ввод | Как ты собираешься это уладить? ¿Cómo lo vas a ___? → solucionar | — |
-| 31 | C~: выбор на слух | на слух «Solo queda una cerilla.» → Осталась одна спичка. | — |
-| 32 | C~: выбор на слух | на слух «Es inútil llamar: no contestan.» → Звонить бесполезно: не отвечают. | — |
-| 33 | B: сборка | ¡Qué situación tan rara! | — |
+| 9 | I: ввод | спичка → la cerilla | — |
+| 10 | C: выбор | Cenamos a la luz de las ___. — Мы ужинали при свечах. → velas | — |
+| 11 | C: выбор | Solo queda una ___. — Осталась одна спичка. → cerilla | — |
+| 12 | C: выбор | Perdí mi ___ en el tren. — Я потерял зажигалку в поезде. → encendedor | — |
+| 13 | C: выбор | ¡Qué ___ tan rara! — Какая странная ситуация! → situación | — |
+| 14 | W | новое слово: fallar — подвести, дать сбой | — |
+| 15 | W | новое слово: el fallo — сбой, ошибка | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (fallar — подвести, дать сбой…) | — |
+| 17 | I: ввод | ситуация → la situación | — |
+| 18 | I: ввод | зажигалка → el encendedor | — |
+| 19 | W | новое слово: inútil — бесполезный | — |
+| 20 | W | новое слово: solucionar — решить, уладить | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (inútil — бесполезный…) | — |
+| 22 | I: ввод | подвести, дать сбой → fallar | — |
+| 23 | M: пары | Соедините пары: 4 пар (fallar — подвести, дать сбой…) | — |
+| 24 | I~: диктант | на слух «solucionar» → solucionar | — |
+| 25 | T: reading + table | La mejor noche del edificio | — |
+| 26 | C: выбор | ¿Por qué no había luz? → Por un problema de la compañía. | `noche` |
+| 27 | C: выбор | ¿Qué hacían los vecinos a las diez? → Cantaban. | `noche` |
+| 28 | C: выбор | ¿Por qué apagó Rosa la luz? → Estaban muy a gusto así. | `noche` |
+| 29 | I: ввод | Мы ужинали при свечах. Cenamos a la luz de las ___. → velas | — |
+| 30 | I: ввод | Осталась одна спичка. Solo queda una ___. → cerilla | — |
+| 31 | I: ввод | Друзья не подводят. Los amigos no ___. → fallan | — |
+| 32 | I: ввод | Как ты собираешься это уладить? ¿Cómo lo vas a ___? → solucionar | — |
+| 33 | C~: выбор на слух | на слух «Solo queda una cerilla.» → Осталась одна спичка. | — |
+| 34 | C~: выбор на слух | на слух «Es inútil llamar: no contestan.» → Звонить бесполезно: не отвечают. | — |
+| 35 | B: сборка | ¡Qué situación tan rara! | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×2 M I W×2 M I M I~ T(reading+table) C@noche×3 I×4 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I C×4 W×2 M I×2 W×2 M I M I~ T(reading+table) C@noche×3 I×4 C~×2 B`
 
 ## Урок `averias/serian` — «Serían las cinco»
 
@@ -457,8 +467,8 @@
 ## Урок `averias/vocab_factura` — «¿Cuánto me va a costar?»
 
 - **Цель:** обсудить смету и решить, чинить или выбросить.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el presupuesto, el recibo, el aviso, salir caro, el arreglo, la solución, resolver, dañar.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** el presupuesto, el recibo, el aviso, salir caro, el arreglo, la solución, resolver, dañar.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -470,35 +480,37 @@
 | 6 | W | новое слово: salir caro — обойтись дорого | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el aviso — уведомление, предупрежде……) | — |
 | 8 | I~: диктант | на слух «el recibo» → el recibo | — |
-| 9 | M: пары | Соедините пары: 4 пар (el presupuesto — смета; бюджет…) | — |
-| 10 | W | новое слово: el arreglo — починка, ремонт | — |
-| 11 | W | новое слово: la solución — решение | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el arreglo — починка, ремонт…) | — |
-| 13 | I: ввод | Вспомните по карточке: уведомление, предупреждение (с артик… → el aviso | — |
-| 14 | W | новое слово: resolver — решать | — |
-| 15 | W | новое слово: dañar — повредить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (resolver — решать…) | — |
-| 17 | I: ввод | Вспомните по карточке: решение (с артиклем) → la solución | — |
-| 18 | C: выбор | El ___ cuesta más que la cafetera. — Починка стоит дороже к… → arreglo | — |
-| 19 | C: выбор | Buscamos una ___ rápida. — Мы ищем быстрое решение. → solución | — |
-| 20 | C: выбор | Llorar no ___ nada. — Слезами ничего не решишь. → resuelve | — |
-| 21 | I~: диктант | на слух «resolver» → resolver | — |
-| 22 | C: выбор | La caída ha ___ la pantalla. — Падение повредило экран. → dañado | — |
-| 23 | T: dialogue | Смета от Пако | — |
-| 24 | C: выбор | ¿Cuánto cuesta todo? → Trescientos euros. | `cuentas` |
-| 25 | C: выбор | ¿Qué no acepta Pablo? → Pagar sin recibo. | `cuentas` |
-| 26 | C: выбор | ¿Dónde estaba la pieza? → La llevaba el fontanero. | `cuentas` |
-| 27 | I: ввод | Не могли бы вы составить мне смету? ¿Me podría hacer un ___? → presupuesto | — |
-| 28 | I: ввод | Дешёвое обходится дорого. Lo barato ___. → sale caro | — |
-| 29 | I: ввод | Починка стоит дороже кофеварки. El ___ cuesta más que la ca… → arreglo | — |
-| 30 | I: ввод | Слезами ничего не решишь. Llorar no ___ nada. → resuelve | — |
-| 31 | I: ввод | Costó mucho dinero: salió muy ___. → caro | — |
-| 32 | I: ввод | Un papel que dice que has pagado: el ___. → recibo | — |
-| 33 | C~: выбор на слух | на слух «Cortaron el agua sin aviso.» → Воду отключили без предупреждения. | — |
-| 34 | C~: выбор на слух | на слух «Este reloj no tiene arreglo.» → Эти часы не починить. | — |
-| 35 | B: сборка | ¿Me podría hacer un presupuesto? | — |
+| 9 | I: ввод | смета; бюджет → el presupuesto | — |
+| 10 | M: пары | Соедините пары: 4 пар (el presupuesto — смета; бюджет…) | — |
+| 11 | W | новое слово: el arreglo — починка, ремонт | — |
+| 12 | W | новое слово: la solución — решение | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el arreglo — починка, ремонт…) | — |
+| 14 | I: ввод | уведомление, предупреждение → el aviso | — |
+| 15 | W | новое слово: resolver — решать | — |
+| 16 | W | новое слово: dañar — повредить | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (resolver — решать…) | — |
+| 18 | I: ввод | решение → la solución | — |
+| 19 | I: ввод | починка, ремонт → el arreglo | — |
+| 20 | C: выбор | El ___ cuesta más que la cafetera. — Починка стоит дороже к… → arreglo | — |
+| 21 | C: выбор | Buscamos una ___ rápida. — Мы ищем быстрое решение. → solución | — |
+| 22 | C: выбор | Llorar no ___ nada. — Слезами ничего не решишь. → resuelve | — |
+| 23 | I~: диктант | на слух «resolver» → resolver | — |
+| 24 | C: выбор | La caída ha ___ la pantalla. — Падение повредило экран. → dañado | — |
+| 25 | T: dialogue | Смета от Пако | — |
+| 26 | C: выбор | ¿Cuánto cuesta todo? → Trescientos euros. | `cuentas` |
+| 27 | C: выбор | ¿Qué no acepta Pablo? → Pagar sin recibo. | `cuentas` |
+| 28 | C: выбор | ¿Dónde estaba la pieza? → La llevaba el fontanero. | `cuentas` |
+| 29 | I: ввод | Не могли бы вы составить мне смету? ¿Me podría hacer un ___? → presupuesto | — |
+| 30 | I: ввод | Дешёвое обходится дорого. Lo barato ___. → sale caro | — |
+| 31 | I: ввод | Починка стоит дороже кофеварки. El ___ cuesta más que la ca… → arreglo | — |
+| 32 | I: ввод | Слезами ничего не решишь. Llorar no ___ nada. → resuelve | — |
+| 33 | I: ввод | Costó mucho dinero: salió muy ___. → caro | — |
+| 34 | I: ввод | Un papel que dice que has pagado: el ___. → recibo | — |
+| 35 | C~: выбор на слух | на слух «Cortaron el agua sin aviso.» → Воду отключили без предупреждения. | — |
+| 36 | C~: выбор на слух | на слух «Este reloj no tiene arreglo.» → Эти часы не починить. | — |
+| 37 | B: сборка | ¿Me podría hacer un presupuesto? | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@cuentas×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 C×3 I~ C T(dialogue) C@cuentas×3 I×6 C~×2 B`
 
 ## Урок `averias/repaso_3` — «Вспоминаем · угол · печка»
 
@@ -524,8 +536,8 @@
 ## Урок `averias/resena` — «Una estrella de cinco»
 
 - **Цель:** прочитать отзыв и понять, чем недоволен автор.
-- **Длина:** 18 шагов, около 8 минут. **Новая лексика:** pegar, despegar.
-- **Интерактив:** выбор 8, ввод 4, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 19 шагов, около 8 минут. **Новая лексика:** pegar, despegar.
+- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -535,20 +547,21 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (pegar — клеить, приклеивать…) | — |
 | 5 | C: выбор | ___ los trozos con pegamento. — Склей кусочки клеем. → Pega | — |
 | 6 | C: выбор | No puedo ___ la etiqueta. — Не могу отклеить этикетку. → despegar | — |
-| 7 | I: ввод | Вспомните по карточке: отклеивать(ся); взлетать → despegar | — |
-| 8 | T: reading + table | «Reformas Hermanos Bravo»: una estrella | — |
-| 9 | C: выбор | ¿Cuánto tiempo llevan las reformas? → Más de medio año. | `estrella` |
-| 10 | C: выбор | ¿Qué pasó en junio? → Los azulejos se cayeron. | `estrella` |
-| 11 | C: выбор | ¿Por qué gritó el marido? → Se quedó sin luz en la ducha. | `estrella` |
-| 12 | C: выбор | ¿Qué piensa la autora de los hermanos? → Le caen bien, pero trabajan muy mal. | `estrella` |
-| 13 | C~: выбор на слух | на слух «Yo, en su lugar, abriría un bar.» → Я бы на их месте открыла бар. | — |
-| 14 | I: ввод | Не могу отклеить этикетку. No puedo ___ la etiqueta. → despegar | — |
-| 15 | C~: выбор на слух | на слух «He pegado la foto en la pared.» → Я приклеил фото на стену. | — |
-| 16 | I: ввод | La pared está (romper) ___. → rota | — |
-| 17 | I: ввод | Los azulejos están (despegar) ___. → despegados | — |
-| 18 | B: сборка | El avión despegó a las seis. | — |
+| 7 | I: ввод | отклеивать(ся); взлетать → despegar | — |
+| 8 | I: ввод | клеить, приклеивать → pegar | — |
+| 9 | T: reading + table | «Reformas Hermanos Bravo»: una estrella | — |
+| 10 | C: выбор | ¿Cuánto tiempo llevan las reformas? → Más de medio año. | `estrella` |
+| 11 | C: выбор | ¿Qué pasó en junio? → Los azulejos se cayeron. | `estrella` |
+| 12 | C: выбор | ¿Por qué gritó el marido? → Se quedó sin luz en la ducha. | `estrella` |
+| 13 | C: выбор | ¿Qué piensa la autora de los hermanos? → Le caen bien, pero trabajan muy mal. | `estrella` |
+| 14 | C~: выбор на слух | на слух «Yo, en su lugar, abriría un bar.» → Я бы на их месте открыла бар. | — |
+| 15 | I: ввод | Не могу отклеить этикетку. No puedo ___ la etiqueta. → despegar | — |
+| 16 | C~: выбор на слух | на слух «He pegado la foto en la pared.» → Я приклеил фото на стену. | — |
+| 17 | I: ввод | La pared está (romper) ___. → rota | — |
+| 18 | I: ввод | Los azulejos están (despegar) ___. → despegados | — |
+| 19 | B: сборка | El avión despegó a las seis. | — |
 
-Сигнатура: `T(text) W×2 M C×2 I T(reading+table) C@estrella×4 C~ I C~ I×2 B`
+Сигнатура: `T(text) W×2 M C×2 I×2 T(reading+table) C@estrella×4 C~ I C~ I×2 B`
 
 ## Урок `averias/escucha_factura` — «На слух · Свечи и счета»
 
@@ -599,9 +612,9 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «La lámpara me la regaló mi abuela.» → Лампу подарила мне бабушка. | — |
-| 2 | C: выбор | Вы даёте обещание: → Os llamaré al salir de casa. | — |
-| 3 | C: выбор | El suelo está mojado. ___ por la noche. → Habrá llovido | — |
+| 1 | C: выбор | Las persianas ___ bajo por la noche. → las | — |
+| 2 | C~: выбор на слух | на слух «Si no llamas, me preocuparé.» → Если не позвонишь, я буду волноваться. | — |
+| 3 | C: выбор | El ladrón habrá entrado por la ventana. → Догадка. | — |
 | 4 | C: выбор | Yo que tú, no ___ sin recibo. → pagaría | — |
 | 5 | C: выбор | Si llega el técnico, te ___. → llamaré | — |
 | 6 | C: выбор | No contestó: ___ en la ducha. → estaría | — |

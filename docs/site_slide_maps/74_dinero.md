@@ -9,8 +9,8 @@
 ## Урок `dinero/cuentas` — «Si no se rompe nada más»
 
 - **Цель:** понять, хватит ли денег до июня.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** andar mal de, el imprevisto, prever, de sobra, la casa de comercio.
-- **Интерактив:** выбор 10, ввод 2, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** andar mal de, el imprevisto, prever, de sobra, la casa de comercio.
+- **Интерактив:** выбор 10, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,20 +27,22 @@
 | 11 | W | новое слово: la casa de comercio — торговая фирма (устаревшее) | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (de sobra — с избытком, с лихвой…) | — |
 | 13 | B: сборка | andar mal de | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (andar mal de — быть не в порядке с чем-……) | — |
-| 15 | T: note + more | Pilar dice: «Si tuviéramos dinero, compraríamos otra». No tienen dinero: es solo una idea. | — |
-| 16 | C: выбор | «Si tuviéramos dinero, yo estaría en Zaragoza». ¿Dónde está? → En el hotel, porque no hay dinero. | — |
-| 17 | I~: диктант | на слух «de sobra» → de sobra | — |
-| 18 | C: выбор | ___ dinero y bien de sardinas. — С деньгами у нас плохо, за… → Andamos mal de | — |
-| 19 | C: выбор | Hay sillas ___; lo que falta es gente. — Стульев с избытком… → de sobra | — |
-| 20 | C: выбор | Nuria suma en papel viejo: arriba pone «___ Hermanos Buil».… → Casa de comercio | — |
-| 21 | I: ввод | Откладывай на непредвиденные расходы: первой всегда ломаетс… → imprevistos | — |
-| 22 | B: сборка | Andamos mal de dinero y bien de sardinas. | — |
-| 23 | C~: выбор на слух | на слух «Guarda dinero para imprevistos: el prim…» → Откладывай на непредвиденные расходы: п… | — |
-| 24 | C~: выбор на слух | на слух «Hay sillas de sobra; lo que falta es ge…» → Стульев с избытком, людей не хватает. | — |
-| 25 | F: мастер фраз | Nada. Ya, nada. | — |
+| 14 | I: ввод | ¿Cómo se dice «непредвиденное обстоятельство, расход»? (con… → el imprevisto | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (andar mal de — быть не в порядке с чем-……) | — |
+| 16 | T: note + more | Pilar dice: «Si tuviéramos dinero, compraríamos otra». No tienen dinero: es solo una idea. | — |
+| 17 | C: выбор | «Si tuviéramos dinero, yo estaría en Zaragoza». ¿Dónde está? → En el hotel, porque no hay dinero. | — |
+| 18 | I~: диктант | на слух «de sobra» → de sobra | — |
+| 19 | I: ввод | ¿Cómo se dice «предвидеть»? → prever | — |
+| 20 | C: выбор | ___ dinero y bien de sardinas. — С деньгами у нас плохо, за… → Andamos mal de | — |
+| 21 | C: выбор | Hay sillas ___; lo que falta es gente. — Стульев с избытком… → de sobra | — |
+| 22 | C: выбор | Nuria suma en papel viejo: arriba pone «___ Hermanos Buil».… → Casa de comercio | — |
+| 23 | I: ввод | Откладывай на непредвиденные расходы: первой всегда ломаетс… → imprevistos | — |
+| 24 | B: сборка | Andamos mal de dinero y bien de sardinas. | — |
+| 25 | C~: выбор на слух | на слух «Guarda dinero para imprevistos: el prim…» → Откладывай на непредвиденные расходы: п… | — |
+| 26 | C~: выбор на слух | на слух «Hay sillas de sobra; lo que falta es ge…» → Стульев с избытком, людей не хватает. | — |
+| 27 | F: мастер фраз | Nada. Ya, nada. | — |
 
-Сигнатура: `T(text+dialogue) C@cuentas_74×4 W×3 M W×2 M B M T(note+more) C I~ C×3 I B C~×2 F`
+Сигнатура: `T(text+dialogue) C@cuentas_74×4 W×3 M W×2 M B I M T(note+more) C I~ I C×3 I B C~×2 F`
 
 ## Урок `dinero/si_tuviera` — «Si tuviera, compraría»
 
@@ -85,8 +87,8 @@
 ## Урок `dinero/vocab_numeros` — «¿Trae el balance?»
 
 - **Цель:** поговорить в банке о кредите и прибыли.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el préstamo, la hipoteca, rentable, el beneficio, el balance, la inversión, la subvención, la inflación.
-- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** el préstamo, la hipoteca, rentable, el beneficio, el balance, la inversión, la subvención, la inflación.
+- **Интерактив:** выбор 9, ввод 16, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -101,39 +103,41 @@
 | 9 | W | новое слово: el beneficio — прибыль; польза | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (rentable — прибыльный, выгодный…) | — |
 | 11 | I: ввод | Pagan ___ el día uno.Ипотеку они платят первого числа. → la hipoteca | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el préstamo — кредит, заём…) | — |
-| 13 | I: ввод | Он взял кредит на машину и ещё один — на бензин. Pidió un _… → préstamo | — |
-| 14 | I: ввод | Чинить это было бы выгодно только механику. Arreglarlo serí… → rentable | — |
-| 15 | C: выбор | Tenemos una ___ de treinta años y un perro de dos. — У нас … → hipoteca | — |
-| 16 | C: выбор | El primer año no tuvimos ___, pero tuvimos clientes. — В пе… → beneficios | — |
-| 17 | W | новое слово: el balance — баланс; итог | — |
-| 18 | W | новое слово: la inversión — вложение денег, инвестиция | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el balance — баланс; итог…) | — |
-| 20 | I: ввод | Este negocio no es ___.Этот бизнес прибыли не приносит. → rentable | — |
-| 21 | W | новое слово: la subvención — субсидия | — |
-| 22 | W | новое слово: la inflación — инфляция | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la subvención — субсидия…) | — |
-| 24 | I~: диктант | на слух «la inversión» → la inversión | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el balance — баланс; итог…) | — |
-| 26 | I: ввод | Он подвёл итоги года: плюс три килограмма и минус два друга… → balance | — |
-| 27 | I: ввод | С такой инфляцией на мою счастливую монетку уже и счастья н… → inflación | — |
-| 28 | I: ввод | ¿Cómo se dice «субсидия»? (con el o la) → la subvención | — |
-| 29 | C: выбор | Esa ___ tan segura duró dos semanas. — Это надёжнейшее влож… → inversión | — |
-| 30 | C: выбор | La ___ llegó cuando el teatro ya era un gimnasio. — Субсиди… → subvención | — |
-| 31 | I: ввод | Si no tuvieras dinero para el negocio, podrías pedir un ___… → préstamo | — |
-| 32 | I: ввод | Lo que ganas menos lo que gastas es el ___. → beneficio | — |
-| 33 | I: ввод | Es dinero público y no hay que devolverlo: es una ___. → subvención | — |
-| 34 | I: ввод | Hoy el pan cuesta más que el año pasado: es la ___. → inflación | — |
-| 35 | C~: выбор на слух | на слух «Pidió un préstamo para el coche y otro …» → Он взял кредит на машину и ещё один — н… | — |
-| 36 | C~: выбор на слух | на слух «La subvención llegó cuando el teatro ya…» → Субсидия пришла, когда театр уже стал с… | — |
-| 37 | I~: диктант | на слух «Esa inversión tan segura duró dos seman…» → inversión | — |
-| 38 | I~: диктант | на слух «Tenemos una hipoteca de treinta años y …» → hipoteca | — |
-| 39 | B: сборка | El primer año no tuvimos beneficios, pero tuvimos clientes. | — |
-| 40 | B: сборка | Este negocio no es rentable. | — |
-| 41 | O: письмо по признакам | Eres la directora del banco. ¿Le darías el dinero a Nuria? …; образец: Yo le daría el préstamo, porque ya nos … | — |
-| 42 | F: мастер фраз | Es una suma. | — |
+| 12 | I: ввод | ¿Cómo se dice «кредит, заём»? (con el o la) → el préstamo | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el préstamo — кредит, заём…) | — |
+| 14 | I: ввод | Он взял кредит на машину и ещё один — на бензин. Pidió un _… → préstamo | — |
+| 15 | I: ввод | Чинить это было бы выгодно только механику. Arreglarlo serí… → rentable | — |
+| 16 | C: выбор | Tenemos una ___ de treinta años y un perro de dos. — У нас … → hipoteca | — |
+| 17 | C: выбор | El primer año no tuvimos ___, pero tuvimos clientes. — В пе… → beneficios | — |
+| 18 | W | новое слово: el balance — баланс; итог | — |
+| 19 | W | новое слово: la inversión — вложение денег, инвестиция | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el balance — баланс; итог…) | — |
+| 21 | I: ввод | Este negocio no es ___.Этот бизнес прибыли не приносит. → rentable | — |
+| 22 | I: ввод | ¿Cómo se dice «прибыль; польза»? (con el o la) → el beneficio | — |
+| 23 | W | новое слово: la subvención — субсидия | — |
+| 24 | W | новое слово: la inflación — инфляция | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (la subvención — субсидия…) | — |
+| 26 | I~: диктант | на слух «la inversión» → la inversión | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el balance — баланс; итог…) | — |
+| 28 | I: ввод | Он подвёл итоги года: плюс три килограмма и минус два друга… → balance | — |
+| 29 | I: ввод | С такой инфляцией на мою счастливую монетку уже и счастья н… → inflación | — |
+| 30 | I: ввод | ¿Cómo se dice «субсидия»? (con el o la) → la subvención | — |
+| 31 | C: выбор | Esa ___ tan segura duró dos semanas. — Это надёжнейшее влож… → inversión | — |
+| 32 | C: выбор | La ___ llegó cuando el teatro ya era un gimnasio. — Субсиди… → subvención | — |
+| 33 | I: ввод | Si no tuvieras dinero para el negocio, podrías pedir un ___… → préstamo | — |
+| 34 | I: ввод | Lo que ganas menos lo que gastas es el ___. → beneficio | — |
+| 35 | I: ввод | Es dinero público y no hay que devolverlo: es una ___. → subvención | — |
+| 36 | I: ввод | Hoy el pan cuesta más que el año pasado: es la ___. → inflación | — |
+| 37 | C~: выбор на слух | на слух «Pidió un préstamo para el coche y otro …» → Он взял кредит на машину и ещё один — н… | — |
+| 38 | C~: выбор на слух | на слух «La subvención llegó cuando el teatro ya…» → Субсидия пришла, когда театр уже стал с… | — |
+| 39 | I~: диктант | на слух «Esa inversión tan segura duró dos seman…» → inversión | — |
+| 40 | I~: диктант | на слух «Tenemos una hipoteca de treinta años y …» → hipoteca | — |
+| 41 | B: сборка | El primer año no tuvimos beneficios, pero tuvimos clientes. | — |
+| 42 | B: сборка | Este negocio no es rentable. | — |
+| 43 | O: письмо по признакам | Eres la directora del banco. ¿Le darías el dinero a Nuria? …; образец: Yo le daría el préstamo, porque ya nos … | — |
+| 44 | F: мастер фраз | Es una suma. | — |
 
-Сигнатура: `T(text+table+dialogue) C@banco_74×3 W×2 M W×2 M I M I×2 C×2 W×2 M I W×2 M I~ M I×3 C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@banco_74×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I×2 W×2 M I~ M I×3 C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `dinero/escucha_uno` — «На слух · Деньги»
 
@@ -161,8 +165,8 @@
 ## Урок `dinero/oferta` — «No soy usted»
 
 - **Цель:** понять, почему от хорошего предложения отказываются.
-- **Длина:** 29 шагов, около 13 минут. **Новая лексика:** el inversor, la inversora, adquirir, duplicar, rechazar, rotundamente.
-- **Интерактив:** выбор 9, ввод 7, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 31 шаг, около 14 минут. **Новая лексика:** el inversor, la inversora, adquirir, duplicar, rechazar, rotundamente.
+- **Интерактив:** выбор 9, ввод 9, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -179,24 +183,26 @@
 | 11 | W | новое слово: rotundamente — наотрез, категорически | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (rechazar — отвергать, отклонять…) | — |
 | 13 | I~: диктант | на слух «adquirir» → adquirir | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (el inversor, la inversora — инвестор…) | — |
-| 15 | T: note + more | «La duplico» = ahora ofrezco el doble. La primera oferta era de ciento cincuenta mil euro… | — |
-| 16 | C: выбор | «Si yo fuera usted, haría lo mismo». → Lo entiendo, pero no estoy de acuerdo. | — |
-| 17 | I: ввод | ¿Cómo se dice «отвергать, отклонять»? → rechazar | — |
-| 18 | C: выбор | El ___ preguntó por el riesgo y se fue sin café. — Инвестор… → inversor | — |
-| 19 | C: выбор | Le ___ el sueldo y el trabajo. — Ему удвоили зарплату и раб… → duplicaron | — |
-| 20 | I: ввод | С годами он приобрёл опыт и собаку. Con los años ___ experi… → adquirió | — |
-| 21 | I: ввод | Ей отказали в трёх банках, а четвёртый принадлежит ей. La _… → rechazaron | — |
-| 22 | B: сборка | Se negó rotundamente. | — |
-| 23 | C~: выбор на слух | на слух «Le duplicaron el sueldo y el trabajo.» → Ему удвоили зарплату и работу. | — |
-| 24 | C~: выбор на слух | на слух «La rechazaron en tres bancos, y el cuar…» → Ей отказали в трёх банках, а четвёртый … | — |
-| 25 | I: ввод | Mil euros. Si los ___, serían dos mil. → duplicáramos | — |
-| 26 | I: ввод | Dijo que no: ___ la oferta. → rechazó | — |
-| 27 | I: ввод | En los papeles no se «compra» un edificio: se ___. → adquiere | — |
-| 28 | O: письмо по признакам | ¿Qué harías tú con la oferta de Ferrer? Escribe tres o cuat…; образец: Si yo fuera Nuria, aceptaría el dinero … | — |
-| 29 | F: мастер фраз | No. No soy usted. | — |
+| 14 | I: ввод | ¿Cómo se dice «инвестор»? (con el o la) → el inversor, la inversora | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (el inversor, la inversora — инвестор…) | — |
+| 16 | T: note + more | «La duplico» = ahora ofrezco el doble. La primera oferta era de ciento cincuenta mil euro… | — |
+| 17 | C: выбор | «Si yo fuera usted, haría lo mismo». → Lo entiendo, pero no estoy de acuerdo. | — |
+| 18 | I: ввод | ¿Cómo se dice «отвергать, отклонять»? → rechazar | — |
+| 19 | I: ввод | ¿Cómo se dice «удваивать»? → duplicar | — |
+| 20 | C: выбор | El ___ preguntó por el riesgo y se fue sin café. — Инвестор… → inversor | — |
+| 21 | C: выбор | Le ___ el sueldo y el trabajo. — Ему удвоили зарплату и раб… → duplicaron | — |
+| 22 | I: ввод | С годами он приобрёл опыт и собаку. Con los años ___ experi… → adquirió | — |
+| 23 | I: ввод | Ей отказали в трёх банках, а четвёртый принадлежит ей. La _… → rechazaron | — |
+| 24 | B: сборка | Se negó rotundamente. | — |
+| 25 | C~: выбор на слух | на слух «Le duplicaron el sueldo y el trabajo.» → Ему удвоили зарплату и работу. | — |
+| 26 | C~: выбор на слух | на слух «La rechazaron en tres bancos, y el cuar…» → Ей отказали в трёх банках, а четвёртый … | — |
+| 27 | I: ввод | Mil euros. Si los ___, serían dos mil. → duplicáramos | — |
+| 28 | I: ввод | Dijo que no: ___ la oferta. → rechazó | — |
+| 29 | I: ввод | En los papeles no se «compra» un edificio: se ___. → adquiere | — |
+| 30 | O: письмо по признакам | ¿Qué harías tú con la oferta de Ferrer? Escribe tres o cuat…; образец: Si yo fuera Nuria, aceptaría el dinero … | — |
+| 31 | F: мастер фраз | No. No soy usted. | — |
 
-Сигнатура: `T(text+table+dialogue) C@oferta_74×4 W×3 M W×2 M I~ M T(note+more) C I C×2 I×2 B C~×2 I×3 O F`
+Сигнатура: `T(text+table+dialogue) C@oferta_74×4 W×3 M W×2 M I~ I M T(note+more) C I×2 C×2 I×2 B C~×2 I×3 O F`
 
 ## Урок `dinero/me_lo_compraba` — «Me lo compraba ahora mismo»
 
@@ -281,8 +287,8 @@
 ## Урок `dinero/vocab_negocio` — «Un establecimiento con encanto»
 
 - **Цель:** обсудить спрос, конкурентов и риск.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el competidor, la competidora, la competencia, la demanda, estratégico, favorable, arriesgar, garantizar, el establecimiento.
-- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el competidor, la competidora, la competencia, la demanda, estratégico, favorable, arriesgar, garantizar, el establecimiento.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -297,38 +303,40 @@
 | 9 | W | новое слово: estratégico — стратегический | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la demanda — спрос…) | — |
 | 11 | I: ввод | ¿Cómo se dice «конкуренция; конкуренты»? (con el o la) → la competencia | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el competidor, la compet… — конкурент…) | — |
-| 13 | I: ввод | Его главный конкурент — собственный брат, и по воскресеньям… → competidor | — |
-| 14 | I: ввод | Спрос на тишину больше, чем на бассейны. Hay más ___ de sil… → demanda | — |
-| 15 | C: выбор | La ___ abrió enfrente y nos pidió sal. — Конкуренты открыли… → competencia | — |
-| 16 | C: выбор | Eligió una mesa ___: cerca de la comida y lejos de la suegr… → estratégica | — |
-| 17 | W | новое слово: favorable — благоприятный | — |
-| 18 | W | новое слово: arriesgar — рисковать | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (favorable — благоприятный…) | — |
-| 20 | I: ввод | En agosto sube ___.В августе спрос растёт. → la demanda | — |
-| 21 | W | новое слово: garantizar — гарантировать | — |
-| 22 | W | новое слово: el establecimiento — заведение, магазин | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (garantizar — гарантировать…) | — |
-| 24 | I~: диктант | на слух «arriesgar» → arriesgar | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (favorable — благоприятный…) | — |
-| 26 | I: ввод | Кто не рискует, тот не выигрывает, а мой дядя рискнул многи… → arriesga | — |
-| 27 | I: ввод | Ему гарантировали тишину и дали номер с роялем. Le ___ sile… → garantizaron | — |
-| 28 | I: ввод | ¿Cómo se dice «гарантировать»? → garantizar | — |
-| 29 | C: выбор | Con viento ___, el barco llegó antes que la invitación. — С… → favorable | — |
-| 30 | C: выбор | En este ___ no se corre, no se grita y no se fía. — В этом … → establecimiento | — |
-| 31 | I: ввод | Si todo el mundo quisiera dormir aquí, habría mucha ___. → demanda | — |
-| 32 | I: ввод | El bar de enfrente vende lo mismo que nosotros: es la ___. → competencia | — |
-| 33 | I: ввод | Tiene miedo de perder: nunca ___ nada. → arriesga | — |
-| 34 | C~: выбор на слух | на слух «Su mayor competidor es su hermano, y co…» → Его главный конкурент — собственный бра… | — |
-| 35 | C~: выбор на слух | на слух «Le garantizaron silencio, y le dieron l…» → Ему гарантировали тишину и дали номер с… | — |
-| 36 | I~: диктант | на слух «La competencia abrió enfrente y nos pid…» → competencia | — |
-| 37 | I~: диктант | на слух «El que no arriesga no gana, y mi tío ha…» → arriesga | — |
-| 38 | B: сборка | Con viento favorable, el barco llegó antes que la invitación. | — |
-| 39 | B: сборка | En agosto sube la demanda. | — |
-| 40 | O: письмо по признакам | Escribe el texto de la web del hotel en tres frases: qué es…; образец: Somos un establecimiento de cuarenta ha… | — |
-| 41 | F: мастер фраз | Yo no arriesgo, yo sumo. | — |
+| 12 | I: ввод | ¿Cómo se dice «конкурент»? (con el o la) → el competidor, la competidora | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el competidor, la compet… — конкурент…) | — |
+| 14 | I: ввод | Его главный конкурент — собственный брат, и по воскресеньям… → competidor | — |
+| 15 | I: ввод | Спрос на тишину больше, чем на бассейны. Hay más ___ de sil… → demanda | — |
+| 16 | C: выбор | La ___ abrió enfrente y nos pidió sal. — Конкуренты открыли… → competencia | — |
+| 17 | C: выбор | Eligió una mesa ___: cerca de la comida y lejos de la suegr… → estratégica | — |
+| 18 | W | новое слово: favorable — благоприятный | — |
+| 19 | W | новое слово: arriesgar — рисковать | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (favorable — благоприятный…) | — |
+| 21 | I: ввод | En agosto sube ___.В августе спрос растёт. → la demanda | — |
+| 22 | W | новое слово: garantizar — гарантировать | — |
+| 23 | W | новое слово: el establecimiento — заведение, магазин | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (garantizar — гарантировать…) | — |
+| 25 | I~: диктант | на слух «arriesgar» → arriesgar | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (favorable — благоприятный…) | — |
+| 27 | I: ввод | Кто не рискует, тот не выигрывает, а мой дядя рискнул многи… → arriesga | — |
+| 28 | I: ввод | Ему гарантировали тишину и дали номер с роялем. Le ___ sile… → garantizaron | — |
+| 29 | I: ввод | ¿Cómo se dice «гарантировать»? → garantizar | — |
+| 30 | I: ввод | ¿Cómo se dice «заведение, магазин»? (con el o la) → el establecimiento | — |
+| 31 | C: выбор | Con viento ___, el barco llegó antes que la invitación. — С… → favorable | — |
+| 32 | C: выбор | En este ___ no se corre, no se grita y no se fía. — В этом … → establecimiento | — |
+| 33 | I: ввод | Si todo el mundo quisiera dormir aquí, habría mucha ___. → demanda | — |
+| 34 | I: ввод | El bar de enfrente vende lo mismo que nosotros: es la ___. → competencia | — |
+| 35 | I: ввод | Tiene miedo de perder: nunca ___ nada. → arriesga | — |
+| 36 | C~: выбор на слух | на слух «Su mayor competidor es su hermano, y co…» → Его главный конкурент — собственный бра… | — |
+| 37 | C~: выбор на слух | на слух «Le garantizaron silencio, y le dieron l…» → Ему гарантировали тишину и дали номер с… | — |
+| 38 | I~: диктант | на слух «La competencia abrió enfrente y nos pid…» → competencia | — |
+| 39 | I~: диктант | на слух «El que no arriesga no gana, y mi tío ha…» → arriesga | — |
+| 40 | B: сборка | Con viento favorable, el barco llegó antes que la invitación. | — |
+| 41 | B: сборка | En agosto sube la demanda. | — |
+| 42 | O: письмо по признакам | Escribe el texto de la web del hotel en tres frases: qué es…; образец: Somos un establecimiento de cuarenta ha… | — |
+| 43 | F: мастер фраз | Yo no arriesgo, yo sumo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@negocio_74×3 W×2 M W×2 M I M I×2 C×2 W×2 M I W×2 M I~ M I×3 C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@negocio_74×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I W×2 M I~ M I×4 C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `dinero/habremos` — «Para junio habremos abierto»
 
@@ -367,8 +375,8 @@
 ## Урок `dinero/vocab_pago` — «Once euros de Mateo»
 
 - **Цель:** договориться, кто сколько платит.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el concesionario, a plazos, restante, la tasa, por igual, en función de, la aportación económica, los gastos de comunidad.
-- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el concesionario, a plazos, restante, la tasa, por igual, en función de, la aportación económica, los gastos de comunidad.
+- **Интерактив:** выбор 10, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -383,38 +391,40 @@
 | 9 | W | новое слово: la tasa — сбор, пошлина; ставка, уровень | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (restante — оставшийся…) | — |
 | 11 | I~: диктант | на слух «a plazos» → a plazos | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el concesionario — автосалон, официальный д……) | — |
-| 13 | I: ввод | В автосалоне всё пахнет новой машиной, даже кофе. En el ___… → concesionario | — |
-| 14 | I: ввод | Он съел восемь крокетов, а оставшиеся два поделил. Se comió… → restantes | — |
-| 15 | C: выбор | Le vendieron ___ un reloj que se paró antes del segundo pag… → a plazos | — |
-| 16 | C: выбор | La ___ de paro baja y mi vecino sigue en el sofá. — Уровень… → tasa | — |
-| 17 | W | новое слово: por igual — поровну, в равной мере | — |
-| 18 | W | новое слово: en función de — в зависимости от | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (por igual — поровну, в равной мере…) | — |
-| 20 | I: ввод | El dinero ___ es para la cocina.Оставшиеся деньги — на кухн… → restante | — |
-| 21 | W | новое слово: la aportación económica — денежный взнос | — |
-| 22 | W | новое слово: los gastos de comunidad — коммунальные взносы на содержание дома | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la aportación económica — денежный взнос…) | — |
-| 24 | I: ввод | El precio cambia ___ la temporada.Цена меняется в зависимос… → en función de | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (por igual — поровну, в равной мере…) | — |
-| 26 | C: выбор | La lluvia moja a ricos y a pobres ___, pero los ricos tiene… → por igual | — |
-| 27 | C: выбор | Dice la verdad ___ quién pregunte. — Он говорит правду в за… → en función de | — |
-| 28 | I~: диктант | на слух «la aportación económica» → la aportación económica | — |
-| 29 | C: выбор | En los ___ entra el ascensor, aunque vivas en el bajo. — Во… → gastos de comunidad | — |
-| 30 | I: ввод | Si no pudieras pagarlo todo hoy, lo comprarías a ___. → plazos | — |
-| 31 | I: ввод | Pago mil ahora y los dos mil ___ en mayo. → restantes | — |
-| 32 | I: ввод | Somos cuatro y pagamos lo mismo: pagamos por ___. → igual | — |
-| 33 | I: ввод | El precio cambia en ___ de los kilómetros. → función | — |
-| 34 | C~: выбор на слух | на слух «Le vendieron a plazos un reloj que se p…» → Ему продали в рассрочку часы, которые в… | — |
-| 35 | C~: выбор на слух | на слух «Su aportación económica fue pequeña; su…» → Денежный взнос его был мал, зато совето… | — |
-| 36 | I~: диктант | на слух «Dice la verdad en función de quién preg…» → en función de | — |
-| 37 | I~: диктант | на слух «En los gastos de comunidad entra el asc…» → gastos de comunidad | — |
-| 38 | B: сборка | Hay que pagar una tasa. | — |
-| 39 | B: сборка | Pagamos todos por igual. | — |
-| 40 | O: письмо по признакам | Cuatro amigos quieren comprar un barco viejo. Explica en tr…; образец: Por igual, no: cada uno pagaría en func… | — |
-| 41 | F: мастер фраз | Mañana la empujamos. | — |
+| 12 | I: ввод | ¿Cómo se dice «автосалон, официальный дилер»? (con el o la) → el concesionario | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el concesionario — автосалон, официальный д……) | — |
+| 14 | I: ввод | В автосалоне всё пахнет новой машиной, даже кофе. En el ___… → concesionario | — |
+| 15 | I: ввод | Он съел восемь крокетов, а оставшиеся два поделил. Se comió… → restantes | — |
+| 16 | C: выбор | Le vendieron ___ un reloj que se paró antes del segundo pag… → a plazos | — |
+| 17 | C: выбор | La ___ de paro baja y mi vecino sigue en el sofá. — Уровень… → tasa | — |
+| 18 | W | новое слово: por igual — поровну, в равной мере | — |
+| 19 | W | новое слово: en función de — в зависимости от | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (por igual — поровну, в равной мере…) | — |
+| 21 | I: ввод | El dinero ___ es para la cocina.Оставшиеся деньги — на кухн… → restante | — |
+| 22 | I: ввод | ¿Cómo se dice «сбор, пошлина; ставка, уровень»? (con el o l… → la tasa | — |
+| 23 | W | новое слово: la aportación económica — денежный взнос | — |
+| 24 | W | новое слово: los gastos de comunidad — коммунальные взносы на содержание дома | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (la aportación económica — денежный взнос…) | — |
+| 26 | I: ввод | El precio cambia ___ la temporada.Цена меняется в зависимос… → en función de | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (por igual — поровну, в равной мере…) | — |
+| 28 | C: выбор | La lluvia moja a ricos y a pobres ___, pero los ricos tiene… → por igual | — |
+| 29 | C: выбор | Dice la verdad ___ quién pregunte. — Он говорит правду в за… → en función de | — |
+| 30 | I~: диктант | на слух «la aportación económica» → la aportación económica | — |
+| 31 | C: выбор | En los ___ entra el ascensor, aunque vivas en el bajo. — Во… → gastos de comunidad | — |
+| 32 | I: ввод | Si no pudieras pagarlo todo hoy, lo comprarías a ___. → plazos | — |
+| 33 | I: ввод | Pago mil ahora y los dos mil ___ en mayo. → restantes | — |
+| 34 | I: ввод | Somos cuatro y pagamos lo mismo: pagamos por ___. → igual | — |
+| 35 | I: ввод | El precio cambia en ___ de los kilómetros. → función | — |
+| 36 | C~: выбор на слух | на слух «Le vendieron a plazos un reloj que se p…» → Ему продали в рассрочку часы, которые в… | — |
+| 37 | C~: выбор на слух | на слух «Su aportación económica fue pequeña; su…» → Денежный взнос его был мал, зато совето… | — |
+| 38 | I~: диктант | на слух «Dice la verdad en función de quién preg…» → en función de | — |
+| 39 | I~: диктант | на слух «En los gastos de comunidad entra el asc…» → gastos de comunidad | — |
+| 40 | B: сборка | Hay que pagar una tasa. | — |
+| 41 | B: сборка | Pagamos todos por igual. | — |
+| 42 | O: письмо по признакам | Cuatro amigos quieren comprar un barco viejo. Explica en tr…; образец: Por igual, no: cada uno pagaría en func… | — |
+| 43 | F: мастер фраз | Mañana la empujamos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@furgoneta_74×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M I M C×2 I~ C I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@furgoneta_74×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I×2 W×2 M I M C×2 I~ C I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `dinero/repaso_dos` — «Вспоминаем · злорадный · скромность»
 
@@ -475,8 +485,8 @@
 ## Урок `dinero/vocab_deseos` — «Un capricho por persona»
 
 - **Цель:** попросить что-то для себя и не спорить о чужом.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el capricho, conceder, a condición de, reñir, empeñarse en, ilusionar, en cierta manera, (no) me da la gana.
-- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el capricho, conceder, a condición de, reñir, empeñarse en, ilusionar, en cierta manera, (no) me da la gana.
+- **Интерактив:** выбор 11, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -491,39 +501,41 @@
 | 9 | W | новое слово: reñir — ссориться; ругать | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (a condición de — при условии (что)…) | — |
 | 11 | I~: диктант | на слух «el capricho» → el capricho | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el capricho — каприз, прихоть…) | — |
-| 13 | I: ввод | Он позволил себе прихоть: послеобеденный сон в роскошном от… → capricho | — |
-| 14 | I: ввод | Ему предоставили выходной, и это было воскресенье. Le ___ u… → concedieron | — |
-| 15 | C: выбор | Cocina ___ no fregar. — Он готовит при условии, что посуду … → a condición de | — |
-| 16 | C: выбор | ___ por la ventana y durmieron con ella rota. — Они поссори… → Riñeron | — |
-| 17 | W | новое слово: empeñarse en — упорствовать, настаивать на | — |
-| 18 | W | новое слово: ilusionar — радовать, вдохновлять (о будущем) | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (empeñarse en — упорствовать, настаивать……) | — |
-| 20 | I: ввод | ¿Cómo se dice «ссориться; ругать»? → reñir | — |
-| 21 | W | новое слово: en cierta manera — в каком-то смысле | — |
-| 22 | W | новое слово: (no) me da la gana — (не) хочу, и всё тут | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (en cierta manera — в каком-то смысле…) | — |
-| 24 | I: ввод | ¿Cómo se dice «упорствовать, настаивать на»? → empeñarse en | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (empeñarse en — упорствовать, настаивать……) | — |
-| 26 | C: выбор | El gato ___ dormir sobre el teclado. — Кот упорно ложится с… → se empeña en | — |
-| 27 | C: выбор | ___, el perro nos eligió a nosotros. — В каком-то смысле эт… → En cierta manera | — |
-| 28 | C: выбор |  → (no) me da la gana | — |
-| 29 | C: выбор | Hace lo que ___, y casi siempre es dormir. — Он делает что … → le da la gana | — |
-| 30 | I: ввод | Он так радовался сюрпризу, что всем о нём рассказал. Le ___… → ilusionaba | — |
-| 31 | I: ввод | El niño se ___ en salir sin zapatos, y está nevando. → empeña | — |
-| 32 | I: ввод | Si no fuera por la herencia, los hermanos no ___ nunca. → reñirían | — |
-| 33 | I: ввод | No lo necesito, pero lo quiero: es un ___. → capricho | — |
-| 34 | I: ввод | ¡Me ___ tanto la idea de verte! → ilusiona | — |
-| 35 | C~: выбор на слух | на слух «Le concedieron un día libre, y era domi…» → Ему предоставили выходной, и это было в… | — |
-| 36 | C~: выбор на слух | на слух «Riñeron por la ventana y durmieron con …» → Они поссорились из-за окна и спали с ра… | — |
-| 37 | I~: диктант | на слух «El gato se empeña en dormir sobre el te…» → se empeña en | — |
-| 38 | I~: диктант | на слух «Se compró un capricho: una siesta en un…» → capricho | — |
-| 39 | B: сборка | Cocina a condición de no fregar. | — |
-| 40 | B: сборка | En cierta manera, el perro nos eligió a nosotros. | — |
-| 41 | O: письмо по признакам | Si Nuria te diera cincuenta euros para un capricho, ¿qué co…; образец: Me compraría una silla para el pasillo.… | — |
-| 42 | F: мастер фраз | Así no estará solo. | — |
+| 12 | I: ввод | ¿Cómo se dice «предоставлять, давать (разрешение, кредит, л… → conceder | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el capricho — каприз, прихоть…) | — |
+| 14 | I: ввод | Он позволил себе прихоть: послеобеденный сон в роскошном от… → capricho | — |
+| 15 | I: ввод | Ему предоставили выходной, и это было воскресенье. Le ___ u… → concedieron | — |
+| 16 | C: выбор | Cocina ___ no fregar. — Он готовит при условии, что посуду … → a condición de | — |
+| 17 | C: выбор | ___ por la ventana y durmieron con ella rota. — Они поссори… → Riñeron | — |
+| 18 | W | новое слово: empeñarse en — упорствовать, настаивать на | — |
+| 19 | W | новое слово: ilusionar — радовать, вдохновлять (о будущем) | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (empeñarse en — упорствовать, настаивать……) | — |
+| 21 | I: ввод | ¿Cómo se dice «ссориться; ругать»? → reñir | — |
+| 22 | W | новое слово: en cierta manera — в каком-то смысле | — |
+| 23 | W | новое слово: (no) me da la gana — (не) хочу, и всё тут | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (en cierta manera — в каком-то смысле…) | — |
+| 25 | I: ввод | ¿Cómo se dice «упорствовать, настаивать на»? → empeñarse en | — |
+| 26 | I: ввод | ¿Cómo se dice «радовать, вдохновлять (о будущем)»? → ilusionar | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (empeñarse en — упорствовать, настаивать……) | — |
+| 28 | C: выбор | El gato ___ dormir sobre el teclado. — Кот упорно ложится с… → se empeña en | — |
+| 29 | C: выбор | ___, el perro nos eligió a nosotros. — В каком-то смысле эт… → En cierta manera | — |
+| 30 | C: выбор |  → (no) me da la gana | — |
+| 31 | C: выбор | Hace lo que ___, y casi siempre es dormir. — Он делает что … → le da la gana | — |
+| 32 | I: ввод | Он так радовался сюрпризу, что всем о нём рассказал. Le ___… → ilusionaba | — |
+| 33 | I: ввод | El niño se ___ en salir sin zapatos, y está nevando. → empeña | — |
+| 34 | I: ввод | Si no fuera por la herencia, los hermanos no ___ nunca. → reñirían | — |
+| 35 | I: ввод | No lo necesito, pero lo quiero: es un ___. → capricho | — |
+| 36 | I: ввод | ¡Me ___ tanto la idea de verte! → ilusiona | — |
+| 37 | C~: выбор на слух | на слух «Le concedieron un día libre, y era domi…» → Ему предоставили выходной, и это было в… | — |
+| 38 | C~: выбор на слух | на слух «Riñeron por la ventana y durmieron con …» → Они поссорились из-за окна и спали с ра… | — |
+| 39 | I~: диктант | на слух «El gato se empeña en dormir sobre el te…» → se empeña en | — |
+| 40 | I~: диктант | на слух «Se compró un capricho: una siesta en un…» → capricho | — |
+| 41 | B: сборка | Cocina a condición de no fregar. | — |
+| 42 | B: сборка | En cierta manera, el perro nos eligió a nosotros. | — |
+| 43 | O: письмо по признакам | Si Nuria te diera cincuenta euros para un capricho, ¿qué co…; образец: Me compraría una silla para el pasillo.… | — |
+| 44 | F: мастер фраз | Así no estará solo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@caprichos_74×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M I M C×2 V C I×5 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@caprichos_74×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I W×2 M I×2 M C×2 V C I×5 C~×2 I~×2 B×2 O F`
 
 ## Урок `dinero/cuarenta` — «¿Qué harías con cuarenta habitaciones?»
 
@@ -554,8 +566,8 @@
 ## Урок `dinero/vocab_plan` — «En ningún caso, mayo»
 
 - **Цель:** назвать слабые места плана раньше, чем их найдёт банк.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** imprescindible, el inconveniente, surgir, agotar, proporcionar, persuadir, anticipar, en ningún caso.
-- **Интерактив:** выбор 10, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** imprescindible, el inconveniente, surgir, agotar, proporcionar, persuadir, anticipar, en ningún caso.
+- **Интерактив:** выбор 10, ввод 15, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -570,39 +582,41 @@
 | 9 | W | новое слово: agotar — исчерпывать; изматывать | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (surgir — возникать, появляться…) | — |
 | 11 | I: ввод | El agua es ___.Вода необходима. → imprescindible | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (imprescindible — необходимый, незаменимый…) | — |
-| 13 | I: ввод | Все считают себя незаменимыми, пока начальник не уедет в от… → imprescindibles | — |
-| 14 | I: ввод | Идея появилась в поезде и вышла на первой же станции. La id… → surgió | — |
-| 15 | C: выбор | Tiene un ___: canta en la ducha y sabe cuatro canciones. — … → inconveniente | — |
-| 16 | C: выбор | Los niños ___ el chocolate y a los abuelos. — Дети прикончи… → agotaron | — |
-| 17 | W | новое слово: proporcionar — предоставлять, давать | — |
-| 18 | W | новое слово: persuadir — убеждать, склонять | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (proporcionar — предоставлять, давать…) | — |
-| 20 | I~: диктант | на слух «agotar» → agotar | — |
-| 21 | W | новое слово: anticipar — делать раньше срока; выдавать аванс | — |
-| 22 | W | новое слово: en ningún caso — ни в коем случае | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (anticipar — делать раньше срока; выд……) | — |
-| 24 | I: ввод | ¿Cómo se dice «предоставлять, давать»? → proporcionar | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (proporcionar — предоставлять, давать…) | — |
-| 26 | I: ввод | Мы поужинали пораньше, чтобы не слушать речь. ___ la cena p… → Anticipamos | — |
-| 27 | C: выбор | El perro ___ compañía, pelos y excusas. — Собака даёт общен… → proporciona | — |
-| 28 | I: ввод | No firme ___.Ни в коем случае не подписывайте. → en ningún caso | — |
-| 29 | C: выбор | Me ___ con dos frases y una tarta. — Он убедил меня двумя ф… → persuadió | — |
-| 30 | C: выбор | ___ abra esa puerta, dijo, y me dio la llave. — Ни в коем с… → En ningún caso | — |
-| 31 | I: ввод | Sin harina no hay pan: la harina es ___. → imprescindible | — |
-| 32 | I: ввод | Si ___ un imprevisto, usaríamos los veinte mil euros. → surgiera | — |
-| 33 | I: ввод | Si la fiesta es el viernes y la hacemos el jueves, la ___. → anticipamos | — |
-| 34 | I: ввод | Ya no quedan entradas: están ___. → agotadas | — |
-| 35 | C~: выбор на слух | на слух «La idea surgió en el tren y se bajó en …» → Идея появилась в поезде и вышла на перв… | — |
-| 36 | C~: выбор на слух | на слух «En ningún caso abra esa puerta, dijo, y…» → Ни в коем случае не открывайте эту двер… | — |
-| 37 | I~: диктант | на слух «Tiene un inconveniente: canta en la duc…» → inconveniente | — |
-| 38 | I~: диктант | на слух «Me persuadió con dos frases y una tarta.» → persuadió | — |
-| 39 | B: сборка | Han anticipado la reunión al lunes. | — |
-| 40 | B: сборка | El perro proporciona compañía, pelos y excusas. | — |
-| 41 | O: письмо по признакам | Vende tu coche, tu bici o tu piano sin mentir: di un inconv…; образец: Vendo piano de 1950. Tiene un inconveni… | — |
-| 42 | F: мастер фраз | Quedan los hechos. | — |
+| 12 | I: ввод | ¿Cómo se dice «минус, неудобство; препятствие»? (con el o l… → el inconveniente | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (imprescindible — необходимый, незаменимый…) | — |
+| 14 | I: ввод | Все считают себя незаменимыми, пока начальник не уедет в от… → imprescindibles | — |
+| 15 | I: ввод | Идея появилась в поезде и вышла на первой же станции. La id… → surgió | — |
+| 16 | C: выбор | Tiene un ___: canta en la ducha y sabe cuatro canciones. — … → inconveniente | — |
+| 17 | C: выбор | Los niños ___ el chocolate y a los abuelos. — Дети прикончи… → agotaron | — |
+| 18 | W | новое слово: proporcionar — предоставлять, давать | — |
+| 19 | W | новое слово: persuadir — убеждать, склонять | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (proporcionar — предоставлять, давать…) | — |
+| 21 | I~: диктант | на слух «agotar» → agotar | — |
+| 22 | I: ввод | ¿Cómo se dice «возникать, появляться»? → surgir | — |
+| 23 | W | новое слово: anticipar — делать раньше срока; выдавать аванс | — |
+| 24 | W | новое слово: en ningún caso — ни в коем случае | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (anticipar — делать раньше срока; выд……) | — |
+| 26 | I: ввод | ¿Cómo se dice «предоставлять, давать»? → proporcionar | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (proporcionar — предоставлять, давать…) | — |
+| 28 | I: ввод | Мы поужинали пораньше, чтобы не слушать речь. ___ la cena p… → Anticipamos | — |
+| 29 | C: выбор | El perro ___ compañía, pelos y excusas. — Собака даёт общен… → proporciona | — |
+| 30 | I: ввод | No firme ___.Ни в коем случае не подписывайте. → en ningún caso | — |
+| 31 | C: выбор | Me ___ con dos frases y una tarta. — Он убедил меня двумя ф… → persuadió | — |
+| 32 | C: выбор | ___ abra esa puerta, dijo, y me dio la llave. — Ни в коем с… → En ningún caso | — |
+| 33 | I: ввод | Sin harina no hay pan: la harina es ___. → imprescindible | — |
+| 34 | I: ввод | Si ___ un imprevisto, usaríamos los veinte mil euros. → surgiera | — |
+| 35 | I: ввод | Si la fiesta es el viernes y la hacemos el jueves, la ___. → anticipamos | — |
+| 36 | I: ввод | Ya no quedan entradas: están ___. → agotadas | — |
+| 37 | C~: выбор на слух | на слух «La idea surgió en el tren y se bajó en …» → Идея появилась в поезде и вышла на перв… | — |
+| 38 | C~: выбор на слух | на слух «En ningún caso abra esa puerta, dijo, y…» → Ни в коем случае не открывайте эту двер… | — |
+| 39 | I~: диктант | на слух «Tiene un inconveniente: canta en la duc…» → inconveniente | — |
+| 40 | I~: диктант | на слух «Me persuadió con dos frases y una tarta.» → persuadió | — |
+| 41 | B: сборка | Han anticipado la reunión al lunes. | — |
+| 42 | B: сборка | El perro proporciona compañía, pelos y excusas. | — |
+| 43 | O: письмо по признакам | Vende tu coche, tu bici o tu piano sin mentir: di un inconv…; образец: Vendo piano de 1950. Tiene un inconveni… | — |
+| 44 | F: мастер фраз | Quedan los hechos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@plan_74×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I M I C I C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@plan_74×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I~ I W×2 M I M I C I C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `dinero/escucha_dos` — «На слух · Проект»
 

@@ -9,8 +9,8 @@
 ## Урок `busco_algo/mercadillo` — «¿Qué se le ofrece?»
 
 - **Цель:** понять, что ищут Лусия и Том.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** la prenda, abrigar, anticuado/a, ¿qué se le ofrece?.
-- **Интерактив:** выбор 7, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la prenda, abrigar, anticuado/a, ¿qué se le ofrece?.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,20 @@
 | 9 | W | новое слово: ¿qué se le ofrece? — что вы желаете? | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (anticuado/a — устаревший, старомодный…) | — |
 | 11 | I~: диктант | на слух «la prenda» → la prenda | — |
-| 12 | M: пары | Соедините пары: 4 пар (la prenda — предмет одежды, вещь…) | — |
-| 13 | T: text | Лусия говорит: Busco un vestido que sea barato. Платья ещё нет: она его только представля… | — |
-| 14 | C: выбор | Busco un traje que abrigue. → Костюма ещё нет. | — |
-| 15 | I: ввод | Buenos días, ___Добрый день, что вы желаете? → ¿qué se le ofrece? | — |
-| 16 | C: выбор | Tengo un traje que abriga. → Костюм уже есть. | — |
-| 17 | I: ввод | Я беру с собой только три вещи. Solo llevo tres ___. → prendas | — |
-| 18 | I: ввод | Совсем не греет. No ___ nada. → abriga | — |
-| 19 | I: ввод | Он человек старомодный. Es un hombre ___. → anticuado | — |
-| 20 | B: сборка | Buenos días, ¿qué se le ofrece? | — |
-| 21 | C~: выбор на слух | на слух «No abriga nada.» → Совсем не греет. | — |
-| 22 | C~: выбор на слух | на слух «Es un hombre anticuado.» → Он человек старомодный. | — |
+| 12 | I: ввод | греть (об одежде) → abrigar | — |
+| 13 | M: пары | Соедините пары: 4 пар (la prenda — предмет одежды, вещь…) | — |
+| 14 | T: text | Лусия говорит: Busco un vestido que sea barato. Платья ещё нет: она его только представля… | — |
+| 15 | C: выбор | Busco un traje que abrigue. → Костюма ещё нет. | — |
+| 16 | I: ввод | Buenos días, ___Добрый день, что вы желаете? → ¿qué se le ofrece? | — |
+| 17 | C: выбор | Tengo un traje que abriga. → Костюм уже есть. | — |
+| 18 | I: ввод | Я беру с собой только три вещи. Solo llevo tres ___. → prendas | — |
+| 19 | I: ввод | Совсем не греет. No ___ nada. → abriga | — |
+| 20 | I: ввод | Он человек старомодный. Es un hombre ___. → anticuado | — |
+| 21 | B: сборка | Buenos días, ¿qué se le ofrece? | — |
+| 22 | C~: выбор на слух | на слух «No abriga nada.» → Совсем не греет. | — |
+| 23 | C~: выбор на слух | на слух «Es un hombre anticuado.» → Он человек старомодный. | — |
 
-Сигнатура: `T(text+dialogue) C@puesto_ropa×3 W×2 M W×2 M I~ M T(text) C I C I×3 B C~×2`
+Сигнатура: `T(text+dialogue) C@puesto_ropa×3 W×2 M W×2 M I~ I M T(text) C I C I×3 B C~×2`
 
 ## Урок `busco_algo/busco_que` — «Busco un abrigo que abrigue»
 
@@ -72,8 +73,8 @@
 ## Урок `busco_algo/vocab_ropa` — «De la bata a los pantis»
 
 - **Цель:** назвать одежду, которую не видно в офисе.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la bata, el chaleco, el impermeable, el calzado, el zapatero, los calzoncillos, las bragas, los pantis.
-- **Интерактив:** выбор 10, ввод 10, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** la bata, el chaleco, el impermeable, el calzado, el zapatero, los calzoncillos, las bragas, los pantis.
+- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -84,38 +85,40 @@
 | 5 | W | новое слово: el impermeable — дождевик, плащ | — |
 | 6 | W | новое слово: el calzado — обувь | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el impermeable — дождевик, плащ…) | — |
-| 8 | I: ввод | Вспомните по карточке: халат (с артиклем) → la bata | — |
-| 9 | M: пары | Соедините пары: 4 пар (la bata — халат…) | — |
-| 10 | W | новое слово: el zapatero — сапожник | — |
-| 11 | W | новое слово: los calzoncillos — трусы (мужские) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el zapatero — сапожник…) | — |
-| 13 | I~: диктант | на слух «el calzado» → el calzado | — |
-| 14 | W | новое слово: las bragas — трусы (женские) | — |
-| 15 | W | новое слово: los pantis — колготки | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (las bragas — трусы (женские)…) | — |
-| 17 | I: ввод | ___ me arregló las botas.Сапожник починил мне сапоги. → el zapatero | — |
-| 18 | C: выбор | En casa del ___, cuchillo de palo. — Сапожник без сапог (бу… → zapatero | — |
-| 19 | C: выбор | Salió a la calle en ___. — Он вышел на улицу в трусах. → calzoncillos | — |
-| 20 | C: выбор | Las ___ están en el cajón. — Трусы в ящике. → bragas | — |
-| 21 | I: ввод | Se me han roto ___.У меня порвались колготки. → los pantis | — |
-| 22 | C: выбор | Los ___ son negros. — Колготки чёрные. → pantis | — |
-| 23 | T: dialogue | Всё по три евро | — |
-| 24 | C: выбор | ¿Por qué no compra Tom el chaleco? → Está roto. | `tres_euros` |
-| 25 | C: выбор | ¿Qué problema tienen las botas? → Falta una. | `tres_euros` |
-| 26 | C: выбор | ¿Qué le aconseja Lucía a Tom? → Comprar ropa interior. | `tres_euros` |
-| 27 | I: ввод | На враче белый халат. El médico lleva una ___ blanca. → bata | — |
-| 28 | I: ввод | На жилете не хватает пуговицы. Le falta un botón al ___. → chaleco | — |
-| 29 | I: ввод | Горная обувь дорогая. El ___ de montaña es caro. → calzado | — |
-| 30 | I: ввод | Он вышел на улицу в трусах. Salió a la calle en ___. → calzoncillos | — |
-| 31 | I: ввод | Los zapatos, las botas y las sandalias son ___. → calzado | — |
-| 32 | I: ввод | Me lo pongo cuando llueve: el ___. → impermeable | — |
-| 33 | C: выбор | la capa — в сказке её носит волшебник → плащ, накидка | — |
-| 34 | C~: выбор на слух | на слух «El médico lleva una bata blanca.» → На враче белый халат. | — |
-| 35 | C~: выбор на слух | на слух «El zapatero me arregló las botas.» → Сапожник починил мне сапоги. | — |
-| 36 | B: сборка | Se me han roto los pantis. | — |
-| 37 | B: сборка | Las bragas están en el cajón. | — |
+| 8 | I: ввод | халат → la bata | — |
+| 9 | I: ввод | жилет → el chaleco | — |
+| 10 | M: пары | Соедините пары: 4 пар (la bata — халат…) | — |
+| 11 | W | новое слово: el zapatero — сапожник | — |
+| 12 | W | новое слово: los calzoncillos — трусы (мужские) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el zapatero — сапожник…) | — |
+| 14 | I~: диктант | на слух «el calzado» → el calzado | — |
+| 15 | I: ввод | дождевик, плащ → el impermeable | — |
+| 16 | W | новое слово: las bragas — трусы (женские) | — |
+| 17 | W | новое слово: los pantis — колготки | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (las bragas — трусы (женские)…) | — |
+| 19 | I: ввод | ___ me arregló las botas.Сапожник починил мне сапоги. → el zapatero | — |
+| 20 | C: выбор | En casa del ___, cuchillo de palo. — Сапожник без сапог (бу… → zapatero | — |
+| 21 | C: выбор | Salió a la calle en ___. — Он вышел на улицу в трусах. → calzoncillos | — |
+| 22 | C: выбор | Las ___ están en el cajón. — Трусы в ящике. → bragas | — |
+| 23 | I: ввод | Se me han roto ___.У меня порвались колготки. → los pantis | — |
+| 24 | C: выбор | Los ___ son negros. — Колготки чёрные. → pantis | — |
+| 25 | T: dialogue | Всё по три евро | — |
+| 26 | C: выбор | ¿Por qué no compra Tom el chaleco? → Está roto. | `tres_euros` |
+| 27 | C: выбор | ¿Qué problema tienen las botas? → Falta una. | `tres_euros` |
+| 28 | C: выбор | ¿Qué le aconseja Lucía a Tom? → Comprar ropa interior. | `tres_euros` |
+| 29 | I: ввод | На враче белый халат. El médico lleva una ___ blanca. → bata | — |
+| 30 | I: ввод | На жилете не хватает пуговицы. Le falta un botón al ___. → chaleco | — |
+| 31 | I: ввод | Горная обувь дорогая. El ___ de montaña es caro. → calzado | — |
+| 32 | I: ввод | Он вышел на улицу в трусах. Salió a la calle en ___. → calzoncillos | — |
+| 33 | I: ввод | Los zapatos, las botas y las sandalias son ___. → calzado | — |
+| 34 | I: ввод | Me lo pongo cuando llueve: el ___. → impermeable | — |
+| 35 | C: выбор | la capa — в сказке её носит волшебник → плащ, накидка | — |
+| 36 | C~: выбор на слух | на слух «El médico lleva una bata blanca.» → На враче белый халат. | — |
+| 37 | C~: выбор на слух | на слух «El zapatero me arregló las botas.» → Сапожник починил мне сапоги. | — |
+| 38 | B: сборка | Se me han roto los pantis. | — |
+| 39 | B: сборка | Las bragas están en el cajón. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@tres_euros×3 I×6 C C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(dialogue) C@tres_euros×3 I×6 C C~×2 B×2`
 
 ## Урок `busco_algo/escucha_ropa` — «На слух · На рынке»
 
@@ -143,8 +146,8 @@
 ## Урок `busco_algo/vocab_tela` — «¿De qué es?»
 
 - **Цель:** узнать ткань и состав.
-- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la tela, el algodón, la lana, la seda, el cuero, transparente, rayado/a, la composición.
-- **Интерактив:** выбор 8, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** la tela, el algodón, la lana, la seda, el cuero, transparente, rayado/a, la composición.
+- **Интерактив:** выбор 8, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -155,35 +158,37 @@
 | 5 | W | новое слово: la lana — шерсть | — |
 | 6 | W | новое слово: la seda — шёлк | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la lana — шерсть…) | — |
-| 8 | I: ввод | Вспомните по карточке: ткань (с артиклем) → la tela | — |
-| 9 | C: выбор | Necesito dos metros de ___. — Мне нужно два метра ткани. → tela | — |
-| 10 | C: выбор | El ___ no pica. — Хлопок не колется. → algodón | — |
-| 11 | C: выбор | La ___ se lava en frío. — Шерсть стирают в холодной воде. → lana | — |
-| 12 | C: выбор | La ___ es muy suave. — Шёлк очень мягкий. → seda | — |
-| 13 | W | новое слово: el cuero — кожа (материал) | — |
-| 14 | W | новое слово: transparente — прозрачный | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (el cuero — кожа (материал)…) | — |
-| 16 | I: ввод | Вспомните по карточке: шёлк (с артиклем) → la seda | — |
-| 17 | W | новое слово: rayado/a — в полоску | — |
-| 18 | W | новое слово: la composición — состав | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (rayado/a — в полоску…) | — |
-| 20 | I~: диктант | на слух «el cuero» → el cuero | — |
-| 21 | M: пары | Соедините пары: 4 пар (el cuero — кожа (материал)…) | — |
-| 22 | I: ввод | Mira ___ en la etiqueta.Посмотри состав на этикетке. → la composición | — |
-| 23 | T: dialogue | Что на этикетке | — |
-| 24 | C: выбор | ¿Por qué duda Tom de la seda? → Es demasiado barata. | `etiqueta` |
-| 25 | C: выбор | ¿Cómo es el bolso? → Se ve todo lo que hay dentro. | `etiqueta` |
-| 26 | I: ввод | Мне нужно два метра ткани. Necesito dos metros de ___. → tela | — |
-| 27 | I: ввод | Шерсть стирают в холодной воде. La ___ se lava en frío. → lana | — |
-| 28 | I: ввод | Шёлк очень мягкий. La ___ es muy suave. → seda | — |
-| 29 | I: ввод | Состав: шерсть и шёлк. La ___: lana y seda. → composición | — |
-| 30 | I: ввод | Viene de la oveja y abriga: la ___. → lana | — |
-| 31 | I: ввод | Es una planta blanca y suave: el ___. → algodón | — |
-| 32 | C~: выбор на слух | на слух «La lana se lava en frío.» → Шерсть стирают в холодной воде. | — |
-| 33 | C~: выбор на слух | на слух «El cuero huele bien.» → Кожа приятно пахнет. | — |
-| 34 | B: сборка | Una camisa rayada. | — |
+| 8 | I: ввод | ткань → la tela | — |
+| 9 | I: ввод | хлопок → el algodón | — |
+| 10 | C: выбор | Necesito dos metros de ___. — Мне нужно два метра ткани. → tela | — |
+| 11 | C: выбор | El ___ no pica. — Хлопок не колется. → algodón | — |
+| 12 | C: выбор | La ___ se lava en frío. — Шерсть стирают в холодной воде. → lana | — |
+| 13 | C: выбор | La ___ es muy suave. — Шёлк очень мягкий. → seda | — |
+| 14 | W | новое слово: el cuero — кожа (материал) | — |
+| 15 | W | новое слово: transparente — прозрачный | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (el cuero — кожа (материал)…) | — |
+| 17 | I: ввод | шёлк → la seda | — |
+| 18 | I: ввод | шерсть → la lana | — |
+| 19 | W | новое слово: rayado/a — в полоску | — |
+| 20 | W | новое слово: la composición — состав | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (rayado/a — в полоску…) | — |
+| 22 | I~: диктант | на слух «el cuero» → el cuero | — |
+| 23 | M: пары | Соедините пары: 4 пар (el cuero — кожа (материал)…) | — |
+| 24 | I: ввод | Mira ___ en la etiqueta.Посмотри состав на этикетке. → la composición | — |
+| 25 | T: dialogue | Что на этикетке | — |
+| 26 | C: выбор | ¿Por qué duda Tom de la seda? → Es demasiado barata. | `etiqueta` |
+| 27 | C: выбор | ¿Cómo es el bolso? → Se ve todo lo que hay dentro. | `etiqueta` |
+| 28 | I: ввод | Мне нужно два метра ткани. Necesito dos metros de ___. → tela | — |
+| 29 | I: ввод | Шерсть стирают в холодной воде. La ___ se lava en frío. → lana | — |
+| 30 | I: ввод | Шёлк очень мягкий. La ___ es muy suave. → seda | — |
+| 31 | I: ввод | Состав: шерсть и шёлк. La ___: lana y seda. → composición | — |
+| 32 | I: ввод | Viene de la oveja y abriga: la ___. → lana | — |
+| 33 | I: ввод | Es una planta blanca y suave: el ___. → algodón | — |
+| 34 | C~: выбор на слух | на слух «La lana se lava en frío.» → Шерсть стирают в холодной воде. | — |
+| 35 | C~: выбор на слух | на слух «El cuero huele bien.» → Кожа приятно пахнет. | — |
+| 36 | B: сборка | Una camisa rayada. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I W×2 M I~ M I T(dialogue) C@etiqueta×2 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I×2 W×2 M I~ M I T(dialogue) C@etiqueta×2 I×6 C~×2 B`
 
 ## Урок `busco_algo/repaso_1` — «Вспоминаем · грудка · отбивная»
 
@@ -234,8 +239,8 @@
 ## Урок `busco_algo/vocab_detalle` — «Me aprieta aquí»
 
 - **Цель:** сказать, что жмёт и что сломалось.
-- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** calzar, apretar, atar, el cordón, el tacón, la punta, la cremallera / el cierre, la cintura.
-- **Интерактив:** выбор 11, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 39 шагов, около 16 минут. **Новая лексика:** calzar, apretar, atar, el cordón, el tacón, la punta, la cremallera / el cierre, la cintura.
+- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -246,44 +251,46 @@
 | 5 | W | новое слово: atar — завязывать, привязывать | — |
 | 6 | W | новое слово: el cordón — шнурок | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (atar — завязывать, привязывать…) | — |
-| 8 | I: ввод | Вспомните по карточке: жать, давить; нажимать → apretar | — |
-| 9 | M: пары | Соедините пары: 4 пар (calzar — носить (размер обуви)…) | — |
-| 10 | W | новое слово: el tacón — каблук | — |
-| 11 | W | новое слово: la punta — носок (обуви), кончик | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el tacón — каблук…) | — |
-| 13 | I: ввод | Вспомните по карточке: завязывать, привязывать → atar | — |
-| 14 | W | новое слово: la cremallera / el cierre — молния (застёжка) | — |
-| 15 | W | новое слово: la cintura — талия | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la cremallera / el cierre — молния (застёжка)…) | — |
-| 17 | I~: диктант | на слух «la punta» → la punta | — |
-| 18 | C: выбор | Se le rompió el ___. — У неё сломался каблук. → tacón | — |
-| 19 | C: выбор | La ___ del lápiz está rota. — Кончик карандаша сломан. → punta | — |
-| 20 | C: выбор | La ___ no sube. — Молния не застёгивается. → cremallera | — |
-| 21 | C: выбор |  → la cremallera / el cierre | — |
-| 22 | C: выбор | Tiene la ___ muy fina. — У неё очень тонкая талия. → cintura | — |
-| 23 | T: dialogue | За занавеской | — |
-| 24 | C: выбор | ¿Dónde le queda ancho el traje? → En la cintura. | `cortina` |
-| 25 | C: выбор | ¿Qué no funciona? → La cremallera. | `cortina` |
-| 26 | C: выбор | ¿Qué error cometió Tom? → Se puso unos zapatos ajenos. | `cortina` |
-| 27 | I: ввод | Какой у вас размер обуви? ¿Qué número ___? → calza | — |
-| 28 | I: ввод | Нажми эту кнопку. ___ este botón. → Aprieta | — |
-| 29 | I: ввод | Шнурки красные. Los ___ son rojos. → cordones | — |
-| 30 | I: ввод | У неё очень тонкая талия. Tiene la ___ muy fina. → cintura | — |
-| 31 | I: ввод | Los zapatos son pequeños: me ___. → aprietan | — |
-| 32 | I: ввод | Llevas los zapatos sin ___: te vas a caer. (atar) → atar | — |
-| 33 | C: выбор | el puño de la camisa — там, где кончается рукав → манжета | — |
-| 34 | C~: выбор на слух | на слух «Ató al perro a un árbol.» → Он привязал собаку к дереву. | — |
-| 35 | C~: выбор на слух | на слух «Me aprietan en la punta.» → Мне жмут в носке. | — |
-| 36 | B: сборка | Se ha roto la cremallera. | — |
-| 37 | B: сборка | Se le rompió el tacón. | — |
+| 8 | I: ввод | жать, давить; нажимать → apretar | — |
+| 9 | I: ввод | носить (размер обуви) → calzar | — |
+| 10 | M: пары | Соедините пары: 4 пар (calzar — носить (размер обуви)…) | — |
+| 11 | W | новое слово: el tacón — каблук | — |
+| 12 | W | новое слово: la punta — носок (обуви), кончик | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el tacón — каблук…) | — |
+| 14 | I: ввод | завязывать, привязывать → atar | — |
+| 15 | I: ввод | шнурок → el cordón | — |
+| 16 | W | новое слово: la cremallera / el cierre — молния (застёжка) | — |
+| 17 | W | новое слово: la cintura — талия | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la cremallera / el cierre — молния (застёжка)…) | — |
+| 19 | I~: диктант | на слух «la punta» → la punta | — |
+| 20 | C: выбор | Se le rompió el ___. — У неё сломался каблук. → tacón | — |
+| 21 | C: выбор | La ___ del lápiz está rota. — Кончик карандаша сломан. → punta | — |
+| 22 | C: выбор | La ___ no sube. — Молния не застёгивается. → cremallera | — |
+| 23 | C: выбор |  → la cremallera / el cierre | — |
+| 24 | C: выбор | Tiene la ___ muy fina. — У неё очень тонкая талия. → cintura | — |
+| 25 | T: dialogue | За занавеской | — |
+| 26 | C: выбор | ¿Dónde le queda ancho el traje? → En la cintura. | `cortina` |
+| 27 | C: выбор | ¿Qué no funciona? → La cremallera. | `cortina` |
+| 28 | C: выбор | ¿Qué error cometió Tom? → Se puso unos zapatos ajenos. | `cortina` |
+| 29 | I: ввод | Какой у вас размер обуви? ¿Qué número ___? → calza | — |
+| 30 | I: ввод | Нажми эту кнопку. ___ este botón. → Aprieta | — |
+| 31 | I: ввод | Шнурки красные. Los ___ son rojos. → cordones | — |
+| 32 | I: ввод | У неё очень тонкая талия. Tiene la ___ muy fina. → cintura | — |
+| 33 | I: ввод | Los zapatos son pequeños: me ___. → aprietan | — |
+| 34 | I: ввод | Llevas los zapatos sin ___: te vas a caer. (atar) → atar | — |
+| 35 | C: выбор | el puño de la camisa — там, где кончается рукав → манжета | — |
+| 36 | C~: выбор на слух | на слух «Ató al perro a un árbol.» → Он привязал собаку к дереву. | — |
+| 37 | C~: выбор на слух | на слух «Me aprietan en la punta.» → Мне жмут в носке. | — |
+| 38 | B: сборка | Se ha roto la cremallera. | — |
+| 39 | B: сборка | Se le rompió el tacón. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 V C T(dialogue) C@cortina×3 I×6 C C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ C×3 V C T(dialogue) C@cortina×3 I×6 C C~×2 B×2`
 
 ## Урок `busco_algo/vocab_coser` — «Hecho a mano»
 
 - **Цель:** перешить, заказать и починить.
-- **Длина:** 36 шагов, около 15 минут. **Новая лексика:** coser, ajustar, doblar, diseñar, estropeado/a, encargar, el pedido, hecho a mano.
-- **Интерактив:** выбор 10, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 38 шагов, около 15 минут. **Новая лексика:** coser, ajustar, doblar, diseñar, estropeado/a, encargar, el pedido, hecho a mano.
+- **Интерактив:** выбор 10, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -294,7 +301,7 @@
 | 5 | W | новое слово: doblar — складывать; подгибать; поворачивать | — |
 | 6 | W | новое слово: diseñar — создавать дизайн, проектировать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (doblar — складывать; подгибать; п……) | — |
-| 8 | I: ввод | Вспомните по карточке: шить → coser | — |
+| 8 | I: ввод | шить → coser | — |
 | 9 | C: выбор | ¿Sabes ___ un botón? — Ты умеешь пришивать пуговицу? → coser | — |
 | 10 | C: выбор | Me lo ___ en un día. — Мне это ушили за день. → ajustaron | — |
 | 11 | C: выбор | ___ el papel en cuatro. — Он сложил листок вчетверо. → Dobló | — |
@@ -303,28 +310,30 @@
 | 14 | W | новое слово: encargar — заказывать | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (estropeado/a — испорченный, изношенный…) | — |
 | 16 | I~: диктант | на слух «diseñar» → diseñar | — |
-| 17 | W | новое слово: el pedido — заказ | — |
-| 18 | W | новое слово: hecho a mano — ручной работы | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (el pedido — заказ…) | — |
-| 20 | C: выбор |  → estropeado/a | — |
-| 21 | M: пары | Соедините пары: 4 пар (estropeado/a — испорченный, изношенный…) | — |
-| 22 | I: ввод | Un bolso ___.Сумка ручной работы. → hecho a mano | — |
-| 23 | T: dialogue | Портниха | — |
-| 24 | C: выбор | ¿Cuándo estará listo el traje? → El martes. | `modista` |
-| 25 | C: выбор | ¿Qué hay que cambiar dentro del traje? → El forro. | `modista` |
-| 26 | C: выбор | ¿Cómo avisará Tom de que ha llegado? → Gritando. | `modista` |
-| 27 | I: ввод | Ты умеешь пришивать пуговицу? ¿Sabes ___ un botón? → coser | — |
-| 28 | I: ввод | Он сложил листок вчетверо. ___ el papel en cuatro. → Dobló | — |
-| 29 | I: ввод | Машинка сломана. La máquina está ___. → estropeada | — |
-| 30 | I: ввод | Мой заказ не пришёл. Mi ___ no ha llegado. → pedido | — |
-| 31 | B: сборка | Un bolso hecho a mano. | — |
-| 32 | I: ввод | Se me ha caído un botón: ¿me lo puedes ___? → coser | — |
-| 33 | I: ввод | La chaqueta es ancha: hay que ___. → ajustarla | — |
-| 34 | C~: выбор на слух | на слух «Dobló el papel en cuatro.» → Он сложил листок вчетверо. | — |
-| 35 | C~: выбор на слух | на слух «Mi pedido no ha llegado.» → Мой заказ не пришёл. | — |
-| 36 | B: сборка | He encargado una tarta. | — |
+| 17 | I: ввод | складывать; подгибать; поворачивать → doblar | — |
+| 18 | W | новое слово: el pedido — заказ | — |
+| 19 | W | новое слово: hecho a mano — ручной работы | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (el pedido — заказ…) | — |
+| 21 | C: выбор |  → estropeado/a | — |
+| 22 | I: ввод | заказывать → encargar | — |
+| 23 | M: пары | Соедините пары: 4 пар (estropeado/a — испорченный, изношенный…) | — |
+| 24 | I: ввод | Un bolso ___.Сумка ручной работы. → hecho a mano | — |
+| 25 | T: dialogue | Портниха | — |
+| 26 | C: выбор | ¿Cuándo estará listo el traje? → El martes. | `modista` |
+| 27 | C: выбор | ¿Qué hay que cambiar dentro del traje? → El forro. | `modista` |
+| 28 | C: выбор | ¿Cómo avisará Tom de que ha llegado? → Gritando. | `modista` |
+| 29 | I: ввод | Ты умеешь пришивать пуговицу? ¿Sabes ___ un botón? → coser | — |
+| 30 | I: ввод | Он сложил листок вчетверо. ___ el papel en cuatro. → Dobló | — |
+| 31 | I: ввод | Машинка сломана. La máquina está ___. → estropeada | — |
+| 32 | I: ввод | Мой заказ не пришёл. Mi ___ no ha llegado. → pedido | — |
+| 33 | B: сборка | Un bolso hecho a mano. | — |
+| 34 | I: ввод | Se me ha caído un botón: ¿me lo puedes ___? → coser | — |
+| 35 | I: ввод | La chaqueta es ancha: hay que ___. → ajustarla | — |
+| 36 | C~: выбор на слух | на слух «Dobló el papel en cuatro.» → Он сложил листок вчетверо. | — |
+| 37 | C~: выбор на слух | на слух «Mi pedido no ha llegado.» → Мой заказ не пришёл. | — |
+| 38 | B: сборка | He encargado una tarta. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M V M I T(dialogue) C@modista×3 I×4 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ I W×2 M V I M I T(dialogue) C@modista×3 I×4 B I×2 C~×2 B`
 
 ## Урок `busco_algo/repaso_2` — «Вспоминаем · шлюпка · нежный»
 
@@ -373,8 +382,8 @@
 ## Урок `busco_algo/isimo` — «Larguísimo, feísimo»
 
 - **Цель:** оценить вещь — от «обычный» до «уродливейший».
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** corriente, normal y corriente, ridículo/a, la elegancia.
-- **Интерактив:** выбор 3, ввод 8, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** corriente, normal y corriente, ridículo/a, la elegancia.
+- **Интерактив:** выбор 3, ввод 9, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -393,21 +402,22 @@
 | 13 | I: ввод | У него очень распространённое имя. Tiene un nombre muy ___. → corriente | — |
 | 14 | I: ввод | Какая нелепая цена! ¡Qué precio tan ___! → ridículo | — |
 | 15 | C: выбор |  → ridículo/a | — |
-| 16 | I: ввод | Элегантность не зависит от цены. La ___ no depende del prec… → elegancia | — |
-| 17 | B: сборка | Quiero una camisa normal y corriente. | — |
-| 18 | C~: выбор на слух | на слух «Es un jersey feísimo.» → Свитер ужасно некрасивый. | — |
-| 19 | C~: выбор на слух | на слух «Quiero algo normal y corriente.» → Хочу что-нибудь самое обычное. | — |
-| 20 | B: сборка | La cola del probador es larguísima. | — |
-| 21 | I: ввод | Это платье очень дорогое. (одним словом) → Este vestido es carísimo | — |
-| 22 | O: письмо по признакам | Подруга прислала фото трёх платьев. Оцените каждое, хоть ра…; образец: El primero es precioso, pero larguísimo… | — |
+| 16 | I: ввод | элегантность → la elegancia | — |
+| 17 | I: ввод | Элегантность не зависит от цены. La ___ no depende del prec… → elegancia | — |
+| 18 | B: сборка | Quiero una camisa normal y corriente. | — |
+| 19 | C~: выбор на слух | на слух «Es un jersey feísimo.» → Свитер ужасно некрасивый. | — |
+| 20 | C~: выбор на слух | на слух «Quiero algo normal y corriente.» → Хочу что-нибудь самое обычное. | — |
+| 21 | B: сборка | La cola del probador es larguísima. | — |
+| 22 | I: ввод | Это платье очень дорогое. (одним словом) → Este vestido es carísimo | — |
+| 23 | O: письмо по признакам | Подруга прислала фото трёх платьев. Оцените каждое, хоть ра…; образец: El primero es precioso, pero larguísimo… | — |
 
-Сигнатура: `T(table+note) I×3 W×2 M W×2 M I M I×2 V I B C~×2 B I O`
+Сигнатура: `T(table+note) I×3 W×2 M W×2 M I M I×2 V I×2 B C~×2 B I O`
 
 ## Урок `busco_algo/vocab_tienda` — «En el centro comercial»
 
 - **Цель:** купить вещь в торговом центре.
-- **Длина:** 36 шагов, около 15 минут. **Новая лексика:** la sección, el mostrador, la perfumería, el carrito, el comprador / la compradora, estar a la venta, agotado/a, envolver.
-- **Интерактив:** выбор 10, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la sección, el mostrador, la perfumería, el carrito, el comprador / la compradora, estar a la venta, agotado/a, envolver.
+- **Интерактив:** выбор 10, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -419,42 +429,44 @@
 | 6 | W | новое слово: el carrito — тележка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la perfumería — отдел косметики и парфюм……) | — |
 | 8 | I~: диктант | на слух «la sección» → la sección | — |
-| 9 | M: пары | Соедините пары: 4 пар (la sección — отдел…) | — |
-| 10 | W | новое слово: el comprador / la compradora — покупатель | — |
-| 11 | W | новое слово: estar a la venta — быть в продаже | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el comprador / la compra… — покупатель…) | — |
-| 13 | I: ввод | ___ va solo a la izquierda.Тележка сама едет влево. → el carrito | — |
-| 14 | W | новое слово: agotado/a — распроданный; измотанный | — |
-| 15 | W | новое слово: envolver — заворачивать | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (agotado/a — распроданный; измотанный…) | — |
-| 17 | C: выбор |  → el comprador / la compradora | — |
-| 18 | C: выбор | Ya hay ___ para el piso. — На квартиру уже есть покупатель. → comprador | — |
-| 19 | C: выбор | Este cuadro no ___. — Эта картина не продаётся. → está a la venta | — |
-| 20 | C: выбор | Estoy ___. — Я совершенно без сил. → agotado | — |
-| 21 | I~: диктант | на слух «envolver» → envolver | — |
-| 22 | C: выбор | ___ el vaso en papel. — Он завернул стакан в бумагу. → Envolvió | — |
-| 23 | T: dialogue | В торговом центре | — |
-| 24 | C: выбор | ¿Por qué no compra Lucía el vestido? → No hay de su talla. | `centro` |
-| 25 | C: выбор | ¿Dónde está la ropa de fiesta? → Detrás de la perfumería. | `centro` |
-| 26 | C: выбор | ¿Contra qué chocó Tom? → Contra el mostrador. | `centro` |
-| 27 | I: ввод | Он работает в отделе игрушек. Trabaja en la ___ de juguetes. → sección | — |
-| 28 | I: ввод | Он уснул за прилавком. Se durmió detrás del ___. → mostrador | — |
-| 29 | I: ввод | Наполни тележку. Llena el ___. → carrito | — |
-| 30 | I: ввод | Я совершенно без сил. Estoy ___. → agotado | — |
-| 31 | B: сборка | Las entradas ya están a la venta. | — |
-| 32 | I: ввод | Ya no quedan: están ___. → agotados | — |
-| 33 | I: ввод | Es un regalo. ¿Me lo puede ___? → envolver | — |
-| 34 | C~: выбор на слух | на слух «Se durmió detrás del mostrador.» → Он уснул за прилавком. | — |
-| 35 | C~: выбор на слух | на слух «Ya hay comprador para el piso.» → На квартиру уже есть покупатель. | — |
-| 36 | B: сборка | ¿Se lo envuelvo para regalo? | — |
+| 9 | I: ввод | прилавок, стойка → el mostrador | — |
+| 10 | M: пары | Соедините пары: 4 пар (la sección — отдел…) | — |
+| 11 | W | новое слово: el comprador / la compradora — покупатель | — |
+| 12 | W | новое слово: estar a la venta — быть в продаже | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el comprador / la compra… — покупатель…) | — |
+| 14 | I: ввод | ___ va solo a la izquierda.Тележка сама едет влево. → el carrito | — |
+| 15 | I: ввод | отдел косметики и парфюмерии → la perfumería | — |
+| 16 | W | новое слово: agotado/a — распроданный; измотанный | — |
+| 17 | W | новое слово: envolver — заворачивать | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (agotado/a — распроданный; измотанный…) | — |
+| 19 | C: выбор |  → el comprador / la compradora | — |
+| 20 | C: выбор | Ya hay ___ para el piso. — На квартиру уже есть покупатель. → comprador | — |
+| 21 | C: выбор | Este cuadro no ___. — Эта картина не продаётся. → está a la venta | — |
+| 22 | C: выбор | Estoy ___. — Я совершенно без сил. → agotado | — |
+| 23 | I~: диктант | на слух «envolver» → envolver | — |
+| 24 | C: выбор | ___ el vaso en papel. — Он завернул стакан в бумагу. → Envolvió | — |
+| 25 | T: dialogue | В торговом центре | — |
+| 26 | C: выбор | ¿Por qué no compra Lucía el vestido? → No hay de su talla. | `centro` |
+| 27 | C: выбор | ¿Dónde está la ropa de fiesta? → Detrás de la perfumería. | `centro` |
+| 28 | C: выбор | ¿Contra qué chocó Tom? → Contra el mostrador. | `centro` |
+| 29 | I: ввод | Он работает в отделе игрушек. Trabaja en la ___ de juguetes. → sección | — |
+| 30 | I: ввод | Он уснул за прилавком. Se durmió detrás del ___. → mostrador | — |
+| 31 | I: ввод | Наполни тележку. Llena el ___. → carrito | — |
+| 32 | I: ввод | Я совершенно без сил. Estoy ___. → agotado | — |
+| 33 | B: сборка | Las entradas ya están a la venta. | — |
+| 34 | I: ввод | Ya no quedan: están ___. → agotados | — |
+| 35 | I: ввод | Es un regalo. ¿Me lo puede ___? → envolver | — |
+| 36 | C~: выбор на слух | на слух «Se durmió detrás del mostrador.» → Он уснул за прилавком. | — |
+| 37 | C~: выбор на слух | на слух «Ya hay comprador para el piso.» → На квартиру уже есть покупатель. | — |
+| 38 | B: сборка | ¿Se lo envuelvo para regalo? | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M V C×3 I~ C T(dialogue) C@centro×3 I×4 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M V C×3 I~ C T(dialogue) C@centro×3 I×4 B I×2 C~×2 B`
 
 ## Урок `busco_algo/vocab_dinero` — «¿Al contado o con tarjeta?»
 
 - **Цель:** расплатиться и не разориться.
-- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** al contado, el pago, el suelto, a precio fijo, el gasto, el ahorro, costar una fortuna, salir por.
-- **Интерактив:** выбор 8, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 39 шагов, около 18 минут. **Новая лексика:** al contado, el pago, el suelto, a precio fijo, el gasto, el ahorro, costar una fortuna, salir por.
+- **Интерактив:** выбор 8, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -470,33 +482,35 @@
 | 10 | W | новое слово: el gasto — расход, трата | — |
 | 11 | W | новое слово: el ahorro — сбережение, экономия | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el gasto — расход, трата…) | — |
-| 13 | I: ввод | Вспомните по карточке: мелочь (с артиклем) → el suelto | — |
-| 14 | W | новое слово: costar una fortuna — стоить целое состояние | — |
-| 15 | W | новое слово: salir por — обойтись в (сумму) | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (costar una fortuna — стоить целое состояние…) | — |
-| 17 | I~: диктант | на слух «el ahorro» → el ahorro | — |
-| 18 | C: выбор | Apunta todos los ___. — Он записывает все расходы. → gastos | — |
-| 19 | C: выбор | Es un ___ de tiempo. — Это экономия времени. → ahorro | — |
-| 20 | C: выбор | El arreglo ___. — Ремонт обошёлся в целое состояние. → costó una fortuna | — |
-| 21 | I: ввод | Вспомните по карточке: стоить целое состояние → costar una fortuna | — |
-| 22 | C: выбор | Al final ___ cien euros. — В итоге вышло сто евро. → salió por | — |
-| 23 | T: dialogue | У кассы | — |
-| 24 | C: выбор | ¿Cómo paga Lucía? → Con monedas. | `caja` |
-| 25 | C: выбор | ¿Cuánto cuestan los zapatos? → Treinta euros. | `caja` |
-| 26 | I: ввод | Сразу или в рассрочку? ¿___ o a plazos? → Al contado | — |
-| 27 | I: ввод | Первый платёж в июне. El primer ___ es en junio. → pago | — |
-| 28 | I: ввод | У вас есть мелочь? ¿Tiene ___? → suelto | — |
-| 29 | I: ввод | Он записывает все расходы. Apunta todos los ___. → gastos | — |
-| 30 | I: ввод | Это экономия времени. Es un ___ de tiempo. → ahorro | — |
-| 31 | B: сборка | Aquí se vende a precio fijo. | — |
-| 32 | B: сборка | Las botas le salen por veinticinco. | — |
-| 33 | I: ввод | Es carísimo: cuesta una ___. → fortuna | — |
-| 34 | I: ввод | Solo tengo un billete de cincuenta: no llevo ___. → suelto | — |
-| 35 | C~: выбор на слух | на слух «¿Al contado o a plazos?» → Сразу или в рассрочку? | — |
-| 36 | C~: выбор на слух | на слух «Es un ahorro de tiempo.» → Это экономия времени. | — |
-| 37 | B: сборка | Ese bolso cuesta una fortuna. | — |
+| 13 | I: ввод | мелочь → el suelto | — |
+| 14 | I: ввод | по твёрдой цене → a precio fijo | — |
+| 15 | W | новое слово: costar una fortuna — стоить целое состояние | — |
+| 16 | W | новое слово: salir por — обойтись в (сумму) | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (costar una fortuna — стоить целое состояние…) | — |
+| 18 | I~: диктант | на слух «el ahorro» → el ahorro | — |
+| 19 | I: ввод | расход, трата → el gasto | — |
+| 20 | C: выбор | Apunta todos los ___. — Он записывает все расходы. → gastos | — |
+| 21 | C: выбор | Es un ___ de tiempo. — Это экономия времени. → ahorro | — |
+| 22 | C: выбор | El arreglo ___. — Ремонт обошёлся в целое состояние. → costó una fortuna | — |
+| 23 | I: ввод | стоить целое состояние → costar una fortuna | — |
+| 24 | C: выбор | Al final ___ cien euros. — В итоге вышло сто евро. → salió por | — |
+| 25 | T: dialogue | У кассы | — |
+| 26 | C: выбор | ¿Cómo paga Lucía? → Con monedas. | `caja` |
+| 27 | C: выбор | ¿Cuánto cuestan los zapatos? → Treinta euros. | `caja` |
+| 28 | I: ввод | Сразу или в рассрочку? ¿___ o a plazos? → Al contado | — |
+| 29 | I: ввод | Первый платёж в июне. El primer ___ es en junio. → pago | — |
+| 30 | I: ввод | У вас есть мелочь? ¿Tiene ___? → suelto | — |
+| 31 | I: ввод | Он записывает все расходы. Apunta todos los ___. → gastos | — |
+| 32 | I: ввод | Это экономия времени. Es un ___ de tiempo. → ahorro | — |
+| 33 | B: сборка | Aquí se vende a precio fijo. | — |
+| 34 | B: сборка | Las botas le salen por veinticinco. | — |
+| 35 | I: ввод | Es carísimo: cuesta una ___. → fortuna | — |
+| 36 | I: ввод | Solo tengo un billete de cincuenta: no llevo ___. → suelto | — |
+| 37 | C~: выбор на слух | на слух «¿Al contado o a plazos?» → Сразу или в рассрочку? | — |
+| 38 | C~: выбор на слух | на слух «Es un ahorro de tiempo.» → Это экономия времени. | — |
+| 39 | B: сборка | Ese bolso cuesta una fortuna. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@caja×2 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I×2 W×2 M I~ I C×3 I C T(dialogue) C@caja×2 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `busco_algo/repaso_3` — «Вспоминаем · сидр · треска»
 
@@ -522,8 +536,8 @@
 ## Урок `busco_algo/devolucion` — «No es mi talla, es mi vida»
 
 - **Цель:** прочитать спор о возврате и понять, чем он кончился.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el lujo, permitirse un lujo, razonable, de más.
-- **Интерактив:** выбор 7, ввод 5, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** el lujo, permitirse un lujo, razonable, de más.
+- **Интерактив:** выбор 7, ввод 7, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -535,30 +549,32 @@
 | 6 | W | новое слово: de más — лишний, сверх нужного | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (razonable — разумный…) | — |
 | 8 | B: сборка | permitirse un lujo | — |
-| 9 | M: пары | Соедините пары: 4 пар (el lujo — роскошь…) | — |
-| 10 | I: ввод | Es un precio ___.Это разумная цена. → razonable | — |
-| 11 | T: reading + table | Hablando en el mostrador | — |
-| 12 | C: выбор | ¿Por qué devuelve Lucía el vestido? → Es demasiado pequeño. | `dialogo_tienda` |
-| 13 | C: выбор | ¿Dónde está el tique? → En la lavadora. | `dialogo_tienda` |
-| 14 | C: выбор | ¿Qué quiere Lucía? → Otro vestido. | `dialogo_tienda` |
-| 15 | C: выбор | ¿Por qué le cobraron cinco euros de más? → Por la bolsa. | `dialogo_tienda` |
-| 16 | C: выбор | ¿Qué consigue Lucía al final? → Una entrevista de trabajo. | `dialogo_tienda` |
-| 17 | I: ввод | Тишина — это роскошь. El silencio es un ___. → lujo | — |
-| 18 | I: ввод | Будь благоразумен. Sé ___. → razonable | — |
-| 19 | B: сборка | Hoy me permito un lujo. | — |
-| 20 | I: ввод | Lucía busca un vestido que le (quedar) ___ bien. → quede | — |
-| 21 | I: ввод | La dependienta no conoce a nadie que (discutir) ___ así. → discuta | — |
-| 22 | C~: выбор на слух | на слух «El silencio es un lujo.» → Тишина — это роскошь. | — |
-| 23 | C~: выбор на слух | на слух «Me ha cobrado diez euros de más.» → С меня взяли лишние десять евро. | — |
-| 24 | B: сборка | Hay una silla de más. | — |
+| 9 | I: ввод | роскошь → el lujo | — |
+| 10 | M: пары | Соедините пары: 4 пар (el lujo — роскошь…) | — |
+| 11 | I: ввод | Es un precio ___.Это разумная цена. → razonable | — |
+| 12 | I: ввод | лишний, сверх нужного → de más | — |
+| 13 | T: reading + table | Hablando en el mostrador | — |
+| 14 | C: выбор | ¿Por qué devuelve Lucía el vestido? → Es demasiado pequeño. | `dialogo_tienda` |
+| 15 | C: выбор | ¿Dónde está el tique? → En la lavadora. | `dialogo_tienda` |
+| 16 | C: выбор | ¿Qué quiere Lucía? → Otro vestido. | `dialogo_tienda` |
+| 17 | C: выбор | ¿Por qué le cobraron cinco euros de más? → Por la bolsa. | `dialogo_tienda` |
+| 18 | C: выбор | ¿Qué consigue Lucía al final? → Una entrevista de trabajo. | `dialogo_tienda` |
+| 19 | I: ввод | Тишина — это роскошь. El silencio es un ___. → lujo | — |
+| 20 | I: ввод | Будь благоразумен. Sé ___. → razonable | — |
+| 21 | B: сборка | Hoy me permito un lujo. | — |
+| 22 | I: ввод | Lucía busca un vestido que le (quedar) ___ bien. → quede | — |
+| 23 | I: ввод | La dependienta no conoce a nadie que (discutir) ___ así. → discuta | — |
+| 24 | C~: выбор на слух | на слух «El silencio es un lujo.» → Тишина — это роскошь. | — |
+| 25 | C~: выбор на слух | на слух «Me ha cobrado diez euros de más.» → С меня взяли лишние десять евро. | — |
+| 26 | B: сборка | Hay una silla de más. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B M I T(reading+table) C@dialogo_tienda×5 I×2 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M B I M I×2 T(reading+table) C@dialogo_tienda×5 I×2 B I×2 C~×2 B`
 
 ## Урок `busco_algo/vocab_estilo` — «Seguir la moda»
 
 - **Цель:** говорить о стиле и украшениях.
-- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** seguir la moda, llamar la atención, combinar con, la joya, el reloj de pulsera, el objeto de regalo.
-- **Интерактив:** выбор 5, ввод 6, сборка 4, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** seguir la moda, llamar la atención, combinar con, la joya, el reloj de pulsera, el objeto de regalo.
+- **Интерактив:** выбор 5, ввод 8, сборка 4, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -572,25 +588,27 @@
 | 8 | W | новое слово: el reloj de pulsera — наручные часы | — |
 | 9 | W | новое слово: el objeto de regalo — сувенир | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la joya — драгоценность, украшение…) | — |
-| 11 | I: ввод | Вспомните по карточке: сочетаться с → combinar con | — |
+| 11 | I: ввод | сочетаться с → combinar con | — |
 | 12 | M: пары | Соедините пары: 3 пар (la joya — драгоценность, украшение…) | — |
-| 13 | I: ввод | Вспомните по карточке: драгоценность, украшение (с артиклем) → la joya | — |
-| 14 | T: dialogue | Театр прохожих | — |
-| 15 | C: выбор | ¿Por qué se fija Lucía en el hombre? → Por los calcetines con sandalias. | `terraza_moda` |
-| 16 | C: выбор | ¿Qué le gusta a Lucía de él? → El reloj. | `terraza_moda` |
-| 17 | C: выбор | ¿Qué descubre después? → Que es un amigo suyo. | `terraza_moda` |
-| 18 | I: ввод | С оранжевым ничего не сочетается. Nada ___ con el naranja. → combina | — |
-| 19 | I: ввод | Эта книга — сокровище. Este libro es una ___. → joya | — |
-| 20 | B: сборка | No sigo la moda. | — |
-| 21 | B: сборка | Tu sombrero llama la atención. | — |
-| 22 | B: сборка | Un reloj de pulsera antiguo. | — |
-| 23 | B: сборка | Vende objetos de regalo. | — |
-| 24 | I: ввод | Todos te miran: llamas la ___. → atención | — |
-| 25 | I: ввод | Esos colores no quedan bien juntos: no ___. → combinan | — |
-| 26 | C~: выбор на слух | на слух «Nada combina con el naranja.» → С оранжевым ничего не сочетается. | — |
-| 27 | C~: выбор на слух | на слух «Este libro es una joya.» → Эта книга — сокровище. | — |
+| 13 | I: ввод | драгоценность, украшение → la joya | — |
+| 14 | I: ввод | наручные часы → el reloj de pulsera | — |
+| 15 | I: ввод | сувенир → el objeto de regalo | — |
+| 16 | T: dialogue | Театр прохожих | — |
+| 17 | C: выбор | ¿Por qué se fija Lucía en el hombre? → Por los calcetines con sandalias. | `terraza_moda` |
+| 18 | C: выбор | ¿Qué le gusta a Lucía de él? → El reloj. | `terraza_moda` |
+| 19 | C: выбор | ¿Qué descubre después? → Que es un amigo suyo. | `terraza_moda` |
+| 20 | I: ввод | С оранжевым ничего не сочетается. Nada ___ con el naranja. → combina | — |
+| 21 | I: ввод | Эта книга — сокровище. Este libro es una ___. → joya | — |
+| 22 | B: сборка | No sigo la moda. | — |
+| 23 | B: сборка | Tu sombrero llama la atención. | — |
+| 24 | B: сборка | Un reloj de pulsera antiguo. | — |
+| 25 | B: сборка | Vende objetos de regalo. | — |
+| 26 | I: ввод | Todos te miran: llamas la ___. → atención | — |
+| 27 | I: ввод | Esos colores no quedan bien juntos: no ___. → combinan | — |
+| 28 | C~: выбор на слух | на слух «Nada combina con el naranja.» → С оранжевым ничего не сочетается. | — |
+| 29 | C~: выбор на слух | на слух «Este libro es una joya.» → Эта книга — сокровище. | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M I T(dialogue) C@terraza_moda×3 I×2 B×4 I×2 C~×2`
+Сигнатура: `T(text) W×3 M×2 W×3 M I M I×3 T(dialogue) C@terraza_moda×3 I×2 B×4 I×2 C~×2`
 
 ## Урок `busco_algo/vestido` — «Un vestido de cuarenta años»
 
@@ -657,14 +675,14 @@
 ## Урок `busco_algo/drill` — «¿Lo tienes o lo buscas?»
 
 - **Цель:** выбрать между известным и искомым.
-- **Длина:** 14 шагов, около 7 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 6, сборка 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 4, ввод 9, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | En cuanto pueda, voy a verte. | — |
-| 2 | B: сборка | Espérame aquí hasta que vuelva. | — |
-| 3 | C: выбор | Quizás ___ mañana. (они) → vengan | — |
+| 1 | I: ввод | No te vayas hasta que (hablar, nosotros) ___. → hablemos | — |
+| 2 | I: ввод | Lávate las manos antes de (comer) ___. → comer | — |
+| 3 | I: ввод | Creo que lo saben. → No creo que lo ___. → sepan | — |
 | 4 | C: выбор | Vivo en una calle que ___ mucho ruido. → tiene | — |
 | 5 | C: выбор | Quiero vivir en una calle que no ___ ruido. → tenga | — |
 | 6 | C: выбор | ¿Conoces a alguien que ___ coser? → sepa | — |

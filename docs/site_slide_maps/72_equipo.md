@@ -9,8 +9,8 @@
 ## Урок `equipo/anuncio` — «A dos euros la palabra»
 
 - **Цель:** понять, почему объявление получилось таким коротким.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** calificado/a, vacante, requerir, el botones.
-- **Интерактив:** выбор 8, ввод 4, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** calificado/a, vacante, requerir, el botones.
+- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -29,16 +29,17 @@
 | 13 | T: note + more | Teresa no manda: «Me gustaría que lo acortaras». Habla de hoy, pero usa la forma en -ra. … | — |
 | 14 | C: выбор | «Me gustaría que lo acortaras». ¿Qué quiere Teresa? → Que Nuria use menos palabras. | — |
 | 15 | I: ввод | ¿Cómo se dice «требовать, нуждаться в»? → requerir | — |
-| 16 | C: выбор | Dice que es un trabajador ___, pero no sabe para qué. — Он … → calificado | — |
-| 17 | C: выбор | La silla del director está ___ desde enero. — Кресло директ… → vacante | — |
-| 18 | I: ввод | Для рецепта нужны шесть яиц и сосед, у которого они есть. L… → requiere | — |
-| 19 | I: ввод | Посыльный весил меньше чемодана. El ___ pesaba menos que la… → botones | — |
-| 20 | B: сборка | Me gustaría que me ayudaras. | — |
-| 21 | C~: выбор на слух | на слух «La silla del director está vacante desd…» → Кресло директора пустует с января. | — |
-| 22 | C~: выбор на слух | на слух «El botones pesaba menos que la maleta.» → Посыльный весил меньше чемодана. | — |
-| 23 | F: мастер фраз | Yo sí. | — |
+| 16 | I: ввод | ¿Cómo se dice «посыльный (в отеле)»? (con el o la) → el botones | — |
+| 17 | C: выбор | Dice que es un trabajador ___, pero no sabe para qué. — Он … → calificado | — |
+| 18 | C: выбор | La silla del director está ___ desde enero. — Кресло директ… → vacante | — |
+| 19 | I: ввод | Для рецепта нужны шесть яиц и сосед, у которого они есть. L… → requiere | — |
+| 20 | I: ввод | Посыльный весил меньше чемодана. El ___ pesaba menos que la… → botones | — |
+| 21 | B: сборка | Me gustaría que me ayudaras. | — |
+| 22 | C~: выбор на слух | на слух «La silla del director está vacante desd…» → Кресло директора пустует с января. | — |
+| 23 | C~: выбор на слух | на слух «El botones pesaba menos que la maleta.» → Посыльный весил меньше чемодана. | — |
+| 24 | F: мастер фраз | Yo sí. | — |
 
-Сигнатура: `T(text+table+dialogue) C@anuncio_72×3 W×2 M W×2 M I~ M T(note+more) C I C×2 I×2 B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@anuncio_72×3 W×2 M W×2 M I~ M T(note+more) C I×2 C×2 I×2 B C~×2 F`
 
 ## Урок `equipo/gustaria_que` — «Me gustaría que vinieras»
 
@@ -76,8 +77,8 @@
 ## Урок `equipo/vocab_anuncio` — «¿Es indispensable?»
 
 - **Цель:** понять требования объявления и ответить на них.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** indispensable, deseable, la disponibilidad, fluido/a, acreditar, el cursillo, capacitado/a, trabajar en equipo.
-- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** indispensable, deseable, la disponibilidad, fluido/a, acreditar, el cursillo, capacitado/a, trabajar en equipo.
+- **Интерактив:** выбор 10, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -105,25 +106,27 @@
 | 22 | W | новое слово: trabajar en equipo — работать в команде | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (capacitado/a — способный, подготовленный…) | — |
 | 24 | I: ввод | ¿Cómo se dice «краткосрочные курсы»? (con el o la) → el cursillo | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (acreditar — подтверждать (документом)…) | — |
-| 26 | I: ввод | У меня есть бумага, что я умею плавать. Tengo un papel que … → acredita | — |
-| 27 | C: выбор | No me siento ___ para opinar antes del café. — До кофе я не… → capacitado | — |
-| 28 | C: выбор |  → capacitado/a | — |
-| 29 | C: выбор | Sabe ___, si el equipo le hace caso. — Он умеет работать в … → trabajar en equipo | — |
-| 30 | I: ввод | Sin esto no te dan el puesto: es ___. → indispensable | — |
-| 31 | I: ввод | Sería bueno tenerlo, pero no hace falta: es ___. → deseable | — |
-| 32 | I: ввод | Habla inglés sin pensar y sin parar: tiene un inglés ___. → fluido | — |
-| 33 | I: ввод | Fui dos semanas a clase para aprender a cocinar: hice un __… → cursillo | — |
-| 34 | C~: выбор на слух | на слух «Su francés es fluido hasta que habla co…» → Его французский безупречен, пока он не … | — |
-| 35 | C~: выбор на слух | на слух «No me siento capacitado para opinar ant…» → До кофе я не в состоянии иметь мнение. | — |
-| 36 | I~: диктант | на слух «Piden disponibilidad total y pagan medi…» → disponibilidad | — |
-| 37 | I~: диктант | на слух «En el cursillo aprendí a hacer un huevo…» → cursillo | — |
-| 38 | B: сборка | Hay que acreditar el título. | — |
-| 39 | B: сборка | Experiencia deseable, paciencia obligatoria. | — |
-| 40 | O: письмо по признакам | Escribe dos o tres frases: qué sabes hacer, cómo puedes dem…; образец: Sé cocinar para diez personas, y mis ve… | — |
-| 41 | F: мастер фраз | El mío. Fluido. | — |
+| 25 | I: ввод | ¿Cómo se dice «подтверждать (документом)»? → acreditar | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (acreditar — подтверждать (документом)…) | — |
+| 27 | I: ввод | У меня есть бумага, что я умею плавать. Tengo un papel que … → acredita | — |
+| 28 | C: выбор | No me siento ___ para opinar antes del café. — До кофе я не… → capacitado | — |
+| 29 | C: выбор |  → capacitado/a | — |
+| 30 | I: ввод | ¿Cómo se dice «работать в команде»? → trabajar en equipo | — |
+| 31 | C: выбор | Sabe ___, si el equipo le hace caso. — Он умеет работать в … → trabajar en equipo | — |
+| 32 | I: ввод | Sin esto no te dan el puesto: es ___. → indispensable | — |
+| 33 | I: ввод | Sería bueno tenerlo, pero no hace falta: es ___. → deseable | — |
+| 34 | I: ввод | Habla inglés sin pensar y sin parar: tiene un inglés ___. → fluido | — |
+| 35 | I: ввод | Fui dos semanas a clase para aprender a cocinar: hice un __… → cursillo | — |
+| 36 | C~: выбор на слух | на слух «Su francés es fluido hasta que habla co…» → Его французский безупречен, пока он не … | — |
+| 37 | C~: выбор на слух | на слух «No me siento capacitado para opinar ant…» → До кофе я не в состоянии иметь мнение. | — |
+| 38 | I~: диктант | на слух «Piden disponibilidad total y pagan medi…» → disponibilidad | — |
+| 39 | I~: диктант | на слух «En el cursillo aprendí a hacer un huevo…» → cursillo | — |
+| 40 | B: сборка | Hay que acreditar el título. | — |
+| 41 | B: сборка | Experiencia deseable, paciencia obligatoria. | — |
+| 42 | O: письмо по признакам | Escribe dos o tres frases: qué sabes hacer, cómo puedes dem…; образец: Sé cocinar para diez personas, y mis ve… | — |
+| 43 | F: мастер фраз | El mío. Fluido. | — |
 
-Сигнатура: `T(text+table+dialogue) C@telefono_72×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I M I C V C I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@telefono_72×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I×2 M I C V I C I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `equipo/escucha_anuncio` — «На слух · Требования»
 
@@ -183,8 +186,8 @@
 ## Урок `equipo/vocab_candidato` — «Los que esperan»
 
 - **Цель:** описать кандидата: сильные стороны и опыт.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** enérgico/a, atrevido/a, ansioso/a, la determinación, la trayectoria, aportar, sobresalir, andino/a.
-- **Интерактив:** выбор 13, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** enérgico/a, atrevido/a, ansioso/a, la determinación, la trayectoria, aportar, sobresalir, andino/a.
+- **Интерактив:** выбор 13, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -216,23 +219,24 @@
 | 26 | I: ввод | Что вы можете привнести? — Стул. ¿Qué puede ___ usted? —Una… → aportar | — |
 | 27 | C: выбор | En su ___ hay doce empresas y ninguna fiesta de despedida. … → trayectoria | — |
 | 28 | C: выбор |  → andino/a | — |
-| 29 | C: выбор | Siempre ___ en clase: medía dos metros. — В классе он всегд… → sobresalía | — |
-| 30 | I: ввод | Hace mil cosas a la vez y nunca se sienta: es una mujer muy… → enérgica | — |
-| 31 | I: ввод | Ha trabajado treinta años en los mejores hoteles: tiene una… → trayectoria | — |
-| 32 | I: ввод | No dudó ni un segundo, sabía lo que quería: habló con ___. → determinación | — |
-| 33 | I: ввод | Quito, La Paz y Medellín son ciudades ___. → andinas | — |
-| 34 | C~: выбор на слух | на слух «Esperaba la carta tan ansiosa que abrió…» → Она так ждала письма, что вскрыла сосед… | — |
-| 35 | C~: выбор на слух | на слух «Siempre sobresalía en clase: medía dos …» → В классе он всегда выделялся: рост два … | — |
-| 36 | I~: диктант | на слух «Es tan enérgico que cansa mirarlo.» → enérgico | — |
-| 37 | I~: диктант | на слух «Echa de menos la música andina y el caf…» → andina | — |
-| 38 | B: сборка | Cada uno aporta algo. | — |
-| 39 | B: сборка | Con determinación y sin mapa, llegó a otro pueblo. | — |
-| 40 | O: письмо по признакам | Presenta en dos o tres frases a un candidato raro: cómo es,…; образец: Es muy tranquilo: se durmió en la sala … | — |
-| 41 | C~: выбор на слух | на слух «ansioso, ansiosa» → нетерпеливый, тревожный | — |
-| 42 | C~: выбор на слух | на слух «andino, andina» → andino/a | — |
-| 43 | F: мастер фраз | Para ella, es llano. | — |
+| 29 | I: ввод | ¿Cómo se dice «выделяться»? → sobresalir | — |
+| 30 | C: выбор | Siempre ___ en clase: medía dos metros. — В классе он всегд… → sobresalía | — |
+| 31 | I: ввод | Hace mil cosas a la vez y nunca se sienta: es una mujer muy… → enérgica | — |
+| 32 | I: ввод | Ha trabajado treinta años en los mejores hoteles: tiene una… → trayectoria | — |
+| 33 | I: ввод | No dudó ni un segundo, sabía lo que quería: habló con ___. → determinación | — |
+| 34 | I: ввод | Quito, La Paz y Medellín son ciudades ___. → andinas | — |
+| 35 | C~: выбор на слух | на слух «Esperaba la carta tan ansiosa que abrió…» → Она так ждала письма, что вскрыла сосед… | — |
+| 36 | C~: выбор на слух | на слух «Siempre sobresalía en clase: medía dos …» → В классе он всегда выделялся: рост два … | — |
+| 37 | I~: диктант | на слух «Es tan enérgico que cansa mirarlo.» → enérgico | — |
+| 38 | I~: диктант | на слух «Echa de menos la música andina y el caf…» → andina | — |
+| 39 | B: сборка | Cada uno aporta algo. | — |
+| 40 | B: сборка | Con determinación y sin mapa, llegó a otro pueblo. | — |
+| 41 | O: письмо по признакам | Presenta en dos o tres frases a un candidato raro: cómo es,…; образец: Es muy tranquilo: se durmió en la sala … | — |
+| 42 | C~: выбор на слух | на слух «ansioso, ansiosa» → нетерпеливый, тревожный | — |
+| 43 | C~: выбор на слух | на слух «andino, andina» → andino/a | — |
+| 44 | F: мастер фраз | Para ella, es llano. | — |
 
-Сигнатура: `T(text+table+dialogue) C@espera_72×3 W×2 M W×2 M V M I×2 C×2 W×2 M I~ W×2 M I M I C V C I×4 C~×2 I~×2 B×2 O V~×2 F`
+Сигнатура: `T(text+table+dialogue) C@espera_72×3 W×2 M W×2 M V M I×2 C×2 W×2 M I~ W×2 M I M I C V I C I×4 C~×2 I~×2 B×2 O V~×2 F`
 
 ## Урок `equipo/repaso_uno` — «Вспоминаем · вид · пучок»
 
@@ -285,8 +289,8 @@
 ## Урок `equipo/vocab_entrevista` — «El sistema Bermúdez»
 
 - **Цель:** вести собеседование и видеть, когда вам говорят неправду.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el entrevistador, la entrevistadora, el entrevistado, la entrevistada, la expectativa, ir al grano, causar impresión, el portafolios, llevar una barba de dos días, consigo.
-- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 44 шага, около 21 минут. **Новая лексика:** el entrevistador, la entrevistadora, el entrevistado, la entrevistada, la expectativa, ir al grano, causar impresión, el portafolios, llevar una barba de dos días, consigo.
+- **Интерактив:** выбор 9, ввод 15, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -301,39 +305,41 @@
 | 9 | W | новое слово: ir al grano — переходить к делу | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la expectativa — ожидание (чего-либо)…) | — |
 | 11 | B: сборка | el entrevistado, la entrevistada | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el entrevistador, la ent… — проводящий собеседование……) | — |
-| 13 | I: ввод | Интервьюер нервничал сильнее, чем я. El ___ estaba más nerv… → entrevistador | — |
-| 14 | I: ввод | Он приехал без всяких ожиданий, а уехал в восторге. Vino si… → expectativas | — |
-| 15 | C: выбор | El ___ preguntó por las vacaciones antes de sentarse. — Кан… → entrevistado | — |
-| 16 | C: выбор | Tardó media hora en ___. — Ему понадобилось полчаса, чтобы … → ir al grano | — |
-| 17 | W | новое слово: causar impresión — произвести впечатление | — |
-| 18 | W | новое слово: el portafolios — папка для документов, портфолио | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (causar impresión — произвести впечатление…) | — |
-| 20 | I~: диктант | на слух «la expectativa» → la expectativa | — |
-| 21 | W | новое слово: llevar una barba de dos días — ходить с двухдневной щетиной | — |
-| 22 | W | новое слово: consigo — с собой, с самим собой | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (llevar una barba de dos … — ходить с двухдневной щет……) | — |
-| 24 | I: ввод | ¿Cómo se dice «папка для документов, портфолио»? (con el o … → el portafolios | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (causar impresión — произвести впечатление…) | — |
-| 26 | I: ввод | В папке был только бутерброд. En el ___ solo había un bocad… → portafolios | — |
-| 27 | I: ввод | Он разговаривает сам с собой и сам с собой соглашается. Hab… → consigo | — |
-| 28 | I: ввод | ¿Cómo se dice «ходить с двухдневной щетиной»? → llevar una barba de dos días | — |
-| 29 | C: выбор | Se cayó al entrar y, aun así, ___. — Он упал на пороге и вс… → causó buena impresión | — |
-| 30 | C: выбор | Se presentó en la boda y ___. — Он явился на свадьбу с двух… → llevaba una barba de dos días | — |
-| 31 | I: ввод | Hace las preguntas y mira el reloj: es la ___. → entrevistadora | — |
-| 32 | I: ввод | Lleva dentro los papeles y, a veces, un bocadillo: es el __… → portafolios | — |
-| 33 | I: ввод | Mi abuelo nunca sale sin sus fotos: las lleva siempre ___. → consigo | — |
-| 34 | I: ввод | Esperaba mucho de la película, y no cumplió mis ___. → expectativas | — |
-| 35 | C~: выбор на слух | на слух «Vino sin expectativas y se fue encantad…» → Он приехал без всяких ожиданий, а уехал… | — |
-| 36 | C~: выбор на слух | на слух «Habla consigo mismo y se da la razón.» → Он разговаривает сам с собой и сам с со… | — |
-| 37 | I~: диктант | на слух «Tardó media hora en ir al grano.» → ir al grano | — |
-| 38 | I~: диктант | на слух «En el portafolios solo había un bocadil…» → portafolios | — |
-| 39 | B: сборка | El entrevistador estaba más nervioso que yo. | — |
-| 40 | B: сборка | Quería causar buena impresión. | — |
-| 41 | O: письмо по признакам | Inventa una pregunta como la de Teresa para descubrir a alg…; образец: —¿Ha leído usted la última novela de Em… | — |
-| 42 | F: мастер фраз | Luego te obedece. | — |
+| 12 | I: ввод | ¿Cómo se dice «проводящий собеседование, интервьюер»? (con … → el entrevistador, la entrevistadora | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el entrevistador, la ent… — проводящий собеседование……) | — |
+| 14 | I: ввод | Интервьюер нервничал сильнее, чем я. El ___ estaba más nerv… → entrevistador | — |
+| 15 | I: ввод | Он приехал без всяких ожиданий, а уехал в восторге. Vino si… → expectativas | — |
+| 16 | C: выбор | El ___ preguntó por las vacaciones antes de sentarse. — Кан… → entrevistado | — |
+| 17 | C: выбор | Tardó media hora en ___. — Ему понадобилось полчаса, чтобы … → ir al grano | — |
+| 18 | W | новое слово: causar impresión — произвести впечатление | — |
+| 19 | W | новое слово: el portafolios — папка для документов, портфолио | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (causar impresión — произвести впечатление…) | — |
+| 21 | I~: диктант | на слух «la expectativa» → la expectativa | — |
+| 22 | W | новое слово: llevar una barba de dos días — ходить с двухдневной щетиной | — |
+| 23 | W | новое слово: consigo — с собой, с самим собой | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (llevar una barba de dos … — ходить с двухдневной щет……) | — |
+| 25 | I: ввод | ¿Cómo se dice «папка для документов, портфолио»? (con el o … → el portafolios | — |
+| 26 | I: ввод | ¿Cómo se dice «произвести впечатление»? → causar impresión | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (causar impresión — произвести впечатление…) | — |
+| 28 | I: ввод | В папке был только бутерброд. En el ___ solo había un bocad… → portafolios | — |
+| 29 | I: ввод | Он разговаривает сам с собой и сам с собой соглашается. Hab… → consigo | — |
+| 30 | I: ввод | ¿Cómo se dice «ходить с двухдневной щетиной»? → llevar una barba de dos días | — |
+| 31 | C: выбор | Se cayó al entrar y, aun así, ___. — Он упал на пороге и вс… → causó buena impresión | — |
+| 32 | C: выбор | Se presentó en la boda y ___. — Он явился на свадьбу с двух… → llevaba una barba de dos días | — |
+| 33 | I: ввод | Hace las preguntas y mira el reloj: es la ___. → entrevistadora | — |
+| 34 | I: ввод | Lleva dentro los papeles y, a veces, un bocadillo: es el __… → portafolios | — |
+| 35 | I: ввод | Mi abuelo nunca sale sin sus fotos: las lleva siempre ___. → consigo | — |
+| 36 | I: ввод | Esperaba mucho de la película, y no cumplió mis ___. → expectativas | — |
+| 37 | C~: выбор на слух | на слух «Vino sin expectativas y se fue encantad…» → Он приехал без всяких ожиданий, а уехал… | — |
+| 38 | C~: выбор на слух | на слух «Habla consigo mismo y se da la razón.» → Он разговаривает сам с собой и сам с со… | — |
+| 39 | I~: диктант | на слух «Tardó media hora en ir al grano.» → ir al grano | — |
+| 40 | I~: диктант | на слух «En el portafolios solo había un bocadil…» → portafolios | — |
+| 41 | B: сборка | El entrevistador estaba más nervioso que yo. | — |
+| 42 | B: сборка | Quería causar buena impresión. | — |
+| 43 | O: письмо по признакам | Inventa una pregunta como la de Teresa para descubrir a alg…; образец: —¿Ha leído usted la última novela de Em… | — |
+| 44 | F: мастер фраз | Luego te obedece. | — |
 
-Сигнатура: `T(text+table+dialogue) C@victor_72×3 W×2 M W×2 M B M I×2 C×2 W×2 M I~ W×2 M I M I×3 C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@victor_72×3 W×2 M W×2 M B I M I×2 C×2 W×2 M I~ W×2 M I×2 M I×3 C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `equipo/formas_se` — «Hablase, tuviese, fuese»
 
@@ -370,8 +376,8 @@
 ## Урок `equipo/vocab_puesto` — «Coser, descoser y esperar»
 
 - **Цель:** обсудить обязанности на новом месте.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** desempeñar, asignar, sustituir (a), facilitar, enumerar, esencial, complementario/a, la convivencia.
-- **Интерактив:** выбор 12, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** desempeñar, asignar, sustituir (a), facilitar, enumerar, esencial, complementario/a, la convivencia.
+- **Интерактив:** выбор 12, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -386,40 +392,42 @@
 | 9 | W | новое слово: facilitar — предоставить; облегчить | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (sustituir (a) — замещать, заменять…) | — |
 | 11 | I: ввод | ¿Cómo se dice «назначать, распределять»? → asignar | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (desempeñar — исполнять (обязанности),……) | — |
-| 13 | I: ввод | Какую должность вы занимали в отеле? ¿Qué puesto ___ usted … → desempeñaba | — |
-| 14 | I: ввод | Нам досталась самая холодная комната. Nos ___ la habitación… → asignaron | — |
-| 15 | C: выбор | Una máquina ___ al camarero, y nadie le dejó propina. — Офи… → sustituyó | — |
-| 16 | C: выбор | Este mapa no ___ las cosas: es de otra ciudad. — Эта карта … → facilita | — |
-| 17 | W | новое слово: enumerar — перечислять | — |
-| 18 | W | новое слово: esencial — главный, основной | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (enumerar — перечислять…) | — |
-| 20 | C: выбор |  → sustituir (a) | — |
-| 21 | W | новое слово: complementario/a — дополнительный, взаимодополняющий | — |
-| 22 | W | новое слово: la convivencia — совместная жизнь | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (complementario/a — дополнительный, взаимодо……) | — |
-| 24 | I~: диктант | на слух «esencial» → esencial | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (enumerar — перечислять…) | — |
-| 26 | I: ввод | Она говорит, он слушает: они дополняют друг друга. Ella hab… → complementarios | — |
-| 27 | I: ввод | Прожив вместе месяц, они не делятся даже солью. Después de … → convivencia | — |
-| 28 | C: выбор |  → complementario/a | — |
-| 29 | C: выбор | Mi madre ___ todos mis errores y pidió el postre. — Мама пе… → enumeró | — |
-| 30 | C: выбор | En la maleta solo metió lo ___: seis pares de zapatos. — В … → esencial | — |
-| 31 | I: ввод | Mi compañera está enferma, y yo la (presente) ___ esta sema… → sustituyo | — |
-| 32 | I: ввод | Vivimos cuatro en un piso pequeño, y la ___ es difícil. → convivencia | — |
-| 33 | I: ввод | Diga uno por uno los países que conoce: ¿puede ___ los? → enumerar | — |
-| 34 | I: ввод | Lo más importante, sin lo que nada funciona, es lo ___. → esencial | — |
-| 35 | C~: выбор на слух | на слух «Nos asignaron la habitación más fría.» → Нам досталась самая холодная комната. | — |
-| 36 | C~: выбор на слух | на слух «Mi madre enumeró todos mis errores y pi…» → Мама перечислила все мои ошибки и заказ… | — |
-| 37 | I~: диктант | на слух «Una máquina sustituyó al camarero, y na…» → sustituyó | — |
-| 38 | I~: диктант | на слух «En la maleta solo metió lo esencial: se…» → esencial | — |
-| 39 | B: сборка | ¿Me puede facilitar su teléfono? | — |
-| 40 | B: сборка | Ella habla y él escucha: son complementarios. | — |
-| 41 | O: письмо по признакам | ¿Qué puesto desempeñas o te gustaría desempeñar? Enumera lo…; образец: Desempeño el puesto de traductora en mi… | — |
-| 42 | C~: выбор на слух | на слух «complementario, complementaria» → дополнительный, взаимодополняющий | — |
-| 43 | F: мастер фраз | Ya he empezado. | — |
+| 12 | I: ввод | ¿Cómo se dice «исполнять (обязанности), занимать (должность… → desempeñar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (desempeñar — исполнять (обязанности),……) | — |
+| 14 | I: ввод | Какую должность вы занимали в отеле? ¿Qué puesto ___ usted … → desempeñaba | — |
+| 15 | I: ввод | Нам досталась самая холодная комната. Nos ___ la habitación… → asignaron | — |
+| 16 | C: выбор | Una máquina ___ al camarero, y nadie le dejó propina. — Офи… → sustituyó | — |
+| 17 | C: выбор | Este mapa no ___ las cosas: es de otra ciudad. — Эта карта … → facilita | — |
+| 18 | W | новое слово: enumerar — перечислять | — |
+| 19 | W | новое слово: esencial — главный, основной | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (enumerar — перечислять…) | — |
+| 21 | C: выбор |  → sustituir (a) | — |
+| 22 | I: ввод | ¿Cómo se dice «предоставить; облегчить»? → facilitar | — |
+| 23 | W | новое слово: complementario/a — дополнительный, взаимодополняющий | — |
+| 24 | W | новое слово: la convivencia — совместная жизнь | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (complementario/a — дополнительный, взаимодо……) | — |
+| 26 | I~: диктант | на слух «esencial» → esencial | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (enumerar — перечислять…) | — |
+| 28 | I: ввод | Она говорит, он слушает: они дополняют друг друга. Ella hab… → complementarios | — |
+| 29 | I: ввод | Прожив вместе месяц, они не делятся даже солью. Después de … → convivencia | — |
+| 30 | C: выбор |  → complementario/a | — |
+| 31 | C: выбор | Mi madre ___ todos mis errores y pidió el postre. — Мама пе… → enumeró | — |
+| 32 | C: выбор | En la maleta solo metió lo ___: seis pares de zapatos. — В … → esencial | — |
+| 33 | I: ввод | Mi compañera está enferma, y yo la (presente) ___ esta sema… → sustituyo | — |
+| 34 | I: ввод | Vivimos cuatro en un piso pequeño, y la ___ es difícil. → convivencia | — |
+| 35 | I: ввод | Diga uno por uno los países que conoce: ¿puede ___ los? → enumerar | — |
+| 36 | I: ввод | Lo más importante, sin lo que nada funciona, es lo ___. → esencial | — |
+| 37 | C~: выбор на слух | на слух «Nos asignaron la habitación más fría.» → Нам досталась самая холодная комната. | — |
+| 38 | C~: выбор на слух | на слух «Mi madre enumeró todos mis errores y pi…» → Мама перечислила все мои ошибки и заказ… | — |
+| 39 | I~: диктант | на слух «Una máquina sustituyó al camarero, y na…» → sustituyó | — |
+| 40 | I~: диктант | на слух «En la maleta solo metió lo esencial: se…» → esencial | — |
+| 41 | B: сборка | ¿Me puede facilitar su teléfono? | — |
+| 42 | B: сборка | Ella habla y él escucha: son complementarios. | — |
+| 43 | O: письмо по признакам | ¿Qué puesto desempeñas o te gustaría desempeñar? Enumera lo…; образец: Desempeño el puesto de traductora en mi… | — |
+| 44 | C~: выбор на слух | на слух «complementario, complementaria» → дополнительный, взаимодополняющий | — |
+| 45 | F: мастер фраз | Ya he empezado. | — |
 
-Сигнатура: `T(text+table+dialogue) C@daryna_72×3 W×2 M W×2 M I M I×2 C×2 W×2 M V W×2 M I~ M I×2 V C×2 I×4 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+table+dialogue) C@daryna_72×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M V I W×2 M I~ M I×2 V C×2 I×4 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `equipo/repaso_dos` — «Вспоминаем · дыра · буфет»
 
@@ -447,8 +455,8 @@
 ## Урок `equipo/de_pasada` — «La carretera termina aquí»
 
 - **Цель:** заметить, что ответ звучит странно, и спросить ещё раз.
-- **Длина:** 30 шагов, около 15 минут. **Новая лексика:** nada menos que, sin más, de pasada, no tener inconveniente, procurar, de la mano de.
-- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 3, письмо 3; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 32 шага, около 16 минут. **Новая лексика:** nada menos que, sin más, de pasada, no tener inconveniente, procurar, de la mano de.
+- **Интерактив:** выбор 8, ввод 7, сборка 1, пары 3, письмо 3; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -466,24 +474,26 @@
 | 12 | W | новое слово: de la mano de — с помощью, под руководством | — |
 | 13 | M: пары | Relaciona de memoria: 3 пар (no tener inconveniente — не иметь ничего против…) | — |
 | 14 | I~: диктант | на слух «sin más» → sin más | — |
-| 15 | M: пары | Relaciona las parejas: 6 пар (nada menos que — ни много ни мало, целых…) | — |
-| 16 | I: ввод | Он молча закрыл дверь, и на этом собрание закончилось. Cerr… → sin más | — |
-| 17 | I: ввод | Она мимоходом сообщила мне, что вышла замуж. Me contó ___ q… → de pasada | — |
-| 18 | I: ввод | Aprendió a cocinar ___ su abuela.Он научился готовить у баб… → de la mano de | — |
-| 19 | I: ввод | Я старался не смеяться, но это было невозможно. ___ no reír… → Procuré | — |
-| 20 | C: выбор | Llegó ___ a las cinco de la mañana. — Он пришёл аж в пять у… → nada menos que | — |
-| 21 | C: выбор | Si usted ___, abro la ventana. — Если вы не против, я откро… → no tiene inconveniente | — |
-| 22 | C~: выбор на слух | на слух «Me contó de pasada que se había casado.» → Она мимоходом сообщила мне, что вышла з… | — |
-| 23 | C~: выбор на слух | на слух «Entró en la empresa de la mano de un am…» → Он попал в фирму с помощью друга. | — |
-| 24 | T: table + more | Contestar a una pregunta difícil | — |
-| 25 | H: ход разговора (письмо) | Nuria: Siéntese, por favor. ¿Por qué le gustaría trabaja… → ответить от себя; образец: Porque necesito un cambio. En la ciudad… | — |
-| 26 | H: ход разговора (письмо) | Nuria: ¿Y qué no sabe hacer? Me interesa más. → ответить от себя; образец: No sé esquiar y me cuesta madrugar. Per… | — |
-| 27 | H: ход разговора (сборка) | Nuria: El sueldo no es alto. ¿Es un problema? → собрать: No, pero me gustaría que lo habláramos … | — |
-| 28 | H: ход разговора (письмо) | Nuria: Me parece justo. ¿Tiene usted alguna pregunta? → ответить от себя; образец: ¿Cuántas horas se trabaja al día? ¿Y dó… | — |
-| 29 | HL: лента разговора | весь разговор «Ahora te toca a ti»; Nuria: Buenas preguntas. La segunda no me la había hecho… | — |
-| 30 | F: мастер фраз | Entonces he llegado. | — |
+| 15 | I: ввод | ¿Cómo se dice «ни много ни мало, целых»? → nada menos que | — |
+| 16 | M: пары | Relaciona las parejas: 6 пар (nada menos que — ни много ни мало, целых…) | — |
+| 17 | I: ввод | Он молча закрыл дверь, и на этом собрание закончилось. Cerr… → sin más | — |
+| 18 | I: ввод | Она мимоходом сообщила мне, что вышла замуж. Me contó ___ q… → de pasada | — |
+| 19 | I: ввод | Aprendió a cocinar ___ su abuela.Он научился готовить у баб… → de la mano de | — |
+| 20 | I: ввод | ¿Cómo se dice «стараться, стремиться»? → procurar | — |
+| 21 | I: ввод | Я старался не смеяться, но это было невозможно. ___ no reír… → Procuré | — |
+| 22 | C: выбор | Llegó ___ a las cinco de la mañana. — Он пришёл аж в пять у… → nada menos que | — |
+| 23 | C: выбор | Si usted ___, abro la ventana. — Если вы не против, я откро… → no tiene inconveniente | — |
+| 24 | C~: выбор на слух | на слух «Me contó de pasada que se había casado.» → Она мимоходом сообщила мне, что вышла з… | — |
+| 25 | C~: выбор на слух | на слух «Entró en la empresa de la mano de un am…» → Он попал в фирму с помощью друга. | — |
+| 26 | T: table + more | Contestar a una pregunta difícil | — |
+| 27 | H: ход разговора (письмо) | Nuria: Siéntese, por favor. ¿Por qué le gustaría trabaja… → ответить от себя; образец: Porque necesito un cambio. En la ciudad… | — |
+| 28 | H: ход разговора (письмо) | Nuria: ¿Y qué no sabe hacer? Me interesa más. → ответить от себя; образец: No sé esquiar y me cuesta madrugar. Per… | — |
+| 29 | H: ход разговора (сборка) | Nuria: El sueldo no es alto. ¿Es un problema? → собрать: No, pero me gustaría que lo habláramos … | — |
+| 30 | H: ход разговора (письмо) | Nuria: Me parece justo. ¿Tiene usted alguna pregunta? → ответить от себя; образец: ¿Cuántas horas se trabaja al día? ¿Y dó… | — |
+| 31 | HL: лента разговора | весь разговор «Ahora te toca a ti»; Nuria: Buenas preguntas. La segunda no me la había hecho… | — |
+| 32 | F: мастер фраз | Entonces he llegado. | — |
 
-Сигнатура: `T(text+table+dialogue) C@valeria_72×4 W×3 M W×3 M I~ M I×4 C×2 C~×2 T(table+more) HO×2 HB HO HL F`
+Сигнатура: `T(text+table+dialogue) C@valeria_72×4 W×3 M W×3 M I~ I M I×5 C×2 C~×2 T(table+more) HO×2 HB HO HL F`
 
 ## Урок `equipo/suave` — «La escalera de la cortesía»
 

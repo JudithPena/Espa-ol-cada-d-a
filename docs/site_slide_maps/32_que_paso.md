@@ -9,8 +9,8 @@
 ## Урок `que_paso/la_cartera` — «¿Qué te pasó?»
 
 - **Цель:** понять на слух рассказ о происшествии.
-- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** la cartera, robar, la policía, de repente, entonces, al final, por suerte, el susto.
-- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 32 шага, около 15 минут. **Новая лексика:** la cartera, robar, la policía, de repente, entonces, al final, por suerte, el susto.
+- **Интерактив:** выбор 8, ввод 7, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,34 +24,36 @@
 | 8 | W | новое слово: de repente — вдруг | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (la policía — полиция…) | — |
 | 10 | I: ввод | No encuentro ___.Не могу найти кошелёк. → la cartera | — |
-| 11 | C: выбор | Когда Диего увидел, что кошелька нет? → Cuando salió del metro. | `cartera` |
-| 12 | C: выбор | Что он сделал? → Fue a la policía. | `cartera` |
-| 13 | W | новое слово: entonces — тогда, и тут | — |
-| 14 | W | новое слово: al final — в конце концов, в итоге | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (entonces — тогда, и тут…) | — |
-| 16 | I: ввод | ___, vi a Pablo.Вдруг я увидел Пабло. → de repente | — |
-| 17 | W | новое слово: por suerte — к счастью | — |
-| 18 | W | новое слово: el susto — испуг | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (por suerte — к счастью…) | — |
-| 20 | I~: диктант | на слух «entonces» → entonces | — |
-| 21 | I: ввод | Вспомните по карточке: испуг (с артиклем) → el susto | — |
-| 22 | C: выбор | Кто нашёл кошелёк? → Una señora. | `cartera` |
-| 23 | C: выбор | Что Диего потерял в итоге? → Nada. | `cartera` |
-| 24 | C: выбор | Какой фразой Диего подводит итог истории? → Al final, solo fue un susto. | `cartera` |
-| 25 | T: text + examples | Диего рассказывает историю двумя временами: что было вокруг — в imperfecto (estaba en el … | — |
-| 26 | S: группы | Обстановка или событие?: обстановка / событие | `cartera` |
-| 27 | I~: диктант | на слух «De repente vi que no tenía la cartera.» → De repente vi que no tenía la cartera | — |
-| 28 | C: выбор | Отреагируйте и спросите, что было. → ¡Qué susto! ¿Y qué hiciste? | — |
-| 29 | B: сборка | Entonces fui a la policía. | — |
-| 30 | B: сборка | Por suerte, una señora encontró la cartera. | — |
+| 11 | I: ввод | украсть → robar | — |
+| 12 | C: выбор | Когда Диего увидел, что кошелька нет? → Cuando salió del metro. | `cartera` |
+| 13 | C: выбор | Что он сделал? → Fue a la policía. | `cartera` |
+| 14 | W | новое слово: entonces — тогда, и тут | — |
+| 15 | W | новое слово: al final — в конце концов, в итоге | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (entonces — тогда, и тут…) | — |
+| 17 | I: ввод | ___, vi a Pablo.Вдруг я увидел Пабло. → de repente | — |
+| 18 | I: ввод | полиция → la policía | — |
+| 19 | W | новое слово: por suerte — к счастью | — |
+| 20 | W | новое слово: el susto — испуг | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (por suerte — к счастью…) | — |
+| 22 | I~: диктант | на слух «entonces» → entonces | — |
+| 23 | I: ввод | испуг → el susto | — |
+| 24 | C: выбор | Кто нашёл кошелёк? → Una señora. | `cartera` |
+| 25 | C: выбор | Что Диего потерял в итоге? → Nada. | `cartera` |
+| 26 | C: выбор | Какой фразой Диего подводит итог истории? → Al final, solo fue un susto. | `cartera` |
+| 27 | T: text + examples | Диего рассказывает историю двумя временами: что было вокруг — в imperfecto (estaba en el … | — |
+| 28 | S: группы | Обстановка или событие?: обстановка / событие | `cartera` |
+| 29 | I~: диктант | на слух «De repente vi que no tenía la cartera.» → De repente vi que no tenía la cartera | — |
+| 30 | C: выбор | Отреагируйте и спросите, что было. → ¡Qué susto! ¿Y qué hiciste? | — |
+| 31 | B: сборка | Entonces fui a la policía. | — |
+| 32 | B: сборка | Por suerte, una señora encontró la cartera. | — |
 
-Сигнатура: `T(text+dialogue) C@cartera×2 W×2 M W×2 M I C@cartera×2 W×2 M I W×2 M I~ I C@cartera×3 T(text+examples) S I~ C B×2`
+Сигнатура: `T(text+dialogue) C@cartera×2 W×2 M W×2 M I×2 C@cartera×2 W×2 M I×2 W×2 M I~ I C@cartera×3 T(text+examples) S I~ C B×2`
 
 ## Урок `que_paso/fondo` — «Llovía y perdí el autobús»
 
 - **Цель:** рассказать о случае в прошлом двумя временами.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** la lluvia, el paraguas, mojado/a.
-- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la lluvia, el paraguas, mojado/a.
+- **Интерактив:** выбор 7, ввод 7, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -67,24 +69,25 @@
 | 10 | I: ввод | Cuando (yo, salir) ___ de casa, llovía mucho. → salí | — |
 | 11 | I: ввод | Cuando salí de casa, ya (llover) ___ mucho. → llovía | — |
 | 12 | I: ввод | Con ___ hay mucho tráfico.В дождь на дорогах много машин. → la lluvia | — |
-| 13 | I: ввод | No (yo, tener) ___ paraguas y llegué muy mojado. → tenía | — |
-| 14 | I: ввод | (Ser) ___ las nueve cuando llegó el jefe. → Eran | — |
-| 15 | C~: выбор на слух | на слух «Cuando llegué a la estación, el tren ya…» → Когда я пришёл на вокзал, поезда уже не… | — |
-| 16 | B: сборка | Cuando salí de casa, ya llovía mucho. | — |
-| 17 | B: сборка | No tenía paraguas y llegué muy mojado. | — |
-| 18 | I: ввод | Шёл дождь, и я опоздал на автобус. → Llovía y perdí el autobús | — |
-| 19 | O: письмо по признакам | Вспомните день, когда что-то пошло не так. Какая была погод…; образец: Era lunes y llovía mucho. No tenía para… | — |
-| 20 | Q: тест | Cuando llegué a la fiesta, ya ___ mucha gente. → había | — |
-| 21 | Q: тест | Что значит «el paraguas»? → зонт | — |
-| 22 | Q: тест | Con tanta ___ no puedo salir: no tengo paraguas. → lluvia | — |
+| 13 | I: ввод | зонт → el paraguas | — |
+| 14 | I: ввод | No (yo, tener) ___ paraguas y llegué muy mojado. → tenía | — |
+| 15 | I: ввод | (Ser) ___ las nueve cuando llegó el jefe. → Eran | — |
+| 16 | C~: выбор на слух | на слух «Cuando llegué a la estación, el tren ya…» → Когда я пришёл на вокзал, поезда уже не… | — |
+| 17 | B: сборка | Cuando salí de casa, ya llovía mucho. | — |
+| 18 | B: сборка | No tenía paraguas y llegué muy mojado. | — |
+| 19 | I: ввод | Шёл дождь, и я опоздал на автобус. → Llovía y perdí el autobús | — |
+| 20 | O: письмо по признакам | Вспомните день, когда что-то пошло не так. Какая была погод…; образец: Era lunes y llovía mucho. No tenía para… | — |
+| 21 | Q: тест | Cuando llegué a la fiesta, ya ___ mucha gente. → había | — |
+| 22 | Q: тест | Что значит «el paraguas»? → зонт | — |
+| 23 | Q: тест | Con tanta ___ no puedo salir: no tengo paraguas. → lluvia | — |
 
-Сигнатура: `T(text+compare) C×3 W×3 M T(note) I×5 C~ B×2 I O Q×3`
+Сигнатура: `T(text+compare) C×3 W×3 M T(note) I×6 C~ B×2 I O Q×3`
 
 ## Урок `que_paso/estaba` — «Estaba cocinando cuando sonó el teléfono»
 
 - **Цель:** сказать, что вы делали, когда что-то случилось.
-- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** sonar, el timbre, mientras, caerse, contestar, las escaleras.
-- **Интерактив:** выбор 5, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** sonar, el timbre, mientras, caerse, contestar, las escaleras.
+- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -99,23 +102,25 @@
 | 9 | W | новое слово: las escaleras — лестница | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (caerse — упасть…) | — |
 | 11 | I~: диктант | на слух «el timbre» → el timbre | — |
-| 12 | T: table + note | Действие в процессе и событие | — |
-| 13 | I: ввод | Yo (cocinar) ___ cuando sonó el teléfono. → estaba cocinando | — |
-| 14 | I: ввод | Ana (dormir) ___ cuando llegaron sus padres. → estaba durmiendo | — |
-| 15 | I: ввод | Me caí en ___.Я упал на лестнице. → las escaleras | — |
-| 16 | I: ввод | Nosotros (ver) ___ una película cuando sonó el timbre. → estábamos viendo | — |
-| 17 | I: ввод | ¿Qué (tú, hacer) ___ ayer a las ocho? → estabas haciendo | — |
-| 18 | C: выбор | Estaba en la ducha cuando ___ el timbre. → sonó | — |
-| 19 | C: выбор | Me caí mientras ___ por las escaleras. → subía | — |
-| 20 | C~: выбор на слух | на слух «Mientras yo trabajaba, mi hermano dormí…» → Пока я работал, брат спал. | — |
-| 21 | B: сборка | Me estaba duchando cuando sonó el teléfono. | — |
-| 22 | B: сборка | No contesté porque estaba conduciendo. | — |
-| 23 | I: ввод | Я читал, когда позвонил Пабло. → Estaba leyendo cuando llamó Pablo | — |
-| 24 | O: письмо по признакам | ¿Qué estabas haciendo ayer a las ocho de la tarde? ¿Pasó al…; образец: Ayer a las ocho estaba cocinando. Mient… | — |
-| 25 | Q: тест | ¿Qué hacías cuando te llamé? — ___ en el supermercado. → Estaba | — |
-| 26 | Q: тест | Mientras mi madre ___, yo ponía la mesa. → cocinaba | — |
+| 12 | I: ввод | звонить, звенеть (о телефоне, звонке) → sonar | — |
+| 13 | T: table + note | Действие в процессе и событие | — |
+| 14 | I: ввод | Yo (cocinar) ___ cuando sonó el teléfono. → estaba cocinando | — |
+| 15 | I: ввод | Ana (dormir) ___ cuando llegaron sus padres. → estaba durmiendo | — |
+| 16 | I: ввод | Me caí en ___.Я упал на лестнице. → las escaleras | — |
+| 17 | I: ввод | упасть → caerse | — |
+| 18 | I: ввод | Nosotros (ver) ___ una película cuando sonó el timbre. → estábamos viendo | — |
+| 19 | I: ввод | ¿Qué (tú, hacer) ___ ayer a las ocho? → estabas haciendo | — |
+| 20 | C: выбор | Estaba en la ducha cuando ___ el timbre. → sonó | — |
+| 21 | C: выбор | Me caí mientras ___ por las escaleras. → subía | — |
+| 22 | C~: выбор на слух | на слух «Mientras yo trabajaba, mi hermano dormí…» → Пока я работал, брат спал. | — |
+| 23 | B: сборка | Me estaba duchando cuando sonó el teléfono. | — |
+| 24 | B: сборка | No contesté porque estaba conduciendo. | — |
+| 25 | I: ввод | Я читал, когда позвонил Пабло. → Estaba leyendo cuando llamó Pablo | — |
+| 26 | O: письмо по признакам | ¿Qué estabas haciendo ayer a las ocho de la tarde? ¿Pasó al…; образец: Ayer a las ocho estaba cocinando. Mient… | — |
+| 27 | Q: тест | ¿Qué hacías cuando te llamé? — ___ en el supermercado. → Estaba | — |
+| 28 | Q: тест | Mientras mi madre ___, yo ponía la mesa. → cocinaba | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I~ T(table+note) I×5 C×2 C~ B×2 I O Q×2`
+Сигнатура: `T(text) W×3 M×2 W×3 M I~ I T(table+note) I×6 C×2 C~ B×2 I O Q×2`
 
 ## Урок `que_paso/uso_hoy_y_ayer_vocab_acciones_hogar` — «Оставляем квартиру в порядке»
 
@@ -160,8 +165,8 @@
 ## Урок `que_paso/historia` — «Un día… De repente… Al final…»
 
 - **Цель:** связно рассказать историю и отреагировать на чужую.
-- **Длина:** 24 шага, около 14 минут. **Новая лексика:** un día, contar, ¡qué mala suerte!, menos mal.
-- **Интерактив:** выбор 9, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 26 шагов, около 15 минут. **Новая лексика:** un día, contar, ¡qué mala suerte!, menos mal.
+- **Интерактив:** выбор 9, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -173,30 +178,32 @@
 | 6 | W | новое слово: menos mal — хорошо ещё, что…; слава богу | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (¡qué mala suerte! — как не повезло!…) | — |
 | 8 | I~: диктант | на слух «contar» → contar | — |
-| 9 | C: выбор | Esperamos el autobús una hora. ___ llegó, pero era otro. → Por fin | — |
-| 10 | C: выбор | Estaba leyendo en el parque y, ___, empezó a llover. → de repente | — |
-| 11 | C: выбор | No tenía las llaves. ___ llamé a mi vecina. → Entonces | — |
-| 12 | I: ввод | ¿Perdiste el tren? ___Ты опоздал на поезд? Как не повезло! → ¡qué mala suerte! | — |
-| 13 | C: выбор | Perdí el tren y llegué tarde al trabajo… ___, fue un día mu… → Al final | — |
-| 14 | T: note | Слушая историю, испанцы не молчат. Испуг — ¡Qué susto! Неудача — ¡Qué mala suerte! Хорошо… | — |
-| 15 | C: выбор | Посочувствуйте неудаче. → ¡Qué mala suerte! | — |
-| 16 | C: выбор | Порадуйтесь, что всё обошлось. → ¡Menos mal! | — |
-| 17 | C~: выбор на слух | на слух «Por fin llegó el autobús, pero era otro.» → Наконец пришёл автобус, но не тот. | — |
-| 18 | I: ввод | Вдруг зазвонил телефон. → De repente sonó el teléfono | — |
-| 19 | I: ввод | Наконец я нашёл ключи. → Por fin encontré las llaves | — |
-| 20 | B: сборка | Un día, mientras paseaba por el parque, encontré una cartera. | — |
-| 21 | B: сборка | Entonces la llevé a la policía. | — |
-| 22 | O: письмо по признакам | Расскажите короткую историю, настоящую или придуманную, в т…; образец: Un día estaba en el parque con mi perro… | — |
-| 23 | Q: тест | Esperé el autobús media hora y ___ llegó. → por fin | — |
-| 24 | Q: тест | — Me caí, pero no me pasó nada. — ¡___! → Menos mal | — |
+| 9 | I: ввод | однажды → un día | — |
+| 10 | C: выбор | Esperamos el autobús una hora. ___ llegó, pero era otro. → Por fin | — |
+| 11 | C: выбор | Estaba leyendo en el parque y, ___, empezó a llover. → de repente | — |
+| 12 | C: выбор | No tenía las llaves. ___ llamé a mi vecina. → Entonces | — |
+| 13 | I: ввод | ¿Perdiste el tren? ___Ты опоздал на поезд? Как не повезло! → ¡qué mala suerte! | — |
+| 14 | I: ввод | хорошо ещё, что…; слава богу → menos mal | — |
+| 15 | C: выбор | Perdí el tren y llegué tarde al trabajo… ___, fue un día mu… → Al final | — |
+| 16 | T: note | Слушая историю, испанцы не молчат. Испуг — ¡Qué susto! Неудача — ¡Qué mala suerte! Хорошо… | — |
+| 17 | C: выбор | Посочувствуйте неудаче. → ¡Qué mala suerte! | — |
+| 18 | C: выбор | Порадуйтесь, что всё обошлось. → ¡Menos mal! | — |
+| 19 | C~: выбор на слух | на слух «Por fin llegó el autobús, pero era otro.» → Наконец пришёл автобус, но не тот. | — |
+| 20 | I: ввод | Вдруг зазвонил телефон. → De repente sonó el teléfono | — |
+| 21 | I: ввод | Наконец я нашёл ключи. → Por fin encontré las llaves | — |
+| 22 | B: сборка | Un día, mientras paseaba por el parque, encontré una cartera. | — |
+| 23 | B: сборка | Entonces la llevé a la policía. | — |
+| 24 | O: письмо по признакам | Расскажите короткую историю, настоящую или придуманную, в т…; образец: Un día estaba en el parque con mi perro… | — |
+| 25 | Q: тест | Esperé el autobús media hora y ___ llegó. → por fin | — |
+| 26 | Q: тест | — Me caí, pero no me pasó nada. — ¡___! → Menos mal | — |
 
-Сигнатура: `T(text+table) W×2 M W×2 M I~ C×3 I C T(note) C×2 C~ I×2 B×2 O Q×2`
+Сигнатура: `T(text+table) W×2 M W×2 M I~ I C×3 I×2 C T(note) C×2 C~ I×2 B×2 O Q×2`
 
 ## Урок `que_paso/lectura` — «Un día de mala suerte»
 
 - **Цель:** понять рассказ о неудачном дне и ответить автору.
-- **Длина:** 20 шагов, около 11 минут. **Новая лексика:** el despertador, dormirse, importante, horrible, entrar.
-- **Интерактив:** выбор 5, ввод 4, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 22 шага, около 12 минут. **Новая лексика:** el despertador, dormirse, importante, horrible, entrar.
+- **Интерактив:** выбор 5, ввод 6, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -208,20 +215,22 @@
 | 6 | W | новое слово: entrar — входить, войти | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (horrible — ужасный…) | — |
 | 8 | I: ввод | Tenía un examen ___.У меня был важный экзамен. → importante | — |
-| 9 | M: пары | Соедините пары: 5 пар (el despertador — будильник…) | — |
-| 10 | I: ввод | Вспомните по карточке: входить, войти → entrar | — |
-| 11 | T: text + reading | Том, студент из Англии, пишет в блоге о своём неудачном понедельнике. | — |
-| 12 | C: выбор | ¿Por qué se durmió Tom? → Porque el despertador no sonó. | `mala_suerte` |
-| 13 | C: выбор | ¿Qué pasó mientras corría a la parada? → Se cayó en la calle. | `mala_suerte` |
-| 14 | C: выбор | ¿Qué vio cuando entró en la clase? → Que no había nadie. | `mala_suerte` |
-| 15 | C: выбор | ¿Cuándo fue el examen al final? → El jueves. | `mala_suerte` |
-| 16 | S: группы | Обстановка или событие?: обстановка / событие | `mala_suerte` |
-| 17 | I: ввод | ¿Qué hora era cuando Tom se despertó? → Eran las ocho y media | `mala_suerte` |
-| 18 | I: ввод | Как в тексте сказано «Тут пришёл однокурсник»? → Entonces llegó un compañero | `mala_suerte` |
-| 19 | C~: выбор на слух | на слух «El despertador no sonó y me dormí.» → Будильник не зазвонил, и я проспал. | — |
-| 20 | O: письмо по признакам | Напишите Тому комментарий: отреагируйте на его историю и ко…; образец: ¡Qué mala suerte, Tom! A mí también me … | — |
+| 9 | I: ввод | будильник → el despertador | — |
+| 10 | M: пары | Соедините пары: 5 пар (el despertador — будильник…) | — |
+| 11 | I: ввод | входить, войти → entrar | — |
+| 12 | I: ввод | проспать; заснуть → dormirse | — |
+| 13 | T: text + reading | Том, студент из Англии, пишет в блоге о своём неудачном понедельнике. | — |
+| 14 | C: выбор | ¿Por qué se durmió Tom? → Porque el despertador no sonó. | `mala_suerte` |
+| 15 | C: выбор | ¿Qué pasó mientras corría a la parada? → Se cayó en la calle. | `mala_suerte` |
+| 16 | C: выбор | ¿Qué vio cuando entró en la clase? → Que no había nadie. | `mala_suerte` |
+| 17 | C: выбор | ¿Cuándo fue el examen al final? → El jueves. | `mala_suerte` |
+| 18 | S: группы | Обстановка или событие?: обстановка / событие | `mala_suerte` |
+| 19 | I: ввод | ¿Qué hora era cuando Tom se despertó? → Eran las ocho y media | `mala_suerte` |
+| 20 | I: ввод | Как в тексте сказано «Тут пришёл однокурсник»? → Entonces llegó un compañero | `mala_suerte` |
+| 21 | C~: выбор на слух | на слух «El despertador no sonó y me dormí.» → Будильник не зазвонил, и я проспал. | — |
+| 22 | O: письмо по признакам | Напишите Тому комментарий: отреагируйте на его историю и ко…; образец: ¡Qué mala suerte, Tom! A mí también me … | — |
 
-Сигнатура: `W×3 M W×2 M I M I T(text+reading) C@mala_suerte×4 S I@mala_suerte×2 C~ O`
+Сигнатура: `W×3 M W×2 M I×2 M I×2 T(text+reading) C@mala_suerte×4 S I@mala_suerte×2 C~ O`
 
 ## Урок `que_paso/uso_de_viaje_vocab_carretera` — «Путь к морю»
 
@@ -261,13 +270,13 @@
 ## Урок `que_paso/mision` — «Рассказ о происшествии»
 
 - **Цель:** понять чужую историю, объяснить опоздание и рассказать о случае из жизни.
-- **Длина:** 15 шагов, около 13 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 4, письмо 2; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 15 шагов, около 12 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 7, ввод 3, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Эта дорога опаснее, чем раньше. → Esta carretera es más peligrosa que ant… | — |
-| 2 | C~: выбор на слух | на слух «En mi pueblo no hay tantos coches como …» → В моей деревне не так много машин, как … | — |
+| 1 | C: выбор | El metro es muy rápido; el autobús es ___ rápido que el met… → menos | — |
+| 2 | C: выбор | Esta chaqueta de piel es ___ suave como la otra. → tan | — |
 | 3 | T: dialogue | Сообщение от Пабло | — |
 | 4 | C: выбор | ¿Dónde estaba Pablo? → En la playa. | `audio_pablo` |
 | 5 | C: выбор | ¿Qué estaban haciendo? → Jugaban al fútbol. | `audio_pablo` |
@@ -287,8 +296,8 @@
 ## Урок `que_paso/vocab_emergencias` — «Происшествия и экстренная помощь»
 
 - **Цель:** выучить 8 слов про аварии, полицию, пожарных и просьбу о помощи.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el accidente, la comisaría, el bombero, la motocicleta, quemar, matar, ¡Socorro!, gracias a Dios.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el accidente, la comisaría, el bombero, la motocicleta, quemar, matar, ¡Socorro!, gracias a Dios.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -299,26 +308,28 @@
 | 5 | W | новое слово: el bombero — пожарный | — |
 | 6 | W | новое слово: la motocicleta — мотоцикл | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el bombero — пожарный…) | — |
-| 8 | I: ввод | Вспомните по карточке: несчастный случай, авария (с артикле… → el accidente | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el accidente — несчастный случай, авария…) | — |
-| 10 | W | новое слово: quemar — сжигать, обжигать | — |
-| 11 | W | новое слово: matar — убивать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (quemar — сжигать, обжигать…) | — |
-| 13 | I~: диктант | на слух «la motocicleta» → la motocicleta | — |
-| 14 | W | новое слово: ¡Socorro! — На помощь! | — |
-| 15 | W | новое слово: gracias a Dios — слава Богу | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (¡Socorro! — На помощь!…) | — |
-| 17 | I: ввод | Вспомните по карточке: сжигать, обжигать → quemar | — |
-| 18 | M: пары | Соедините пары: 6 пар (el accidente — авария, несчастный случай…) | — |
-| 19 | C~: выбор на слух | на слух «Alguien dijo «¡Socorro!» y llamamos a l…» → Кто-то крикнул «На помощь!», и мы вызва… | — |
-| 20 | C~: выбор на слух | на слух «Gracias a Dios encontramos la cartera e…» → Слава Богу, мы нашли кошелёк в полицейс… | — |
-| 21 | I: ввод | ___ nadie tuvo problemas en el accidente.Слава Богу, в авар… → gracias a Dios | — |
-| 22 | C: выбор | Cuando me robaron el móvil, fui en seguida a la ___. → comisaría | — |
-| 23 | I: ввод | На помощь! → ¡Socorro! | — |
-| 24 | I: ввод | слава Богу → gracias a Dios | — |
-| 25 | I: ввод | Вчера была авария. → Ayer hubo un accidente | — |
+| 8 | I: ввод | несчастный случай, авария → el accidente | — |
+| 9 | I: ввод | полицейский участок → la comisaría | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el accidente — несчастный случай, авария…) | — |
+| 11 | W | новое слово: quemar — сжигать, обжигать | — |
+| 12 | W | новое слово: matar — убивать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (quemar — сжигать, обжигать…) | — |
+| 14 | I~: диктант | на слух «la motocicleta» → la motocicleta | — |
+| 15 | I: ввод | пожарный → el bombero | — |
+| 16 | W | новое слово: ¡Socorro! — На помощь! | — |
+| 17 | W | новое слово: gracias a Dios — слава Богу | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (¡Socorro! — На помощь!…) | — |
+| 19 | I: ввод | сжигать, обжигать → quemar | — |
+| 20 | M: пары | Соедините пары: 6 пар (el accidente — авария, несчастный случай…) | — |
+| 21 | C~: выбор на слух | на слух «Alguien dijo «¡Socorro!» y llamamos a l…» → Кто-то крикнул «На помощь!», и мы вызва… | — |
+| 22 | C~: выбор на слух | на слух «Gracias a Dios encontramos la cartera e…» → Слава Богу, мы нашли кошелёк в полицейс… | — |
+| 23 | I: ввод | ___ nadie tuvo problemas en el accidente.Слава Богу, в авар… → gracias a Dios | — |
+| 24 | C: выбор | Cuando me robaron el móvil, fui en seguida a la ___. → comisaría | — |
+| 25 | I: ввод | На помощь! → ¡Socorro! | — |
+| 26 | I: ввод | слава Богу → gracias a Dios | — |
+| 27 | I: ввод | Вчера была авария. → Ayer hubo un accidente | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 I C I×3`
 
 ## Урок `que_paso/escucha_vocab_emergencias` — «На слух · Рассказываем, что случилось»
 
@@ -377,8 +388,8 @@
 ## Урок `que_paso/vocab_reacciones_pasado` — «Спешка, эмоции и реакции»
 
 - **Цель:** выучить 8 слов и выражений про спешку, ошибки и реакции в рассказе.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** gritar, llorar, esconder, equivocarse, la prisa, tener prisa, de prisa, hacerse tarde.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** gritar, llorar, esconder, equivocarse, la prisa, tener prisa, de prisa, hacerse tarde.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -390,25 +401,27 @@
 | 6 | W | новое слово: equivocarse — ошибаться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (esconder — прятать…) | — |
 | 8 | I~: диктант | на слух «gritar» → gritar | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (gritar — кричать…) | — |
-| 10 | W | новое слово: la prisa — спешка | — |
-| 11 | W | новое слово: tener prisa — спешить | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la prisa — спешка…) | — |
-| 13 | I: ввод | Вспомните по карточке: ошибаться → equivocarse | — |
-| 14 | W | новое слово: de prisa — быстро, в спешке | — |
-| 15 | W | новое слово: hacerse tarde — становиться поздно, вечереть | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (de prisa — быстро, в спешке…) | — |
-| 17 | I: ввод | Вспомните по карточке: спешка (с артиклем) → la prisa | — |
-| 18 | M: пары | Соедините пары: 6 пар (gritar — кричать…) | — |
-| 19 | C~: выбор на слух | на слух «Salí de prisa porque tenía una clase im…» → Я вышел в спешке, потому что у меня был… | — |
-| 20 | C~: выбор на слух | на слух «Estábamos hablando en el bar y de repen…» → Мы разговаривали в баре, и вдруг стало … | — |
-| 21 | I~: диктант | на слух «hacerse tarde» → hacerse tarde | — |
-| 22 | C: выбор | Perdón, ___ de tren y llegué a otra estación. → me equivoqué | — |
-| 23 | I: ввод | Он вышел в спешке. → Salió de prisa | — |
-| 24 | I: ввод | становиться поздно (инфинитив) → hacerse tarde | — |
-| 25 | I: ввод | Я очень спешил. → Tenía mucha prisa | — |
+| 9 | I: ввод | плакать → llorar | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (gritar — кричать…) | — |
+| 11 | W | новое слово: la prisa — спешка | — |
+| 12 | W | новое слово: tener prisa — спешить | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la prisa — спешка…) | — |
+| 14 | I: ввод | ошибаться → equivocarse | — |
+| 15 | I: ввод | прятать → esconder | — |
+| 16 | W | новое слово: de prisa — быстро, в спешке | — |
+| 17 | W | новое слово: hacerse tarde — становиться поздно, вечереть | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (de prisa — быстро, в спешке…) | — |
+| 19 | I: ввод | спешка → la prisa | — |
+| 20 | M: пары | Соедините пары: 6 пар (gritar — кричать…) | — |
+| 21 | C~: выбор на слух | на слух «Salí de prisa porque tenía una clase im…» → Я вышел в спешке, потому что у меня был… | — |
+| 22 | C~: выбор на слух | на слух «Estábamos hablando en el bar y de repen…» → Мы разговаривали в баре, и вдруг стало … | — |
+| 23 | I~: диктант | на слух «hacerse tarde» → hacerse tarde | — |
+| 24 | C: выбор | Perdón, ___ de tren y llegué a otra estación. → me equivoqué | — |
+| 25 | I: ввод | Он вышел в спешке. → Salió de prisa | — |
+| 26 | I: ввод | становиться поздно (инфинитив) → hacerse tarde | — |
+| 27 | I: ввод | Я очень спешил. → Tenía mucha prisa | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `que_paso/repaso_como_era_3` — «Вспоминаем · хуже · борода»
 
@@ -432,8 +445,8 @@
 ## Урок `que_paso/vocab_expresiones_relato` — «Атмосфера и сочувствие в рассказе»
 
 - **Цель:** выучить 8 слов и фраз для описания звуков, запахов, сочувствия и деталей истории.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** ¡Qué lástima!, ¡Pobrecita!, mirarse, mirarse en el espejo, el silencio, el sonido, el olor, el secreto.
-- **Интерактив:** выбор 3, ввод 6, сборка 1, пары 6; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** ¡Qué lástima!, ¡Pobrecita!, mirarse, mirarse en el espejo, el silencio, el sonido, el olor, el secreto.
+- **Интерактив:** выбор 3, ввод 8, сборка 1, пары 6; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -444,26 +457,28 @@
 | 5 | W | новое слово: mirarse — переглянуться, посмотреть друг на друга | — |
 | 6 | W | новое слово: mirarse en el espejo — смотреть в зеркало | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (mirarse — переглянуться, посмотрет……) | — |
-| 8 | I: ввод | Вспомните по карточке: Какая досада! Как жаль! → ¡Qué lástima! | — |
+| 8 | I: ввод | Какая досада! Как жаль! → ¡Qué lástima! | — |
 | 9 | M: пары | Проверьте первую группу слов: 4 пар (¡Qué lástima! — Какая досада! Как жаль!…) | — |
 | 10 | W | новое слово: el silencio — тишина | — |
 | 11 | W | новое слово: el sonido — звук | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el silencio — тишина…) | — |
 | 13 | B: сборка | mirarse en el espejo | — |
-| 14 | W | новое слово: el olor — запах | — |
-| 15 | W | новое слово: el secreto — секрет, тайна | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el olor — запах…) | — |
-| 17 | I: ввод | Вспомните по карточке: тишина (с артиклем) → el silencio | — |
-| 18 | M: пары | Соедините пары: 6 пар (¡Qué lástima! — Как жаль!…) | — |
-| 19 | C~: выбор на слух | на слух «Había un olor muy bueno en la panadería.» → В булочной стоял очень приятный запах. | — |
-| 20 | C~: выбор на слух | на слух «No puedo decir nada: es un secreto.» → Я ничего не могу сказать: это секрет. | — |
-| 21 | I: ввод | Вспомните по карточке: секрет, тайна (с артиклем) → el secreto | — |
-| 22 | C: выбор | — Ayer se rompió mi bici nueva. — ¡___! → Qué lástima | — |
-| 23 | I: ввод | запах → el olor | — |
-| 24 | I: ввод | секрет, тайна → el secreto | — |
-| 25 | I: ввод | Как жаль! → ¡Qué lástima! | — |
+| 14 | I: ввод | переглянуться, посмотреть друг на друга → mirarse | — |
+| 15 | W | новое слово: el olor — запах | — |
+| 16 | W | новое слово: el secreto — секрет, тайна | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el olor — запах…) | — |
+| 18 | I: ввод | тишина → el silencio | — |
+| 19 | I: ввод | звук → el sonido | — |
+| 20 | M: пары | Соедините пары: 6 пар (¡Qué lástima! — Как жаль!…) | — |
+| 21 | C~: выбор на слух | на слух «Había un olor muy bueno en la panadería.» → В булочной стоял очень приятный запах. | — |
+| 22 | C~: выбор на слух | на слух «No puedo decir nada: es un secreto.» → Я ничего не могу сказать: это секрет. | — |
+| 23 | I: ввод | секрет, тайна → el secreto | — |
+| 24 | C: выбор | — Ayer se rompió mi bici nueva. — ¡___! → Qué lástima | — |
+| 25 | I: ввод | запах → el olor | — |
+| 26 | I: ввод | секрет, тайна → el secreto | — |
+| 27 | I: ввод | Как жаль! → ¡Qué lástima! | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M B W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M B I W×2 M I×2 M C~×2 I C I×3`
 
 ## Урок `que_paso/escucha_vocab_reacciones_pasado` — «На слух · Опоздание на поезд»
 

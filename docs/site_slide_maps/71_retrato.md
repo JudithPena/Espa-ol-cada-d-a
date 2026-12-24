@@ -9,8 +9,8 @@
 ## Урок `retrato/retrato` — «La ceja izquierda»
 
 - **Цель:** понять, кого каждый видит на портрете.
-- **Длина:** 23 шага, около 11 минут. **Новая лексика:** la mirada, el rasgo, reparar en, tener un aire a.
-- **Интерактив:** выбор 8, ввод 4, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la mirada, el rasgo, reparar en, tener un aire a.
+- **Интерактив:** выбор 8, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,20 +25,22 @@
 | 9 | W | новое слово: tener un aire a — чем-то походить на | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (reparar en — обращать внимание на, за……) | — |
 | 11 | I: ввод | ¿Cómo se dice «черта (лица, характера)»? (con el o la) → el rasgo | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la mirada — взгляд…) | — |
-| 13 | T: note + more | Por la noche, Pilar dice una sola frase: «Me pidieron que no lo dijera». Con un pasado, l… | — |
-| 14 | C: выбор | «Me pidieron que no lo dijera». ¿Qué significa? → Sabe algo, pero no puede decirlo. | — |
-| 15 | I~: диктант | на слух «reparar en» → reparar en | — |
-| 16 | C: выбор | Me echó una ___ y no hizo falta decir más. — Он бросил на м… → mirada | — |
-| 17 | C: выбор | Ese actor ___ mi vecino. — Этот актёр чем-то похож на моего… → tiene un aire a | — |
-| 18 | I: ввод | Терпение — не лучшая его черта. La paciencia no es su mejor… → rasgo | — |
-| 19 | I: ввод | Никто не обратил внимания на женщину в глубине зала. Nadie … → reparó en | — |
-| 20 | B: сборка | Me pidieron que no dijera su nombre. | — |
-| 21 | C~: выбор на слух | на слух «Me echó una mirada y no hizo falta deci…» → Он бросил на меня взгляд, и слов больше… | — |
-| 22 | C~: выбор на слух | на слух «Ese actor tiene un aire a mi vecino.» → Этот актёр чем-то похож на моего соседа. | — |
-| 23 | F: мастер фраз | La mirada te sigue. | — |
+| 12 | I: ввод | ¿Cómo se dice «взгляд»? (con el o la) → la mirada | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la mirada — взгляд…) | — |
+| 14 | T: note + more | Por la noche, Pilar dice una sola frase: «Me pidieron que no lo dijera». Con un pasado, l… | — |
+| 15 | C: выбор | «Me pidieron que no lo dijera». ¿Qué significa? → Sabe algo, pero no puede decirlo. | — |
+| 16 | I~: диктант | на слух «reparar en» → reparar en | — |
+| 17 | I: ввод | ¿Cómo se dice «чем-то походить на»? → tener un aire a | — |
+| 18 | C: выбор | Me echó una ___ y no hizo falta decir más. — Он бросил на м… → mirada | — |
+| 19 | C: выбор | Ese actor ___ mi vecino. — Этот актёр чем-то похож на моего… → tiene un aire a | — |
+| 20 | I: ввод | Терпение — не лучшая его черта. La paciencia no es su mejor… → rasgo | — |
+| 21 | I: ввод | Никто не обратил внимания на женщину в глубине зала. Nadie … → reparó en | — |
+| 22 | B: сборка | Me pidieron que no dijera su nombre. | — |
+| 23 | C~: выбор на слух | на слух «Me echó una mirada y no hizo falta deci…» → Он бросил на меня взгляд, и слов больше… | — |
+| 24 | C~: выбор на слух | на слух «Ese actor tiene un aire a mi vecino.» → Этот актёр чем-то похож на моего соседа. | — |
+| 25 | F: мастер фраз | La mirada te sigue. | — |
 
-Сигнатура: `T(text+table+dialogue) C@retrato_71×3 W×2 M W×2 M I M T(note+more) C I~ C×2 I×2 B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@retrato_71×3 W×2 M W×2 M I×2 M T(note+more) C I~ I C×2 I×2 B C~×2 F`
 
 ## Урок `retrato/ra_formas` — «Hablara, tuviera, dijera»
 
@@ -75,8 +77,8 @@
 ## Урок `retrato/vocab_cara` — «Hay cobertura para la voz»
 
 - **Цель:** описать лицо человеку, который его не видит.
-- **Длина:** 40 шагов, около 20 минут. **Новая лексика:** las cejas espesas, las pestañas largas, los labios gruesos, las facciones regulares, los rasgos marcados, los rasgos menudos, el rostro pecoso, la arruga.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 21 минут. **Новая лексика:** las cejas espesas, las pestañas largas, los labios gruesos, las facciones regulares, los rasgos marcados, los rasgos menudos, el rostro pecoso, la arruga.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -91,37 +93,39 @@
 | 9 | W | новое слово: las facciones regulares — правильные черты лица | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (los labios gruesos — полные губы…) | — |
 | 11 | I: ввод | El niño tiene ___.У мальчика длинные ресницы. → las pestañas largas | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (las cejas espesas — густые брови…) | — |
-| 13 | I: ввод | Он поднял густые брови и ничего не сказал. Levantó sus ___ … → cejas espesas | — |
-| 14 | I: ввод | Его полные губы всегда улыбаются. Sus ___ sonríen siempre. → labios gruesos | — |
-| 15 | C: выбор | Con esas ___ le perdonan todo. — С такими длинными ресницам… → pestañas largas | — |
-| 16 | C: выбор | Sus ___ no se olvidan: se confunden. — Её правильные черты … → facciones regulares | — |
-| 17 | W | новое слово: los rasgos marcados — резкие черты лица | — |
-| 18 | W | новое слово: los rasgos menudos — мелкие черты лица | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (los rasgos marcados — резкие черты лица…) | — |
-| 20 | I: ввод | Tiene ___.У него полные губы. → los labios gruesos | — |
-| 21 | W | новое слово: el rostro pecoso — веснушчатое лицо | — |
-| 22 | W | новое слово: la arruga — морщина; складка | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el rostro pecoso — веснушчатое лицо…) | — |
-| 24 | B: сборка | los rasgos menudos | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (los rasgos marcados — резкие черты лица…) | — |
-| 26 | C: выбор | Con esos ___ parece un actor antiguo. — С такими резкими че… → rasgos marcados | — |
-| 27 | C: выбор | Tiene una ___ en la frente, de tanto pensar. — У него морщи… → arruga | — |
-| 28 | I: ввод | ¿Cómo se dice «веснушчатое лицо»? (con el o la) → el rostro pecoso | — |
-| 29 | I: ввод | Están encima de los ojos, y una sube cuando no te creen: la… → cejas | — |
-| 30 | I: ввод | Protegen los ojos, y algunas personas se las pintan de negr… → pestañas | — |
-| 31 | I: ввод | Salen en la cara con los años: las ___. → arrugas | — |
-| 32 | I: ввод | No es una cara, es una palabra más elegante: el ___. → rostro | — |
-| 33 | C~: выбор на слух | на слух «Levantó sus cejas espesas y no dijo nad…» → Он поднял густые брови и ничего не сказ… | — |
-| 34 | C~: выбор на слух | на слух «Por la ventana asomó un rostro pecoso.» → В окне показалось веснушчатое лицо. | — |
-| 35 | I~: диктант | на слух «Con esos rasgos marcados parece un acto…» → rasgos marcados | — |
-| 36 | I~: диктант | на слух «Sus rasgos menudos contrastan con su vo…» → rasgos menudos | — |
-| 37 | B: сборка | Tiene las cejas espesas. | — |
-| 38 | B: сборка | Es un hombre de facciones regulares. | — |
-| 39 | O: письмо по признакам | Describe en dos o tres frases la cara de alguien de tu fami…; образец: Tiene los rasgos menudos y unas cejas e… | — |
-| 40 | F: мастер фраз | La nariz tiene su propia opinión. | — |
+| 12 | I: ввод | ¿Cómo se dice «густые брови»? (con el o la) → las cejas espesas | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (las cejas espesas — густые брови…) | — |
+| 14 | I: ввод | Он поднял густые брови и ничего не сказал. Levantó sus ___ … → cejas espesas | — |
+| 15 | I: ввод | Его полные губы всегда улыбаются. Sus ___ sonríen siempre. → labios gruesos | — |
+| 16 | C: выбор | Con esas ___ le perdonan todo. — С такими длинными ресницам… → pestañas largas | — |
+| 17 | C: выбор | Sus ___ no se olvidan: se confunden. — Её правильные черты … → facciones regulares | — |
+| 18 | W | новое слово: los rasgos marcados — резкие черты лица | — |
+| 19 | W | новое слово: los rasgos menudos — мелкие черты лица | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (los rasgos marcados — резкие черты лица…) | — |
+| 21 | I: ввод | Tiene ___.У него полные губы. → los labios gruesos | — |
+| 22 | I: ввод | ¿Cómo se dice «правильные черты лица»? (con el o la) → las facciones regulares | — |
+| 23 | W | новое слово: el rostro pecoso — веснушчатое лицо | — |
+| 24 | W | новое слово: la arruga — морщина; складка | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (el rostro pecoso — веснушчатое лицо…) | — |
+| 26 | B: сборка | los rasgos menudos | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (los rasgos marcados — резкие черты лица…) | — |
+| 28 | C: выбор | Con esos ___ parece un actor antiguo. — С такими резкими че… → rasgos marcados | — |
+| 29 | C: выбор | Tiene una ___ en la frente, de tanto pensar. — У него морщи… → arruga | — |
+| 30 | I: ввод | ¿Cómo se dice «веснушчатое лицо»? (con el o la) → el rostro pecoso | — |
+| 31 | I: ввод | Están encima de los ojos, y una sube cuando no te creen: la… → cejas | — |
+| 32 | I: ввод | Protegen los ojos, y algunas personas se las pintan de negr… → pestañas | — |
+| 33 | I: ввод | Salen en la cara con los años: las ___. → arrugas | — |
+| 34 | I: ввод | No es una cara, es una palabra más elegante: el ___. → rostro | — |
+| 35 | C~: выбор на слух | на слух «Levantó sus cejas espesas y no dijo nad…» → Он поднял густые брови и ничего не сказ… | — |
+| 36 | C~: выбор на слух | на слух «Por la ventana asomó un rostro pecoso.» → В окне показалось веснушчатое лицо. | — |
+| 37 | I~: диктант | на слух «Con esos rasgos marcados parece un acto…» → rasgos marcados | — |
+| 38 | I~: диктант | на слух «Sus rasgos menudos contrastan con su vo…» → rasgos menudos | — |
+| 39 | B: сборка | Tiene las cejas espesas. | — |
+| 40 | B: сборка | Es un hombre de facciones regulares. | — |
+| 41 | O: письмо по признакам | Describe en dos o tres frases la cara de alguien de tu fami…; образец: Tiene los rasgos menudos y unas cejas e… | — |
+| 42 | F: мастер фраз | La nariz tiene su propia opinión. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cara_71×3 W×2 M W×2 M I M I×2 C×2 W×2 M I W×2 M B M C×2 I×5 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@cara_71×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I×2 W×2 M B M C×2 I×5 C~×2 I~×2 B×2 O F`
 
 ## Урок `retrato/escucha_cara` — «На слух · Взгляд и брови»
 
@@ -182,8 +186,8 @@
 ## Урок `retrato/vocab_pelo` — «Con pan se limpia todo»
 
 - **Цель:** назвать цвет волос и кожи без ошибки.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el moño, las ondas anchas, rubio ceniza, cobrizo/a, caoba, canoso/a, aceitunado/a, la peca.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el moño, las ondas anchas, rubio ceniza, cobrizo/a, caoba, canoso/a, aceitunado/a, la peca.
+- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -198,38 +202,39 @@
 | 9 | W | новое слово: cobrizo/a — медно-рыжий, медный | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (rubio ceniza — пепельно-русый…) | — |
 | 11 | I: ввод | ¿Cómo se dice «пучок (волос)»? (con el o la) → el moño | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el moño — пучок (волос)…) | — |
-| 13 | I: ввод | Она закрепила пучок карандашом. Se hizo un ___ con un lápiz. → moño | — |
-| 14 | I: ввод | Крупные волны падают ей на плечи. Las ___ le caen hasta los… → ondas anchas | — |
-| 15 | C: выбор | Quiere teñirse de ___. — Она хочет покраситься в пепельный … → rubio ceniza | — |
-| 16 | C: выбор | Al sol, su pelo parece ___. — На солнце её волосы кажутся м… → cobrizo | — |
-| 17 | W | новое слово: caoba — (цвета) красного дерева | — |
-| 18 | W | новое слово: canoso/a — седой, с сединой | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (caoba — (цвета) красного дерева…) | — |
-| 20 | C: выбор |  → cobrizo/a | — |
-| 21 | W | новое слово: aceitunado/a — смуглый, оливковый (о коже) | — |
-| 22 | W | новое слово: la peca — веснушка | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (aceitunado/a — смуглый, оливковый (о ко……) | — |
-| 24 | I~: диктант | на слух «caoba» → caoba | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (caoba — (цвета) красного дерева…) | — |
-| 26 | C: выбор | Un señor ___ nos abrió la puerta. — Дверь нам открыл седой … → canoso | — |
-| 27 | C: выбор | En invierno, su cara ___ parece amarilla. — Зимой её смугло… → aceitunada | — |
-| 28 | I: ввод | ¿Cómo se dice «веснушка»? (con el o la) → la peca | — |
-| 29 | I: ввод | Mi abuelo tiene el pelo casi blanco: está muy ___. → canoso | — |
-| 30 | I: ввод | Se recogió el pelo detrás de la cabeza en un ___. → moño | — |
-| 31 | I: ввод | Son pequeñas, marrones, y salen con el sol: las ___. → pecas | — |
-| 32 | I: ввод | Es el color de una madera roja y oscura: el ___. → caoba | — |
-| 33 | C~: выбор на слух | на слух «Se hizo un moño con un lápiz.» → Она закрепила пучок карандашом. | — |
-| 34 | C~: выбор на слух | на слух «Un señor canoso nos abrió la puerta.» → Дверь нам открыл седой мужчина. | — |
-| 35 | I~: диктант | на слух «Quiere teñirse de rubio ceniza.» → rubio ceniza | — |
-| 36 | I~: диктант | на слух «En invierno, su cara aceitunada parece …» → aceitunada | — |
-| 37 | B: сборка | Tiene una sola peca, justo en la nariz. | — |
-| 38 | B: сборка | Las ondas anchas le caen hasta los hombros. | — |
-| 39 | O: письмо по признакам | Cuenta en dos o tres frases qué pelo tenías antes, qué pelo…; образец: De joven tenía el pelo rubio ceniza y q… | — |
-| 40 | C~: выбор на слух | на слух «aceitunado, aceitunada» → смуглый, оливковый (о коже) | — |
-| 41 | F: мастер фраз | Era ceniza. | — |
+| 12 | I: ввод | ¿Cómo se dice «крупные волны (волос)»? (con el o la) → las ondas anchas | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el moño — пучок (волос)…) | — |
+| 14 | I: ввод | Она закрепила пучок карандашом. Se hizo un ___ con un lápiz. → moño | — |
+| 15 | I: ввод | Крупные волны падают ей на плечи. Las ___ le caen hasta los… → ondas anchas | — |
+| 16 | C: выбор | Quiere teñirse de ___. — Она хочет покраситься в пепельный … → rubio ceniza | — |
+| 17 | C: выбор | Al sol, su pelo parece ___. — На солнце её волосы кажутся м… → cobrizo | — |
+| 18 | W | новое слово: caoba — (цвета) красного дерева | — |
+| 19 | W | новое слово: canoso/a — седой, с сединой | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (caoba — (цвета) красного дерева…) | — |
+| 21 | C: выбор |  → cobrizo/a | — |
+| 22 | W | новое слово: aceitunado/a — смуглый, оливковый (о коже) | — |
+| 23 | W | новое слово: la peca — веснушка | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (aceitunado/a — смуглый, оливковый (о ко……) | — |
+| 25 | I~: диктант | на слух «caoba» → caoba | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (caoba — (цвета) красного дерева…) | — |
+| 27 | C: выбор | Un señor ___ nos abrió la puerta. — Дверь нам открыл седой … → canoso | — |
+| 28 | C: выбор | En invierno, su cara ___ parece amarilla. — Зимой её смугло… → aceitunada | — |
+| 29 | I: ввод | ¿Cómo se dice «веснушка»? (con el o la) → la peca | — |
+| 30 | I: ввод | Mi abuelo tiene el pelo casi blanco: está muy ___. → canoso | — |
+| 31 | I: ввод | Se recogió el pelo detrás de la cabeza en un ___. → moño | — |
+| 32 | I: ввод | Son pequeñas, marrones, y salen con el sol: las ___. → pecas | — |
+| 33 | I: ввод | Es el color de una madera roja y oscura: el ___. → caoba | — |
+| 34 | C~: выбор на слух | на слух «Se hizo un moño con un lápiz.» → Она закрепила пучок карандашом. | — |
+| 35 | C~: выбор на слух | на слух «Un señor canoso nos abrió la puerta.» → Дверь нам открыл седой мужчина. | — |
+| 36 | I~: диктант | на слух «Quiere teñirse de rubio ceniza.» → rubio ceniza | — |
+| 37 | I~: диктант | на слух «En invierno, su cara aceitunada parece …» → aceitunada | — |
+| 38 | B: сборка | Tiene una sola peca, justo en la nariz. | — |
+| 39 | B: сборка | Las ondas anchas le caen hasta los hombros. | — |
+| 40 | O: письмо по признакам | Cuenta en dos o tres frases qué pelo tenías antes, qué pelo…; образец: De joven tenía el pelo rubio ceniza y q… | — |
+| 41 | C~: выбор на слух | на слух «aceitunado, aceitunada» → смуглый, оливковый (о коже) | — |
+| 42 | F: мастер фраз | Era ceniza. | — |
 
-Сигнатура: `T(text+table+dialogue) C@pelo_71×3 W×2 M W×2 M I M I×2 C×2 W×2 M V W×2 M I~ M C×2 I×5 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+table+dialogue) C@pelo_71×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M V W×2 M I~ M C×2 I×5 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `retrato/repaso_uno` — «Вспоминаем · осадки · надо же»
 
@@ -282,12 +287,12 @@
 ## Урок `retrato/vocab_caracter` — «Lo que dicen en el pueblo»
 
 - **Цель:** говорить о характере и не верить всему, что говорят.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** bondadoso/a, arrogante, avaro/a, decente, insignificante, malicioso/a, pretencioso/a, culto/a.
-- **Интерактив:** выбор 12, ввод 9, сборка 2, пары 6, группы 1, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 42 шага, около 18 минут. **Новая лексика:** bondadoso/a, arrogante, avaro/a, decente, insignificante, malicioso/a, pretencioso/a, culto/a.
+- **Интерактив:** выбор 12, ввод 10, сборка 2, пары 6, группы 1, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | T: text + table + dialogue | Nuria baja por fin al pueblo. En la panadería, cada uno le cuenta algo de su tío abuelo. … | — |
+| 1 | T: text + table + dialogue | Nuria baja por fin al pueblo. En el bar, cada uno le cuenta algo de su tío abuelo. Pilar … | — |
 | 2 | C: выбор | ¿Por qué parecía Anselmo antipático? → No oía por un lado. | `caracter_71` |
 | 3 | C: выбор | ¿Qué lleva el nombre del alcalde? → Un bache de la carretera. | `caracter_71` |
 | 4 | C: выбор | ¿Qué piensa Pilar de Anselmo? → Que era mejor de lo que dicen. | `caracter_71` |
@@ -311,25 +316,26 @@
 | 22 | W | новое слово: culto/a — образованный, культурный | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (pretencioso/a — претенциозный, с большим……) | — |
 | 24 | C: выбор |  → malicioso/a | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (insignificante — незначительный…) | — |
-| 26 | C: выбор | A su lado me siento ___. — Рядом с ней я чувствую себя нике… → insignificante | — |
-| 27 | C: выбор | El discurso fue largo y ___. — Речь была длинной и напыщенн… → pretencioso | — |
-| 28 | C: выбор |  → pretencioso/a | — |
-| 29 | I: ввод | Ha leído mucho, sabe de arte y de historia: es muy ___. (él) → culto | — |
-| 30 | I: ввод | Nunca invita, ni a un vaso de agua: es un ___. → avaro | — |
-| 31 | I: ввод | Mira a todos desde arriba y no escucha a nadie: es ___. → arrogante | — |
-| 32 | I: ввод | Ayuda a todos y no lo cuenta: es una persona muy ___. → bondadosa | — |
-| 33 | C~: выбор на слух | на слух «Parece arrogante, pero solo es tímido.» → Он кажется высокомерным, а на самом дел… | — |
-| 34 | C~: выбор на слух | на слух «Un hombre culto no presume de sus libro…» → Образованный человек не хвастается свои… | — |
-| 35 | I~: диктант | на слух «Por fin he encontrado un café decente.» → decente | — |
-| 36 | I~: диктант | на слух «Es un comentario malicioso, pero tiene …» → malicioso | — |
-| 37 | B: сборка | El discurso fue largo y pretencioso. | — |
-| 38 | B: сборка | Es avaro hasta con las palabras. | — |
-| 39 | S: группы | ¿Lo dirías de un amigo?: sí, y le gustará / no, o se enfadará | — |
-| 40 | O: письмо по признакам | Piensa en alguien que tiene mala fama. Escribe dos o tres f…; образец: Todos dicen que mi vecino es arrogante,… | — |
-| 41 | F: мастер фраз | Los inviernos son largos. | — |
+| 25 | I: ввод | ¿Cómo se dice «незначительный»? → insignificante | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (insignificante — незначительный…) | — |
+| 27 | C: выбор | A su lado me siento ___. — Рядом с ней я чувствую себя нике… → insignificante | — |
+| 28 | C: выбор | El discurso fue largo y ___. — Речь была длинной и напыщенн… → pretencioso | — |
+| 29 | C: выбор |  → pretencioso/a | — |
+| 30 | I: ввод | Ha leído mucho, sabe de arte y de historia: es muy ___. (él) → culto | — |
+| 31 | I: ввод | Nunca invita, ni a un vaso de agua: es un ___. → avaro | — |
+| 32 | I: ввод | Mira a todos desde arriba y no escucha a nadie: es ___. → arrogante | — |
+| 33 | I: ввод | Ayuda a todos y no lo cuenta: es una persona muy ___. → bondadosa | — |
+| 34 | C~: выбор на слух | на слух «Parece arrogante, pero solo es tímido.» → Он кажется высокомерным, а на самом дел… | — |
+| 35 | C~: выбор на слух | на слух «Un hombre culto no presume de sus libro…» → Образованный человек не хвастается свои… | — |
+| 36 | I~: диктант | на слух «Por fin he encontrado un café decente.» → decente | — |
+| 37 | I~: диктант | на слух «Es un comentario malicioso, pero tiene …» → malicioso | — |
+| 38 | B: сборка | El discurso fue largo y pretencioso. | — |
+| 39 | B: сборка | Es avaro hasta con las palabras. | — |
+| 40 | S: группы | ¿Lo dirías de un amigo?: sí, y le gustará / no, o se enfadará | — |
+| 41 | O: письмо по признакам | Piensa en alguien que tiene mala fama. Escribe dos o tres f…; образец: Todos dicen que mi vecino es arrogante,… | — |
+| 42 | F: мастер фраз | Los inviernos son largos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@caracter_71×3 W×2 M W×2 M I M I×2 C×2 W×2 M V W×2 M V M C×2 V I×4 C~×2 I~×2 B×2 S O F`
+Сигнатура: `T(text+table+dialogue) C@caracter_71×3 W×2 M W×2 M I M I×2 C×2 W×2 M V W×2 M V I M C×2 V I×4 C~×2 I~×2 B×2 S O F`
 
 ## Урок `retrato/buscaba_alguien` — «Buscaba a alguien que supiera»
 
@@ -367,8 +373,8 @@
 ## Урок `retrato/vocab_edad` — ««El Estrellas» y «Dígame»»
 
 - **Цель:** рассказать о человеке по старой фотографии.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** de cierta edad, de edad muy avanzada, un hombre hecho y derecho, el bastón, el atuendo, el apodo, la pinta, la modestia.
-- **Интерактив:** выбор 10, ввод 10, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 42 шага, около 20 минут. **Новая лексика:** de cierta edad, de edad muy avanzada, un hombre hecho y derecho, el bastón, el atuendo, el apodo, la pinta, la modestia.
+- **Интерактив:** выбор 10, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -392,28 +398,30 @@
 | 18 | W | новое слово: el apodo — прозвище | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (el atuendo — наряд, одеяние…) | — |
 | 20 | I: ввод | Ya es ___.Он уже взрослый мужчина. → un hombre hecho y derecho | — |
-| 21 | W | новое слово: la pinta — вид, внешность | — |
-| 22 | W | новое слово: la modestia — скромность | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la pinta — вид, внешность…) | — |
-| 24 | I: ввод | ¿Cómo se dice «прозвище»? (con el o la) → el apodo | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el atuendo — наряд, одеяние…) | — |
-| 26 | C: выбор | Con ese ___ no te dejan entrar. — В таком наряде тебя не пу… → atuendo | — |
-| 27 | C: выбор | Habla de su ___ durante horas. — О своей скромности он гово… → modestia | — |
-| 28 | I~: диктант | на слух «la pinta» → la pinta | — |
-| 29 | I: ввод | De verdad se llama Andrés, pero su ___ es «el Rápido». → apodo | — |
-| 30 | I: ввод | Le duele la pierna y camina con un ___. → bastón | — |
-| 31 | I: ввод | ¡Esa sopa tiene muy buena ___! ¿Me pones un plato? → pinta | — |
-| 32 | I: ввод | «Soy el mejor, pero no me gusta decirlo». Le falta un poco … → modestia | — |
-| 33 | C~: выбор на слух | на слух «Se dejó el bastón en el bar y volvió co…» → Он забыл трость в баре и бегом вернулся… | — |
-| 34 | C~: выбор на слух | на слух «En el pueblo todos tienen un apodo, y n…» → В деревне у всех есть прозвища, и никто… | — |
-| 35 | I~: диктант | на слух «En el pueblo todos tienen un apodo, y n…» → apodo | — |
-| 36 | I~: диктант | на слух «Habla de su modestia durante horas.» → modestia | — |
-| 37 | B: сборка | Con esa pinta pareces un detective. | — |
-| 38 | B: сборка | Con ese atuendo no te dejan entrar. | — |
-| 39 | O: письмо по признакам | ¿Qué apodo te pondría tu pueblo o tu oficina? Escribe dos o…; образец: En mi oficina me llamarían «Un Momento»… | — |
-| 40 | F: мастер фраз | Hay sitio para dos. | — |
+| 21 | I: ввод | ¿Cómo se dice «трость, палка»? (con el o la) → el bastón | — |
+| 22 | W | новое слово: la pinta — вид, внешность | — |
+| 23 | W | новое слово: la modestia — скромность | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (la pinta — вид, внешность…) | — |
+| 25 | I: ввод | ¿Cómo se dice «прозвище»? (con el o la) → el apodo | — |
+| 26 | I: ввод | ¿Cómo se dice «наряд, одеяние»? (con el o la) → el atuendo | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el atuendo — наряд, одеяние…) | — |
+| 28 | C: выбор | Con ese ___ no te dejan entrar. — В таком наряде тебя не пу… → atuendo | — |
+| 29 | C: выбор | Habla de su ___ durante horas. — О своей скромности он гово… → modestia | — |
+| 30 | I~: диктант | на слух «la pinta» → la pinta | — |
+| 31 | I: ввод | De verdad se llama Andrés, pero su ___ es «el Rápido». → apodo | — |
+| 32 | I: ввод | Le duele la pierna y camina con un ___. → bastón | — |
+| 33 | I: ввод | ¡Esa sopa tiene muy buena ___! ¿Me pones un plato? → pinta | — |
+| 34 | I: ввод | «Soy el mejor, pero no me gusta decirlo». Le falta un poco … → modestia | — |
+| 35 | C~: выбор на слух | на слух «Se dejó el bastón en el bar y volvió co…» → Он забыл трость в баре и бегом вернулся… | — |
+| 36 | C~: выбор на слух | на слух «En el pueblo todos tienen un apodo, y n…» → В деревне у всех есть прозвища, и никто… | — |
+| 37 | I~: диктант | на слух «En el pueblo todos tienen un apodo, y n…» → apodo | — |
+| 38 | I~: диктант | на слух «Habla de su modestia durante horas.» → modestia | — |
+| 39 | B: сборка | Con esa pinta pareces un detective. | — |
+| 40 | B: сборка | Con ese atuendo no te dejan entrar. | — |
+| 41 | O: письмо по признакам | ¿Qué apodo te pondría tu pueblo o tu oficina? Escribe dos o…; образец: En mi oficina me llamarían «Un Momento»… | — |
+| 42 | F: мастер фраз | Hay sitio para dos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@fotos_71×3 W×2 M W×2 M B M I C×3 W×2 M I W×2 M I M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@fotos_71×3 W×2 M W×2 M B M I C×3 W×2 M I×2 W×2 M I×2 M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `retrato/repaso_dos` — «Вспоминаем · мороз · имение»
 
@@ -441,8 +449,8 @@
 ## Урок `retrato/quien_es` — «No se vende»
 
 - **Цель:** отказать настойчивому покупателю и заметить, что собеседник уходит от ответа.
-- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** ingenioso/a, peculiar, distinguirse de / por, tener un exterior agradable, el parentesco, alargado/a.
-- **Интерактив:** выбор 10, ввод 3, сборка 1, пары 3, письмо 3; на слух и с голосом собеседника — 8. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 32 шага, около 15 минут. **Новая лексика:** ingenioso/a, peculiar, distinguirse de / por, tener un exterior agradable, el parentesco, alargado/a.
+- **Интерактив:** выбор 10, ввод 5, сборка 1, пары 3, письмо 3; на слух и с голосом собеседника — 8. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -460,24 +468,26 @@
 | 12 | W | новое слово: alargado/a — вытянутый, продолговатый | — |
 | 13 | M: пары | Relaciona de memoria: 3 пар (tener un exterior agrada… — иметь приятную внешность…) | — |
 | 14 | C: выбор |  → ingenioso/a | — |
-| 15 | M: пары | Relaciona las parejas: 6 пар (ingenioso/a — остроумный, хитроумный…) | — |
-| 16 | I: ввод | Он придумал хитроумный способ не мыть посуду. Inventó un si… → ingenioso | — |
-| 17 | I: ввод | В каком родстве вы с сеньором Вальдесом? ¿Qué ___ tiene ust… → parentesco | — |
-| 18 | I~: диктант | на слух «el parentesco» → el parentesco | — |
-| 19 | C: выбор | Martín tiene una manera ___ de contar: «todas». — У Мартина… → peculiar | — |
-| 20 | C: выбор | Los dos hermanos ___ la voz. — Братьев можно отличить по го… → se distinguen por | — |
-| 21 | C~: выбор на слух | на слух «Inventó un sistema ingenioso para no fr…» → Он придумал хитроумный способ не мыть п… | — |
-| 22 | C~: выбор на слух | на слух «¿Qué parentesco tiene usted con el seño…» → В каком родстве вы с сеньором Вальдесом? | — |
-| 23 | T: table + more | Preguntar con respeto | — |
-| 24 | H: ход разговора (письмо) | Pilar: ¿Otra vez el retrato? Es una señora. ¿Qué más qui… → ответить от себя; образец: ¿Quién era? ¿Y cuándo la pintaron? | — |
-| 25 | H: ход разговора (письмо) | Pilar: Por el hotel pasaba mucha gente. No me acuerdo de… → ответить от себя; образец: Tenía el pelo caoba, siete pecas y la c… | — |
-| 26 | H: ход разговора (сборка) | Pilar: Ya. La ceja. Me pidieron que no dijera nada. → собрать: No quería que rompiera su promesa. | — |
-| 27 | H: ход разговора (письмо) | Pilar: Pues ya lo sabe. Los secretos no son míos. → ответить от себя; образец: Lo entiendo, Pilar. No tiene que contar… | — |
-| 28 | HL: лента разговора | весь разговор «Pilar y la sopa»; Pilar: Así se pregunta. Venga, que hay sopa. | — |
-| 29 | C~: выбор на слух | на слух «alargado, alargada» → вытянутый, продолговатый | — |
-| 30 | F: мастер фраз | Por el marco. | — |
+| 15 | I: ввод | ¿Cómo se dice «своеобразный, особенный»? → peculiar | — |
+| 16 | M: пары | Relaciona las parejas: 6 пар (ingenioso/a — остроумный, хитроумный…) | — |
+| 17 | I: ввод | Он придумал хитроумный способ не мыть посуду. Inventó un si… → ingenioso | — |
+| 18 | I: ввод | В каком родстве вы с сеньором Вальдесом? ¿Qué ___ tiene ust… → parentesco | — |
+| 19 | I~: диктант | на слух «el parentesco» → el parentesco | — |
+| 20 | I: ввод | ¿Cómo se dice «иметь приятную внешность»? → tener un exterior agradable | — |
+| 21 | C: выбор | Martín tiene una manera ___ de contar: «todas». — У Мартина… → peculiar | — |
+| 22 | C: выбор | Los dos hermanos ___ la voz. — Братьев можно отличить по го… → se distinguen por | — |
+| 23 | C~: выбор на слух | на слух «Inventó un sistema ingenioso para no fr…» → Он придумал хитроумный способ не мыть п… | — |
+| 24 | C~: выбор на слух | на слух «¿Qué parentesco tiene usted con el seño…» → В каком родстве вы с сеньором Вальдесом? | — |
+| 25 | T: table + more | Preguntar con respeto | — |
+| 26 | H: ход разговора (письмо) | Pilar: ¿Otra vez el retrato? Es una señora. ¿Qué más qui… → ответить от себя; образец: ¿Quién era? ¿Y cuándo la pintaron? | — |
+| 27 | H: ход разговора (письмо) | Pilar: Por el hotel pasaba mucha gente. No me acuerdo de… → ответить от себя; образец: Tenía el pelo caoba, siete pecas y la c… | — |
+| 28 | H: ход разговора (сборка) | Pilar: Ya. La ceja. Me pidieron que no dijera nada. → собрать: No quería que rompiera su promesa. | — |
+| 29 | H: ход разговора (письмо) | Pilar: Pues ya lo sabe. Los secretos no son míos. → ответить от себя; образец: Lo entiendo, Pilar. No tiene que contar… | — |
+| 30 | HL: лента разговора | весь разговор «Pilar y la sopa»; Pilar: Así se pregunta. Venga, que hay sopa. | — |
+| 31 | C~: выбор на слух | на слух «alargado, alargada» → вытянутый, продолговатый | — |
+| 32 | F: мастер фраз | Por el marco. | — |
 
-Сигнатура: `T(text+table+dialogue) C@quien_71×4 W×3 M W×3 M V M I×2 I~ C×2 C~×2 T(table+more) HO×2 HB HO HL V~ F`
+Сигнатура: `T(text+table+dialogue) C@quien_71×4 W×3 M W×3 M V I M I×2 I~ I C×2 C~×2 T(table+more) HO×2 HB HO HL V~ F`
 
 ## Урок `retrato/sufijos` — «-oso, -able»
 

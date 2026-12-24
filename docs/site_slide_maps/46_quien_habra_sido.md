@@ -9,8 +9,8 @@
 ## Урок `quien_habra_sido/portal` — «¿Dónde está doña Carmen?»
 
 - **Цель:** понять разговор соседей у пустой стены.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** desaparecer, el robo, el ladrón / la ladrona, por lo visto, el retrato.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** desaparecer, el robo, el ladrón / la ladrona, por lo visto, el retrato.
+- **Интерактив:** выбор 5, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,18 +26,19 @@
 | 10 | W | новое слово: el retrato — портрет | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (por lo visto — по всей видимости, похоже…) | — |
 | 12 | I~: диктант | на слух «el robo» → el robo | — |
-| 13 | M: пары | Соедините пары: 5 пар (desaparecer — исчезать, пропадать…) | — |
-| 14 | T: text | Пабло говорит estará en el mercado — но это не о завтрашнем дне. Он предполагает: «она, н… | — |
-| 15 | C~: выбор на слух | на слух «Doña Carmen está en el mercado.» → Знает. | — |
-| 16 | I: ввод | Es ___ de mi abuela.Это портрет моей бабушки. → el retrato | — |
-| 17 | C~: выбор на слух | на слух «Doña Carmen estará en el mercado.» → Предполагает. | — |
-| 18 | I: ввод | Кот пропал в понедельник. El gato ___ el lunes. → desapareció | — |
-| 19 | I: ввод | Кража произошла ночью. El ___ ocurrió de noche. → robo | — |
-| 20 | I: ввод | Воры не взяли деньги. Los ___ no se llevaron el dinero. → ladrones | — |
-| 21 | I: ввод | По всей видимости, дома никого нет. ___, no hay nadie en ca… → Por lo visto | — |
-| 22 | B: сборка | Ha desaparecido el retrato. | — |
+| 13 | I: ввод | исчезать, пропадать → desaparecer | — |
+| 14 | M: пары | Соедините пары: 5 пар (desaparecer — исчезать, пропадать…) | — |
+| 15 | T: text | Пабло говорит estará en el mercado — но это не о завтрашнем дне. Он предполагает: «она, н… | — |
+| 16 | C~: выбор на слух | на слух «Doña Carmen está en el mercado.» → Знает. | — |
+| 17 | I: ввод | Es ___ de mi abuela.Это портрет моей бабушки. → el retrato | — |
+| 18 | C~: выбор на слух | на слух «Doña Carmen estará en el mercado.» → Предполагает. | — |
+| 19 | I: ввод | Кот пропал в понедельник. El gato ___ el lunes. → desapareció | — |
+| 20 | I: ввод | Кража произошла ночью. El ___ ocurrió de noche. → robo | — |
+| 21 | I: ввод | Воры не взяли деньги. Los ___ no se llevaron el dinero. → ladrones | — |
+| 22 | I: ввод | По всей видимости, дома никого нет. ___, no hay nadie en ca… → Por lo visto | — |
+| 23 | B: сборка | Ha desaparecido el retrato. | — |
 
-Сигнатура: `T(text+dialogue) C@pared×3 W×3 M W×2 M I~ M T(text) C~ I C~ I×4 B`
+Сигнатура: `T(text+dialogue) C@pared×3 W×3 M W×2 M I~ I M T(text) C~ I C~ I×4 B`
 
 ## Урок `quien_habra_sido/sera_el_cartero` — «Será el cartero»
 
@@ -70,8 +71,8 @@
 ## Урок `quien_habra_sido/vocab_robo` — «En la comisaría»
 
 - **Цель:** рассказать о краже и о том, что делает полиция.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el crimen, el criminal / la criminal, detener, culpable, inocente, el juez / la jueza, la cárcel, la ley.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** el crimen, el criminal / la criminal, detener, culpable, inocente, el juez / la jueza, la cárcel, la ley.
+- **Интерактив:** выбор 9, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -96,22 +97,23 @@
 | 19 | C: выбор | La ___ lo mandó a la cárcel. — Судья отправила его в тюрьму. → jueza | — |
 | 20 | C: выбор | Salió de la ___ en mayo. — Он вышел из тюрьмы в мае. → cárcel | — |
 | 21 | I: ввод | ___ es igual para todos.Закон для всех один. → la ley | — |
-| 22 | C: выбор | Es una ___ muy antigua. — Это очень старый закон. → ley | — |
-| 23 | T: reading + table | El juicio más corto | — |
-| 24 | C: выбор | ¿Para quién era el pan? → Para los pájaros. | `juicio` |
-| 25 | C: выбор | ¿Qué castigo recibió? → Trabajar en la panadería. | `juicio` |
-| 26 | C: выбор | ¿Qué hace ahora ese hombre? → Hace pan. | `juicio` |
-| 27 | I: ввод | Украсть поцелуй — не преступление. Robar un beso no es un _… → crimen | — |
-| 28 | I: ввод | Полиция ищет двух преступников. La policía busca a dos ___. → criminales | — |
-| 29 | I: ввод | Виновных арестуют. Van a ___ a los culpables. → detener | — |
-| 30 | I: ввод | Я чувствую себя виноватым. Me siento ___. → culpable | — |
-| 31 | I: ввод | Escucha a todos y decide: es el ___. → juez | — |
-| 32 | I: ввод | No ha hecho nada malo: es ___. → inocente | — |
-| 33 | C~: выбор на слух | на слух «Me siento culpable.» → Я чувствую себя виноватым. | — |
-| 34 | C~: выбор на слух | на слух «Salió de la cárcel en mayo.» → Он вышел из тюрьмы в мае. | — |
-| 35 | B: сборка | El juez dijo que era inocente. | — |
+| 22 | I: ввод | тюрьма → la cárcel | — |
+| 23 | C: выбор | Es una ___ muy antigua. — Это очень старый закон. → ley | — |
+| 24 | T: reading + table | El juicio más corto | — |
+| 25 | C: выбор | ¿Para quién era el pan? → Para los pájaros. | `juicio` |
+| 26 | C: выбор | ¿Qué castigo recibió? → Trabajar en la panadería. | `juicio` |
+| 27 | C: выбор | ¿Qué hace ahora ese hombre? → Hace pan. | `juicio` |
+| 28 | I: ввод | Украсть поцелуй — не преступление. Robar un beso no es un _… → crimen | — |
+| 29 | I: ввод | Полиция ищет двух преступников. La policía busca a dos ___. → criminales | — |
+| 30 | I: ввод | Виновных арестуют. Van a ___ a los culpables. → detener | — |
+| 31 | I: ввод | Я чувствую себя виноватым. Me siento ___. → culpable | — |
+| 32 | I: ввод | Escucha a todos y decide: es el ___. → juez | — |
+| 33 | I: ввод | No ha hecho nada malo: es ___. → inocente | — |
+| 34 | C~: выбор на слух | на слух «Me siento culpable.» → Я чувствую себя виноватым. | — |
+| 35 | C~: выбор на слух | на слух «Salió de la cárcel en mayo.» → Он вышел из тюрьмы в мае. | — |
+| 36 | B: сборка | El juez dijo que era inocente. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(reading+table) C@juicio×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I×2 C T(reading+table) C@juicio×3 I×6 C~×2 B`
 
 ## Урок `quien_habra_sido/escucha_robo` — «На слух · Дело ведёт Лусия»
 
@@ -163,8 +165,8 @@
 ## Урок `quien_habra_sido/vocab_suponer` — «Supongo que sí»
 
 - **Цель:** строить догадки и оценивать их.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** suponer, la posibilidad, probable, adivinar, acertar, desconocido/a, reconocer, por lo que veo.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** suponer, la posibilidad, probable, adivinar, acertar, desconocido/a, reconocer, por lo que veo.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -175,36 +177,38 @@
 | 5 | W | новое слово: probable — вероятный | — |
 | 6 | W | новое слово: adivinar — угадать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (probable — вероятный…) | — |
-| 8 | I: ввод | Вспомните по карточке: возможность (с артиклем) → la posibilidad | — |
-| 9 | C: выбор | ___ que tienes razón. — Думаю, ты прав. → Supongo | — |
-| 10 | C: выбор | No veo otra ___. — Я не вижу другой возможности. → posibilidad | — |
-| 11 | C: выбор | Una respuesta ___ es «no». — Вероятный ответ — «нет». → probable | — |
-| 12 | C: выбор | ___ mi edad. — Он угадал мой возраст. → Adivinó | — |
-| 13 | W | новое слово: acertar — попасть в точку, угадать | — |
-| 14 | W | новое слово: desconocido/a — незнакомый; незнакомец | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (acertar — попасть в точку, угадать…) | — |
-| 16 | I~: диктант | на слух «probable» → probable | — |
-| 17 | W | новое слово: reconocer — узнать; признать | — |
-| 18 | W | новое слово: por lo que veo — как я вижу, судя по всему | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (reconocer — узнать; признать…) | — |
-| 20 | C: выбор |  → desconocido/a | — |
-| 21 | M: пары | Соедините пары: 4 пар (acertar — попасть в точку, угадать…) | — |
-| 22 | I: ввод | Вспомните по карточке: узнать; признать → reconocer | — |
-| 23 | T: reading | Las ideas de los vecinos | — |
-| 24 | C: выбор | ¿A quién vieron ayer en el portal? → A una persona que nadie conoce. | `hoja` |
-| 25 | C: выбор | ¿Qué piensa el tercero C del viento? → Que no puede ser. | `hoja` |
-| 26 | C: выбор | ¿Quién escribió desde el cuarto A? → Pablo. | `hoja` |
-| 27 | I: ввод | Думаю, ты прав. ___ que tienes razón. → Supongo | — |
-| 28 | I: ввод | Он угадал мой возраст. ___ mi edad. → Adivinó | — |
-| 29 | I: ввод | В подъезде стоял незнакомец. Había un ___ en el portal. → desconocido | — |
-| 30 | I: ввод | Должен признать, это была моя идея. Tengo que ___ que fue i… → reconocer | — |
-| 31 | I: ввод | Creo que sí → ___ que sí. | — |
-| 32 | I: ввод | No lo conozco: es un ___. → desconocido | — |
-| 33 | C~: выбор на слух | на слух «Acerté ocho preguntas de diez.» → Я верно ответил на восемь вопросов из д… | — |
-| 34 | C~: выбор на слух | на слух «Es probable, pero no es seguro.» → Это вероятно, но не точно. | — |
-| 35 | B: сборка | No la reconocí con el pelo corto. | — |
+| 8 | I: ввод | возможность → la posibilidad | — |
+| 9 | I: ввод | предполагать, полагать → suponer | — |
+| 10 | C: выбор | ___ que tienes razón. — Думаю, ты прав. → Supongo | — |
+| 11 | C: выбор | No veo otra ___. — Я не вижу другой возможности. → posibilidad | — |
+| 12 | C: выбор | Una respuesta ___ es «no». — Вероятный ответ — «нет». → probable | — |
+| 13 | C: выбор | ___ mi edad. — Он угадал мой возраст. → Adivinó | — |
+| 14 | W | новое слово: acertar — попасть в точку, угадать | — |
+| 15 | W | новое слово: desconocido/a — незнакомый; незнакомец | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (acertar — попасть в точку, угадать…) | — |
+| 17 | I~: диктант | на слух «probable» → probable | — |
+| 18 | I: ввод | угадать → adivinar | — |
+| 19 | W | новое слово: reconocer — узнать; признать | — |
+| 20 | W | новое слово: por lo que veo — как я вижу, судя по всему | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (reconocer — узнать; признать…) | — |
+| 22 | C: выбор |  → desconocido/a | — |
+| 23 | M: пары | Соедините пары: 4 пар (acertar — попасть в точку, угадать…) | — |
+| 24 | I: ввод | узнать; признать → reconocer | — |
+| 25 | T: reading | Las ideas de los vecinos | — |
+| 26 | C: выбор | ¿A quién vieron ayer en el portal? → A una persona que nadie conoce. | `hoja` |
+| 27 | C: выбор | ¿Qué piensa el tercero C del viento? → Que no puede ser. | `hoja` |
+| 28 | C: выбор | ¿Quién escribió desde el cuarto A? → Pablo. | `hoja` |
+| 29 | I: ввод | Думаю, ты прав. ___ que tienes razón. → Supongo | — |
+| 30 | I: ввод | Он угадал мой возраст. ___ mi edad. → Adivinó | — |
+| 31 | I: ввод | В подъезде стоял незнакомец. Había un ___ en el portal. → desconocido | — |
+| 32 | I: ввод | Должен признать, это была моя идея. Tengo que ___ que fue i… → reconocer | — |
+| 33 | I: ввод | Creo que sí → ___ que sí. | — |
+| 34 | I: ввод | No lo conozco: es un ___. → desconocido | — |
+| 35 | C~: выбор на слух | на слух «Acerté ocho preguntas de diez.» → Я верно ответил на восемь вопросов из д… | — |
+| 36 | C~: выбор на слух | на слух «Es probable, pero no es seguro.» → Это вероятно, но не точно. | — |
+| 37 | B: сборка | No la reconocí con el pelo corto. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M V M I T(reading) C@hoja×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M V M I T(reading) C@hoja×3 I×6 C~×2 B`
 
 ## Урок `quien_habra_sido/repaso_1` — «Вспоминаем · тень · молния»
 
@@ -250,8 +254,8 @@
 ## Урок `quien_habra_sido/vocab_huida` — «¡Alto, policía!»
 
 - **Цель:** рассказать о погоне.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** huir, escapar, perseguir, vigilar, registrar, la alarma, la oscuridad, la explosión.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** huir, escapar, perseguir, vigilar, registrar, la alarma, la oscuridad, la explosión.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -262,36 +266,38 @@
 | 5 | W | новое слово: perseguir — преследовать | — |
 | 6 | W | новое слово: vigilar — следить, караулить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (perseguir — преследовать…) | — |
-| 8 | I: ввод | Вспомните по карточке: бежать, скрываться → huir | — |
+| 8 | I: ввод | бежать, скрываться → huir | — |
 | 9 | M: пары | Соедините пары: 4 пар (huir — бежать, скрываться…) | — |
 | 10 | W | новое слово: registrar — обыскивать | — |
 | 11 | W | новое слово: la alarma — сигнализация; тревога | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (registrar — обыскивать…) | — |
 | 13 | I~: диктант | на слух «vigilar» → vigilar | — |
-| 14 | W | новое слово: la oscuridad — темнота | — |
-| 15 | W | новое слово: la explosión — взрыв | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la oscuridad — темнота…) | — |
-| 17 | I: ввод | Вспомните по карточке: обыскивать → registrar | — |
-| 18 | C: выбор | La policía ___ toda la casa. — Полиция обыскала весь дом. → registró | — |
-| 19 | C: выбор | Se me olvidó apagar la ___. — Я забыл отключить сигнализаци… → alarma | — |
-| 20 | C: выбор | Mi hijo tiene miedo a la ___. — Мой сын боится темноты. → oscuridad | — |
-| 21 | I: ввод | Вспомните по карточке: взрыв (с артиклем) → la explosión | — |
-| 22 | C: выбор | La ___ rompió todos los cristales. — Взрывом выбило все стё… → explosión | — |
-| 23 | T: dialogue | Роса пересказывает серию | — |
-| 24 | C: выбор | ¿Cómo escaparon los ladrones? → Por el mar. | `serie` |
-| 25 | C: выбор | ¿Qué encontró el inspector en la casa? → Su propio zapato. | `serie` |
-| 26 | C: выбор | ¿Por qué no está contento Pablo? → Ya sabe cómo termina la serie. | `serie` |
-| 27 | I: ввод | От проблем не убежишь. No puedes ___ de los problemas. → huir | — |
-| 28 | I: ввод | Собака гонится за кошкой. El perro ___ al gato. → persigue | — |
-| 29 | I: ввод | Полиция обыскала весь дом. La policía ___ toda la casa. → registró | — |
-| 30 | I: ввод | Мой сын боится темноты. Mi hijo tiene miedo a la ___. → oscuridad | — |
-| 31 | I~: диктант | на слух «¿Puedes vigilar mi maleta un momento?» → vigilar | — |
-| 32 | I~: диктант | на слух «Se me olvidó apagar la alarma.» → alarma | — |
-| 33 | C: выбор | La policía ___ al ladrón por las calles. → persigue | — |
-| 34 | C: выбор | El ladrón ___ de la policía. → huye | — |
-| 35 | B: сборка | ¿Puedes vigilar mi maleta un momento? | — |
+| 14 | I: ввод | преследовать → perseguir | — |
+| 15 | W | новое слово: la oscuridad — темнота | — |
+| 16 | W | новое слово: la explosión — взрыв | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la oscuridad — темнота…) | — |
+| 18 | I: ввод | обыскивать → registrar | — |
+| 19 | I: ввод | сигнализация; тревога → la alarma | — |
+| 20 | C: выбор | La policía ___ toda la casa. — Полиция обыскала весь дом. → registró | — |
+| 21 | C: выбор | Se me olvidó apagar la ___. — Я забыл отключить сигнализаци… → alarma | — |
+| 22 | C: выбор | Mi hijo tiene miedo a la ___. — Мой сын боится темноты. → oscuridad | — |
+| 23 | I: ввод | взрыв → la explosión | — |
+| 24 | C: выбор | La ___ rompió todos los cristales. — Взрывом выбило все стё… → explosión | — |
+| 25 | T: dialogue | Роса пересказывает серию | — |
+| 26 | C: выбор | ¿Cómo escaparon los ladrones? → Por el mar. | `serie` |
+| 27 | C: выбор | ¿Qué encontró el inspector en la casa? → Su propio zapato. | `serie` |
+| 28 | C: выбор | ¿Por qué no está contento Pablo? → Ya sabe cómo termina la serie. | `serie` |
+| 29 | I: ввод | От проблем не убежишь. No puedes ___ de los problemas. → huir | — |
+| 30 | I: ввод | Собака гонится за кошкой. El perro ___ al gato. → persigue | — |
+| 31 | I: ввод | Полиция обыскала весь дом. La policía ___ toda la casa. → registró | — |
+| 32 | I: ввод | Мой сын боится темноты. Mi hijo tiene miedo a la ___. → oscuridad | — |
+| 33 | I~: диктант | на слух «¿Puedes vigilar mi maleta un momento?» → vigilar | — |
+| 34 | I~: диктант | на слух «Se me olvidó apagar la alarma.» → alarma | — |
+| 35 | C: выбор | La policía ___ al ladrón por las calles. → persigue | — |
+| 36 | C: выбор | El ladrón ___ de la policía. → huye | — |
+| 37 | B: сборка | ¿Puedes vigilar mi maleta un momento? | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@serie×3 I×4 I~×2 C×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ I W×2 M I×2 C×3 I C T(dialogue) C@serie×3 I×4 I~×2 C×2 B`
 
 ## Урок `quien_habra_sido/repaso_2` — «Вспоминаем · кроме · развод»
 
@@ -317,8 +323,8 @@
 ## Урок `quien_habra_sido/vocab_verdad` — «La verdad, toda la verdad»
 
 - **Цель:** признаться, обвинить и доказать.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** confesar, admitir, juzgar, identificar, legal, ilegal, contra la ley, encerrar.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** confesar, admitir, juzgar, identificar, legal, ilegal, contra la ley, encerrar.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -329,36 +335,38 @@
 | 5 | W | новое слово: juzgar — судить | — |
 | 6 | W | новое слово: identificar — опознать, установить личность | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (juzgar — судить…) | — |
-| 8 | I: ввод | Вспомните по карточке: признаться, сознаться → confesar | — |
-| 9 | C: выбор | Al final el ladrón ___. — В конце концов вор сознался. → confesó | — |
-| 10 | C: выбор | No ___ perros en este hotel. — В этот отель не пускают с со… → admiten | — |
-| 11 | C: выбор | Lo ___ en mayo. — Его будут судить в мае. → juzgarán | — |
-| 12 | C: выбор | La policía ___ al hombre de la foto. — Полиция установила л… → identificó | — |
-| 13 | W | новое слово: legal — законный | — |
-| 14 | W | новое слово: ilegal — незаконный | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (legal — законный…) | — |
-| 16 | I: ввод | Rosa no pudo ___ las voces.Роса не смогла опознать голоса. → identificar | — |
-| 17 | W | новое слово: contra la ley — противозаконно | — |
-| 18 | W | новое слово: encerrar — запирать | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (contra la ley — противозаконно…) | — |
-| 20 | I~: диктант | на слух «legal» → legal | — |
-| 21 | M: пары | Соедините пары: 4 пар (legal — законный…) | — |
-| 22 | I: ввод | Вспомните по карточке: запирать → encerrar | — |
-| 23 | T: dialogue | Разговор за кофе | — |
-| 24 | C: выбор | ¿En qué mintió Joaquín? → En lo del ascensor. | `cafe` |
-| 25 | C: выбор | ¿De quién es el retrato? → De doña Carmen. | `cafe` |
-| 26 | C: выбор | ¿Cuándo sabrán todos la verdad? → Al día siguiente. | `cafe` |
-| 27 | I: ввод | В конце концов вор сознался. Al final el ladrón ___. → confesó | — |
-| 28 | I: ввод | В этот отель не пускают с собаками. No ___ perros en este h… → admiten | — |
-| 29 | I: ввод | Полиция установила личность мужчины с фотографии. La policí… → identificó | — |
-| 30 | I: ввод | Он запер портрет в шкафу. ___ el retrato en un armario. → Encerró | — |
-| 31 | C~: выбор на слух | на слух «Es ilegal conducir sin carnet.» → Водить без прав незаконно. | — |
-| 32 | C~: выбор на слух | на слух «Lo juzgarán en mayo.» → Его будут судить в мае. | — |
-| 33 | I: ввод | Es ilegal: va ___. → contra la ley | — |
-| 34 | I: ввод | Dijo la verdad por fin: lo ___ todo. → confesó | — |
-| 35 | B: сборка | ¿Es legal aparcar aquí? | — |
+| 8 | I: ввод | признаться, сознаться → confesar | — |
+| 9 | I: ввод | признавать, допускать → admitir | — |
+| 10 | C: выбор | Al final el ladrón ___. — В конце концов вор сознался. → confesó | — |
+| 11 | C: выбор | No ___ perros en este hotel. — В этот отель не пускают с со… → admiten | — |
+| 12 | C: выбор | Lo ___ en mayo. — Его будут судить в мае. → juzgarán | — |
+| 13 | C: выбор | La policía ___ al hombre de la foto. — Полиция установила л… → identificó | — |
+| 14 | W | новое слово: legal — законный | — |
+| 15 | W | новое слово: ilegal — незаконный | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (legal — законный…) | — |
+| 17 | I: ввод | Rosa no pudo ___ las voces.Роса не смогла опознать голоса. → identificar | — |
+| 18 | I: ввод | судить → juzgar | — |
+| 19 | W | новое слово: contra la ley — противозаконно | — |
+| 20 | W | новое слово: encerrar — запирать | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (contra la ley — противозаконно…) | — |
+| 22 | I~: диктант | на слух «legal» → legal | — |
+| 23 | M: пары | Соедините пары: 4 пар (legal — законный…) | — |
+| 24 | I: ввод | запирать → encerrar | — |
+| 25 | T: dialogue | Разговор за кофе | — |
+| 26 | C: выбор | ¿En qué mintió Joaquín? → En lo del ascensor. | `cafe` |
+| 27 | C: выбор | ¿De quién es el retrato? → De doña Carmen. | `cafe` |
+| 28 | C: выбор | ¿Cuándo sabrán todos la verdad? → Al día siguiente. | `cafe` |
+| 29 | I: ввод | В конце концов вор сознался. Al final el ladrón ___. → confesó | — |
+| 30 | I: ввод | В этот отель не пускают с собаками. No ___ perros en este h… → admiten | — |
+| 31 | I: ввод | Полиция установила личность мужчины с фотографии. La policí… → identificó | — |
+| 32 | I: ввод | Он запер портрет в шкафу. ___ el retrato en un armario. → Encerró | — |
+| 33 | C~: выбор на слух | на слух «Es ilegal conducir sin carnet.» → Водить без прав незаконно. | — |
+| 34 | C~: выбор на слух | на слух «Lo juzgarán en mayo.» → Его будут судить в мае. | — |
+| 35 | I: ввод | Es ilegal: va ___. → contra la ley | — |
+| 36 | I: ввод | Dijo la verdad por fin: lo ___ todo. → confesó | — |
+| 37 | B: сборка | ¿Es legal aparcar aquí? | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I W×2 M I~ M I T(dialogue) C@cafe×3 I×4 C~×2 I×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I×2 W×2 M I~ M I T(dialogue) C@cafe×3 I×4 C~×2 I×2 B`
 
 ## Урок `quien_habra_sido/escucha_huida` — «На слух · Погоня и признание»
 
@@ -386,8 +394,8 @@
 ## Урок `quien_habra_sido/vocab_novela` — «Una novela negra»
 
 - **Цель:** пересказать детектив.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** el asesinato, el asesino / la asesina, asesinar, la víctima, golpear, el horror.
-- **Интерактив:** выбор 9, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** el asesinato, el asesino / la asesina, asesinar, la víctima, golpear, el horror.
+- **Интерактив:** выбор 9, ввод 9, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -402,25 +410,27 @@
 | 9 | W | новое слово: el horror — ужас | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la víctima — жертва…) | — |
 | 11 | C: выбор |  → el asesino / la asesina | — |
-| 12 | C: выбор | La ___ conocía al ladrón. — Жертва знала вора. → víctima | — |
-| 13 | C: выбор | La lluvia ___ la ventana. — Дождь бьёт в окно. → golpea | — |
-| 14 | C: выбор | Vio el ___ de la guerra. — Он видел ужас войны. → horror | — |
-| 15 | I: ввод | Вспомните по карточке: ужас (с артиклем) → el horror | — |
-| 16 | T: reading + table | Té para dos | — |
-| 17 | C: выбор | ¿Por qué sospecha el inspector del segundo sobrino? → Nadie juega al tenis de noche. | `novela` |
-| 18 | C: выбор | ¿Qué le pasó a la tía? → Nada: no tomó el té. | `novela` |
-| 19 | C: выбор | ¿Qué hacía la tía con el té? → Se lo daba a las plantas. | `novela` |
-| 20 | I: ввод | Убийства никто не видел. Nadie vio el ___. → asesinato | — |
-| 21 | I: ввод | Кто же убийца? ¿Quién será el ___? → asesino | — |
-| 22 | I: ввод | Жертва знала вора. La ___ conocía al ladrón. → víctima | — |
-| 23 | I: ввод | Дождь бьёт в окно. La lluvia ___ la ventana. → golpea | — |
-| 24 | I: ввод | La persona que muere en la novela es la ___. → víctima | — |
-| 25 | I: ввод | La persona que la mata es el ___. → asesino | — |
-| 26 | C~: выбор на слух | на слух «Asesinaron al rey en 1605.» → Короля убили в 1605 году. | — |
-| 27 | C~: выбор на слух | на слух «La lluvia golpea la ventana.» → Дождь бьёт в окно. | — |
-| 28 | B: сборка | ¿Quién será el asesino? | — |
+| 12 | I: ввод | убийство → el asesinato | — |
+| 13 | C: выбор | La ___ conocía al ladrón. — Жертва знала вора. → víctima | — |
+| 14 | C: выбор | La lluvia ___ la ventana. — Дождь бьёт в окно. → golpea | — |
+| 15 | C: выбор | Vio el ___ de la guerra. — Он видел ужас войны. → horror | — |
+| 16 | I: ввод | ужас → el horror | — |
+| 17 | I: ввод | жертва → la víctima | — |
+| 18 | T: reading + table | Té para dos | — |
+| 19 | C: выбор | ¿Por qué sospecha el inspector del segundo sobrino? → Nadie juega al tenis de noche. | `novela` |
+| 20 | C: выбор | ¿Qué le pasó a la tía? → Nada: no tomó el té. | `novela` |
+| 21 | C: выбор | ¿Qué hacía la tía con el té? → Se lo daba a las plantas. | `novela` |
+| 22 | I: ввод | Убийства никто не видел. Nadie vio el ___. → asesinato | — |
+| 23 | I: ввод | Кто же убийца? ¿Quién será el ___? → asesino | — |
+| 24 | I: ввод | Жертва знала вора. La ___ conocía al ladrón. → víctima | — |
+| 25 | I: ввод | Дождь бьёт в окно. La lluvia ___ la ventana. → golpea | — |
+| 26 | I: ввод | La persona que muere en la novela es la ___. → víctima | — |
+| 27 | I: ввод | La persona que la mata es el ___. → asesino | — |
+| 28 | C~: выбор на слух | на слух «Asesinaron al rey en 1605.» → Короля убили в 1605 году. | — |
+| 29 | C~: выбор на слух | на слух «La lluvia golpea la ventana.» → Дождь бьёт в окно. | — |
+| 30 | B: сборка | ¿Quién será el asesino? | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M V C×3 I T(reading+table) C@novela×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 W×3 M V I C×3 I×2 T(reading+table) C@novela×3 I×6 C~×2 B`
 
 ## Урок `quien_habra_sido/verdad` — «El misterio del portal»
 
@@ -489,11 +499,11 @@
 
 - **Цель:** выбрать между фактом, догадкой и прошедшим.
 - **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 6, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 5, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | Пообещайте. → Sí, te escribiré todos los días. | — |
+| 1 | I~: диктант | на слух «Mañana el cielo estará cubierto.» → Mañana el cielo estará cubierto | — |
 | 2 | I: ввод | Cuando llegué, no (haber) ___ nadie en la playa. → había | — |
 | 3 | C~: выбор на слух | на слух «Mañana llamaré al juez.» → План на завтра. | — |
 | 4 | C~: выбор на слух | на слух «El juez estará en su despacho.» → Догадка о том, где он сейчас. | — |

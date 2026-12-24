@@ -9,8 +9,8 @@
 ## Урок `me_encuentro_mal/consulta` — «¿Qué le pasa?»
 
 - **Цель:** понять на слух разговор у врача.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** encontrarse, la tos, la gripe, el jarabe, el dolor, mareado/a, deber.
-- **Интерактив:** выбор 8, ввод 4, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** encontrarse, la tos, la gripe, el jarabe, el dolor, mareado/a, deber.
+- **Интерактив:** выбор 8, ввод 6, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,24 +26,26 @@
 | 10 | W | новое слово: el dolor — боль | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (el jarabe — сироп (лекарство)…) | — |
 | 12 | I: ввод | Tengo ___.У меня грипп. → la gripe | — |
-| 13 | W | новое слово: mareado/a — с головокружением | — |
-| 14 | W | новое слово: deber — быть должным (debería — стоило бы) | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (mareado/a — с головокружением…) | — |
-| 16 | I: ввод | Вспомните по карточке: сироп (лекарство) (с артиклем) → el jarabe | — |
-| 17 | I~: диктант | на слух «deber» → deber | — |
-| 18 | C: выбор | ¿Tuvo fiebre Tom anoche? → Sí, treinta y ocho y medio. | `medica` |
-| 19 | C: выбор | ¿Está mareado? → No, solo le duele un poco la cabeza. | `medica` |
-| 20 | C: выбор | ¿Qué tiene Tom? → La gripe. | `medica` |
-| 21 | C: выбор | ¿Qué debería hacer Tom? → Quedarse en casa y beber mucha agua. | `medica` |
-| 22 | T: text + examples | Врач советует вежливо: debería quedarse en casa — «вам стоило бы остаться дома». Это cond… | — |
-| 23 | M: пары | Соедините пары: 5 пар (la tos — кашель…) | — |
-| 24 | I~: диктант | на слух «Me encuentro mal: tengo tos y fiebre.» → Me encuentro mal: tengo tos y fiebre | — |
-| 25 | C: выбор | Скажите, что вам нехорошо и болит голова. → Me encuentro mal y me duele la cabeza. | — |
-| 26 | C~: выбор на слух | на слух «Tome este jarabe tres veces al día.» → Принимайте этот сироп три раза в день. | — |
-| 27 | B: сборка | Tengo tos y me duele la garganta. | — |
-| 28 | B: сборка | Hoy me encuentro mejor, pero estoy un poco mareado. | — |
+| 13 | I: ввод | чувствовать себя → encontrarse | — |
+| 14 | W | новое слово: mareado/a — с головокружением | — |
+| 15 | W | новое слово: deber — быть должным (debería — стоило бы) | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (mareado/a — с головокружением…) | — |
+| 17 | I: ввод | сироп (лекарство) → el jarabe | — |
+| 18 | I: ввод | кашель → la tos | — |
+| 19 | I~: диктант | на слух «deber» → deber | — |
+| 20 | C: выбор | ¿Tuvo fiebre Tom anoche? → Sí, treinta y ocho y medio. | `medica` |
+| 21 | C: выбор | ¿Está mareado? → No, solo le duele un poco la cabeza. | `medica` |
+| 22 | C: выбор | ¿Qué tiene Tom? → La gripe. | `medica` |
+| 23 | C: выбор | ¿Qué debería hacer Tom? → Quedarse en casa y beber mucha agua. | `medica` |
+| 24 | T: text + examples | Врач советует вежливо: debería quedarse en casa — «вам стоило бы остаться дома». Это cond… | — |
+| 25 | M: пары | Соедините пары: 5 пар (la tos — кашель…) | — |
+| 26 | I~: диктант | на слух «Me encuentro mal: tengo tos y fiebre.» → Me encuentro mal: tengo tos y fiebre | — |
+| 27 | C: выбор | Скажите, что вам нехорошо и болит голова. → Me encuentro mal y me duele la cabeza. | — |
+| 28 | C~: выбор на слух | на слух «Tome este jarabe tres veces al día.» → Принимайте этот сироп три раза в день. | — |
+| 29 | B: сборка | Tengo tos y me duele la garganta. | — |
+| 30 | B: сборка | Hoy me encuentro mejor, pero estoy un poco mareado. | — |
 
-Сигнатура: `T(text+dialogue) C@medica×2 W×3 M×2 W×2 M I W×2 M I I~ C@medica×4 T(text+examples) M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@medica×2 W×3 M×2 W×2 M I×2 W×2 M I×2 I~ C@medica×4 T(text+examples) M I~ C C~ B×2`
 
 ## Урок `me_encuentro_mal/condicional` — «Me gustaría, ¿podría…?, deberías»
 
@@ -55,7 +57,7 @@
 |---|---|---|---|
 | 1 | T: text | Condicional делает речь мягче: не «хочу», а «я бы хотел»; не «можешь?», а «не мог бы ты?»… | — |
 | 2 | W | новое слово: aconsejar — советовать | — |
-| 3 | I: ввод | Вспомните по карточке: советовать → aconsejar | — |
+| 3 | I: ввод | советовать → aconsejar | — |
 | 4 | T: table | Вежливая просьба и мягкий совет | — |
 | 5 | T: table | Как образуется condicional | — |
 | 6 | I: ввод | Me (gustar) ___ un café, por favor. → gustaría | — |
@@ -80,8 +82,8 @@
 ## Урок `me_encuentro_mal/consejos` — «Deberías descansar»
 
 - **Цель:** понять совет о здоровье и дать совет другу.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** sano/a, la salud, el ejercicio, el estrés.
-- **Интерактив:** выбор 6, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** sano/a, la salud, el ejercicio, el estrés.
+- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -92,27 +94,28 @@
 | 5 | W | новое слово: el estrés — стресс | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (el ejercicio — физические упражнения…) | — |
 | 7 | I~: диктант | на слух «la salud» → la salud | — |
-| 8 | I: ввод | Вспомните по карточке: физические упражнения (с артиклем) → el ejercicio | — |
-| 9 | T: text + dialogue | Диего жалуется Ольге — она медсестра. | — |
-| 10 | C: выбор | ¿Qué problema tiene Diego? → Duerme mal y está cansado. | `olga` |
-| 11 | C: выбор | ¿Qué no debería hacer Diego? → Tomar tanto café. | `olga` |
-| 12 | C: выбор | ¿Qué tiene que hacer una hora antes de dormir? → Apagar el móvil. | `olga` |
-| 13 | T: table | Как посоветовать | — |
-| 14 | C: выбор | Посоветуйте ей больше отдыхать. → Deberías descansar más. | — |
-| 15 | C: выбор | Скажите твёрдо, что ему нужно к врачу. → Tienes que ir al médico. | — |
-| 16 | C~: выбор на слух | на слух «Es importante comer sano y hacer ejerci…» → Важно правильно питаться и заниматься с… | — |
-| 17 | I: ввод | Другу: «Тебе не стоило бы пить столько кофе». → No deberías tomar tanto café | — |
-| 18 | I: ввод | Другу: «Тебе стоило бы заниматься спортом». → Deberías hacer ejercicio | — |
-| 19 | B: сборка | El deporte es muy bueno para la salud. | — |
-| 20 | O: письмо по признакам | Друг пишет: «Всё время устаю и плохо сплю». Дайте ему два-т…; образец: Deberías dormir más y hacer ejercicio. … | — |
+| 8 | I: ввод | физические упражнения → el ejercicio | — |
+| 9 | I: ввод | стресс → el estrés | — |
+| 10 | T: text + dialogue | Диего жалуется Ольге — она медсестра. | — |
+| 11 | C: выбор | ¿Qué problema tiene Diego? → Duerme mal y está cansado. | `olga` |
+| 12 | C: выбор | ¿Qué no debería hacer Diego? → Tomar tanto café. | `olga` |
+| 13 | C: выбор | ¿Qué tiene que hacer una hora antes de dormir? → Apagar el móvil. | `olga` |
+| 14 | T: table | Как посоветовать | — |
+| 15 | C: выбор | Посоветуйте ей больше отдыхать. → Deberías descansar más. | — |
+| 16 | C: выбор | Скажите твёрдо, что ему нужно к врачу. → Tienes que ir al médico. | — |
+| 17 | C~: выбор на слух | на слух «Es importante comer sano y hacer ejerci…» → Важно правильно питаться и заниматься с… | — |
+| 18 | I: ввод | Другу: «Тебе не стоило бы пить столько кофе». → No deberías tomar tanto café | — |
+| 19 | I: ввод | Другу: «Тебе стоило бы заниматься спортом». → Deberías hacer ejercicio | — |
+| 20 | B: сборка | El deporte es muy bueno para la salud. | — |
+| 21 | O: письмо по признакам | Друг пишет: «Всё время устаю и плохо сплю». Дайте ему два-т…; образец: Deberías dormir más y hacer ejercicio. … | — |
 
-Сигнатура: `W×2 M W×2 M I~ I T(text+dialogue) C@olga×3 T(table) C×2 C~ I×2 B O`
+Сигнатура: `W×2 M W×2 M I~ I×2 T(text+dialogue) C@olga×3 T(table) C×2 C~ I×2 B O`
 
 ## Урок `me_encuentro_mal/farmacia` — «¿Tiene algo para la tos?»
 
 - **Цель:** купить лекарство и понять, как его принимать.
-- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** la crema, las gotas, no hace falta, la tirita.
-- **Интерактив:** выбор 7, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 12 минут. **Новая лексика:** la crema, las gotas, no hace falta, la tirita.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -122,29 +125,31 @@
 | 4 | W | новое слово: no hace falta — не нужно | — |
 | 5 | W | новое слово: la tirita — пластырь | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (no hace falta — не нужно…) | — |
-| 7 | I: ввод | Вспомните по карточке: крем, мазь (с артиклем) → la crema | — |
-| 8 | I: ввод | Вспомните по карточке: пластырь (с артиклем) → la tirita | — |
-| 9 | T: dialogue | Buenas tardes. ¿Qué necesita? | — |
-| 10 | C: выбор | ¿Qué le pasa a Irina? → Le duele la cabeza. | `en_la_farmacia` |
-| 11 | C: выбор | ¿Cómo tiene que tomar las pastillas? → Una cada ocho horas, después de comer. | `en_la_farmacia` |
-| 12 | C: выбор | ¿Necesita receta? → No, no hace falta. | `en_la_farmacia` |
-| 13 | C: выбор | ¿Qué más compra Irina? → Tiritas. | `en_la_farmacia` |
-| 14 | C: выбор | ¿Cuánto paga Irina? → Seis euros con cincuenta. | `en_la_farmacia` |
-| 15 | T: note | «От чего» лекарство — para: algo para la tos, pastillas para el dolor de cabeza. Как част… | — |
-| 16 | I: ввод | Мне бы хотелось что-нибудь от кашля. → Me gustaría algo para la tos | — |
-| 17 | I: ввод | Принимайте одну таблетку каждые восемь часов. (на «вы») → Tome una pastilla cada ocho horas | — |
-| 18 | C: выбор | Tome diez ___ antes de dormir. → gotas | — |
-| 19 | C~: выбор на слух | на слух «Ponte esta crema dos veces al día.» → Мажь этот крем два раза в день. | — |
-| 20 | B: сборка | ¿Tiene algo para el dolor de cabeza? | — |
-| 21 | O: письмо по признакам | Вы в аптеке. Опишите, что у вас болит, вежливо попросите ле…; образец: Buenos días. Me duele mucho la garganta… | — |
+| 7 | I: ввод | крем, мазь → la crema | — |
+| 8 | I: ввод | капли → las gotas | — |
+| 9 | I: ввод | пластырь → la tirita | — |
+| 10 | I: ввод | не нужно → no hace falta | — |
+| 11 | T: dialogue | Buenas tardes. ¿Qué necesita? | — |
+| 12 | C: выбор | ¿Qué le pasa a Irina? → Le duele la cabeza. | `en_la_farmacia` |
+| 13 | C: выбор | ¿Cómo tiene que tomar las pastillas? → Una cada ocho horas, después de comer. | `en_la_farmacia` |
+| 14 | C: выбор | ¿Necesita receta? → No, no hace falta. | `en_la_farmacia` |
+| 15 | C: выбор | ¿Qué más compra Irina? → Tiritas. | `en_la_farmacia` |
+| 16 | C: выбор | ¿Cuánto paga Irina? → Seis euros con cincuenta. | `en_la_farmacia` |
+| 17 | T: note | «От чего» лекарство — para: algo para la tos, pastillas para el dolor de cabeza. Как част… | — |
+| 18 | I: ввод | Мне бы хотелось что-нибудь от кашля. → Me gustaría algo para la tos | — |
+| 19 | I: ввод | Принимайте одну таблетку каждые восемь часов. (на «вы») → Tome una pastilla cada ocho horas | — |
+| 20 | C: выбор | Tome diez ___ antes de dormir. → gotas | — |
+| 21 | C~: выбор на слух | на слух «Ponte esta crema dos veces al día.» → Мажь этот крем два раза в день. | — |
+| 22 | B: сборка | ¿Tiene algo para el dolor de cabeza? | — |
+| 23 | O: письмо по признакам | Вы в аптеке. Опишите, что у вас болит, вежливо попросите ле…; образец: Buenos días. Me duele mucho la garganta… | — |
 
-Сигнатура: `W×2 M W×2 M I×2 T(dialogue) C@en_la_farmacia×5 T(note) I×2 C C~ B O`
+Сигнатура: `W×2 M W×2 M I×4 T(dialogue) C@en_la_farmacia×5 T(note) I×2 C C~ B O`
 
 ## Урок `me_encuentro_mal/lectura` — «Consejos para el invierno»
 
 - **Цель:** понять советы о здоровье и добавить свой.
-- **Длина:** 15 шагов, около 8 минут. **Новая лексика:** contagiar, la vitamina, sobre todo.
-- **Интерактив:** выбор 5, ввод 3, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 17 шагов, около 10 минут. **Новая лексика:** contagiar, la vitamina, sobre todo.
+- **Интерактив:** выбор 5, ввод 5, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -153,18 +158,20 @@
 | 3 | W | новое слово: sobre todo — особенно, прежде всего | — |
 | 4 | M: пары | Найдите пары по памяти: 3 пар (contagiar — заразить…) | — |
 | 5 | I: ввод | Con gripe puedes ___ a tus compañeros.С гриппом можно зараз… → contagiar | — |
-| 6 | T: text + reading | Ольга, медсестра, пишет в блоге больницы. | — |
-| 7 | C: выбор | ¿Cuándo es importante lavarse las manos? → Sobre todo antes de comer. | `invierno` |
-| 8 | C: выбор | ¿Por qué son buenas las naranjas? → Tienen mucha vitamina C. | `invierno` |
-| 9 | C: выбор | ¿Qué no deberías hacer si tienes gripe? → Ir al trabajo. | `invierno` |
-| 10 | C: выбор | ¿Cuándo hay que ir al médico? → Si tienes fiebre alta más de tres días. | `invierno` |
-| 11 | S: группы | Стоит или не стоит?: стоит / не стоит | `invierno` |
-| 12 | I: ввод | ¿Cuántas horas hay que dormir? → Siete horas o más | `invierno` |
-| 13 | I: ввод | Как в тексте сказано «оставайся дома»? → quédate en casa | `invierno` |
-| 14 | C~: выбор на слух | на слух «Si tienes gripe, quédate en casa: puede…» → Если у тебя грипп, оставайся дома: може… | — |
-| 15 | O: письмо по признакам | Добавьте к блогу Ольги свой совет на зиму: что делать и чег…; образец: Es importante beber mucha agua, también… | — |
+| 6 | I: ввод | витамин → la vitamina | — |
+| 7 | I: ввод | особенно, прежде всего → sobre todo | — |
+| 8 | T: text + reading | Ольга, медсестра, пишет в блоге больницы. | — |
+| 9 | C: выбор | ¿Cuándo es importante lavarse las manos? → Sobre todo antes de comer. | `invierno` |
+| 10 | C: выбор | ¿Por qué son buenas las naranjas? → Tienen mucha vitamina C. | `invierno` |
+| 11 | C: выбор | ¿Qué no deberías hacer si tienes gripe? → Ir al trabajo. | `invierno` |
+| 12 | C: выбор | ¿Cuándo hay que ir al médico? → Si tienes fiebre alta más de tres días. | `invierno` |
+| 13 | S: группы | Стоит или не стоит?: стоит / не стоит | `invierno` |
+| 14 | I: ввод | ¿Cuántas horas hay que dormir? → Siete horas o más | `invierno` |
+| 15 | I: ввод | Как в тексте сказано «оставайся дома»? → quédate en casa | `invierno` |
+| 16 | C~: выбор на слух | на слух «Si tienes gripe, quédate en casa: puede…» → Если у тебя грипп, оставайся дома: може… | — |
+| 17 | O: письмо по признакам | Добавьте к блогу Ольги свой совет на зиму: что делать и чег…; образец: Es importante beber mucha agua, también… | — |
 
-Сигнатура: `W×3 M I T(text+reading) C@invierno×4 S I@invierno×2 C~ O`
+Сигнатура: `W×3 M I×3 T(text+reading) C@invierno×4 S I@invierno×2 C~ O`
 
 ## Урок `me_encuentro_mal/repaso_recomiendo_2` — «Вспоминаем · смешивать · помогать»
 
@@ -206,11 +213,11 @@
 
 - **Цель:** записаться к врачу, описать симптомы и понять, что делать.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 3, сборка 1, письмо 2; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Интерактив:** выбор 6, ввод 3, письмо 2; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | La oficina de turismo está en la avenida principal. | — |
+| 1 | C~: выбор на слух | на слух «Al salir de la estación, gira a la dere…» → Выйдя из вокзала, поверни направо. | — |
 | 2 | C~: выбор на слух | на слух «Toma la línea dos, bájate en el estadio…» → Садись на вторую линию, выходи у стадио… | — |
 | 3 | T: text + dialogue | Вам звонят из поликлиники и оставляют сообщение. Послушайте: текста нет. | — |
 | 4 | C: выбор | ¿Cuándo es la cita? → Mañana, martes, a las diez y media. | `centro_salud` |
@@ -230,8 +237,8 @@
 ## Урок `me_encuentro_mal/vocab_cuerpo_salud` — «Части тела и организм»
 
 - **Цель:** выучить 8 слов про части тела и организм для визита к врачу.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el corazón, el cuello, el hombro, la rodilla, el labio, el pecho, el hueso, la sangre.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** el corazón, el cuello, el hombro, la rodilla, el labio, el pecho, el hueso, la sangre.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -243,31 +250,33 @@
 | 6 | W | новое слово: la rodilla — колено | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el hombro — плечо…) | — |
 | 8 | I~: диктант | на слух «el cuello» → el cuello | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el corazón — сердце…) | — |
-| 10 | W | новое слово: el labio — губа | — |
-| 11 | W | новое слово: el pecho — грудь | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el labio — губа…) | — |
-| 13 | I: ввод | Me duele ___ derecho desde ayer.Со вчерашнего дня у меня бо… → el hombro | — |
-| 14 | W | новое слово: el hueso — кость | — |
-| 15 | W | новое слово: la sangre — кровь | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el hueso — кость…) | — |
-| 17 | I: ввод | Si te duele ___, deberías ir al médico.Если у тебя болит гр… → el pecho | — |
-| 18 | M: пары | Соедините пары: 6 пар (el corazón — сердце…) | — |
-| 19 | C~: выбор на слух | на слух «Me caí de la bici, pero no me rompí nin…» → Я упал с велосипеда, но не сломал ни од… | — |
-| 20 | C~: выбор на слух | на слух «Me corté un dedo y salió un poco de san…» → Я порезал палец, и пошло немного крови. | — |
-| 21 | I~: диктант | на слух «el hueso» → el hueso | — |
-| 22 | C: выбор | Después de correr diez kilómetros me duelen las ___. → rodillas | — |
-| 23 | I: ввод | кость → el hueso | — |
-| 24 | I: ввод | кровь → la sangre | — |
-| 25 | I: ввод | У меня болит шея. → Me duele el cuello | — |
+| 9 | I: ввод | сердце → el corazón | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el corazón — сердце…) | — |
+| 11 | W | новое слово: el labio — губа | — |
+| 12 | W | новое слово: el pecho — грудь | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el labio — губа…) | — |
+| 14 | I: ввод | Me duele ___ derecho desde ayer.Со вчерашнего дня у меня бо… → el hombro | — |
+| 15 | I: ввод | колено → la rodilla | — |
+| 16 | W | новое слово: el hueso — кость | — |
+| 17 | W | новое слово: la sangre — кровь | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el hueso — кость…) | — |
+| 19 | I: ввод | Si te duele ___, deberías ir al médico.Если у тебя болит гр… → el pecho | — |
+| 20 | M: пары | Соедините пары: 6 пар (el corazón — сердце…) | — |
+| 21 | C~: выбор на слух | на слух «Me caí de la bici, pero no me rompí nin…» → Я упал с велосипеда, но не сломал ни од… | — |
+| 22 | C~: выбор на слух | на слух «Me corté un dedo y salió un poco de san…» → Я порезал палец, и пошло немного крови. | — |
+| 23 | I~: диктант | на слух «el hueso» → el hueso | — |
+| 24 | C: выбор | Después de correr diez kilómetros me duelen las ___. → rodillas | — |
+| 25 | I: ввод | кость → el hueso | — |
+| 26 | I: ввод | кровь → la sangre | — |
+| 27 | I: ввод | У меня болит шея. → Me duele el cuello | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `me_encuentro_mal/vocab_medico_farmacia` — «Приём у врача, лекарства и скорая»
 
 - **Цель:** выучить 8 слов про приём у врача, лекарства, градусник и скорую помощь.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la consulta, la medicina, el medicamento, la aspirina, el termómetro, la enfermedad, la ambulancia, la herida.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la consulta, la medicina, el medicamento, la aspirina, el termómetro, la enfermedad, la ambulancia, la herida.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -278,26 +287,28 @@
 | 5 | W | новое слово: el medicamento — лекарство, медикамент | — |
 | 6 | W | новое слово: la aspirina — аспирин | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el medicamento — лекарство, медикамент…) | — |
-| 8 | I: ввод | Вспомните по карточке: приём у врача, консультация (с артик… → la consulta | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la consulta — приём у врача, консульта……) | — |
-| 10 | W | новое слово: el termómetro — термометр, градусник | — |
-| 11 | W | новое слово: la enfermedad — болезнь | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el termómetro — термометр, градусник…) | — |
-| 13 | I: ввод | Вспомните по карточке: аспирин (с артиклем) → la aspirina | — |
-| 14 | W | новое слово: la ambulancia — скорая помощь | — |
-| 15 | W | новое слово: la herida — рана | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la ambulancia — скорая помощь…) | — |
-| 17 | I~: диктант | на слух «el termómetro» → el termómetro | — |
-| 18 | M: пары | Соедините пары: 6 пар (la consulta — приём у врача…) | — |
-| 19 | C~: выбор на слух | на слух «Hubo un accidente y llamaron a la ambul…» → Произошла авария, и вызвали скорую помо… | — |
-| 20 | C~: выбор на слух | на слух «Pon una tirita en la herida de la mano.» → Наклей пластырь на рану на руке. | — |
-| 21 | I: ввод | Limpia bien ___ con agua.Хорошо промой рану водой. → la herida | — |
-| 22 | C: выбор | ¿Tienes un ___? Creo que tengo fiebre. → termómetro | — |
-| 23 | I: ввод | скорая помощь → la ambulancia | — |
-| 24 | I: ввод | рана → la herida | — |
-| 25 | I: ввод | приём у врача → la consulta | — |
+| 8 | I: ввод | приём у врача, консультация → la consulta | — |
+| 9 | I: ввод | медицина, лекарство → la medicina | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la consulta — приём у врача, консульта……) | — |
+| 11 | W | новое слово: el termómetro — термометр, градусник | — |
+| 12 | W | новое слово: la enfermedad — болезнь | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el termómetro — термометр, градусник…) | — |
+| 14 | I: ввод | аспирин → la aspirina | — |
+| 15 | I: ввод | лекарство, медикамент → el medicamento | — |
+| 16 | W | новое слово: la ambulancia — скорая помощь | — |
+| 17 | W | новое слово: la herida — рана | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la ambulancia — скорая помощь…) | — |
+| 19 | I~: диктант | на слух «el termómetro» → el termómetro | — |
+| 20 | M: пары | Соедините пары: 6 пар (la consulta — приём у врача…) | — |
+| 21 | C~: выбор на слух | на слух «Hubo un accidente y llamaron a la ambul…» → Произошла авария, и вызвали скорую помо… | — |
+| 22 | C~: выбор на слух | на слух «Pon una tirita en la herida de la mano.» → Наклей пластырь на рану на руке. | — |
+| 23 | I: ввод | Limpia bien ___ con agua.Хорошо промой рану водой. → la herida | — |
+| 24 | C: выбор | ¿Tienes un ___? Creo que tengo fiebre. → termómetro | — |
+| 25 | I: ввод | скорая помощь → la ambulancia | — |
+| 26 | I: ввод | рана → la herida | — |
+| 27 | I: ввод | приём у врача → la consulta | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `me_encuentro_mal/repaso_recomiendo_4` — «Вспоминаем · возвращать · огурец»
 
@@ -339,8 +350,8 @@
 ## Урок `me_encuentro_mal/vocab_lesiones_cuidados` — «Самочувствие, травмы и забота»
 
 - **Цель:** выучить 8 глаголов и выражений про самочувствие, травмы и уход за здоровьем.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** sentirse, sentir, mejorarse, cuidar de, abrigarse, romperse, hacerse daño, darse un golpe.
-- **Интерактив:** выбор 4, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** sentirse, sentir, mejorarse, cuidar de, abrigarse, romperse, hacerse daño, darse un golpe.
+- **Интерактив:** выбор 4, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -351,27 +362,29 @@
 | 5 | W | новое слово: mejorarse — выздоравливать, идти на поправку | — |
 | 6 | W | новое слово: cuidar de — ухаживать за, заботиться о | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (mejorarse — выздоравливать, идти на ……) | — |
-| 8 | I: ввод | Вспомните по карточке: чувствовать, сожалеть → sentir | — |
+| 8 | I: ввод | чувствовать, сожалеть → sentir | — |
 | 9 | M: пары | Проверьте первую группу слов: 4 пар (sentirse — чувствовать себя…) | — |
 | 10 | W | новое слово: abrigarse — тепло одеваться | — |
 | 11 | W | новое слово: romperse — сломать (себе) | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (abrigarse — тепло одеваться…) | — |
-| 13 | I: ввод | Вспомните по карточке: выздоравливать, идти на поправку → mejorarse | — |
-| 14 | W | новое слово: hacerse daño — пораниться, удариться | — |
-| 15 | W | новое слово: darse un golpe — удариться | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (hacerse daño — пораниться, удариться…) | — |
-| 17 | I~: диктант | на слух «romperse» → romperse | — |
-| 18 | M: пары | Соедините пары: 6 пар (sentirse — чувствовать себя…) | — |
-| 19 | C~: выбор на слух | на слух «Me caí en el hielo y me hice daño en el…» → Я упал на льду и повредил плечо. | — |
-| 20 | C~: выбор на слух | на слух «El niño se dio un golpe en la cabeza.» → Ребёнок ударился головой. | — |
-| 21 | I: ввод | Вспомните по карточке: пораниться, удариться → hacerse daño | — |
-| 22 | C: выбор | Hace viento y frío hoy: ___ antes de salir. → abrígate | — |
-| 23 | I: ввод | пораниться, удариться (инфинитив с hacerse) → hacerse daño | — |
-| 24 | I: ввод | Я ударился коленом. → Me di un golpe en la rodilla | — |
-| 25 | I: ввод | Я чувствую себя лучше. → Me siento mejor | — |
-| 26 | C~: выбор на слух | на слух «darse un golpe» → удариться | — |
+| 13 | I: ввод | выздоравливать, идти на поправку → mejorarse | — |
+| 14 | I: ввод | ухаживать за, заботиться о → cuidar de | — |
+| 15 | W | новое слово: hacerse daño — пораниться, удариться | — |
+| 16 | W | новое слово: darse un golpe — удариться | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (hacerse daño — пораниться, удариться…) | — |
+| 18 | I~: диктант | на слух «romperse» → romperse | — |
+| 19 | I: ввод | тепло одеваться → abrigarse | — |
+| 20 | M: пары | Соедините пары: 6 пар (sentirse — чувствовать себя…) | — |
+| 21 | C~: выбор на слух | на слух «Me caí en el hielo y me hice daño en el…» → Я упал на льду и повредил плечо. | — |
+| 22 | C~: выбор на слух | на слух «El niño se dio un golpe en la cabeza.» → Ребёнок ударился головой. | — |
+| 23 | I: ввод | пораниться, удариться → hacerse daño | — |
+| 24 | C: выбор | Hace viento y frío hoy: ___ antes de salir. → abrígate | — |
+| 25 | I: ввод | пораниться, удариться (инфинитив с hacerse) → hacerse daño | — |
+| 26 | I: ввод | Я ударился коленом. → Me di un golpe en la rodilla | — |
+| 27 | I: ввод | Я чувствую себя лучше. → Me siento mejor | — |
+| 28 | C~: выбор на слух | на слух «darse un golpe» → удариться | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I×2 W×2 M I~ I M C~×2 I C I×3 V~`
 
 ## Урок `me_encuentro_mal/escucha_vocab_medico_farmacia` — «На слух · На приёме»
 
@@ -450,8 +463,8 @@
 ## Урок `me_encuentro_mal/vocab_frases_salud` — «Срочные фразы, температура и рост»
 
 - **Цель:** выучить 8 важных выражений и слов про здоровье, температуру и измерение роста.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** llamar a una ambulancia, tomar medicinas, romperse la pierna, hacer daño, débil, fatal, la temperatura, medir.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** llamar a una ambulancia, tomar medicinas, romperse la pierna, hacer daño, débil, fatal, la temperatura, medir.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -463,31 +476,33 @@
 | 6 | W | новое слово: hacer daño — причинять вред, делать больно | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (romperse la pierna — сломать ногу…) | — |
 | 8 | I~: диктант | на слух «llamar a una ambulancia» → llamar a una ambulancia | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (llamar a una ambulancia — вызвать скорую помощь…) | — |
-| 10 | W | новое слово: débil — слабый | — |
-| 11 | W | новое слово: fatal — очень плохо, ужасно | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (débil — слабый…) | — |
-| 13 | I: ввод | Вспомните по карточке: причинять вред, делать больно → hacer daño | — |
-| 14 | W | новое слово: la temperatura — температура | — |
-| 15 | W | новое слово: medir — иметь рост, измерять | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la temperatura — температура…) | — |
-| 17 | I: ввод | Después de la fiebre me siento un poco ___.После температур… → débil | — |
-| 18 | M: пары | Соедините пары: 6 пар (llamar a una ambulancia — вызвать скорую помощь…) | — |
-| 19 | C~: выбор на слух | на слух «¿Cuánto mide tu hijo ahora?» → Какого роста сейчас твой сын? | — |
-| 20 | C~: выбор на слух | на слух «Tiene una temperatura muy alta, debería…» → У него очень высокая температура, нам с… | — |
-| 21 | I~: диктант | на слух «medir» → medir | — |
-| 22 | C: выбор | Estos zapatos nuevos me ___ en el pie. → hacen daño | — |
-| 23 | I: ввод | температура (слово на t-) → la temperatura | — |
-| 24 | I: ввод | иметь рост, измерять (инфинитив) → medir | — |
-| 25 | I: ввод | Сегодня мне ужасно плохо (с fatal). → Hoy me encuentro fatal | — |
+| 9 | I: ввод | принимать лекарства → tomar medicinas | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (llamar a una ambulancia — вызвать скорую помощь…) | — |
+| 11 | W | новое слово: débil — слабый | — |
+| 12 | W | новое слово: fatal — очень плохо, ужасно | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (débil — слабый…) | — |
+| 14 | I: ввод | причинять вред, делать больно → hacer daño | — |
+| 15 | I: ввод | сломать ногу → romperse la pierna | — |
+| 16 | W | новое слово: la temperatura — температура | — |
+| 17 | W | новое слово: medir — иметь рост, измерять | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la temperatura — температура…) | — |
+| 19 | I: ввод | Después de la fiebre me siento un poco ___.После температур… → débil | — |
+| 20 | M: пары | Соедините пары: 6 пар (llamar a una ambulancia — вызвать скорую помощь…) | — |
+| 21 | C~: выбор на слух | на слух «¿Cuánto mide tu hijo ahora?» → Какого роста сейчас твой сын? | — |
+| 22 | C~: выбор на слух | на слух «Tiene una temperatura muy alta, debería…» → У него очень высокая температура, нам с… | — |
+| 23 | I~: диктант | на слух «medir» → medir | — |
+| 24 | C: выбор | Estos zapatos nuevos me ___ en el pie. → hacen daño | — |
+| 25 | I: ввод | температура (слово на t-) → la temperatura | — |
+| 26 | I: ввод | иметь рост, измерять (инфинитив) → medir | — |
+| 27 | I: ввод | Сегодня мне ужасно плохо (с fatal). → Hoy me encuentro fatal | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `me_encuentro_mal/vocab_deportes_a2` — «Спорт, физкультура и активная жизнь»
 
 - **Цель:** выучить 8 слов про спорт, зарядку, лыжи, коньки и рост.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la altura, la gimnasia, la educación física, deportivo/a, el esquí, patinar, el voleibol, el tenista / la tenista.
-- **Интерактив:** выбор 4, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la altura, la gimnasia, la educación física, deportivo/a, el esquí, patinar, el voleibol, el tenista / la tenista.
+- **Интерактив:** выбор 4, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -498,27 +513,29 @@
 | 5 | W | новое слово: la educación física — физкультура | — |
 | 6 | W | новое слово: deportivo/a — спортивный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la educación física — физкультура…) | — |
-| 8 | I: ввод | Вспомните по карточке: зарядка, гимнастика (с артиклем) → la gimnasia | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la altura — высота, рост…) | — |
-| 10 | W | новое слово: el esquí — лыжи | — |
-| 11 | W | новое слово: patinar — кататься на коньках (или роликах) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el esquí — лыжи…) | — |
-| 13 | I: ввод | En la escuela mi asignatura favorita era ___.В школе моим л… → la educación física | — |
-| 14 | W | новое слово: el voleibol — волейбол | — |
-| 15 | W | новое слово: el tenista / la tenista — теннисист, теннисистка | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el voleibol — волейбол…) | — |
-| 17 | I~: диктант | на слух «patinar» → patinar | — |
-| 18 | M: пары | Соедините пары: 6 пар (la altura — высота, рост…) | — |
-| 19 | C~: выбор на слух | на слух «Deberías hacer un poco de gimnasia o ju…» → Тебе стоило бы делать немного зарядки и… | — |
-| 20 | C~: выбор на слух | на слух «Esa chica juega muy bien: es una tenist…» → Эта девушка играет очень хорошо: она от… | — |
-| 21 | I: ввод | Вспомните по карточке: волейбол (с артиклем) → el voleibol | — |
-| 22 | C: выбор | En invierno me gustaría ir a la montaña para hacer ___. → esquí | — |
+| 8 | I: ввод | зарядка, гимнастика → la gimnasia | — |
+| 9 | I: ввод | высота, рост → la altura | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la altura — высота, рост…) | — |
+| 11 | W | новое слово: el esquí — лыжи | — |
+| 12 | W | новое слово: patinar — кататься на коньках (или роликах) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el esquí — лыжи…) | — |
+| 14 | I: ввод | En la escuela mi asignatura favorita era ___.В школе моим л… → la educación física | — |
+| 15 | W | новое слово: el voleibol — волейбол | — |
+| 16 | W | новое слово: el tenista / la tenista — теннисист, теннисистка | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el voleibol — волейбол…) | — |
+| 18 | I~: диктант | на слух «patinar» → patinar | — |
+| 19 | I: ввод | лыжи → el esquí | — |
+| 20 | M: пары | Соедините пары: 6 пар (la altura — высота, рост…) | — |
+| 21 | C~: выбор на слух | на слух «Deberías hacer un poco de gimnasia o ju…» → Тебе стоило бы делать немного зарядки и… | — |
+| 22 | C~: выбор на слух | на слух «Esa chica juega muy bien: es una tenist…» → Эта девушка играет очень хорошо: она от… | — |
 | 23 | I: ввод | волейбол → el voleibol | — |
-| 24 | I: ввод | теннисист → el tenista | — |
-| 25 | I: ввод | кататься на коньках (инфинитив) → patinar | — |
-| 26 | C~: выбор на слух | на слух «deportivo, deportiva» → спортивный | — |
+| 24 | C: выбор | En invierno me gustaría ir a la montaña para hacer ___. → esquí | — |
+| 25 | I: ввод | волейбол → el voleibol | — |
+| 26 | I: ввод | теннисист → el tenista | — |
+| 27 | I: ввод | кататься на коньках (инфинитив) → patinar | — |
+| 28 | C~: выбор на слух | на слух «deportivo, deportiva» → спортивный | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I W×2 M I~ I M C~×2 I C I×3 V~`
 
 ## Урок `me_encuentro_mal/escucha_vocab_frases_salud` — «На слух · Просим помощи»
 
@@ -558,8 +575,8 @@
 ## Урок `me_encuentro_mal/drill_salud` — «Практика: здоровье, советы и игра»
 
 - **Цель:** выучить 4 слова движения в игре и закрепить условное наклонение и советы врача.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** el balón, el gol, saltar, lanzar.
-- **Интерактив:** выбор 5, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el balón, el gol, saltar, lanzar.
+- **Интерактив:** выбор 5, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -571,20 +588,22 @@
 | 6 | W | новое слово: lanzar — бросать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (saltar — прыгать…) | — |
 | 8 | I: ввод | Los niños juegan con ___ en el patio.Дети играют с мячом во… → el balón | — |
-| 9 | M: пары | Соедините пары: 4 пар (el balón — мяч…) | — |
-| 10 | C: выбор | Si tienes fiebre y te sientes débil, ___ quedarte en casa. → deberías | — |
-| 11 | C: выбор | Buenas tardes, me ___ comprar un termómetro y aspirinas. → gustaría | — |
-| 12 | I: ввод | En voleibol hay que ___ el balón muy alto.В волейболе нужно… → lanzar | — |
-| 13 | C: выбор | Si te duele la rodilla, no deberías ___ ni correr hoy. → saltar | — |
-| 14 | C~: выбор на слух | на слух «Mi amigo se dio un golpe jugando con el…» → Мой друг ударился, играя с мячом, но уж… | — |
-| 15 | C~: выбор на слух | на слух «¿Me podría dar algún medicamento para e…» → Не могли бы вы дать мне какое-нибудь ле… | — |
-| 16 | I: ввод | (tú, deber) ___ abrigarte bien porque hace frío. → Deberías | — |
-| 17 | I: ввод | Тебе стоило бы принимать лекарства. → Deberías tomar medicinas | — |
-| 18 | I: ввод | Нужно вызвать скорую помощь. → Hay que llamar a una ambulancia | — |
-| 19 | B: сборка | Deberías hacer gimnasia cada mañana en casa. | — |
-| 20 | B: сборка | Hoy me siento débil porque tuve fiebre. | — |
+| 9 | I: ввод | гол → el gol | — |
+| 10 | M: пары | Соедините пары: 4 пар (el balón — мяч…) | — |
+| 11 | C: выбор | Si tienes fiebre y te sientes débil, ___ quedarte en casa. → deberías | — |
+| 12 | C: выбор | Buenas tardes, me ___ comprar un termómetro y aspirinas. → gustaría | — |
+| 13 | I: ввод | En voleibol hay que ___ el balón muy alto.В волейболе нужно… → lanzar | — |
+| 14 | I: ввод | прыгать → saltar | — |
+| 15 | C: выбор | Si te duele la rodilla, no deberías ___ ni correr hoy. → saltar | — |
+| 16 | C~: выбор на слух | на слух «Mi amigo se dio un golpe jugando con el…» → Мой друг ударился, играя с мячом, но уж… | — |
+| 17 | C~: выбор на слух | на слух «¿Me podría dar algún medicamento para e…» → Не могли бы вы дать мне какое-нибудь ле… | — |
+| 18 | I: ввод | (tú, deber) ___ abrigarte bien porque hace frío. → Deberías | — |
+| 19 | I: ввод | Тебе стоило бы принимать лекарства. → Deberías tomar medicinas | — |
+| 20 | I: ввод | Нужно вызвать скорую помощь. → Hay que llamar a una ambulancia | — |
+| 21 | B: сборка | Deberías hacer gimnasia cada mañana en casa. | — |
+| 22 | B: сборка | Hoy me siento débil porque tuve fiebre. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M C×2 I C C~×2 I×3 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M C×2 I×2 C C~×2 I×3 B×2`
 
 ## Урок `me_encuentro_mal/escucha_vocab_deportes_a2` — «На слух · После тренировки»
 

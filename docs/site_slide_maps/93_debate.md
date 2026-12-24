@@ -9,8 +9,8 @@
 ## Урок `debate/maqueta` — «Aquí está mi cocina»
 
 - **Цель:** понять, что предлагает Феррер и чего нет на его макете.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** plantear, convocar, la junta, estar en juego.
-- **Интерактив:** выбор 5, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** plantear, convocar, la junta, estar en juego.
+- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: estar en juego — стоять на кону | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la junta — собрание (жильцов, правл……) | — |
 | 11 | I: ввод | ¿Cómo se dice «созывать»? → convocar | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (plantear — ставить (вопрос), предла……) | — |
-| 13 | I: ввод | Сын предложил поменяться: он водит машину, а я хожу в школу… → planteó | — |
-| 14 | I: ввод | Бабушка созвала семью, чтобы объявить: крокетов больше не б… → convocó | — |
-| 15 | I: ввод | ¿Cómo se dice «собрание (жильцов, правления)»? (con el o la) → la junta | — |
-| 16 | I: ввод | На собрании мы два часа говорили об одной лампочке. En la _… → junta | — |
-| 17 | I: ввод | На кону мой брак: тортилья с луком или без? Está ___ mi mat… → en juego | — |
-| 18 | B: сборка | Han convocado una junta para el jueves. | — |
-| 19 | B: сборка | Está en juego el futuro del valle. | — |
-| 20 | C~: выбор на слух | на слух «Mi hijo planteó un cambio: él conduce y…» → Сын предложил поменяться: он водит маши… | — |
-| 21 | C~: выбор на слух | на слух «En la junta hablamos dos horas de una b…» → На собрании мы два часа говорили об одн… | — |
-| 22 | F: мастер фраз | Que decida el valle. | — |
+| 12 | I: ввод | ¿Cómo se dice «ставить (вопрос), предлагать (план)»? → plantear | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (plantear — ставить (вопрос), предла……) | — |
+| 14 | I: ввод | Сын предложил поменяться: он водит машину, а я хожу в школу… → planteó | — |
+| 15 | I: ввод | Бабушка созвала семью, чтобы объявить: крокетов больше не б… → convocó | — |
+| 16 | I: ввод | ¿Cómo se dice «собрание (жильцов, правления)»? (con el o la) → la junta | — |
+| 17 | I: ввод | ¿Cómo se dice «стоять на кону»? → estar en juego | — |
+| 18 | I: ввод | На собрании мы два часа говорили об одной лампочке. En la _… → junta | — |
+| 19 | I: ввод | На кону мой брак: тортилья с луком или без? Está ___ mi mat… → en juego | — |
+| 20 | B: сборка | Han convocado una junta para el jueves. | — |
+| 21 | B: сборка | Está en juego el futuro del valle. | — |
+| 22 | C~: выбор на слух | на слух «Mi hijo planteó un cambio: él conduce y…» → Сын предложил поменяться: он водит маши… | — |
+| 23 | C~: выбор на слух | на слух «En la junta hablamos dos horas de una b…» → На собрании мы два часа говорили об одн… | — |
+| 24 | F: мастер фраз | Que decida el valle. | — |
 
-Сигнатура: `T(text+table+dialogue) C@maqueta_93×3 W×2 M W×2 M I M I×5 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@maqueta_93×3 W×2 M W×2 M I×2 M I×6 B×2 C~×2 F`
 
 ## Урок `debate/conectores` — «Las palabras pequeñas»
 
@@ -69,8 +71,8 @@
 ## Урок `debate/vocab_pueblo` — «Once charcos»
 
 - **Цель:** говорить о земле, воде и жителях долины.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** la sequía, el entorno, los residuos, asfaltado, el adosado, la densidad, la natalidad, el núcleo.
-- **Интерактив:** выбор 7, ввод 16, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** la sequía, el entorno, los residuos, asfaltado, el adosado, la densidad, la natalidad, el núcleo.
+- **Интерактив:** выбор 7, ввод 18, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -84,39 +86,41 @@
 | 8 | W | новое слово: asfaltado — асфальтированный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (los residuos — отходы…) | — |
 | 10 | I~: диктант | на слух «el entorno» → el entorno | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la sequía — засуха…) | — |
-| 12 | I: ввод | В засуху мы научились мыть посуду одной чашкой воды. En la … → sequía | — |
-| 13 | I: ввод | Вокруг отеля тишина: до первой дискотеки сорок поворотов. E… → entorno | — |
-| 14 | I: ввод | В моём холодильнике не еда, а отходы. En mi nevera no hay c… → residuos | — |
-| 15 | W | новое слово: el adosado — дом в ряду одинаковых, таунхаус | — |
-| 16 | W | новое слово: la densidad — плотность | — |
-| 17 | M: пары | Relaciona de memoria: 3 пар (el adosado — дом в ряду одинаковых, т……) | — |
-| 18 | I: ввод | ¿Cómo se dice «отходы»? (con el o la) → los residuos | — |
-| 19 | W | новое слово: la natalidad — рождаемость | — |
-| 20 | W | новое слово: el núcleo — ядро, центр, суть | — |
-| 21 | M: пары | Relaciona de memoria: 3 пар (la natalidad — рождаемость…) | — |
-| 22 | I: ввод | ___ de población es muy baja.Плотность населения очень низк… → la densidad | — |
-| 23 | M: пары | Relaciona las parejas: 4 пар (el adosado — дом в ряду одинаковых, т……) | — |
-| 24 | I: ввод | На моей улице тридцать одинаковых домиков: я уже дважды поу… → adosados | — |
-| 25 | I: ввод | Плотность моего чемодана беспокоит людей в аэропорту. La __… → densidad | — |
-| 26 | I~: диктант | на слух «la natalidad» → la natalidad | — |
-| 27 | I: ввод | На три ночи погас свет, а через девять месяцев выросла рожд… → natalidad | — |
-| 28 | I: ввод | Суть проблемы в том, что храпим мы оба. El ___ del problema… → núcleo | — |
-| 29 | C: выбор | «Llevamos cuatro meses mirando al cielo, y nada». → De una sequía. | — |
-| 30 | C: выбор | «En 2020 nacieron dos, y este año, siete». → De la natalidad. | — |
-| 31 | C: выбор | «Aquí viven ocho personas por kilómetro; en Madrid, cinco m… → De la densidad. | — |
-| 32 | I: ввод | Las casas son todas iguales y se tocan: son ___. → adosados | — |
-| 33 | I: ввод | Fregamos con una taza de agua por culpa de la ___. → sequía | — |
-| 34 | I: ввод | Los (residuo) ___ del restaurante se los comen las gallinas. → residuos | — |
-| 35 | I~: диктант | на слух «En la sequía aprendimos a fregar con un…» → sequía | — |
-| 36 | I~: диктант | на слух «Vive al final de un camino sin asfaltar…» → Asfaltado | — |
-| 37 | B: сборка | Fue el año de la sequía. | — |
-| 38 | B: сборка | La densidad de población es muy baja. | — |
-| 39 | C~: выбор на слух | на слух «En la sequía aprendimos a fregar con un…» → В засуху мы научились мыть посуду одной… | — |
-| 40 | C~: выбор на слух | на слух «En mi calle hay treinta adosados iguale…» → На моей улице тридцать одинаковых домик… | — |
-| 41 | F: мастер фраз | A las ovejas no les han preguntado. | — |
+| 11 | I: ввод | ¿Cómo se dice «засуха»? (con el o la) → la sequía | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la sequía — засуха…) | — |
+| 13 | I: ввод | В засуху мы научились мыть посуду одной чашкой воды. En la … → sequía | — |
+| 14 | I: ввод | Вокруг отеля тишина: до первой дискотеки сорок поворотов. E… → entorno | — |
+| 15 | I: ввод | В моём холодильнике не еда, а отходы. En mi nevera no hay c… → residuos | — |
+| 16 | W | новое слово: el adosado — дом в ряду одинаковых, таунхаус | — |
+| 17 | W | новое слово: la densidad — плотность | — |
+| 18 | M: пары | Relaciona de memoria: 3 пар (el adosado — дом в ряду одинаковых, т……) | — |
+| 19 | I: ввод | ¿Cómo se dice «отходы»? (con el o la) → los residuos | — |
+| 20 | W | новое слово: la natalidad — рождаемость | — |
+| 21 | W | новое слово: el núcleo — ядро, центр, суть | — |
+| 22 | M: пары | Relaciona de memoria: 3 пар (la natalidad — рождаемость…) | — |
+| 23 | I: ввод | ___ de población es muy baja.Плотность населения очень низк… → la densidad | — |
+| 24 | I: ввод | ¿Cómo se dice «дом в ряду одинаковых, таунхаус»? (con el o … → el adosado | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (el adosado — дом в ряду одинаковых, т……) | — |
+| 26 | I: ввод | На моей улице тридцать одинаковых домиков: я уже дважды поу… → adosados | — |
+| 27 | I: ввод | Плотность моего чемодана беспокоит людей в аэропорту. La __… → densidad | — |
+| 28 | I~: диктант | на слух «la natalidad» → la natalidad | — |
+| 29 | I: ввод | На три ночи погас свет, а через девять месяцев выросла рожд… → natalidad | — |
+| 30 | I: ввод | Суть проблемы в том, что храпим мы оба. El ___ del problema… → núcleo | — |
+| 31 | C: выбор | «Llevamos cuatro meses mirando al cielo, y nada». → De una sequía. | — |
+| 32 | C: выбор | «En 2020 nacieron dos, y este año, siete». → De la natalidad. | — |
+| 33 | C: выбор | «Aquí viven ocho personas por kilómetro; en Madrid, cinco m… → De la densidad. | — |
+| 34 | I: ввод | Las casas son todas iguales y se tocan: son ___. → adosados | — |
+| 35 | I: ввод | Fregamos con una taza de agua por culpa de la ___. → sequía | — |
+| 36 | I: ввод | Los (residuo) ___ del restaurante se los comen las gallinas. → residuos | — |
+| 37 | I~: диктант | на слух «En la sequía aprendimos a fregar con un…» → sequía | — |
+| 38 | I~: диктант | на слух «Vive al final de un camino sin asfaltar…» → Asfaltado | — |
+| 39 | B: сборка | Fue el año de la sequía. | — |
+| 40 | B: сборка | La densidad de población es muy baja. | — |
+| 41 | C~: выбор на слух | на слух «En la sequía aprendimos a fregar con un…» → В засуху мы научились мыть посуду одной… | — |
+| 42 | C~: выбор на слух | на слух «En mi calle hay treinta adosados iguale…» → На моей улице тридцать одинаковых домик… | — |
+| 43 | F: мастер фраз | A las ovejas no les han preguntado. | — |
 
-Сигнатура: `T(text+table+dialogue) C@agua_93×2 W×2 M W×2 M I~ M I×3 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@agua_93×2 W×2 M W×2 M I~ I M I×3 W×2 M I W×2 M I×2 M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `debate/de_construirse` — «De no llover…»
 
@@ -171,8 +175,8 @@
 ## Урок `debate/proyecto` — «Universo Nieve»
 
 - **Цель:** прочитать проект и то, что деревня написала на полях.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** constituir, un promedio, creciente.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** constituir, un promedio, creciente.
+- **Интерактив:** выбор 5, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -188,22 +192,23 @@
 | 10 | I: ввод | Два стула и цветок составляют всю мою гостиную. Dos sillas … → constituyen | — |
 | 11 | I: ввод | В среднем я теряю два зонта в год, а нахожу один. Pierdo un… → promedio | — |
 | 12 | I~: диктант | на слух «un promedio» → un promedio | — |
-| 13 | I: ввод | Он смотрит на торт с растущим интересом, а диета началась с… → creciente | — |
-| 14 | I: ввод | Si no se hace nada, el valle no existirá. → De no (hacerse)… → hacerse | — |
-| 15 | I: ввод | Harán casas a fin de que los trabajadores (vivir) ___ cerca. → vivan | — |
-| 16 | B: сборка | Esto constituye un problema creciente para el valle. | — |
-| 17 | C~: выбор на слух | на слух «Dos sillas y una planta constituyen tod…» → Два стула и цветок составляют всю мою г… | — |
-| 18 | C~: выбор на слух | на слух «Pierdo un promedio de dos paraguas al a…» → В среднем я теряю два зонта в год, а на… | — |
-| 19 | O: письмо по признакам | Escribe tú al margen. Elige dos puntos del proyecto: di que…; образец: Carretera: sí, y cuanto antes. Son cuar… | — |
-| 20 | F: мастер фраз | Al margen no hay nada. | — |
+| 13 | I: ввод | ¿Cómo se dice «составлять, образовывать»? → constituir | — |
+| 14 | I: ввод | Он смотрит на торт с растущим интересом, а диета началась с… → creciente | — |
+| 15 | I: ввод | Si no se hace nada, el valle no existirá. → De no (hacerse)… → hacerse | — |
+| 16 | I: ввод | Harán casas a fin de que los trabajadores (vivir) ___ cerca. → vivan | — |
+| 17 | B: сборка | Esto constituye un problema creciente para el valle. | — |
+| 18 | C~: выбор на слух | на слух «Dos sillas y una planta constituyen tod…» → Два стула и цветок составляют всю мою г… | — |
+| 19 | C~: выбор на слух | на слух «Pierdo un promedio de dos paraguas al a…» → В среднем я теряю два зонта в год, а на… | — |
+| 20 | O: письмо по признакам | Escribe tú al margen. Elige dos puntos del proyecto: di que…; образец: Carretera: sí, y cuanto antes. Son cuar… | — |
+| 21 | F: мастер фраз | Al margen no hay nada. | — |
 
-Сигнатура: `T(text+table+reading) C@universo_nieve×3 W×3 M×2 I×2 I~ I×3 B C~×2 O F`
+Сигнатура: `T(text+table+reading) C@universo_nieve×3 W×3 M×2 I×2 I~ I×4 B C~×2 O F`
 
 ## Урок `debate/vocab_debate` — «Desde mi punto de vista»
 
 - **Цель:** высказать мнение, усомниться и уточнить.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** desde mi punto de vista, argumentar, exponer, ser partidario de, poner en duda, matizar, encabezar, el enfrentamiento.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
+- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** desde mi punto de vista, argumentar, exponer, ser partidario de, poner en duda, matizar, encabezar, el enfrentamiento.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 22 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -226,32 +231,34 @@
 | 17 | W | новое слово: matizar — уточнять, смягчать мысль | — |
 | 18 | M: пары | Relaciona de memoria: 3 пар (poner en duda — ставить под сомнение…) | — |
 | 19 | I: ввод | ¿Cómo se dice «излагать»? → exponer | — |
-| 20 | W | новое слово: encabezar — возглавлять | — |
-| 21 | W | новое слово: el enfrentamiento — столкновение, противостояние | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (encabezar — возглавлять…) | — |
-| 23 | I~: диктант | на слух «matizar» → matizar | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (poner en duda — ставить под сомнение…) | — |
-| 25 | I: ввод | Тёща поставила под сомнение мой рис при двенадцати гостях. … → puso en | — |
-| 26 | I: ввод | Он сказал, что я плохо готовлю. Потом уточнил: чтобы я не г… → matizó | — |
-| 27 | I: ввод | ¿Cómo se dice «возглавлять»? → encabezar | — |
-| 28 | I: ввод | Моя тётя возглавила демонстрацию, потому что не знала дорог… → encabezó | — |
-| 29 | I: ввод | Противостояние кота и пылесоса длится уже шесть лет. El ___… → enfrentamiento | — |
-| 30 | C: выбор | «He dicho “nunca”. Bueno, casi nunca». → Matiza. | — |
-| 31 | C: выбор | «¿Doscientos? ¿Seguro? ¿Quién los ha contado?» → Pone en duda un número. | — |
-| 32 | C: выбор | «Primero, el agua; segundo, los árboles; tercero, el ruido». → Expone sus razones. | — |
-| 33 | I: ввод | Desde mi punto de ___, un pueblo sin bar es un mapa. → vista | — |
-| 34 | I: ввод | Reme es (partidario) ___ del proyecto y se lo dice a la car… → partidaria | — |
-| 35 | I: ввод | Nadie pone en ___ que el perro sea el jefe. → duda | — |
-| 36 | I~: диктант | на слух «Argumentó durante una hora que no estab…» → Argumentó | — |
-| 37 | I~: диктант | на слух «Dijo que cocino mal. Luego matizó: que …» → matizó | — |
-| 38 | B: сборка | Desde mi punto de vista, es un error. | — |
-| 39 | B: сборка | Soy partidario de esperar. | — |
-| 40 | C~: выбор на слух | на слух «Argumentó durante una hora que no estab…» → Он целый час приводил доводы, что не хр… | — |
-| 41 | C~: выбор на слух | на слух «Mi tía encabezó la manifestación porque…» → Моя тётя возглавила демонстрацию, потом… | — |
-| 42 | O: письмо по признакам | Expón tu opinión sobre algo pequeño de lo que tu casa o tu …; образец: Desde mi punto de vista, la ventana se … | — |
-| 43 | F: мастер фраз | Hasta que les crezca el pelo. | — |
+| 20 | I: ввод | ¿Cómo se dice «быть сторонником»? → ser partidario de | — |
+| 21 | W | новое слово: encabezar — возглавлять | — |
+| 22 | W | новое слово: el enfrentamiento — столкновение, противостояние | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (encabezar — возглавлять…) | — |
+| 24 | I~: диктант | на слух «matizar» → matizar | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (poner en duda — ставить под сомнение…) | — |
+| 26 | I: ввод | Тёща поставила под сомнение мой рис при двенадцати гостях. … → puso en | — |
+| 27 | I: ввод | Он сказал, что я плохо готовлю. Потом уточнил: чтобы я не г… → matizó | — |
+| 28 | I: ввод | ¿Cómo se dice «возглавлять»? → encabezar | — |
+| 29 | I: ввод | ¿Cómo se dice «столкновение, противостояние»? (con el o la) → el enfrentamiento | — |
+| 30 | I: ввод | Моя тётя возглавила демонстрацию, потому что не знала дорог… → encabezó | — |
+| 31 | I: ввод | Противостояние кота и пылесоса длится уже шесть лет. El ___… → enfrentamiento | — |
+| 32 | C: выбор | «He dicho “nunca”. Bueno, casi nunca». → Matiza. | — |
+| 33 | C: выбор | «¿Doscientos? ¿Seguro? ¿Quién los ha contado?» → Pone en duda un número. | — |
+| 34 | C: выбор | «Primero, el agua; segundo, los árboles; tercero, el ruido». → Expone sus razones. | — |
+| 35 | I: ввод | Desde mi punto de ___, un pueblo sin bar es un mapa. → vista | — |
+| 36 | I: ввод | Reme es (partidario) ___ del proyecto y se lo dice a la car… → partidaria | — |
+| 37 | I: ввод | Nadie pone en ___ que el perro sea el jefe. → duda | — |
+| 38 | I~: диктант | на слух «Argumentó durante una hora que no estab…» → Argumentó | — |
+| 39 | I~: диктант | на слух «Dijo que cocino mal. Luego matizó: que …» → matizó | — |
+| 40 | B: сборка | Desde mi punto de vista, es un error. | — |
+| 41 | B: сборка | Soy partidario de esperar. | — |
+| 42 | C~: выбор на слух | на слух «Argumentó durante una hora que no estab…» → Он целый час приводил доводы, что не хр… | — |
+| 43 | C~: выбор на слух | на слух «Mi tía encabezó la manifestación porque…» → Моя тётя возглавила демонстрацию, потом… | — |
+| 44 | O: письмо по признакам | Expón tu opinión sobre algo pequeño de lo que tu casa o tu …; образец: Desde mi punto de vista, la ventana se … | — |
+| 45 | F: мастер фраз | Hasta que les crezca el pelo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@turno_93×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@turno_93×2 W×2 M W×2 M I M I×4 W×2 M I×2 W×2 M I~ M I×6 C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `debate/escucha_uno` — «На слух · Вода и доводы»
 
@@ -306,8 +313,8 @@
 ## Урок `debate/vocab_consumo` — «Treinta y un kilos»
 
 - **Цель:** говорить о том, что мы тратим и выбрасываем.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el desperdicio, el consumidor, la reutilización, la eliminación, restringir, la alternativa, tender a, moderar.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el desperdicio, el consumidor, la reutilización, la eliminación, restringir, la alternativa, tender a, moderar.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -321,40 +328,42 @@
 | 8 | W | новое слово: la eliminación — устранение, уничтожение | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la reutilización — повторное использование…) | — |
 | 10 | I: ввод | ¿Cómo se dice «пустая трата, выброшенное»? (con el o la) → el desperdicio | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el desperdicio — пустая трата, выброшенное…) | — |
-| 12 | I: ввод | Выбросить корочку от пиццы — расточительство, бросить её пс… → desperdicio | — |
-| 13 | I: ввод | Я ответственный потребитель: читаю этикетку, а потом съедаю… → consumidor | — |
-| 14 | I: ввод | Чтобы передаривать свадебные подарки, нужна хорошая память.… → reutilización | — |
-| 15 | I: ввод | Устранение последнего куска торта прошло быстро и без свиде… → eliminación | — |
-| 16 | W | новое слово: restringir — ограничивать | — |
-| 17 | W | новое слово: la alternativa — альтернатива, другой вариант | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (restringir — ограничивать…) | — |
-| 19 | I: ввод | Pagan por ___ de residuos.Они платят за уничтожение отходов. → la eliminación | — |
-| 20 | W | новое слово: tender a — иметь склонность, тяготеть к | — |
-| 21 | W | новое слово: moderar — умерять, смягчать | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (tender a — иметь склонность, тяготе……) | — |
-| 23 | I~: диктант | на слух «restringir» → restringir | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (restringir — ограничивать…) | — |
-| 25 | I: ввод | Врач ограничил мне кофе до одной чашки; я купил чашку побол… → restringió | — |
-| 26 | I: ввод | Мытью посуды есть альтернатива: есть стоя и со сковороды. H… → alternativa | — |
-| 27 | I: ввод | ¿Cómo se dice «умерять, смягчать»? → moderar | — |
-| 28 | I: ввод | Мой сын склонен исчезать, когда слышит слово «мусор». Mi hi… → tiende a | — |
-| 29 | I: ввод | Я попросил его умерить голос, и теперь он храпит потише. Le… → moderara | — |
-| 30 | C: выбор | La botella de aceite que ahora es un florero. → Reutilización. | — |
-| 31 | C: выбор | Veinte panes en la basura, un domingo. → Un desperdicio. | — |
-| 32 | C: выбор | «O el tren, o andando. Tú eliges». → Son dos alternativas. | — |
-| 33 | I: ввод | En agosto el ayuntamiento (restringir) ___ el agua a dos ho… → restringió | — |
-| 34 | I: ввод | Los lunes (tender, yo) ___ a decir que no a todo. → tiendo | — |
-| 35 | I: ввод | Baja un poco la voz: hay que (moderar) ___ el tono. → moderar | — |
-| 36 | I~: диктант | на слух «La reutilización de los regalos de boda…» → reutilización | — |
-| 37 | I~: диктант | на слух «Le pedí que moderara la voz, y ahora ro…» → moderara | — |
-| 38 | B: сборка | Van a restringir el agua. | — |
-| 39 | B: сборка | Los precios tienden a subir. | — |
-| 40 | C~: выбор на слух | на слух «Tirar la corteza de la pizza es un desp…» → Выбросить корочку от пиццы — расточител… | — |
-| 41 | C~: выбор на слух | на слух «Mi hijo tiende a desaparecer cuando oye…» → Мой сын склонен исчезать, когда слышит … | — |
-| 42 | F: мастер фраз | Pasado, coliflor. | — |
+| 11 | I: ввод | ¿Cómo se dice «потребитель»? (con el o la) → el consumidor | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el desperdicio — пустая трата, выброшенное…) | — |
+| 13 | I: ввод | Выбросить корочку от пиццы — расточительство, бросить её пс… → desperdicio | — |
+| 14 | I: ввод | Я ответственный потребитель: читаю этикетку, а потом съедаю… → consumidor | — |
+| 15 | I: ввод | Чтобы передаривать свадебные подарки, нужна хорошая память.… → reutilización | — |
+| 16 | I: ввод | Устранение последнего куска торта прошло быстро и без свиде… → eliminación | — |
+| 17 | W | новое слово: restringir — ограничивать | — |
+| 18 | W | новое слово: la alternativa — альтернатива, другой вариант | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (restringir — ограничивать…) | — |
+| 20 | I: ввод | Pagan por ___ de residuos.Они платят за уничтожение отходов. → la eliminación | — |
+| 21 | I: ввод | ¿Cómo se dice «повторное использование»? (con el o la) → la reutilización | — |
+| 22 | W | новое слово: tender a — иметь склонность, тяготеть к | — |
+| 23 | W | новое слово: moderar — умерять, смягчать | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (tender a — иметь склонность, тяготе……) | — |
+| 25 | I~: диктант | на слух «restringir» → restringir | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (restringir — ограничивать…) | — |
+| 27 | I: ввод | Врач ограничил мне кофе до одной чашки; я купил чашку побол… → restringió | — |
+| 28 | I: ввод | Мытью посуды есть альтернатива: есть стоя и со сковороды. H… → alternativa | — |
+| 29 | I: ввод | ¿Cómo se dice «умерять, смягчать»? → moderar | — |
+| 30 | I: ввод | Мой сын склонен исчезать, когда слышит слово «мусор». Mi hi… → tiende a | — |
+| 31 | I: ввод | Я попросил его умерить голос, и теперь он храпит потише. Le… → moderara | — |
+| 32 | C: выбор | La botella de aceite que ahora es un florero. → Reutilización. | — |
+| 33 | C: выбор | Veinte panes en la basura, un domingo. → Un desperdicio. | — |
+| 34 | C: выбор | «O el tren, o andando. Tú eliges». → Son dos alternativas. | — |
+| 35 | I: ввод | En agosto el ayuntamiento (restringir) ___ el agua a dos ho… → restringió | — |
+| 36 | I: ввод | Los lunes (tender, yo) ___ a decir que no a todo. → tiendo | — |
+| 37 | I: ввод | Baja un poco la voz: hay que (moderar) ___ el tono. → moderar | — |
+| 38 | I~: диктант | на слух «La reutilización de los regalos de boda…» → reutilización | — |
+| 39 | I~: диктант | на слух «Le pedí que moderara la voz, y ahora ro…» → moderara | — |
+| 40 | B: сборка | Van a restringir el agua. | — |
+| 41 | B: сборка | Los precios tienden a subir. | — |
+| 42 | C~: выбор на слух | на слух «Tirar la corteza de la pizza es un desp…» → Выбросить корочку от пиццы — расточител… | — |
+| 43 | C~: выбор на слух | на слух «Mi hijo tiende a desaparecer cuando oye…» → Мой сын склонен исчезать, когда слышит … | — |
+| 44 | F: мастер фраз | Pasado, coliflor. | — |
 
-Сигнатура: `T(text+table+dialogue) C@basura_93×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@basura_93×2 W×2 M W×2 M I×2 M I×4 W×2 M I×2 W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `debate/dad_izar` — «Cuarenta y una palabras largas»
 
@@ -411,8 +420,8 @@
 ## Урок `debate/vocab_sociedad` — «Con las tijeras en la mano»
 
 - **Цель:** говорить о неравенстве, росте и благосостоянии.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el bienestar, el crecimiento, el índice, masivo, la desigualdad, la globalización, la corrupción, la delincuencia.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
+- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** el bienestar, el crecimiento, el índice, masivo, la desigualdad, la globalización, la corrupción, la delincuencia.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 22 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -426,47 +435,49 @@
 | 8 | W | новое слово: masivo — массовый | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el índice — показатель, уровень…) | — |
 | 10 | I: ввод | ___ es lento.Рост медленный. → el crecimiento | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el bienestar — благосостояние, благопол……) | — |
-| 12 | I: ввод | Благополучие начинается, когда снимаешь ботинки. El ___ emp… → bienestar | — |
-| 13 | I: ввод | Рост моего сына измеряется в штанах. El ___ de mi hijo se m… → crecimiento | — |
-| 14 | I: ввод | У меня свой индекс счастья: часы без поиска очков. Tengo mi… → índice | — |
-| 15 | I: ввод | Когда дядя достал гитару, началось массовое бегство. Hubo u… → masiva | — |
-| 16 | W | новое слово: la desigualdad — неравенство | — |
-| 17 | W | новое слово: la globalización — глобализация | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la desigualdad — неравенство…) | — |
-| 19 | I: ввод | ___ de paro ha bajado.Уровень безработицы снизился. → el índice | — |
-| 20 | W | новое слово: la corrupción — коррупция | — |
-| 21 | W | новое слово: la delincuencia — преступность | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la corrupción — коррупция…) | — |
-| 23 | I~: диктант | на слух «la globalización» → la globalización | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la desigualdad — неравенство…) | — |
-| 25 | I: ввод | Неравенство начинается с дивана: у пса там два места. La __… → desigualdad | — |
-| 26 | I: ввод | Глобализация — это есть суши в деревне без моря, зато с пас… → globalización | — |
-| 27 | I: ввод | ¿Cómo se dice «коррупция»? (con el o la) → la corrupción | — |
-| 28 | I: ввод | В моём доме коррупция: дед покупает голоса за конфеты. En m… → corrupción | — |
-| 29 | I: ввод | Преступность у нас на четырёх лапах и забирается через окно… → delincuencia | — |
-| 30 | C: выбор | Un barrio tiene tres hospitales, y otro, ninguno. → Es desigualdad. | — |
-| 31 | C: выбор | El alcalde le dio el contrato a su cuñado, y el cuñado, un … → Es corrupción. | — |
-| 32 | C: выбор | La misma camiseta en Lima, en Roma y en mi armario. → Es la globalización. | — |
-| 33 | I: ввод | El primer día de rebajas hubo una llegada (masivo) ___ de s… → masiva | — |
-| 34 | I: ввод | El (crecer → sustantivo) ___ de la planta me obligó a cambi… → crecimiento | — |
-| 35 | I: ввод | Todos somos iguales, pero la (desigual → sustantivo) ___ se… → desigualdad | — |
-| 36 | I~: диктант | на слух «La desigualdad empieza en el sofá: el p…» → desigualdad | — |
-| 37 | I~: диктант | на слух «Aquí la delincuencia tiene cuatro patas…» → delincuencia | — |
-| 38 | B: сборка | El bienestar de la gente es lo primero. | — |
-| 39 | B: сборка | El índice de paro ha bajado. | — |
-| 40 | C~: выбор на слух | на слух «El crecimiento de mi hijo se mide en pa…» → Рост моего сына измеряется в штанах. | — |
-| 41 | C~: выбор на слух | на слух «En mi casa hay corrupción: el abuelo co…» → В моём доме коррупция: дед покупает гол… | — |
-| 42 | O: письмо по признакам | Inventa tres índices para medir el bienestar de tu casa, de…; образец: Índice de ascensor: dos saludos de cada… | — |
-| 43 | F: мастер фраз | Por eso no te corto de más. | — |
+| 11 | I: ввод | ¿Cómo se dice «благосостояние, благополучие»? (con el o la) → el bienestar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el bienestar — благосостояние, благопол……) | — |
+| 13 | I: ввод | Благополучие начинается, когда снимаешь ботинки. El ___ emp… → bienestar | — |
+| 14 | I: ввод | Рост моего сына измеряется в штанах. El ___ de mi hijo se m… → crecimiento | — |
+| 15 | I: ввод | У меня свой индекс счастья: часы без поиска очков. Tengo mi… → índice | — |
+| 16 | I: ввод | Когда дядя достал гитару, началось массовое бегство. Hubo u… → masiva | — |
+| 17 | W | новое слово: la desigualdad — неравенство | — |
+| 18 | W | новое слово: la globalización — глобализация | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la desigualdad — неравенство…) | — |
+| 20 | I: ввод | ___ de paro ha bajado.Уровень безработицы снизился. → el índice | — |
+| 21 | W | новое слово: la corrupción — коррупция | — |
+| 22 | W | новое слово: la delincuencia — преступность | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la corrupción — коррупция…) | — |
+| 24 | I~: диктант | на слух «la globalización» → la globalización | — |
+| 25 | I: ввод | ¿Cómo se dice «неравенство»? (con el o la) → la desigualdad | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la desigualdad — неравенство…) | — |
+| 27 | I: ввод | Неравенство начинается с дивана: у пса там два места. La __… → desigualdad | — |
+| 28 | I: ввод | Глобализация — это есть суши в деревне без моря, зато с пас… → globalización | — |
+| 29 | I: ввод | ¿Cómo se dice «коррупция»? (con el o la) → la corrupción | — |
+| 30 | I: ввод | В моём доме коррупция: дед покупает голоса за конфеты. En m… → corrupción | — |
+| 31 | I: ввод | Преступность у нас на четырёх лапах и забирается через окно… → delincuencia | — |
+| 32 | C: выбор | Un barrio tiene tres hospitales, y otro, ninguno. → Es desigualdad. | — |
+| 33 | C: выбор | El alcalde le dio el contrato a su cuñado, y el cuñado, un … → Es corrupción. | — |
+| 34 | C: выбор | La misma camiseta en Lima, en Roma y en mi armario. → Es la globalización. | — |
+| 35 | I: ввод | El primer día de rebajas hubo una llegada (masivo) ___ de s… → masiva | — |
+| 36 | I: ввод | El (crecer → sustantivo) ___ de la planta me obligó a cambi… → crecimiento | — |
+| 37 | I: ввод | Todos somos iguales, pero la (desigual → sustantivo) ___ se… → desigualdad | — |
+| 38 | I~: диктант | на слух «La desigualdad empieza en el sofá: el p…» → desigualdad | — |
+| 39 | I~: диктант | на слух «Aquí la delincuencia tiene cuatro patas…» → delincuencia | — |
+| 40 | B: сборка | El bienestar de la gente es lo primero. | — |
+| 41 | B: сборка | El índice de paro ha bajado. | — |
+| 42 | C~: выбор на слух | на слух «El crecimiento de mi hijo se mide en pa…» → Рост моего сына измеряется в штанах. | — |
+| 43 | C~: выбор на слух | на слух «En mi casa hay corrupción: el abuelo co…» → В моём доме коррупция: дед покупает гол… | — |
+| 44 | O: письмо по признакам | Inventa tres índices para medir el bienestar de tu casa, de…; образец: Índice de ascensor: dos saludos de cada… | — |
+| 45 | F: мастер фраз | Por eso no te corto de más. | — |
 
-Сигнатура: `T(text+table+dialogue) C@tijeras_93×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@tijeras_93×2 W×2 M W×2 M I×2 M I×4 W×2 M I W×2 M I~ I M I×5 C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `debate/columnas` — «Dos columnas»
 
 - **Цель:** прочитать двух авторов, которые оба правы наполовину.
-- **Длина:** 24 шага, около 12 минут. **Новая лексика:** la hipocresía, agrícola, el suburbio, en lo que toca a.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 25 шагов, около 13 минут. **Новая лексика:** la hipocresía, agrícola, el suburbio, en lo que toca a.
+- **Интерактив:** выбор 6, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -485,23 +496,24 @@
 | 13 | I: ввод | Чистое лицемерие: написал в профиле «здоровый образ жизни» … → hipocresía | — |
 | 14 | I: ввод | Мой сельскохозяйственный опыт: один горшок и большое чувств… → agrícola | — |
 | 15 | B: сборка | en lo que toca a | — |
-| 16 | I: ввод | Навигатор называет мою окраину «центром», за что я ему благ… → suburbio | — |
-| 17 | C: выбор | En ___ toca a fregar, mi hermano prefiere escuchar a los ex… → lo que | — |
-| 18 | I: ввод | Aunque el proyecto (tener) ___ defectos, tiene una carreter… → tenga | — |
-| 19 | I: ввод | Quiero la carretera para que (subir) ___ el veterinario. → suba | — |
-| 20 | B: сборка | Aunque huela mal es el trabajo de mi familia. | — |
-| 21 | C~: выбор на слух | на слух «Pura hipocresía: puso «vida sana» en su…» → Чистое лицемерие: написал в профиле «зд… | — |
-| 22 | C~: выбор на слух | на слух «El GPS llama «centro» a mi suburbio, y …» → Навигатор называет мою окраину «центром… | — |
-| 23 | O: письмо по признакам | Elige la columna que menos te convence. Resume su mejor arg…; образец: Elena Gracia dice que nadie tiene derec… | — |
-| 24 | F: мастер фраз | «No» tampoco es un plan. | — |
+| 16 | I: ввод | ¿Cómo se dice «бедная окраина, пригород»? (con el o la) → el suburbio | — |
+| 17 | I: ввод | Навигатор называет мою окраину «центром», за что я ему благ… → suburbio | — |
+| 18 | C: выбор | En ___ toca a fregar, mi hermano prefiere escuchar a los ex… → lo que | — |
+| 19 | I: ввод | Aunque el proyecto (tener) ___ defectos, tiene una carreter… → tenga | — |
+| 20 | I: ввод | Quiero la carretera para que (subir) ___ el veterinario. → suba | — |
+| 21 | B: сборка | Aunque huela mal es el trabajo de mi familia. | — |
+| 22 | C~: выбор на слух | на слух «Pura hipocresía: puso «vida sana» en su…» → Чистое лицемерие: написал в профиле «зд… | — |
+| 23 | C~: выбор на слух | на слух «El GPS llama «centro» a mi suburbio, y …» → Навигатор называет мою окраину «центром… | — |
+| 24 | O: письмо по признакам | Elige la columna que menos te convence. Resume su mejor arg…; образец: Elena Gracia dice que nadie tiene derec… | — |
+| 25 | F: мастер фраз | «No» tampoco es un plan. | — |
 
-Сигнатура: `T(text+table+reading+reading) C@camareros_93×3 W×2 M W×2 M I M I×2 B I C I×2 B C~×2 O F`
+Сигнатура: `T(text+table+reading+reading) C@camareros_93×3 W×2 M W×2 M I M I×2 B I×2 C I×2 B C~×2 O F`
 
 ## Урок `debate/vocab_tenso` — «Se sentó detrás»
 
 - **Цель:** говорить о напряжении, отставке и твёрдой позиции.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** dimitir, tenso, la pasividad, dar por hecho, comprometido, coherente, radicalmente, implicar.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** dimitir, tenso, la pasividad, dar por hecho, comprometido, coherente, radicalmente, implicar.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 22 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -515,41 +527,43 @@
 | 8 | W | новое слово: dar por hecho — принимать как должное, считать решённым | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la pasividad — пассивность…) | — |
 | 10 | I~: диктант | на слух «tenso» → tenso | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (dimitir — подать в отставку…) | — |
-| 12 | I: ввод | Мама подала в отставку в понедельник: оставила фартук на ст… → dimitió | — |
-| 13 | I: ввод | Ужин был напряжённым: кто-то произнёс слово «Монополия». Fu… → tensa | — |
-| 14 | I: ввод | Пассивность моего кота при виде мыши очень похожа на дружбу… → pasividad | — |
-| 15 | I: ввод | Он счёл решённым, что готовлю я, и мы поужинали воздухом. _… → Dio por | — |
-| 16 | W | новое слово: comprometido — неравнодушный; щекотливый (о теме) | — |
-| 17 | W | новое слово: coherente — последовательный, связный | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (comprometido — неравнодушный; щекотливы……) | — |
-| 19 | I: ввод | Critican ___ del gobierno.Правительство критикуют за пассив… → la pasividad | — |
-| 20 | W | новое слово: radicalmente — радикально, коренным образом | — |
-| 21 | W | новое слово: implicar — предполагать, влечь за собой | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (radicalmente — радикально, коренным обр……) | — |
-| 23 | I: ввод | Es una persona ___.Это последовательный человек. → coherente | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (comprometido — неравнодушный; щекотливы……) | — |
-| 25 | I: ввод | Тема щекотливая: чья мама лучше готовит паэлью, твоя или мо… → comprometido | — |
-| 26 | I: ввод | Он очень последователен: сказал, что ненавидит спорт, и про… → coherente | — |
-| 27 | I~: диктант | на слух «radicalmente» → radicalmente | — |
-| 28 | I: ввод | Он радикально сменил образ жизни: теперь встаёт рано, чтобы… → radicalmente | — |
-| 29 | I: ввод | Попугай в доме предполагает осторожность в словах о начальн… → implica | — |
-| 30 | C: выбор | «Señores, aquí tienen mi carta. Mañana ya no vengo». → Ha dimitido. | — |
-| 31 | C: выбор | «Pensé que las entradas las comprabas tú». → Lo ha dado por hecho. | — |
-| 32 | C: выбор | Nadie habla. El reloj suena como un martillo. → El ambiente está tenso. | — |
-| 33 | I: ввод | Las reuniones de los lunes son (tenso) ___, sobre todo ante… → tensas | — |
-| 34 | I: ввод | Tener gemelos (implicar) ___ comprar dos de todo y no encon… → implica | — |
-| 35 | I: ввод | Di por ___ que tenías llaves. Tú diste lo mismo. Bonita noc… → hecho | — |
-| 36 | I~: диктант | на слух «Mi madre dimitió un lunes: dejó el dela…» → dimitió | — |
-| 37 | I~: диктант | на слух «La pasividad de mi gato ante el ratón s…» → pasividad | — |
-| 38 | B: сборка | Es una médica muy comprometida. | — |
-| 39 | B: сборка | Este trabajo implica viajar. | — |
-| 40 | C~: выбор на слух | на слух «Mi madre dimitió un lunes: dejó el dela…» → Мама подала в отставку в понедельник: о… | — |
-| 41 | C~: выбор на слух | на слух «Dio por hecho que yo cocinaba, y cenamo…» → Он счёл решённым, что готовлю я, и мы п… | — |
-| 42 | O: письмо по признакам | Cuenta un momento tenso entre dos personas que se quieren. …; образец: Mi hermana y yo compartíamos coche. Yo … | — |
-| 43 | F: мастер фраз | Eso fue lo peor. | — |
+| 11 | I: ввод | ¿Cómo se dice «подать в отставку»? → dimitir | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (dimitir — подать в отставку…) | — |
+| 13 | I: ввод | Мама подала в отставку в понедельник: оставила фартук на ст… → dimitió | — |
+| 14 | I: ввод | Ужин был напряжённым: кто-то произнёс слово «Монополия». Fu… → tensa | — |
+| 15 | I: ввод | Пассивность моего кота при виде мыши очень похожа на дружбу… → pasividad | — |
+| 16 | I: ввод | Он счёл решённым, что готовлю я, и мы поужинали воздухом. _… → Dio por | — |
+| 17 | W | новое слово: comprometido — неравнодушный; щекотливый (о теме) | — |
+| 18 | W | новое слово: coherente — последовательный, связный | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (comprometido — неравнодушный; щекотливы……) | — |
+| 20 | I: ввод | Critican ___ del gobierno.Правительство критикуют за пассив… → la pasividad | — |
+| 21 | W | новое слово: radicalmente — радикально, коренным образом | — |
+| 22 | W | новое слово: implicar — предполагать, влечь за собой | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (radicalmente — радикально, коренным обр……) | — |
+| 24 | I: ввод | Es una persona ___.Это последовательный человек. → coherente | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (comprometido — неравнодушный; щекотливы……) | — |
+| 26 | I: ввод | Тема щекотливая: чья мама лучше готовит паэлью, твоя или мо… → comprometido | — |
+| 27 | I: ввод | Он очень последователен: сказал, что ненавидит спорт, и про… → coherente | — |
+| 28 | I~: диктант | на слух «radicalmente» → radicalmente | — |
+| 29 | I: ввод | ¿Cómo se dice «предполагать, влечь за собой»? → implicar | — |
+| 30 | I: ввод | Он радикально сменил образ жизни: теперь встаёт рано, чтобы… → radicalmente | — |
+| 31 | I: ввод | Попугай в доме предполагает осторожность в словах о начальн… → implica | — |
+| 32 | C: выбор | «Señores, aquí tienen mi carta. Mañana ya no vengo». → Ha dimitido. | — |
+| 33 | C: выбор | «Pensé que las entradas las comprabas tú». → Lo ha dado por hecho. | — |
+| 34 | C: выбор | Nadie habla. El reloj suena como un martillo. → El ambiente está tenso. | — |
+| 35 | I: ввод | Las reuniones de los lunes son (tenso) ___, sobre todo ante… → tensas | — |
+| 36 | I: ввод | Tener gemelos (implicar) ___ comprar dos de todo y no encon… → implica | — |
+| 37 | I: ввод | Di por ___ que tenías llaves. Tú diste lo mismo. Bonita noc… → hecho | — |
+| 38 | I~: диктант | на слух «Mi madre dimitió un lunes: dejó el dela…» → dimitió | — |
+| 39 | I~: диктант | на слух «La pasividad de mi gato ante el ratón s…» → pasividad | — |
+| 40 | B: сборка | Es una médica muy comprometida. | — |
+| 41 | B: сборка | Este trabajo implica viajar. | — |
+| 42 | C~: выбор на слух | на слух «Mi madre dimitió un lunes: dejó el dela…» → Мама подала в отставку в понедельник: о… | — |
+| 43 | C~: выбор на слух | на слух «Dio por hecho que yo cocinaba, y cenamo…» → Он счёл решённым, что готовлю я, и мы п… | — |
+| 44 | O: письмо по признакам | Cuenta un momento tenso entre dos personas que se quieren. …; образец: Mi hermana y yo compartíamos coche. Yo … | — |
+| 45 | F: мастер фраз | Eso fue lo peor. | — |
 
-Сигнатура: `T(text+table+dialogue) C@tenso_93×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@tenso_93×2 W×2 M W×2 M I~ I M I×4 W×2 M I W×2 M I M I×2 I~ I×3 C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `debate/escucha_dos` — «На слух · Весы и ножницы»
 
@@ -577,8 +591,8 @@
 ## Урок `debate/vocab_lenguas` — «Tres personas y una oveja»
 
 - **Цель:** прочитать о языках и словах, которыми людей раскладывали по полкам.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** lingüístico, la lengua minoritaria, coexistir, el mestizo, el mulato, el aborigen, de tipo social, el presupuesto convencional.
-- **Интерактив:** выбор 12, ввод 8, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** lingüístico, la lengua minoritaria, coexistir, el mestizo, el mulato, el aborigen, de tipo social, el presupuesto convencional.
+- **Интерактив:** выбор 12, ввод 10, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -598,30 +612,32 @@
 | 14 | W | новое слово: el aborigen — абориген, коренной житель | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (el mestizo — метис (исторический терм……) | — |
 | 16 | I: ввод | Es un error ___.Это языковая ошибка. → lingüístico | — |
-| 17 | W | новое слово: de tipo social — социального характера | — |
-| 18 | W | новое слово: el presupuesto convencional — общепринятое допущение | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (de tipo social — социального характера…) | — |
-| 20 | I~: диктант | на слух «el mulato» → el mulato | — |
-| 21 | M: пары | Relaciona las parejas: 5 пар (el mestizo — метис (исторический терм……) | — |
-| 22 | C: выбор | En 1787 un escribano puso ___ junto a un nombre y siguió co… → «mestizo» | — |
-| 23 | C: выбор | La palabra ___ aparece en papeles antiguos; hoy puede ofend… → «mulato» | — |
-| 24 | B: сборка | el presupuesto convencional | — |
-| 25 | C: выбор | El mapa de los ___ no tenía fronteras: tenía ríos. — На кар… → aborígenes | — |
-| 26 | C: выбор | El proyecto promete mejoras ___ social: un banco y una pape… → de tipo | — |
-| 27 | C: выбор | La ciencia avanza cuando alguien se ríe de un ___. — Наука … → presupuesto convencional | — |
-| 28 | C: выбор | En una calle se oye euskera y español, y nadie se enfada. → Coexisten dos lenguas. | — |
-| 29 | C: выбор | Es la palabra que usaban en 1787, y hoy se lee solo en el a… → Es un término histórico. | — |
-| 30 | C: выбор | «Todo el mundo sabe que una familia cena junta». → Es un presupuesto convencional. | — |
-| 31 | I: ввод | En mi escalera (coexistir) ___ un violín y un bebé. Duerme … → coexisten | — |
-| 32 | I: ввод | La riqueza (lingüístico) ___ del país se nota al pedir un c… → lingüística | — |
-| 33 | I~: диктант | на слух «Problema lingüístico: ella dijo «ahora»…» → lingüístico | — |
-| 34 | B: сборка | Protegen las lenguas minoritarias. | — |
-| 35 | B: сборка | Coexisten dos lenguas. | — |
-| 36 | C~: выбор на слух | на слух «Problema lingüístico: ella dijo «ahora»…» → Языковая проблема: она сказала «сейчас»… | — |
-| 37 | C~: выбор на слух | на слух «En mi nevera coexisten la dieta y la ta…» → В моём холодильнике сосуществуют диета … | — |
-| 38 | F: мастер фраз | Un nombre se llama. | — |
+| 17 | I: ввод | ¿Cómo se dice «язык меньшинства»? (con el o la) → la lengua minoritaria | — |
+| 18 | W | новое слово: de tipo social — социального характера | — |
+| 19 | W | новое слово: el presupuesto convencional — общепринятое допущение | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (de tipo social — социального характера…) | — |
+| 21 | I~: диктант | на слух «el mulato» → el mulato | — |
+| 22 | I: ввод | ¿Cómo se dice «сосуществовать»? → coexistir | — |
+| 23 | M: пары | Relaciona las parejas: 5 пар (el mestizo — метис (исторический терм……) | — |
+| 24 | C: выбор | En 1787 un escribano puso ___ junto a un nombre y siguió co… → «mestizo» | — |
+| 25 | C: выбор | La palabra ___ aparece en papeles antiguos; hoy puede ofend… → «mulato» | — |
+| 26 | B: сборка | el presupuesto convencional | — |
+| 27 | C: выбор | El mapa de los ___ no tenía fronteras: tenía ríos. — На кар… → aborígenes | — |
+| 28 | C: выбор | El proyecto promete mejoras ___ social: un banco y una pape… → de tipo | — |
+| 29 | C: выбор | La ciencia avanza cuando alguien se ríe de un ___. — Наука … → presupuesto convencional | — |
+| 30 | C: выбор | En una calle se oye euskera y español, y nadie se enfada. → Coexisten dos lenguas. | — |
+| 31 | C: выбор | Es la palabra que usaban en 1787, y hoy se lee solo en el a… → Es un término histórico. | — |
+| 32 | C: выбор | «Todo el mundo sabe que una familia cena junta». → Es un presupuesto convencional. | — |
+| 33 | I: ввод | En mi escalera (coexistir) ___ un violín y un bebé. Duerme … → coexisten | — |
+| 34 | I: ввод | La riqueza (lingüístico) ___ del país se nota al pedir un c… → lingüística | — |
+| 35 | I~: диктант | на слух «Problema lingüístico: ella dijo «ahora»…» → lingüístico | — |
+| 36 | B: сборка | Protegen las lenguas minoritarias. | — |
+| 37 | B: сборка | Coexisten dos lenguas. | — |
+| 38 | C~: выбор на слух | на слух «Problema lingüístico: ella dijo «ahora»…» → Языковая проблема: она сказала «сейчас»… | — |
+| 39 | C~: выбор на слух | на слух «En mi nevera coexisten la dieta y la ta…» → В моём холодильнике сосуществуют диета … | — |
+| 40 | F: мастер фраз | Un nombre se llama. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lenguas_93×2 W×3 M×2 I×3 W×3 M I W×2 M I~ M C×2 B C×6 I×2 I~ B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@lenguas_93×2 W×3 M×2 I×3 W×3 M I×2 W×2 M I~ I M C×2 B C×6 I×2 I~ B×2 C~×2 F`
 
 ## Урок `debate/noche` — «El último apagó la luz»
 
@@ -653,8 +669,8 @@
 ## Урок `debate/acuerdo` — «Lo que se da y lo que no»
 
 - **Цель:** уступить в одном, настоять на другом и закрыть разговор.
-- **Длина:** 24 шага, около 12 минут. **Новая лексика:** llegar a un acuerdo, respecto de.
-- **Интерактив:** выбор 5, ввод 6, сборка 2, пары 2, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 25 шагов, около 13 минут. **Новая лексика:** llegar a un acuerdo, respecto de.
+- **Интерактив:** выбор 5, ввод 7, сборка 2, пары 2, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -667,23 +683,24 @@
 | 7 | I: ввод | Мы пришли к соглашению: он выбирает фильм, а я засыпаю, ког… → Llegamos a | — |
 | 8 | I: ввод | Касательно торта: без адвоката никаких заявлений. ___ la ta… → Respecto de | — |
 | 9 | I: ввод | ¿Cómo se dice «относительно, касательно»? → respecto de | — |
-| 10 | C: выбор | Ferrer dice que sin trabajo no hay pueblo. → En eso tiene razón. ¿Y si empezamos por… | — |
-| 11 | C: выбор | Te piden que cedas en lo único importante. → En lo que no podemos ceder es en el agu… | — |
-| 12 | C: выбор | Los dos habéis aceptado la carretera. → Entonces, en esto hemos llegado a un ac… | — |
-| 13 | I: ввод | ¿Y si (empezar, nosotros) ___ por lo pequeño? → empezamos | — |
-| 14 | I: ввод | En lo que no podemos (ceder) ___ es en el postre. → ceder | — |
-| 15 | I: ввод | Después de tres horas y dos pizzas llegaron a un ___. → acuerdo | — |
-| 16 | B: сборка | En eso tiene usted toda la razón. | — |
-| 17 | B: сборка | Hemos llegado a un acuerdo respecto de la carretera. | — |
-| 18 | C~: выбор на слух | на слух «Cedo en el color del sofá, pero el gato…» → Насчёт цвета дивана уступаю, но кот ост… | — |
-| 19 | C~: выбор на слух | на слух «¿Y si dejamos de discutir y nos comemos…» → А что, если мы перестанем спорить и съе… | — |
-| 20 | H: ход разговора (письмо) | Pilar: Hoy yo soy Ferrer. Me siento así, con las piernas… → ответить от себя; образец: En eso tiene razón: el valle necesita t… | — |
-| 21 | H: ход разговора (письмо) | Pilar: Una cuchara menos. «Muy bien. ¿Y qué me da usted … → ответить от себя; образец: En la carretera cedemos: puede poner su… | — |
-| 22 | H: ход разговора (письмо) | Pilar: «Un cartel. Qué generosa. ¿Y el agua?» → ответить от себя; образец: En el agua no podemos ceder: en agosto … | — |
-| 23 | HL: лента разговора | весь разговор «Pilar, con cinco cucharas»; Pilar: Me has convencido, y eso que soy Ferrer. Ponte ot… | — |
-| 24 | F: мастер фраз | A la quinta cuchara hay que ofrecer algo. | — |
+| 10 | I: ввод | ¿Cómo se dice «прийти к соглашению»? → llegar a un acuerdo | — |
+| 11 | C: выбор | Ferrer dice que sin trabajo no hay pueblo. → En eso tiene razón. ¿Y si empezamos por… | — |
+| 12 | C: выбор | Te piden que cedas en lo único importante. → En lo que no podemos ceder es en el agu… | — |
+| 13 | C: выбор | Los dos habéis aceptado la carretera. → Entonces, en esto hemos llegado a un ac… | — |
+| 14 | I: ввод | ¿Y si (empezar, nosotros) ___ por lo pequeño? → empezamos | — |
+| 15 | I: ввод | En lo que no podemos (ceder) ___ es en el postre. → ceder | — |
+| 16 | I: ввод | Después de tres horas y dos pizzas llegaron a un ___. → acuerdo | — |
+| 17 | B: сборка | En eso tiene usted toda la razón. | — |
+| 18 | B: сборка | Hemos llegado a un acuerdo respecto de la carretera. | — |
+| 19 | C~: выбор на слух | на слух «Cedo en el color del sofá, pero el gato…» → Насчёт цвета дивана уступаю, но кот ост… | — |
+| 20 | C~: выбор на слух | на слух «¿Y si dejamos de discutir y nos comemos…» → А что, если мы перестанем спорить и съе… | — |
+| 21 | H: ход разговора (письмо) | Pilar: Hoy yo soy Ferrer. Me siento así, con las piernas… → ответить от себя; образец: En eso tiene razón: el valle necesita t… | — |
+| 22 | H: ход разговора (письмо) | Pilar: Una cuchara menos. «Muy bien. ¿Y qué me da usted … → ответить от себя; образец: En la carretera cedemos: puede poner su… | — |
+| 23 | H: ход разговора (письмо) | Pilar: «Un cartel. Qué generosa. ¿Y el agua?» → ответить от себя; образец: En el agua no podemos ceder: en agosto … | — |
+| 24 | HL: лента разговора | весь разговор «Pilar, con cinco cucharas»; Pilar: Me has convencido, y eso que soy Ferrer. Ponte ot… | — |
+| 25 | F: мастер фраз | A la quinta cuchara hay que ofrecer algo. | — |
 
-Сигнатура: `T(text+table) T(table+more) W×2 M×2 I×3 C×3 I×3 B×2 C~×2 HO×3 HL F`
+Сигнатура: `T(text+table) T(table+more) W×2 M×2 I×4 C×3 I×3 B×2 C~×2 HO×3 HL F`
 
 ## Урок `debate/practica` — «Antes de votar»
 

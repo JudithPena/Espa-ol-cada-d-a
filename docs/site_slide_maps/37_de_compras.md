@@ -9,8 +9,8 @@
 ## Урок `de_compras/cambiar` — «Quería cambiar esta chaqueta»
 
 - **Цель:** понять на слух обмен покупки в магазине.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** el tique, estrecho/a, ancho/a, la caja, el dependiente / la dependienta.
-- **Интерактив:** выбор 9, ввод 2, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el tique, estrecho/a, ancho/a, la caja, el dependiente / la dependienta.
+- **Интерактив:** выбор 9, ввод 3, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,25 +26,26 @@
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la caja — касса…) | — |
 | 11 | I: ввод | ¿Tiene ___?Чек у вас есть? → el tique | — |
 | 12 | C: выбор |  → el dependiente / la dependienta | — |
-| 13 | C: выбор | ¿Qué problema tiene la chaqueta? → Le queda estrecha. | `chaqueta` |
-| 14 | C: выбор | ¿Qué pide la dependienta? → El tique. | `chaqueta` |
-| 15 | C: выбор | ¿Qué chaqueta se lleva Irina? → La azul, en la talla cuarenta. | `chaqueta` |
-| 16 | C: выбор | ¿Adónde tiene que ir al final? → A la caja. | `chaqueta` |
-| 17 | T: text + examples | Ирина говорит quería cambiar — imperfecto звучит мягче, чем quiero: «я бы хотела». А прод… | — |
-| 18 | M: пары | Соедините пары: 5 пар (el tique — чек…) | — |
-| 19 | I~: диктант | на слух «Quería cambiar estos pantalones: me que…» → Quería cambiar estos pantalones: me que… | — |
-| 20 | C: выбор | Вежливо скажите, что хотели бы вернуть этот свитер. → Quería devolver este jersey. | — |
-| 21 | C~: выбор на слух | на слух «La talla cuarenta me queda un poco estr…» → Сороковой размер мне немного тесен. | — |
-| 22 | B: сборка | Quería cambiar esta chaqueta: me queda estrecha. | — |
-| 23 | B: сборка | ¿Tiene el tique? Pase por caja, por favor. | — |
+| 13 | I: ввод | касса → la caja | — |
+| 14 | C: выбор | ¿Qué problema tiene la chaqueta? → Le queda estrecha. | `chaqueta` |
+| 15 | C: выбор | ¿Qué pide la dependienta? → El tique. | `chaqueta` |
+| 16 | C: выбор | ¿Qué chaqueta se lleva Irina? → La azul, en la talla cuarenta. | `chaqueta` |
+| 17 | C: выбор | ¿Adónde tiene que ir al final? → A la caja. | `chaqueta` |
+| 18 | T: text + examples | Ирина говорит quería cambiar — imperfecto звучит мягче, чем quiero: «я бы хотела». А прод… | — |
+| 19 | M: пары | Соедините пары: 5 пар (el tique — чек…) | — |
+| 20 | I~: диктант | на слух «Quería cambiar estos pantalones: me que…» → Quería cambiar estos pantalones: me que… | — |
+| 21 | C: выбор | Вежливо скажите, что хотели бы вернуть этот свитер. → Quería devolver este jersey. | — |
+| 22 | C~: выбор на слух | на слух «La talla cuarenta me queda un poco estr…» → Сороковой размер мне немного тесен. | — |
+| 23 | B: сборка | Quería cambiar esta chaqueta: me queda estrecha. | — |
+| 24 | B: сборка | ¿Tiene el tique? Pase por caja, por favor. | — |
 
-Сигнатура: `T(text+dialogue) C@chaqueta×2 W×3 M W×2 M I V C@chaqueta×4 T(text+examples) M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@chaqueta×2 W×3 M W×2 M I V I C@chaqueta×4 T(text+examples) M I~ C C~ B×2`
 
 ## Урок `de_compras/el_mas` — «El más barato, carísimo»
 
 - **Цель:** выбрать лучшее и сказать «очень-очень».
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** elegante, la calidad, las rebajas, rico/a.
-- **Интерактив:** выбор 7, ввод 7, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** elegante, la calidad, las rebajas, rico/a.
+- **Интерактив:** выбор 7, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -55,32 +56,33 @@
 | 5 | W | новое слово: rico/a — вкусный (о еде); богатый | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (las rebajas — распродажа (сезонная)…) | — |
 | 7 | I~: диктант | на слух «la calidad» → la calidad | — |
-| 8 | T: table + note | Самый | — |
-| 9 | C: выбор | Es la camisa ___ cara de la tienda. → más | — |
-| 10 | C: выбор | Es el ___ restaurante de la ciudad: la comida es increíble. → mejor | — |
-| 11 | I: ввод | Вспомните по карточке: распродажа (сезонная) (с артиклем) → las rebajas | — |
-| 12 | C: выбор | Es caro, pero de muy buena ___. → calidad | — |
-| 13 | C: выбор | Madrid es la ciudad más grande ___ España. → de | — |
-| 14 | T: table | -ísimo — «очень-очень» | — |
-| 15 | I: ввод | Este jersey es (caro) ___. → carísimo | — |
-| 16 | I: ввод | La sopa está (bueno) ___. → buenísima | — |
-| 17 | I: ввод | El examen fue (fácil) ___. → facilísimo | — |
-| 18 | I: ввод | Las tapas de este bar están (rico) ___. → riquísimas | — |
-| 19 | C~: выбор на слух | на слух «Este abrigo es carísimo, pero es el mej…» → Это пальто очень дорогое, но лучшее в м… | — |
-| 20 | B: сборка | Es la tienda más barata del barrio. | — |
-| 21 | B: сборка | En rebajas todo está baratísimo. | — |
-| 22 | I: ввод | Это самое элегантное платье в магазине. → Es el vestido más elegante de la tienda | — |
-| 23 | O: письмо по признакам | Расскажите о лучшем в вашем городе: лучший ресторан, самый …; образец: El mejor restaurante de mi ciudad está … | — |
-| 24 | Q: тест | Es el móvil ___ barato de la tienda. → más | — |
-| 25 | Q: тест | Esta paella está (rico) ___. → riquísima | — |
+| 8 | I: ввод | элегантный → elegante | — |
+| 9 | T: table + note | Самый | — |
+| 10 | C: выбор | Es la camisa ___ cara de la tienda. → más | — |
+| 11 | C: выбор | Es el ___ restaurante de la ciudad: la comida es increíble. → mejor | — |
+| 12 | I: ввод | распродажа (сезонная) → las rebajas | — |
+| 13 | C: выбор | Es caro, pero de muy buena ___. → calidad | — |
+| 14 | C: выбор | Madrid es la ciudad más grande ___ España. → de | — |
+| 15 | T: table | -ísimo — «очень-очень» | — |
+| 16 | I: ввод | Este jersey es (caro) ___. → carísimo | — |
+| 17 | I: ввод | La sopa está (bueno) ___. → buenísima | — |
+| 18 | I: ввод | El examen fue (fácil) ___. → facilísimo | — |
+| 19 | I: ввод | Las tapas de este bar están (rico) ___. → riquísimas | — |
+| 20 | C~: выбор на слух | на слух «Este abrigo es carísimo, pero es el mej…» → Это пальто очень дорогое, но лучшее в м… | — |
+| 21 | B: сборка | Es la tienda más barata del barrio. | — |
+| 22 | B: сборка | En rebajas todo está baratísimo. | — |
+| 23 | I: ввод | Это самое элегантное платье в магазине. → Es el vestido más elegante de la tienda | — |
+| 24 | O: письмо по признакам | Расскажите о лучшем в вашем городе: лучший ресторан, самый …; образец: El mejor restaurante de mi ciudad está … | — |
+| 25 | Q: тест | Es el móvil ___ barato de la tienda. → más | — |
+| 26 | Q: тест | Esta paella está (rico) ___. → riquísima | — |
 
-Сигнатура: `W×2 M W×2 M I~ T(table+note) C×2 I C×2 T(table) I×4 C~ B×2 I O Q×2`
+Сигнатура: `W×2 M W×2 M I~ I T(table+note) C×2 I C×2 T(table) I×4 C~ B×2 I O Q×2`
 
 ## Урок `de_compras/cual` — «¿Cuál prefieres? — El azul»
 
 - **Цель:** выбрать вещь, не повторяя её название.
-- **Длина:** 17 шагов, около 8 минут. **Новая лексика:** de rayas, de cuadros, rosa.
-- **Интерактив:** выбор 6, ввод 4, сборка 1, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** de rayas, de cuadros, rosa.
+- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -92,17 +94,19 @@
 | 6 | C: выбор | — ¿Qué zapatos te gustan? — ___ negros. → Los | — |
 | 7 | C: выбор | — ¿La falda de rayas o la de cuadros? — ___ de cuadros. → La | — |
 | 8 | I: ввод | Me llevo la camiseta ___.Беру розовую футболку. → rosa | — |
-| 9 | C: выбор | ¿___ prefieres, este o ese? → Cuál | — |
-| 10 | I: ввод | — ¿Qué camiseta quieres? — Белую. → La blanca | — |
-| 11 | I: ввод | — ¿Qué pantalones te pruebas? — Чёрные. → Los negros | — |
-| 12 | I: ввод | Мне нравится та, что в полоску (о рубашке). → Me gusta la de rayas | — |
-| 13 | C~: выбор на слух | на слух «No me gusta este, prefiero el de cuadro…» → Этот мне не нравится, я предпочитаю тот… | — |
-| 14 | B: сборка | ¿Cuál prefieres, la azul o la rosa? | — |
-| 15 | O: письмо по признакам | Вы с другом выбираете одежду. Спросите, какая вещь ему нрав…; образец: ¿Cuál te gusta más, la camisa blanca o … | — |
-| 16 | Q: тест | — ¿Qué chaqueta te llevas? — ___ gris. → La | — |
-| 17 | Q: тест | ¿___ son tus zapatos, los negros o los marrones? → Cuáles | — |
+| 9 | I: ввод | в полоску → de rayas | — |
+| 10 | I: ввод | в клетку → de cuadros | — |
+| 11 | C: выбор | ¿___ prefieres, este o ese? → Cuál | — |
+| 12 | I: ввод | — ¿Qué camiseta quieres? — Белую. → La blanca | — |
+| 13 | I: ввод | — ¿Qué pantalones te pruebas? — Чёрные. → Los negros | — |
+| 14 | I: ввод | Мне нравится та, что в полоску (о рубашке). → Me gusta la de rayas | — |
+| 15 | C~: выбор на слух | на слух «No me gusta este, prefiero el de cuadro…» → Этот мне не нравится, я предпочитаю тот… | — |
+| 16 | B: сборка | ¿Cuál prefieres, la azul o la rosa? | — |
+| 17 | O: письмо по признакам | Вы с другом выбираете одежду. Спросите, какая вещь ему нрав…; образец: ¿Cuál te gusta más, la camisa blanca o … | — |
+| 18 | Q: тест | — ¿Qué chaqueta te llevas? — ___ gris. → La | — |
+| 19 | Q: тест | ¿___ son tus zapatos, los negros o los marrones? → Cuáles | — |
 
-Сигнатура: `W×3 M T(table+note) C×2 I C I×3 C~ B O Q×2`
+Сигнатура: `W×3 M T(table+note) C×2 I×3 C I×3 C~ B O Q×2`
 
 ## Урок `de_compras/mio_tuyo` — «Es mío. ¿Y el tuyo?»
 
@@ -154,8 +158,8 @@
 ## Урок `de_compras/tecnica` — «Ya no funcionan»
 
 - **Цель:** вернуть или поменять технику, которая сломалась.
-- **Длина:** 18 шагов, около 9 минут. **Новая лексика:** el portátil, el cargador, la garantía, los auriculares.
-- **Интерактив:** выбор 5, ввод 4, сборка 1, пары 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** el portátil, el cargador, la garantía, los auriculares.
+- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -165,20 +169,22 @@
 | 4 | W | новое слово: la garantía — гарантия | — |
 | 5 | W | новое слово: los auriculares — наушники | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (la garantía — гарантия…) | — |
-| 7 | I: ввод | Вспомните по карточке: зарядка, зарядное устройство (с арти… → el cargador | — |
-| 8 | I: ввод | Вспомните по карточке: гарантия (с артиклем) → la garantía | — |
-| 9 | T: text + dialogue | Диего вернулся в магазин техники. | — |
-| 10 | C: выбор | ¿Qué problema tienen los auriculares? → Ya no funcionan. | `auriculares` |
-| 11 | C: выбор | ¿Cuántos años de garantía tienen? → Dos años. | `auriculares` |
-| 12 | C: выбор | ¿Qué prefiere Diego? → Otros auriculares de mejor calidad. | `auriculares` |
-| 13 | C: выбор | ¿Dónde están los cargadores? → Al lado de los móviles. | `auriculares` |
-| 14 | T: note | Если вещь сломалась, говорят: no funciona — «не работает», está roto/a — «сломан(а)». Ya … | — |
-| 15 | I: ввод | Я купил этот ноутбук неделю назад, и он уже не работает. → Compré este portátil hace una semana y … | — |
-| 16 | I: ввод | Зарядка сломана. → El cargador está roto | — |
-| 17 | C~: выбор на слух | на слух «Este portátil tiene dos años de garantí…» → На этот ноутбук гарантия два года. | — |
-| 18 | B: сборка | Estos auriculares ya no funcionan. | — |
+| 7 | I: ввод | зарядка, зарядное устройство → el cargador | — |
+| 8 | I: ввод | ноутбук → el portátil | — |
+| 9 | I: ввод | гарантия → la garantía | — |
+| 10 | I: ввод | наушники → los auriculares | — |
+| 11 | T: text + dialogue | Диего вернулся в магазин техники. | — |
+| 12 | C: выбор | ¿Qué problema tienen los auriculares? → Ya no funcionan. | `auriculares` |
+| 13 | C: выбор | ¿Cuántos años de garantía tienen? → Dos años. | `auriculares` |
+| 14 | C: выбор | ¿Qué prefiere Diego? → Otros auriculares de mejor calidad. | `auriculares` |
+| 15 | C: выбор | ¿Dónde están los cargadores? → Al lado de los móviles. | `auriculares` |
+| 16 | T: note | Если вещь сломалась, говорят: no funciona — «не работает», está roto/a — «сломан(а)». Ya … | — |
+| 17 | I: ввод | Я купил этот ноутбук неделю назад, и он уже не работает. → Compré este portátil hace una semana y … | — |
+| 18 | I: ввод | Зарядка сломана. → El cargador está roto | — |
+| 19 | C~: выбор на слух | на слух «Este portátil tiene dos años de garantí…» → На этот ноутбук гарантия два года. | — |
+| 20 | B: сборка | Estos auriculares ya no funcionan. | — |
 
-Сигнатура: `W×2 M W×2 M I×2 T(text+dialogue) C@auriculares×4 T(note) I×2 C~ B`
+Сигнатура: `W×2 M W×2 M I×4 T(text+dialogue) C@auriculares×4 T(note) I×2 C~ B`
 
 ## Урок `de_compras/repaso_por_la_ciudad_2` — «Вспоминаем · главный · сделать пересадку»
 
@@ -229,12 +235,12 @@
 
 - **Цель:** понять объявление о распродаже и поменять покупку.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 3, письмо 2; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Интерактив:** выбор 4, ввод 4, сборка 1, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | Вы в магазине. Как вежливо сказать, что хотите посмотреть с… → Me gustaría ver ese jersey. | — |
-| 2 | C~: выбор на слух | на слух «Tome una pastilla cada ocho horas, desp…» → Принимайте по таблетке каждые восемь ча… | — |
+| 1 | B: сборка | ¿Podrías hablar más despacio? | — |
+| 2 | I: ввод | Мне бы хотелось что-нибудь от кашля. → Me gustaría algo para la tos | — |
 | 3 | T: text + dialogue | Вы в большом магазине одежды. Послушайте объявление: текста нет. | — |
 | 4 | C: выбор | ¿Qué empieza hoy? → Las rebajas. | `anuncio_rebajas` |
 | 5 | C: выбор | ¿Cuánto cuestan los jerséis? → Quince euros. | `anuncio_rebajas` |
@@ -272,8 +278,8 @@
 ## Урок `de_compras/vocab_ropa_invierno` — «Верхняя одежда, шапки и обувь»
 
 - **Цель:** выучить 8 слов про куртку, головные уборы, шарф, перчатки и сандалии.
-- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** la cazadora, la gorra, el gorro, el sombrero, la bufanda, el pañuelo, el guante, la sandalia.
-- **Интерактив:** выбор 5, ввод 7, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** la cazadora, la gorra, el gorro, el sombrero, la bufanda, el pañuelo, el guante, la sandalia.
+- **Интерактив:** выбор 5, ввод 9, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -285,27 +291,29 @@
 | 6 | W | новое слово: el sombrero — шляпа | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el gorro — шапка…) | — |
 | 8 | I~: диктант | на слух «la cazadora» → la cazadora | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la cazadora — куртка…) | — |
-| 10 | W | новое слово: la bufanda — шарф | — |
-| 11 | W | новое слово: el pañuelo — платок | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la bufanda — шарф…) | — |
-| 13 | I: ввод | Вспомните по карточке: шляпа (с артиклем) → el sombrero | — |
-| 14 | W | новое слово: el guante — перчатка | — |
-| 15 | W | новое слово: la sandalia — сандалия | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el guante — перчатка…) | — |
-| 17 | I: ввод | Вспомните по карточке: шарф (с артиклем) → la bufanda | — |
-| 18 | M: пары | Соедините пары: 6 пар (la cazadora — куртка…) | — |
-| 19 | C~: выбор на слух | на слух «Necesito comprar unos guantes de piel p…» → Мне нужно купить кожаные перчатки на зи… | — |
-| 20 | C~: выбор на слух | на слух «En agosto prefiero llevar sandalias por…» → В августе я предпочитаю носить сандалии… | — |
-| 21 | I~: диктант | на слух «la sandalia» → la sandalia | — |
-| 22 | C: выбор | Hace frío en el cuello: ponte la ___. → bufanda | — |
-| 23 | I: ввод | перчатки → los guantes | — |
-| 24 | I: ввод | сандалии → las sandalias | — |
-| 25 | I: ввод | тёплая шапка → un gorro de invierno | — |
-| 26 | C~: выбор на слух | на слух «la sandalia» → la sandalia | — |
-| 27 | C~: выбор на слух | на слух «el guante» → перчатка | — |
+| 9 | I: ввод | кепка → la gorra | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la cazadora — куртка…) | — |
+| 11 | W | новое слово: la bufanda — шарф | — |
+| 12 | W | новое слово: el pañuelo — платок | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la bufanda — шарф…) | — |
+| 14 | I: ввод | шляпа → el sombrero | — |
+| 15 | W | новое слово: el guante — перчатка | — |
+| 16 | W | новое слово: la sandalia — сандалия | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el guante — перчатка…) | — |
+| 18 | I: ввод | шарф → la bufanda | — |
+| 19 | I: ввод | платок → el pañuelo | — |
+| 20 | M: пары | Соедините пары: 6 пар (la cazadora — куртка…) | — |
+| 21 | C~: выбор на слух | на слух «Necesito comprar unos guantes de piel p…» → Мне нужно купить кожаные перчатки на зи… | — |
+| 22 | C~: выбор на слух | на слух «En agosto prefiero llevar sandalias por…» → В августе я предпочитаю носить сандалии… | — |
+| 23 | I~: диктант | на слух «la sandalia» → la sandalia | — |
+| 24 | C: выбор | Hace frío en el cuello: ponte la ___. → bufanda | — |
+| 25 | I: ввод | перчатки → los guantes | — |
+| 26 | I: ввод | сандалии → las sandalias | — |
+| 27 | I: ввод | тёплая шапка → un gorro de invierno | — |
+| 28 | C~: выбор на слух | на слух «la sandalia» → la sandalia | — |
+| 29 | C~: выбор на слух | на слух «el guante» → перчатка | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3 V~×2`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 M C~×2 I~ C I×3 V~×2`
 
 ## Урок `de_compras/repaso_por_la_ciudad_4` — «Вспоминаем · снимать · подъезд»
 
@@ -327,8 +335,8 @@
 ## Урок `de_compras/vocab_ropa_casa_deporte` — «Одежда для дома, спорта и детали»
 
 - **Цель:** выучить 8 слов про купальник, пижаму, спортивный костюм и детали одежды.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el bañador, el pijama, el chándal, el cinturón, el bolsillo, el botón, la manga, el par.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** el bañador, el pijama, el chándal, el cinturón, el bolsillo, el botón, la manga, el par.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -339,26 +347,28 @@
 | 5 | W | новое слово: el chándal — тренировочный костюм | — |
 | 6 | W | новое слово: el cinturón — ремень | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el chándal — тренировочный костюм…) | — |
-| 8 | I: ввод | Вспомните по карточке: купальник, плавки (с артиклем) → el bañador | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el bañador — купальник, плавки…) | — |
-| 10 | W | новое слово: el bolsillo — карман | — |
-| 11 | W | новое слово: el botón — пуговица | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el bolsillo — карман…) | — |
-| 13 | I~: диктант | на слух «el cinturón» → el cinturón | — |
-| 14 | W | новое слово: la manga — рукав | — |
-| 15 | W | новое слово: el par — пара | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la manga — рукав…) | — |
-| 17 | I: ввод | Tengo las llaves en ___ de la cazadora.Ключи у меня в карма… → el bolsillo | — |
-| 18 | M: пары | Соедините пары: 6 пар (el bañador — купальник, плавки…) | — |
-| 19 | C~: выбор на слух | на слух «Busco una camiseta de manga larga para …» → Я ищу футболку с длинным рукавом на осе… | — |
-| 20 | C~: выбор на слух | на слух «Compré un par de guantes y un chándal d…» → Я купил пару перчаток и спортивный кост… | — |
-| 21 | I: ввод | Вспомните по карточке: пара (с артиклем) → el par | — |
-| 22 | C: выбор | Guardé el billete en el ___ del abrigo. → bolsillo | — |
-| 23 | I: ввод | рукав → la manga | — |
-| 24 | I: ввод | пара туфель → un par de zapatos | — |
-| 25 | I: ввод | тренировочный костюм → el chándal | — |
+| 8 | I: ввод | купальник, плавки → el bañador | — |
+| 9 | I: ввод | пижама → el pijama | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el bañador — купальник, плавки…) | — |
+| 11 | W | новое слово: el bolsillo — карман | — |
+| 12 | W | новое слово: el botón — пуговица | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el bolsillo — карман…) | — |
+| 14 | I~: диктант | на слух «el cinturón» → el cinturón | — |
+| 15 | W | новое слово: la manga — рукав | — |
+| 16 | W | новое слово: el par — пара | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la manga — рукав…) | — |
+| 18 | I: ввод | Tengo las llaves en ___ de la cazadora.Ключи у меня в карма… → el bolsillo | — |
+| 19 | I: ввод | пуговица → el botón | — |
+| 20 | M: пары | Соедините пары: 6 пар (el bañador — купальник, плавки…) | — |
+| 21 | C~: выбор на слух | на слух «Busco una camiseta de manga larga para …» → Я ищу футболку с длинным рукавом на осе… | — |
+| 22 | C~: выбор на слух | на слух «Compré un par de guantes y un chándal d…» → Я купил пару перчаток и спортивный кост… | — |
+| 23 | I: ввод | пара → el par | — |
+| 24 | C: выбор | Guardé el billete en el ___ del abrigo. → bolsillo | — |
+| 25 | I: ввод | рукав → la manga | — |
+| 26 | I: ввод | пара туфель → un par de zapatos | — |
+| 27 | I: ввод | тренировочный костюм → el chándal | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 M C~×2 I C I×3`
 
 ## Урок `de_compras/escucha_vocab_ropa_invierno` — «На слух · Одежда в поездку»
 
@@ -383,8 +393,8 @@
 ## Урок `de_compras/vocab_accesorios_moda` — «Украшения, витрины и мода»
 
 - **Цель:** выучить 8 слов про украшения, духи, витрины и моду.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** el collar, el anillo, el pendiente, el perfume, el escaparate, el modelo, la moda, estar de moda.
-- **Интерактив:** выбор 4, ввод 6, сборка 1, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** el collar, el anillo, el pendiente, el perfume, el escaparate, el modelo, la moda, estar de moda.
+- **Интерактив:** выбор 4, ввод 8, сборка 1, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -395,27 +405,29 @@
 | 5 | W | новое слово: el pendiente — серьга | — |
 | 6 | W | новое слово: el perfume — духи | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el pendiente — серьга…) | — |
-| 8 | I: ввод | Вспомните по карточке: ожерелье, бусы (с артиклем) → el collar | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el collar — ожерелье, бусы…) | — |
-| 10 | W | новое слово: el escaparate — витрина | — |
-| 11 | W | новое слово: el modelo — модель | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el escaparate — витрина…) | — |
-| 13 | I: ввод | Вспомните по карточке: духи (с артиклем) → el perfume | — |
-| 14 | W | новое слово: la moda — мода | — |
-| 15 | W | новое слово: estar de moda — быть в моде | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la moda — мода…) | — |
-| 17 | I~: диктант | на слух «el escaparate» → el escaparate | — |
-| 18 | M: пары | Соедините пары: 6 пар (el collar — ожерелье, бусы…) | — |
-| 19 | C~: выбор на слух | на слух «A mi hermana le encanta la moda y siemp…» → Моя сестра обожает моду и всегда смотри… | — |
-| 20 | C~: выбор на слух | на слух «Ahora estos zapatos deportivos están mu…» → Сейчас эта спортивная обувь очень в мод… | — |
-| 21 | B: сборка | estar de moda | — |
-| 22 | C: выбор | Para su cumpleaños le compré un ___ que huele genial. → perfume | — |
-| 23 | I: ввод | мода → la moda | — |
-| 24 | I: ввод | Это пальто в моде. → Este abrigo está de moda | — |
-| 25 | I: ввод | золотое кольцо → un anillo de oro | — |
-| 26 | C~: выбор на слух | на слух «estar de moda» → быть в моде | — |
+| 8 | I: ввод | ожерелье, бусы → el collar | — |
+| 9 | I: ввод | кольцо → el anillo | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el collar — ожерелье, бусы…) | — |
+| 11 | W | новое слово: el escaparate — витрина | — |
+| 12 | W | новое слово: el modelo — модель | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el escaparate — витрина…) | — |
+| 14 | I: ввод | духи → el perfume | — |
+| 15 | I: ввод | серьга → el pendiente | — |
+| 16 | W | новое слово: la moda — мода | — |
+| 17 | W | новое слово: estar de moda — быть в моде | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la moda — мода…) | — |
+| 19 | I~: диктант | на слух «el escaparate» → el escaparate | — |
+| 20 | M: пары | Соедините пары: 6 пар (el collar — ожерелье, бусы…) | — |
+| 21 | C~: выбор на слух | на слух «A mi hermana le encanta la moda y siemp…» → Моя сестра обожает моду и всегда смотри… | — |
+| 22 | C~: выбор на слух | на слух «Ahora estos zapatos deportivos están mu…» → Сейчас эта спортивная обувь очень в мод… | — |
+| 23 | B: сборка | estar de moda | — |
+| 24 | C: выбор | Para su cumpleaños le compré un ___ que huele genial. → perfume | — |
+| 25 | I: ввод | мода → la moda | — |
+| 26 | I: ввод | Это пальто в моде. → Este abrigo está de moda | — |
+| 27 | I: ввод | золотое кольцо → un anillo de oro | — |
+| 28 | C~: выбор на слух | на слух «estar de moda» → быть в моде | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 B C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 B C I×3 V~`
 
 ## Урок `de_compras/escucha_vocab_ropa_casa_deporte` — «На слух · В спортивном магазине»
 
@@ -490,8 +502,8 @@
 ## Урок `de_compras/vocab_pago_tienda` — «Скидки, деньги и оплата на кассе»
 
 - **Цель:** выучить 8 слов про скидки, монеты, бумажник, кассира и стоимость.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el descuento, hacer un descuento, la moneda, el monedero, la libra, la cajera, cobrar, valer.
-- **Интерактив:** выбор 3, ввод 6, сборка 1, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el descuento, hacer un descuento, la moneda, el monedero, la libra, la cajera, cobrar, valer.
+- **Интерактив:** выбор 3, ввод 8, сборка 1, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -503,31 +515,33 @@
 | 6 | W | новое слово: el monedero — бумажник, кошелёк | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la moneda — монета…) | — |
 | 8 | B: сборка | hacer un descuento | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el descuento — скидка…) | — |
-| 10 | W | новое слово: la libra — фунт (валюта или вес) | — |
-| 11 | W | новое слово: la cajera — кассирша | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la libra — фунт (валюта или вес)…) | — |
-| 13 | I: ввод | Вспомните по карточке: монета (с артиклем) → la moneda | — |
-| 14 | W | новое слово: cobrar — брать плату, получать деньги | — |
-| 15 | W | новое слово: valer — стоить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (cobrar — брать плату, получать де……) | — |
-| 17 | I: ввод | ___ me dio el tique y el cambio.Кассирша дала мне чек и сда… → la cajera | — |
-| 18 | M: пары | Соедините пары: 6 пар (el descuento — скидка…) | — |
-| 19 | C~: выбор на слух | на слух «Me cobraron diez euros menos porque hab…» → С меня взяли на десять евро меньше, пот… | — |
-| 20 | C~: выбор на слух | на слух «Perdone, ¿cuánto vale este anillo de pl…» → Извините, сколько стоит это серебряное … | — |
-| 21 | I~: диктант | на слух «cobrar» → cobrar | — |
-| 22 | C: выбор | En los grandes almacenes la ___ fue amabilísima. → cajera | — |
-| 23 | I: ввод | брать плату, получать деньги (инфинитив) → cobrar | — |
-| 24 | I: ввод | Сколько стоит эта сумка? (с valer) → ¿Cuánto vale este bolso? | — |
-| 25 | I: ввод | Они сделали нам скидку. → Nos hicieron un descuento | — |
+| 9 | I: ввод | скидка → el descuento | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el descuento — скидка…) | — |
+| 11 | W | новое слово: la libra — фунт (валюта или вес) | — |
+| 12 | W | новое слово: la cajera — кассирша | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la libra — фунт (валюта или вес)…) | — |
+| 14 | I: ввод | монета → la moneda | — |
+| 15 | I: ввод | бумажник, кошелёк → el monedero | — |
+| 16 | W | новое слово: cobrar — брать плату, получать деньги | — |
+| 17 | W | новое слово: valer — стоить | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (cobrar — брать плату, получать де……) | — |
+| 19 | I: ввод | ___ me dio el tique y el cambio.Кассирша дала мне чек и сда… → la cajera | — |
+| 20 | M: пары | Соедините пары: 6 пар (el descuento — скидка…) | — |
+| 21 | C~: выбор на слух | на слух «Me cobraron diez euros menos porque hab…» → С меня взяли на десять евро меньше, пот… | — |
+| 22 | C~: выбор на слух | на слух «Perdone, ¿cuánto vale este anillo de pl…» → Извините, сколько стоит это серебряное … | — |
+| 23 | I~: диктант | на слух «cobrar» → cobrar | — |
+| 24 | C: выбор | En los grandes almacenes la ___ fue amabilísima. → cajera | — |
+| 25 | I: ввод | брать плату, получать деньги (инфинитив) → cobrar | — |
+| 26 | I: ввод | Сколько стоит эта сумка? (с valer) → ¿Cuánto vale este bolso? | — |
+| 27 | I: ввод | Они сделали нам скидку. → Nos hicieron un descuento | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M B I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `de_compras/vocab_compras_acciones` — «Примерка, траты и вежливый продавец»
 
 - **Цель:** выучить 6 слов и выражений про примерку, размер и траты в магазине.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** gastar, gastarse, el tamaño, cambiarse de, estarle bien, ¿Qué deseaba usted?.
-- **Интерактив:** выбор 3, ввод 5, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** gastar, gastarse, el tamaño, cambiarse de, estarle bien, ¿Qué deseaba usted?.
+- **Интерактив:** выбор 3, ввод 7, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -541,17 +555,19 @@
 | 8 | W | новое слово: estarle bien — хорошо сидеть (об одежде) | — |
 | 9 | W | новое слово: ¿Qué deseaba usted? — Что вы желаете? (вежл. в магазине) | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (cambiarse de — переодеваться…) | — |
-| 11 | I: ввод | Вспомните по карточке: размер (величина) (с артиклем) → el tamaño | — |
-| 12 | M: пары | Соедините пары: 6 пар (gastar — тратить…) | — |
-| 13 | C~: выбор на слух | на слух «Me gasté demasiado dinero en los grande…» → Я потратил слишком много денег в универ… | — |
-| 14 | C~: выбор на слух | на слух «El dependiente preguntó muy amable: ¿Qu…» → Продавец очень вежливо спросил: «Что вы… | — |
-| 15 | I: ввод | Вспомните по карточке: переодеваться → cambiarse de | — |
-| 16 | C: выбор | Este bolso es demasiado grande, prefiero un ___ mediano. → tamaño | — |
-| 17 | I: ввод | размер (величина) → el tamaño | — |
-| 18 | I: ввод | переодеваться (инфинитив) → cambiarse de ropa | — |
-| 19 | I: ввод | Что вы желаете? (вежл. на usted) → ¿Qué deseaba usted? | — |
+| 11 | I: ввод | размер (величина) → el tamaño | — |
+| 12 | I: ввод | тратить → gastar | — |
+| 13 | M: пары | Соедините пары: 6 пар (gastar — тратить…) | — |
+| 14 | C~: выбор на слух | на слух «Me gasté demasiado dinero en los grande…» → Я потратил слишком много денег в универ… | — |
+| 15 | C~: выбор на слух | на слух «El dependiente preguntó muy amable: ¿Qu…» → Продавец очень вежливо спросил: «Что вы… | — |
+| 16 | I: ввод | переодеваться → cambiarse de | — |
+| 17 | I: ввод | потратить (на себя) → gastarse | — |
+| 18 | C: выбор | Este bolso es demasiado grande, prefiero un ___ mediano. → tamaño | — |
+| 19 | I: ввод | размер (величина) → el tamaño | — |
+| 20 | I: ввод | переодеваться (инфинитив) → cambiarse de ropa | — |
+| 21 | I: ввод | Что вы желаете? (вежл. на usted) → ¿Qué deseaba usted? | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M C~×2 I×2 C I×3`
 
 ## Урок `de_compras/repaso_me_encuentro_mal_3` — «Вспоминаем · физические упражнения · капли»
 

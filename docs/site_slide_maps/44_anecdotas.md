@@ -9,8 +9,8 @@
 ## Урок `anecdotas/cena` — «La tortilla de la vecina»
 
 - **Цель:** понять смешную историю на слух.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** la anécdota, morirse de risa, ocurrirse, ¡No me digas!.
-- **Интерактив:** выбор 7, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** la anécdota, morirse de risa, ocurrirse, ¡No me digas!.
+- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,19 +24,21 @@
 | 8 | W | новое слово: ocurrirse — приходить в голову | — |
 | 9 | W | новое слово: ¡No me digas! — Не может быть! Да ты что! | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (ocurrirse — приходить в голову…) | — |
-| 11 | I: ввод | Вспомните по карточке: забавный случай, история из жизни (с… → la anécdota | — |
-| 12 | M: пары | Соедините пары: 4 пар (la anécdota — забавный случай, история……) | — |
-| 13 | C: выбор | Удивитесь. → ¡No me digas! | — |
-| 14 | C: выбор | Скажите: ничего не приходит в голову. → No se me ocurre nada. | — |
-| 15 | B: сборка | ¡No me digas! | — |
-| 16 | I: ввод | Я расскажу тебе случай из моей поездки. Te voy a contar una… → anécdota | — |
-| 17 | I: ввод | Когда она увидела меня в шляпе, она умерла со смеху. Cuando… → risa | — |
-| 18 | I: ввод | Мне пришла в голову идея! ¡___ una idea! → Se me ocurrió | — |
-| 19 | C~: выбор на слух | на слух «Nos morimos de risa con esa película.» → Мы умирали со смеху над этим фильмом. | — |
-| 20 | C~: выбор на слух | на слух «¡Se me ocurrió una idea!» → Мне пришла в голову идея! | — |
-| 21 | B: сборка | Tom siempre cuenta anécdotas divertidas. | — |
+| 11 | I: ввод | забавный случай, история из жизни → la anécdota | — |
+| 12 | I: ввод | умирать со смеху → morirse de risa | — |
+| 13 | M: пары | Соедините пары: 4 пар (la anécdota — забавный случай, история……) | — |
+| 14 | C: выбор | Удивитесь. → ¡No me digas! | — |
+| 15 | C: выбор | Скажите: ничего не приходит в голову. → No se me ocurre nada. | — |
+| 16 | B: сборка | ¡No me digas! | — |
+| 17 | I: ввод | приходить в голову → ocurrirse | — |
+| 18 | I: ввод | Я расскажу тебе случай из моей поездки. Te voy a contar una… → anécdota | — |
+| 19 | I: ввод | Когда она увидела меня в шляпе, она умерла со смеху. Cuando… → risa | — |
+| 20 | I: ввод | Мне пришла в голову идея! ¡___ una idea! → Se me ocurrió | — |
+| 21 | C~: выбор на слух | на слух «Nos morimos de risa con esa película.» → Мы умирали со смеху над этим фильмом. | — |
+| 22 | C~: выбор на слух | на слух «¡Se me ocurrió una idea!» → Мне пришла в голову идея! | — |
+| 23 | B: сборка | Tom siempre cuenta anécdotas divertidas. | — |
 
-Сигнатура: `T(text+dialogue) C@tortilla×3 W×2 M W×2 M I M C×2 B I×3 C~×2 B`
+Сигнатура: `T(text+dialogue) C@tortilla×3 W×2 M W×2 M I×2 M C×2 B I×4 C~×2 B`
 
 ## Урок `anecdotas/al_entrar` — «Al llegar, sin mirar»
 
@@ -67,8 +69,8 @@
 ## Урок `anecdotas/vocab_tonterias` — «Bromas y tonterías»
 
 - **Цель:** рассказать о розыгрыше и неловкой ситуации.
-- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** la tontería, en broma, gastar bromas, hacer reír, hacer el ridículo, la locura, hacer locuras, exagerar.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** la tontería, en broma, gastar bromas, hacer reír, hacer el ridículo, la locura, hacer locuras, exagerar.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -79,7 +81,7 @@
 | 5 | W | новое слово: gastar bromas — разыгрывать, подшучивать | — |
 | 6 | W | новое слово: hacer reír — смешить, рассмешить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (gastar bromas — разыгрывать, подшучивать…) | — |
-| 8 | I: ввод | Вспомните по карточке: глупость (с артиклем) → la tontería | — |
+| 8 | I: ввод | глупость → la tontería | — |
 | 9 | C: выбор | Mi primo solo dice ___. — Мой двоюродный брат говорит одни … → tonterías | — |
 | 10 | C: выбор | ¿Hablas en serio o ___? — Ты серьёзно или в шутку? → en broma | — |
 | 11 | C: выбор | Nos ___ todos los días. — Он разыгрывал нас каждый день. → gastaba bromas | — |
@@ -87,28 +89,30 @@
 | 13 | W | новое слово: hacer el ridículo — выставить себя на посмешище | — |
 | 14 | W | новое слово: la locura — безумие | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (hacer el ridículo — выставить себя на посмеш……) | — |
-| 16 | I: ввод | Вспомните по карточке: смешить, рассмешить → hacer reír | — |
-| 17 | W | новое слово: hacer locuras — сумасбродничать, чудить | — |
-| 18 | W | новое слово: exagerar — преувеличивать | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (hacer locuras — сумасбродничать, чудить…) | — |
-| 20 | I~: диктант | на слух «hacer el ridículo» → hacer el ridículo | — |
-| 21 | M: пары | Соедините пары: 4 пар (hacer el ridículo — выставить себя на посмеш……) | — |
-| 22 | I: ввод | Вспомните по карточке: преувеличивать → exagerar | — |
-| 23 | T: reading + table | Mi primo Hugo | — |
-| 24 | C: выбор | ¿Qué le pasó a la abuela? → Tomó café con sal. | `primo` |
-| 25 | C: выбор | ¿Por qué bailó el padre en la calle? → Creía que tenía un coche nuevo. | `primo` |
-| 26 | C: выбор | ¿Por qué nadie creyó a Hugo en su boda? → Porque siempre está de broma. | `primo` |
-| 27 | I: ввод | Я спел на празднике и опозорился. Canté en la fiesta e hice… → ridículo | — |
-| 28 | I: ввод | Идти пешком в такой дождь — безумие. Ir a pie con esta lluv… → locura | — |
-| 29 | I: ввод | Ты больше не чудишь? ¿Ya no ___? → haces locuras | — |
-| 30 | I: ввод | Я не преувеличиваю: там была тысяча человек. No ___: había … → exagero | — |
-| 31 | I: ввод | No lo dije en serio: lo dije ___. → en broma | — |
-| 32 | I: ввод | Dice que esperó cinco horas, pero fueron veinte minutos: si… → exagera | — |
-| 33 | C~: выбор на слух | на слух «Ir a pie con esta lluvia es una locura.» → Идти пешком в такой дождь — безумие. | — |
-| 34 | C~: выбор на слух | на слух «Es difícil hacer reír a mi jefe.» → Моего начальника трудно рассмешить. | — |
-| 35 | B: сборка | No quiero hacer el ridículo. | — |
+| 16 | I: ввод | смешить, рассмешить → hacer reír | — |
+| 17 | I: ввод | разыгрывать, подшучивать → gastar bromas | — |
+| 18 | W | новое слово: hacer locuras — сумасбродничать, чудить | — |
+| 19 | W | новое слово: exagerar — преувеличивать | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (hacer locuras — сумасбродничать, чудить…) | — |
+| 21 | I~: диктант | на слух «hacer el ridículo» → hacer el ridículo | — |
+| 22 | I: ввод | безумие → la locura | — |
+| 23 | M: пары | Соедините пары: 4 пар (hacer el ridículo — выставить себя на посмеш……) | — |
+| 24 | I: ввод | преувеличивать → exagerar | — |
+| 25 | T: reading + table | Mi primo Hugo | — |
+| 26 | C: выбор | ¿Qué le pasó a la abuela? → Tomó café con sal. | `primo` |
+| 27 | C: выбор | ¿Por qué bailó el padre en la calle? → Creía que tenía un coche nuevo. | `primo` |
+| 28 | C: выбор | ¿Por qué nadie creyó a Hugo en su boda? → Porque siempre está de broma. | `primo` |
+| 29 | I: ввод | Я спел на празднике и опозорился. Canté en la fiesta e hice… → ridículo | — |
+| 30 | I: ввод | Идти пешком в такой дождь — безумие. Ir a pie con esta lluv… → locura | — |
+| 31 | I: ввод | Ты больше не чудишь? ¿Ya no ___? → haces locuras | — |
+| 32 | I: ввод | Я не преувеличиваю: там была тысяча человек. No ___: había … → exagero | — |
+| 33 | I: ввод | No lo dije en serio: lo dije ___. → en broma | — |
+| 34 | I: ввод | Dice que esperó cinco horas, pero fueron veinte minutos: si… → exagera | — |
+| 35 | C~: выбор на слух | на слух «Ir a pie con esta lluvia es una locura.» → Идти пешком в такой дождь — безумие. | — |
+| 36 | C~: выбор на слух | на слух «Es difícil hacer reír a mi jefe.» → Моего начальника трудно рассмешить. | — |
+| 37 | B: сборка | No quiero hacer el ridículo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I W×2 M I~ M I T(reading+table) C@primo×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I×2 W×2 M I~ I M I T(reading+table) C@primo×3 I×6 C~×2 B`
 
 ## Урок `anecdotas/escucha_tonterias` — «На слух · Кто пошутил»
 
@@ -143,7 +147,7 @@
 |---|---|---|---|
 | 1 | T: text | Карлос рассказывает, как однажды опоздал на собственный экзамен. | — |
 | 2 | W | новое слово: no parar de — не переставать | — |
-| 3 | I: ввод | Вспомните по карточке: не переставать → no parar de | — |
+| 3 | I: ввод | не переставать → no parar de | — |
 | 4 | T: dialogue | Экзамен Карлоса | — |
 | 5 | C: выбор | ¿Por qué no salió Carlos a las ocho? → Lo llamó su abuela. | `examen` |
 | 6 | C: выбор | ¿Por qué no había nadie en clase? → El examen era otro día. | `examen` |
@@ -166,8 +170,8 @@
 ## Урок `anecdotas/vocab_sustos` — «¡Qué susto!»
 
 - **Цель:** рассказать о внезапном событии и испуге.
-- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** la pesadilla, a toda prisa, el golpe, volverse, el instante, suceder, darse cuenta de, abandonar.
-- **Интерактив:** выбор 7, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** la pesadilla, a toda prisa, el golpe, volverse, el instante, suceder, darse cuenta de, abandonar.
+- **Интерактив:** выбор 7, ввод 14, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -179,35 +183,37 @@
 | 6 | W | новое слово: volverse — обернуться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el golpe — удар; стук…) | — |
 | 8 | I: ввод | Se vistió ___.Он в спешке оделся. → a toda prisa | — |
-| 9 | M: пары | Соедините пары: 4 пар (la pesadilla — кошмар…) | — |
-| 10 | W | новое слово: el instante — мгновение | — |
-| 11 | W | новое слово: suceder — случаться, происходить | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el instante — мгновение…) | — |
-| 13 | I: ввод | Вспомните по карточке: удар; стук (с артиклем) → el golpe | — |
-| 14 | W | новое слово: darse cuenta de — осознать, заметить | — |
-| 15 | W | новое слово: abandonar — покинуть, бросить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (darse cuenta de — осознать, заметить…) | — |
-| 17 | I~: диктант | на слух «suceder» → suceder | — |
-| 18 | C: выбор | En ese ___ sonó el teléfono. — В это мгновение зазвонил тел… → instante | — |
-| 19 | C: выбор | Todo ___ muy rápido. — Всё произошло очень быстро. → sucedió | — |
-| 20 | C: выбор | Entonces ___ del error. — И тогда она заметила ошибку. → se dio cuenta | — |
-| 21 | I: ввод | Вспомните по карточке: осознать, заметить → darse cuenta de | — |
-| 22 | C: выбор | Tuvimos que ___ el hotel de noche. — Нам пришлось покинуть … → abandonar | — |
-| 23 | T: dialogue | Сон Ирины | — |
-| 24 | C: выбор | ¿Dónde estaba Irina en el sueño? → En una casa vacía. | `sueno` |
-| 25 | C: выбор | ¿Qué hizo al oír el primer golpe? → Miró hacia atrás. | `sueno` |
-| 26 | C: выбор | ¿Quién daba los golpes de verdad? → El gato. | `sueno` |
-| 27 | I: ввод | Та поездка была кошмаром. Aquel viaje fue una ___. → pesadilla | — |
-| 28 | I: ввод | Мы опрометью выбежали из отеля. Salimos a toda ___ del hote… → prisa | — |
-| 29 | I: ввод | Он ударился головой. Se dio un ___ en la cabeza. → golpe | — |
-| 30 | I: ввод | Девушка обернулась и улыбнулась мне. La chica ___ y me sonr… → se volvió | — |
-| 31 | I~: диктант | на слух «Todo sucedió muy rápido.» → sucedió | — |
-| 32 | I~: диктант | на слух «Entonces se dio cuenta del error.» → se dio cuenta | — |
-| 33 | I: ввод | Miró atrás: se ___. → volvió | — |
-| 34 | I: ввод | Salió corriendo, a toda ___. → prisa | — |
-| 35 | B: сборка | No me di cuenta de la hora. | — |
+| 9 | I: ввод | кошмар → la pesadilla | — |
+| 10 | M: пары | Соедините пары: 4 пар (la pesadilla — кошмар…) | — |
+| 11 | W | новое слово: el instante — мгновение | — |
+| 12 | W | новое слово: suceder — случаться, происходить | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el instante — мгновение…) | — |
+| 14 | I: ввод | удар; стук → el golpe | — |
+| 15 | I: ввод | обернуться → volverse | — |
+| 16 | W | новое слово: darse cuenta de — осознать, заметить | — |
+| 17 | W | новое слово: abandonar — покинуть, бросить | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (darse cuenta de — осознать, заметить…) | — |
+| 19 | I~: диктант | на слух «suceder» → suceder | — |
+| 20 | C: выбор | En ese ___ sonó el teléfono. — В это мгновение зазвонил тел… → instante | — |
+| 21 | C: выбор | Todo ___ muy rápido. — Всё произошло очень быстро. → sucedió | — |
+| 22 | C: выбор | Entonces ___ del error. — И тогда она заметила ошибку. → se dio cuenta | — |
+| 23 | I: ввод | осознать, заметить → darse cuenta de | — |
+| 24 | C: выбор | Tuvimos que ___ el hotel de noche. — Нам пришлось покинуть … → abandonar | — |
+| 25 | T: dialogue | Сон Ирины | — |
+| 26 | C: выбор | ¿Dónde estaba Irina en el sueño? → En una casa vacía. | `sueno` |
+| 27 | C: выбор | ¿Qué hizo al oír el primer golpe? → Miró hacia atrás. | `sueno` |
+| 28 | C: выбор | ¿Quién daba los golpes de verdad? → El gato. | `sueno` |
+| 29 | I: ввод | Та поездка была кошмаром. Aquel viaje fue una ___. → pesadilla | — |
+| 30 | I: ввод | Мы опрометью выбежали из отеля. Salimos a toda ___ del hote… → prisa | — |
+| 31 | I: ввод | Он ударился головой. Se dio un ___ en la cabeza. → golpe | — |
+| 32 | I: ввод | Девушка обернулась и улыбнулась мне. La chica ___ y me sonr… → se volvió | — |
+| 33 | I~: диктант | на слух «Todo sucedió muy rápido.» → sucedió | — |
+| 34 | I~: диктант | на слух «Entonces se dio cuenta del error.» → se dio cuenta | — |
+| 35 | I: ввод | Miró atrás: se ___. → volvió | — |
+| 36 | I: ввод | Salió corriendo, a toda ___. → prisa | — |
+| 37 | B: сборка | No me di cuenta de la hora. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@sueno×3 I×4 I~×2 I×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ C×3 I C T(dialogue) C@sueno×3 I×4 I~×2 I×2 B`
 
 ## Урок `anecdotas/repaso_1` — «Вспоминаем · житель · индиец»
 
@@ -254,8 +260,8 @@
 ## Урок `anecdotas/vocab_hilo` — «Para contar bien una historia»
 
 - **Цель:** связать рассказ: тем временем, спустя неделю, и вдобавок.
-- **Длина:** 36 шагов, около 17 минут. **Новая лексика:** mientras tanto, fue entonces cuando, al cabo de, sin pensarlo dos veces, y encima, ni siquiera, apenas, pero si.
-- **Интерактив:** выбор 12, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** mientras tanto, fue entonces cuando, al cabo de, sin pensarlo dos veces, y encima, ni siquiera, apenas, pero si.
+- **Интерактив:** выбор 12, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -267,36 +273,38 @@
 | 6 | W | новое слово: sin pensarlo dos veces — не раздумывая | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (al cabo de — спустя, по прошествии…) | — |
 | 8 | I: ввод | Yo cocino; ___, pon la mesa.Я готовлю, а ты пока накрой на … → mientras tanto | — |
-| 9 | M: пары | Соедините пары: 4 пар (mientras tanto — тем временем…) | — |
-| 10 | W | новое слово: y encima — и вдобавок, да ещё и | — |
-| 11 | W | новое слово: ni siquiera — даже не | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (y encima — и вдобавок, да ещё и…) | — |
-| 13 | I: ввод | Dije que sí ___.Я согласился не раздумывая. → sin pensarlo dos veces | — |
-| 14 | W | новое слово: apenas — едва, почти не | — |
-| 15 | W | новое слово: pero si — но ведь, да ведь | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (apenas — едва, почти не…) | — |
-| 17 | I~: диктант | на слух «y encima» → y encima | — |
-| 18 | C: выбор | Perdí el móvil ___ llovía. — Я потерял телефон, и вдобавок … → y encima | — |
-| 19 | C: выбор | ___ sé su nombre. — Я даже не знаю её имени. → Ni siquiera | — |
-| 20 | C: выбор | Hablaba tan bajo que ___ la oía. — Она говорила так тихо, ч… → apenas | — |
-| 21 | I: ввод | ¡___ hoy es domingo!Да ведь сегодня воскресенье! → pero si | — |
-| 22 | C: выбор | ¿Otro café? ___ ya has tomado tres! — Ещё кофе? Да ты ведь … → ¡Pero si | — |
-| 23 | T: reading | Mi peor lunes | — |
-| 24 | C: выбор | ¿Por qué cogió Carlos un taxi? → Había perdido el autobús y llovía. | `lunes` |
-| 25 | C: выбор | ¿Por qué no había nadie en la oficina? → Era fiesta. | `lunes` |
-| 26 | C: выбор | ¿Para qué lo llamaba su jefe? → Para comer con él. | `lunes` |
-| 27 | I: ввод | Она спала. Тем временем собака съела торт. Ella dormía. ___… → Mientras tanto | — |
-| 28 | I: ввод | Два месяца спустя я получил письмо. ___ dos meses recibí un… → Al cabo de | — |
-| 29 | I: ввод | Я потерял телефон, и вдобавок шёл дождь. Perdí el móvil ___… → y encima | — |
-| 30 | I: ввод | Я даже не знаю её имени. ___ sé su nombre. → Ni siquiera | — |
-| 31 | C: выбор | Esperé media hora en la cola ___ la oficina estaba cerrada. → y encima | — |
-| 32 | C: выбор | ___ de tres días encontraron al perro. → Al cabo | — |
-| 33 | C: выбор | Me ofrecieron el trabajo y acepté ___. → sin pensarlo dos veces | — |
-| 34 | C~: выбор на слух | на слух «Ni siquiera me saludó.» → Он даже не поздоровался со мной. | — |
-| 35 | C~: выбор на слух | на слух «Hablaba tan bajo que apenas la oía.» → Она говорила так тихо, что я её едва сл… | — |
-| 36 | B: сборка | Compró el billete sin pensarlo dos veces. | — |
+| 9 | I: ввод | именно тогда → fue entonces cuando | — |
+| 10 | M: пары | Соедините пары: 4 пар (mientras tanto — тем временем…) | — |
+| 11 | W | новое слово: y encima — и вдобавок, да ещё и | — |
+| 12 | W | новое слово: ni siquiera — даже не | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (y encima — и вдобавок, да ещё и…) | — |
+| 14 | I: ввод | Dije que sí ___.Я согласился не раздумывая. → sin pensarlo dos veces | — |
+| 15 | W | новое слово: apenas — едва, почти не | — |
+| 16 | W | новое слово: pero si — но ведь, да ведь | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (apenas — едва, почти не…) | — |
+| 18 | I~: диктант | на слух «y encima» → y encima | — |
+| 19 | C: выбор | Perdí el móvil ___ llovía. — Я потерял телефон, и вдобавок … → y encima | — |
+| 20 | C: выбор | ___ sé su nombre. — Я даже не знаю её имени. → Ni siquiera | — |
+| 21 | C: выбор | Hablaba tan bajo que ___ la oía. — Она говорила так тихо, ч… → apenas | — |
+| 22 | I: ввод | ¡___ hoy es domingo!Да ведь сегодня воскресенье! → pero si | — |
+| 23 | I: ввод | едва, почти не → apenas | — |
+| 24 | C: выбор | ¿Otro café? ___ ya has tomado tres! — Ещё кофе? Да ты ведь … → ¡Pero si | — |
+| 25 | T: reading | Mi peor lunes | — |
+| 26 | C: выбор | ¿Por qué cogió Carlos un taxi? → Había perdido el autobús y llovía. | `lunes` |
+| 27 | C: выбор | ¿Por qué no había nadie en la oficina? → Era fiesta. | `lunes` |
+| 28 | C: выбор | ¿Para qué lo llamaba su jefe? → Para comer con él. | `lunes` |
+| 29 | I: ввод | Она спала. Тем временем собака съела торт. Ella dormía. ___… → Mientras tanto | — |
+| 30 | I: ввод | Два месяца спустя я получил письмо. ___ dos meses recibí un… → Al cabo de | — |
+| 31 | I: ввод | Я потерял телефон, и вдобавок шёл дождь. Perdí el móvil ___… → y encima | — |
+| 32 | I: ввод | Я даже не знаю её имени. ___ sé su nombre. → Ni siquiera | — |
+| 33 | C: выбор | Esperé media hora en la cola ___ la oficina estaba cerrada. → y encima | — |
+| 34 | C: выбор | ___ de tres días encontraron al perro. → Al cabo | — |
+| 35 | C: выбор | Me ofrecieron el trabajo y acepté ___. → sin pensarlo dos veces | — |
+| 36 | C~: выбор на слух | на слух «Ni siquiera me saludó.» → Он даже не поздоровался со мной. | — |
+| 37 | C~: выбор на слух | на слух «Hablaba tan bajo que apenas la oía.» → Она говорила так тихо, что я её едва сл… | — |
+| 38 | B: сборка | Compró el billete sin pensarlo dos veces. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(reading) C@lunes×3 I×4 C×3 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I W×2 M I~ C×3 I×2 C T(reading) C@lunes×3 I×4 C×3 C~×2 B`
 
 ## Урок `anecdotas/repaso_2` — «Вспоминаем · свёкор · особый»
 
@@ -322,8 +330,8 @@
 ## Урок `anecdotas/reacciones` — «¡Venga ya!»
 
 - **Цель:** удивиться, посочувствовать и не поверить рассказчику.
-- **Длина:** 27 шагов, около 11 минут. **Новая лексика:** vaya, hombre, anda / venga, resultar, el milagro, nunca más.
-- **Интерактив:** выбор 12, ввод 5, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** vaya, hombre, anda / venga, resultar, el milagro, nunca más.
+- **Интерактив:** выбор 12, ввод 7, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -342,20 +350,22 @@
 | 13 | C: выбор | Aprobó sin estudiar: fue un ___. — Он сдал, не занимаясь: э… → milagro | — |
 | 14 | C: выбор | Le mentí una vez y ___ me creyó. — Я однажды ему соврал, и … → nunca más | — |
 | 15 | I: ввод | No voy a volver ___.Я больше никогда не вернусь. → nunca más | — |
-| 16 | T: dialogue | Суп для невесты | — |
-| 17 | C: выбор | ¿Por qué estaba salada la sopa? → Tres personas echaron sal. | `sopa` |
-| 18 | C: выбор | ¿Por qué le gustó la sopa a la novia? → Le recordaba a su abuela. | `sopa` |
-| 19 | C: выбор | ¿Qué ha aprendido Li? → A preguntar antes de echar sal. | `sopa` |
-| 20 | C: выбор | Не верьте. → ¡Venga ya! | — |
-| 21 | C: выбор | Посочувствуйте. → ¡Vaya, hombre! | — |
-| 22 | C: выбор | Скажите: больше никогда. → ¡Nunca más! | — |
-| 23 | I: ввод | Оказывается, мы соседи. ___ que somos vecinos. → Resulta | — |
-| 24 | I: ввод | Он сдал, не занимаясь: это было чудо. Aprobó sin estudiar: … → milagro | — |
-| 25 | I: ввод | Я однажды ему соврал, и он больше никогда мне не верил. Le … → nunca más | — |
-| 26 | C~: выбор на слух | на слух «Resulta que somos vecinos.» → Оказывается, мы соседи. | — |
-| 27 | B: сборка | No voy a volver nunca más. | — |
+| 16 | I: ввод | оказаться; получиться → resultar | — |
+| 17 | I: ввод | чудо → el milagro | — |
+| 18 | T: dialogue | Суп для невесты | — |
+| 19 | C: выбор | ¿Por qué estaba salada la sopa? → Tres personas echaron sal. | `sopa` |
+| 20 | C: выбор | ¿Por qué le gustó la sopa a la novia? → Le recordaba a su abuela. | `sopa` |
+| 21 | C: выбор | ¿Qué ha aprendido Li? → A preguntar antes de echar sal. | `sopa` |
+| 22 | C: выбор | Не верьте. → ¡Venga ya! | — |
+| 23 | C: выбор | Посочувствуйте. → ¡Vaya, hombre! | — |
+| 24 | C: выбор | Скажите: больше никогда. → ¡Nunca más! | — |
+| 25 | I: ввод | Оказывается, мы соседи. ___ que somos vecinos. → Resulta | — |
+| 26 | I: ввод | Он сдал, не занимаясь: это было чудо. Aprobó sin estudiar: … → milagro | — |
+| 27 | I: ввод | Я однажды ему соврал, и он больше никогда мне не верил. Le … → nunca más | — |
+| 28 | C~: выбор на слух | на слух «Resulta que somos vecinos.» → Оказывается, мы соседи. | — |
+| 29 | B: сборка | No voy a volver nunca más. | — |
 
-Сигнатура: `T(text) W×2 M C×2 W×3 M I~ C×3 I T(dialogue) C@sopa×3 C×3 I×3 C~ B`
+Сигнатура: `T(text) W×2 M C×2 W×3 M I~ C×3 I×3 T(dialogue) C@sopa×3 C×3 I×3 C~ B`
 
 ## Урок `anecdotas/escucha_sustos` — «На слух · Что стряслось»
 
@@ -446,12 +456,12 @@
 
 - **Цель:** соединить обороты темы с прошедшими временами.
 - **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 6, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 6, ввод 5, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | ¿Tú ya ___ esta película? → habías visto | — |
-| 2 | I: ввод | «Поезд только что ушёл» (salir). → El tren acaba de salir | — |
+| 1 | C: выбор | Nosotros no ___ nada, pero ella estaba enfadada. → habíamos dicho | — |
+| 2 | B: сборка | Cuando la conocí, acababa de llegar a España. | — |
 | 3 | C: выбор | Vi a mi ex en la calle y ___ de esconderme. → estuve a punto | — |
 | 4 | C: выбор | Se perdieron en el bosque y ___ durmiendo en el coche. → acabaron | — |
 | 5 | C: выбор | Cuando ___ a llover, estábamos en la playa. → se puso | — |

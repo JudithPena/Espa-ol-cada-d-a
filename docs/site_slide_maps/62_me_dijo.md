@@ -9,8 +9,8 @@
 ## Урок `me_dijo/mensaje` — «¿Qué ha dicho Marina?»
 
 - **Цель:** понять, что Марина сказала на самом деле.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** enterarse de, confundir, el hecho, localizar.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** enterarse de, confundir, el hecho, localizar.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,26 +24,28 @@
 | 8 | W | новое слово: el hecho — факт | — |
 | 9 | W | новое слово: localizar — найти, застать | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (el hecho — факт…) | — |
-| 11 | I: ввод | Вспомните по карточке: узнать о → enterarse de | — |
-| 12 | M: пары | Соедините пары: 4 пар (enterarse de — узнать о…) | — |
-| 13 | T: text | Марина: He encontrado trabajo. А теперь Ана пересказывает через неделю: Marina dijo que h… | — |
-| 14 | C: выбор | «Estoy cansada». → Dijo que estaba cansada. → Пересказ её слов. | — |
-| 15 | I~: диктант | на слух «localizar» → localizar | — |
-| 16 | I: ввод | Он ничего не понимает и не замечает. No se ___ de nada. → entera | — |
-| 17 | I: ввод | Я перепутал его с братом. Lo ___ con su hermano. → confundí | — |
-| 18 | I: ввод | Факт в том, что он не пришёл. El ___ es que no vino. → hecho | — |
-| 19 | I: ввод | Чемодан нашли? ¿Han ___ la maleta? → localizado | — |
-| 20 | C~: выбор на слух | на слух «Lo confundí con su hermano.» → Я перепутал его с братом. | — |
-| 21 | C~: выбор на слух | на слух «¿Han localizado la maleta?» → Чемодан нашли? | — |
-| 22 | B: сборка | El hecho es que no vino. | — |
+| 11 | I: ввод | узнать о → enterarse de | — |
+| 12 | I: ввод | путать → confundir | — |
+| 13 | M: пары | Соедините пары: 4 пар (enterarse de — узнать о…) | — |
+| 14 | T: text | Марина: He encontrado trabajo. А теперь Ана пересказывает через неделю: Marina dijo que h… | — |
+| 15 | C: выбор | «Estoy cansada». → Dijo que estaba cansada. → Пересказ её слов. | — |
+| 16 | I~: диктант | на слух «localizar» → localizar | — |
+| 17 | I: ввод | факт → el hecho | — |
+| 18 | I: ввод | Он ничего не понимает и не замечает. No se ___ de nada. → entera | — |
+| 19 | I: ввод | Я перепутал его с братом. Lo ___ con su hermano. → confundí | — |
+| 20 | I: ввод | Факт в том, что он не пришёл. El ___ es que no vino. → hecho | — |
+| 21 | I: ввод | Чемодан нашли? ¿Han ___ la maleta? → localizado | — |
+| 22 | C~: выбор на слух | на слух «Lo confundí con su hermano.» → Я перепутал его с братом. | — |
+| 23 | C~: выбор на слух | на слух «¿Han localizado la maleta?» → Чемодан нашли? | — |
+| 24 | B: сборка | El hecho es que no vino. | — |
 
-Сигнатура: `T(text+dialogue) C@movil_marina×3 W×2 M W×2 M I M T(text) C I~ I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@movil_marina×3 W×2 M W×2 M I×2 M T(text) C I~ I×5 C~×2 B`
 
 ## Урок `me_dijo/dijo_que` — «Dijo que estaba cansada»
 
 - **Цель:** пересказать настоящее и прошлое.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** comentar, referirse a.
-- **Интерактив:** выбор 5, ввод 9, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** comentar, referirse a.
+- **Интерактив:** выбор 5, ввод 10, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -64,18 +66,19 @@
 | 15 | I: ввод | Мы обсудили фильм. ___ la película. → Comentamos | — |
 | 16 | I: ввод | Я имел в виду не тебя. No me ___ a ti. → refería | — |
 | 17 | I~: диктант | на слух «referirse a» → referirse a | — |
-| 18 | B: сборка | Me comentó que había perdido el tren. | — |
-| 19 | I: ввод | Он сказал, что устал. → Dijo que estaba cansado | — |
-| 20 | I: ввод | Она сказала, что купила машину. → Dijo que había comprado un coche | — |
-| 21 | O: письмо по признакам | Вчера вы были у врача. Перескажите другу три его фразы: про…; образец: El médico me dijo que estaba muy bien p… | — |
+| 18 | I: ввод | говорить, обсуждать → comentar | — |
+| 19 | B: сборка | Me comentó que había perdido el tren. | — |
+| 20 | I: ввод | Он сказал, что устал. → Dijo que estaba cansado | — |
+| 21 | I: ввод | Она сказала, что купила машину. → Dijo que había comprado un coche | — |
+| 22 | O: письмо по признакам | Вчера вы были у врача. Перескажите другу три его фразы: про…; образец: El médico me dijo que estaba muy bien p… | — |
 
-Сигнатура: `T(compare+table+note) C×3 I×4 C~×2 W×2 M×2 I×2 I~ B I×2 O`
+Сигнатура: `T(compare+table+note) C×3 I×4 C~×2 W×2 M×2 I×2 I~ I B I×2 O`
 
 ## Урок `me_dijo/vocab_llamada` — «Está comunicando»
 
 - **Цель:** дозвониться и оставить сообщение.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** descolgar, estar comunicando, la señal, el auricular, la comunicación, el prefijo, el tono, dejar un recado.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** descolgar, estar comunicando, la señal, el auricular, la comunicación, el prefijo, el tono, dejar un recado.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,7 +89,7 @@
 | 5 | W | новое слово: la señal — сигнал, гудок; знак | — |
 | 6 | W | новое слово: el auricular — трубка; наушник | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la señal — сигнал, гудок; знак…) | — |
-| 8 | I: ввод | Вспомните по карточке: снять трубку, ответить → descolgar | — |
+| 8 | I: ввод | снять трубку, ответить → descolgar | — |
 | 9 | C: выбор | ___ y oí silencio. — Я снял трубку и услышал тишину. → Descolgué | — |
 | 10 | C: выбор | Llevo una hora llamando y ___. — Звоню уже час, и всё занят… → comunica | — |
 | 11 | C: выбор | Me hizo una ___ con la mano. — Он подал мне знак рукой. → señal | — |
@@ -95,30 +98,32 @@
 | 14 | W | новое слово: el prefijo — код (телефона); приставка | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (la comunicación — связь; общение…) | — |
 | 16 | I: ввод | Cogió ___.Он взял трубку. → el auricular | — |
-| 17 | W | новое слово: el tono — тон; гудок | — |
-| 18 | W | новое слово: dejar un recado — передать, оставить сообщение | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (el tono — тон; гудок…) | — |
-| 20 | I~: диктант | на слух «la comunicación» → la comunicación | — |
-| 21 | M: пары | Соедините пары: 4 пар (la comunicación — связь; общение…) | — |
-| 22 | I: ввод | ¿Puedo ___?Можно ему кое-что передать? → dejar un recado | — |
-| 23 | T: dialogue | Четвёртая попытка | — |
-| 24 | C: выбор | ¿Por qué no hablaba Pablo con Marina? → Marcaba mal el número. | `lisboa_tel` |
-| 25 | C: выбор | ¿Quién contestó? → Una mujer desconocida. | `lisboa_tel` |
-| 26 | C: выбор | ¿Qué le dijo la señora? → Que Marina no vivía allí. | `lisboa_tel` |
-| 27 | I: ввод | Я снял трубку и услышал тишину. ___ y oí silencio. → Descolgué | — |
-| 28 | I: ввод | Он подал мне знак рукой. Me hizo una ___ con la mano. → señal | — |
-| 29 | I: ввод | Они хорошо понимают друг друга. Hay buena ___ entre ellos. → comunicación | — |
-| 30 | I: ввод | Сначала набери код. Marca primero el ___. → prefijo | — |
-| 31 | I: ввод | Набирайте после гудка. Marque después de oír el ___. → tono | — |
-| 32 | B: сборка | ¿Puedo dejar un recado? | — |
-| 33 | B: сборка | Está comunicando. | — |
-| 34 | I: ввод | «Hable después de la ___». → señal | — |
-| 35 | I: ввод | Suena el teléfono: ¿por qué no lo ___? (не берёшь трубку) → descuelgas | — |
-| 36 | C~: выбор на слух | на слух «Descolgué y oí silencio.» → Я снял трубку и услышал тишину. | — |
-| 37 | C~: выбор на слух | на слух «Me hizo una señal con la mano.» → Он подал мне знак рукой. | — |
-| 38 | B: сборка | Marca primero el prefijo. | — |
+| 17 | I: ввод | сигнал, гудок; знак → la señal | — |
+| 18 | W | новое слово: el tono — тон; гудок | — |
+| 19 | W | новое слово: dejar un recado — передать, оставить сообщение | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (el tono — тон; гудок…) | — |
+| 21 | I~: диктант | на слух «la comunicación» → la comunicación | — |
+| 22 | I: ввод | код (телефона); приставка → el prefijo | — |
+| 23 | M: пары | Соедините пары: 4 пар (la comunicación — связь; общение…) | — |
+| 24 | I: ввод | ¿Puedo ___?Можно ему кое-что передать? → dejar un recado | — |
+| 25 | T: dialogue | Четвёртая попытка | — |
+| 26 | C: выбор | ¿Por qué no hablaba Pablo con Marina? → Marcaba mal el número. | `lisboa_tel` |
+| 27 | C: выбор | ¿Quién contestó? → Una mujer desconocida. | `lisboa_tel` |
+| 28 | C: выбор | ¿Qué le dijo la señora? → Que Marina no vivía allí. | `lisboa_tel` |
+| 29 | I: ввод | Я снял трубку и услышал тишину. ___ y oí silencio. → Descolgué | — |
+| 30 | I: ввод | Он подал мне знак рукой. Me hizo una ___ con la mano. → señal | — |
+| 31 | I: ввод | Они хорошо понимают друг друга. Hay buena ___ entre ellos. → comunicación | — |
+| 32 | I: ввод | Сначала набери код. Marca primero el ___. → prefijo | — |
+| 33 | I: ввод | Набирайте после гудка. Marque después de oír el ___. → tono | — |
+| 34 | B: сборка | ¿Puedo dejar un recado? | — |
+| 35 | B: сборка | Está comunicando. | — |
+| 36 | I: ввод | «Hable después de la ___». → señal | — |
+| 37 | I: ввод | Suena el teléfono: ¿por qué no lo ___? (не берёшь трубку) → descuelgas | — |
+| 38 | C~: выбор на слух | на слух «Descolgué y oí silencio.» → Я снял трубку и услышал тишину. | — |
+| 39 | C~: выбор на слух | на слух «Me hizo una señal con la mano.» → Он подал мне знак рукой. | — |
+| 40 | B: сборка | Marca primero el prefijo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I W×2 M I~ M I T(dialogue) C@lisboa_tel×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I×2 W×2 M I~ I M I T(dialogue) C@lisboa_tel×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `me_dijo/escucha_llamada` — «На слух · Телефон»
 
@@ -146,8 +151,8 @@
 ## Урок `me_dijo/vocab_cartas` — «Rellene este impreso»
 
 - **Цель:** получить посылку и заполнить бланк.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** el paquete postal, entregar, el domicilio, rellenar un impreso, en blanco, urgente, comunicar, la ventanilla.
-- **Интерактив:** выбор 9, ввод 10, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** el paquete postal, entregar, el domicilio, rellenar un impreso, en blanco, urgente, comunicar, la ventanilla.
+- **Интерактив:** выбор 9, ввод 12, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -164,33 +169,35 @@
 | 11 | W | новое слово: urgente — срочный | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (en blanco — пустой, незаполненный…) | — |
 | 13 | B: сборка | rellenar un impreso | — |
-| 14 | W | новое слово: comunicar — сообщать | — |
-| 15 | W | новое слово: la ventanilla — окошко (кассы); окно (машины) | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (comunicar — сообщать…) | — |
-| 17 | I: ввод | Una hoja ___.Чистый лист. → en blanco | — |
-| 18 | C: выбор | Me quedé ___. — У меня всё вылетело из головы. → en blanco | — |
-| 19 | C: выбор | Una llamada ___. — Срочный звонок. → urgente | — |
-| 20 | C: выбор | Nos ___ la fecha. — Нам сообщили дату. → comunicaron | — |
-| 21 | I~: диктант | на слух «la ventanilla» → la ventanilla | — |
-| 22 | C: выбор | Baja la ___. — Опусти стекло. → ventanilla | — |
-| 23 | T: dialogue | На почте | — |
-| 24 | C: выбор | ¿Qué hay seguramente dentro del paquete? → Pescado. | `correos` |
-| 25 | C: выбор | ¿Qué no rellenó Tom? → Lo que había dentro. | `correos` |
-| 26 | C: выбор | ¿Por qué tiene prisa el empleado? → Por el olor. | `correos` |
-| 27 | I: ввод | Я отправил посылку в Лиссабон. Mandé un ___ a Lisboa. → paquete | — |
-| 28 | I: ввод | Работу надо сдать в понедельник. Hay que ___ el trabajo el … → entregar | — |
-| 29 | I: ввод | Доставка на дом. Servicio a ___. → domicilio | — |
-| 30 | I: ввод | Срочный звонок. Una llamada ___. → urgente | — |
-| 31 | I: ввод | Опусти стекло. Baja la ___. → ventanilla | — |
-| 32 | B: сборка | Rellene este impreso. | — |
-| 33 | B: сборка | Una hoja en blanco. | — |
-| 34 | I: ввод | No puede esperar: es ___. → urgente | — |
-| 35 | I: ввод | El sitio donde vives: tu ___. → domicilio | — |
-| 36 | C~: выбор на слух | на слух «Hay que entregar el trabajo el lunes.» → Работу надо сдать в понедельник. | — |
-| 37 | C~: выбор на слух | на слух «Me quedé en blanco.» → У меня всё вылетело из головы. | — |
-| 38 | B: сборка | Le comunicamos que ha ganado. | — |
+| 14 | I: ввод | место жительства, адрес → el domicilio | — |
+| 15 | W | новое слово: comunicar — сообщать | — |
+| 16 | W | новое слово: la ventanilla — окошко (кассы); окно (машины) | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (comunicar — сообщать…) | — |
+| 18 | I: ввод | Una hoja ___.Чистый лист. → en blanco | — |
+| 19 | C: выбор | Me quedé ___. — У меня всё вылетело из головы. → en blanco | — |
+| 20 | C: выбор | Una llamada ___. — Срочный звонок. → urgente | — |
+| 21 | C: выбор | Nos ___ la fecha. — Нам сообщили дату. → comunicaron | — |
+| 22 | I~: диктант | на слух «la ventanilla» → la ventanilla | — |
+| 23 | I: ввод | сообщать → comunicar | — |
+| 24 | C: выбор | Baja la ___. — Опусти стекло. → ventanilla | — |
+| 25 | T: dialogue | На почте | — |
+| 26 | C: выбор | ¿Qué hay seguramente dentro del paquete? → Pescado. | `correos` |
+| 27 | C: выбор | ¿Qué no rellenó Tom? → Lo que había dentro. | `correos` |
+| 28 | C: выбор | ¿Por qué tiene prisa el empleado? → Por el olor. | `correos` |
+| 29 | I: ввод | Я отправил посылку в Лиссабон. Mandé un ___ a Lisboa. → paquete | — |
+| 30 | I: ввод | Работу надо сдать в понедельник. Hay que ___ el trabajo el … → entregar | — |
+| 31 | I: ввод | Доставка на дом. Servicio a ___. → domicilio | — |
+| 32 | I: ввод | Срочный звонок. Una llamada ___. → urgente | — |
+| 33 | I: ввод | Опусти стекло. Baja la ___. → ventanilla | — |
+| 34 | B: сборка | Rellene este impreso. | — |
+| 35 | B: сборка | Una hoja en blanco. | — |
+| 36 | I: ввод | No puede esperar: es ___. → urgente | — |
+| 37 | I: ввод | El sitio donde vives: tu ___. → domicilio | — |
+| 38 | C~: выбор на слух | на слух «Hay que entregar el trabajo el lunes.» → Работу надо сдать в понедельник. | — |
+| 39 | C~: выбор на слух | на слух «Me quedé en blanco.» → У меня всё вылетело из головы. | — |
+| 40 | B: сборка | Le comunicamos que ha ganado. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M B W×2 M I C×3 I~ C T(dialogue) C@correos×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M B I W×2 M I C×3 I~ I C T(dialogue) C@correos×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `me_dijo/repaso_1` — «Вспоминаем · риск · мера»
 
@@ -216,8 +223,8 @@
 ## Урок `me_dijo/dijo_llamaria` — «Me dijo que llamaría»
 
 - **Цель:** пересказать обещание.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** confirmar, quedar en.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** confirmar, quedar en.
+- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -238,18 +245,19 @@
 | 15 | I: ввод | Он подтвердил, что придёт. Me ___ que vendría. → confirmó | — |
 | 16 | B: сборка | Quedamos en vernos a las seis. | — |
 | 17 | I: ввод | Llamo para ___ la cita.Звоню, чтобы подтвердить запись. → confirmar | — |
-| 18 | B: сборка | Prometió que no llegaría tarde. | — |
-| 19 | I: ввод | Она сказала, что вернётся в пятницу. → Dijo que volvería el viernes | — |
-| 20 | I: ввод | Я сказал, что приду. → Dije que vendría | — |
-| 21 | O: письмо по признакам | Перескажите три обещания, которые вам дали и не выполнили: …; образец: El fontanero me dijo que vendría en una… | — |
+| 18 | I: ввод | договориться (что сделать) → quedar en | — |
+| 19 | B: сборка | Prometió que no llegaría tarde. | — |
+| 20 | I: ввод | Она сказала, что вернётся в пятницу. → Dijo que volvería el viernes | — |
+| 21 | I: ввод | Я сказал, что приду. → Dije que vendría | — |
+| 22 | O: письмо по признакам | Перескажите три обещания, которые вам дали и не выполнили: …; образец: El fontanero me dijo que vendría en una… | — |
 
-Сигнатура: `T(examples+table+note) C×3 I×4 C~×2 W×2 M×2 I B I B I×2 O`
+Сигнатура: `T(examples+table+note) C×3 I×4 C~×2 W×2 M×2 I B I×2 B I×2 O`
 
 ## Урок `me_dijo/vocab_noticias` — «Lo he leído en el periódico»
 
 - **Цель:** обсудить новость и её источник.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** reciente, actual, la publicidad, suscribirse a, el archivo, transmitir, mencionar, a través de.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** reciente, actual, la publicidad, suscribirse a, el archivo, transmitir, mencionar, a través de.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -265,34 +273,36 @@
 | 10 | W | новое слово: el archivo — архив; файл | — |
 | 11 | W | новое слово: transmitir — передавать | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el archivo — архив; файл…) | — |
-| 13 | I: ввод | Вспомните по карточке: реклама (с артиклем) → la publicidad | — |
-| 14 | W | новое слово: mencionar — упоминать | — |
-| 15 | W | новое слово: a través de — через, посредством | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (mencionar — упоминать…) | — |
-| 17 | I: ввод | Вспомните по карточке: передавать → transmitir | — |
-| 18 | C: выбор | Mándame el ___. — Пришли мне файл. → archivo | — |
-| 19 | C: выбор | ___ mis saludos a su madre. — Передайте привет вашей маме. → Transmita | — |
-| 20 | C: выбор | Nadie lo había ___. — Никто об этом не упоминал. → mencionado | — |
-| 21 | I~: диктант | на слух «mencionar» → mencionar | — |
-| 22 | C: выбор | Mira ___ la ventana. — Он смотрит через окно. → a través de | — |
-| 23 | T: dialogue | Чат дома | — |
-| 24 | C: выбор | ¿Dónde leyó la señora la noticia? → En el chat. | `chat_casa` |
-| 25 | C: выбор | ¿Cómo se enteró la señora de todo? → Oyó a Pablo. | `chat_casa` |
-| 26 | C: выбор | ¿Por qué no está claro de quién se habla? → Solo ponen una letra. | `chat_casa` |
-| 27 | I: ввод | Недавнее фото. Una foto ___. → reciente | — |
-| 28 | I: ввод | Нынешнее положение. La situación ___. → actual | — |
-| 29 | I: ввод | Он работает в рекламе. Trabaja en ___. → publicidad | — |
-| 30 | I: ввод | Пришли мне файл. Mándame el ___. → archivo | — |
-| 31 | I: ввод | Никто об этом не упоминал. Nadie lo había ___. → mencionado | — |
-| 32 | B: сборка | Nos conocimos a través de Ana. | — |
-| 33 | B: сборка | Me suscribí a una revista. | — |
-| 34 | I: ввод | De ahora, de hoy: ___. → actual | — |
-| 35 | I: ввод | Te quieren vender algo: es ___. → publicidad | — |
-| 36 | C~: выбор на слух | на слух «Mándame el archivo.» → Пришли мне файл. | — |
-| 37 | C~: выбор на слух | на слух «Transmiten el partido por la radio.» → Матч передают по радио. | — |
-| 38 | B: сборка | Transmita mis saludos a su madre. | — |
+| 13 | I: ввод | реклама → la publicidad | — |
+| 14 | I: ввод | подписаться на → suscribirse a | — |
+| 15 | W | новое слово: mencionar — упоминать | — |
+| 16 | W | новое слово: a través de — через, посредством | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (mencionar — упоминать…) | — |
+| 18 | I: ввод | передавать → transmitir | — |
+| 19 | I: ввод | архив; файл → el archivo | — |
+| 20 | C: выбор | Mándame el ___. — Пришли мне файл. → archivo | — |
+| 21 | C: выбор | ___ mis saludos a su madre. — Передайте привет вашей маме. → Transmita | — |
+| 22 | C: выбор | Nadie lo había ___. — Никто об этом не упоминал. → mencionado | — |
+| 23 | I~: диктант | на слух «mencionar» → mencionar | — |
+| 24 | C: выбор | Mira ___ la ventana. — Он смотрит через окно. → a través de | — |
+| 25 | T: dialogue | Чат дома | — |
+| 26 | C: выбор | ¿Dónde leyó la señora la noticia? → En el chat. | `chat_casa` |
+| 27 | C: выбор | ¿Cómo se enteró la señora de todo? → Oyó a Pablo. | `chat_casa` |
+| 28 | C: выбор | ¿Por qué no está claro de quién se habla? → Solo ponen una letra. | `chat_casa` |
+| 29 | I: ввод | Недавнее фото. Una foto ___. → reciente | — |
+| 30 | I: ввод | Нынешнее положение. La situación ___. → actual | — |
+| 31 | I: ввод | Он работает в рекламе. Trabaja en ___. → publicidad | — |
+| 32 | I: ввод | Пришли мне файл. Mándame el ___. → archivo | — |
+| 33 | I: ввод | Никто об этом не упоминал. Nadie lo había ___. → mencionado | — |
+| 34 | B: сборка | Nos conocimos a través de Ana. | — |
+| 35 | B: сборка | Me suscribí a una revista. | — |
+| 36 | I: ввод | De ahora, de hoy: ___. → actual | — |
+| 37 | I: ввод | Te quieren vender algo: es ___. → publicidad | — |
+| 38 | C~: выбор на слух | на слух «Mándame el archivo.» → Пришли мне файл. | — |
+| 39 | C~: выбор на слух | на слух «Transmiten el partido por la radio.» → Матч передают по радио. | — |
+| 40 | B: сборка | Transmita mis saludos a su madre. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@chat_casa×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I×2 W×2 M I×2 C×3 I~ C T(dialogue) C@chat_casa×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `me_dijo/me_pregunto` — «Me preguntó si venía»
 
@@ -374,8 +384,8 @@
 ## Урок `me_dijo/vocab_lengua` — «Con mayúscula y sin comas»
 
 - **Цель:** говорить о словах и знаках.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el significado, la expresión, el sinónimo, el lenguaje, la coma, la mayúscula, la minúscula, interrumpir.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** el significado, la expresión, el sinónimo, el lenguaje, la coma, la mayúscula, la minúscula, interrumpir.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -386,38 +396,40 @@
 | 5 | W | новое слово: el sinónimo — синоним | — |
 | 6 | W | новое слово: el lenguaje — язык, речь | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el sinónimo — синоним…) | — |
-| 8 | I: ввод | Вспомните по карточке: выражение (с артиклем) → la expresión | — |
-| 9 | M: пары | Соедините пары: 4 пар (el significado — значение…) | — |
-| 10 | W | новое слово: la coma — запятая | — |
-| 11 | W | новое слово: la mayúscula — заглавная буква | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la coma — запятая…) | — |
-| 13 | I: ввод | Вспомните по карточке: синоним (с артиклем) → el sinónimo | — |
-| 14 | W | новое слово: la minúscula — строчная буква | — |
-| 15 | W | новое слово: interrumpir — перебивать, прерывать | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la minúscula — строчная буква…) | — |
-| 17 | I~: диктант | на слух «la mayúscula» → la mayúscula | — |
-| 18 | C: выбор | Una ___ cambia el sentido. — Запятая меняет смысл. → coma | — |
-| 19 | C: выбор | No escribas todo en ___. — Не пиши всё заглавными. → mayúsculas | — |
-| 20 | C: выбор | En ___, por favor. — Строчными, пожалуйста. → minúsculas | — |
-| 21 | I: ввод | Вспомните по карточке: строчная буква (с артиклем) → la minúscula | — |
-| 22 | C: выбор | ___ el concierto. — Концерт прервали. → Interrumpieron | — |
-| 23 | T: dialogue | Правила чата | — |
-| 24 | C: выбор | ¿Por qué no quiere mayúsculas la señora? → Parecen gritos. | `reglas_chat` |
-| 25 | C: выбор | ¿Qué pasa si se quita la coma? → Cambia el sentido. | `reglas_chat` |
-| 26 | C: выбор | ¿A quién no dejan hablar? → Al vecino. | `reglas_chat` |
-| 27 | I: ввод | У него два значения. Tiene dos ___. → significados | — |
-| 28 | I: ввод | Выражение удивления. Una ___ de sorpresa. → expresión | — |
-| 29 | I: ввод | Язык тела. El ___ del cuerpo. → lenguaje | — |
-| 30 | I: ввод | Запятая меняет смысл. Una ___ cambia el sentido. → coma | — |
-| 31 | I: ввод | Концерт прервали. ___ el concierto. → Interrumpieron | — |
-| 32 | I: ввод | «Coche» y «carro» son ___. → sinónimos | — |
-| 33 | I: ввод | «Lisboa» se escribe con ___. → mayúscula | — |
-| 34 | C~: выбор на слух | на слух «Una coma cambia el sentido.» → Запятая меняет смысл. | — |
-| 35 | C~: выбор на слух | на слух «Interrumpieron el concierto.» → Концерт прервали. | — |
-| 36 | B: сборка | «España» va con mayúscula. | — |
-| 37 | B: сборка | Una expresión de sorpresa. | — |
+| 8 | I: ввод | выражение → la expresión | — |
+| 9 | I: ввод | значение → el significado | — |
+| 10 | M: пары | Соедините пары: 4 пар (el significado — значение…) | — |
+| 11 | W | новое слово: la coma — запятая | — |
+| 12 | W | новое слово: la mayúscula — заглавная буква | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la coma — запятая…) | — |
+| 14 | I: ввод | синоним → el sinónimo | — |
+| 15 | I: ввод | язык, речь → el lenguaje | — |
+| 16 | W | новое слово: la minúscula — строчная буква | — |
+| 17 | W | новое слово: interrumpir — перебивать, прерывать | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la minúscula — строчная буква…) | — |
+| 19 | I~: диктант | на слух «la mayúscula» → la mayúscula | — |
+| 20 | C: выбор | Una ___ cambia el sentido. — Запятая меняет смысл. → coma | — |
+| 21 | C: выбор | No escribas todo en ___. — Не пиши всё заглавными. → mayúsculas | — |
+| 22 | C: выбор | En ___, por favor. — Строчными, пожалуйста. → minúsculas | — |
+| 23 | I: ввод | строчная буква → la minúscula | — |
+| 24 | C: выбор | ___ el concierto. — Концерт прервали. → Interrumpieron | — |
+| 25 | T: dialogue | Правила чата | — |
+| 26 | C: выбор | ¿Por qué no quiere mayúsculas la señora? → Parecen gritos. | `reglas_chat` |
+| 27 | C: выбор | ¿Qué pasa si se quita la coma? → Cambia el sentido. | `reglas_chat` |
+| 28 | C: выбор | ¿A quién no dejan hablar? → Al vecino. | `reglas_chat` |
+| 29 | I: ввод | У него два значения. Tiene dos ___. → significados | — |
+| 30 | I: ввод | Выражение удивления. Una ___ de sorpresa. → expresión | — |
+| 31 | I: ввод | Язык тела. El ___ del cuerpo. → lenguaje | — |
+| 32 | I: ввод | Запятая меняет смысл. Una ___ cambia el sentido. → coma | — |
+| 33 | I: ввод | Концерт прервали. ___ el concierto. → Interrumpieron | — |
+| 34 | I: ввод | «Coche» y «carro» son ___. → sinónimos | — |
+| 35 | I: ввод | «Lisboa» se escribe con ___. → mayúscula | — |
+| 36 | C~: выбор на слух | на слух «Una coma cambia el sentido.» → Запятая меняет смысл. | — |
+| 37 | C~: выбор на слух | на слух «Interrumpieron el concierto.» → Концерт прервали. | — |
+| 38 | B: сборка | «España» va con mayúscula. | — |
+| 39 | B: сборка | Una expresión de sorpresa. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@reglas_chat×3 I×7 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ C×3 I C T(dialogue) C@reglas_chat×3 I×7 C~×2 B×2`
 
 ## Урок `me_dijo/escucha_noticias` — «На слух · Письма и новости»
 
@@ -445,8 +457,8 @@
 ## Урок `me_dijo/serian` — «Serían las cinco»
 
 - **Цель:** догадаться о том, что было.
-- **Длина:** 18 шагов, около 8 минут. **Новая лексика:** agradecer, atentamente.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 19 шагов, около 8 минут. **Новая лексика:** agradecer, atentamente.
+- **Интерактив:** выбор 5, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -465,11 +477,12 @@
 | 13 | I: ввод | Он отблагодарил меня тортом. Me lo ___ con una tarta. → agradeció | — |
 | 14 | I: ввод | С уважением, Том Бёрн. Le saluda ___, Tom Byrne. → atentamente | — |
 | 15 | I~: диктант | на слух «atentamente» → atentamente | — |
-| 16 | B: сборка | Serían las tres cuando sonó el teléfono. | — |
-| 17 | I: ввод | Было, наверное, десять часов. → Serían las diez | — |
-| 18 | O: письмо по признакам | Ночью кто-то позвонил в дверь и ушёл. Предположите, который…; образец: Serían las cuatro de la mañana. ¿Quién … | — |
+| 16 | I: ввод | благодарить → agradecer | — |
+| 17 | B: сборка | Serían las tres cuando sonó el teléfono. | — |
+| 18 | I: ввод | Было, наверное, десять часов. → Serían las diez | — |
+| 19 | O: письмо по признакам | Ночью кто-то позвонил в дверь и ушёл. Предположите, который…; образец: Serían las cuatro de la mañana. ¿Quién … | — |
 
-Сигнатура: `T(table+examples+note) C×3 I×2 C~×2 W×2 M×2 I×2 I~ B I O`
+Сигнатура: `T(table+examples+note) C×3 I×2 C~×2 W×2 M×2 I×2 I~ I B I O`
 
 ## Урок `me_dijo/repaso_3` — «Вспоминаем · знания · лекция»
 
@@ -495,8 +508,8 @@
 ## Урок `me_dijo/antes_ahora` — «Al aparato»
 
 - **Цель:** прочитать, как звонили раньше, и сравнить.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** el contestador automático, la tarifa.
-- **Интерактив:** выбор 7, ввод 5, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** el contestador automático, la tarifa.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -506,21 +519,22 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (el contestador automático — автоответчик…) | — |
 | 5 | M: пары | Соедините пары: 2 пар (el contestador automático — автоответчик…) | — |
 | 6 | I: ввод | ___ es fija.Тариф постоянный. → la tarifa | — |
-| 7 | T: reading + table + more | «En mi casa no había teléfono» | — |
-| 8 | C: выбор | ¿Por qué se enteraba todo el barrio? → Se hablaba delante de la gente. | `paquita_tel` |
-| 9 | C: выбор | ¿Qué traía el tío de Buenos Aires? → Una familia. | `paquita_tel` |
-| 10 | C: выбор | ¿Qué hacía el padre cuando llamaba un chico? → Escuchaba. | `paquita_tel` |
-| 11 | C: выбор | ¿Para qué se llamaba Encarna a sí misma? → Para no sentirse sola. | `paquita_tel` |
-| 12 | C: выбор | ¿Qué guarda la señora en el bolso? → Una moneda. | `paquita_tel` |
-| 13 | I: ввод | Он поговорил с автоответчиком. Habló con el ___. → contestador | — |
-| 14 | I: ввод | Ночью другой тариф. De noche hay otra ___. → tarifa | — |
-| 15 | I: ввод | «¿Le da pena?» → Los niños preguntaron ___ le daba pena. → si | — |
-| 16 | I: ввод | «¿Quién era?» → Mi madre preguntaba ___ era. → quién | — |
-| 17 | C~: выбор на слух | на слух «Habló con el contestador.» → Он поговорил с автоответчиком. | — |
-| 18 | C~: выбор на слух | на слух «De noche hay otra tarifa.» → Ночью другой тариф. | — |
-| 19 | B: сборка | Deje su mensaje después de la señal. | — |
+| 7 | I: ввод | автоответчик → el contestador automático | — |
+| 8 | T: reading + table + more | «En mi casa no había teléfono» | — |
+| 9 | C: выбор | ¿Por qué se enteraba todo el barrio? → Se hablaba delante de la gente. | `paquita_tel` |
+| 10 | C: выбор | ¿Qué traía el tío de Buenos Aires? → Una familia. | `paquita_tel` |
+| 11 | C: выбор | ¿Qué hacía el padre cuando llamaba un chico? → Escuchaba. | `paquita_tel` |
+| 12 | C: выбор | ¿Para qué se llamaba Encarna a sí misma? → Para no sentirse sola. | `paquita_tel` |
+| 13 | C: выбор | ¿Qué guarda la señora en el bolso? → Una moneda. | `paquita_tel` |
+| 14 | I: ввод | Он поговорил с автоответчиком. Habló con el ___. → contestador | — |
+| 15 | I: ввод | Ночью другой тариф. De noche hay otra ___. → tarifa | — |
+| 16 | I: ввод | «¿Le da pena?» → Los niños preguntaron ___ le daba pena. → si | — |
+| 17 | I: ввод | «¿Quién era?» → Mi madre preguntaba ___ era. → quién | — |
+| 18 | C~: выбор на слух | на слух «Habló con el contestador.» → Он поговорил с автоответчиком. | — |
+| 19 | C~: выбор на слух | на слух «De noche hay otra tarifa.» → Ночью другой тариф. | — |
+| 20 | B: сборка | Deje su mensaje después de la señal. | — |
 
-Сигнатура: `T(text) W×2 M×2 I T(reading+table+more) C@paquita_tel×5 I×4 C~×2 B`
+Сигнатура: `T(text) W×2 M×2 I×2 T(reading+table+more) C@paquita_tel×5 I×4 C~×2 B`
 
 ## Урок `me_dijo/escucha_antes` — «На слух · Сообщения и звонки»
 
@@ -561,13 +575,13 @@
 
 - **Цель:** закрепить шаг назад во времени.
 - **Длина:** 11 шагов, около 5 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 6, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 5, ввод 5, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Cada ___ hay menos flores. → vez | — |
-| 2 | I: ввод | Seguimos (esperar) ___ una respuesta. → esperando | — |
-| 3 | C: выбор | Pregunta ___ queda pan. → si | — |
+| 1 | I: ввод | Становится всё холоднее. → Cada vez hace más frío | — |
+| 2 | C: выбор | ¿Todavía ___ viviendo en Cádiz? → sigues | — |
+| 3 | C~: выбор на слух | на слух «Me preguntó si tenía beca.» → Он спросил, есть ли у меня стипендия. | — |
 | 4 | C: выбор | Me dijo que ___ mucho trabajo. → tenía | — |
 | 5 | C: выбор | Prometieron que lo ___ antes del lunes. → harían | — |
 | 6 | I: ввод | «No sé nada». → Dijo que no (saber) ___ nada. → sabía | — |

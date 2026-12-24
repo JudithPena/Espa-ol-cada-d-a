@@ -9,8 +9,8 @@
 ## Урок `cuando_llegues/llamame` — «Llámame cuando llegues»
 
 - **Цель:** понять, как провожают Тома.
-- **Длина:** 22 шага, около 9 минут. **Новая лексика:** avisar, el termo, por si acaso, planear.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** avisar, el termo, por si acaso, planear.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,20 +24,22 @@
 | 8 | W | новое слово: por si acaso — на всякий случай | — |
 | 9 | W | новое слово: planear — планировать | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (por si acaso — на всякий случай…) | — |
-| 11 | I: ввод | Вспомните по карточке: предупредить, сообщить → avisar | — |
-| 12 | M: пары | Соедините пары: 4 пар (avisar — предупредить, сообщить…) | — |
-| 13 | T: text | Ана говорит: Llámame cuando llegues — «когда приедешь». По-русски это будущее. По-испанск… | — |
-| 14 | C: выбор | Llámame cuando llegues. → Он ещё не приехал. | — |
-| 15 | I: ввод | Вспомните по карточке: планировать → planear | — |
-| 16 | I: ввод | Нас никто не предупредил. Nadie nos ___. → avisó | — |
-| 17 | I: ввод | Термос весит три кило. El ___ pesa tres kilos. → termo | — |
-| 18 | I: ввод | На всякий случай у меня два билета. Por si ___, tengo dos b… → acaso | — |
-| 19 | I: ввод | Мы планируем поездку. Estamos ___ un viaje. → planeando | — |
-| 20 | C~: выбор на слух | на слух «El termo pesa tres kilos.» → Термос весит три кило. | — |
-| 21 | C~: выбор на слух | на слух «Lo planeó todo en una hora.» → Он всё спланировал за час. | — |
-| 22 | B: сборка | Avísame con tiempo. | — |
+| 11 | I: ввод | предупредить, сообщить → avisar | — |
+| 12 | I: ввод | термос → el termo | — |
+| 13 | M: пары | Соедините пары: 4 пар (avisar — предупредить, сообщить…) | — |
+| 14 | T: text | Ана говорит: Llámame cuando llegues — «когда приедешь». По-русски это будущее. По-испанск… | — |
+| 15 | C: выбор | Llámame cuando llegues. → Он ещё не приехал. | — |
+| 16 | I: ввод | планировать → planear | — |
+| 17 | I: ввод | на всякий случай → por si acaso | — |
+| 18 | I: ввод | Нас никто не предупредил. Nadie nos ___. → avisó | — |
+| 19 | I: ввод | Термос весит три кило. El ___ pesa tres kilos. → termo | — |
+| 20 | I: ввод | На всякий случай у меня два билета. Por si ___, tengo dos b… → acaso | — |
+| 21 | I: ввод | Мы планируем поездку. Estamos ___ un viaje. → planeando | — |
+| 22 | C~: выбор на слух | на слух «El termo pesa tres kilos.» → Термос весит три кило. | — |
+| 23 | C~: выбор на слух | на слух «Lo planeó todo en una hora.» → Он всё спланировал за час. | — |
+| 24 | B: сборка | Avísame con tiempo. | — |
 
-Сигнатура: `T(text+dialogue) C@despedida×3 W×2 M W×2 M I M T(text) C I×5 C~×2 B`
+Сигнатура: `T(text+dialogue) C@despedida×3 W×2 M W×2 M I×2 M T(text) C I×6 C~×2 B`
 
 ## Урок `cuando_llegues/cuando_llegues` — «Cuando llegues, avísame»
 
@@ -69,8 +71,8 @@
 ## Урок `cuando_llegues/vocab_estacion` — «Hay huelga»
 
 - **Цель:** разобраться на вокзале.
-- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** la huelga, la vía, la consigna, retrasar, la combinación, viajar en litera, de un momento a otro, interminable.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** la huelga, la vía, la consigna, retrasar, la combinación, viajar en litera, de un momento a otro, interminable.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -82,37 +84,39 @@
 | 6 | W | новое слово: retrasar — задерживать, откладывать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la consigna — камера хранения…) | — |
 | 8 | I~: диктант | на слух «la huelga» → la huelga | — |
-| 9 | M: пары | Соедините пары: 4 пар (la huelga — забастовка…) | — |
-| 10 | W | новое слово: la combinación — удобная стыковка, пересадка | — |
-| 11 | W | новое слово: viajar en litera — ехать в купе, на спальном месте | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la combinación — удобная стыковка, переса……) | — |
-| 13 | I: ввод | Вспомните по карточке: задерживать, откладывать → retrasar | — |
-| 14 | W | новое слово: de un momento a otro — с минуты на минуту | — |
-| 15 | W | новое слово: interminable — бесконечный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (de un momento a otro — с минуты на минуту…) | — |
-| 17 | I: ввод | Вспомните по карточке: удобная стыковка, пересадка (с артик… → la combinación | — |
-| 18 | C: выбор | No hay ___ hasta mañana. — Стыковки до завтра нет. → combinación | — |
-| 19 | C: выбор | ___ toda la noche. — Мы всю ночь ехали в спальном вагоне. → Viajamos en litera | — |
-| 20 | C: выбор | Va a llover ___. — Вот-вот пойдёт дождь. → de un momento a otro | — |
-| 21 | I~: диктант | на слух «interminable» → interminable | — |
-| 22 | C: выбор | La cola era ___. — Очередь была бесконечной. → interminable | — |
-| 23 | T: dialogue | У окошка | — |
-| 24 | C: выбор | ¿Por qué no sale el tren? → Los trabajadores protestan. | `ventanilla` |
-| 25 | C: выбор | ¿Qué otra posibilidad tiene Tom? → Ir en autobús. | `ventanilla` |
-| 26 | C: выбор | ¿Qué tiene que recoger? → El termo. | `ventanilla` |
-| 27 | I: ввод | Врачи бастуют. Los médicos están en ___. → huelga | — |
-| 28 | I: ввод | Не переходите через пути. No crucen las ___. → vías | — |
-| 29 | I: ввод | Камера хранения закрывается в десять. La ___ cierra a las d… → consigna | — |
-| 30 | I: ввод | Стыковки до завтра нет. No hay ___ hasta mañana. → combinación | — |
-| 31 | I: ввод | Очередь была бесконечной. La cola era ___. → interminable | — |
-| 32 | B: сборка | Llegará de un momento a otro. | — |
-| 33 | I: ввод | Aquí guardan las maletas: en la ___. → consigna | — |
-| 34 | I: ввод | Los trabajadores no trabajan y protestan: hay ___. → huelga | — |
-| 35 | C~: выбор на слух | на слух «La lluvia retrasó el vuelo.» → Дождь задержал рейс. | — |
-| 36 | C~: выбор на слух | на слух «Me encanta viajar en litera.» → Обожаю ездить в купе. | — |
-| 37 | B: сборка | Me encanta viajar en litera. | — |
+| 9 | I: ввод | путь (на вокзале) → la vía | — |
+| 10 | M: пары | Соедините пары: 4 пар (la huelga — забастовка…) | — |
+| 11 | W | новое слово: la combinación — удобная стыковка, пересадка | — |
+| 12 | W | новое слово: viajar en litera — ехать в купе, на спальном месте | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la combinación — удобная стыковка, переса……) | — |
+| 14 | I: ввод | задерживать, откладывать → retrasar | — |
+| 15 | I: ввод | камера хранения → la consigna | — |
+| 16 | W | новое слово: de un momento a otro — с минуты на минуту | — |
+| 17 | W | новое слово: interminable — бесконечный | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (de un momento a otro — с минуты на минуту…) | — |
+| 19 | I: ввод | удобная стыковка, пересадка → la combinación | — |
+| 20 | C: выбор | No hay ___ hasta mañana. — Стыковки до завтра нет. → combinación | — |
+| 21 | C: выбор | ___ toda la noche. — Мы всю ночь ехали в спальном вагоне. → Viajamos en litera | — |
+| 22 | C: выбор | Va a llover ___. — Вот-вот пойдёт дождь. → de un momento a otro | — |
+| 23 | I~: диктант | на слух «interminable» → interminable | — |
+| 24 | C: выбор | La cola era ___. — Очередь была бесконечной. → interminable | — |
+| 25 | T: dialogue | У окошка | — |
+| 26 | C: выбор | ¿Por qué no sale el tren? → Los trabajadores protestan. | `ventanilla` |
+| 27 | C: выбор | ¿Qué otra posibilidad tiene Tom? → Ir en autobús. | `ventanilla` |
+| 28 | C: выбор | ¿Qué tiene que recoger? → El termo. | `ventanilla` |
+| 29 | I: ввод | Врачи бастуют. Los médicos están en ___. → huelga | — |
+| 30 | I: ввод | Не переходите через пути. No crucen las ___. → vías | — |
+| 31 | I: ввод | Камера хранения закрывается в десять. La ___ cierra a las d… → consigna | — |
+| 32 | I: ввод | Стыковки до завтра нет. No hay ___ hasta mañana. → combinación | — |
+| 33 | I: ввод | Очередь была бесконечной. La cola era ___. → interminable | — |
+| 34 | B: сборка | Llegará de un momento a otro. | — |
+| 35 | I: ввод | Aquí guardan las maletas: en la ___. → consigna | — |
+| 36 | I: ввод | Los trabajadores no trabajan y protestan: hay ___. → huelga | — |
+| 37 | C~: выбор на слух | на слух «La lluvia retrasó el vuelo.» → Дождь задержал рейс. | — |
+| 38 | C~: выбор на слух | на слух «Me encanta viajar en litera.» → Обожаю ездить в купе. | — |
+| 39 | B: сборка | Me encanta viajar en litera. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@ventanilla×3 I×5 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 I~ C T(dialogue) C@ventanilla×3 I×5 B I×2 C~×2 B`
 
 ## Урок `cuando_llegues/escucha_estacion` — «На слух · Вокзал»
 
@@ -169,8 +173,8 @@
 ## Урок `cuando_llegues/vocab_ruta` — «En camino»
 
 - **Цель:** отправиться в путь и найти ночлег.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** ponerse en marcha, dirigirse a, recorrer, alojarse en, la tienda de campaña, guiar, de paso, tardar en.
-- **Интерактив:** выбор 9, ввод 10, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** ponerse en marcha, dirigirse a, recorrer, alojarse en, la tienda de campaña, guiar, de paso, tardar en.
+- **Интерактив:** выбор 9, ввод 12, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -182,38 +186,40 @@
 | 6 | W | новое слово: alojarse en — остановиться (на ночлег) в | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (recorrer — объехать, обойти…) | — |
 | 8 | I~: диктант | на слух «dirigirse a» → dirigirse a | — |
-| 9 | M: пары | Соедините пары: 4 пар (ponerse en marcha — тронуться в путь…) | — |
-| 10 | W | новое слово: la tienda de campaña — палатка | — |
-| 11 | W | новое слово: guiar — вести, направлять | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la tienda de campaña — палатка…) | — |
-| 13 | I: ввод | Вспомните по карточке: объехать, обойти → recorrer | — |
-| 14 | W | новое слово: de paso — проездом, по пути | — |
-| 15 | W | новое слово: tardar en — тратить время на, долго не… | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (de paso — проездом, по пути…) | — |
-| 17 | I: ввод | Вспомните по карточке: вести, направлять → guiar | — |
-| 18 | C: выбор | La tienda de ___ pesa poco. — Палатка лёгкая. → campaña | — |
-| 19 | C: выбор | El perro ___ a su dueño. — Собака вела хозяина. → guiaba | — |
-| 20 | C: выбор | Compra pan, ___. — Купи заодно хлеба. → de paso | — |
-| 21 | I~: диктант | на слух «de paso» → de paso | — |
-| 22 | C: выбор | ___ un año *en* contestar. — Он ответил только через год. → Tardó | — |
-| 23 | T: dialogue | На обочине | — |
-| 24 | C: выбор | ¿Con quién viaja Tom? → Con unos animales. | `autostop` |
-| 25 | C: выбор | ¿Cuánto tiempo es el viaje a Mérida? → Una hora. | `autostop` |
-| 26 | C: выбор | ¿Por qué lo invitan a dormir? → Lleva algo rico. | `autostop` |
-| 27 | I: ввод | Автобус тронулся. El autobús se puso en ___. → marcha | — |
-| 28 | I: ввод | Хочу обойти север пешком. Quiero ___ el norte a pie. → recorrer | — |
-| 29 | I: ввод | Палатка лёгкая. La tienda de ___ pesa poco. → campaña | — |
-| 30 | I: ввод | Купи заодно хлеба. Compra pan, ___. → de paso | — |
-| 31 | B: сборка | Tardamos dos horas en llegar. | — |
-| 32 | B: сборка | Nos alojamos en un pueblo. | — |
-| 33 | B: сборка | Diríjase a la ventanilla tres. | — |
-| 34 | I: ввод | El tren tarda tres horas ___ llegar. → en | — |
-| 35 | I: ввод | No vivo aquí: estoy de ___. → paso | — |
-| 36 | C~: выбор на слух | на слух «Se dirige a la salida.» → Он направляется к выходу. | — |
-| 37 | C~: выбор на слух | на слух «El perro guiaba a su dueño.» → Собака вела хозяина. | — |
-| 38 | B: сборка | La tienda de campaña pesa poco. | — |
+| 9 | I: ввод | тронуться в путь → ponerse en marcha | — |
+| 10 | M: пары | Соедините пары: 4 пар (ponerse en marcha — тронуться в путь…) | — |
+| 11 | W | новое слово: la tienda de campaña — палатка | — |
+| 12 | W | новое слово: guiar — вести, направлять | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la tienda de campaña — палатка…) | — |
+| 14 | I: ввод | объехать, обойти → recorrer | — |
+| 15 | W | новое слово: de paso — проездом, по пути | — |
+| 16 | W | новое слово: tardar en — тратить время на, долго не… | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (de paso — проездом, по пути…) | — |
+| 18 | I: ввод | вести, направлять → guiar | — |
+| 19 | I: ввод | палатка → la tienda de campaña | — |
+| 20 | C: выбор | La tienda de ___ pesa poco. — Палатка лёгкая. → campaña | — |
+| 21 | C: выбор | El perro ___ a su dueño. — Собака вела хозяина. → guiaba | — |
+| 22 | C: выбор | Compra pan, ___. — Купи заодно хлеба. → de paso | — |
+| 23 | I~: диктант | на слух «de paso» → de paso | — |
+| 24 | C: выбор | ___ un año *en* contestar. — Он ответил только через год. → Tardó | — |
+| 25 | T: dialogue | На обочине | — |
+| 26 | C: выбор | ¿Con quién viaja Tom? → Con unos animales. | `autostop` |
+| 27 | C: выбор | ¿Cuánto tiempo es el viaje a Mérida? → Una hora. | `autostop` |
+| 28 | C: выбор | ¿Por qué lo invitan a dormir? → Lleva algo rico. | `autostop` |
+| 29 | I: ввод | Автобус тронулся. El autobús se puso en ___. → marcha | — |
+| 30 | I: ввод | Хочу обойти север пешком. Quiero ___ el norte a pie. → recorrer | — |
+| 31 | I: ввод | Палатка лёгкая. La tienda de ___ pesa poco. → campaña | — |
+| 32 | I: ввод | Купи заодно хлеба. Compra pan, ___. → de paso | — |
+| 33 | B: сборка | Tardamos dos horas en llegar. | — |
+| 34 | B: сборка | Nos alojamos en un pueblo. | — |
+| 35 | B: сборка | Diríjase a la ventanilla tres. | — |
+| 36 | I: ввод | El tren tarda tres horas ___ llegar. → en | — |
+| 37 | I: ввод | No vivo aquí: estoy de ___. → paso | — |
+| 38 | C~: выбор на слух | на слух «Se dirige a la salida.» → Он направляется к выходу. | — |
+| 39 | C~: выбор на слух | на слух «El perro guiaba a su dueño.» → Собака вела хозяина. | — |
+| 40 | B: сборка | La tienda de campaña pesa poco. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@autostop×3 I×4 B×3 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 C×3 I~ C T(dialogue) C@autostop×3 I×4 B×3 I×2 C~×2 B`
 
 ## Урок `cuando_llegues/repaso_1` — «Вспоминаем · жалость · считать»
 
@@ -239,8 +245,8 @@
 ## Урок `cuando_llegues/carteles` — «Señores viajeros»
 
 - **Цель:** прочитать объявления и понять, что изменилось.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** en regla, la aduana, la escala, aprovechar.
-- **Интерактив:** выбор 9, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** en regla, la aduana, la escala, aprovechar.
+- **Интерактив:** выбор 9, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -254,23 +260,24 @@
 | 8 | I: ввод | Pasamos ___ sin problemas.Мы прошли таможню без проблем. → la aduana | — |
 | 9 | M: пары | Соедините пары: 4 пар (en regla — в порядке (о документах)…) | — |
 | 10 | I~: диктант | на слух «la escala» → la escala | — |
-| 11 | T: reading + table | Avisos en la estación de Mérida | — |
-| 12 | C: выбор | ¿Cuándo saldrán los trenes a Madrid? → Cuando haya alguien para llevarlos. | `avisos` |
-| 13 | C: выбор | ¿Adónde irá el tren de la vía 2? → A Salamanca. | `avisos` |
-| 14 | C: выбор | ¿Por qué no se puede escribir una queja? → No quedan páginas en el libro. | `avisos` |
-| 15 | C: выбор | ¿Quién necesita billete? → Los animales, menos las ovejas. | `avisos` |
-| 16 | C: выбор | ¿Quién reparte sopa? → Tom. | `avisos` |
-| 17 | I: ввод | Всё в порядке. Todo está ___. → en regla | — |
-| 18 | I: ввод | На таможне открыли термос. En la ___ abrieron el termo. → aduana | — |
-| 19 | I: ввод | У нас была пересадка в Риме. Hicimos ___ en Roma. → escala | — |
-| 20 | I: ввод | Я использовал ожидание, чтобы поспать. ___ la espera para d… → Aproveché | — |
-| 21 | C~: выбор на слух | на слух «El tren con destino a Gijón está en la …» → Поезд до Хихона — на первом пути. | — |
-| 22 | C~: выбор на слух | на слух «El avión con procedencia de Lisboa acab…» → Самолёт из Лиссабона только что прибыл. | — |
-| 23 | C~: выбор на слух | на слух «Un vuelo con escala en París.» → Рейс с пересадкой в Париже. | — |
-| 24 | C~: выбор на слух | на слух «Todo está en regla.» → Всё в порядке. | — |
-| 25 | B: сборка | Tengo los papeles en regla. | — |
+| 11 | I: ввод | воспользоваться, использовать → aprovechar | — |
+| 12 | T: reading + table | Avisos en la estación de Mérida | — |
+| 13 | C: выбор | ¿Cuándo saldrán los trenes a Madrid? → Cuando haya alguien para llevarlos. | `avisos` |
+| 14 | C: выбор | ¿Adónde irá el tren de la vía 2? → A Salamanca. | `avisos` |
+| 15 | C: выбор | ¿Por qué no se puede escribir una queja? → No quedan páginas en el libro. | `avisos` |
+| 16 | C: выбор | ¿Quién necesita billete? → Los animales, menos las ovejas. | `avisos` |
+| 17 | C: выбор | ¿Quién reparte sopa? → Tom. | `avisos` |
+| 18 | I: ввод | Всё в порядке. Todo está ___. → en regla | — |
+| 19 | I: ввод | На таможне открыли термос. En la ___ abrieron el termo. → aduana | — |
+| 20 | I: ввод | У нас была пересадка в Риме. Hicimos ___ en Roma. → escala | — |
+| 21 | I: ввод | Я использовал ожидание, чтобы поспать. ___ la espera para d… → Aproveché | — |
+| 22 | C~: выбор на слух | на слух «El tren con destino a Gijón está en la …» → Поезд до Хихона — на первом пути. | — |
+| 23 | C~: выбор на слух | на слух «El avión con procedencia de Lisboa acab…» → Самолёт из Лиссабона только что прибыл. | — |
+| 24 | C~: выбор на слух | на слух «Un vuelo con escala en París.» → Рейс с пересадкой в Париже. | — |
+| 25 | C~: выбор на слух | на слух «Todo está en regla.» → Всё в порядке. | — |
+| 26 | B: сборка | Tengo los papeles en regla. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M I~ T(reading+table) C@avisos×5 I×4 C~×4 B`
+Сигнатура: `T(text) W×2 M W×2 M I M I~ I T(reading+table) C@avisos×5 I×4 C~×4 B`
 
 ## Урок `cuando_llegues/hasta_que` — «Hasta que venga»
 
@@ -301,8 +308,8 @@
 ## Урок `cuando_llegues/vocab_vuelo` — «Tomamos tierra»
 
 - **Цель:** понять бортовые объявления и сложиться в дорогу.
-- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** el aterrizaje, aterrizar, asegurarse de, tener en cuenta, merecer la pena, estar de vuelta.
-- **Интерактив:** выбор 5, ввод 7, сборка 3, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 29 шагов, около 13 минут. **Новая лексика:** el aterrizaje, aterrizar, asegurarse de, tener en cuenta, merecer la pena, estar de vuelta.
+- **Интерактив:** выбор 5, ввод 9, сборка 3, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -316,25 +323,27 @@
 | 8 | W | новое слово: merecer la pena — стоить того | — |
 | 9 | W | новое слово: estar de vuelta — вернуться | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (tener en cuenta — учитывать, иметь в виду…) | — |
-| 11 | I: ввод | Вспомните по карточке: убедиться в, проверить → asegurarse de | — |
-| 12 | M: пары | Соедините пары: 3 пар (tener en cuenta — учитывать, иметь в виду…) | — |
-| 13 | I: ввод | Вспомните по карточке: учитывать, иметь в виду → tener en cuenta | — |
-| 14 | T: dialogue | Маленький самолёт | — |
-| 15 | C: выбор | ¿Cuántas personas viajan? → Cuatro. | `avioneta` |
-| 16 | C: выбор | ¿Quién sirve a los viajeros? → El mismo piloto. | `avioneta` |
-| 17 | C: выбор | ¿Por qué no pueden bajar todavía? → Hay animales en la pista. | `avioneta` |
-| 18 | I: ввод | При посадке я закрываю глаза. Cierro los ojos en el ___. → aterrizaje | — |
-| 19 | I: ввод | Самолёт не смог приземлиться. El avión no pudo ___. → aterrizar | — |
-| 20 | I: ввод | Поездка того стоила. El viaje ___ la pena. → mereció | — |
-| 21 | B: сборка | Asegúrate de cerrar el gas. | — |
-| 22 | B: сборка | Ten en cuenta el tráfico. | — |
-| 23 | B: сборка | Estaré de vuelta el lunes. | — |
-| 24 | I: ввод | El avión toca el suelo: el avión ___. → aterriza | — |
-| 25 | I: ввод | Es caro, pero es precioso: ___ la pena. → merece | — |
-| 26 | C~: выбор на слух | на слух «Cierro los ojos en el aterrizaje.» → При посадке я закрываю глаза. | — |
-| 27 | C~: выбор на слух | на слух «No tuvo en cuenta la hora.» → Он не учёл время. | — |
+| 11 | I: ввод | убедиться в, проверить → asegurarse de | — |
+| 12 | I: ввод | приземление, посадка → el aterrizaje | — |
+| 13 | M: пары | Соедините пары: 3 пар (tener en cuenta — учитывать, иметь в виду…) | — |
+| 14 | I: ввод | учитывать, иметь в виду → tener en cuenta | — |
+| 15 | I: ввод | стоить того → merecer la pena | — |
+| 16 | T: dialogue | Маленький самолёт | — |
+| 17 | C: выбор | ¿Cuántas personas viajan? → Cuatro. | `avioneta` |
+| 18 | C: выбор | ¿Quién sirve a los viajeros? → El mismo piloto. | `avioneta` |
+| 19 | C: выбор | ¿Por qué no pueden bajar todavía? → Hay animales en la pista. | `avioneta` |
+| 20 | I: ввод | При посадке я закрываю глаза. Cierro los ojos en el ___. → aterrizaje | — |
+| 21 | I: ввод | Самолёт не смог приземлиться. El avión no pudo ___. → aterrizar | — |
+| 22 | I: ввод | Поездка того стоила. El viaje ___ la pena. → mereció | — |
+| 23 | B: сборка | Asegúrate de cerrar el gas. | — |
+| 24 | B: сборка | Ten en cuenta el tráfico. | — |
+| 25 | B: сборка | Estaré de vuelta el lunes. | — |
+| 26 | I: ввод | El avión toca el suelo: el avión ___. → aterriza | — |
+| 27 | I: ввод | Es caro, pero es precioso: ___ la pena. → merece | — |
+| 28 | C~: выбор на слух | на слух «Cierro los ojos en el aterrizaje.» → При посадке я закрываю глаза. | — |
+| 29 | C~: выбор на слух | на слух «No tuvo en cuenta la hora.» → Он не учёл время. | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M I T(dialogue) C@avioneta×3 I×3 B×3 I×2 C~×2`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M I×2 T(dialogue) C@avioneta×3 I×3 B×3 I×2 C~×2`
 
 ## Урок `cuando_llegues/repaso_2` — «Вспоминаем · довод · налог»
 
@@ -383,8 +392,8 @@
 ## Урок `cuando_llegues/vocab_playa` — «Un día de mar»
 
 - **Цель:** насладиться остановкой у моря.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** disfrutar de, broncearse, el bote.
-- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** disfrutar de, broncearse, el bote.
+- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 2; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -396,22 +405,24 @@
 | 6 | M: пары | Соедините пары: 3 пар (disfrutar de — наслаждаться…) | — |
 | 7 | T: table | Как загорают | — |
 | 8 | C~: выбор на слух | на слух «Le gusta tomar baños de sol.» → Она любит загорать. | — |
-| 9 | I: ввод | Вспомните по карточке: шлюпка, лодка (с артиклем) → el bote | — |
-| 10 | C~: выбор на слух | на слух «Se broncea muy rápido.» → Он быстро загорает. | — |
-| 11 | T: dialogue | Двое в лодке | — |
-| 12 | C: выбор | ¿Por qué Tom no toma el sol? → Se pone rojo. | `bote` |
-| 13 | C: выбор | ¿Qué problema tienen? → Entra agua en el bote. | `bote` |
-| 14 | C: выбор | ¿Para qué usa Tom el termo? → Para quitar el agua. | `bote` |
-| 15 | I: ввод | Мы наслаждались каждой минутой. ___ cada minuto. → Disfrutamos de | — |
-| 16 | I: ввод | Я не хочу загорать. No quiero ___. → broncearme | — |
-| 17 | I: ввод | В лодке дыра. El ___ tiene un agujero. → bote | — |
-| 18 | I: ввод | Relájate y ___ del viaje. (disfrutar) → disfruta | — |
-| 19 | I: ввод | Cuando (llegar, nosotros) ___ a la playa, me baño. → lleguemos | — |
-| 20 | C~: выбор на слух | на слух «No quiero broncearme.» → Я не хочу загорать. | — |
-| 21 | C~: выбор на слух | на слух «Alquilamos un bote.» → Мы взяли напрокат лодку. | — |
-| 22 | B: сборка | Disfrutamos de cada minuto. | — |
+| 9 | I: ввод | шлюпка, лодка → el bote | — |
+| 10 | I: ввод | загорать → broncearse | — |
+| 11 | I: ввод | наслаждаться → disfrutar de | — |
+| 12 | C~: выбор на слух | на слух «Se broncea muy rápido.» → Он быстро загорает. | — |
+| 13 | T: dialogue | Двое в лодке | — |
+| 14 | C: выбор | ¿Por qué Tom no toma el sol? → Se pone rojo. | `bote` |
+| 15 | C: выбор | ¿Qué problema tienen? → Entra agua en el bote. | `bote` |
+| 16 | C: выбор | ¿Para qué usa Tom el termo? → Para quitar el agua. | `bote` |
+| 17 | I: ввод | Мы наслаждались каждой минутой. ___ cada minuto. → Disfrutamos de | — |
+| 18 | I: ввод | Я не хочу загорать. No quiero ___. → broncearme | — |
+| 19 | I: ввод | В лодке дыра. El ___ tiene un agujero. → bote | — |
+| 20 | I: ввод | Relájate y ___ del viaje. (disfrutar) → disfruta | — |
+| 21 | I: ввод | Cuando (llegar, nosotros) ___ a la playa, me baño. → lleguemos | — |
+| 22 | C~: выбор на слух | на слух «No quiero broncearme.» → Я не хочу загорать. | — |
+| 23 | C~: выбор на слух | на слух «Alquilamos un bote.» → Мы взяли напрокат лодку. | — |
+| 24 | B: сборка | Disfrutamos de cada minuto. | — |
 
-Сигнатура: `T(text) W×3 M×2 T(table) C~ I C~ T(dialogue) C@bote×3 I×5 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 T(table) C~ I×3 C~ T(dialogue) C@bote×3 I×5 C~×2 B`
 
 ## Урок `cuando_llegues/repaso_3` — «Вспоминаем · даже · жест»
 
@@ -477,13 +488,13 @@
 
 - **Цель:** выбрать между привычкой, прошлым и будущим.
 - **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 9, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Интерактив:** выбор 5, ввод 8, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | «Van a cortar el árbol». — No creo que lo ___. → corten | — |
-| 2 | I: ввод | Мне жаль, что я опоздал(а). → Siento llegar tarde | — |
-| 3 | I: ввод | El taxista no está en contra de los niños, ___ de las prisa… → sino | — |
+| 1 | I: ввод | Не думаю, что он придёт. → No creo que venga | — |
+| 2 | C: выбор | Me encanta que ___ contigo. (она) → hable | — |
+| 3 | I: ввод | No me lo dijo, ___ me lo escribió. → sino que | — |
 | 4 | C: выбор | Cuando ___ frío, me pongo dos jerséis. (всегда) → hace | — |
 | 5 | C: выбор | Cuando ___ frío, encenderé la calefacción. → haga | — |
 | 6 | C: выбор | Cuando ___ frío, encendimos la calefacción. → hizo | — |

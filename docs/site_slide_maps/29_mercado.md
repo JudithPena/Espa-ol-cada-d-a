@@ -9,8 +9,8 @@
 ## Урок `mercado/fruteria` — «¿Qué le pongo?»
 
 - **Цель:** попросить продукты на рынке и понять, сколько с вас.
-- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** el kilo, medio/a, el gramo, la cebolla, la fresa, ¿Qué le pongo?, ¿Me pone...?, nada más.
-- **Интерактив:** выбор 7, ввод 7, сборка 1, пары 3, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 31 шаг, около 15 минут. **Новая лексика:** el kilo, medio/a, el gramo, la cebolla, la fresa, ¿Qué le pongo?, ¿Me pone...?, nada más.
+- **Интерактив:** выбор 7, ввод 9, сборка 1, пары 3, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -23,34 +23,36 @@
 | 7 | W | новое слово: la cebolla — лук, луковица | — |
 | 8 | W | новое слово: la fresa — клубника | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (la cebolla — лук, луковица…) | — |
-| 10 | I: ввод | Вспомните по карточке: килограмм (с артиклем) → el kilo | — |
-| 11 | C: выбор | ¿Cuántos tomates compra Lucía? → Un kilo. | `puesto` |
-| 12 | C: выбор | ¿Qué fruta compra? → Fresas. | `puesto` |
-| 13 | C: выбор | ¿Cuántas cebollas compra? → Medio kilo. | `puesto` |
-| 14 | T: compare | Сколько чего | — |
-| 15 | I: ввод | килограмм картошки → un kilo de patatas | — |
-| 16 | I: ввод | полкило сыра → medio kilo de queso | — |
-| 17 | I: ввод | триста граммов хамона → trescientos gramos de jamón | — |
-| 18 | W | новое слово: ¿Qué le pongo? — что вам положить? что для вас? (говорит… | — |
-| 19 | W | новое слово: ¿Me pone...? — положите мне…, дайте мне… (на рынке) | — |
-| 20 | W | новое слово: nada más — больше ничего | — |
-| 21 | M: пары | Найдите пары по памяти: 3 пар (¿Qué le pongo? — что вам положить? что дл……) | — |
-| 22 | I~: диктант | на слух «la fresa» → la fresa | — |
-| 23 | C: выбор | Вам нужен килограмм апельсинов. → ¿Me pone un kilo de naranjas? | — |
-| 24 | C: выбор | Больше ничего не нужно. → Nada más, gracias. | — |
-| 25 | C~: выбор на слух | на слух «¿Me pone medio kilo de fresas?» → Дайте мне полкило клубники. | — |
-| 26 | I: ввод | ___, gracias.Больше ничего, спасибо. → nada más | — |
-| 27 | I~: диктант | на слух «Medio kilo de cebollas, por favor.» → Medio kilo de cebollas, por favor | — |
-| 28 | B: сборка | ¿Me pone un kilo de tomates, por favor? | — |
-| 29 | S: группы | Кто это говорит?: продавец / покупатель | `puesto` |
+| 10 | I: ввод | килограмм → el kilo | — |
+| 11 | I: ввод | грамм → el gramo | — |
+| 12 | C: выбор | ¿Cuántos tomates compra Lucía? → Un kilo. | `puesto` |
+| 13 | C: выбор | ¿Qué fruta compra? → Fresas. | `puesto` |
+| 14 | C: выбор | ¿Cuántas cebollas compra? → Medio kilo. | `puesto` |
+| 15 | T: compare | Сколько чего | — |
+| 16 | I: ввод | килограмм картошки → un kilo de patatas | — |
+| 17 | I: ввод | полкило сыра → medio kilo de queso | — |
+| 18 | I: ввод | триста граммов хамона → trescientos gramos de jamón | — |
+| 19 | W | новое слово: ¿Qué le pongo? — что вам положить? что для вас? (говорит… | — |
+| 20 | W | новое слово: ¿Me pone...? — положите мне…, дайте мне… (на рынке) | — |
+| 21 | W | новое слово: nada más — больше ничего | — |
+| 22 | M: пары | Найдите пары по памяти: 3 пар (¿Qué le pongo? — что вам положить? что дл……) | — |
+| 23 | I~: диктант | на слух «la fresa» → la fresa | — |
+| 24 | I: ввод | лук, луковица → la cebolla | — |
+| 25 | C: выбор | Вам нужен килограмм апельсинов. → ¿Me pone un kilo de naranjas? | — |
+| 26 | C: выбор | Больше ничего не нужно. → Nada más, gracias. | — |
+| 27 | C~: выбор на слух | на слух «¿Me pone medio kilo de fresas?» → Дайте мне полкило клубники. | — |
+| 28 | I: ввод | ___, gracias.Больше ничего, спасибо. → nada más | — |
+| 29 | I~: диктант | на слух «Medio kilo de cebollas, por favor.» → Medio kilo de cebollas, por favor | — |
+| 30 | B: сборка | ¿Me pone un kilo de tomates, por favor? | — |
+| 31 | S: группы | Кто это говорит?: продавец / покупатель | `puesto` |
 
-Сигнатура: `T(text+dialogue) C@puesto W×3 M W×2 M I C@puesto×3 T(compare) I×3 W×3 M I~ C×2 C~ I I~ B S`
+Сигнатура: `T(text+dialogue) C@puesto W×3 M W×2 M I×2 C@puesto×3 T(compare) I×3 W×3 M I~ I C×2 C~ I I~ B S`
 
 ## Урок `mercado/cantidades` — «Una docena, una lata, un trozo»
 
 - **Цель:** назвать упаковку и количество продукта.
-- **Длина:** 32 шага, около 16 минут. **Новая лексика:** el litro, la lata, el paquete, la docena, la barra, el trozo, el aceite, el azúcar.
-- **Интерактив:** выбор 6, ввод 9, сборка 1, пары 5, группы 1, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 34 шага, около 18 минут. **Новая лексика:** el litro, la lata, el paquete, la docena, la barra, el trozo, el aceite, el azúcar.
+- **Интерактив:** выбор 6, ввод 11, сборка 1, пары 5, группы 1, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -62,38 +64,40 @@
 | 6 | W | новое слово: la docena — дюжина (12 штук) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el paquete — пачка, упаковка…) | — |
 | 8 | I~: диктант | на слух «la lata» → la lata | — |
-| 9 | M: пары | Что в чём продают: 4 пар (una docena — de huevos…) | — |
-| 10 | W | новое слово: la barra — батон; брусок | — |
-| 11 | W | новое слово: el trozo — кусок | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la barra — батон; брусок…) | — |
-| 13 | I: ввод | Вспомните по карточке: пачка, упаковка (с артиклем) → el paquete | — |
-| 14 | W | новое слово: el aceite — растительное масло | — |
-| 15 | W | новое слово: el azúcar — сахар | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el aceite — растительное масло…) | — |
-| 17 | I: ввод | Вспомните по карточке: кусок (с артиклем) → el trozo | — |
-| 18 | C: выбор | Para el desayuno compro una ___ de pan. → barra | — |
-| 19 | C: выбор | ¿Me pone un ___ de queso? → trozo | — |
-| 20 | C: выбор | Para la ensalada necesito una botella de ___. → aceite | — |
-| 21 | I~: диктант | на слух «el aceite» → el aceite | — |
-| 22 | C~: выбор на слух | на слух «Una barra de pan y una docena de huevos.» → Батон хлеба и дюжина яиц. | — |
-| 23 | I: ввод | литр молока → un litro de leche | — |
-| 24 | I: ввод | дюжина яиц → una docena de huevos | — |
-| 25 | I: ввод | кусок сыра → un trozo de queso | — |
-| 26 | I: ввод | две банки томатов → dos latas de tomate | — |
-| 27 | I: ввод | кофе без сахара → un café sin azúcar | — |
-| 28 | S: группы | Как это продают?: por kilos / por litros / por barras o paquetes | — |
-| 29 | B: сборка | Necesitamos dos litros de leche y una barra de pan. | — |
-| 30 | O: письмо по признакам | Напишите свой список покупок на неделю: пять-шесть продукто…; образец: Un kilo de patatas, medio kilo de tomat… | — |
-| 31 | Q: тест | Compro los huevos por ___. → docenas | — |
-| 32 | Q: тест | Какая фраза правильная? → un litro de leche | — |
+| 9 | I: ввод | литр → el litro | — |
+| 10 | M: пары | Что в чём продают: 4 пар (una docena — de huevos…) | — |
+| 11 | W | новое слово: la barra — батон; брусок | — |
+| 12 | W | новое слово: el trozo — кусок | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la barra — батон; брусок…) | — |
+| 14 | I: ввод | пачка, упаковка → el paquete | — |
+| 15 | I: ввод | дюжина (12 штук) → la docena | — |
+| 16 | W | новое слово: el aceite — растительное масло | — |
+| 17 | W | новое слово: el azúcar — сахар | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el aceite — растительное масло…) | — |
+| 19 | I: ввод | кусок → el trozo | — |
+| 20 | C: выбор | Para el desayuno compro una ___ de pan. → barra | — |
+| 21 | C: выбор | ¿Me pone un ___ de queso? → trozo | — |
+| 22 | C: выбор | Para la ensalada necesito una botella de ___. → aceite | — |
+| 23 | I~: диктант | на слух «el aceite» → el aceite | — |
+| 24 | C~: выбор на слух | на слух «Una barra de pan y una docena de huevos.» → Батон хлеба и дюжина яиц. | — |
+| 25 | I: ввод | литр молока → un litro de leche | — |
+| 26 | I: ввод | дюжина яиц → una docena de huevos | — |
+| 27 | I: ввод | кусок сыра → un trozo de queso | — |
+| 28 | I: ввод | две банки томатов → dos latas de tomate | — |
+| 29 | I: ввод | кофе без сахара → un café sin azúcar | — |
+| 30 | S: группы | Как это продают?: por kilos / por litros / por barras o paquetes | — |
+| 31 | B: сборка | Necesitamos dos litros de leche y una barra de pan. | — |
+| 32 | O: письмо по признакам | Напишите свой список покупок на неделю: пять-шесть продукто…; образец: Un kilo de patatas, medio kilo de tomat… | — |
+| 33 | Q: тест | Compro los huevos por ___. → docenas | — |
+| 34 | Q: тест | Какая фраза правильная? → un litro de leche | — |
 
-Сигнатура: `T(text+list) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C~ I×5 S B O Q×2`
+Сигнатура: `T(text+list) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 I~ C~ I×5 S B O Q×2`
 
 ## Урок `mercado/precios` — «¿A cuánto están las peras?»
 
 - **Цель:** спросить цену за килограмм и выбрать свежее.
-- **Длина:** 32 шага, около 14 минут. **Новая лексика:** la zanahoria, el pimiento, la lechuga, el ajo, el limón, la pera, fresco/a, ¿A cuánto está...?.
-- **Интерактив:** выбор 13, ввод 4, сборка 1, пары 4; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la zanahoria, el pimiento, la lechuga, el ajo, el limón, la pera, fresco/a, ¿A cuánto está...?.
+- **Интерактив:** выбор 13, ввод 6, сборка 1, пары 4; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -105,32 +109,34 @@
 | 6 | W | новое слово: el limón — лимон | — |
 | 7 | W | новое слово: la pera — груша | — |
 | 8 | M: пары | Найдите пары по памяти: 3 пар (el ajo — чеснок…) | — |
-| 9 | I: ввод | Вспомните по карточке: салат-латук (с артиклем) → la lechuga | — |
-| 10 | W | новое слово: fresco/a — свежий | — |
-| 11 | W | новое слово: ¿A cuánto está...? — почём…? сколько стоит (сегодня)? | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (fresco/a — свежий…) | — |
-| 13 | I: ввод | Вспомните по карточке: чеснок (с артиклем) → el ajo | — |
-| 14 | T: text + table | Цены на рынке меняются каждый день, поэтому спрашивают не ¿cuánto cuesta?, а ¿a cuánto es… | — |
-| 15 | C: выбор | ¿A cuánto está la lechuga? → A noventa céntimos. | — |
-| 16 | C: выбор | ¿A cuánto están los pimientos? → A dos ochenta el kilo. | — |
-| 17 | C: выбор |  → fresco/a | — |
-| 18 | C: выбор | ¿Qué es más barato: un kilo de peras o un kilo de zanahoria… → Un kilo de zanahorias. | — |
-| 19 | C: выбор | Compras dos lechugas. ¿Cuánto pagas? → Un euro con ochenta. | — |
-| 20 | T: dialogue | У прилавка | — |
-| 21 | C: выбор | ¿Cuántos limones compra Pablo? → Dos limones. | `peras` |
-| 22 | C: выбор | ¿Qué pregunta Pablo de la lechuga? → ¿Está fresca? | `peras` |
-| 23 | C: выбор | ¿Cuánto paga Pablo por las peras? → Un euro con noventa. | `peras` |
-| 24 | M: пары | Соедините пары: 6 пар (la zanahoria — морковь…) | — |
-| 25 | C: выбор | Вы хотите узнать, почём сегодня помидоры. → ¿A cuánto están los tomates? | — |
-| 26 | C~: выбор на слух | на слух «Las fresas están a tres euros el kilo.» → Клубника по три евро за килограмм. | — |
-| 27 | C: выбор | El pescado no está ___: es de ayer. → fresco | — |
-| 28 | B: сборка | ¿A cuánto están las zanahorias hoy? | — |
-| 29 | I: ввод | Почём груши? → ¿A cuánto están las peras? | — |
-| 30 | I: ввод | Салат свежий? → ¿La lechuga está fresca? | — |
-| 31 | Q: тест | — ¿A cuánto ___ los limones? — A dos euros el kilo. → están | — |
-| 32 | Q: тест | Что такое «el ajo»? → чеснок | — |
+| 9 | I: ввод | салат-латук → la lechuga | — |
+| 10 | I: ввод | морковь → la zanahoria | — |
+| 11 | W | новое слово: fresco/a — свежий | — |
+| 12 | W | новое слово: ¿A cuánto está...? — почём…? сколько стоит (сегодня)? | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (fresco/a — свежий…) | — |
+| 14 | I: ввод | чеснок → el ajo | — |
+| 15 | I: ввод | сладкий перец → el pimiento | — |
+| 16 | T: text + table | Цены на рынке меняются каждый день, поэтому спрашивают не ¿cuánto cuesta?, а ¿a cuánto es… | — |
+| 17 | C: выбор | ¿A cuánto está la lechuga? → A noventa céntimos. | — |
+| 18 | C: выбор | ¿A cuánto están los pimientos? → A dos ochenta el kilo. | — |
+| 19 | C: выбор |  → fresco/a | — |
+| 20 | C: выбор | ¿Qué es más barato: un kilo de peras o un kilo de zanahoria… → Un kilo de zanahorias. | — |
+| 21 | C: выбор | Compras dos lechugas. ¿Cuánto pagas? → Un euro con ochenta. | — |
+| 22 | T: dialogue | У прилавка | — |
+| 23 | C: выбор | ¿Cuántos limones compra Pablo? → Dos limones. | `peras` |
+| 24 | C: выбор | ¿Qué pregunta Pablo de la lechuga? → ¿Está fresca? | `peras` |
+| 25 | C: выбор | ¿Cuánto paga Pablo por las peras? → Un euro con noventa. | `peras` |
+| 26 | M: пары | Соедините пары: 6 пар (la zanahoria — морковь…) | — |
+| 27 | C: выбор | Вы хотите узнать, почём сегодня помидоры. → ¿A cuánto están los tomates? | — |
+| 28 | C~: выбор на слух | на слух «Las fresas están a tres euros el kilo.» → Клубника по три евро за килограмм. | — |
+| 29 | C: выбор | El pescado no está ___: es de ayer. → fresco | — |
+| 30 | B: сборка | ¿A cuánto están las zanahorias hoy? | — |
+| 31 | I: ввод | Почём груши? → ¿A cuánto están las peras? | — |
+| 32 | I: ввод | Салат свежий? → ¿La lechuga está fresca? | — |
+| 33 | Q: тест | — ¿A cuánto ___ los limones? — A dos euros el kilo. → están | — |
+| 34 | Q: тест | Что такое «el ajo»? → чеснок | — |
 
-Сигнатура: `W×3 M W×3 M I W×2 M I T(text+table) C×2 V C×2 T(dialogue) C@peras×3 M C C~ C B I×2 Q×2`
+Сигнатура: `W×3 M W×3 M I×2 W×2 M I×2 T(text+table) C×2 V C×2 T(dialogue) C@peras×3 M C C~ C B I×2 Q×2`
 
 ## Урок `mercado/algo_nada` — «Algo o nada, alguien o nadie»
 
@@ -198,7 +204,7 @@
 |---|---|---|---|
 | 1 | T: text | В вопросе ¿Me pone un kilo? — глагол poner: «класть, ставить». В настоящем времени у него… | — |
 | 2 | W | новое слово: poner — класть, ставить | — |
-| 3 | I: ввод | Вспомните по карточке: класть, ставить → poner | — |
+| 3 | I: ввод | класть, ставить → poner | — |
 | 4 | T: table | poner | — |
 | 5 | I: ввод | Siempre (yo) ___ limón en el té. → pongo | — |
 | 6 | I: ввод | ¿Dónde (tú) ___ las llaves normalmente? → pones | — |
@@ -211,7 +217,7 @@
 | 13 | W | новое слово: poco/a — мало | — |
 | 14 | W | новое слово: suficiente — достаточный; достаточно | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (poco/a — мало…) | — |
-| 16 | I: ввод | Вспомните по карточке: соль (с артиклем) → la sal | — |
+| 16 | I: ввод | соль → la sal | — |
 | 17 | T: list + note | Demasiado, mucho и poco согласуются с продуктом: demasiada sal, pocos huevos, muchas nara… | — |
 | 18 | I: ввод | En la sopa hay (demasiado) ___ sal. → demasiada | — |
 | 19 | I: ввод | Tenemos (poco) ___ huevos: solo dos. → pocos | — |
@@ -234,8 +240,8 @@
 ## Урок `mercado/lectura` — «El mercado de mi barrio»
 
 - **Цель:** понять рассказ о рынке и написать, где покупаете продукты вы.
-- **Длина:** 20 шагов, около 14 минут. **Новая лексика:** la frutería, la panadería, la carnicería, la pescadería, el vendedor / la vendedora.
-- **Интерактив:** выбор 6, ввод 3, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 22 шага, около 15 минут. **Новая лексика:** la frutería, la panadería, la carnicería, la pescadería, el vendedor / la vendedora.
+- **Интерактив:** выбор 6, ввод 5, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -247,20 +253,22 @@
 | 6 | W | новое слово: el vendedor / la vendedora — продавец, продавщица | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la pescadería — рыбная лавка…) | — |
 | 8 | I: ввод | Compro las naranjas en ___.Апельсины я покупаю во фруктовой… → la frutería | — |
-| 9 | M: пары | Где что покупают: 4 пар (la frutería — fruta y verdura…) | — |
-| 10 | C: выбор |  → el vendedor / la vendedora | — |
-| 11 | T: text + reading | Лусия рассказывает о рынке в своём районе. | — |
-| 12 | S: группы | Что Лусия покупает и где?: en la frutería / en la carnicería / en la panadería | `barrio` |
-| 13 | C: выбор | ¿Cuándo va Lucía al mercado? → Todos los sábados. | `barrio` |
-| 14 | C: выбор | ¿Qué hace la vendedora de la frutería? → Siempre le recomienda algo. | `barrio` |
-| 15 | C: выбор | ¿Qué hizo Lucía con el pescado? → Lo cocinó para sus amigos. | `barrio` |
-| 16 | C: выбор | ¿Por qué prefiere el mercado? → Porque la comida es más fresca. | `barrio` |
-| 17 | I: ввод | ¿Cuánto pan compra Lucía? → Dos barras | `barrio` |
-| 18 | I: ввод | Как в тексте сказано «со слишком большим количеством вещей»? → con demasiadas cosas | `barrio` |
-| 19 | C~: выбор на слух | на слух «Conozco a todos los vendedores del merc…» → Я знаю всех продавцов на рынке. | — |
-| 20 | O: письмо по признакам | ¿Dónde haces la compra? Напишите 4–5 фраз: куда вы ходите з…; образец: Hago la compra en el supermercado de mi… | — |
+| 9 | I: ввод | булочная → la panadería | — |
+| 10 | M: пары | Где что покупают: 4 пар (la frutería — fruta y verdura…) | — |
+| 11 | C: выбор |  → el vendedor / la vendedora | — |
+| 12 | I: ввод | мясная лавка → la carnicería | — |
+| 13 | T: text + reading | Лусия рассказывает о рынке в своём районе. | — |
+| 14 | S: группы | Что Лусия покупает и где?: en la frutería / en la carnicería / en la panadería | `barrio` |
+| 15 | C: выбор | ¿Cuándo va Lucía al mercado? → Todos los sábados. | `barrio` |
+| 16 | C: выбор | ¿Qué hace la vendedora de la frutería? → Siempre le recomienda algo. | `barrio` |
+| 17 | C: выбор | ¿Qué hizo Lucía con el pescado? → Lo cocinó para sus amigos. | `barrio` |
+| 18 | C: выбор | ¿Por qué prefiere el mercado? → Porque la comida es más fresca. | `barrio` |
+| 19 | I: ввод | ¿Cuánto pan compra Lucía? → Dos barras | `barrio` |
+| 20 | I: ввод | Как в тексте сказано «со слишком большим количеством вещей»? → con demasiadas cosas | `barrio` |
+| 21 | C~: выбор на слух | на слух «Conozco a todos los vendedores del merc…» → Я знаю всех продавцов на рынке. | — |
+| 22 | O: письмо по признакам | ¿Dónde haces la compra? Напишите 4–5 фраз: куда вы ходите з…; образец: Hago la compra en el supermercado de mi… | — |
 
-Сигнатура: `W×3 M W×2 M I M V T(text+reading) S C@barrio×4 I@barrio×2 C~ O`
+Сигнатура: `W×3 M W×2 M I×2 M V I T(text+reading) S C@barrio×4 I@barrio×2 C~ O`
 
 ## Урок `mercado/repaso_hoy_y_ayer_2` — «Вспоминаем · до сих пор · заграница»
 
@@ -281,13 +289,13 @@
 ## Урок `mercado/mision` — «Покупки по списку»
 
 - **Цель:** купить продукты по списку и попросить другого купить нужное.
-- **Длина:** 15 шагов, около 11 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 7, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 15 шагов, около 10 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | фотоаппарат → la cámara fotográfica | — |
-| 2 | I: ввод | озеро → el lago | — |
+| 1 | C: выбор | Дайте паспорт. → Aquí lo tiene. | — |
+| 2 | I: ввод | луна → la luna | — |
 | 3 | T: mission | На рынке | — |
 | 4 | H: ход разговора (ввод) | Dependienta: ¡Hola! ¿Qué le pongo? → написать: ¿Me pone un kilo de naranjas? | — |
 | 5 | H: ход разговора (ввод) | Dependienta: Aquí tiene. ¿Algo más? → написать: Medio kilo de tomates | — |
@@ -326,8 +334,8 @@
 ## Урок `mercado/vocab_marisco_carne` — «Морепродукты и мясо»
 
 - **Цель:** выучить 8 слов про рыбу, морепродукты и мясо на рынке и в ресторане.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el marisco, el calamar, la gamba, el salmón, la ternera, el chorizo, la salchicha, el pollo asado.
-- **Интерактив:** выбор 3, ввод 6, сборка 1, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el marisco, el calamar, la gamba, el salmón, la ternera, el chorizo, la salchicha, el pollo asado.
+- **Интерактив:** выбор 3, ввод 8, сборка 1, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -339,31 +347,33 @@
 | 6 | W | новое слово: el salmón — лосось | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la gamba — креветка…) | — |
 | 8 | I~: диктант | на слух «el marisco» → el marisco | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el marisco — морепродукты…) | — |
-| 10 | W | новое слово: la ternera — телятина | — |
-| 11 | W | новое слово: el chorizo — чорисо (копчёная колбаса) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la ternera — телятина…) | — |
-| 13 | I: ввод | Вспомните по карточке: лосось (с артиклем) → el salmón | — |
-| 14 | W | новое слово: la salchicha — сосиска | — |
-| 15 | W | новое слово: el pollo asado — жареный цыплёнок | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la salchicha — сосиска…) | — |
-| 17 | I: ввод | Вспомните по карточке: телятина (с артиклем) → la ternera | — |
-| 18 | M: пары | Соедините пары: 6 пар (el marisco — морепродукты…) | — |
-| 19 | C~: выбор на слух | на слух «En la pescadería compré salmón y gambas.» → В рыбной лавке я купил лосося и кревето… | — |
-| 20 | C~: выбор на слух | на слух «Para la cena tenemos salchichas y pollo…» → На ужин у нас сосиски и жареный цыплёно… | — |
-| 21 | B: сборка | el pollo asado | — |
-| 22 | C: выбор | En la carnicería pido medio kilo de ___. → ternera | — |
-| 23 | I: ввод | сосиска → la salchicha | — |
-| 24 | I: ввод | жареный цыплёнок → el pollo asado | — |
-| 25 | I: ввод | креветки и кальмары → gambas y calamares | — |
+| 9 | I: ввод | кальмар → el calamar | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el marisco — морепродукты…) | — |
+| 11 | W | новое слово: la ternera — телятина | — |
+| 12 | W | новое слово: el chorizo — чорисо (копчёная колбаса) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la ternera — телятина…) | — |
+| 14 | I: ввод | лосось → el salmón | — |
+| 15 | I: ввод | креветка → la gamba | — |
+| 16 | W | новое слово: la salchicha — сосиска | — |
+| 17 | W | новое слово: el pollo asado — жареный цыплёнок | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la salchicha — сосиска…) | — |
+| 19 | I: ввод | телятина → la ternera | — |
+| 20 | M: пары | Соедините пары: 6 пар (el marisco — морепродукты…) | — |
+| 21 | C~: выбор на слух | на слух «En la pescadería compré salmón y gambas.» → В рыбной лавке я купил лосося и кревето… | — |
+| 22 | C~: выбор на слух | на слух «Para la cena tenemos salchichas y pollo…» → На ужин у нас сосиски и жареный цыплёно… | — |
+| 23 | B: сборка | el pollo asado | — |
+| 24 | C: выбор | En la carnicería pido medio kilo de ___. → ternera | — |
+| 25 | I: ввод | сосиска → la salchicha | — |
+| 26 | I: ввод | жареный цыплёнок → el pollo asado | — |
+| 27 | I: ввод | креветки и кальмары → gambas y calamares | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 B C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 B C I×3`
 
 ## Урок `mercado/vocab_frutas_extras` — «Фрукты, оливки и соусы»
 
 - **Цель:** выучить 8 слов про фрукты, макароны, оливковое масло и майонез.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la sandía, el melocotón, la mandarina, la piña, la aceituna, los macarrones, el aceite de oliva, la mayonesa.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la sandía, el melocotón, la mandarina, la piña, la aceituna, los macarrones, el aceite de oliva, la mayonesa.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -374,26 +384,28 @@
 | 5 | W | новое слово: la mandarina — мандарин | — |
 | 6 | W | новое слово: la piña — ананас | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la mandarina — мандарин…) | — |
-| 8 | I: ввод | Вспомните по карточке: персик (с артиклем) → el melocotón | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la sandía — арбуз…) | — |
-| 10 | W | новое слово: la aceituna — оливка | — |
-| 11 | W | новое слово: los macarrones — макароны | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la aceituna — оливка…) | — |
-| 13 | I: ввод | Вспомните по карточке: мандарин (с артиклем) → la mandarina | — |
-| 14 | W | новое слово: el aceite de oliva — оливковое масло | — |
-| 15 | W | новое слово: la mayonesa — майонез | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el aceite de oliva — оливковое масло…) | — |
-| 17 | I~: диктант | на слух «los macarrones» → los macarrones | — |
-| 18 | M: пары | Соедините пары: 6 пар (la sandía — арбуз…) | — |
-| 19 | C~: выбор на слух | на слух «Necesito una botella de aceite de oliva.» → Мне нужна бутылка оливкового масла. | — |
-| 20 | C~: выбор на слух | на слух «No quiero mayonesa en el bocadillo.» → Я не хочу майонез в бутерброде. | — |
-| 21 | I: ввод | Вспомните по карточке: оливковое масло (с артиклем) → el aceite de oliva | — |
-| 22 | C: выбор | En el bar siempre comemos ___ con la bebida. → aceitunas | — |
+| 8 | I: ввод | персик → el melocotón | — |
+| 9 | I: ввод | арбуз → la sandía | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la sandía — арбуз…) | — |
+| 11 | W | новое слово: la aceituna — оливка | — |
+| 12 | W | новое слово: los macarrones — макароны | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la aceituna — оливка…) | — |
+| 14 | I: ввод | мандарин → la mandarina | — |
+| 15 | I: ввод | ананас → la piña | — |
+| 16 | W | новое слово: el aceite de oliva — оливковое масло | — |
+| 17 | W | новое слово: la mayonesa — майонез | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el aceite de oliva — оливковое масло…) | — |
+| 19 | I~: диктант | на слух «los macarrones» → los macarrones | — |
+| 20 | M: пары | Соедините пары: 6 пар (la sandía — арбуз…) | — |
+| 21 | C~: выбор на слух | на слух «Necesito una botella de aceite de oliva.» → Мне нужна бутылка оливкового масла. | — |
+| 22 | C~: выбор на слух | на слух «No quiero mayonesa en el bocadillo.» → Я не хочу майонез в бутерброде. | — |
 | 23 | I: ввод | оливковое масло → el aceite de oliva | — |
-| 24 | I: ввод | майонез → la mayonesa | — |
-| 25 | I: ввод | килограмм персиков → un kilo de melocotones | — |
+| 24 | C: выбор | En el bar siempre comemos ___ con la bebida. → aceitunas | — |
+| 25 | I: ввод | оливковое масло → el aceite de oliva | — |
+| 26 | I: ввод | майонез → la mayonesa | — |
+| 27 | I: ввод | килограмм персиков → un kilo de melocotones | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `mercado/escucha_vocab_marisco_carne` — «На слух · Заказываем ужин»
 
@@ -436,8 +448,8 @@
 ## Урок `mercado/vocab_dulces_bebidas` — «Сладости, десерты и напитки»
 
 - **Цель:** выучить 8 слов про десерты, мёд и напитки в кафе.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la tarta, el bombón, la vainilla, la miel, el churro, el flan, el champán, la caña.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la tarta, el bombón, la vainilla, la miel, el churro, el flan, el champán, la caña.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -448,26 +460,28 @@
 | 5 | W | новое слово: la vainilla — ваниль | — |
 | 6 | W | новое слово: la miel — мёд | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la vainilla — ваниль…) | — |
-| 8 | I: ввод | Вспомните по карточке: торт, пирог (с артиклем) → la tarta | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la tarta — торт, пирог…) | — |
-| 10 | W | новое слово: el churro — чурро (испанский хворост) | — |
-| 11 | W | новое слово: el flan — флан (карамельный пудинг) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el churro — чурро (испанский хворост)…) | — |
-| 13 | I: ввод | Вспомните по карточке: мёд (с артиклем) → la miel | — |
-| 14 | W | новое слово: el champán — шампанское | — |
-| 15 | W | новое слово: la caña — кружка разливного пива | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el champán — шампанское…) | — |
-| 17 | I~: диктант | на слух «el churro» → el churro | — |
-| 18 | M: пары | Соедините пары: 6 пар (la tarta — торт, пирог…) | — |
-| 19 | C~: выбор на слух | на слух «En el bar pedí una caña y unas aceituna…» → В баре я заказал кружку разливного пива… | — |
-| 20 | C~: выбор на слух | на слух «En la fiesta compramos una botella de c…» → На праздник мы купили бутылку шампанско… | — |
-| 21 | I: ввод | Вспомните по карточке: кружка разливного пива (с артиклем) → la caña | — |
-| 22 | C: выбор | Por la mañana en Madrid mucha gente toma chocolate con ___. → churros | — |
-| 23 | I: ввод | шампанское → el champán | — |
-| 24 | I: ввод | кружка разливного пива → una caña | — |
-| 25 | I: ввод | чай с мёдом → té con miel | — |
+| 8 | I: ввод | торт, пирог → la tarta | — |
+| 9 | I: ввод | шоколадная конфета → el bombón | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la tarta — торт, пирог…) | — |
+| 11 | W | новое слово: el churro — чурро (испанский хворост) | — |
+| 12 | W | новое слово: el flan — флан (карамельный пудинг) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el churro — чурро (испанский хворост)…) | — |
+| 14 | I: ввод | мёд → la miel | — |
+| 15 | I: ввод | ваниль → la vainilla | — |
+| 16 | W | новое слово: el champán — шампанское | — |
+| 17 | W | новое слово: la caña — кружка разливного пива | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el champán — шампанское…) | — |
+| 19 | I~: диктант | на слух «el churro» → el churro | — |
+| 20 | M: пары | Соедините пары: 6 пар (la tarta — торт, пирог…) | — |
+| 21 | C~: выбор на слух | на слух «En el bar pedí una caña y unas aceituna…» → В баре я заказал кружку разливного пива… | — |
+| 22 | C~: выбор на слух | на слух «En la fiesta compramos una botella de c…» → На праздник мы купили бутылку шампанско… | — |
+| 23 | I: ввод | кружка разливного пива → la caña | — |
+| 24 | C: выбор | Por la mañana en Madrid mucha gente toma chocolate con ___. → churros | — |
+| 25 | I: ввод | шампанское → el champán | — |
+| 26 | I: ввод | кружка разливного пива → una caña | — |
+| 27 | I: ввод | чай с мёдом → té con miel | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `mercado/escucha_vocab_frutas_extras` — «На слух · Список покупок для пикника»
 
@@ -531,8 +545,8 @@
 ## Урок `mercado/vocab_mesa_mercado` — «Посуда и покупки в супермаркете»
 
 - **Цель:** выучить 8 слов про посуду, упаковку и супермаркет.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el bol, el plato hondo, la servilleta, la copa, la bolsa de plástico, el cartón de leche, el súper, la cantidad.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** el bol, el plato hondo, la servilleta, la copa, la bolsa de plástico, el cartón de leche, el súper, la cantidad.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -543,32 +557,34 @@
 | 5 | W | новое слово: la servilleta — салфетка | — |
 | 6 | W | новое слово: la copa — бокал, рюмка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la servilleta — салфетка…) | — |
-| 8 | I: ввод | Вспомните по карточке: миска, пиала (с артиклем) → el bol | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el bol — миска, пиала…) | — |
-| 10 | W | новое слово: la bolsa de plástico — пластиковый пакет | — |
-| 11 | W | новое слово: el cartón de leche — пакет молока | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la bolsa de plástico — пластиковый пакет…) | — |
-| 13 | I~: диктант | на слух «la copa» → la copa | — |
-| 14 | W | новое слово: el súper — супермаркет (разг.) | — |
-| 15 | W | новое слово: la cantidad — количество | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el súper — супермаркет (разг.)…) | — |
-| 17 | I: ввод | Вспомните по карточке: пластиковый пакет (с артиклем) → la bolsa de plástico | — |
-| 18 | M: пары | Соедините пары: 6 пар (el bol — миска, пиала…) | — |
-| 19 | C~: выбор на слух | на слух «Voy al súper porque no queda leche.» → Я иду в супермаркет, потому что не оста… | — |
-| 20 | C~: выбор на слух | на слух «¿Qué cantidad de azúcar lleva esta tart…» → Какое количество сахара в этом торте? | — |
-| 21 | I: ввод | Вспомните по карточке: количество (с артиклем) → la cantidad | — |
-| 22 | C: выбор | Para la sopa necesitamos un ___. → plato hondo | — |
-| 23 | I: ввод | супермаркет (короткое слово) → el súper | — |
-| 24 | I: ввод | количество → la cantidad | — |
-| 25 | I: ввод | два бокала вина → dos copas de vino | — |
+| 8 | I: ввод | миска, пиала → el bol | — |
+| 9 | I: ввод | глубокая тарелка → el plato hondo | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el bol — миска, пиала…) | — |
+| 11 | W | новое слово: la bolsa de plástico — пластиковый пакет | — |
+| 12 | W | новое слово: el cartón de leche — пакет молока | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la bolsa de plástico — пластиковый пакет…) | — |
+| 14 | I~: диктант | на слух «la copa» → la copa | — |
+| 15 | I: ввод | салфетка → la servilleta | — |
+| 16 | W | новое слово: el súper — супермаркет (разг.) | — |
+| 17 | W | новое слово: la cantidad — количество | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el súper — супермаркет (разг.)…) | — |
+| 19 | I: ввод | пластиковый пакет → la bolsa de plástico | — |
+| 20 | M: пары | Соедините пары: 6 пар (el bol — миска, пиала…) | — |
+| 21 | C~: выбор на слух | на слух «Voy al súper porque no queda leche.» → Я иду в супермаркет, потому что не оста… | — |
+| 22 | C~: выбор на слух | на слух «¿Qué cantidad de azúcar lleva esta tart…» → Какое количество сахара в этом торте? | — |
+| 23 | I: ввод | количество → la cantidad | — |
+| 24 | C: выбор | Para la sopa necesitamos un ___. → plato hondo | — |
+| 25 | I: ввод | супермаркет (короткое слово) → el súper | — |
+| 26 | I: ввод | количество → la cantidad | — |
+| 27 | I: ввод | два бокала вина → dos copas de vino | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 I C I×3`
 
 ## Урок `mercado/vocab_restaurante_a2` — «В испанском ресторане»
 
 - **Цель:** выучить 8 выражений для заказа блюд и оплаты в ресторане.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el aperitivo, la ración, el plato combinado, la especialidad de la casa, la sopa de mariscos, el pan tostado, la propina, ¡Buen provecho!.
-- **Интерактив:** выбор 3, ввод 6, сборка 1, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el aperitivo, la ración, el plato combinado, la especialidad de la casa, la sopa de mariscos, el pan tostado, la propina, ¡Buen provecho!.
+- **Интерактив:** выбор 3, ввод 8, сборка 1, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -580,25 +596,27 @@
 | 6 | W | новое слово: la especialidad de la casa — фирменное блюдо | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el plato combinado — блюдо с гарниром на одно……) | — |
 | 8 | I~: диктант | на слух «la ración» → la ración | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el aperitivo — закуска, аперитив…) | — |
-| 10 | W | новое слово: la sopa de mariscos — суп из морепродуктов | — |
-| 11 | W | новое слово: el pan tostado — тост, гренка | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la sopa de mariscos — суп из морепродуктов…) | — |
-| 13 | I: ввод | Вспомните по карточке: блюдо с гарниром на одной тарелке (с… → el plato combinado | — |
-| 14 | W | новое слово: la propina — чаевые | — |
-| 15 | W | новое слово: ¡Buen provecho! — Приятного аппетита! | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la propina — чаевые…) | — |
-| 17 | B: сборка | el pan tostado | — |
-| 18 | M: пары | Соедините пары: 6 пар (el aperitivo — закуска, аперитив…) | — |
-| 19 | C~: выбор на слух | на слух «Dejamos dos euros de propina en la mesa.» → Мы оставили два евро чаевых на столе. | — |
-| 20 | C~: выбор на слух | на слух «Aquí tienen sus platos. ¡Buen provecho!» → Вот ваши блюда. Приятного аппетита! | — |
-| 21 | I~: диктант | на слух «la propina» → la propina | — |
-| 22 | C: выбор | ¿Cuál es la ___ de este restaurante? → especialidad de la casa | — |
-| 23 | I: ввод | чаевые → la propina | — |
-| 24 | I: ввод | Приятного аппетита! → ¡Buen provecho! | — |
-| 25 | I: ввод | порция кальмаров → una ración de calamares | — |
+| 9 | I: ввод | закуска, аперитив → el aperitivo | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el aperitivo — закуска, аперитив…) | — |
+| 11 | W | новое слово: la sopa de mariscos — суп из морепродуктов | — |
+| 12 | W | новое слово: el pan tostado — тост, гренка | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la sopa de mariscos — суп из морепродуктов…) | — |
+| 14 | I: ввод | блюдо с гарниром на одной тарелке → el plato combinado | — |
+| 15 | W | новое слово: la propina — чаевые | — |
+| 16 | W | новое слово: ¡Buen provecho! — Приятного аппетита! | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la propina — чаевые…) | — |
+| 18 | B: сборка | el pan tostado | — |
+| 19 | I: ввод | суп из морепродуктов → la sopa de mariscos | — |
+| 20 | M: пары | Соедините пары: 6 пар (el aperitivo — закуска, аперитив…) | — |
+| 21 | C~: выбор на слух | на слух «Dejamos dos euros de propina en la mesa.» → Мы оставили два евро чаевых на столе. | — |
+| 22 | C~: выбор на слух | на слух «Aquí tienen sus platos. ¡Buen provecho!» → Вот ваши блюда. Приятного аппетита! | — |
+| 23 | I~: диктант | на слух «la propina» → la propina | — |
+| 24 | C: выбор | ¿Cuál es la ___ de este restaurante? → especialidad de la casa | — |
+| 25 | I: ввод | чаевые → la propina | — |
+| 26 | I: ввод | Приятного аппетита! → ¡Buen provecho! | — |
+| 27 | I: ввод | порция кальмаров → una ración de calamares | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M B M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M B I M C~×2 I~ C I×3`
 
 ## Урок `mercado/repaso_de_viaje_3` — «Вспоминаем · выход на посадку · проезжать через»
 
@@ -671,9 +689,9 @@
 | 23 | I: ввод | перец (специя) → la pimienta | — |
 | 24 | I: ввод | кофе со льдом → café con hielo | — |
 | 25 | I: ввод | Суп очень вкусный (восхитительный). → La sopa está deliciosa | — |
-| 26 | C~: выбор на слух | на слух «amargo, amarga» → amargo/a | — |
-| 27 | C~: выбор на слух | на слух «salado, salada» → солёный | — |
-| 28 | C~: выбор на слух | на слух «delicioso, deliciosa» → восхитительный (о еде) | — |
+| 26 | C~: выбор на слух | на слух «delicioso, deliciosa» → восхитительный (о еде) | — |
+| 27 | C~: выбор на слух | на слух «amargo, amarga» → amargo/a | — |
+| 28 | C~: выбор на слух | на слух «salado, salada» → солёный | — |
 
 Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M I M C~×2 I~ C I×3 V~×3`
 
@@ -757,8 +775,8 @@
 ## Урок `mercado/vocab_compra_peso` — «Продукты, вес и питание»
 
 - **Цель:** выучить 8 слов про продукты, взвешивание и здоровое питание.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el alimento, el producto, el peso, pesar, la dieta, saludable, vegetariano/a, el alcohol.
-- **Интерактив:** выбор 4, ввод 6, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** el alimento, el producto, el peso, pesar, la dieta, saludable, vegetariano/a, el alcohol.
+- **Интерактив:** выбор 4, ввод 8, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -769,32 +787,34 @@
 | 5 | W | новое слово: el peso — вес | — |
 | 6 | W | новое слово: pesar — весить, взвешивать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el peso — вес…) | — |
-| 8 | I: ввод | Вспомните по карточке: продукт, товар (с артиклем) → el producto | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el alimento — продукт питания…) | — |
-| 10 | W | новое слово: la dieta — диета | — |
-| 11 | W | новое слово: saludable — полезный для здоровья | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la dieta — диета…) | — |
-| 13 | I~: диктант | на слух «el peso» → el peso | — |
-| 14 | W | новое слово: vegetariano/a — вегетарианец, вегетарианский | — |
-| 15 | W | новое слово: el alcohol — алкоголь | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (vegetariano/a — вегетарианец, вегетариан……) | — |
-| 17 | I: ввод | Cocinar con aceite de oliva es muy ___.Готовить на оливково… → saludable | — |
-| 18 | M: пары | Соедините пары: 6 пар (el alimento — продукт питания…) | — |
-| 19 | C~: выбор на слух | на слух «¿Tienen algún plato vegetariano en el m…» → У вас есть в меню какое-нибудь вегетари… | — |
-| 20 | C~: выбор на слух | на слух «Prefiero una cerveza sin alcohol.» → Я предпочитаю безалкогольное пиво. | — |
-| 21 | C: выбор |  → vegetariano/a | — |
-| 22 | C: выбор | ¿Cuánto ___ esta bolsa de naranjas? → pesa | — |
-| 23 | I: ввод | вегетарианский (м. р.) → vegetariano | — |
-| 24 | I: ввод | без алкоголя → sin alcohol | — |
-| 25 | I: ввод | полезный продукт питания → un alimento saludable | — |
+| 8 | I: ввод | продукт, товар → el producto | — |
+| 9 | I: ввод | продукт питания → el alimento | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el alimento — продукт питания…) | — |
+| 11 | W | новое слово: la dieta — диета | — |
+| 12 | W | новое слово: saludable — полезный для здоровья | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la dieta — диета…) | — |
+| 14 | I~: диктант | на слух «el peso» → el peso | — |
+| 15 | I: ввод | весить, взвешивать → pesar | — |
+| 16 | W | новое слово: vegetariano/a — вегетарианец, вегетарианский | — |
+| 17 | W | новое слово: el alcohol — алкоголь | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (vegetariano/a — вегетарианец, вегетариан……) | — |
+| 19 | I: ввод | Cocinar con aceite de oliva es muy ___.Готовить на оливково… → saludable | — |
+| 20 | M: пары | Соедините пары: 6 пар (el alimento — продукт питания…) | — |
+| 21 | C~: выбор на слух | на слух «¿Tienen algún plato vegetariano en el m…» → У вас есть в меню какое-нибудь вегетари… | — |
+| 22 | C~: выбор на слух | на слух «Prefiero una cerveza sin alcohol.» → Я предпочитаю безалкогольное пиво. | — |
+| 23 | C: выбор |  → vegetariano/a | — |
+| 24 | C: выбор | ¿Cuánto ___ esta bolsa de naranjas? → pesa | — |
+| 25 | I: ввод | вегетарианский (м. р.) → vegetariano | — |
+| 26 | I: ввод | без алкоголя → sin alcohol | — |
+| 27 | I: ввод | полезный продукт питания → un alimento saludable | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 V C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 V C I×3`
 
 ## Урок `mercado/vocab_cocina_oferta` — «Разогреть, взвесить и скидки»
 
 - **Цель:** выучить 8 полезных слов и фраз для кухни, диеты и прилавка.
-- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** calentar, el gas, blando/a, natural, excelente, la oferta, seguir una dieta, ¿Me pesa...?.
-- **Интерактив:** выбор 5, ввод 6, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** calentar, el gas, blando/a, natural, excelente, la oferta, seguir una dieta, ¿Me pesa...?.
+- **Интерактив:** выбор 5, ввод 8, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -806,26 +826,28 @@
 | 6 | W | новое слово: natural — натуральный, свежий | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (blando/a — мягкий…) | — |
 | 8 | I~: диктант | на слух «calentar» → calentar | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (calentar — греть, разогревать…) | — |
-| 10 | W | новое слово: excelente — отличный | — |
-| 11 | W | новое слово: la oferta — скидка, выгодное предложение | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (excelente — отличный…) | — |
-| 13 | I: ввод | Quiero un zumo de naranja ___.Я хочу свежевыжатый апельсино… → natural | — |
-| 14 | W | новое слово: seguir una dieta — сидеть на диете | — |
-| 15 | W | новое слово: ¿Me pesa...? — взвесьте мне, пожалуйста… | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (seguir una dieta — сидеть на диете…) | — |
-| 17 | I: ввод | La cena de ayer fue ___.Вчерашний ужин был отличным. → excelente | — |
-| 18 | M: пары | Соедините пары: 6 пар (calentar — греть, разогревать…) | — |
-| 19 | C~: выбор на слух | на слух «Mi padre va a seguir una dieta muy salu…» → Мой папа собирается сидеть на очень пол… | — |
-| 20 | C~: выбор на слух | на слух «Perdone, ¿me pesa estas peras, por favo…» → Извините, взвесьте мне эти груши, пожал… | — |
-| 21 | C: выбор |  → ¿Me pesa...? | — |
-| 22 | C: выбор | En el café pedí agua sin ___ y zumo ___. → gas … natural | — |
-| 23 | I: ввод | сидеть на диете (инфинитив) → seguir una dieta | — |
-| 24 | I: ввод | Взвесьте мне эти яблоки, пожалуйста. → ¿Me pesa estas manzanas, por favor? | — |
-| 25 | I: ввод | вода с газом → agua con gas | — |
-| 26 | C~: выбор на слух | на слух «blando, blanda» → мягкий | — |
+| 9 | I: ввод | газ → el gas | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (calentar — греть, разогревать…) | — |
+| 11 | W | новое слово: excelente — отличный | — |
+| 12 | W | новое слово: la oferta — скидка, выгодное предложение | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (excelente — отличный…) | — |
+| 14 | I: ввод | Quiero un zumo de naranja ___.Я хочу свежевыжатый апельсино… → natural | — |
+| 15 | W | новое слово: seguir una dieta — сидеть на диете | — |
+| 16 | W | новое слово: ¿Me pesa...? — взвесьте мне, пожалуйста… | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (seguir una dieta — сидеть на диете…) | — |
+| 18 | I: ввод | La cena de ayer fue ___.Вчерашний ужин был отличным. → excelente | — |
+| 19 | I: ввод | скидка, выгодное предложение → la oferta | — |
+| 20 | M: пары | Соедините пары: 6 пар (calentar — греть, разогревать…) | — |
+| 21 | C~: выбор на слух | на слух «Mi padre va a seguir una dieta muy salu…» → Мой папа собирается сидеть на очень пол… | — |
+| 22 | C~: выбор на слух | на слух «Perdone, ¿me pesa estas peras, por favo…» → Извините, взвесьте мне эти груши, пожал… | — |
+| 23 | C: выбор |  → ¿Me pesa...? | — |
+| 24 | C: выбор | En el café pedí agua sin ___ y zumo ___. → gas … natural | — |
+| 25 | I: ввод | сидеть на диете (инфинитив) → seguir una dieta | — |
+| 26 | I: ввод | Взвесьте мне эти яблоки, пожалуйста. → ¿Me pesa estas manzanas, por favor? | — |
+| 27 | I: ввод | вода с газом → agua con gas | — |
+| 28 | C~: выбор на слух | на слух «blando, blanda» → мягкий | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 V C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 M C~×2 V C I×3 V~`
 
 ## Урок `mercado/escucha_vocab_compra_peso` — «На слух · У прилавка»
 

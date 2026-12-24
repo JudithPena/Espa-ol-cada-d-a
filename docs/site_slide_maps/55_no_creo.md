@@ -9,8 +9,8 @@
 ## Урок `no_creo/asamblea` — «¿Cerramos la calle?»
 
 - **Цель:** понять, о чём спорит район.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la asociación, el miembro, votar, la votación.
-- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la asociación, el miembro, votar, la votación.
+- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,26 +25,28 @@
 | 9 | W | новое слово: la votación — голосование | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (votar — голосовать…) | — |
 | 11 | I: ввод | ___ de vecinos se reúne hoy.Объединение жителей собирается … → la asociación | — |
-| 12 | M: пары | Соедините пары: 4 пар (la asociación — ассоциация, объединение…) | — |
-| 13 | T: text | Сосед говорит: No creo que sea una buena idea. Мы знаем: creo que es. Стоило появиться no… | — |
-| 14 | C: выбор | Creo que es una buena idea. → Он «за». | — |
-| 15 | I: ввод | ___ es a las ocho.Голосование в восемь. → la votación | — |
-| 16 | C: выбор | No creo que sea una buena idea. → Он сомневается. | — |
-| 17 | I: ввод | Пабло состоит в объединении. Pablo es de la ___. → asociación | — |
-| 18 | I: ввод | У каждого члена один голос. Cada ___ tiene un voto. → miembro | — |
-| 19 | I: ввод | Я голосую «за». Yo ___ que sí. → voto | — |
-| 20 | I: ввод | Мы проиграли голосование с разницей в один голос. Perdimos … → votación | — |
-| 21 | C~: выбор на слух | на слух «Somos ciento veinte miembros.» → Нас сто двадцать членов. | — |
-| 22 | C~: выбор на слух | на слух «Yo voto que sí.» → Я голосую «за». | — |
-| 23 | B: сборка | La asociación de vecinos se reúne hoy. | — |
+| 12 | I: ввод | член (группы) → el miembro | — |
+| 13 | M: пары | Соедините пары: 4 пар (la asociación — ассоциация, объединение…) | — |
+| 14 | T: text | Сосед говорит: No creo que sea una buena idea. Мы знаем: creo que es. Стоило появиться no… | — |
+| 15 | C: выбор | Creo que es una buena idea. → Он «за». | — |
+| 16 | I: ввод | ___ es a las ocho.Голосование в восемь. → la votación | — |
+| 17 | I: ввод | голосовать → votar | — |
+| 18 | C: выбор | No creo que sea una buena idea. → Он сомневается. | — |
+| 19 | I: ввод | Пабло состоит в объединении. Pablo es de la ___. → asociación | — |
+| 20 | I: ввод | У каждого члена один голос. Cada ___ tiene un voto. → miembro | — |
+| 21 | I: ввод | Я голосую «за». Yo ___ que sí. → voto | — |
+| 22 | I: ввод | Мы проиграли голосование с разницей в один голос. Perdimos … → votación | — |
+| 23 | C~: выбор на слух | на слух «Somos ciento veinte miembros.» → Нас сто двадцать членов. | — |
+| 24 | C~: выбор на слух | на слух «Yo voto que sí.» → Я голосую «за». | — |
+| 25 | B: сборка | La asociación de vecinos se reúne hoy. | — |
 
-Сигнатура: `T(text+dialogue) C@calle_olmo×3 W×2 M W×2 M I M T(text) C I C I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@calle_olmo×3 W×2 M W×2 M I×2 M T(text) C I×2 C I×4 C~×2 B`
 
 ## Урок `no_creo/no_creo_que` — «No creo que sea verdad»
 
 - **Цель:** выразить сомнение.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** dudar, me temo que.
-- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** dudar, me temo que.
+- **Интерактив:** выбор 6, ввод 9, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -56,28 +58,29 @@
 | 6 | C: выбор | No creo que ___ hoy. (они) → vengan | — |
 | 7 | C: выбор | Creo que no ___ hoy. (они) → vienen | — |
 | 8 | I: ввод | ___ no hay sitio.Боюсь, мест нет. → me temo que | — |
-| 9 | C: выбор | Puede que ___ razón. (ты) → tengas | — |
-| 10 | C: выбор | Me temo que ___ un problema. → hay | — |
-| 11 | I: ввод | Creo que es caro. → No creo que ___ caro. → sea | — |
-| 12 | I: ввод | Creo que lo saben. → No creo que lo ___. → sepan | — |
-| 13 | I: ввод | Creo que hay tiempo. → No creo que ___ tiempo. → haya | — |
-| 14 | C~: выбор на слух | на слух «Dudo que nos llamen hoy.» → Сомневаюсь, что нам сегодня позвонят. | — |
-| 15 | C~: выбор на слух | на слух «Quizás tengan razón.» → Возможно, они правы. | — |
-| 16 | I: ввод | Даже не сомневайся. No lo ___. → dudes | — |
-| 17 | I: ввод | Боюсь, уже слишком поздно. ___ es demasiado tarde. → Me temo que | — |
-| 18 | B: сборка | No me parece que sea tan difícil. | — |
-| 19 | B: сборка | Puede que lleguen un poco tarde. | — |
-| 20 | I: ввод | Не думаю, что он придёт. → No creo que venga | — |
-| 21 | I: ввод | Думаю, что он не придёт. → Creo que no viene | — |
-| 22 | O: письмо по признакам | Подруга пишет: «Кофе вреден, Земля скоро остынет, а твой со…; образец: No creo que el café sea malo: mi abuela… | — |
+| 9 | I: ввод | сомневаться → dudar | — |
+| 10 | C: выбор | Puede que ___ razón. (ты) → tengas | — |
+| 11 | C: выбор | Me temo que ___ un problema. → hay | — |
+| 12 | I: ввод | Creo que es caro. → No creo que ___ caro. → sea | — |
+| 13 | I: ввод | Creo que lo saben. → No creo que lo ___. → sepan | — |
+| 14 | I: ввод | Creo que hay tiempo. → No creo que ___ tiempo. → haya | — |
+| 15 | C~: выбор на слух | на слух «Dudo que nos llamen hoy.» → Сомневаюсь, что нам сегодня позвонят. | — |
+| 16 | C~: выбор на слух | на слух «Quizás tengan razón.» → Возможно, они правы. | — |
+| 17 | I: ввод | Даже не сомневайся. No lo ___. → dudes | — |
+| 18 | I: ввод | Боюсь, уже слишком поздно. ___ es demasiado tarde. → Me temo que | — |
+| 19 | B: сборка | No me parece que sea tan difícil. | — |
+| 20 | B: сборка | Puede que lleguen un poco tarde. | — |
+| 21 | I: ввод | Не думаю, что он придёт. → No creo que venga | — |
+| 22 | I: ввод | Думаю, что он не придёт. → Creo que no viene | — |
+| 23 | O: письмо по признакам | Подруга пишет: «Кофе вреден, Земля скоро остынет, а твой со…; образец: No creo que el café sea malo: mi abuela… | — |
 
-Сигнатура: `T(compare+table+note) W×2 M×2 C×2 I C×2 I×3 C~×2 I×2 B×2 I×2 O`
+Сигнатура: `T(compare+table+note) W×2 M×2 C×2 I×2 C×2 I×3 C~×2 I×2 B×2 I×2 O`
 
 ## Урок `no_creo/vocab_votar` — «De la calle al gobierno»
 
 - **Цель:** говорить о власти и выборах.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el voto, el / la representante, el gobierno, el ministro / la ministra, la política, político/a, el impuesto, la oposición.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el voto, el / la representante, el gobierno, el ministro / la ministra, la política, político/a, el impuesto, la oposición.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -94,30 +97,32 @@
 | 11 | W | новое слово: político/a — политический | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (la política — политика…) | — |
 | 13 | C: выбор |  → el ministro / la ministra | — |
-| 14 | W | новое слово: el impuesto — налог | — |
-| 15 | W | новое слово: la oposición — оппозиция; сопротивление | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el impuesto — налог…) | — |
-| 17 | I: ввод | Вспомните по карточке: политика (с артиклем) → la política | — |
-| 18 | C: выбор | No me interesa la ___. — Меня не интересует политика. → política | — |
-| 19 | C: выбор | Es un problema ___. — Это политическая проблема. → político | — |
-| 20 | C: выбор | El ___ sobre los coches. — Налог на автомобили. → impuesto | — |
-| 21 | I~: диктант | на слух «la oposición» → la oposición | — |
-| 22 | C: выбор | Hay mucha ___ a la idea. — Идея вызывает сильное сопротивле… → oposición | — |
-| 23 | T: dialogue | В коридоре школы | — |
-| 24 | C: выбор | ¿De quién fue la idea? → De una vecina. | `pasillo` |
-| 25 | C: выбор | ¿Qué teme el vecino? → Tener que pagar. | `pasillo` |
-| 26 | C: выбор | ¿Qué cargo tiene él, sin saberlo? → Es representante. | `pasillo` |
-| 27 | I: ввод | Твой голос важен. Tu ___ cuenta. → voto | — |
-| 28 | I: ввод | Мы выбрали представителя. Elegimos a un ___. → representante | — |
-| 29 | I: ввод | Он критикует правительство с дивана. Critica al ___ desde e… → gobierno | — |
-| 30 | I: ввод | Налог на автомобили. El ___ sobre los coches. → impuesto | — |
-| 31 | I: ввод | El dinero que pagamos al Estado: los ___. → impuestos | — |
-| 32 | I: ввод | Los partidos que no están en el gobierno: la ___. → oposición | — |
-| 33 | C~: выбор на слух | на слух «No me interesa la política.» → Меня не интересует политика. | — |
-| 34 | C~: выбор на слух | на слух «Hay mucha oposición a la idea.» → Идея вызывает сильное сопротивление. | — |
-| 35 | B: сборка | Un partido político nuevo. | — |
+| 14 | I: ввод | правительство → el gobierno | — |
+| 15 | W | новое слово: el impuesto — налог | — |
+| 16 | W | новое слово: la oposición — оппозиция; сопротивление | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el impuesto — налог…) | — |
+| 18 | I: ввод | политика → la política | — |
+| 19 | C: выбор | No me interesa la ___. — Меня не интересует политика. → política | — |
+| 20 | C: выбор | Es un problema ___. — Это политическая проблема. → político | — |
+| 21 | C: выбор | El ___ sobre los coches. — Налог на автомобили. → impuesto | — |
+| 22 | I~: диктант | на слух «la oposición» → la oposición | — |
+| 23 | I: ввод | налог → el impuesto | — |
+| 24 | C: выбор | Hay mucha ___ a la idea. — Идея вызывает сильное сопротивле… → oposición | — |
+| 25 | T: dialogue | В коридоре школы | — |
+| 26 | C: выбор | ¿De quién fue la idea? → De una vecina. | `pasillo` |
+| 27 | C: выбор | ¿Qué teme el vecino? → Tener que pagar. | `pasillo` |
+| 28 | C: выбор | ¿Qué cargo tiene él, sin saberlo? → Es representante. | `pasillo` |
+| 29 | I: ввод | Твой голос важен. Tu ___ cuenta. → voto | — |
+| 30 | I: ввод | Мы выбрали представителя. Elegimos a un ___. → representante | — |
+| 31 | I: ввод | Он критикует правительство с дивана. Critica al ___ desde e… → gobierno | — |
+| 32 | I: ввод | Налог на автомобили. El ___ sobre los coches. → impuesto | — |
+| 33 | I: ввод | El dinero que pagamos al Estado: los ___. → impuestos | — |
+| 34 | I: ввод | Los partidos que no están en el gobierno: la ___. → oposición | — |
+| 35 | C~: выбор на слух | на слух «No me interesa la política.» → Меня не интересует политика. | — |
+| 36 | C~: выбор на слух | на слух «Hay mucha oposición a la idea.» → Идея вызывает сильное сопротивление. | — |
+| 37 | B: сборка | Un partido político nuevo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M I C×3 I~ C T(dialogue) C@pasillo×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V I W×2 M I C×3 I~ I C T(dialogue) C@pasillo×3 I×6 C~×2 B`
 
 ## Урок `no_creo/escucha_votar` — «На слух · Голосуем»
 
@@ -171,8 +176,8 @@
 ## Урок `no_creo/vocab_opinar` — «Yo opino que…»
 
 - **Цель:** высказать мнение и поддержать чужое.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** opinar, afirmar, considerar, apoyar, defender, protestar, convencer, influir en.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** opinar, afirmar, considerar, apoyar, defender, protestar, convencer, influir en.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -184,35 +189,37 @@
 | 6 | W | новое слово: apoyar — поддерживать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (considerar — считать; рассматривать…) | — |
 | 8 | I~: диктант | на слух «afirmar» → afirmar | — |
-| 9 | C: выбор | Todos ___ y nadie escucha. — Все высказываются, и никто не … → opinan | — |
-| 10 | C: выбор | No puedo ___. — Я не могу этого утверждать. → afirmarlo | — |
-| 11 | C: выбор | Vamos a ___ otra opción. — Давайте рассмотрим другой вариан… → considerar | — |
-| 12 | C: выбор | Nadie me ___. — Никто меня не поддержал. → apoyó | — |
-| 13 | W | новое слово: defender — защищать | — |
-| 14 | W | новое слово: protestar — протестовать, возмущаться | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (defender — защищать…) | — |
-| 16 | I: ввод | Вспомните по карточке: считать; рассматривать → considerar | — |
-| 17 | W | новое слово: convencer — убедить | — |
-| 18 | W | новое слово: influir en — влиять на | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (convencer — убедить…) | — |
-| 20 | I: ввод | Вспомните по карточке: протестовать, возмущаться → protestar | — |
-| 21 | M: пары | Соедините пары: 4 пар (defender — защищать…) | — |
-| 22 | I~: диктант | на слух «convencer» → convencer | — |
-| 23 | T: dialogue | Минута на человека | — |
-| 24 | C: выбор | ¿Quién está con Paquita? → Li. | `minuto` |
-| 25 | C: выбор | ¿Por qué protesta el vecino? → Teme perder dinero. | `minuto` |
-| 26 | C: выбор | ¿Qué se hacía en la calle en 1970? → Jugar al fútbol. | `minuto` |
-| 27 | I: ввод | Все высказываются, и никто не слушает. Todos ___ y nadie es… → opinan | — |
-| 28 | I: ввод | Никто меня не поддержал. Nadie me ___. → apoyó | — |
-| 29 | I: ввод | Надо защитить улицу. Hay que ___ la calle. → defender | — |
-| 30 | I: ввод | Я убедил её за чашкой кофе. La ___ con un café. → convencí | — |
-| 31 | I: ввод | Estoy contigo: te ___. → apoyo | — |
-| 32 | I: ввод | Dice que es verdad: lo ___. → afirma | — |
-| 33 | C~: выбор на слух | на слух «Vamos a considerar otra opción.» → Давайте рассмотрим другой вариант. | — |
-| 34 | C~: выбор на слух | на слух «Protestó por el precio.» → Он возмутился ценой. | — |
-| 35 | B: сборка | El ruido influye en el sueño. | — |
+| 9 | I: ввод | считать, высказывать мнение → opinar | — |
+| 10 | C: выбор | Todos ___ y nadie escucha. — Все высказываются, и никто не … → opinan | — |
+| 11 | C: выбор | No puedo ___. — Я не могу этого утверждать. → afirmarlo | — |
+| 12 | C: выбор | Vamos a ___ otra opción. — Давайте рассмотрим другой вариан… → considerar | — |
+| 13 | C: выбор | Nadie me ___. — Никто меня не поддержал. → apoyó | — |
+| 14 | W | новое слово: defender — защищать | — |
+| 15 | W | новое слово: protestar — протестовать, возмущаться | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (defender — защищать…) | — |
+| 17 | I: ввод | считать; рассматривать → considerar | — |
+| 18 | I: ввод | поддерживать → apoyar | — |
+| 19 | W | новое слово: convencer — убедить | — |
+| 20 | W | новое слово: influir en — влиять на | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (convencer — убедить…) | — |
+| 22 | I: ввод | протестовать, возмущаться → protestar | — |
+| 23 | M: пары | Соедините пары: 4 пар (defender — защищать…) | — |
+| 24 | I~: диктант | на слух «convencer» → convencer | — |
+| 25 | T: dialogue | Минута на человека | — |
+| 26 | C: выбор | ¿Quién está con Paquita? → Li. | `minuto` |
+| 27 | C: выбор | ¿Por qué protesta el vecino? → Teme perder dinero. | `minuto` |
+| 28 | C: выбор | ¿Qué se hacía en la calle en 1970? → Jugar al fútbol. | `minuto` |
+| 29 | I: ввод | Все высказываются, и никто не слушает. Todos ___ y nadie es… → opinan | — |
+| 30 | I: ввод | Никто меня не поддержал. Nadie me ___. → apoyó | — |
+| 31 | I: ввод | Надо защитить улицу. Hay que ___ la calle. → defender | — |
+| 32 | I: ввод | Я убедил её за чашкой кофе. La ___ con un café. → convencí | — |
+| 33 | I: ввод | Estoy contigo: te ___. → apoyo | — |
+| 34 | I: ввод | Dice que es verdad: lo ___. → afirma | — |
+| 35 | C~: выбор на слух | на слух «Vamos a considerar otra opción.» → Давайте рассмотрим другой вариант. | — |
+| 36 | C~: выбор на слух | на слух «Protestó por el precio.» → Он возмутился ценой. | — |
+| 37 | B: сборка | El ruido influye en el sueño. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×2 M I W×2 M I M I~ T(dialogue) C@minuto×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I C×4 W×2 M I×2 W×2 M I M I~ T(dialogue) C@minuto×3 I×6 C~×2 B`
 
 ## Урок `no_creo/repaso_1` — «Вспоминаем · спор · то же»
 
@@ -305,8 +312,8 @@
 ## Урок `no_creo/vocab_ventajas` — «Ventajas y desventajas»
 
 - **Цель:** взвесить плюсы и минусы.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** la ventaja, la desventaja, el argumento, el motivo, la duda, el desacuerdo, la comparación, la elección.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** la ventaja, la desventaja, el argumento, el motivo, la duda, el desacuerdo, la comparación, la elección.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -317,36 +324,38 @@
 | 5 | W | новое слово: el argumento — довод, аргумент | — |
 | 6 | W | новое слово: el motivo — причина | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el argumento — довод, аргумент…) | — |
-| 8 | I: ввод | Вспомните по карточке: недостаток, минус (с артиклем) → la desventaja | — |
-| 9 | M: пары | Соедините пары: 4 пар (la ventaja — преимущество, плюс…) | — |
-| 10 | W | новое слово: la duda — сомнение | — |
-| 11 | W | новое слово: el desacuerdo — несогласие | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la duda — сомнение…) | — |
-| 13 | I: ввод | Вспомните по карточке: довод, аргумент (с артиклем) → el argumento | — |
-| 14 | W | новое слово: la comparación — сравнение | — |
-| 15 | W | новое слово: la elección — выбор | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la comparación — сравнение…) | — |
-| 17 | I~: диктант | на слух «el desacuerdo» → el desacuerdo | — |
-| 18 | C: выбор | Sin ___, es el mejor. — Без сомнения, он лучший. → duda | — |
-| 19 | C: выбор | Mostró su ___ y se fue. — Он выразил несогласие и ушёл. → desacuerdo | — |
-| 20 | C: выбор | Es una mala ___. — Это неудачное сравнение. → comparación | — |
-| 21 | I: ввод | Вспомните по карточке: сравнение (с артиклем) → la comparación | — |
-| 22 | C: выбор | No tuve ___. — У меня не было выбора. → elección | — |
-| 23 | T: dialogue | Две колонки | — |
-| 24 | C: выбор | ¿Qué es para uno ventaja y para otro desventaja? → El juego de los niños. | `pizarra` |
-| 25 | C: выбор | ¿Por qué no es serio el argumento de Pablo? → No tiene coche. | `pizarra` |
-| 26 | C: выбор | ¿Qué piensa la señora de la reunión? → Que no es seria. | `pizarra` |
-| 27 | I: ввод | В жизни в центре есть плюсы. Vivir en el centro tiene ___. → ventajas | — |
-| 28 | I: ввод | У меня закончились доводы. No me quedan ___. → argumentos | — |
-| 29 | I: ввод | Он ушёл без причины. Se fue sin ___. → motivo | — |
-| 30 | I: ввод | Это неудачное сравнение. Es una mala ___. → comparación | — |
-| 31 | I: ввод | Lo bueno de una idea: la ___. → ventaja | — |
-| 32 | I: ввод | No estoy seguro: tengo ___. → dudas | — |
-| 33 | C~: выбор на слух | на слух «Hay desacuerdo entre los vecinos.» → Между соседями нет согласия. | — |
-| 34 | C~: выбор на слух | на слух «No tuve elección.» → У меня не было выбора. | — |
-| 35 | B: сборка | Tengo una duda. | — |
+| 8 | I: ввод | недостаток, минус → la desventaja | — |
+| 9 | I: ввод | преимущество, плюс → la ventaja | — |
+| 10 | M: пары | Соедините пары: 4 пар (la ventaja — преимущество, плюс…) | — |
+| 11 | W | новое слово: la duda — сомнение | — |
+| 12 | W | новое слово: el desacuerdo — несогласие | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la duda — сомнение…) | — |
+| 14 | I: ввод | довод, аргумент → el argumento | — |
+| 15 | I: ввод | причина → el motivo | — |
+| 16 | W | новое слово: la comparación — сравнение | — |
+| 17 | W | новое слово: la elección — выбор | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la comparación — сравнение…) | — |
+| 19 | I~: диктант | на слух «el desacuerdo» → el desacuerdo | — |
+| 20 | C: выбор | Sin ___, es el mejor. — Без сомнения, он лучший. → duda | — |
+| 21 | C: выбор | Mostró su ___ y se fue. — Он выразил несогласие и ушёл. → desacuerdo | — |
+| 22 | C: выбор | Es una mala ___. — Это неудачное сравнение. → comparación | — |
+| 23 | I: ввод | сравнение → la comparación | — |
+| 24 | C: выбор | No tuve ___. — У меня не было выбора. → elección | — |
+| 25 | T: dialogue | Две колонки | — |
+| 26 | C: выбор | ¿Qué es para uno ventaja y para otro desventaja? → El juego de los niños. | `pizarra` |
+| 27 | C: выбор | ¿Por qué no es serio el argumento de Pablo? → No tiene coche. | `pizarra` |
+| 28 | C: выбор | ¿Qué piensa la señora de la reunión? → Que no es seria. | `pizarra` |
+| 29 | I: ввод | В жизни в центре есть плюсы. Vivir en el centro tiene ___. → ventajas | — |
+| 30 | I: ввод | У меня закончились доводы. No me quedan ___. → argumentos | — |
+| 31 | I: ввод | Он ушёл без причины. Se fue sin ___. → motivo | — |
+| 32 | I: ввод | Это неудачное сравнение. Es una mala ___. → comparación | — |
+| 33 | I: ввод | Lo bueno de una idea: la ___. → ventaja | — |
+| 34 | I: ввод | No estoy seguro: tengo ___. → dudas | — |
+| 35 | C~: выбор на слух | на слух «Hay desacuerdo entre los vecinos.» → Между соседями нет согласия. | — |
+| 36 | C~: выбор на слух | на слух «No tuve elección.» → У меня не было выбора. | — |
+| 37 | B: сборка | Tengo una duda. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@pizarra×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ C×3 I C T(dialogue) C@pizarra×3 I×6 C~×2 B`
 
 ## Урок `no_creo/repaso_2` — «Вспоминаем · мидии · наконец»
 
@@ -439,8 +448,8 @@
 ## Урок `no_creo/vocab_acuerdo` — «¿A favor o en contra?»
 
 - **Цель:** занять позицию и договориться.
-- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** a favor de, en contra de, estar de acuerdo con, ponerse de acuerdo en, lo contrario, opuesto/a, preferible, objetivo/a.
-- **Интерактив:** выбор 10, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** a favor de, en contra de, estar de acuerdo con, ponerse de acuerdo en, lo contrario, opuesto/a, preferible, objetivo/a.
+- **Интерактив:** выбор 10, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -452,36 +461,38 @@
 | 6 | W | новое слово: ponerse de acuerdo en — договориться о | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (estar de acuerdo con — быть согласным с…) | — |
 | 8 | I: ввод | Votó ___ la idea.Он проголосовал против идеи. → en contra de | — |
-| 9 | C: выбор | Hay diez votos ___. — Десять голосов «за». → a favor | — |
-| 10 | C: выбор | No tengo nada ___. — Я ничего не имею против. → en contra | — |
-| 11 | C: выбор | No ___ nadie. — Он ни с кем не согласен. → está de acuerdo con | — |
-| 12 | C: выбор | ___ la fecha. — Мы договорились о дате. → Nos pusimos de acuerdo en | — |
-| 13 | W | новое слово: lo contrario — противоположное, обратное | — |
-| 14 | W | новое слово: opuesto/a — противоположный | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (lo contrario — противоположное, обратное…) | — |
-| 16 | I~: диктант | на слух «estar de acuerdo con» → estar de acuerdo con | — |
-| 17 | W | новое слово: preferible — предпочтительный, лучше | — |
-| 18 | W | новое слово: objetivo/a — объективный | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (preferible — предпочтительный, лучше…) | — |
-| 20 | C: выбор |  → opuesto/a | — |
-| 21 | M: пары | Соедините пары: 4 пар (lo contrario — противоположное, обратное…) | — |
-| 22 | I: ввод | Es ___ esperar.Лучше подождать. → preferible | — |
-| 23 | T: dialogue | Перекличка | — |
-| 24 | C: выбор | ¿Qué opinaba al principio el vecino? → Que no hay que cerrar la calle. | `a_favor` |
-| 25 | C: выбор | ¿Qué le ofrece Li? → Una terraza para su bar. | `a_favor` |
-| 26 | C: выбор | ¿Qué dice al final? → Que está con Li. | `a_favor` |
-| 27 | I: ввод | Десять голосов «за». Hay diez votos ___. → a favor | — |
-| 28 | I: ввод | Я ничего не имею против. No tengo nada ___. → en contra | — |
-| 29 | I: ввод | Он всегда поступает наоборот. Siempre hace ___. → lo contrario | — |
-| 30 | I: ввод | Он ушёл в противоположную сторону. Se fue en dirección ___. → opuesta | — |
-| 31 | I: ввод | Лучше, чтобы пошёл ты. Es ___ que vayas tú. → preferible | — |
-| 32 | B: сборка | Estoy de acuerdo con Li. | — |
-| 33 | B: сборка | No se ponen de acuerdo en nada. | — |
-| 34 | I: ввод | Uno dice «sí» y el otro «no»: tienen opiniones ___. → opuestas | — |
-| 35 | C~: выбор на слух | на слух «Nos pusimos de acuerdo en la fecha.» → Мы договорились о дате. | — |
-| 36 | C~: выбор на слух | на слух «Trata de ser objetivo.» → Постарайся быть объективным. | — |
+| 9 | I: ввод | за, в пользу → a favor de | — |
+| 10 | C: выбор | Hay diez votos ___. — Десять голосов «за». → a favor | — |
+| 11 | C: выбор | No tengo nada ___. — Я ничего не имею против. → en contra | — |
+| 12 | C: выбор | No ___ nadie. — Он ни с кем не согласен. → está de acuerdo con | — |
+| 13 | C: выбор | ___ la fecha. — Мы договорились о дате. → Nos pusimos de acuerdo en | — |
+| 14 | W | новое слово: lo contrario — противоположное, обратное | — |
+| 15 | W | новое слово: opuesto/a — противоположный | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (lo contrario — противоположное, обратное…) | — |
+| 17 | I~: диктант | на слух «estar de acuerdo con» → estar de acuerdo con | — |
+| 18 | I: ввод | договориться о → ponerse de acuerdo en | — |
+| 19 | W | новое слово: preferible — предпочтительный, лучше | — |
+| 20 | W | новое слово: objetivo/a — объективный | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (preferible — предпочтительный, лучше…) | — |
+| 22 | C: выбор |  → opuesto/a | — |
+| 23 | M: пары | Соедините пары: 4 пар (lo contrario — противоположное, обратное…) | — |
+| 24 | I: ввод | Es ___ esperar.Лучше подождать. → preferible | — |
+| 25 | T: dialogue | Перекличка | — |
+| 26 | C: выбор | ¿Qué opinaba al principio el vecino? → Que no hay que cerrar la calle. | `a_favor` |
+| 27 | C: выбор | ¿Qué le ofrece Li? → Una terraza para su bar. | `a_favor` |
+| 28 | C: выбор | ¿Qué dice al final? → Que está con Li. | `a_favor` |
+| 29 | I: ввод | Десять голосов «за». Hay diez votos ___. → a favor | — |
+| 30 | I: ввод | Я ничего не имею против. No tengo nada ___. → en contra | — |
+| 31 | I: ввод | Он всегда поступает наоборот. Siempre hace ___. → lo contrario | — |
+| 32 | I: ввод | Он ушёл в противоположную сторону. Se fue en dirección ___. → opuesta | — |
+| 33 | I: ввод | Лучше, чтобы пошёл ты. Es ___ que vayas tú. → preferible | — |
+| 34 | B: сборка | Estoy de acuerdo con Li. | — |
+| 35 | B: сборка | No se ponen de acuerdo en nada. | — |
+| 36 | I: ввод | Uno dice «sí» y el otro «no»: tienen opiniones ___. → opuestas | — |
+| 37 | C~: выбор на слух | на слух «Nos pusimos de acuerdo en la fecha.» → Мы договорились о дате. | — |
+| 38 | C~: выбор на слух | на слух «Trata de ser objetivo.» → Постарайся быть объективным. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M V M I T(dialogue) C@a_favor×3 I×5 B×2 I C~×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M V M I T(dialogue) C@a_favor×3 I×5 B×2 I C~×2`
 
 ## Урок `no_creo/con_mente` — «Totalmente de acuerdo»
 
@@ -545,8 +556,8 @@
 ## Урок `no_creo/acta` — «Acta de la reunión»
 
 - **Цель:** прочитать протокол и узнать результат.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** adoptar, la mayoría de, el primer ministro.
-- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** adoptar, la mayoría de, el primer ministro.
+- **Интерактив:** выбор 7, ввод 7, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -556,29 +567,30 @@
 | 4 | W | новое слово: el primer ministro — премьер-министр | — |
 | 5 | M: пары | Найдите пары по памяти: 3 пар (adoptar — принимать (решение); усы……) | — |
 | 6 | M: пары | Соедините пары: 3 пар (adoptar — принимать (решение); усы……) | — |
-| 7 | I: ввод | Вспомните по карточке: принимать (решение); усыновлять → adoptar | — |
-| 8 | T: reading + table | Acta. Jueves, 24 de abril | — |
-| 9 | C: выбор | ¿Cuál fue el resultado de la votación? → Un empate. | `acta_olmo` |
-| 10 | C: выбор | ¿Qué hizo mal Pablo? → Votó dos veces. | `acta_olmo` |
-| 11 | C: выбор | ¿Cuándo no podrán pasar los coches? → Los sábados y los domingos. | `acta_olmo` |
-| 12 | C: выбор | ¿Quién estaba allí por error? → El señor del yoga. | `acta_olmo` |
-| 13 | C: выбор | ¿Qué pasará en julio? → Habrá otra votación. | `acta_olmo` |
-| 14 | I: ввод | Мы взяли кота из приюта. Hemos ___ un gato. → adoptado | — |
-| 15 | I: ввод | Большинство моих друзей работает. ___ mis amigos trabaja. → La mayoría de | — |
-| 16 | I: ввод | Он возомнил себя премьер-министром. Se cree el ___. → primer ministro | — |
-| 17 | I: ввод | El taxista duda que la medida (ser) ___ legal. → sea | — |
-| 18 | I: ввод | La directora no cree que los árboles no (respirar) ___. → respiren | — |
-| 19 | C~: выбор на слух | на слух «Hemos adoptado un gato.» → Мы взяли кота из приюта. | — |
-| 20 | C~: выбор на слух | на слух «La mayoría de los vecinos votó.» → Большинство соседей проголосовало. | — |
-| 21 | B: сборка | La mayoría de mis amigos trabaja. | — |
+| 7 | I: ввод | принимать (решение); усыновлять → adoptar | — |
+| 8 | I: ввод | премьер-министр → el primer ministro | — |
+| 9 | T: reading + table | Acta. Jueves, 24 de abril | — |
+| 10 | C: выбор | ¿Cuál fue el resultado de la votación? → Un empate. | `acta_olmo` |
+| 11 | C: выбор | ¿Qué hizo mal Pablo? → Votó dos veces. | `acta_olmo` |
+| 12 | C: выбор | ¿Cuándo no podrán pasar los coches? → Los sábados y los domingos. | `acta_olmo` |
+| 13 | C: выбор | ¿Quién estaba allí por error? → El señor del yoga. | `acta_olmo` |
+| 14 | C: выбор | ¿Qué pasará en julio? → Habrá otra votación. | `acta_olmo` |
+| 15 | I: ввод | Мы взяли кота из приюта. Hemos ___ un gato. → adoptado | — |
+| 16 | I: ввод | Большинство моих друзей работает. ___ mis amigos trabaja. → La mayoría de | — |
+| 17 | I: ввод | Он возомнил себя премьер-министром. Se cree el ___. → primer ministro | — |
+| 18 | I: ввод | El taxista duda que la medida (ser) ___ legal. → sea | — |
+| 19 | I: ввод | La directora no cree que los árboles no (respirar) ___. → respiren | — |
+| 20 | C~: выбор на слух | на слух «Hemos adoptado un gato.» → Мы взяли кота из приюта. | — |
+| 21 | C~: выбор на слух | на слух «La mayoría de los vecinos votó.» → Большинство соседей проголосовало. | — |
+| 22 | B: сборка | La mayoría de mis amigos trabaja. | — |
 
-Сигнатура: `T(text) W×3 M×2 I T(reading+table) C@acta_olmo×5 I×5 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 I×2 T(reading+table) C@acta_olmo×5 I×5 C~×2 B`
 
 ## Урок `no_creo/cartas` — «Dos cartas al periódico»
 
 - **Цель:** сравнить два мнения и найти слабый довод.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la crisis, la economía, social, la injusticia.
-- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** la crisis, la economía, social, la injusticia.
+- **Интерактив:** выбор 7, ввод 10, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -590,25 +602,27 @@
 | 6 | W | новое слово: la injusticia — несправедливость | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (social — общественный, социальный…) | — |
 | 8 | I~: диктант | на слух «la economía» → la economía | — |
-| 9 | M: пары | Соедините пары: 4 пар (la crisis — кризис…) | — |
-| 10 | I: ввод | Un problema ___.Социальная проблема. → social | — |
-| 11 | T: reading + table | A favor y en contra | — |
-| 12 | C: выбор | ¿Qué cambió por la noche en la calle? → Hay más silencio. | `dos_cartas` |
-| 13 | C: выбор | ¿Qué dato económico da Paquita? → El bar vendió más. | `dos_cartas` |
-| 14 | C: выбор | ¿Cuál es el argumento más fuerte del taxista? → Los coches van a la calle de al lado. | `dos_cartas` |
-| 15 | C: выбор | ¿Qué le parece injusto? → Que decidan pocos por muchos. | `dos_cartas` |
-| 16 | C: выбор | ¿Qué reconoce al final? → Que andar tuvo algo bueno. | `dos_cartas` |
-| 17 | I: ввод | Кризис начался два года назад. La ___ empezó hace dos años. → crisis | — |
-| 18 | I: ввод | Она изучает экономику. Estudia ___. → Economía | — |
-| 19 | I: ввод | Он очень общительный: знает всех. Es muy ___: conoce a todo… → social | — |
-| 20 | I: ввод | Они протестуют против несправедливости. Protestan contra la… → injusticia | — |
-| 21 | I: ввод | El taxista no está en contra de los niños, ___ de las prisa… → sino | — |
-| 22 | I: ввод | El bar vendió no solo cafés, ___ también tartas. → sino | — |
-| 23 | C~: выбор на слух | на слух «La economía del barrio depende del turi…» → Экономика района зависит от туризма. | — |
-| 24 | C~: выбор на слух | на слух «¡Es una injusticia!» → Это несправедливость! | — |
-| 25 | B: сборка | Protestan contra la injusticia. | — |
+| 9 | I: ввод | кризис → la crisis | — |
+| 10 | M: пары | Соедините пары: 4 пар (la crisis — кризис…) | — |
+| 11 | I: ввод | Un problema ___.Социальная проблема. → social | — |
+| 12 | I: ввод | несправедливость → la injusticia | — |
+| 13 | T: reading + table | A favor y en contra | — |
+| 14 | C: выбор | ¿Qué cambió por la noche en la calle? → Hay más silencio. | `dos_cartas` |
+| 15 | C: выбор | ¿Qué dato económico da Paquita? → El bar vendió más. | `dos_cartas` |
+| 16 | C: выбор | ¿Cuál es el argumento más fuerte del taxista? → Los coches van a la calle de al lado. | `dos_cartas` |
+| 17 | C: выбор | ¿Qué le parece injusto? → Que decidan pocos por muchos. | `dos_cartas` |
+| 18 | C: выбор | ¿Qué reconoce al final? → Que andar tuvo algo bueno. | `dos_cartas` |
+| 19 | I: ввод | Кризис начался два года назад. La ___ empezó hace dos años. → crisis | — |
+| 20 | I: ввод | Она изучает экономику. Estudia ___. → Economía | — |
+| 21 | I: ввод | Он очень общительный: знает всех. Es muy ___: conoce a todo… → social | — |
+| 22 | I: ввод | Они протестуют против несправедливости. Protestan contra la… → injusticia | — |
+| 23 | I: ввод | El taxista no está en contra de los niños, ___ de las prisa… → sino | — |
+| 24 | I: ввод | El bar vendió no solo cafés, ___ también tartas. → sino | — |
+| 25 | C~: выбор на слух | на слух «La economía del barrio depende del turi…» → Экономика района зависит от туризма. | — |
+| 26 | C~: выбор на слух | на слух «¡Es una injusticia!» → Это несправедливость! | — |
+| 27 | B: сборка | Protestan contra la injusticia. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M I T(reading+table) C@dos_cartas×5 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M I×2 T(reading+table) C@dos_cartas×5 I×6 C~×2 B`
 
 ## Урок `no_creo/escucha_debate` — «На слух · За и против»
 
@@ -655,13 +669,13 @@
 
 - **Цель:** выбрать между фактом и сомнением.
 - **Длина:** 15 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 9, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Интерактив:** выбор 5, ввод 8, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Es mejor (esperar) ___ un poco. → esperar | — |
-| 2 | I: ввод | Me sorprende que ya (они) ___ terminado. → hayan | — |
-| 3 | B: сборка | Lo único que no me gustó fue el ruido. | — |
+| 1 | C~: выбор на слух | на слух «Da gusto oírte.» → Приятно тебя слышать. | — |
+| 2 | B: сборка | Es normal que te hayas asustado. | — |
+| 3 | I: ввод | Lo ___ es la salud. (главное) → principal | — |
 | 4 | C: выбор | Creo que ___ razón. (она) → tiene | — |
 | 5 | C: выбор | No creo que ___ razón. (она) → tenga | — |
 | 6 | C: выбор | Quizás ___ mañana. (они) → vengan | — |

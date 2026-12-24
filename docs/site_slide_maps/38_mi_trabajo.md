@@ -9,8 +9,8 @@
 ## Урок `mi_trabajo/entrevista` — «¿Desde cuándo trabaja como cocinero?»
 
 - **Цель:** понять на слух собеседование.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la entrevista, el currículum, la experiencia, el turno, durante, los estudios.
-- **Интерактив:** выбор 8, ввод 3, сборка 2, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** la entrevista, el currículum, la experiencia, el turno, durante, los estudios.
+- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,27 +26,29 @@
 | 10 | W | новое слово: durante — в течение | — |
 | 11 | W | новое слово: los estudios — учёба, образование | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el turno — смена…) | — |
-| 13 | I: ввод | Вспомните по карточке: опыт (с артиклем) → la experiencia | — |
-| 14 | I: ввод | Trabajo en ___ de noche.Я работаю в ночную смену. → el turno | — |
-| 15 | C: выбор | ¿Cuándo empezó Li a trabajar en una cocina? → En dos mil doce. | `cocinero` |
-| 16 | C: выбор | ¿Por qué dejó de trabajar en el restaurante? → Porque el restaurante cerró. | `cocinero` |
-| 17 | C: выбор | ¿Qué estudios hace Li ahora? → Estudia español por las tardes. | `cocinero` |
-| 18 | C: выбор | ¿Para qué turno necesitan un cocinero? → Para el turno de noche. | `cocinero` |
-| 19 | T: text + examples | Ли рассказывает об опыте: empecé a trabajar — «начал работать», dejó de trabajar — «перес… | — |
-| 20 | M: пары | Соедините пары: 5 пар (la entrevista — собеседование…) | — |
-| 21 | I~: диктант | на слух «Trabajé en un hotel desde 2018 hasta 20…» → Trabajé en un hotel desde 2018 hasta 20… | — |
-| 22 | C: выбор | Скажите, что да: два года работали официантом. → Sí, trabajé dos años como camarero. | — |
-| 23 | C~: выбор на слух | на слух «Durante tres años trabajé en el turno d…» → Три года я работал в ночную смену. | — |
-| 24 | B: сборка | Ahora sigo buscando trabajo. | — |
-| 25 | B: сборка | Tengo experiencia en hoteles y restaurantes. | — |
+| 13 | I: ввод | опыт → la experiencia | — |
+| 14 | I: ввод | собеседование; интервью → la entrevista | — |
+| 15 | I: ввод | Trabajo en ___ de noche.Я работаю в ночную смену. → el turno | — |
+| 16 | I: ввод | резюме → el currículum | — |
+| 17 | C: выбор | ¿Cuándo empezó Li a trabajar en una cocina? → En dos mil doce. | `cocinero` |
+| 18 | C: выбор | ¿Por qué dejó de trabajar en el restaurante? → Porque el restaurante cerró. | `cocinero` |
+| 19 | C: выбор | ¿Qué estudios hace Li ahora? → Estudia español por las tardes. | `cocinero` |
+| 20 | C: выбор | ¿Para qué turno necesitan un cocinero? → Para el turno de noche. | `cocinero` |
+| 21 | T: text + examples | Ли рассказывает об опыте: empecé a trabajar — «начал работать», dejó de trabajar — «перес… | — |
+| 22 | M: пары | Соедините пары: 5 пар (la entrevista — собеседование…) | — |
+| 23 | I~: диктант | на слух «Trabajé en un hotel desde 2018 hasta 20…» → Trabajé en un hotel desde 2018 hasta 20… | — |
+| 24 | C: выбор | Скажите, что да: два года работали официантом. → Sí, trabajé dos años como camarero. | — |
+| 25 | C~: выбор на слух | на слух «Durante tres años trabajé en el turno d…» → Три года я работал в ночную смену. | — |
+| 26 | B: сборка | Ahora sigo buscando trabajo. | — |
+| 27 | B: сборка | Tengo experiencia en hoteles y restaurantes. | — |
 
-Сигнатура: `T(text+dialogue) C@cocinero×2 W×3 M×2 W×3 M I×2 C@cocinero×4 T(text+examples) M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@cocinero×2 W×3 M×2 W×3 M I×4 C@cocinero×4 T(text+examples) M I~ C C~ B×2`
 
 ## Урок `mi_trabajo/perifrasis` — «Empezar a, dejar de, volver a, seguir»
 
 - **Цель:** сказать, когда вы начали, перестали, снова начали и что продолжаете.
-- **Длина:** 19 шагов, около 10 минут. **Новая лексика:** empezar a, dejar de, volver a.
-- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** empezar a, dejar de, volver a.
+- **Интерактив:** выбор 6, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -57,20 +59,22 @@
 | 5 | M: пары | Соедините пары: 3 пар (empezar a — начать…) | — |
 | 6 | T: text + table + note | Seguir вы знаете по дороге (sigue todo recto). С герундием он значит «продолжать, всё ещё… | — |
 | 7 | C: выбор | Empecé ___ estudiar español en 2023. → a | — |
-| 8 | I: ввод | Вспомните по карточке: начать (что-то делать) → empezar a | — |
-| 9 | C: выбор | Mi padre dejó ___ fumar el año pasado. → de | — |
-| 10 | C: выбор | Sigo ___ en el mismo barrio. → viviendo | — |
-| 11 | C~: выбор на слух | на слух «Dejé de trabajar en la fábrica y volví …» → Я ушёл с фабрики и снова начал учиться. | — |
-| 12 | I: ввод | Я начал работать в двадцать лет. → Empecé a trabajar a los veinte años | — |
-| 13 | I: ввод | Я бросил курить. → Dejé de fumar | — |
-| 14 | I: ввод | Я всё ещё учу испанский. → Sigo estudiando español | — |
-| 15 | I: ввод | Вчера снова пошёл дождь. → Ayer volvió a llover | — |
-| 16 | B: сборка | A los treinta años volví a estudiar. | — |
-| 17 | O: письмо по признакам | Расскажите о себе: когда вы начали учить испанский, что пер…; образец: Empecé a estudiar español hace dos años… | — |
-| 18 | Q: тест | ¿Cuándo empezaste ___ trabajar aquí? → a | — |
-| 19 | Q: тест | Mi hermano sigue ___ en el mismo banco. → trabajando | — |
+| 8 | I: ввод | начать (что-то делать) → empezar a | — |
+| 9 | I: ввод | перестать → dejar de | — |
+| 10 | I: ввод | снова (сделать) → volver a | — |
+| 11 | C: выбор | Mi padre dejó ___ fumar el año pasado. → de | — |
+| 12 | C: выбор | Sigo ___ en el mismo barrio. → viviendo | — |
+| 13 | C~: выбор на слух | на слух «Dejé de trabajar en la fábrica y volví …» → Я ушёл с фабрики и снова начал учиться. | — |
+| 14 | I: ввод | Я начал работать в двадцать лет. → Empecé a trabajar a los veinte años | — |
+| 15 | I: ввод | Я бросил курить. → Dejé de fumar | — |
+| 16 | I: ввод | Я всё ещё учу испанский. → Sigo estudiando español | — |
+| 17 | I: ввод | Вчера снова пошёл дождь. → Ayer volvió a llover | — |
+| 18 | B: сборка | A los treinta años volví a estudiar. | — |
+| 19 | O: письмо по признакам | Расскажите о себе: когда вы начали учить испанский, что пер…; образец: Empecé a estudiar español hace dos años… | — |
+| 20 | Q: тест | ¿Cuándo empezaste ___ trabajar aquí? → a | — |
+| 21 | Q: тест | Mi hermano sigue ___ en el mismo banco. → trabajando | — |
 
-Сигнатура: `W×3 M×2 T(text+table+note) C I C×2 C~ I×4 B O Q×2`
+Сигнатура: `W×3 M×2 T(text+table+note) C I×3 C×2 C~ I×4 B O Q×2`
 
 ## Урок `mi_trabajo/uso_quedamos_vocab_telefono_red` — «Разговор по телефону»
 
@@ -94,8 +98,8 @@
 ## Урок `mi_trabajo/plazos` — «Desde… hasta, de… a, durante»
 
 - **Цель:** назвать сроки работы и учёбы.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la empresa, el contrato, el sueldo, responsable.
-- **Интерактив:** выбор 9, ввод 5, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la empresa, el contrato, el sueldo, responsable.
+- **Интерактив:** выбор 9, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -105,31 +109,33 @@
 | 4 | W | новое слово: el sueldo — зарплата | — |
 | 5 | W | новое слово: responsable — ответственный | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (el sueldo — зарплата…) | — |
-| 7 | I: ввод | Вспомните по карточке: договор, контракт (с артиклем) → el contrato | — |
-| 8 | T: table + note | Сроки | — |
-| 9 | C: выбор | Trabajé en esa empresa ___ 2015 hasta 2019. → desde | — |
-| 10 | C: выбор | La tienda abre ___ nueve a nueve. → de | — |
-| 11 | I: ввод | ___ es bueno.Зарплата хорошая. → el sueldo | — |
-| 12 | C: выбор | ___ tres años viví en Londres. → Durante | — |
-| 13 | C: выбор | Tengo un ___ de un año con la empresa. → contrato | — |
-| 14 | C: выбор | Ana siempre llega a la hora y hace bien su trabajo: es muy … → responsable | — |
-| 15 | C: выбор | Vivo en Madrid ___ 2021. → desde | — |
-| 16 | I: ввод | Desde 2015 hasta 2019 (yo, trabajar) ___ en un banco. → trabajé | — |
-| 17 | I: ввод | Desde 2022 (yo, trabajar) ___ en esta empresa. → trabajo | — |
-| 18 | C~: выбор на слух | на слух «Trabajo de lunes a viernes, de ocho a t…» → Я работаю с понедельника по пятницу, с … | — |
-| 19 | B: сборка | Trabajo en esta empresa desde hace tres años. | — |
-| 20 | I: ввод | Два года я жил в Севилье. → Durante dos años viví en Sevilla | — |
-| 21 | O: письмо по признакам | Расскажите о своём опыте работы или учёбы: где и с какого п…; образец: Desde 2015 hasta 2020 trabajé en un ban… | — |
-| 22 | Q: тест | El museo abre ___ martes a domingo. → de | — |
-| 23 | Q: тест | Что значит «el sueldo»? → зарплата | — |
+| 7 | I: ввод | договор, контракт → el contrato | — |
+| 8 | I: ввод | компания, фирма → la empresa | — |
+| 9 | T: table + note | Сроки | — |
+| 10 | C: выбор | Trabajé en esa empresa ___ 2015 hasta 2019. → desde | — |
+| 11 | C: выбор | La tienda abre ___ nueve a nueve. → de | — |
+| 12 | I: ввод | ___ es bueno.Зарплата хорошая. → el sueldo | — |
+| 13 | I: ввод | ответственный → responsable | — |
+| 14 | C: выбор | ___ tres años viví en Londres. → Durante | — |
+| 15 | C: выбор | Tengo un ___ de un año con la empresa. → contrato | — |
+| 16 | C: выбор | Ana siempre llega a la hora y hace bien su trabajo: es muy … → responsable | — |
+| 17 | C: выбор | Vivo en Madrid ___ 2021. → desde | — |
+| 18 | I: ввод | Desde 2015 hasta 2019 (yo, trabajar) ___ en un banco. → trabajé | — |
+| 19 | I: ввод | Desde 2022 (yo, trabajar) ___ en esta empresa. → trabajo | — |
+| 20 | C~: выбор на слух | на слух «Trabajo de lunes a viernes, de ocho a t…» → Я работаю с понедельника по пятницу, с … | — |
+| 21 | B: сборка | Trabajo en esta empresa desde hace tres años. | — |
+| 22 | I: ввод | Два года я жил в Севилье. → Durante dos años viví en Sevilla | — |
+| 23 | O: письмо по признакам | Расскажите о своём опыте работы или учёбы: где и с какого п…; образец: Desde 2015 hasta 2020 trabajé en un ban… | — |
+| 24 | Q: тест | El museo abre ___ martes a domingo. → de | — |
+| 25 | Q: тест | Что значит «el sueldo»? → зарплата | — |
 
-Сигнатура: `W×2 M W×2 M I T(table+note) C×2 I C×4 I×2 C~ B I O Q×2`
+Сигнатура: `W×2 M W×2 M I×2 T(table+note) C×2 I×2 C×4 I×2 C~ B I O Q×2`
 
 ## Урок `mi_trabajo/estudios` — «¿Qué estudiaste?»
 
 - **Цель:** рассказать о своей учёбе.
-- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** la carrera, el título, aprobar, suspender, el instituto, el curso.
-- **Интерактив:** выбор 5, ввод 4, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 12 минут. **Новая лексика:** la carrera, el título, aprobar, suspender, el instituto, el curso.
+- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -143,19 +149,21 @@
 | 8 | W | новое слово: el curso — курс; учебный год | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (suspender — провалить (экзамен)…) | — |
 | 10 | I: ввод | Terminé ___ en 2015.Я окончил университет в 2015 году. → la carrera | — |
-| 11 | I~: диктант | на слух «el instituto» → el instituto | — |
-| 12 | T: text + dialogue | Том и Ирина в кафе после занятий. | — |
-| 13 | C: выбор | ¿Qué estudió Irina? → Historia. | `carrera` |
-| 14 | C: выбор | ¿Qué le pasó en el primer curso? → Suspendió un examen. | `carrera` |
-| 15 | C: выбор | ¿Tiene Tom el título? → No, todavía no. | `carrera` |
-| 16 | C: выбор | ¿Dónde le gustaría trabajar a Tom? → En una empresa española. | `carrera` |
-| 17 | I: ввод | Я сдал все экзамены. → Aprobé todos los exámenes | — |
-| 18 | I: ввод | Я окончил университет в 2015 году. → Terminé la carrera en 2015 | — |
-| 19 | C~: выбор на слух | на слух «En el instituto suspendí matemáticas do…» → В старших классах я дважды завалил мате… | — |
-| 20 | B: сборка | Estoy en el último curso de la carrera. | — |
-| 21 | O: письмо по признакам | Расскажите о своей учёбе: где и что вы изучали, когда оконч…; образец: Estudié Matemáticas en la universidad d… | — |
+| 11 | I: ввод | диплом → el título | — |
+| 12 | I~: диктант | на слух «el instituto» → el instituto | — |
+| 13 | I: ввод | сдать (экзамен) → aprobar | — |
+| 14 | T: text + dialogue | Том и Ирина в кафе после занятий. | — |
+| 15 | C: выбор | ¿Qué estudió Irina? → Historia. | `carrera` |
+| 16 | C: выбор | ¿Qué le pasó en el primer curso? → Suspendió un examen. | `carrera` |
+| 17 | C: выбор | ¿Tiene Tom el título? → No, todavía no. | `carrera` |
+| 18 | C: выбор | ¿Dónde le gustaría trabajar a Tom? → En una empresa española. | `carrera` |
+| 19 | I: ввод | Я сдал все экзамены. → Aprobé todos los exámenes | — |
+| 20 | I: ввод | Я окончил университет в 2015 году. → Terminé la carrera en 2015 | — |
+| 21 | C~: выбор на слух | на слух «En el instituto suspendí matemáticas do…» → В старших классах я дважды завалил мате… | — |
+| 22 | B: сборка | Estoy en el último curso de la carrera. | — |
+| 23 | O: письмо по признакам | Расскажите о своей учёбе: где и что вы изучали, когда оконч…; образец: Estudié Matemáticas en la universidad d… | — |
 
-Сигнатура: `W×3 M×2 W×3 M I I~ T(text+dialogue) C@carrera×4 I×2 C~ B O`
+Сигнатура: `W×3 M×2 W×3 M I×2 I~ I T(text+dialogue) C@carrera×4 I×2 C~ B O`
 
 ## Урок `mi_trabajo/repaso_me_encuentro_mal_2` — «Вспоминаем · боль · здоровье»
 
@@ -195,8 +203,8 @@
 ## Урок `mi_trabajo/lectura` — «Carta de Olga»
 
 - **Цель:** понять письмо о себе для работодателя и написать своё.
-- **Длина:** 14 шагов, около 11 минут. **Новая лексика:** la carta de presentación, el hospital infantil.
-- **Интерактив:** выбор 5, ввод 2, сборка 1, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 15 шагов, около 12 минут. **Новая лексика:** la carta de presentación, el hospital infantil.
+- **Интерактив:** выбор 5, ввод 3, сборка 1, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -204,29 +212,30 @@
 | 2 | W | новое слово: el hospital infantil — детская больница | — |
 | 3 | M: пары | Найдите пары по памяти: 2 пар (la carta de presentación — сопроводительное письмо…) | — |
 | 4 | B: сборка | el hospital infantil | — |
-| 5 | T: text + reading | Ольга хочет перейти в детскую больницу и пишет сопроводительное письмо. | — |
-| 6 | C: выбор | ¿Cuántos años trabajó Olga en Odesa? → Cinco años. | `carta_olga` |
-| 7 | C: выбор | ¿Qué hizo primero en España? → Un curso de español. | `carta_olga` |
-| 8 | C: выбор | ¿Desde cuándo trabaja en Valencia? → Desde dos mil veinte. | `carta_olga` |
-| 9 | C: выбор | ¿Por qué quiere trabajar en el hospital infantil? → Porque le gusta trabajar con niños. | `carta_olga` |
-| 10 | S: группы | Тогда или сейчас?: тогда / сейчас | `carta_olga` |
-| 11 | I: ввод | ¿En qué turno trabaja Olga ahora? → En el turno de mañana | `carta_olga` |
-| 12 | I: ввод | Как в письме сказано «Я всё ещё учу испанский»? → Sigo estudiando español | `carta_olga` |
-| 13 | C~: выбор на слух | на слух «En dos mil diecinueve dejé de trabajar …» → В 2019 году я ушла с той работы и приех… | — |
-| 14 | O: письмо по признакам | Напишите короткое сопроводительное письмо, 50–90 слов: кто …; образец: Me llamo Pablo y soy cocinero. Estudié … | — |
+| 5 | I: ввод | сопроводительное письмо → la carta de presentación | — |
+| 6 | T: text + reading | Ольга хочет перейти в детскую больницу и пишет сопроводительное письмо. | — |
+| 7 | C: выбор | ¿Cuántos años trabajó Olga en Odesa? → Cinco años. | `carta_olga` |
+| 8 | C: выбор | ¿Qué hizo primero en España? → Un curso de español. | `carta_olga` |
+| 9 | C: выбор | ¿Desde cuándo trabaja en Valencia? → Desde dos mil veinte. | `carta_olga` |
+| 10 | C: выбор | ¿Por qué quiere trabajar en el hospital infantil? → Porque le gusta trabajar con niños. | `carta_olga` |
+| 11 | S: группы | Тогда или сейчас?: тогда / сейчас | `carta_olga` |
+| 12 | I: ввод | ¿En qué turno trabaja Olga ahora? → En el turno de mañana | `carta_olga` |
+| 13 | I: ввод | Как в письме сказано «Я всё ещё учу испанский»? → Sigo estudiando español | `carta_olga` |
+| 14 | C~: выбор на слух | на слух «En dos mil diecinueve dejé de trabajar …» → В 2019 году я ушла с той работы и приех… | — |
+| 15 | O: письмо по признакам | Напишите короткое сопроводительное письмо, 50–90 слов: кто …; образец: Me llamo Pablo y soy cocinero. Estudié … | — |
 
-Сигнатура: `W×2 M B T(text+reading) C@carta_olga×4 S I@carta_olga×2 C~ O`
+Сигнатура: `W×2 M B I T(text+reading) C@carta_olga×4 S I@carta_olga×2 C~ O`
 
 ## Урок `mi_trabajo/mision` — «Собеседование»
 
 - **Цель:** понять объявление о работе и пройти собеседование.
 - **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 4, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 5, ввод 3, письмо 3; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Este perfume es (bueno, -ísimo) ___. → buenísimo | — |
-| 2 | I: ввод | — ¿Qué pantalones te pruebas? — Чёрные. → Los negros | — |
+| 1 | I: ввод | Las tapas de este bar están (rico) ___. → riquísimas | — |
+| 2 | C: выбор | ¿___ prefieres, este o ese? → Cuál | — |
 | 3 | T: dialogue | Сообщение из школы | — |
 | 4 | C: выбор | ¿Para qué llaman? → Para hacerle una entrevista. | `oferta_trabajo` |
 | 5 | C: выбор | ¿Cuándo es la entrevista? → El jueves a las once. | `oferta_trabajo` |
@@ -280,8 +289,8 @@
 ## Урок `mi_trabajo/vocab_trabajo_oficina` — «Профессии, бизнес и офис»
 
 - **Цель:** выучить 8 слов про сотрудников, бизнес, аренду и аргументы в работе.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el empleado / la empleada, el arquitecto / la arquitecta, los negocios, el alquiler, la actividad, la posición, la manera, la razón.
-- **Интерактив:** выбор 4, ввод 6, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** el empleado / la empleada, el arquitecto / la arquitecta, los negocios, el alquiler, la actividad, la posición, la manera, la razón.
+- **Интерактив:** выбор 4, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -297,21 +306,22 @@
 | 10 | W | новое слово: la actividad — деятельность, занятие | — |
 | 11 | W | новое слово: la posición — положение, позиция | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (la actividad — деятельность, занятие…) | — |
-| 13 | I: ввод | Вспомните по карточке: бизнес, дела (с артиклем) → los negocios | — |
+| 13 | I: ввод | бизнес, дела → los negocios | — |
 | 14 | W | новое слово: la manera — способ, манера | — |
 | 15 | W | новое слово: la razón — причина, правота | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (la manera — способ, манера…) | — |
-| 17 | I: ввод | Вспомните по карточке: положение, позиция (с артиклем) → la posición | — |
-| 18 | M: пары | Соедините пары: 6 пар (el empleado — сотрудник, служащий…) | — |
-| 19 | C~: выбор на слух | на слух «Busco una manera más rápida de llegar a…» → Я ищу более быстрый способ добраться до… | — |
-| 20 | C~: выбор на слух | на слух «Dime la razón por la que dejaste de tra…» → Скажи мне причину, по которой ты перест… | — |
-| 21 | I~: диктант | на слух «la manera» → la manera | — |
-| 22 | C: выбор | Pago el ___ del piso el primer día de cada mes. → alquiler | — |
-| 23 | I: ввод | способ, манера → la manera | — |
-| 24 | I: ввод | причина, правота → la razón | — |
-| 25 | I: ввод | аренда, квартплата → el alquiler | — |
+| 17 | I: ввод | положение, позиция → la posición | — |
+| 18 | I: ввод | деятельность, занятие → la actividad | — |
+| 19 | M: пары | Соедините пары: 6 пар (el empleado — сотрудник, служащий…) | — |
+| 20 | C~: выбор на слух | на слух «Busco una manera más rápida de llegar a…» → Я ищу более быстрый способ добраться до… | — |
+| 21 | C~: выбор на слух | на слух «Dime la razón por la que dejaste de tra…» → Скажи мне причину, по которой ты перест… | — |
+| 22 | I~: диктант | на слух «la manera» → la manera | — |
+| 23 | C: выбор | Pago el ___ del piso el primer día de cada mes. → alquiler | — |
+| 24 | I: ввод | способ, манера → la manera | — |
+| 25 | I: ввод | причина, правота → la razón | — |
+| 26 | I: ввод | аренда, квартплата → el alquiler | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M V M W×2 M I W×2 M I×2 M C~×2 I~ C I×3`
 
 ## Урок `mi_trabajo/escucha_vocab_trabajo_oficina` — «На слух · В новой фирме»
 
@@ -370,8 +380,8 @@
 ## Урок `mi_trabajo/vocab_verbos_trabajo` — «Глаголы работы, усталости и подготовки»
 
 - **Цель:** выучить 8 глаголов и выражений для обсуждения работы и учёбы.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** tener razón, depender, importar, incluir, prepararse, cansar, cansarse de, aburrir.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** tener razón, depender, importar, incluir, prepararse, cansar, cansarse de, aburrir.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -382,32 +392,34 @@
 | 5 | W | новое слово: importar — быть важным | — |
 | 6 | W | новое слово: incluir — включать, входить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (importar — быть важным…) | — |
-| 8 | I: ввод | Вспомните по карточке: зависеть (от) → depender | — |
+| 8 | I: ввод | зависеть (от) → depender | — |
 | 9 | M: пары | Проверьте первую группу слов: 4 пар (tener razón — быть правым…) | — |
 | 10 | W | новое слово: prepararse — готовиться | — |
 | 11 | W | новое слово: cansar — утомлять | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (prepararse — готовиться…) | — |
-| 13 | I: ввод | Вспомните по карточке: быть важным → importar | — |
-| 14 | W | новое слово: cansarse de — уставать от | — |
-| 15 | W | новое слово: aburrir — наскучивать, утомлять | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (cansarse de — уставать от…) | — |
-| 17 | I~: диктант | на слух «cansar» → cansar | — |
-| 18 | M: пары | Соедините пары: 6 пар (tener razón — быть правым…) | — |
-| 19 | C~: выбор на слух | на слух «Me cansé de aquel trabajo porque me abu…» → Я устал от той работы, потому что она м… | — |
-| 20 | C~: выбор на слух | на слух «El precio del curso incluye todos los l…» → Цена курса включает все учебники. | — |
-| 21 | I: ввод | Вспомните по карточке: уставать от → cansarse de | — |
-| 22 | C: выбор | Sí, ___: es mejor estudiar todos los días un poco. → tienes razón | — |
-| 23 | I: ввод | уставать от (инфинитив) → cansarse de | — |
-| 24 | I: ввод | наскучивать (инфинитив) → aburrir | — |
-| 25 | I: ввод | Ты прав. → Tienes razón | — |
+| 13 | I: ввод | быть важным → importar | — |
+| 14 | I: ввод | включать, входить → incluir | — |
+| 15 | W | новое слово: cansarse de — уставать от | — |
+| 16 | W | новое слово: aburrir — наскучивать, утомлять | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (cansarse de — уставать от…) | — |
+| 18 | I~: диктант | на слух «cansar» → cansar | — |
+| 19 | I: ввод | готовиться → prepararse | — |
+| 20 | M: пары | Соедините пары: 6 пар (tener razón — быть правым…) | — |
+| 21 | C~: выбор на слух | на слух «Me cansé de aquel trabajo porque me abu…» → Я устал от той работы, потому что она м… | — |
+| 22 | C~: выбор на слух | на слух «El precio del curso incluye todos los l…» → Цена курса включает все учебники. | — |
+| 23 | I: ввод | уставать от → cansarse de | — |
+| 24 | C: выбор | Sí, ___: es mejor estudiar todos los días un poco. → tienes razón | — |
+| 25 | I: ввод | уставать от (инфинитив) → cansarse de | — |
+| 26 | I: ввод | наскучивать (инфинитив) → aburrir | — |
+| 27 | I: ввод | Ты прав. → Tienes razón | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I×2 W×2 M I~ I M C~×2 I C I×3`
 
 ## Урок `mi_trabajo/vocab_medidas_logica` — «Оценка, доли и источники»
 
 - **Цель:** выучить 6 универсальных слов для анализа работы, отзывов и цифр.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** la mitad, entero/a, el objeto, positivo/a, negativo/a, según.
-- **Интерактив:** выбор 6, ввод 4, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la mitad, entero/a, el objeto, positivo/a, negativo/a, según.
+- **Интерактив:** выбор 6, ввод 6, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -422,18 +434,20 @@
 | 9 | W | новое слово: según — согласно, по словам | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (positivo/a — положительный, позитивный…) | — |
 | 11 | I: ввод | Ya hemos terminado ___ del trabajo.Мы уже закончили половин… → la mitad | — |
-| 12 | M: пары | Соедините пары: 6 пар (la mitad — половина…) | — |
-| 13 | C~: выбор на слух | на слух «Según el periódico, hay más ofertas de …» → По данным газеты, в этом году больше ва… | — |
-| 14 | C~: выбор на слух | на слух «Trabajé la semana entera y terminé la m…» → Я работал целую неделю и закончил полов… | — |
-| 15 | C: выбор |  → negativo/a | — |
-| 16 | C: выбор | La entrevista fue muy ___: creo que me van a llamar. → positiva | — |
-| 17 | I: ввод | половина → la mitad | — |
-| 18 | I: ввод | целый день → el día entero | — |
-| 19 | I: ввод | по словам моего начальника (с según) → según mi jefe | — |
-| 20 | C~: выбор на слух | на слух «negativo, negativa» → negativo/a | — |
-| 21 | C~: выбор на слух | на слух «positivo, positiva» → положительный, позитивный | — |
+| 12 | I: ввод | предмет, объект → el objeto | — |
+| 13 | M: пары | Соедините пары: 6 пар (la mitad — половина…) | — |
+| 14 | C~: выбор на слух | на слух «Según el periódico, hay más ofertas de …» → По данным газеты, в этом году больше ва… | — |
+| 15 | C~: выбор на слух | на слух «Trabajé la semana entera y terminé la m…» → Я работал целую неделю и закончил полов… | — |
+| 16 | C: выбор |  → negativo/a | — |
+| 17 | I: ввод | согласно, по словам → según | — |
+| 18 | C: выбор | La entrevista fue muy ___: creo que me van a llamar. → positiva | — |
+| 19 | I: ввод | половина → la mitad | — |
+| 20 | I: ввод | целый день → el día entero | — |
+| 21 | I: ввод | по словам моего начальника (с según) → según mi jefe | — |
+| 22 | C~: выбор на слух | на слух «positivo, positiva» → положительный, позитивный | — |
+| 23 | C~: выбор на слух | на слух «negativo, negativa» → negativo/a | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I M C~×2 V C I×3 V~×2`
+Сигнатура: `T(text) W×3 M×2 W×3 M I×2 M C~×2 V I C I×3 V~×2`
 
 ## Урок `mi_trabajo/escucha_vocab_verbos_trabajo` — «На слух · Обсуждаем условия»
 

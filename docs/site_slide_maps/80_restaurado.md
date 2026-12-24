@@ -9,8 +9,8 @@
 ## Урок `restaurado/muro` — «¿Su izquierda o la mía?»
 
 - **Цель:** понять, что нашли в стене, которую не надо было трогать.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** estar hecho polvo, para colmo, dar con, arrancar, el carrete.
-- **Интерактив:** выбор 9, ввод 3, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** estar hecho polvo, para colmo, dar con, arrancar, el carrete.
+- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,21 +26,23 @@
 | 10 | W | новое слово: el carrete — фотоплёнка | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (arrancar — вырывать, отрывать…) | — |
 | 12 | I: ввод | ¿Cómo se dice «наконец-то найти»? → dar con | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (estar hecho polvo — быть без сил, смертельно……) | — |
-| 14 | C: выбор | Perdió el tren, el paraguas y, ___, la discusión. — Она опо… → para colmo | — |
-| 15 | C: выбор | Tardó tres años en ___ el piso perfecto y tres días en odia… → dar con | — |
-| 16 | I: ввод | Quedan dos fotos en ___.На плёнке осталось два кадра. → el carrete | — |
-| 17 | C: выбор | En aquel ___ había treinta y seis fotos y veinte dedos. — Н… → carrete | — |
-| 18 | I: ввод | Он сорвал табличку «Не трогать», чтобы получше её рассмотре… → Arrancó | — |
-| 19 | B: сборка | Estoy hecha polvo. | — |
-| 20 | B: сборка | Perdió el tren, el paraguas y, para colmo, la discusión. | — |
-| 21 | C~: выбор на слух | на слух «Tardó tres años en dar con el piso perf…» → Идеальную квартиру он искал три года, а… | — |
-| 22 | C~: выбор на слух | на слух «En aquel carrete había treinta y seis f…» → На той плёнке было тридцать шесть снимк… | — |
-| 23 | T: note + more | Mateo ya lo ha contado en la web: «Una pared pintada ha sido encontrada en el hotel». No … | — |
-| 24 | C: выбор | «Han sido encontradas unas cartas». → Alguien ha encontrado unas cartas. | — |
-| 25 | F: мастер фраз | No la suya. | — |
+| 13 | I: ввод | ¿Cómo se dice «быть без сил, смертельно устать»? → estar hecho polvo | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (estar hecho polvo — быть без сил, смертельно……) | — |
+| 15 | C: выбор | Perdió el tren, el paraguas y, ___, la discusión. — Она опо… → para colmo | — |
+| 16 | C: выбор | Tardó tres años en ___ el piso perfecto y tres días en odia… → dar con | — |
+| 17 | I: ввод | Quedan dos fotos en ___.На плёнке осталось два кадра. → el carrete | — |
+| 18 | I: ввод | ¿Cómo se dice «вырывать, отрывать»? → arrancar | — |
+| 19 | C: выбор | En aquel ___ había treinta y seis fotos y veinte dedos. — Н… → carrete | — |
+| 20 | I: ввод | Он сорвал табличку «Не трогать», чтобы получше её рассмотре… → Arrancó | — |
+| 21 | B: сборка | Estoy hecha polvo. | — |
+| 22 | B: сборка | Perdió el tren, el paraguas y, para colmo, la discusión. | — |
+| 23 | C~: выбор на слух | на слух «Tardó tres años en dar con el piso perf…» → Идеальную квартиру он искал три года, а… | — |
+| 24 | C~: выбор на слух | на слух «En aquel carrete había treinta y seis f…» → На той плёнке было тридцать шесть снимк… | — |
+| 25 | T: note + more | Mateo ya lo ha contado en la web: «Una pared pintada ha sido encontrada en el hotel». No … | — |
+| 26 | C: выбор | «Han sido encontradas unas cartas». → Alguien ha encontrado unas cartas. | — |
+| 27 | F: мастер фраз | No la suya. | — |
 
-Сигнатура: `T(text+table+dialogue) C@muro_80×3 W×3 M W×2 M I M C×2 I C I B×2 C~×2 T(note+more) C F`
+Сигнатура: `T(text+table+dialogue) C@muro_80×3 W×3 M W×2 M I×2 M C×2 I×2 C I B×2 C~×2 T(note+more) C F`
 
 ## Урок `restaurado/ha_sido` — ««Ha sido abierta por error»»
 
@@ -78,8 +80,8 @@
 ## Урок `restaurado/vocab_obra` — «¿Tienen licencia de obras?»
 
 - **Цель:** показать ремонт проверяющему и назвать всё, что под ногами и над головой.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el andamio, la licencia de obras, la brocha, el trapo, el azulejo, la moqueta, el roble, el mármol.
-- **Интерактив:** выбор 14, ввод 10, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** el andamio, la licencia de obras, la brocha, el trapo, el azulejo, la moqueta, el roble, el mármol.
+- **Интерактив:** выбор 14, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -94,40 +96,42 @@
 | 9 | W | новое слово: el trapo — тряпка | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la brocha — малярная кисть…) | — |
 | 11 | I~: диктант | на слух «el andamio» → el andamio | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el andamio — строительные леса…) | — |
-| 13 | I: ввод | С лесов каменщик здоровался с соседкой; теперь их дома четв… → andamio | — |
-| 14 | C: выбор | Cuando llegó la ___, la casa ya tenía nietos. — Когда пришл… → licencia de obras | — |
-| 15 | C: выбор | Con una ___ gorda y mucha seguridad pintó también al gato. … → brocha | — |
-| 16 | C: выбор | Reconoció el ___ del garaje: era su camisa de novio. — Он у… → trapo | — |
-| 17 | W | новое слово: el azulejo — кафельная плитка | — |
-| 18 | W | новое слово: la moqueta — ковролин | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el azulejo — кафельная плитка…) | — |
-| 20 | I: ввод | ¿Cómo se dice «тряпка»? (con el o la) → el trapo | — |
-| 21 | W | новое слово: el roble — дуб | — |
-| 22 | W | новое слово: el mármol — мрамор | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el roble — дуб…) | — |
-| 24 | I: ввод | ¿Cómo se dice «кафельная плитка»? (con el o la) → el azulejo | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el azulejo — кафельная плитка…) | — |
-| 26 | C: выбор | Contó los ___ del baño: ciento doce. Su suegra seguía en el… → azulejos | — |
-| 27 | C: выбор | Debajo de la ___ aparecieron tres monedas y una carta de am… → moqueta | — |
-| 28 | I~: диктант | на слух «el mármol» → el mármol | — |
-| 29 | C: выбор | Compró una mesa de ___ para toda la vida; el matrimonio era… → roble | — |
-| 30 | I: ввод | Сердце у неё было мраморное: холодное, дорогое и трудно чис… → mármol | — |
-| 31 | C: выбор | Hay que pintar un techo muy alto. → Un andamio y una brocha. | — |
-| 32 | C: выбор | Quieres tirar una pared sin que te pongan una multa. → La licencia de obras. | — |
-| 33 | C: выбор | Se ha caído el café en la mesa. → Un trapo. | — |
-| 34 | I: ввод | Cubre todo el suelo, de pared a pared, y esconde de todo: l… → moqueta | — |
-| 35 | I: ввод | Piedra blanca, muy cara, de estatuas y escaleras: el ___. → mármol | — |
-| 36 | C~: выбор на слух | на слух «Con una brocha gorda y mucha seguridad …» → Толстой кистью и с большой уверенностью… | — |
-| 37 | C~: выбор на слух | на слух «Contó los azulejos del baño: ciento doc…» → Он пересчитал плитки в ванной: сто двен… | — |
-| 38 | I~: диктант | на слух «Debajo de la moqueta aparecieron tres m…» → moqueta | — |
-| 39 | I~: диктант | на слух «Tenía el corazón de mármol: frío, caro …» → mármol | — |
-| 40 | B: сборка | Han puesto un andamio. | — |
-| 41 | B: сборка | Es una mesa de roble. | — |
-| 42 | O: письмо по признакам | Un amigo ha comprado una casa vieja y tú la has visto. Cuen…; образец: La casa tiene un suelo de roble precios… | — |
-| 43 | F: мастер фраз | Depende. | — |
+| 12 | I: ввод | ¿Cómo se dice «разрешение на строительные работы»? (con el … → la licencia de obras | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el andamio — строительные леса…) | — |
+| 14 | I: ввод | С лесов каменщик здоровался с соседкой; теперь их дома четв… → andamio | — |
+| 15 | C: выбор | Cuando llegó la ___, la casa ya tenía nietos. — Когда пришл… → licencia de obras | — |
+| 16 | C: выбор | Con una ___ gorda y mucha seguridad pintó también al gato. … → brocha | — |
+| 17 | C: выбор | Reconoció el ___ del garaje: era su camisa de novio. — Он у… → trapo | — |
+| 18 | W | новое слово: el azulejo — кафельная плитка | — |
+| 19 | W | новое слово: la moqueta — ковролин | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el azulejo — кафельная плитка…) | — |
+| 21 | I: ввод | ¿Cómo se dice «тряпка»? (con el o la) → el trapo | — |
+| 22 | I: ввод | ¿Cómo se dice «малярная кисть»? (con el o la) → la brocha | — |
+| 23 | W | новое слово: el roble — дуб | — |
+| 24 | W | новое слово: el mármol — мрамор | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (el roble — дуб…) | — |
+| 26 | I: ввод | ¿Cómo se dice «кафельная плитка»? (con el o la) → el azulejo | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el azulejo — кафельная плитка…) | — |
+| 28 | C: выбор | Contó los ___ del baño: ciento doce. Su suegra seguía en el… → azulejos | — |
+| 29 | C: выбор | Debajo de la ___ aparecieron tres monedas y una carta de am… → moqueta | — |
+| 30 | I~: диктант | на слух «el mármol» → el mármol | — |
+| 31 | C: выбор | Compró una mesa de ___ para toda la vida; el matrimonio era… → roble | — |
+| 32 | I: ввод | Сердце у неё было мраморное: холодное, дорогое и трудно чис… → mármol | — |
+| 33 | C: выбор | Hay que pintar un techo muy alto. → Un andamio y una brocha. | — |
+| 34 | C: выбор | Quieres tirar una pared sin que te pongan una multa. → La licencia de obras. | — |
+| 35 | C: выбор | Se ha caído el café en la mesa. → Un trapo. | — |
+| 36 | I: ввод | Cubre todo el suelo, de pared a pared, y esconde de todo: l… → moqueta | — |
+| 37 | I: ввод | Piedra blanca, muy cara, de estatuas y escaleras: el ___. → mármol | — |
+| 38 | C~: выбор на слух | на слух «Con una brocha gorda y mucha seguridad …» → Толстой кистью и с большой уверенностью… | — |
+| 39 | C~: выбор на слух | на слух «Contó los azulejos del baño: ciento doc…» → Он пересчитал плитки в ванной: сто двен… | — |
+| 40 | I~: диктант | на слух «Debajo de la moqueta aparecieron tres m…» → moqueta | — |
+| 41 | I~: диктант | на слух «Tenía el corazón de mármol: frío, caro …» → mármol | — |
+| 42 | B: сборка | Han puesto un andamio. | — |
+| 43 | B: сборка | Es una mesa de roble. | — |
+| 44 | O: письмо по признакам | Un amigo ha comprado una casa vieja y tú la has visto. Cuen…; образец: La casa tiene un suelo de roble precios… | — |
+| 45 | F: мастер фраз | Depende. | — |
 
-Сигнатура: `T(text+table+dialogue) C@obra_80×3 W×2 M W×2 M I~ M I C×3 W×2 M I W×2 M I M C×2 I~ C I C×3 I×2 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@obra_80×3 W×2 M W×2 M I~ I M I C×3 W×2 M I×2 W×2 M I M C×2 I~ C I C×3 I×2 C~×2 I~×2 B×2 O F`
 
 ## Урок `restaurado/escucha_uno` — «На слух · Стена и тряпка»
 
@@ -211,8 +215,8 @@
 ## Урок `restaurado/informe` — «Notas a lápiz»
 
 - **Цель:** понять отчёт о работах и то, что приписал мастер.
-- **Длина:** 32 шага, около 18 минут. **Новая лексика:** efectuar, mediante, constar de, revestir, por encargo de, hallar.
-- **Интерактив:** выбор 11, ввод 6, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 34 шага, около 18 минут. **Новая лексика:** efectuar, mediante, constar de, revestir, por encargo de, hallar.
+- **Интерактив:** выбор 11, ввод 8, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -235,27 +239,29 @@
 | 17 | W | новое слово: hallar — находить, обнаруживать | — |
 | 18 | M: пары | Relaciona de memoria: 3 пар (revestir — облицовывать, покрывать…) | — |
 | 19 | I: ввод | ¿Cómo se dice «состоять из»? → constar de | — |
-| 20 | M: пары | Relaciona las parejas: 3 пар (revestir — облицовывать, покрывать…) | — |
-| 21 | C: выбор | Vino a pedir perdón ___ su madre, y se le notaba. — Он приш… → por encargo de | — |
-| 22 | C: выбор | No ___ la felicidad en la India, pero sí a su exmarido. — С… → halló | — |
-| 23 | I: ввод | ¿Cómo se dice «облицовывать, покрывать»? → revestir | — |
-| 24 | I: ввод | Он облицевал ванную зеркалами и с тех пор моется в темноте.… → Revistió | — |
-| 25 | C~: выбор на слух | на слух «Consiguió el puesto mediante un examen,…» → Место он получил посредством экзамена, … | — |
-| 26 | C~: выбор на слух | на слух «No halló la felicidad en la India, pero…» → Счастья в Индии она не нашла, зато нашл… | — |
-| 27 | B: сборка | El examen consta de tres partes. | — |
-| 28 | B: сборка | Escribo por encargo de mi jefa. | — |
-| 29 | I: ввод | Los ladrillos fueron (poner) ___ en 1971. → puestos | — |
-| 30 | I: ввод | Una de las cartas ha sido (hallar) ___ sin sobre. → hallada | — |
-| 31 | O: письмо по признакам | Escribe un informe muy corto de algo que ha pasado en tu ca…; образец: Informe: esta mañana ha sido efectuada … | — |
-| 32 | F: мастер фраз | Por eso lo llamaban. | — |
+| 20 | I: ввод | ¿Cómo se dice «посредством, с помощью»? → mediante | — |
+| 21 | M: пары | Relaciona las parejas: 3 пар (revestir — облицовывать, покрывать…) | — |
+| 22 | C: выбор | Vino a pedir perdón ___ su madre, y se le notaba. — Он приш… → por encargo de | — |
+| 23 | C: выбор | No ___ la felicidad en la India, pero sí a su exmarido. — С… → halló | — |
+| 24 | I: ввод | ¿Cómo se dice «облицовывать, покрывать»? → revestir | — |
+| 25 | I: ввод | ¿Cómo se dice «находить, обнаруживать»? → hallar | — |
+| 26 | I: ввод | Он облицевал ванную зеркалами и с тех пор моется в темноте.… → Revistió | — |
+| 27 | C~: выбор на слух | на слух «Consiguió el puesto mediante un examen,…» → Место он получил посредством экзамена, … | — |
+| 28 | C~: выбор на слух | на слух «No halló la felicidad en la India, pero…» → Счастья в Индии она не нашла, зато нашл… | — |
+| 29 | B: сборка | El examen consta de tres partes. | — |
+| 30 | B: сборка | Escribo por encargo de mi jefa. | — |
+| 31 | I: ввод | Los ladrillos fueron (poner) ___ en 1971. → puestos | — |
+| 32 | I: ввод | Una de las cartas ha sido (hallar) ___ sin sobre. → hallada | — |
+| 33 | O: письмо по признакам | Escribe un informe muy corto de algo que ha pasado en tu ca…; образец: Informe: esta mañana ha sido efectuada … | — |
+| 34 | F: мастер фраз | Por eso lo llamaban. | — |
 
-Сигнатура: `T(text+table+reading) C@informe_80×5 W×3 M×2 I C×2 W×3 M I M C×2 I×2 C~×2 B×2 I×2 O F`
+Сигнатура: `T(text+table+reading) C@informe_80×5 W×3 M×2 I C×2 W×3 M I×2 M C×2 I×3 C~×2 B×2 I×2 O F`
 
 ## Урок `restaurado/cartas_pared` — «Un día que casi no existe»
 
 - **Цель:** понять, почему никто не хочет читать дальше первой строчки.
-- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** reabrir, la porquería, deshacerse, la caseta del perro.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** reabrir, la porquería, deshacerse, la caseta del perro.
+- **Интерактив:** выбор 10, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -270,30 +276,32 @@
 | 9 | W | новое слово: la caseta del perro — собачья будка | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (deshacerse — распадаться, растворяться…) | — |
 | 11 | I: ввод | ¿Cómo se dice «грязь, дрянь, свинство»? (con el o la) → la porquería | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (reabrir — открыть снова…) | — |
-| 13 | C: выбор | A las tres de la mañana ___ la discusión con dos palabras: … → reabrió | — |
-| 14 | C: выбор | Lo que él llama colección, ella lo llama ___. — То, что он … → porquería | — |
-| 15 | I~: диктант | на слух «deshacerse» → deshacerse | — |
-| 16 | C: выбор | Olvidó el aniversario y cenó en la ___. El perro le dejó la… → caseta del perro | — |
-| 17 | I: ввод | Он рассыпался в извинениях, но так и не заплатил. ___ en di… → Se deshizo | — |
-| 18 | C~: выбор на слух | на слух «A las tres de la mañana reabrió la disc…» → В три часа ночи он возобновил спор двум… | — |
-| 19 | C~: выбор на слух | на слух «Se deshizo en disculpas y siguió sin pa…» → Он рассыпался в извинениях, но так и не… | — |
-| 20 | B: сборка | Lo que él llama colección, ella lo llama porquería. | — |
-| 21 | B: сборка | El perro no usa la caseta del perro. | — |
-| 22 | C: выбор | Tu tienda cierra en agosto y vuelve en septiembre. → Reabrimos en septiembre. | — |
-| 23 | C: выбор | Quieres tirar el sofá de tu ex. → Me voy a deshacer de él. | — |
-| 24 | I: ввод | La primera carta ___ escrita un 29 de febrero. → fue | — |
-| 25 | I: ввод | Las otras veinte ___ cerradas cuando las encontraron. → estaban | — |
-| 26 | O: письмо по признакам | Encuentras algo que no es tuyo: una carta, un móvil, una ma…; образец: En el autobús había una maleta pequeña.… | — |
-| 27 | F: мастер фраз | Más, no. No es para mí. | — |
+| 12 | I: ввод | ¿Cómo se dice «открыть снова»? → reabrir | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (reabrir — открыть снова…) | — |
+| 14 | C: выбор | A las tres de la mañana ___ la discusión con dos palabras: … → reabrió | — |
+| 15 | C: выбор | Lo que él llama colección, ella lo llama ___. — То, что он … → porquería | — |
+| 16 | I~: диктант | на слух «deshacerse» → deshacerse | — |
+| 17 | I: ввод | ¿Cómo se dice «собачья будка»? (con el o la) → la caseta del perro | — |
+| 18 | C: выбор | Olvidó el aniversario y cenó en la ___. El perro le dejó la… → caseta del perro | — |
+| 19 | I: ввод | Он рассыпался в извинениях, но так и не заплатил. ___ en di… → Se deshizo | — |
+| 20 | C~: выбор на слух | на слух «A las tres de la mañana reabrió la disc…» → В три часа ночи он возобновил спор двум… | — |
+| 21 | C~: выбор на слух | на слух «Se deshizo en disculpas y siguió sin pa…» → Он рассыпался в извинениях, но так и не… | — |
+| 22 | B: сборка | Lo que él llama colección, ella lo llama porquería. | — |
+| 23 | B: сборка | El perro no usa la caseta del perro. | — |
+| 24 | C: выбор | Tu tienda cierra en agosto y vuelve en septiembre. → Reabrimos en septiembre. | — |
+| 25 | C: выбор | Quieres tirar el sofá de tu ex. → Me voy a deshacer de él. | — |
+| 26 | I: ввод | La primera carta ___ escrita un 29 de febrero. → fue | — |
+| 27 | I: ввод | Las otras veinte ___ cerradas cuando las encontraron. → estaban | — |
+| 28 | O: письмо по признакам | Encuentras algo que no es tuyo: una carta, un móvil, una ma…; образец: En el autobús había una maleta pequeña.… | — |
+| 29 | F: мастер фраз | Más, no. No es para mí. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cartas_80×3 W×2 M W×2 M I M C×2 I~ C I C~×2 B×2 C×2 I×2 O F`
+Сигнатура: `T(text+table+dialogue) C@cartas_80×3 W×2 M W×2 M I×2 M C×2 I~ I C I C~×2 B×2 C×2 I×2 O F`
 
 ## Урок `restaurado/vocab_averias` — «De fácil manejo»
 
 - **Цель:** описать, что сломалось, и что обещает рекламный буклет.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** atascarse, la rejilla, filtrarse, ensanchar, ampliar, modernizado, el manejo, el equipamiento.
-- **Интерактив:** выбор 14, ввод 10, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** atascarse, la rejilla, filtrarse, ensanchar, ampliar, modernizado, el manejo, el equipamiento.
+- **Интерактив:** выбор 14, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -308,40 +316,42 @@
 | 9 | W | новое слово: ensanchar — расширять, растягивать | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (filtrarse — просачиваться…) | — |
 | 11 | I~: диктант | на слух «atascarse» → atascarse | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (atascarse — засоряться, застревать…) | — |
-| 13 | C: выбор | El cajón ___ justo el día en que dentro estaba el anillo. —… → se atascó | — |
-| 14 | C: выбор | Se le cayó la llave por la ___, y luego el móvil con el que… → rejilla | — |
-| 15 | C: выбор | El secreto ___ antes que el agua: abajo ya lo sabían. — Тай… → se filtró | — |
-| 16 | I: ввод | Он не поправился: он расширил дверь на всякий случай. No ha… → ensanchado | — |
-| 17 | W | новое слово: ampliar — расширять, увеличивать, продлевать | — |
-| 18 | W | новое слово: modernizado — модернизированный | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (ampliar — расширять, увеличивать, ……) | — |
-| 20 | I: ввод | Van a ___ la calle.Улицу расширят. → ensanchar | — |
-| 21 | W | новое слово: el manejo — управление, обращение (с чем-либо) | — |
-| 22 | W | новое слово: el equipamiento — оснащение, оборудование | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el manejo — управление, обращение (с……) | — |
-| 24 | I: ввод | Vamos a ___ la cocina.Мы расширим кухню. → ampliar | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (ampliar — расширять, увеличивать, ……) | — |
-| 26 | C: выбор | Pidió ___ las vacaciones, y le ampliaron el trabajo. — Он п… → ampliar | — |
-| 27 | C: выбор | El baño está ___: el grifo habla, pero no echa agua. — Ванн… → modernizado | — |
-| 28 | I~: диктант | на слух «el equipamiento» → el equipamiento | — |
-| 29 | C: выбор | Un móvil para mayores, de fácil ___: llama él solo a quien … → manejo | — |
-| 30 | I: ввод | Оснащение номера: кровать, окно и ещё одно окно там, где до… → Equipamiento | — |
-| 31 | C: выбор | El agua no baja y te llega a los pies. → La ducha se ha atascado. | — |
-| 32 | C: выбор | Hay una mancha en el techo, cada día más grande. → El agua se filtra. | — |
-| 33 | C: выбор | Un coche no pasa por la calle, y el Ayuntamiento hace algo. → La van a ensanchar. | — |
-| 34 | I: ввод | Una lavadora con un solo botón es de fácil ___. → manejo | — |
-| 35 | I: ввод | Deja pasar el agua de la ducha, pero también los anillos: l… → rejilla | — |
-| 36 | C~: выбор на слух | на слух «El secreto se filtró antes que el agua:…» → Тайна просочилась раньше воды: внизу уж… | — |
-| 37 | C~: выбор на слух | на слух «Pidió ampliar las vacaciones, y le ampl…» → Он попросил продлить отпуск, а ему расш… | — |
-| 38 | I~: диктант | на слух «Se le cayó la llave por la rejilla, y l…» → rejilla | — |
-| 39 | I~: диктант | на слух «Un móvil para mayores, de fácil manejo:…» → manejo | — |
-| 40 | B: сборка | No ha engordado: ha ensanchado la puerta por si acaso. | — |
-| 41 | B: сборка | Vamos a ampliar la cocina. | — |
-| 42 | O: письмо по признакам | Escribe el folleto sincero de una habitación de hotel: qué …; образец: Habitación con equipamiento modernizado… | — |
-| 43 | F: мастер фраз | Con la ducha. | — |
+| 12 | I: ввод | ¿Cómo se dice «решётка»? (con el o la) → la rejilla | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (atascarse — засоряться, застревать…) | — |
+| 14 | C: выбор | El cajón ___ justo el día en que dentro estaba el anillo. —… → se atascó | — |
+| 15 | C: выбор | Se le cayó la llave por la ___, y luego el móvil con el que… → rejilla | — |
+| 16 | C: выбор | El secreto ___ antes que el agua: abajo ya lo sabían. — Тай… → se filtró | — |
+| 17 | I: ввод | Он не поправился: он расширил дверь на всякий случай. No ha… → ensanchado | — |
+| 18 | W | новое слово: ampliar — расширять, увеличивать, продлевать | — |
+| 19 | W | новое слово: modernizado — модернизированный | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (ampliar — расширять, увеличивать, ……) | — |
+| 21 | I: ввод | Van a ___ la calle.Улицу расширят. → ensanchar | — |
+| 22 | I: ввод | ¿Cómo se dice «просачиваться»? → filtrarse | — |
+| 23 | W | новое слово: el manejo — управление, обращение (с чем-либо) | — |
+| 24 | W | новое слово: el equipamiento — оснащение, оборудование | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (el manejo — управление, обращение (с……) | — |
+| 26 | I: ввод | Vamos a ___ la cocina.Мы расширим кухню. → ampliar | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (ampliar — расширять, увеличивать, ……) | — |
+| 28 | C: выбор | Pidió ___ las vacaciones, y le ampliaron el trabajo. — Он п… → ampliar | — |
+| 29 | C: выбор | El baño está ___: el grifo habla, pero no echa agua. — Ванн… → modernizado | — |
+| 30 | I~: диктант | на слух «el equipamiento» → el equipamiento | — |
+| 31 | C: выбор | Un móvil para mayores, de fácil ___: llama él solo a quien … → manejo | — |
+| 32 | I: ввод | Оснащение номера: кровать, окно и ещё одно окно там, где до… → Equipamiento | — |
+| 33 | C: выбор | El agua no baja y te llega a los pies. → La ducha se ha atascado. | — |
+| 34 | C: выбор | Hay una mancha en el techo, cada día más grande. → El agua se filtra. | — |
+| 35 | C: выбор | Un coche no pasa por la calle, y el Ayuntamiento hace algo. → La van a ensanchar. | — |
+| 36 | I: ввод | Una lavadora con un solo botón es de fácil ___. → manejo | — |
+| 37 | I: ввод | Deja pasar el agua de la ducha, pero también los anillos: l… → rejilla | — |
+| 38 | C~: выбор на слух | на слух «El secreto se filtró antes que el agua:…» → Тайна просочилась раньше воды: внизу уж… | — |
+| 39 | C~: выбор на слух | на слух «Pidió ampliar las vacaciones, y le ampl…» → Он попросил продлить отпуск, а ему расш… | — |
+| 40 | I~: диктант | на слух «Se le cayó la llave por la rejilla, y l…» → rejilla | — |
+| 41 | I~: диктант | на слух «Un móvil para mayores, de fácil manejo:…» → manejo | — |
+| 42 | B: сборка | No ha engordado: ha ensanchado la puerta por si acaso. | — |
+| 43 | B: сборка | Vamos a ampliar la cocina. | — |
+| 44 | O: письмо по признакам | Escribe el folleto sincero de una habitación de hotel: qué …; образец: Habitación con equipamiento modernizado… | — |
+| 45 | F: мастер фраз | Con la ducha. | — |
 
-Сигнатура: `T(text+table+dialogue) C@averias_80×3 W×2 M W×2 M I~ M C×3 I W×2 M I W×2 M I M C×2 I~ C I C×3 I×2 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@averias_80×3 W×2 M W×2 M I~ I M C×3 I W×2 M I×2 W×2 M I M C×2 I~ C I C×3 I×2 C~×2 I~×2 B×2 O F`
 
 ## Урок `restaurado/repaso_dos` — «Вспоминаем · мята · хамса»
 
@@ -400,8 +410,8 @@
 ## Урок `restaurado/paredes` — «Lo que esconden las paredes»
 
 - **Цель:** прочитать статью о находках в стенах и узнать, что делать, если нашёл.
-- **Длина:** 30 шагов, около 17 минут. **Новая лексика:** el patrimonio, la fundación, restaurar, el campanario, el pozo.
-- **Интерактив:** выбор 10, ввод 6, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 32 шага, около 18 минут. **Новая лексика:** el patrimonio, la fundación, restaurar, el campanario, el pozo.
+- **Интерактив:** выбор 10, ввод 8, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -423,26 +433,28 @@
 | 16 | W | новое слово: el pozo — колодец | — |
 | 17 | M: пары | Relaciona de memoria: 3 пар (el campanario — колокольня…) | — |
 | 18 | I~: диктант | на слух «la fundación» → la fundación | — |
-| 19 | M: пары | Relaciona las parejas: 5 пар (el patrimonio — наследие, достояние…) | — |
-| 20 | C: выбор | Tiró una moneda al ___ y pidió un deseo. El pozo contestó: … → pozo | — |
-| 21 | I: ввод | Он поднялся на колокольню ради вида и спустился глухим в дв… → campanario | — |
-| 22 | I: ввод | ___ se ve desde lejos.Колокольню видно издалека. → el campanario | — |
-| 23 | B: сборка | Es patrimonio de todos. | — |
-| 24 | B: сборка | La fundación ayuda a los museos. | — |
-| 25 | C~: выбор на слух | на слух «Restauró la silla del abuelo tan bien q…» → Она отреставрировала дедушкин стул так … | — |
-| 26 | C~: выбор на слух | на слух «Subió al campanario por las vistas y ba…» → Он поднялся на колокольню ради вида и с… | — |
-| 27 | I: ввод | Los libros habían sido (esconder) ___ en el siglo XVI. → escondidos | — |
-| 28 | I: ввод | Un objeto antiguo debe ___ entregado enseguida. → ser | — |
-| 29 | O: письмо по признакам | Imagina que tiras una pared de tu casa. ¿Qué había detrás? …; образец: Detrás de la pared de la cocina había u… | — |
-| 30 | F: мастер фраз | Y no llames primero a tu primo. | — |
+| 19 | I: ввод | ¿Cómo se dice «наследие, достояние»? (con el o la) → el patrimonio | — |
+| 20 | M: пары | Relaciona las parejas: 5 пар (el patrimonio — наследие, достояние…) | — |
+| 21 | C: выбор | Tiró una moneda al ___ y pidió un deseo. El pozo contestó: … → pozo | — |
+| 22 | I: ввод | Он поднялся на колокольню ради вида и спустился глухим в дв… → campanario | — |
+| 23 | I: ввод | ___ se ve desde lejos.Колокольню видно издалека. → el campanario | — |
+| 24 | I: ввод | ¿Cómo se dice «реставрировать»? → restaurar | — |
+| 25 | B: сборка | Es patrimonio de todos. | — |
+| 26 | B: сборка | La fundación ayuda a los museos. | — |
+| 27 | C~: выбор на слух | на слух «Restauró la silla del abuelo tan bien q…» → Она отреставрировала дедушкин стул так … | — |
+| 28 | C~: выбор на слух | на слух «Subió al campanario por las vistas y ba…» → Он поднялся на колокольню ради вида и с… | — |
+| 29 | I: ввод | Los libros habían sido (esconder) ___ en el siglo XVI. → escondidos | — |
+| 30 | I: ввод | Un objeto antiguo debe ___ entregado enseguida. → ser | — |
+| 31 | O: письмо по признакам | Imagina que tiras una pared de tu casa. ¿Qué había detrás? …; образец: Detrás de la pared de la cocina había u… | — |
+| 32 | F: мастер фраз | Y no llames primero a tu primo. | — |
 
-Сигнатура: `T(text+table+reading) C@paredes_80×5 W×3 M×2 I C×2 W×2 M I~ M C I×2 B×2 C~×2 I×2 O F`
+Сигнатура: `T(text+table+reading) C@paredes_80×5 W×3 M×2 I C×2 W×2 M I~ I M C I×3 B×2 C~×2 I×2 O F`
 
 ## Урок `restaurado/vocab_arte` — «Eso es su bocadillo»
 
 - **Цель:** говорить о картинах, стилях и о том, чего в них больше.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** modernista, el realismo, contemporáneo, la naturaleza muerta, el tapiz, predominar.
-- **Интерактив:** выбор 12, ввод 7, сборка 3, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** modernista, el realismo, contemporáneo, la naturaleza muerta, el tapiz, predominar.
+- **Интерактив:** выбор 12, ввод 9, сборка 3, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -463,26 +475,28 @@
 | 15 | W | новое слово: predominar — преобладать, доминировать | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (la naturaleza muerta — натюрморт…) | — |
 | 17 | I: ввод | Es un museo de arte ___.Это музей современного искусства. → contemporáneo | — |
-| 18 | M: пары | Relaciona las parejas: 3 пар (la naturaleza muerta — натюрморт…) | — |
-| 19 | C: выбор | El ___ tapaba una puerta; la puerta, una escalera; la escal… → tapiz | — |
-| 20 | C: выбор | En la reunión ___ el silencio, hasta que llegaron los paste… → predominaba | — |
-| 21 | B: сборка | la naturaleza muerta | — |
-| 22 | I: ввод | Он на неделю оставил холодильник открытым. «Это натюрморт»,… → naturaleza muerta | — |
-| 23 | C: выбор | «Hay dos peces, un limón y un cuchillo». → De una naturaleza muerta. | — |
-| 24 | C: выбор | «Las ventanas parecen flores y la escalera, una ola». → De una casa modernista. | — |
-| 25 | C: выбор | «¿Esto es arte o se lo ha dejado alguien aquí?» → De una obra contemporánea. | — |
-| 26 | I: ввод | En esta sopa hay sobre todo sal. → En esta sopa ___ la sal. → predomina | — |
-| 27 | I: ввод | Un dibujo enorme hecho con hilos, para la pared: un ___. → tapiz | — |
-| 28 | C~: выбор на слух | на слух «Colgó el abrigo en una obra de arte con…» → Он повесил пальто на произведение совре… | — |
-| 29 | C~: выбор на слух | на слух «El tapiz tapaba una puerta; la puerta, …» → Гобелен закрывал дверь, дверь — лестниц… | — |
-| 30 | B: сборка | En el cuadro predomina el gris. | — |
-| 31 | B: сборка | Pintó una naturaleza muerta con peras. | — |
-| 32 | I~: диктант | на слух «Vive en un edificio modernista, con un …» → modernista | — |
-| 33 | I~: диктант | на слух «El retrato era de un realismo total: la…» → realismo | — |
-| 34 | O: письмо по признакам | Describe un cuadro, una foto o tu propia nevera a alguien q…; образец: Es una naturaleza muerta, o casi. Arrib… | — |
-| 35 | F: мастер фраз | El de hoy mancha. | — |
+| 18 | I: ввод | ¿Cómo se dice «реализм»? (con el o la) → el realismo | — |
+| 19 | M: пары | Relaciona las parejas: 3 пар (la naturaleza muerta — натюрморт…) | — |
+| 20 | C: выбор | El ___ tapaba una puerta; la puerta, una escalera; la escal… → tapiz | — |
+| 21 | C: выбор | En la reunión ___ el silencio, hasta que llegaron los paste… → predominaba | — |
+| 22 | B: сборка | la naturaleza muerta | — |
+| 23 | I: ввод | ¿Cómo se dice «гобелен»? (con el o la) → el tapiz | — |
+| 24 | I: ввод | Он на неделю оставил холодильник открытым. «Это натюрморт»,… → naturaleza muerta | — |
+| 25 | C: выбор | «Hay dos peces, un limón y un cuchillo». → De una naturaleza muerta. | — |
+| 26 | C: выбор | «Las ventanas parecen flores y la escalera, una ola». → De una casa modernista. | — |
+| 27 | C: выбор | «¿Esto es arte o se lo ha dejado alguien aquí?» → De una obra contemporánea. | — |
+| 28 | I: ввод | En esta sopa hay sobre todo sal. → En esta sopa ___ la sal. → predomina | — |
+| 29 | I: ввод | Un dibujo enorme hecho con hilos, para la pared: un ___. → tapiz | — |
+| 30 | C~: выбор на слух | на слух «Colgó el abrigo en una obra de arte con…» → Он повесил пальто на произведение совре… | — |
+| 31 | C~: выбор на слух | на слух «El tapiz tapaba una puerta; la puerta, …» → Гобелен закрывал дверь, дверь — лестниц… | — |
+| 32 | B: сборка | En el cuadro predomina el gris. | — |
+| 33 | B: сборка | Pintó una naturaleza muerta con peras. | — |
+| 34 | I~: диктант | на слух «Vive en un edificio modernista, con un …» → modernista | — |
+| 35 | I~: диктант | на слух «El retrato era de un realismo total: la…» → realismo | — |
+| 36 | O: письмо по признакам | Describe un cuadro, una foto o tu propia nevera a alguien q…; образец: Es una naturaleza muerta, o casi. Arrib… | — |
+| 37 | F: мастер фраз | El de hoy mancha. | — |
 
-Сигнатура: `T(text+table+dialogue) C@arte_80×3 W×3 M×2 C×2 I W×3 M I M C×2 B I C×3 I×2 C~×2 B×2 I~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@arte_80×3 W×3 M×2 C×2 I W×3 M I×2 M C×2 B I×2 C×3 I×2 C~×2 B×2 I~×2 O F`
 
 ## Урок `restaurado/escucha_dos` — «На слух · Душ и гобелен»
 

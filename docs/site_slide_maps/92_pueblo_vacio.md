@@ -9,8 +9,8 @@
 ## Урок `pueblo_vacio/cuatro` — «Con tres, la cierran»
 
 - **Цель:** понять, почему отъезд одной девочки пугает всю деревню.
-- **Длина:** 18 шагов, около 9 минут. **Новая лексика:** la despoblación, el éxodo rural, la escolarización.
-- **Интерактив:** выбор 5, ввод 4, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** la despoblación, el éxodo rural, la escolarización.
+- **Интерактив:** выбор 5, ввод 6, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,14 +26,16 @@
 | 10 | I: ввод | Обезлюдение моего холодильника начинается в пятницу, когда … → despoblación | — |
 | 11 | I: ввод | После оттока жителей в моей деревне осталось больше колокол… → éxodo rural | — |
 | 12 | I: ввод | ___ preocupa al valle.Отток жителей беспокоит долину. → la despoblación | — |
-| 13 | I: ввод | Моё обучение было недолгим: через три дня меня выгнали за т… → escolarización | — |
-| 14 | B: сборка | La escuela se cierra si se va una niña. | — |
-| 15 | B: сборка | Con cuatro alumnos todavía hay escuela en el pueblo. | — |
-| 16 | C~: выбор на слух | на слух «La despoblación de mi nevera empieza el…» → Обезлюдение моего холодильника начинает… | — |
-| 17 | C~: выбор на слух | на слух «Mi escolarización fue corta: me echaron…» → Моё обучение было недолгим: через три д… | — |
-| 18 | F: мастер фраз | Que no se acostumbren. | — |
+| 13 | I: ввод | ¿Cómo se dice «отток сельских жителей в города»? (con el o … → el éxodo rural | — |
+| 14 | I: ввод | ¿Cómo se dice «школьное обучение, охват обучением»? (con el… → la escolarización | — |
+| 15 | I: ввод | Моё обучение было недолгим: через три дня меня выгнали за т… → escolarización | — |
+| 16 | B: сборка | La escuela se cierra si se va una niña. | — |
+| 17 | B: сборка | Con cuatro alumnos todavía hay escuela en el pueblo. | — |
+| 18 | C~: выбор на слух | на слух «La despoblación de mi nevera empieza el…» → Обезлюдение моего холодильника начинает… | — |
+| 19 | C~: выбор на слух | на слух «Mi escolarización fue corta: me echaron…» → Моё обучение было недолгим: через три д… | — |
+| 20 | F: мастер фраз | Que no se acostumbren. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cuatro_92×3 W×3 M×2 I×4 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@cuatro_92×3 W×3 M×2 I×6 B×2 C~×2 F`
 
 ## Урок `pueblo_vacio/tendencias` — «Viene bajando desde 1950»
 
@@ -66,8 +68,8 @@
 ## Урок `pueblo_vacio/vocab_cifras` — «Dos preguntas al ordenador»
 
 - **Цель:** говорить о рождаемости, ресурсах и отъезде молодых.
-- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** la tasa de natalidad, abarcar, fomentar, emanciparse, desolador, la ciudad dormitorio, los recursos.
-- **Интерактив:** выбор 7, ввод 14, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la tasa de natalidad, abarcar, fomentar, emanciparse, desolador, la ciudad dormitorio, los recursos.
+- **Интерактив:** выбор 7, ввод 16, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -81,36 +83,38 @@
 | 8 | W | новое слово: emanciparse — начать жить самостоятельно | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (fomentar — поощрять, стимулировать…) | — |
 | 10 | I: ввод | ¿Cómo se dice «охватывать»? → abarcar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la tasa de natalidad — уровень рождаемости…) | — |
-| 12 | I: ввод | Рождаемость у моих котов высочайшая, у растений — ноль. La … → de natalidad | — |
-| 13 | I: ввод | Тётя хотела охватить руками весь стол: ветчину никто не тро… → abarcar | — |
-| 14 | I: ввод | Чтобы поощрить спорт, она положила пульт от телевизора в са… → fomentar | — |
-| 15 | I: ввод | Сын в мае съехал, но его грязное бельё по-прежнему живёт у … → se emancipó | — |
-| 16 | W | новое слово: desolador — удручающий, безрадостный | — |
-| 17 | W | новое слово: la ciudad dormitorio — город-спутник, спальный район | — |
-| 18 | W | новое слово: los recursos — ресурсы, средства | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (desolador — удручающий, безрадостный…) | — |
-| 20 | I: ввод | Hay que ___ la lectura.Надо поощрять чтение. → fomentar | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (desolador — удручающий, безрадостный…) | — |
-| 22 | I: ввод | Картина была удручающая: двадцать гостей и одна оливка. El … → desolador | — |
-| 23 | I: ввод | В моём спальном городе никто не спит: поезд уходит в пять у… → ciudad dormitorio | — |
-| 24 | B: сборка | la ciudad dormitorio | — |
-| 25 | I: ввод | Из малого бабушка делала суп на десятерых, а из остатков — … → recursos | — |
-| 26 | C: выбор | Todos trabajan en Madrid y vuelven solo para cenar y dormir. → De una ciudad dormitorio. | — |
-| 27 | C: выбор | Tiene veintinueve años, dos trabajos y por fin las llaves d… → Se ha emancipado. | — |
-| 28 | C: выбор | Doce nacimientos por cada mil habitantes. → Es la tasa de natalidad. | — |
-| 29 | I: ввод | Para (fomentar) ___ la lectura, la biblioteca regala un hel… → fomentar | — |
-| 30 | I: ввод | Las noticias eran (desolador) ___: se había acabado el café. → desoladoras | — |
-| 31 | I: ввод | El libro (abarcar) ___ dos siglos y pesa como tres. → abarca | — |
-| 32 | I~: диктант | на слух «La tasa de natalidad de mis gatos es al…» → de natalidad | — |
-| 33 | I~: диктант | на слух «En mi ciudad dormitorio no duerme nadie…» → ciudad dormitorio | — |
-| 34 | B: сборка | El informe abarca diez años. | — |
-| 35 | B: сборка | Hay que fomentar la lectura. | — |
-| 36 | C~: выбор на слух | на слух «Mi hijo se emancipó en mayo, pero su ro…» → Сын в мае съехал, но его грязное бельё … | — |
-| 37 | C~: выбор на слух | на слух «En mi ciudad dormitorio no duerme nadie…» → В моём спальном городе никто не спит: п… | — |
-| 38 | F: мастер фраз | Un mapa de 1962 y Lucas. | — |
+| 11 | I: ввод | ¿Cómo se dice «уровень рождаемости»? (con el o la) → la tasa de natalidad | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la tasa de natalidad — уровень рождаемости…) | — |
+| 13 | I: ввод | Рождаемость у моих котов высочайшая, у растений — ноль. La … → de natalidad | — |
+| 14 | I: ввод | Тётя хотела охватить руками весь стол: ветчину никто не тро… → abarcar | — |
+| 15 | I: ввод | Чтобы поощрить спорт, она положила пульт от телевизора в са… → fomentar | — |
+| 16 | I: ввод | Сын в мае съехал, но его грязное бельё по-прежнему живёт у … → se emancipó | — |
+| 17 | W | новое слово: desolador — удручающий, безрадостный | — |
+| 18 | W | новое слово: la ciudad dormitorio — город-спутник, спальный район | — |
+| 19 | W | новое слово: los recursos — ресурсы, средства | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (desolador — удручающий, безрадостный…) | — |
+| 21 | I: ввод | Hay que ___ la lectura.Надо поощрять чтение. → fomentar | — |
+| 22 | I: ввод | ¿Cómo se dice «начать жить самостоятельно»? → emanciparse | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (desolador — удручающий, безрадостный…) | — |
+| 24 | I: ввод | Картина была удручающая: двадцать гостей и одна оливка. El … → desolador | — |
+| 25 | I: ввод | В моём спальном городе никто не спит: поезд уходит в пять у… → ciudad dormitorio | — |
+| 26 | B: сборка | la ciudad dormitorio | — |
+| 27 | I: ввод | Из малого бабушка делала суп на десятерых, а из остатков — … → recursos | — |
+| 28 | C: выбор | Todos trabajan en Madrid y vuelven solo para cenar y dormir. → De una ciudad dormitorio. | — |
+| 29 | C: выбор | Tiene veintinueve años, dos trabajos y por fin las llaves d… → Se ha emancipado. | — |
+| 30 | C: выбор | Doce nacimientos por cada mil habitantes. → Es la tasa de natalidad. | — |
+| 31 | I: ввод | Para (fomentar) ___ la lectura, la biblioteca regala un hel… → fomentar | — |
+| 32 | I: ввод | Las noticias eran (desolador) ___: se había acabado el café. → desoladoras | — |
+| 33 | I: ввод | El libro (abarcar) ___ dos siglos y pesa como tres. → abarca | — |
+| 34 | I~: диктант | на слух «La tasa de natalidad de mis gatos es al…» → de natalidad | — |
+| 35 | I~: диктант | на слух «En mi ciudad dormitorio no duerme nadie…» → ciudad dormitorio | — |
+| 36 | B: сборка | El informe abarca diez años. | — |
+| 37 | B: сборка | Hay que fomentar la lectura. | — |
+| 38 | C~: выбор на слух | на слух «Mi hijo se emancipó en mayo, pero su ro…» → Сын в мае съехал, но его грязное бельё … | — |
+| 39 | C~: выбор на слух | на слух «En mi ciudad dormitorio no duerme nadie…» → В моём спальном городе никто не спит: п… | — |
+| 40 | F: мастер фраз | Un mapa de 1962 y Lucas. | — |
 
-Сигнатура: `T(text+table+dialogue) C@informe_92×2 W×2 M W×2 M I M I×4 W×3 M I M I×2 B I C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@informe_92×2 W×2 M W×2 M I×2 M I×4 W×3 M I×2 M I×2 B I C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `pueblo_vacio/valle_cifras` — «El valle en cifras, 1950–2026»
 
@@ -189,8 +193,8 @@
 ## Урок `pueblo_vacio/vocab_vecinos` — «Una nota en la puerta»
 
 - **Цель:** говорить о соседях, недоверии и общем благе.
-- **Длина:** 42 шага, около 20 минут. **Новая лексика:** el vecindario, el recelo, el bien común, cívico, la inseguridad ciudadana, la pauta, la despreocupación, el patrón.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 21 минут. **Новая лексика:** el vecindario, el recelo, el bien común, cívico, la inseguridad ciudadana, la pauta, la despreocupación, el patrón.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -204,40 +208,42 @@
 | 8 | W | новое слово: cívico — гражданский (о долге, поведении) | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el bien común — общее благо…) | — |
 | 10 | I: ввод | ¿Cómo se dice «недоверие, опаска»? (con el o la) → el recelo | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el vecindario — соседи, квартал…) | — |
-| 12 | I: ввод | Весь квартал пришёл тушить пожар и остался ужинать. El ___ … → vecindario | — |
-| 13 | I: ввод | Пёс с опаской понюхал мою тортилью и ушёл не попрощавшись. … → recelo | — |
-| 14 | I: ввод | Ради общего блага я перестал петь в душе. Por el ___, dejé … → bien común | — |
-| 15 | I: ввод | Она такая сознательная, что подбирает даже бумажки за полиц… → cívica | — |
-| 16 | W | новое слово: la inseguridad ciudadana — неспокойная обстановка, преступность | — |
-| 17 | W | новое слово: la pauta — норма, ориентир | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la inseguridad ciudadana — неспокойная обстановка, ……) | — |
-| 19 | I~: диктант | на слух «el bien común» → el bien común | — |
-| 20 | W | новое слово: la despreocupación — беззаботность | — |
-| 21 | W | новое слово: el patrón — модель, образец; хозяин | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la despreocupación — беззаботность…) | — |
-| 23 | I: ввод | ¿Cómo se dice «норма, ориентир»? (con el o la) → la pauta | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la inseguridad ciudadana — неспокойная обстановка, ……) | — |
-| 25 | I: ввод | Наша криминальная обстановка — это петух, который нападает … → inseguridad ciudadana | — |
-| 26 | I: ввод | Я следовал указанию врача ходить. Дошёл до кондитерской. Se… → pauta | — |
-| 27 | I: ввод | ¿Cómo se dice «беззаботность»? (con el o la) → la despreocupación | — |
-| 28 | I: ввод | С полной беззаботностью он припарковался на тротуаре, на цв… → despreocupación | — |
-| 29 | I: ввод | Все мои женихи сделаны по одному образцу: гитара, борода и … → patrón | — |
-| 30 | C: выбор | Bajó la música porque el bebé de al lado dormía. → Es un gesto cívico. | — |
-| 31 | C: выбор | Le ofrecí un caramelo y me preguntó qué llevaba dentro. → Me miró con recelo. | — |
-| 32 | C: выбор | Deja la puerta abierta, la cartera en el banco y se va a na… → Vive con despreocupación. | — |
-| 33 | I: ввод | Tirar el chicle al suelo no es un gesto muy (cívico) ___. → cívico | — |
-| 34 | I: ввод | Todos los lunes repite el mismo (modelo) ___: promete corre… → patrón | — |
-| 35 | I: ввод | Las (pauta) ___ son claras: ni sal, ni vino, ni mi cuñado. → pautas | — |
-| 36 | I~: диктант | на слух «Por el bien común, dejé de cantar en la…» → bien común | — |
-| 37 | I~: диктант | на слух «Aquí la inseguridad ciudadana es un gal…» → inseguridad ciudadana | — |
-| 38 | B: сборка | Todo el vecindario lo sabe. | — |
-| 39 | B: сборка | Me miró con recelo. | — |
-| 40 | C~: выбор на слух | на слух «El perro olió mi tortilla con recelo y …» → Пёс с опаской понюхал мою тортилью и уш… | — |
-| 41 | C~: выбор на слух | на слух «Es tan cívica que recoge hasta los pape…» → Она такая сознательная, что подбирает д… | — |
-| 42 | F: мастер фраз | Ya no tiene lana. | — |
+| 11 | I: ввод | ¿Cómo se dice «соседи, квартал»? (con el o la) → el vecindario | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el vecindario — соседи, квартал…) | — |
+| 13 | I: ввод | Весь квартал пришёл тушить пожар и остался ужинать. El ___ … → vecindario | — |
+| 14 | I: ввод | Пёс с опаской понюхал мою тортилью и ушёл не попрощавшись. … → recelo | — |
+| 15 | I: ввод | Ради общего блага я перестал петь в душе. Por el ___, dejé … → bien común | — |
+| 16 | I: ввод | Она такая сознательная, что подбирает даже бумажки за полиц… → cívica | — |
+| 17 | W | новое слово: la inseguridad ciudadana — неспокойная обстановка, преступность | — |
+| 18 | W | новое слово: la pauta — норма, ориентир | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la inseguridad ciudadana — неспокойная обстановка, ……) | — |
+| 20 | I~: диктант | на слух «el bien común» → el bien común | — |
+| 21 | W | новое слово: la despreocupación — беззаботность | — |
+| 22 | W | новое слово: el patrón — модель, образец; хозяин | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la despreocupación — беззаботность…) | — |
+| 24 | I: ввод | ¿Cómo se dice «норма, ориентир»? (con el o la) → la pauta | — |
+| 25 | I: ввод | ¿Cómo se dice «неспокойная обстановка, преступность»? (con … → la inseguridad ciudadana | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la inseguridad ciudadana — неспокойная обстановка, ……) | — |
+| 27 | I: ввод | Наша криминальная обстановка — это петух, который нападает … → inseguridad ciudadana | — |
+| 28 | I: ввод | Я следовал указанию врача ходить. Дошёл до кондитерской. Se… → pauta | — |
+| 29 | I: ввод | ¿Cómo se dice «беззаботность»? (con el o la) → la despreocupación | — |
+| 30 | I: ввод | С полной беззаботностью он припарковался на тротуаре, на цв… → despreocupación | — |
+| 31 | I: ввод | Все мои женихи сделаны по одному образцу: гитара, борода и … → patrón | — |
+| 32 | C: выбор | Bajó la música porque el bebé de al lado dormía. → Es un gesto cívico. | — |
+| 33 | C: выбор | Le ofrecí un caramelo y me preguntó qué llevaba dentro. → Me miró con recelo. | — |
+| 34 | C: выбор | Deja la puerta abierta, la cartera en el banco y se va a na… → Vive con despreocupación. | — |
+| 35 | I: ввод | Tirar el chicle al suelo no es un gesto muy (cívico) ___. → cívico | — |
+| 36 | I: ввод | Todos los lunes repite el mismo (modelo) ___: promete corre… → patrón | — |
+| 37 | I: ввод | Las (pauta) ___ son claras: ni sal, ni vino, ni mi cuñado. → pautas | — |
+| 38 | I~: диктант | на слух «Por el bien común, dejé de cantar en la…» → bien común | — |
+| 39 | I~: диктант | на слух «Aquí la inseguridad ciudadana es un gal…» → inseguridad ciudadana | — |
+| 40 | B: сборка | Todo el vecindario lo sabe. | — |
+| 41 | B: сборка | Me miró con recelo. | — |
+| 42 | C~: выбор на слух | на слух «El perro olió mi tortilla con recelo y …» → Пёс с опаской понюхал мою тортилью и уш… | — |
+| 43 | C~: выбор на слух | на слух «Es tan cívica que recoge hasta los pape…» → Она такая сознательная, что подбирает д… | — |
+| 44 | F: мастер фраз | Ya no tiene lana. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cartel_92×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@cartel_92×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ W×2 M I×2 M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `pueblo_vacio/escucha_uno` — «На слух · Четыре ребёнка»
 
@@ -266,8 +272,8 @@
 ## Урок `pueblo_vacio/verano` — «El mismo verano, tres veces»
 
 - **Цель:** прочитать, как трое из одной семьи помнят одни и те же две недели.
-- **Длина:** 19 шагов, около 13 минут. **Новая лексика:** el salto generacional, la ceguera.
-- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 20 шагов, около 14 минут. **Новая лексика:** el salto generacional, la ceguera.
+- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -283,15 +289,16 @@
 | 10 | I: ввод | Разрыв поколений одной фразой: «А что такое кассета?» — спр… → salto generacional | — |
 | 11 | I: ввод | Это была не слепота: чашка стояла перед ним, раковина тоже.… → ceguera | — |
 | 12 | I: ввод | ¿Cómo se dice «слепота»? (con el o la) → la ceguera | — |
-| 13 | I: ввод | Que nadie (preguntar) ___ nada es el problema de esta famil… → pregunte | — |
-| 14 | I: ввод | Después de treinta años, la peluquería sigue (oler) ___ igu… → oliendo | — |
-| 15 | B: сборка | Que una niña sepa sumar ha salvado la escuela. | — |
-| 16 | C~: выбор на слух | на слух «El salto generacional en una frase: «¿Q…» → Разрыв поколений одной фразой: «А что т… | — |
-| 17 | C~: выбор на слух | на слух «Lo suyo no era ceguera: la taza estaba …» → Это была не слепота: чашка стояла перед… | — |
-| 18 | O: письмо по признакам | Cuenta la misma cena (o el mismo viaje) dos veces: primero …; образец: El abuelo. Vino mi nieto a cenar. Estuv… | — |
-| 19 | F: мастер фраз | Lo adivinan. | — |
+| 13 | I: ввод | ¿Cómo se dice «разрыв поколений»? (con el o la) → el salto generacional | — |
+| 14 | I: ввод | Que nadie (preguntar) ___ nada es el problema de esta famil… → pregunte | — |
+| 15 | I: ввод | Después de treinta años, la peluquería sigue (oler) ___ igu… → oliendo | — |
+| 16 | B: сборка | Que una niña sepa sumar ha salvado la escuela. | — |
+| 17 | C~: выбор на слух | на слух «El salto generacional en una frase: «¿Q…» → Разрыв поколений одной фразой: «А что т… | — |
+| 18 | C~: выбор на слух | на слух «Lo suyo no era ceguera: la taza estaba …» → Это была не слепота: чашка стояла перед… | — |
+| 19 | O: письмо по признакам | Cuenta la misma cena (o el mismo viaje) dos veces: primero …; образец: El abuelo. Vino mi nieto a cenar. Estuv… | — |
+| 20 | F: мастер фраз | Lo adivinan. | — |
 
-Сигнатура: `T(text+table+reading) C@tres_veranos×4 W×2 M×2 I×5 B C~×2 O F`
+Сигнатура: `T(text+table+reading) C@tres_veranos×4 W×2 M×2 I×6 B C~×2 O F`
 
 ## Урок `pueblo_vacio/no_porque` — «No porque no nos quiera»
 
@@ -346,8 +353,8 @@
 ## Урок `pueblo_vacio/vocab_leyes` — «¿Quién manda en cuatro niños?»
 
 - **Цель:** понять письмо о законах, автономии и правах.
-- **Длина:** 43 шага, около 20 минут. **Новая лексика:** la comunidad autónoma, el estatuto, tomar medidas, reivindicativo, la rebeldía, la autoafirmación, centralista, anticonstitucional.
-- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** la comunidad autónoma, el estatuto, tomar medidas, reivindicativo, la rebeldía, la autoafirmación, centralista, anticonstitucional.
+- **Интерактив:** выбор 9, ввод 17, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -361,47 +368,49 @@
 | 8 | W | новое слово: reivindicativo — боевой, отстаивающий права | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (tomar medidas — принимать меры…) | — |
 | 10 | I: ввод | ¿Cómo se dice «автономное сообщество»? (con el o la) → la comunidad autónoma | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la comunidad autónoma — автономное сообщество…) | — |
-| 12 | I: ввод | В моём доме каждая комната — автономия, а ванная — граница.… → comunidad autónoma | — |
-| 13 | I: ввод | В уставе клуба две статьи: не плакать и приносить пиво. El … → estatuto | — |
-| 14 | I: ввод | Мэрия сняла мерки — с ямы, рулеткой. El ayuntamiento ___: l… → tomó medidas | — |
-| 15 | I: ввод | Самый боевой плакат был у моего деда: «Хочу сесть». La panc… → reivindicativa | — |
-| 16 | W | новое слово: la rebeldía — бунтарство | — |
-| 17 | W | новое слово: la autoafirmación — самоутверждение | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la rebeldía — бунтарство…) | — |
-| 19 | I: ввод | ¿Cómo se dice «боевой, отстаивающий права»? → reivindicativo | — |
-| 20 | W | новое слово: centralista — централистский | — |
-| 21 | W | новое слово: anticonstitucional — антиконституционный | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (centralista — централистский…) | — |
-| 23 | I~: диктант | на слух «la rebeldía» → la rebeldía | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la rebeldía — бунтарство…) | — |
-| 25 | I: ввод | Её бунт длился один вечер: она покрасила волосы в зелёный и… → rebeldía | — |
-| 26 | I: ввод | Галстук по воскресеньям был его единственным способом самоу… → autoafirmación | — |
-| 27 | I: ввод | La ley era ___.Закон был антиконституционным. → anticonstitucional | — |
-| 28 | C: выбор | Mi hermana es ___: todo se decide en su sofá. — Моя сестра … → centralista | — |
-| 29 | C: выбор | Mi hijo dice que hacer la cama es ___. — Мой сын говорит, ч… → anticonstitucional | — |
-| 30 | C: выбор | Aragón, Galicia, Andalucía… → Son comunidades autónomas. | — |
-| 31 | C: выбор | Tiene quince años y ha dicho que no a todo, hasta al postre. → Es rebeldía. | — |
-| 32 | C: выбор | Vio la gotera, llamó al fontanero y puso un cubo. → Tomó medidas. | — |
-| 33 | I: ввод | Después del tercer incendio en la cocina decidimos tomar (m… → medidas | — |
-| 34 | I: ввод | La carta de los vecinos era muy (reivindicativo) ___: pedía… → reivindicativa | — |
-| 35 | I: ввод | España está dividida en diecisiete ___ autónomas. → comunidades | — |
-| 36 | I~: диктант | на слух «En mi casa cada cuarto es una comunidad…» → comunidad autónoma | — |
-| 37 | I~: диктант | на слух «La pancarta más reivindicativa era la d…» → reivindicativa | — |
-| 38 | B: сборка | España tiene diecisiete comunidades autónomas. | — |
-| 39 | B: сборка | Hay que tomar medidas. | — |
-| 40 | C~: выбор на слух | на слух «El estatuto del club tiene dos artículo…» → В уставе клуба две статьи: не плакать и… | — |
-| 41 | C~: выбор на слух | на слух «Su rebeldía duró una tarde: se tiñó el …» → Её бунт длился один вечер: она покрасил… | — |
-| 42 | O: письмо по признакам | Escribe el estatuto de tu casa: tres artículos con su númer…; образец: Artículo 1. En esta casa nadie dice «ya… | — |
-| 43 | F: мастер фраз | Aquí se suma, no se resta. | — |
+| 11 | I: ввод | ¿Cómo se dice «устав»? (con el o la) → el estatuto | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la comunidad autónoma — автономное сообщество…) | — |
+| 13 | I: ввод | В моём доме каждая комната — автономия, а ванная — граница.… → comunidad autónoma | — |
+| 14 | I: ввод | В уставе клуба две статьи: не плакать и приносить пиво. El … → estatuto | — |
+| 15 | I: ввод | Мэрия сняла мерки — с ямы, рулеткой. El ayuntamiento ___: l… → tomó medidas | — |
+| 16 | I: ввод | Самый боевой плакат был у моего деда: «Хочу сесть». La panc… → reivindicativa | — |
+| 17 | W | новое слово: la rebeldía — бунтарство | — |
+| 18 | W | новое слово: la autoafirmación — самоутверждение | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la rebeldía — бунтарство…) | — |
+| 20 | I: ввод | ¿Cómo se dice «боевой, отстаивающий права»? → reivindicativo | — |
+| 21 | W | новое слово: centralista — централистский | — |
+| 22 | W | новое слово: anticonstitucional — антиконституционный | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (centralista — централистский…) | — |
+| 24 | I~: диктант | на слух «la rebeldía» → la rebeldía | — |
+| 25 | I: ввод | ¿Cómo se dice «самоутверждение»? (con el o la) → la autoafirmación | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la rebeldía — бунтарство…) | — |
+| 27 | I: ввод | Её бунт длился один вечер: она покрасила волосы в зелёный и… → rebeldía | — |
+| 28 | I: ввод | Галстук по воскресеньям был его единственным способом самоу… → autoafirmación | — |
+| 29 | I: ввод | La ley era ___.Закон был антиконституционным. → anticonstitucional | — |
+| 30 | C: выбор | Mi hermana es ___: todo se decide en su sofá. — Моя сестра … → centralista | — |
+| 31 | C: выбор | Mi hijo dice que hacer la cama es ___. — Мой сын говорит, ч… → anticonstitucional | — |
+| 32 | C: выбор | Aragón, Galicia, Andalucía… → Son comunidades autónomas. | — |
+| 33 | C: выбор | Tiene quince años y ha dicho que no a todo, hasta al postre. → Es rebeldía. | — |
+| 34 | C: выбор | Vio la gotera, llamó al fontanero y puso un cubo. → Tomó medidas. | — |
+| 35 | I: ввод | Después del tercer incendio en la cocina decidimos tomar (m… → medidas | — |
+| 36 | I: ввод | La carta de los vecinos era muy (reivindicativo) ___: pedía… → reivindicativa | — |
+| 37 | I: ввод | España está dividida en diecisiete ___ autónomas. → comunidades | — |
+| 38 | I~: диктант | на слух «En mi casa cada cuarto es una comunidad…» → comunidad autónoma | — |
+| 39 | I~: диктант | на слух «La pancarta más reivindicativa era la d…» → reivindicativa | — |
+| 40 | B: сборка | España tiene diecisiete comunidades autónomas. | — |
+| 41 | B: сборка | Hay que tomar medidas. | — |
+| 42 | C~: выбор на слух | на слух «El estatuto del club tiene dos artículo…» → В уставе клуба две статьи: не плакать и… | — |
+| 43 | C~: выбор на слух | на слух «Su rebeldía duró una tarde: se tiñó el …» → Её бунт длился один вечер: она покрасил… | — |
+| 44 | O: письмо по признакам | Escribe el estatuto de tu casa: tres artículos con su númer…; образец: Artículo 1. En esta casa nadie dice «ya… | — |
+| 45 | F: мастер фраз | Aquí se suma, no se resta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ley_92×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×3 C×5 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@ley_92×2 W×2 M W×2 M I×2 M I×4 W×2 M I W×2 M I~ I M I×3 C×5 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `pueblo_vacio/vocab_casa` — «Firmó ella por él»
 
 - **Цель:** говорить о старых порядках в семье и о том, что изменилось.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el machismo, machista, la mujer objeto.
-- **Интерактив:** выбор 8, ввод 7, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** el machismo, machista, la mujer objeto.
+- **Интерактив:** выбор 8, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -416,22 +425,23 @@
 | 9 | I: ввод | Дедушкин мачизм продержался до тех пор, пока бабушка не уех… → machismo | — |
 | 10 | I: ввод | Реклама была до того сексистской, что даже стиральная машин… → machista | — |
 | 11 | I: ввод | Luchan contra ___.Они борются с мачизмом. → el machismo | — |
-| 12 | C: выбор | Le ofrecieron un papel de ___ y pidió uno con frases. — Ей … → mujer objeto | — |
-| 13 | C: выбор | «La mesa la quita ella, que para eso es mujer». → Es un comentario machista. | — |
-| 14 | C: выбор | «Papá, nadie dice ya “chachi”». → Es un salto generacional. | — |
-| 15 | C: выбор | «No vi nada raro», dijo, con la casa llena de humo. → Es ceguera, de la que no se cura. | — |
-| 16 | I: ввод | «¿Y tu marido te deja?» es una pregunta muy (machismo → adj… → machista | — |
-| 17 | I: ввод | Entre su música y la mía hay un salto (generación → adjetiv… → generacional | — |
-| 18 | I~: диктант | на слух «El machismo de mi abuelo duró hasta que…» → machismo | — |
-| 19 | I~: диктант | на слух «El anuncio era tan machista que hasta l…» → machista | — |
-| 20 | B: сборка | Luchan contra el machismo. | — |
-| 21 | B: сборка | Fue un comentario machista. | — |
-| 22 | C~: выбор на слух | на слух «El machismo de mi abuelo duró hasta que…» → Дедушкин мачизм продержался до тех пор,… | — |
-| 23 | C~: выбор на слух | на слух «El anuncio era tan machista que hasta l…» → Реклама была до того сексистской, что д… | — |
-| 24 | O: письмо по признакам | Cuenta algo que tu abuela o tu madre no podía hacer, o que …; образец: Mi abuela aprendió a conducir a escondi… | — |
-| 25 | F: мастер фраз | No quiere decir que no haya sitio. | — |
+| 12 | I: ввод | ¿Cómo se dice «женщина как объект»? (con el o la) → la mujer objeto | — |
+| 13 | C: выбор | Le ofrecieron un papel de ___ y pidió uno con frases. — Ей … → mujer objeto | — |
+| 14 | C: выбор | «La mesa la quita ella, que para eso es mujer». → Es un comentario machista. | — |
+| 15 | C: выбор | «Papá, nadie dice ya “chachi”». → Es un salto generacional. | — |
+| 16 | C: выбор | «No vi nada raro», dijo, con la casa llena de humo. → Es ceguera, de la que no se cura. | — |
+| 17 | I: ввод | «¿Y tu marido te deja?» es una pregunta muy (machismo → adj… → machista | — |
+| 18 | I: ввод | Entre su música y la mía hay un salto (generación → adjetiv… → generacional | — |
+| 19 | I~: диктант | на слух «El machismo de mi abuelo duró hasta que…» → machismo | — |
+| 20 | I~: диктант | на слух «El anuncio era tan machista que hasta l…» → machista | — |
+| 21 | B: сборка | Luchan contra el machismo. | — |
+| 22 | B: сборка | Fue un comentario machista. | — |
+| 23 | C~: выбор на слух | на слух «El machismo de mi abuelo duró hasta que…» → Дедушкин мачизм продержался до тех пор,… | — |
+| 24 | C~: выбор на слух | на слух «El anuncio era tan machista que hasta l…» → Реклама была до того сексистской, что д… | — |
+| 25 | O: письмо по признакам | Cuenta algo que tu abuela o tu madre no podía hacer, o que …; образец: Mi abuela aprendió a conducir a escondi… | — |
+| 26 | F: мастер фраз | No quiere decir que no haya sitio. | — |
 
-Сигнатура: `T(text+table+dialogue) C@firma_92×2 W×3 M×2 I×3 C×4 I×2 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@firma_92×2 W×3 M×2 I×4 C×4 I×2 I~×2 B×2 C~×2 O F`
 
 ## Урок `pueblo_vacio/escucha_dos` — «На слух · Три лета»
 

@@ -448,8 +448,8 @@ function applyLessonDraft(L, opts) {
   if (!d) return;
   if (d.n !== S.steps.length) {
     // Незаконченный урок старой версии продолжится по исходному сценарию.
-    const original = S.steps.filter(st=>!st.practice);
-    if (d.n !== original.length) return;
+    const original = [S.steps.filter(st=>!st.more), S.steps.filter(st=>!st.practice)].find(x=>x.length===d.n);
+    if (!original) return;
     S.steps = original;
   }
   if (d.at >= S.steps.length) return;
@@ -472,11 +472,11 @@ function newSession(props) {
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
 // С B2 задания по-испански (решение автора), перевод слова остаётся.
 const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
-  recall:"Напишите по памяти", ask:"Вспомните по карточке: {}", article:" (с артиклем)", format:"По-испански"};
+  recall:"Напишите по-испански", recallArticle:"Напишите по-испански с артиклем", ask:"{}", article:"", format:"По-испански"};
 const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
-  recall:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+  recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
 const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
-function practicePrompt(w, variant, li) {
+function practicePrompt(w, variant, li, recall = false) {   // recall — только «Напишите по-испански»
   const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
   const info = {li, targets:[w.es], practice:true, key:"palabra|" + w.es, free:true, rule:[]};
@@ -484,7 +484,7 @@ function practicePrompt(w, variant, li) {
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
     format:T.format, explain, mistakes:{}, ...more});
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
-  if (simple && example && variant % 3 !== 1) {
+  if (simple && example && variant % 3 !== 1 && !recall) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
     const end = at + w.es.length;
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
@@ -493,13 +493,16 @@ function practicePrompt(w, variant, li) {
         T.gap + " · " + esc(w.ru));
     }
   }
-  if (simple && w.es.split(" ").length >= 3 && variant % 2)
+  if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
     return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
   if (simple) {
-    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (/^(el|la|los|las) /i.test(w.es) ? T.article : "");
-    if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
-    return input(prompt,w.es,T.recall);
+    // Перевод уже в условии, поэтому картинка слова (или заглушка) не выдаёт ответ.
+    const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
+    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
+    const img = w.img || w.ph ? w.es : "";
+    if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img}});
+    return input(prompt,w.es,title,{img});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -511,7 +514,28 @@ function practicePrompt(w, variant, li) {
 function smallPortions(steps, i) {
   const L = LESSONS[i];
   if (L.check || !L.words.length) return steps;
-  const out=[], later=[];
+  const base = portionSteps(steps, i, []);
+  const more = moreRecall(base, i);
+  return more.length ? portionSteps(steps, i, more) : base;
+}
+// До двух слов урока, которые иначе встретились бы только в парах: просим вписать их по переводу.
+// Сначала предметы и действия. Пропускаем пары форм, длинные обороты и слова, у перевода которых есть другой ответ.
+const MORE_RECALL = 2;
+function moreRecall(steps, i) {
+  const asked = new Set(steps.flatMap(st => st.practice ? (st.type === "match" ? [] : st.targets)
+    : st.type === "write" ? st.a || [] : st.type === "build" ? [st.es] : []).map(wNorm));
+  const meanings = new Map();
+  for (const w of WORDS.values()) if (w.li <= i) meanings.set(w.ru, (meanings.get(w.ru) || 0) + 1);
+  const rank = w => ["noun", "verb"].includes(w.pos) ? 0 : w.pos === "adj" ? 1 : 2;
+  return steps.filter(st => st.type === "word").map(st => WORDS.get(st.word.es) || st.word)
+    .filter(w => w.srs && !asked.has(wNorm(w.es)) && (meanings.get(w.ru) || 0) < 2
+      && /^[¡¿a-záéíóúüñ ,?!]+$/iu.test(w.es) && w.es.split(" ").length <= 4)
+    .sort((a, b) => rank(a) - rank(b)).slice(0, MORE_RECALL);
+}
+function portionSteps(steps, i, more) {
+  const out=[], later=[], shown=new Set();
+  const waiting=more.slice();
+  const moreStep=w=>({...practicePrompt(w,0,i,true),more:true});
   let group=0;
   for(let k=0;k<steps.length;){
     if(steps[k].type!=="word"){out.push(steps[k++]);continue;}
@@ -537,10 +561,14 @@ function smallPortions(steps, i) {
       }
       // Возвращаемся к прошлой порции после новой. Последнюю проверяем после авторской практики.
       if(later.length)out.push(later.shift());
+      const old=waiting.findIndex(w=>shown.has(w.es));
+      if(old>=0)out.push(moreStep(waiting.splice(old,1)[0]));
+      targets.forEach(es=>shown.add(es));
       if(n>1)later.push(practicePrompt(pack[(i+group)%n],i+group,i));
       group++;
     }
   }
+  later.push(...waiting.map(moreStep));
   if(later.length){
     // Сохраняем финальную миссию и не прерываем диалог между репликами.
     const last = out.findLastIndex(s=>s.type==="word"||s.practice);
@@ -882,7 +910,7 @@ function altStep(st) {
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
              correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
-  return { ...st, say: "", title: "", q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
+  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
 }
 function useNoAudio() {
@@ -929,7 +957,8 @@ function chatHTML(st) {
 }
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
-const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : ""; };
+// ph — картинки ещё нет: серый квадрат, имя файла — в data-ph (content/art/zaglushki.json).
+const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : w?.ph ? `<span class="qpic qph" data-ph="${esc(w.ph)}" aria-hidden="true"></span>` : ""; };
 
 let S = null;   // текущее занятие
 let view = { tab: "home", level: null };

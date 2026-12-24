@@ -9,8 +9,8 @@
 ## Урок `me_alegro/radio` — «Nadie duerme»
 
 - **Цель:** понять первый звонок в ночной эфир.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** el sentimiento, la emoción, la pena, la lástima.
-- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el sentimiento, la emoción, la pena, la lástima.
+- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,20 +25,22 @@
 | 9 | W | новое слово: la lástima — жалость | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la pena — грусть, жалость…) | — |
 | 11 | I~: диктант | на слух «el sentimiento» → el sentimiento | — |
-| 12 | M: пары | Соедините пары: 3 пар (el sentimiento — чувство…) | — |
-| 13 | T: text | Антонио говорит: Me encanta que toque — «я обожаю, что она играет». Она действительно игр… | — |
-| 14 | C: выбор | Mi vecina toca el violín. → Факт. | — |
-| 15 | I: ввод | Вспомните по карточке: жалость (с артиклем) → la lástima | — |
-| 16 | C: выбор | Me encanta que toque el violín. → Чувство. | — |
-| 17 | I: ввод | Он не умеет скрывать свои чувства. No sabe esconder sus ___. → sentimientos | — |
-| 18 | I: ввод | Как волнительно! ¡Qué ___! → emoción | — |
-| 19 | I: ввод | Как жаль! ¡Qué ___! → pena | — |
-| 20 | I: ввод | Как жаль, билетов нет! ¡Qué ___, no hay entradas! → lástima | — |
-| 21 | C~: выбор на слух | на слух «No sabe esconder sus sentimientos.» → Он не умеет скрывать свои чувства. | — |
-| 22 | C~: выбор на слух | на слух «Me da pena tirar los libros.» → Мне жалко выбрасывать книги. | — |
-| 23 | B: сборка | Lloró de emoción. | — |
+| 12 | I: ввод | волнение, эмоция → la emoción | — |
+| 13 | M: пары | Соедините пары: 3 пар (el sentimiento — чувство…) | — |
+| 14 | T: text | Антонио говорит: Me encanta que toque — «я обожаю, что она играет». Она действительно игр… | — |
+| 15 | C: выбор | Mi vecina toca el violín. → Факт. | — |
+| 16 | I: ввод | жалость → la lástima | — |
+| 17 | I: ввод | грусть, жалость → la pena | — |
+| 18 | C: выбор | Me encanta que toque el violín. → Чувство. | — |
+| 19 | I: ввод | Он не умеет скрывать свои чувства. No sabe esconder sus ___. → sentimientos | — |
+| 20 | I: ввод | Как волнительно! ¡Qué ___! → emoción | — |
+| 21 | I: ввод | Как жаль! ¡Qué ___! → pena | — |
+| 22 | I: ввод | Как жаль, билетов нет! ¡Qué ___, no hay entradas! → lástima | — |
+| 23 | C~: выбор на слух | на слух «No sabe esconder sus sentimientos.» → Он не умеет скрывать свои чувства. | — |
+| 24 | C~: выбор на слух | на слух «Me da pena tirar los libros.» → Мне жалко выбрасывать книги. | — |
+| 25 | B: сборка | Lloró de emoción. | — |
 
-Сигнатура: `T(text+dialogue) C@antonio×3 W×2 M W×2 M I~ M T(text) C I C I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@antonio×3 W×2 M W×2 M I~ I M T(text) C I×2 C I×4 C~×2 B`
 
 ## Урок `me_alegro/me_alegra` — «Me alegro de que vengas»
 
@@ -59,7 +61,7 @@
 | 9 | I: ввод | Me da pena que no (venir, tú) ___ con nosotros. → vengas | — |
 | 10 | I: ввод | Siento que (tener, usted) ___ que esperar. → tenga | — |
 | 11 | W | новое слово: alegrar — радовать | — |
-| 12 | I: ввод | Вспомните по карточке: радовать → alegrar | — |
+| 12 | I: ввод | радовать → alegrar | — |
 | 13 | I: ввод | Мы рады, что вы остаётесь. Nos ___ que os quedéis. → alegra | — |
 | 14 | C~: выбор на слух | на слух «Siento no poder ayudarte.» → Мне жаль, что я не могу тебе помочь. | — |
 | 15 | C~: выбор на слух | на слух «Me alegra que te quedes.» → Я рад, что ты остаёшься. | — |
@@ -74,8 +76,8 @@
 ## Урок `me_alegro/vocab_miedo` — «¡Qué susto!»
 
 - **Цель:** говорить о страхе и спокойствии.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** asustar, temer, el pánico, los nervios, la calma, calmarse, tranquilizar, quedarse tranquilo.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** asustar, temer, el pánico, los nervios, la calma, calmarse, tranquilizar, quedarse tranquilo.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,36 +88,38 @@
 | 5 | W | новое слово: el pánico — паника | — |
 | 6 | W | новое слово: los nervios — нервы | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el pánico — паника…) | — |
-| 8 | I: ввод | Вспомните по карточке: пугать → asustar | — |
-| 9 | M: пары | Соедините пары: 4 пар (asustar — пугать…) | — |
-| 10 | W | новое слово: la calma — спокойствие | — |
-| 11 | W | новое слово: calmarse — успокоиться | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la calma — спокойствие…) | — |
-| 13 | I~: диктант | на слух «los nervios» → los nervios | — |
-| 14 | W | новое слово: tranquilizar — успокаивать | — |
-| 15 | W | новое слово: quedarse tranquilo — успокоиться, не волноваться | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (tranquilizar — успокаивать…) | — |
-| 17 | I: ввод | Mantén ___.Сохраняй спокойствие. → la calma | — |
-| 18 | C: выбор | Vamos a hablarlo con ___. — Давай спокойно это обсудим. → calma | — |
-| 19 | C: выбор | Cuando ___, empezó a hablar. — Успокоившись, он заговорил. → se calmó | — |
-| 20 | C: выбор | El médico ___ a la madre. — Врач успокоил маму. → tranquilizó | — |
-| 21 | I: ввод | Вспомните по карточке: успокоиться, не волноваться → quedarse tranquilo | — |
-| 22 | C: выбор | ___, yo me ocupo. — Не волнуйся, я этим займусь. → Quédate tranquilo | — |
-| 23 | T: dialogue | Шаги наверху | — |
-| 24 | C: выбор | ¿De dónde vienen los ruidos? → De arriba. | `desvan` |
-| 25 | C: выбор | ¿Quién está más tranquila? → La abuela. | `desvan` |
-| 26 | C: выбор | ¿Por qué pone música la locutora? → No sabe qué decir. | `desvan` |
-| 27 | I: ввод | Не пугай детей. No ___ a los niños. → asustes | — |
-| 28 | I: ввод | Нет повода для паники. No hay motivo para el ___. → pánico | — |
-| 29 | I: ввод | Давай спокойно это обсудим. Vamos a hablarlo con ___. → calma | — |
-| 30 | I: ввод | Врач успокоил маму. El médico ___ a la madre. → tranquilizó | — |
-| 31 | I: ввод | Respira y habla despacio. ¡___! (calmarse, tú) → Cálmate | — |
-| 32 | I: ввод | No tengas miedo: no quería ___. (asustarte) → asustarte | — |
-| 33 | C~: выбор на слух | на слух «No tienes nada que temer.» → Тебе нечего бояться. | — |
-| 34 | C~: выбор на слух | на слух «Llámame y me quedo tranquila.» → Позвони, и я успокоюсь. | — |
-| 35 | B: сборка | Quédate tranquilo, yo me ocupo. | — |
+| 8 | I: ввод | пугать → asustar | — |
+| 9 | I: ввод | бояться, опасаться → temer | — |
+| 10 | M: пары | Соедините пары: 4 пар (asustar — пугать…) | — |
+| 11 | W | новое слово: la calma — спокойствие | — |
+| 12 | W | новое слово: calmarse — успокоиться | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la calma — спокойствие…) | — |
+| 14 | I~: диктант | на слух «los nervios» → los nervios | — |
+| 15 | I: ввод | паника → el pánico | — |
+| 16 | W | новое слово: tranquilizar — успокаивать | — |
+| 17 | W | новое слово: quedarse tranquilo — успокоиться, не волноваться | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (tranquilizar — успокаивать…) | — |
+| 19 | I: ввод | Mantén ___.Сохраняй спокойствие. → la calma | — |
+| 20 | C: выбор | Vamos a hablarlo con ___. — Давай спокойно это обсудим. → calma | — |
+| 21 | C: выбор | Cuando ___, empezó a hablar. — Успокоившись, он заговорил. → se calmó | — |
+| 22 | C: выбор | El médico ___ a la madre. — Врач успокоил маму. → tranquilizó | — |
+| 23 | I: ввод | успокоиться, не волноваться → quedarse tranquilo | — |
+| 24 | C: выбор | ___, yo me ocupo. — Не волнуйся, я этим займусь. → Quédate tranquilo | — |
+| 25 | T: dialogue | Шаги наверху | — |
+| 26 | C: выбор | ¿De dónde vienen los ruidos? → De arriba. | `desvan` |
+| 27 | C: выбор | ¿Quién está más tranquila? → La abuela. | `desvan` |
+| 28 | C: выбор | ¿Por qué pone música la locutora? → No sabe qué decir. | `desvan` |
+| 29 | I: ввод | Не пугай детей. No ___ a los niños. → asustes | — |
+| 30 | I: ввод | Нет повода для паники. No hay motivo para el ___. → pánico | — |
+| 31 | I: ввод | Давай спокойно это обсудим. Vamos a hablarlo con ___. → calma | — |
+| 32 | I: ввод | Врач успокоил маму. El médico ___ a la madre. → tranquilizó | — |
+| 33 | I: ввод | Respira y habla despacio. ¡___! (calmarse, tú) → Cálmate | — |
+| 34 | I: ввод | No tengas miedo: no quería ___. (asustarte) → asustarte | — |
+| 35 | C~: выбор на слух | на слух «No tienes nada que temer.» → Тебе нечего бояться. | — |
+| 36 | C~: выбор на слух | на слух «Llámame y me quedo tranquila.» → Позвони, и я успокоюсь. | — |
+| 37 | B: сборка | Quédate tranquilo, yo me ocupo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@desvan×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(dialogue) C@desvan×3 I×6 C~×2 B`
 
 ## Урок `me_alegro/escucha_miedo` — «На слух · Ночные звонки»
 
@@ -143,8 +147,8 @@
 ## Урок `me_alegro/me_pone` — «Me da rabia que…»
 
 - **Цель:** сказать, что злит и смущает.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** la rabia, dar rabia, me pone nervioso, triste.
-- **Интерактив:** выбор 5, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** la rabia, dar rabia, me pone nervioso, triste.
+- **Интерактив:** выбор 5, ввод 10, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -156,28 +160,30 @@
 | 6 | M: пары | Соедините пары: 3 пар (la rabia — злость, досада…) | — |
 | 7 | T: table + note | Модели чувства | — |
 | 8 | C: выбор | Me ___ nervioso los exámenes. → ponen | — |
-| 9 | I: ввод | Вспомните по карточке: меня нервирует, печалит → me pone nervioso, triste | — |
-| 10 | C: выбор | Me ___ rabia que llegues tarde. → da | — |
-| 11 | C: выбор | Me molesta que ___ con la boca abierta. (он) → coma | — |
-| 12 | I: ввод | Me da miedo que (conducir, tú) ___ tan deprisa. → conduzcas | — |
-| 13 | I: ввод | A Sergio le molesta que la gente no (saludar) ___. → salude | — |
-| 14 | I: ввод | Me pone contento que (hacer) ___ sol. → haga | — |
-| 15 | C~: выбор на слух | на слух «Me da vergüenza hablar por la radio.» → Я стесняюсь говорить по радио. | — |
-| 16 | C~: выбор на слух | на слух «Les da rabia que ganemos siempre.» → Их злит, что мы всегда выигрываем. | — |
-| 17 | I: ввод | Какая досада! ¡Qué ___! → rabia | — |
-| 18 | I: ввод | Их злит, что ты не отвечаешь. ___ que no contestes. → Les da rabia | — |
-| 19 | I: ввод | Эта песня меня печалит. Esta canción me pone ___. → triste | — |
-| 20 | B: сборка | Me pone nervioso que me miren. | — |
-| 21 | I: ввод | Меня злит, что ты не звонишь. → Me da rabia que no llames | — |
-| 22 | O: письмо по признакам | Что вас раздражает в городе, дома или в сети? Три фразы, ра…; образец: Me da rabia que la gente hable por telé… | — |
+| 9 | I: ввод | меня нервирует, печалит → me pone nervioso, triste | — |
+| 10 | I: ввод | злость, досада → la rabia | — |
+| 11 | I: ввод | злить, бесить → dar rabia | — |
+| 12 | C: выбор | Me ___ rabia que llegues tarde. → da | — |
+| 13 | C: выбор | Me molesta que ___ con la boca abierta. (он) → coma | — |
+| 14 | I: ввод | Me da miedo que (conducir, tú) ___ tan deprisa. → conduzcas | — |
+| 15 | I: ввод | A Sergio le molesta que la gente no (saludar) ___. → salude | — |
+| 16 | I: ввод | Me pone contento que (hacer) ___ sol. → haga | — |
+| 17 | C~: выбор на слух | на слух «Me da vergüenza hablar por la radio.» → Я стесняюсь говорить по радио. | — |
+| 18 | C~: выбор на слух | на слух «Les da rabia que ganemos siempre.» → Их злит, что мы всегда выигрываем. | — |
+| 19 | I: ввод | Какая досада! ¡Qué ___! → rabia | — |
+| 20 | I: ввод | Их злит, что ты не отвечаешь. ___ que no contestes. → Les da rabia | — |
+| 21 | I: ввод | Эта песня меня печалит. Esta canción me pone ___. → triste | — |
+| 22 | B: сборка | Me pone nervioso que me miren. | — |
+| 23 | I: ввод | Меня злит, что ты не звонишь. → Me da rabia que no llames | — |
+| 24 | O: письмо по признакам | Что вас раздражает в городе, дома или в сети? Три фразы, ра…; образец: Me da rabia que la gente hable por telé… | — |
 
-Сигнатура: `T(text) W×3 M×2 T(table+note) C I C×2 I×3 C~×2 I×3 B I O`
+Сигнатура: `T(text) W×3 M×2 T(table+note) C I×3 C×2 I×3 C~×2 I×3 B I O`
 
 ## Урок `me_alegro/vocab_decepcion` — «Me llevé un disgusto»
 
 - **Цель:** рассказать об огорчении.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** el disgusto, llevarse un disgusto, decepcionar, decepcionado/a, la desgracia, por desgracia, sufrir, soportar.
-- **Интерактив:** выбор 9, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el disgusto, llevarse un disgusto, decepcionar, decepcionado/a, la desgracia, por desgracia, sufrir, soportar.
+- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -189,35 +195,37 @@
 | 6 | W | новое слово: decepcionado/a — разочарованный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (decepcionar — разочаровывать…) | — |
 | 8 | B: сборка | llevarse un disgusto | — |
-| 9 | C: выбор | Dejar la universidad fue un ___ para sus padres. — Он броси… → disgusto | — |
-| 10 | C: выбор | No quiero que ___. — Не хочу, чтобы ты огорчался. → te lleves un disgusto | — |
-| 11 | C: выбор | No quiero ___. — Не хочу тебя разочаровать. → decepcionarte | — |
-| 12 | C: выбор | Salimos del cine ___. — Мы вышли из кино разочарованные. → decepcionados | — |
-| 13 | W | новое слово: la desgracia — несчастье, беда | — |
-| 14 | W | новое слово: por desgracia — к сожалению | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (la desgracia — несчастье, беда…) | — |
-| 16 | I~: диктант | на слух «decepcionar» → decepcionar | — |
-| 17 | W | новое слово: sufrir — страдать | — |
-| 18 | W | новое слово: soportar — выносить, терпеть | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (sufrir — страдать…) | — |
-| 20 | I: ввод | ___, ya no hay billetes.К сожалению, билетов уже нет. → por desgracia | — |
-| 21 | M: пары | Соедините пары: 4 пар (la desgracia — несчастье, беда…) | — |
-| 22 | I: ввод | Вспомните по карточке: страдать → sufrir | — |
-| 23 | T: dialogue | Звонок из Леона | — |
-| 24 | C: выбор | ¿Por qué estaba decepcionada Natalia? → Pensaba que su amiga se había olvidado … | `natalia` |
-| 25 | C: выбор | ¿Por qué no habló con su amiga? → No le gusta discutir. | `natalia` |
-| 26 | C: выбор | ¿Qué error cometió Natalia? → Se equivocó de fecha. | `natalia` |
-| 27 | I: ввод | Не хочу тебя разочаровать. No quiero ___. → decepcionarte | — |
-| 28 | I: ввод | Мы вышли из кино разочарованные. Salimos del cine ___. → decepcionados | — |
-| 29 | I: ввод | Беда не приходит одна. Las ___ nunca vienen solas. → desgracias | — |
-| 30 | I: ввод | Как ты терпишь этот шум? ¿Cómo ___ este ruido? → soportas | — |
-| 31 | I: ввод | No me gustó nada: me ___. → decepcionó | — |
-| 32 | I: ввод | Odio el calor: no lo ___. → soporto | — |
-| 33 | C~: выбор на слух | на слух «No quiero que te lleves un disgusto.» → Не хочу, чтобы ты огорчался. | — |
-| 34 | C~: выбор на слух | на слух «Por desgracia, llegamos tarde.» → К сожалению, мы опоздали. | — |
-| 35 | B: сборка | Por desgracia, ya no hay billetes. | — |
+| 9 | I: ввод | огорчение → el disgusto | — |
+| 10 | C: выбор | Dejar la universidad fue un ___ para sus padres. — Он броси… → disgusto | — |
+| 11 | C: выбор | No quiero que ___. — Не хочу, чтобы ты огорчался. → te lleves un disgusto | — |
+| 12 | C: выбор | No quiero ___. — Не хочу тебя разочаровать. → decepcionarte | — |
+| 13 | C: выбор | Salimos del cine ___. — Мы вышли из кино разочарованные. → decepcionados | — |
+| 14 | W | новое слово: la desgracia — несчастье, беда | — |
+| 15 | W | новое слово: por desgracia — к сожалению | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (la desgracia — несчастье, беда…) | — |
+| 17 | I~: диктант | на слух «decepcionar» → decepcionar | — |
+| 18 | W | новое слово: sufrir — страдать | — |
+| 19 | W | новое слово: soportar — выносить, терпеть | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (sufrir — страдать…) | — |
+| 21 | I: ввод | ___, ya no hay billetes.К сожалению, билетов уже нет. → por desgracia | — |
+| 22 | I: ввод | несчастье, беда → la desgracia | — |
+| 23 | M: пары | Соедините пары: 4 пар (la desgracia — несчастье, беда…) | — |
+| 24 | I: ввод | страдать → sufrir | — |
+| 25 | T: dialogue | Звонок из Леона | — |
+| 26 | C: выбор | ¿Por qué estaba decepcionada Natalia? → Pensaba que su amiga se había olvidado … | `natalia` |
+| 27 | C: выбор | ¿Por qué no habló con su amiga? → No le gusta discutir. | `natalia` |
+| 28 | C: выбор | ¿Qué error cometió Natalia? → Se equivocó de fecha. | `natalia` |
+| 29 | I: ввод | Не хочу тебя разочаровать. No quiero ___. → decepcionarte | — |
+| 30 | I: ввод | Мы вышли из кино разочарованные. Salimos del cine ___. → decepcionados | — |
+| 31 | I: ввод | Беда не приходит одна. Las ___ nunca vienen solas. → desgracias | — |
+| 32 | I: ввод | Как ты терпишь этот шум? ¿Cómo ___ este ruido? → soportas | — |
+| 33 | I: ввод | No me gustó nada: me ___. → decepcionó | — |
+| 34 | I: ввод | Odio el calor: no lo ___. → soporto | — |
+| 35 | C~: выбор на слух | на слух «No quiero que te lleves un disgusto.» → Не хочу, чтобы ты огорчался. | — |
+| 36 | C~: выбор на слух | на слух «Por desgracia, llegamos tarde.» → К сожалению, мы опоздали. | — |
+| 37 | B: сборка | Por desgracia, ya no hay billetes. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B C×4 W×2 M I~ W×2 M I M I T(dialogue) C@natalia×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M B I C×4 W×2 M I~ W×2 M I×2 M I T(dialogue) C@natalia×3 I×6 C~×2 B`
 
 ## Урок `me_alegro/repaso_1` — «Вспоминаем · фасад · дворник»
 
@@ -243,8 +251,8 @@
 ## Урок `me_alegro/llamadas` — «Tres llamadas antes de las cuatro»
 
 - **Цель:** прочитать три истории и понять, чего хотят звонящие.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la envidia, celoso/a, insoportable, de buen humor.
-- **Интерактив:** выбор 7, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la envidia, celoso/a, insoportable, de buen humor.
+- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -256,24 +264,25 @@
 | 6 | W | новое слово: de buen humor — в хорошем настроении | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (insoportable — невыносимый…) | — |
 | 8 | C: выбор |  → celoso/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (la envidia — зависть…) | — |
-| 10 | I: ввод | Hace un calor ___.Стоит невыносимая жара. → insoportable | — |
-| 11 | T: reading + table | El cuaderno de la locutora | — |
-| 12 | C: выбор | ¿Qué cambió Sergio después de llamar? → Saludó él primero. | `cuaderno` |
-| 13 | C: выбор | ¿De quién está celoso el marido de Silvia? → De un animal. | `cuaderno` |
-| 14 | C: выбор | ¿Qué quiere el marido en realidad? → Que su mujer lo salude con alegría. | `cuaderno` |
-| 15 | C: выбор | ¿En qué trabaja el hombre sin nombre? → Hace pan. | `cuaderno` |
-| 16 | C: выбор | ¿Qué piensan los oyentes de él? → Les gusta que hable. | `cuaderno` |
-| 17 | I: ввод | Завидую! Неделя на пляже! ¡Qué ___! ¡Una semana en la playa! → envidia | — |
-| 18 | I: ввод | Собака ревнует к малышу. El perro está ___ del bebé. → celoso | — |
-| 19 | I: ввод | Голодный он невыносим. Cuando tiene hambre, está ___. → insoportable | — |
-| 20 | I: ввод | От солнца у меня поднимается настроение. El sol me pone ___. → de buen humor | — |
-| 21 | I: ввод | A Sergio le molesta que nadie (saludar) ___. → salude | — |
-| 22 | I: ввод | Al marido le da rabia que la perra (dormir) ___ en su sitio. → duerma | — |
-| 23 | C~: выбор на слух | на слух «El perro está celoso del bebé.» → Собака ревнует к малышу. | — |
-| 24 | B: сборка | Me da envidia tu jardín. | — |
+| 9 | I: ввод | зависть → la envidia | — |
+| 10 | M: пары | Соедините пары: 4 пар (la envidia — зависть…) | — |
+| 11 | I: ввод | Hace un calor ___.Стоит невыносимая жара. → insoportable | — |
+| 12 | T: reading + table | El cuaderno de la locutora | — |
+| 13 | C: выбор | ¿Qué cambió Sergio después de llamar? → Saludó él primero. | `cuaderno` |
+| 14 | C: выбор | ¿De quién está celoso el marido de Silvia? → De un animal. | `cuaderno` |
+| 15 | C: выбор | ¿Qué quiere el marido en realidad? → Que su mujer lo salude con alegría. | `cuaderno` |
+| 16 | C: выбор | ¿En qué trabaja el hombre sin nombre? → Hace pan. | `cuaderno` |
+| 17 | C: выбор | ¿Qué piensan los oyentes de él? → Les gusta que hable. | `cuaderno` |
+| 18 | I: ввод | Завидую! Неделя на пляже! ¡Qué ___! ¡Una semana en la playa! → envidia | — |
+| 19 | I: ввод | Собака ревнует к малышу. El perro está ___ del bebé. → celoso | — |
+| 20 | I: ввод | Голодный он невыносим. Cuando tiene hambre, está ___. → insoportable | — |
+| 21 | I: ввод | От солнца у меня поднимается настроение. El sol me pone ___. → de buen humor | — |
+| 22 | I: ввод | A Sergio le molesta que nadie (saludar) ___. → salude | — |
+| 23 | I: ввод | Al marido le da rabia que la perra (dormir) ___ en su sitio. → duerma | — |
+| 24 | C~: выбор на слух | на слух «El perro está celoso del bebé.» → Собака ревнует к малышу. | — |
+| 25 | B: сборка | Me da envidia tu jardín. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M I T(reading+table) C@cuaderno×5 I×6 C~ B`
+Сигнатура: `T(text) W×2 M W×2 M V I M I T(reading+table) C@cuaderno×5 I×6 C~ B`
 
 ## Урок `me_alegro/es_normal` — «Es normal que tengas miedo»
 
@@ -309,8 +318,8 @@
 ## Урок `me_alegro/vocab_orgullo` — «Con orgullo y sin vergüenza»
 
 - **Цель:** говорить о гордости, стыде и смелости.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el orgullo, la vergüenza, el valor, tener el valor de, atreverse a, la confusión, afortunado/a, el gesto.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el orgullo, la vergüenza, el valor, tener el valor de, atreverse a, la confusión, afortunado/a, el gesto.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -322,35 +331,37 @@
 | 6 | W | новое слово: tener el valor de — решиться на, осмелиться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el valor — смелость; ценность…) | — |
 | 8 | I~: диктант | на слух «la vergüenza» → la vergüenza | — |
-| 9 | M: пары | Соедините пары: 4 пар (el orgullo — гордость…) | — |
-| 10 | W | новое слово: atreverse a — осмелиться | — |
-| 11 | W | новое слово: la confusión — путаница; смущение | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (atreverse a — осмелиться…) | — |
-| 13 | I: ввод | Вспомните по карточке: смелость; ценность (с артиклем) → el valor | — |
-| 14 | W | новое слово: afortunado/a — удачливый, счастливый | — |
-| 15 | W | новое слово: el gesto — жест | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (afortunado/a — удачливый, счастливый…) | — |
-| 17 | I: ввод | Вспомните по карточке: путаница; смущение (с артиклем) → la confusión | — |
-| 18 | C: выбор | Nadie se ___ a contestar. — Никто не осмелился ответить. → atrevió | — |
-| 19 | C: выбор | Hubo mucha ___ en la estación. — На вокзале была большая не… → confusión | — |
-| 20 | C: выбор | Los ___ ganaron un viaje. — Счастливчики выиграли поездку. → afortunados | — |
-| 21 | C: выбор |  → afortunado/a | — |
-| 22 | C: выбор | Le hizo un ___ con la mano. — Он подал ей знак рукой. → gesto | — |
-| 23 | T: dialogue | Братья у приёмника | — |
-| 24 | C: выбор | ¿Qué hizo Pablo por su hermano? → Le dejó su cama. | `hermanos2` |
-| 25 | C: выбор | ¿Por qué no se lo dice Álex directamente? → Le da vergüenza. | `hermanos2` |
-| 26 | C: выбор | ¿Cómo está Pablo al final? → Emocionado. | `hermanos2` |
-| 27 | I: ввод | Ты моя гордость. Eres mi ___. → orgullo | — |
-| 28 | I: ввод | Я стесняюсь танцевать. Me da ___ bailar. → vergüenza | — |
-| 29 | I: ввод | Никто не осмелился ответить. Nadie se ___ a contestar. → atrevió | — |
-| 30 | I: ввод | Он подал ей знак рукой. Le hizo un ___ con la mano. → gesto | — |
-| 31 | I: ввод | Mi hija ha ganado el concurso. ¡Qué ___! → orgullo | — |
-| 32 | I: ввод | Me he caído delante de todos. ¡Qué ___! → vergüenza | — |
-| 33 | C~: выбор на слух | на слух «No tuvo el valor de llamar.» → Он не решился позвонить. | — |
-| 34 | C~: выбор на слух | на слух «Hubo mucha confusión en la estación.» → На вокзале была большая неразбериха. | — |
-| 35 | B: сборка | No me atrevo a preguntar. | — |
+| 9 | I: ввод | гордость → el orgullo | — |
+| 10 | M: пары | Соедините пары: 4 пар (el orgullo — гордость…) | — |
+| 11 | W | новое слово: atreverse a — осмелиться | — |
+| 12 | W | новое слово: la confusión — путаница; смущение | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (atreverse a — осмелиться…) | — |
+| 14 | I: ввод | смелость; ценность → el valor | — |
+| 15 | W | новое слово: afortunado/a — удачливый, счастливый | — |
+| 16 | W | новое слово: el gesto — жест | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (afortunado/a — удачливый, счастливый…) | — |
+| 18 | I: ввод | путаница; смущение → la confusión | — |
+| 19 | C: выбор | Nadie se ___ a contestar. — Никто не осмелился ответить. → atrevió | — |
+| 20 | C: выбор | Hubo mucha ___ en la estación. — На вокзале была большая не… → confusión | — |
+| 21 | C: выбор | Los ___ ganaron un viaje. — Счастливчики выиграли поездку. → afortunados | — |
+| 22 | C: выбор |  → afortunado/a | — |
+| 23 | I: ввод | жест → el gesto | — |
+| 24 | C: выбор | Le hizo un ___ con la mano. — Он подал ей знак рукой. → gesto | — |
+| 25 | T: dialogue | Братья у приёмника | — |
+| 26 | C: выбор | ¿Qué hizo Pablo por su hermano? → Le dejó su cama. | `hermanos2` |
+| 27 | C: выбор | ¿Por qué no se lo dice Álex directamente? → Le da vergüenza. | `hermanos2` |
+| 28 | C: выбор | ¿Cómo está Pablo al final? → Emocionado. | `hermanos2` |
+| 29 | I: ввод | Ты моя гордость. Eres mi ___. → orgullo | — |
+| 30 | I: ввод | Я стесняюсь танцевать. Me da ___ bailar. → vergüenza | — |
+| 31 | I: ввод | Никто не осмелился ответить. Nadie se ___ a contestar. → atrevió | — |
+| 32 | I: ввод | Он подал ей знак рукой. Le hizo un ___ con la mano. → gesto | — |
+| 33 | I: ввод | Mi hija ha ganado el concurso. ¡Qué ___! → orgullo | — |
+| 34 | I: ввод | Me he caído delante de todos. ¡Qué ___! → vergüenza | — |
+| 35 | C~: выбор на слух | на слух «No tuvo el valor de llamar.» → Он не решился позвонить. | — |
+| 36 | C~: выбор на слух | на слух «Hubo mucha confusión en la estación.» → На вокзале была большая неразбериха. | — |
+| 37 | B: сборка | No me atrevo a preguntar. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 V C T(dialogue) C@hermanos2×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I C×3 V I C T(dialogue) C@hermanos2×3 I×6 C~×2 B`
 
 ## Урок `me_alegro/escucha_decepcion` — «На слух · Огорчения и зависть»
 
@@ -399,8 +410,8 @@
 ## Урок `me_alegro/vocab_alegria` — «Una buena noticia»
 
 - **Цель:** поделиться радостью и поддержать.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** emocionar, sorprender, agradar, la ilusión, la esperanza, el apoyo, la lágrima, expresar.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** emocionar, sorprender, agradar, la ilusión, la esperanza, el apoyo, la lágrima, expresar.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -412,35 +423,37 @@
 | 6 | W | новое слово: la ilusión — радостное ожидание, мечта | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (agradar — нравиться, быть приятным…) | — |
 | 8 | I~: диктант | на слух «emocionar» → emocionar | — |
-| 9 | C: выбор | Tus palabras nos ___ a todos. — Твои слова всех нас тронули. → emocionaron | — |
-| 10 | C: выбор | Quiero ___ a mi madre. — Хочу удивить маму. → sorprender | — |
-| 11 | C: выбор | Es difícil ___ a todos. — Трудно нравиться всем. → agradar | — |
-| 12 | C: выбор | Trabaja con ___. — Он работает с увлечением. → ilusión | — |
-| 13 | W | новое слово: la esperanza — надежда | — |
-| 14 | W | новое слово: el apoyo — поддержка | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (la esperanza — надежда…) | — |
-| 16 | I: ввод | Вспомните по карточке: радостное ожидание, мечта (с артикле… → la ilusión | — |
-| 17 | W | новое слово: la lágrima — слеза | — |
-| 18 | W | новое слово: expresar — выражать | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (la lágrima — слеза…) | — |
-| 20 | I: ввод | No pierdas ___.Не теряй надежды. → la esperanza | — |
-| 21 | M: пары | Соедините пары: 4 пар (la esperanza — надежда…) | — |
-| 22 | I~: диктант | на слух «expresar» → expresar | — |
-| 23 | T: dialogue | Хорошая новость | — |
-| 24 | C: выбор | ¿Por qué llama Marina a la radio? → Todos duermen en su casa. | `marina` |
-| 25 | C: выбор | ¿Quién la ayudó a no dejarlo? → Su abuelo. | `marina` |
-| 26 | C: выбор | ¿Qué le aconseja la locutora? → Dar la noticia ya. | `marina` |
-| 27 | I: ввод | Твои слова всех нас тронули. Tus palabras nos ___ a todos. → emocionaron | — |
-| 28 | I: ввод | Он работает с увлечением. Trabaja con ___. → ilusión | — |
-| 29 | I: ввод | Надежда умирает последней. La ___ es lo último que se pierd… → esperanza | — |
-| 30 | I: ввод | У неё были слёзы на глазах. Tenía ___ en los ojos. → lágrimas | — |
-| 31 | I: ввод | Espero mucho este viaje: me hace mucha ___. → ilusión | — |
-| 32 | I: ввод | Siempre estás a mi lado: gracias por tu ___. → apoyo | — |
-| 33 | C~: выбор на слух | на слух «Quiero sorprender a mi madre.» → Хочу удивить маму. | — |
-| 34 | C~: выбор на слух | на слух «No sé expresar lo que siento.» → Я не умею выразить, что чувствую. | — |
-| 35 | B: сборка | No pierdas la esperanza. | — |
+| 9 | I: ввод | удивлять → sorprender | — |
+| 10 | C: выбор | Tus palabras nos ___ a todos. — Твои слова всех нас тронули. → emocionaron | — |
+| 11 | C: выбор | Quiero ___ a mi madre. — Хочу удивить маму. → sorprender | — |
+| 12 | C: выбор | Es difícil ___ a todos. — Трудно нравиться всем. → agradar | — |
+| 13 | C: выбор | Trabaja con ___. — Он работает с увлечением. → ilusión | — |
+| 14 | W | новое слово: la esperanza — надежда | — |
+| 15 | W | новое слово: el apoyo — поддержка | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (la esperanza — надежда…) | — |
+| 17 | I: ввод | радостное ожидание, мечта → la ilusión | — |
+| 18 | I: ввод | нравиться, быть приятным → agradar | — |
+| 19 | W | новое слово: la lágrima — слеза | — |
+| 20 | W | новое слово: expresar — выражать | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (la lágrima — слеза…) | — |
+| 22 | I: ввод | No pierdas ___.Не теряй надежды. → la esperanza | — |
+| 23 | M: пары | Соедините пары: 4 пар (la esperanza — надежда…) | — |
+| 24 | I~: диктант | на слух «expresar» → expresar | — |
+| 25 | T: dialogue | Хорошая новость | — |
+| 26 | C: выбор | ¿Por qué llama Marina a la radio? → Todos duermen en su casa. | `marina` |
+| 27 | C: выбор | ¿Quién la ayudó a no dejarlo? → Su abuelo. | `marina` |
+| 28 | C: выбор | ¿Qué le aconseja la locutora? → Dar la noticia ya. | `marina` |
+| 29 | I: ввод | Твои слова всех нас тронули. Tus palabras nos ___ a todos. → emocionaron | — |
+| 30 | I: ввод | Он работает с увлечением. Trabaja con ___. → ilusión | — |
+| 31 | I: ввод | Надежда умирает последней. La ___ es lo último que se pierd… → esperanza | — |
+| 32 | I: ввод | У неё были слёзы на глазах. Tenía ___ en los ojos. → lágrimas | — |
+| 33 | I: ввод | Espero mucho este viaje: me hace mucha ___. → ilusión | — |
+| 34 | I: ввод | Siempre estás a mi lado: gracias por tu ___. → apoyo | — |
+| 35 | C~: выбор на слух | на слух «Quiero sorprender a mi madre.» → Хочу удивить маму. | — |
+| 36 | C~: выбор на слух | на слух «No sé expresar lo que siento.» → Я не умею выразить, что чувствую. | — |
+| 37 | B: сборка | No pierdas la esperanza. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×2 M I W×2 M I M I~ T(dialogue) C@marina×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I C×4 W×2 M I×2 W×2 M I M I~ T(dialogue) C@marina×3 I×6 C~×2 B`
 
 ## Урок `me_alegro/que_hayas` — «Me alegro de que hayas venido»
 
@@ -491,8 +504,8 @@
 ## Урок `me_alegro/carta` — «Por qué tenía miedo de llamar»
 
 - **Цель:** прочитать письмо Ирины и понять, что изменилось.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la impresión, la sensación, notar, enfadar.
-- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** la impresión, la sensación, notar, enfadar.
+- **Интерактив:** выбор 7, ввод 10, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -504,25 +517,27 @@
 | 6 | W | новое слово: enfadar — сердить, злить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (notar — замечать…) | — |
 | 8 | I~: диктант | на слух «la sensación» → la sensación | — |
-| 9 | M: пары | Соедините пары: 4 пар (la impresión — впечатление…) | — |
-| 10 | I: ввод | Вспомните по карточке: замечать → notar | — |
-| 11 | T: reading + table | Una carta a «Nadie duerme» | — |
-| 12 | C: выбор | ¿Por qué escucha Irina el programa? → Le gusta oír una voz de noche. | `irina` |
-| 13 | C: выбор | ¿Qué quería contar? → Que echa de menos su casa. | `irina` |
-| 14 | C: выбор | ¿Qué pasó cuando llamó por fin? → No pudo hablar. | `irina` |
-| 15 | C: выбор | ¿Qué le dijo la locutora? → Que podía llamar otra vez. | `irina` |
-| 16 | C: выбор | ¿Por qué dice que «era el mejor programa de radio»? → Oyó los ruidos de la cocina de su madre. | `irina` |
-| 17 | I: ввод | Он произвёл на меня хорошее впечатление. Me causó buena ___. → impresión | — |
-| 18 | I: ввод | У меня ощущение, что я тебя знаю. Tengo la ___ de conocerte. → sensación | — |
-| 19 | I: ввод | Я заметил, что ей грустно. ___ que estaba triste. → Noté | — |
-| 20 | I: ввод | Меня злит, что ты врёшь. Me ___ que mientas. → enfada | — |
-| 21 | I: ввод | La locutora se alegra de que Irina ___ llamado. → haya | — |
-| 22 | I: ввод | A Irina le gusta que alguien (hablar) ___ de noche. → hable | — |
-| 23 | C~: выбор на слух | на слух «Es una sensación muy rara.» → Это очень странное ощущение. | — |
-| 24 | C~: выбор на слух | на слух «Noté que estaba triste.» → Я заметил, что ей грустно. | — |
-| 25 | B: сборка | ¿No notas nada raro? | — |
+| 9 | I: ввод | впечатление → la impresión | — |
+| 10 | M: пары | Соедините пары: 4 пар (la impresión — впечатление…) | — |
+| 11 | I: ввод | замечать → notar | — |
+| 12 | I: ввод | сердить, злить → enfadar | — |
+| 13 | T: reading + table | Una carta a «Nadie duerme» | — |
+| 14 | C: выбор | ¿Por qué escucha Irina el programa? → Le gusta oír una voz de noche. | `irina` |
+| 15 | C: выбор | ¿Qué quería contar? → Que echa de menos su casa. | `irina` |
+| 16 | C: выбор | ¿Qué pasó cuando llamó por fin? → No pudo hablar. | `irina` |
+| 17 | C: выбор | ¿Qué le dijo la locutora? → Que podía llamar otra vez. | `irina` |
+| 18 | C: выбор | ¿Por qué dice que «era el mejor programa de radio»? → Oyó los ruidos de la cocina de su madre. | `irina` |
+| 19 | I: ввод | Он произвёл на меня хорошее впечатление. Me causó buena ___. → impresión | — |
+| 20 | I: ввод | У меня ощущение, что я тебя знаю. Tengo la ___ de conocerte. → sensación | — |
+| 21 | I: ввод | Я заметил, что ей грустно. ___ que estaba triste. → Noté | — |
+| 22 | I: ввод | Меня злит, что ты врёшь. Me ___ que mientas. → enfada | — |
+| 23 | I: ввод | La locutora se alegra de que Irina ___ llamado. → haya | — |
+| 24 | I: ввод | A Irina le gusta que alguien (hablar) ___ de noche. → hable | — |
+| 25 | C~: выбор на слух | на слух «Es una sensación muy rara.» → Это очень странное ощущение. | — |
+| 26 | C~: выбор на слух | на слух «Noté que estaba triste.» → Я заметил, что ей грустно. | — |
+| 27 | B: сборка | ¿No notas nada raro? | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M I T(reading+table) C@irina×5 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M I×2 T(reading+table) C@irina×5 I×6 C~×2 B`
 
 ## Урок `me_alegro/escucha_orgullo` — «На слух · Гордость и радость»
 
@@ -569,13 +584,13 @@
 
 - **Цель:** выбрать между инфинитивом, фактом и subjuntivo.
 - **Длина:** 15 шагов, около 7 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 9, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Интерактив:** выбор 6, ввод 8, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | No quiero que se enfade y se vaya. | — |
-| 2 | I: ввод | «No gastes tanto». → Dice que no (gastar) ___ tanto. → gastes | — |
-| 3 | I: ввод | Не трогайте картины. (ustedes) → No toquen los cuadros | — |
+| 1 | I~: диктант | на слух «Quiero que me digas la verdad.» → Quiero que me digas la verdad | — |
+| 2 | C: выбор | Álex me ___ si tengo dinero. → pregunta | — |
+| 3 | C: выбор | Скажите, чтобы не останавливался. (на «вы») → No se pare. | — |
 | 4 | C: выбор | Me encanta ___ contigo. (я сам) → hablar | — |
 | 5 | C: выбор | Me encanta que ___ contigo. (она) → hable | — |
 | 6 | C: выбор | Creo que ___ contigo. (она) → habla | — |

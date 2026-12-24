@@ -9,8 +9,8 @@
 ## Урок `papeles/carta` — «Un sobre en el bolsillo»
 
 - **Цель:** понять, почему письмо, которое ждали годами, не открывают.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** licenciarse, doctorarse, el compañero de promoción.
-- **Интерактив:** выбор 8, ввод 2, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** licenciarse, doctorarse, el compañero de promoción.
+- **Интерактив:** выбор 8, ввод 4, сборка 2, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,16 +26,18 @@
 | 10 | T: note + more | «Llevaba cuatro años esperando cuando llegó la carta». Empezó a esperar cuatro años antes… | — |
 | 11 | C: выбор | «Llevaba una hora lloviendo cuando salimos». → Empezó una hora antes de salir nosotros. | — |
 | 12 | I: ввод | ¿Cómo se dice «оканчивать университет»? → licenciarse | — |
-| 13 | I: ввод | Он окончил философский и теперь подаёт кофе с вопросами. __… → Se licenció | — |
-| 14 | C: выбор | ___ en el silencio de los gatos: nadie le hizo preguntas. —… → Se doctoró | — |
-| 15 | C: выбор | Sus ___ quedan cada diez años, y cada vez en una mesa más p… → compañeros de promoción | — |
-| 16 | B: сборка | Se licenció en Filosofía y ahora sirve cafés con preguntas. | — |
-| 17 | B: сборка | Se doctoró en 2010. | — |
-| 18 | C~: выбор на слух | на слух «Se licenció en Filosofía y ahora sirve …» → Он окончил философский и теперь подаёт … | — |
-| 19 | C~: выбор на слух | на слух «Sus compañeros de promoción quedan cada…» → Его однокурсники встречаются раз в деся… | — |
-| 20 | F: мастер фраз | Que no se rompa ahora. | — |
+| 13 | I: ввод | ¿Cómo se dice «защищать диссертацию, получать степень»? → doctorarse | — |
+| 14 | I: ввод | ¿Cómo se dice «однокурсник, выпускник того же года»? (con e… → el compañero de promoción | — |
+| 15 | I: ввод | Он окончил философский и теперь подаёт кофе с вопросами. __… → Se licenció | — |
+| 16 | C: выбор | ___ en el silencio de los gatos: nadie le hizo preguntas. —… → Se doctoró | — |
+| 17 | C: выбор | Sus ___ quedan cada diez años, y cada vez en una mesa más p… → compañeros de promoción | — |
+| 18 | B: сборка | Se licenció en Filosofía y ahora sirve cafés con preguntas. | — |
+| 19 | B: сборка | Se doctoró en 2010. | — |
+| 20 | C~: выбор на слух | на слух «Se licenció en Filosofía y ahora sirve …» → Он окончил философский и теперь подаёт … | — |
+| 21 | C~: выбор на слух | на слух «Sus compañeros de promoción quedan cada…» → Его однокурсники встречаются раз в деся… | — |
+| 22 | F: мастер фраз | Que no se rompa ahora. | — |
 
-Сигнатура: `T(text+table+dialogue) C@sobre_79×3 W×3 M×2 T(note+more) C I×2 C×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@sobre_79×3 W×3 M×2 T(note+more) C I×4 C×2 B×2 C~×2 F`
 
 ## Урок `papeles/llevaba` — «Llevaba una hora hablando solo»
 
@@ -72,8 +74,8 @@
 ## Урок `papeles/vocab_lengua` — «No entiendo ni jota»
 
 - **Цель:** сказать, как хорошо или плохо кто-то говорит на языке.
-- **Длина:** 43 шага, около 20 минут. **Новая лексика:** dominar una lengua, la fluidez, el hablante, defenderse, chapurrear, bloquearse, ser negado para, no entender ni jota.
-- **Интерактив:** выбор 13, ввод 10, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** dominar una lengua, la fluidez, el hablante, defenderse, chapurrear, bloquearse, ser negado para, no entender ni jota.
+- **Интерактив:** выбор 13, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -88,40 +90,42 @@
 | 9 | W | новое слово: defenderse — сносно изъясняться (на языке) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el hablante — говорящий, носитель языка…) | — |
 | 11 | I: ввод | ¿Cómo se dice «свободно владеть языком»? → dominar una lengua | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (dominar una lengua — свободно владеть языком…) | — |
-| 13 | C: выбор | ___ y en ninguna sabe decir que no. — Она свободно владеет … → Domina cinco lenguas | — |
-| 14 | C: выбор | Con la segunda copa gana ___ y pierde el tema. — Со вторым … → fluidez | — |
-| 15 | C: выбор | Era el último ___ de su lengua y discutía solo. — Он был по… → hablante | — |
-| 16 | I: ввод | По-итальянски она объяснится: закажет пиццу и попросит прощ… → Se defiende | — |
-| 17 | W | новое слово: chapurrear — лопотать, говорить кое-как | — |
-| 18 | W | новое слово: bloquearse — впадать в ступор, теряться | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (chapurrear — лопотать, говорить кое-к……) | — |
-| 20 | I: ввод | ¿Cómo se dice «сносно изъясняться (на языке)»? → defenderse | — |
-| 21 | W | новое слово: ser negado para — не иметь способностей к чему-либо | — |
-| 22 | W | новое слово: no entender ni jota — не понимать ни бельмеса | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (ser negado para — не иметь способностей к ……) | — |
-| 24 | I~: диктант | на слух «chapurrear» → chapurrear | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (chapurrear — лопотать, говорить кое-к……) | — |
-| 26 | C: выбор | ___ turco con los taxistas y siempre llegaba a otro sitio. … → Chapurreaba | — |
-| 27 | C: выбор | ___ las matemáticas y se casó con dos a la vez. — К математ… → Era negado para | — |
-| 28 | B: сборка | no entender ni jota | — |
-| 29 | C: выбор | Dijo a todo que sí: ___. — Он на всё сказал «да»: не понима… → no entendía ni jota | — |
-| 30 | I: ввод | Он растерялся, называя собственное имя; преподаватель ему п… → Se bloqueó | — |
-| 31 | C: выбор | ¿Quién habla mejor? → Quien domina el idioma. | — |
-| 32 | C: выбор | «En japonés no entiendo ni jota». → Nada. | — |
-| 33 | I: ввод | Habla rápido, sin pararse a buscar palabras: tiene mucha __… → fluidez | — |
-| 34 | I: ввод | Sabe pedir pan y preguntar la hora en griego: se ___. → defiende | — |
-| 35 | I: ввод | Le hacen una pregunta fácil y se queda en blanco: se ___. → bloquea | — |
-| 36 | C~: выбор на слух | на слух «Domina cinco lenguas y en ninguna sabe …» → Она свободно владеет пятью языками и ни… | — |
-| 37 | C~: выбор на слух | на слух «Se defiende en italiano: pide pizza y p…» → По-итальянски она объяснится: закажет п… | — |
-| 38 | I~: диктант | на слух «Era el último hablante de su lengua y d…» → hablante | — |
-| 39 | I~: диктант | на слух «Se bloqueó al decir su propio nombre; e…» → Se bloqueó | — |
-| 40 | B: сборка | Con la segunda copa gana fluidez y pierde el tema. | — |
-| 41 | B: сборка | No entiendo ni jota de física. | — |
-| 42 | O: письмо по признакам | Describe tus idiomas sin mentir: cuál dominas, en cuál te d…; образец: Domino el ucraniano, sobre todo cuando … | — |
-| 43 | F: мастер фраз | En catorce años no lo notó nadie. | — |
+| 12 | I: ввод | ¿Cómo se dice «беглость (речи)»? (con el o la) → la fluidez | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (dominar una lengua — свободно владеть языком…) | — |
+| 14 | C: выбор | ___ y en ninguna sabe decir que no. — Она свободно владеет … → Domina cinco lenguas | — |
+| 15 | C: выбор | Con la segunda copa gana ___ y pierde el tema. — Со вторым … → fluidez | — |
+| 16 | C: выбор | Era el último ___ de su lengua y discutía solo. — Он был по… → hablante | — |
+| 17 | I: ввод | По-итальянски она объяснится: закажет пиццу и попросит прощ… → Se defiende | — |
+| 18 | W | новое слово: chapurrear — лопотать, говорить кое-как | — |
+| 19 | W | новое слово: bloquearse — впадать в ступор, теряться | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (chapurrear — лопотать, говорить кое-к……) | — |
+| 21 | I: ввод | ¿Cómo se dice «сносно изъясняться (на языке)»? → defenderse | — |
+| 22 | I: ввод | ¿Cómo se dice «говорящий, носитель языка»? (con el o la) → el hablante | — |
+| 23 | W | новое слово: ser negado para — не иметь способностей к чему-либо | — |
+| 24 | W | новое слово: no entender ni jota — не понимать ни бельмеса | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (ser negado para — не иметь способностей к ……) | — |
+| 26 | I~: диктант | на слух «chapurrear» → chapurrear | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (chapurrear — лопотать, говорить кое-к……) | — |
+| 28 | C: выбор | ___ turco con los taxistas y siempre llegaba a otro sitio. … → Chapurreaba | — |
+| 29 | C: выбор | ___ las matemáticas y se casó con dos a la vez. — К математ… → Era negado para | — |
+| 30 | B: сборка | no entender ni jota | — |
+| 31 | C: выбор | Dijo a todo que sí: ___. — Он на всё сказал «да»: не понима… → no entendía ni jota | — |
+| 32 | I: ввод | Он растерялся, называя собственное имя; преподаватель ему п… → Se bloqueó | — |
+| 33 | C: выбор | ¿Quién habla mejor? → Quien domina el idioma. | — |
+| 34 | C: выбор | «En japonés no entiendo ni jota». → Nada. | — |
+| 35 | I: ввод | Habla rápido, sin pararse a buscar palabras: tiene mucha __… → fluidez | — |
+| 36 | I: ввод | Sabe pedir pan y preguntar la hora en griego: se ___. → defiende | — |
+| 37 | I: ввод | Le hacen una pregunta fácil y se queda en blanco: se ___. → bloquea | — |
+| 38 | C~: выбор на слух | на слух «Domina cinco lenguas y en ninguna sabe …» → Она свободно владеет пятью языками и ни… | — |
+| 39 | C~: выбор на слух | на слух «Se defiende en italiano: pide pizza y p…» → По-итальянски она объяснится: закажет п… | — |
+| 40 | I~: диктант | на слух «Era el último hablante de su lengua y d…» → hablante | — |
+| 41 | I~: диктант | на слух «Se bloqueó al decir su propio nombre; e…» → Se bloqueó | — |
+| 42 | B: сборка | Con la segunda copa gana fluidez y pierde el tema. | — |
+| 43 | B: сборка | No entiendo ni jota de física. | — |
+| 44 | O: письмо по признакам | Describe tus idiomas sin mentir: cuál dominas, en cuál te d…; образец: Domino el ucraniano, sobre todo cuando … | — |
+| 45 | F: мастер фраз | En catorce años no lo notó nadie. | — |
 
-Сигнатура: `T(text+table+dialogue) C@encuesta_79×3 W×2 M W×2 M I M C×3 I W×2 M I W×2 M I~ M C×2 B C I C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@encuesta_79×3 W×2 M W×2 M I×2 M C×3 I W×2 M I×2 W×2 M I~ M C×2 B C I C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `papeles/escucha_uno` — «На слух · Кто как говорит»
 
@@ -149,8 +153,8 @@
 ## Урок `papeles/respuesta` — «La caja de los recibos»
 
 - **Цель:** понять казённое письмо и рассказ того, кто его ждал.
-- **Длина:** 27 шагов, около 16 минут. **Новая лексика:** seguir en pie, quedarse cortado, regularizar, rectificar.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 29 шагов, около 17 минут. **Новая лексика:** seguir en pie, quedarse cortado, regularizar, rectificar.
+- **Интерактив:** выбор 10, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -167,22 +171,24 @@
 | 11 | W | новое слово: rectificar — исправлять(ся), признавать ошибку | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (regularizar — урегулировать, узаконить……) | — |
 | 13 | I~: диктант | на слух «seguir en pie» → seguir en pie | — |
-| 14 | M: пары | Relaciona las parejas: 4 пар (seguir en pie — оставаться в силе…) | — |
-| 15 | C: выбор | La invitación ___; el que no se levanta soy yo. — Приглашен… → sigue en pie | — |
-| 16 | C: выбор | Le dijo «te quiero» y ella ___: iba a decirle la hora. — Он… → se quedó cortada | — |
-| 17 | I: ввод | ¿Cómo se dice «исправлять(ся), признавать ошибку»? → rectificar | — |
-| 18 | C: выбор | ___ tantas veces la carta que al final solo quedó «Hola». —… → Rectificó | — |
-| 19 | I: ввод | Они наконец узаконили отношения: у них кот, записанный на о… → regularizaron | — |
-| 20 | B: сборка | ¿Sigue en pie lo del sábado? | — |
-| 21 | B: сборка | Me quedé cortado y no dije nada. | — |
-| 22 | C~: выбор на слух | на слух «La invitación sigue en pie; el que no s…» → Приглашение остаётся в силе, а вот я не… | — |
-| 23 | C~: выбор на слух | на слух «Rectificó tantas veces la carta que al …» → Он столько раз правил письмо, что в кон… | — |
-| 24 | I: ввод | Cuando llegó a España, ___ dieciocho años trabajando en un … → llevaba | — |
-| 25 | I: ввод | Llevaba un año (cuidar) ___ a una señora. → cuidando | — |
-| 26 | O: письмо по признакам | «Se puede esperar de muchas maneras». Cuenta una espera lar…; образец: Mi abuelo esperaba un teléfono. Entonce… | — |
-| 27 | F: мастер фраз | Esto es una espada. | — |
+| 14 | I: ввод | ¿Cómo se dice «смутиться, растеряться»? → quedarse cortado | — |
+| 15 | M: пары | Relaciona las parejas: 4 пар (seguir en pie — оставаться в силе…) | — |
+| 16 | C: выбор | La invitación ___; el que no se levanta soy yo. — Приглашен… → sigue en pie | — |
+| 17 | C: выбор | Le dijo «te quiero» y ella ___: iba a decirle la hora. — Он… → se quedó cortada | — |
+| 18 | I: ввод | ¿Cómo se dice «исправлять(ся), признавать ошибку»? → rectificar | — |
+| 19 | I: ввод | ¿Cómo se dice «урегулировать, узаконить (статус, документы)… → regularizar | — |
+| 20 | C: выбор | ___ tantas veces la carta que al final solo quedó «Hola». —… → Rectificó | — |
+| 21 | I: ввод | Они наконец узаконили отношения: у них кот, записанный на о… → regularizaron | — |
+| 22 | B: сборка | ¿Sigue en pie lo del sábado? | — |
+| 23 | B: сборка | Me quedé cortado y no dije nada. | — |
+| 24 | C~: выбор на слух | на слух «La invitación sigue en pie; el que no s…» → Приглашение остаётся в силе, а вот я не… | — |
+| 25 | C~: выбор на слух | на слух «Rectificó tantas veces la carta que al …» → Он столько раз правил письмо, что в кон… | — |
+| 26 | I: ввод | Cuando llegó a España, ___ dieciocho años trabajando en un … → llevaba | — |
+| 27 | I: ввод | Llevaba un año (cuidar) ___ a una señora. → cuidando | — |
+| 28 | O: письмо по признакам | «Se puede esperar de muchas maneras». Cuenta una espera lar…; образец: Mi abuelo esperaba un teléfono. Entonce… | — |
+| 29 | F: мастер фраз | Esto es una espada. | — |
 
-Сигнатура: `T(text+table+reading) C@respuesta_79×5 W×2 M W×2 M I~ M C×2 I C I B×2 C~×2 I×2 O F`
+Сигнатура: `T(text+table+reading) C@respuesta_79×5 W×2 M W×2 M I~ I M C×2 I×2 C I B×2 C~×2 I×2 O F`
 
 ## Урок `papeles/hacia_que` — «Hacía años que no se reía así»
 
@@ -241,8 +247,8 @@
 ## Урок `papeles/vocab_migrar` — «La niña del armario»
 
 - **Цель:** говорить о переезде, документах и предрассудках спокойно и точно.
-- **Длина:** 44 шага, около 20 минут. **Новая лексика:** la reagrupación familiar, la regularización, clandestino, el flujo migratorio, el prejuicio, la idea preconcebida, la xenofobia, comunitario.
-- **Интерактив:** выбор 14, ввод 10, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 46 шагов, около 21 минут. **Новая лексика:** la reagrupación familiar, la regularización, clandestino, el flujo migratorio, el prejuicio, la idea preconcebida, la xenofobia, comunitario.
+- **Интерактив:** выбор 14, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -257,47 +263,49 @@
 | 9 | W | новое слово: el flujo migratorio — миграционный поток | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (clandestino — нелегальный, подпольный…) | — |
 | 11 | I~: диктант | на слух «la regularización» → la regularización | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la reagrupación familiar — воссоединение семьи…) | — |
-| 13 | C: выбор | La ___ tardó cinco años; la primera discusión, cinco minuto… → reagrupación familiar | — |
-| 14 | C: выбор | Después de la ___ puso el permiso en un marco, al lado de l… → regularización | — |
-| 15 | C: выбор | Cada agosto hay un ___ de la cama a la nevera. — Каждый авг… → flujo migratorio | — |
-| 16 | I: ввод | У бабушки была подпольная фабрика печенья для внуков на дие… → clandestina | — |
-| 17 | W | новое слово: el prejuicio — предрассудок, предубеждение | — |
-| 18 | W | новое слово: la idea preconcebida — предвзятое мнение, стереотип | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el prejuicio — предрассудок, предубежде……) | — |
-| 20 | I: ввод | Era un viaje ___.Это была нелегальная поездка. → clandestino | — |
-| 21 | W | новое слово: la xenofobia — ксенофобия | — |
-| 22 | W | новое слово: comunitario — относящийся к ЕС; общий, общинный | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la xenofobia — ксенофобия…) | — |
-| 24 | B: сборка | la idea preconcebida | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el prejuicio — предрассудок, предубежде……) | — |
-| 26 | C: выбор | No tiene ___: todos le caen igual de mal. — У него нет пред… → prejuicios | — |
-| 27 | C: выбор | Traía una sola ___, pero pesaba veintitrés kilos. — Предвзя… → idea preconcebida | — |
-| 28 | I~: диктант | на слух «la xenofobia» → la xenofobia | — |
-| 29 | C: выбор | Hablaron dos horas contra la ___ y nadie le dio una silla a… → xenofobia | — |
-| 30 | I: ввод | Сыр в холодильнике у нас общий, а твой шоколад почему-то не… → comunitario | — |
-| 31 | C: выбор | Una familia vuelve a vivir junta, con todos los papeles. → Reagrupación familiar. | — |
-| 32 | C: выбор | «Los del norte no se ríen nunca». ¿Qué es esto? → Una idea preconcebida. | — |
-| 33 | C: выбор | En el aeropuerto hay una cola para comunitarios. ¿Quién va … → Un italiano. | — |
-| 34 | I: ввод | Odiar a alguien porque viene de otro país se llama ___. → xenofobia | — |
-| 35 | I: ввод | Un taller sin permiso, en un sótano, de noche: un taller __… → clandestino | — |
-| 36 | I: ввод | Juzgar a alguien antes de conocerlo es tener un ___. → prejuicio | — |
-| 37 | C~: выбор на слух | на слух «La abuela tenía una fábrica clandestina…» → У бабушки была подпольная фабрика печен… | — |
-| 38 | C~: выбор на слух | на слух «Traía una sola idea preconcebida, pero …» → Предвзятая идея у него с собой была одн… | — |
-| 39 | I~: диктант | на слух «La reagrupación familiar tardó cinco añ…» → reagrupación familiar | — |
-| 40 | I~: диктант | на слух «En la nevera, mi queso es comunitario; …» → comunitario | — |
-| 41 | B: сборка | No tiene prejuicios: todos le caen igual de mal. | — |
-| 42 | B: сборка | La xenofobia empieza con un chiste. | — |
-| 43 | O: письмо по признакам | Cuenta una idea preconcebida que tenías de un país, de una …; образец: Yo tenía una idea preconcebida: en Espa… | — |
-| 44 | F: мастер фраз | Ya puedes hacer ruido. | — |
+| 12 | I: ввод | ¿Cómo se dice «воссоединение семьи»? (con el o la) → la reagrupación familiar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la reagrupación familiar — воссоединение семьи…) | — |
+| 14 | C: выбор | La ___ tardó cinco años; la primera discusión, cinco minuto… → reagrupación familiar | — |
+| 15 | C: выбор | Después de la ___ puso el permiso en un marco, al lado de l… → regularización | — |
+| 16 | C: выбор | Cada agosto hay un ___ de la cama a la nevera. — Каждый авг… → flujo migratorio | — |
+| 17 | I: ввод | У бабушки была подпольная фабрика печенья для внуков на дие… → clandestina | — |
+| 18 | W | новое слово: el prejuicio — предрассудок, предубеждение | — |
+| 19 | W | новое слово: la idea preconcebida — предвзятое мнение, стереотип | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el prejuicio — предрассудок, предубежде……) | — |
+| 21 | I: ввод | Era un viaje ___.Это была нелегальная поездка. → clandestino | — |
+| 22 | I: ввод | ¿Cómo se dice «миграционный поток»? (con el o la) → el flujo migratorio | — |
+| 23 | W | новое слово: la xenofobia — ксенофобия | — |
+| 24 | W | новое слово: comunitario — относящийся к ЕС; общий, общинный | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (la xenofobia — ксенофобия…) | — |
+| 26 | B: сборка | la idea preconcebida | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el prejuicio — предрассудок, предубежде……) | — |
+| 28 | C: выбор | No tiene ___: todos le caen igual de mal. — У него нет пред… → prejuicios | — |
+| 29 | C: выбор | Traía una sola ___, pero pesaba veintitrés kilos. — Предвзя… → idea preconcebida | — |
+| 30 | I~: диктант | на слух «la xenofobia» → la xenofobia | — |
+| 31 | C: выбор | Hablaron dos horas contra la ___ y nadie le dio una silla a… → xenofobia | — |
+| 32 | I: ввод | Сыр в холодильнике у нас общий, а твой шоколад почему-то не… → comunitario | — |
+| 33 | C: выбор | Una familia vuelve a vivir junta, con todos los papeles. → Reagrupación familiar. | — |
+| 34 | C: выбор | «Los del norte no se ríen nunca». ¿Qué es esto? → Una idea preconcebida. | — |
+| 35 | C: выбор | En el aeropuerto hay una cola para comunitarios. ¿Quién va … → Un italiano. | — |
+| 36 | I: ввод | Odiar a alguien porque viene de otro país se llama ___. → xenofobia | — |
+| 37 | I: ввод | Un taller sin permiso, en un sótano, de noche: un taller __… → clandestino | — |
+| 38 | I: ввод | Juzgar a alguien antes de conocerlo es tener un ___. → prejuicio | — |
+| 39 | C~: выбор на слух | на слух «La abuela tenía una fábrica clandestina…» → У бабушки была подпольная фабрика печен… | — |
+| 40 | C~: выбор на слух | на слух «Traía una sola idea preconcebida, pero …» → Предвзятая идея у него с собой была одн… | — |
+| 41 | I~: диктант | на слух «La reagrupación familiar tardó cinco añ…» → reagrupación familiar | — |
+| 42 | I~: диктант | на слух «En la nevera, mi queso es comunitario; …» → comunitario | — |
+| 43 | B: сборка | No tiene prejuicios: todos le caen igual de mal. | — |
+| 44 | B: сборка | La xenofobia empieza con un chiste. | — |
+| 45 | O: письмо по признакам | Cuenta una idea preconcebida que tenías de un país, de una …; образец: Yo tenía una idea preconcebida: en Espa… | — |
+| 46 | F: мастер фраз | Ya puedes hacer ruido. | — |
 
-Сигнатура: `T(text+table+dialogue) C@armario_79×3 W×2 M W×2 M I~ M C×3 I W×2 M I W×2 M B M C×2 I~ C I C×3 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@armario_79×3 W×2 M W×2 M I~ I M C×3 I W×2 M I×2 W×2 M B M C×2 I~ C I C×3 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `papeles/cocina` — «¿Cuántos idiomas caben en una cocina?»
 
 - **Цель:** прочитать заметку о кухне, где говорят на пяти с половиной языках.
-- **Длина:** 27 шагов, около 16 минут. **Новая лексика:** bilingüe, el bilingüismo, castellanoparlante, Hablando se entiende la gente.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 29 шагов, около 17 минут. **Новая лексика:** bilingüe, el bilingüismo, castellanoparlante, Hablando se entiende la gente.
+- **Интерактив:** выбор 10, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -314,22 +322,24 @@
 | 11 | W | новое слово: Hablando se entiende la gente — За разговором всегда можно договориться | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (castellanoparlante — испаноговорящий…) | — |
 | 13 | I: ввод | Es ___ desde pequeña.Она с детства двуязычна. → bilingüe | — |
-| 14 | M: пары | Relaciona las parejas: 4 пар (bilingüe — двуязычный…) | — |
-| 15 | I: ввод | Двуязычные супруги могут не понимать друг друга на двух язы… → bilingüe | — |
-| 16 | C: выбор | El ___ de mi gata: a mí me pide comida y a mi marido, perdó… → bilingüismo | — |
-| 17 | I: ввод | Siéntate: ___.Сядь, поговорим — и договоримся. → Hablando se entiende la gente | — |
-| 18 | C: выбор | Mi loro es ___, pero insulta en francés. — Мой попугай испа… → castellanoparlante | — |
-| 19 | C: выбор | ___, dijo, y habló él solo dos horas. — «За разговором люди… → Hablando se entiende la gente | — |
-| 20 | B: сборка | Un matrimonio bilingüe puede no entenderse en dos idiomas. | — |
-| 21 | B: сборка | El bilingüismo no es un problema. | — |
-| 22 | C~: выбор на слух | на слух «El bilingüismo de mi gata: a mí me pide…» → Двуязычие моей кошки: у меня она просит… | — |
-| 23 | C~: выбор на слух | на слух «Mi loro es castellanoparlante, pero ins…» → Мой попугай испаноговорящий, но ругаетс… | — |
-| 24 | I: ввод | Ignacio ___ toda la vida diciendo que es negado, y sigue. → lleva | — |
-| 25 | I: ввод | Aquella mañana ___ años que Ignacio no decía una palabra en… → hacía | — |
-| 26 | O: письмо по признакам | ¿Cuántos idiomas caben en tu cocina, en tu trabajo o en tu …; образец: En mi casa caben tres idiomas y medio. … | — |
-| 27 | F: мастер фраз | Y me he comido el bollo. | — |
+| 14 | I: ввод | ¿Cómo se dice «двуязычие»? (con el o la) → el bilingüismo | — |
+| 15 | M: пары | Relaciona las parejas: 4 пар (bilingüe — двуязычный…) | — |
+| 16 | I: ввод | Двуязычные супруги могут не понимать друг друга на двух язы… → bilingüe | — |
+| 17 | C: выбор | El ___ de mi gata: a mí me pide comida y a mi marido, perdó… → bilingüismo | — |
+| 18 | I: ввод | Siéntate: ___.Сядь, поговорим — и договоримся. → Hablando se entiende la gente | — |
+| 19 | I: ввод | ¿Cómo se dice «испаноговорящий»? → castellanoparlante | — |
+| 20 | C: выбор | Mi loro es ___, pero insulta en francés. — Мой попугай испа… → castellanoparlante | — |
+| 21 | C: выбор | ___, dijo, y habló él solo dos horas. — «За разговором люди… → Hablando se entiende la gente | — |
+| 22 | B: сборка | Un matrimonio bilingüe puede no entenderse en dos idiomas. | — |
+| 23 | B: сборка | El bilingüismo no es un problema. | — |
+| 24 | C~: выбор на слух | на слух «El bilingüismo de mi gata: a mí me pide…» → Двуязычие моей кошки: у меня она просит… | — |
+| 25 | C~: выбор на слух | на слух «Mi loro es castellanoparlante, pero ins…» → Мой попугай испаноговорящий, но ругаетс… | — |
+| 26 | I: ввод | Ignacio ___ toda la vida diciendo que es negado, y sigue. → lleva | — |
+| 27 | I: ввод | Aquella mañana ___ años que Ignacio no decía una palabra en… → hacía | — |
+| 28 | O: письмо по признакам | ¿Cuántos idiomas caben en tu cocina, en tu trabajo o en tu …; образец: En mi casa caben tres idiomas y medio. … | — |
+| 29 | F: мастер фраз | Y me he comido el bollo. | — |
 
-Сигнатура: `T(text+table+reading) C@cocina_79×5 W×2 M W×2 M I M I C I C×2 B×2 C~×2 I×2 O F`
+Сигнатура: `T(text+table+reading) C@cocina_79×5 W×2 M W×2 M I×2 M I C I×2 C×2 B×2 C~×2 I×2 O F`
 
 ## Урок `papeles/comas` — «Dos comas valen un armario»
 
@@ -417,8 +427,8 @@
 ## Урок `papeles/ventanilla` — «La de las cebollas»
 
 - **Цель:** завести разговор у окошка и вспомнить, откуда знаешь человека.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** sonarle a alguien, no caigo, perder el hilo, me lo has quitado de la boca, entablar.
-- **Интерактив:** выбор 11, ввод 4, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** sonarle a alguien, no caigo, perder el hilo, me lo has quitado de la boca, entablar.
+- **Интерактив:** выбор 11, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -434,24 +444,25 @@
 | 10 | W | новое слово: entablar — завязывать (разговор, отношения) | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (me lo has quitado de la … — ты снял это у меня с язы……) | — |
 | 12 | I: ввод | ¿Cómo se dice «казаться знакомым»? → sonarle a alguien | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (sonarle a alguien — казаться знакомым…) | — |
-| 14 | C: выбор | ___ aquel hombre del ascensor: llevaban diez años casados. … → Le sonaba | — |
-| 15 | C: выбор | ___ en mitad de la discusión y, por si acaso, pidió perdón.… → Perdió el hilo | — |
-| 16 | I~: диктант | на слух «entablar» → entablar | — |
-| 17 | C: выбор | ___ con el ascensor, y el ascensor contestó: «Segundo piso»… → Entabló conversación | — |
-| 18 | I: ввод | Меня обняли, расцеловали, передали привет маме. Не припомин… → No caigo | — |
-| 19 | C: выбор | —Nos vamos ya, ¿no? —¡Eso iba a decir yo! → Me lo has quitado de la boca. | — |
-| 20 | C: выбор | —¿Te acuerdas de Paco, el del garaje? —Paco, Paco… → No caigo. | — |
-| 21 | C: выбор | Te hablan veinte minutos de seguros y de repente preguntan:… → Perdona, he perdido el hilo. | — |
-| 22 | C~: выбор на слух | на слух «Le sonaba aquel hombre del ascensor: ll…» → Тот мужчина в лифте казался ей знакомым… | — |
-| 23 | C~: выбор на слух | на слух «Entabló conversación con el ascensor, y…» → Он завёл разговор с лифтом, и лифт отве… | — |
-| 24 | B: сборка | Me suena tu cara. | — |
-| 25 | B: сборка | ¡Justo! Me lo has quitado de la boca. | — |
-| 26 | I: ввод | El empleado sonrió: ___ mucho tiempo que nadie le preguntab… → hacía | — |
-| 27 | O: письмо по признакам | Alguien te saluda por la calle y no caes. Cuéntalo: qué te …; образец: Un hombre me abrazó en la plaza. Me son… | — |
-| 28 | F: мастер фраз | Llevaba una hora preguntando por usted. | — |
+| 13 | I: ввод | ¿Cómo se dice «потерять нить разговора»? → perder el hilo | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (sonarle a alguien — казаться знакомым…) | — |
+| 15 | C: выбор | ___ aquel hombre del ascensor: llevaban diez años casados. … → Le sonaba | — |
+| 16 | C: выбор | ___ en mitad de la discusión y, por si acaso, pidió perdón.… → Perdió el hilo | — |
+| 17 | I~: диктант | на слух «entablar» → entablar | — |
+| 18 | C: выбор | ___ con el ascensor, y el ascensor contestó: «Segundo piso»… → Entabló conversación | — |
+| 19 | I: ввод | Меня обняли, расцеловали, передали привет маме. Не припомин… → No caigo | — |
+| 20 | C: выбор | —Nos vamos ya, ¿no? —¡Eso iba a decir yo! → Me lo has quitado de la boca. | — |
+| 21 | C: выбор | —¿Te acuerdas de Paco, el del garaje? —Paco, Paco… → No caigo. | — |
+| 22 | C: выбор | Te hablan veinte minutos de seguros y de repente preguntan:… → Perdona, he perdido el hilo. | — |
+| 23 | C~: выбор на слух | на слух «Le sonaba aquel hombre del ascensor: ll…» → Тот мужчина в лифте казался ей знакомым… | — |
+| 24 | C~: выбор на слух | на слух «Entabló conversación con el ascensor, y…» → Он завёл разговор с лифтом, и лифт отве… | — |
+| 25 | B: сборка | Me suena tu cara. | — |
+| 26 | B: сборка | ¡Justo! Me lo has quitado de la boca. | — |
+| 27 | I: ввод | El empleado sonrió: ___ mucho tiempo que nadie le preguntab… → hacía | — |
+| 28 | O: письмо по признакам | Alguien te saluda por la calle y no caes. Cuéntalo: qué te …; образец: Un hombre me abrazó en la plaza. Me son… | — |
+| 29 | F: мастер фраз | Llevaba una hora preguntando por usted. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ventanilla_79×3 W×3 M W×2 M I M C×2 I~ C I C×3 C~×2 B×2 I O F`
+Сигнатура: `T(text+table+dialogue) C@ventanilla_79×3 W×3 M W×2 M I×2 M C×2 I~ C I C×3 C~×2 B×2 I O F`
 
 ## Урок `papeles/escucha_dos` — «На слух · Поезда, шкафы и окошки»
 

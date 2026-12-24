@@ -9,8 +9,8 @@
 ## Урок `agosto/cuchara` — «No es por la cuchara»
 
 - **Цель:** понять, из-за чего на самом деле ссорятся без двадцати двенадцать ночи.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** estar quemado, estar reventado, la gota que colma el vaso, precipitarse.
-- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** estar quemado, estar reventado, la gota que colma el vaso, precipitarse.
+- **Интерактив:** выбор 8, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,21 +25,22 @@
 | 9 | W | новое слово: precipitarse — поторопиться, действовать сгоряча | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la gota que colma el vaso — последняя капля…) | — |
 | 11 | I~: диктант | на слух «estar quemado» → estar quemado | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (estar quemado — выгореть, быть сытым по ……) | — |
-| 13 | I: ввод | Я поторопилась: сначала сказала «да», а потом услышала вопр… → precipité | — |
-| 14 | C: выбор | Llevaba tres años en Quejas y ___: ya pedía perdón dormido.… → estaba quemado | — |
-| 15 | I: ввод | ¿Cómo se dice «поторопиться, действовать сгоряча»? → precipitarse | — |
-| 16 | C: выбор | Después de la mudanza ___ hasta el gato, que solo había mir… → estaba reventado | — |
-| 17 | C: выбор | Perdonó lo del perro y lo de la suegra; ___ fue el karaoke.… → la gota que colmó el vaso | — |
-| 18 | B: сборка | Está quemada: necesita vacaciones. | — |
-| 19 | B: сборка | Fue la gota que colmó el vaso. | — |
-| 20 | C~: выбор на слух | на слух «Después de la mudanza estaba reventado …» → После переезда вконец вымотался даже ко… | — |
-| 21 | C~: выбор на слух | на слух «Me precipité: primero dije que sí y lue…» → Я поторопилась: сначала сказала «да», а… | — |
-| 22 | I: ввод | Siento ___ gritado: no era por la cuchara. (yo) → haber | — |
-| 23 | I: ввод | Siento que ___ gritado: estáis agotados. (vosotros) → hayáis | — |
-| 24 | F: мастер фраз | Por agosto. | — |
+| 12 | I: ввод | ¿Cómo se dice «быть вымотанным вконец»? → estar reventado | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (estar quemado — выгореть, быть сытым по ……) | — |
+| 14 | I: ввод | Я поторопилась: сначала сказала «да», а потом услышала вопр… → precipité | — |
+| 15 | C: выбор | Llevaba tres años en Quejas y ___: ya pedía perdón dormido.… → estaba quemado | — |
+| 16 | I: ввод | ¿Cómo se dice «поторопиться, действовать сгоряча»? → precipitarse | — |
+| 17 | C: выбор | Después de la mudanza ___ hasta el gato, que solo había mir… → estaba reventado | — |
+| 18 | C: выбор | Perdonó lo del perro y lo de la suegra; ___ fue el karaoke.… → la gota que colmó el vaso | — |
+| 19 | B: сборка | Está quemada: necesita vacaciones. | — |
+| 20 | B: сборка | Fue la gota que colmó el vaso. | — |
+| 21 | C~: выбор на слух | на слух «Después de la mudanza estaba reventado …» → После переезда вконец вымотался даже ко… | — |
+| 22 | C~: выбор на слух | на слух «Me precipité: primero dije que sí y lue…» → Я поторопилась: сначала сказала «да», а… | — |
+| 23 | I: ввод | Siento ___ gritado: no era por la cuchara. (yo) → haber | — |
+| 24 | I: ввод | Siento que ___ gritado: estáis agotados. (vosotros) → hayáis | — |
+| 25 | F: мастер фраз | Por agosto. | — |
 
-Сигнатура: `T(text+dialogue) C@cuchara_86×3 W×2 M W×2 M I~ M I C I C×2 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+dialogue) C@cuchara_86×3 W×2 M W×2 M I~ I M I C I C×2 B×2 C~×2 I×2 F`
 
 ## Урок `agosto/llega_agotada` — «Llega agotada»
 
@@ -74,8 +75,8 @@
 ## Урок `agosto/vocab_nervios` — «Me temo lo peor»
 
 - **Цель:** сказать о стрессе, тревоге и об облегчении.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** estresado, agobiarse, estar de los nervios, la ansiedad, la angustia, angustiado, temerse lo peor, el alivio.
-- **Интерактив:** выбор 9, ввод 16, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** estresado, agobiarse, estar de los nervios, la ansiedad, la angustia, angustiado, temerse lo peor, el alivio.
+- **Интерактив:** выбор 9, ввод 18, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -89,41 +90,43 @@
 | 8 | W | новое слово: la ansiedad — тревожность, тревога | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (estar de los nervios — быть на взводе…) | — |
 | 10 | I: ввод | ¿Cómo se dice «в стрессе, перенапряжённый»? → estresado | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (estresado — в стрессе, перенапряжённ……) | — |
-| 12 | I: ввод | Он жил в таком стрессе, что даже его цветы просили больничн… → estresado | — |
-| 13 | I: ввод | В отпуске она так изводится, что отдыхать возвращается в оф… → agobia | — |
-| 14 | I: ввод | Её тревога всегда приходила на десять минут раньше её самой… → ansiedad | — |
-| 15 | C: выбор | El día del examen ___ hasta el bolígrafo. — В день экзамена… → estaba de los nervios | — |
-| 16 | W | новое слово: la angustia — мучительная тревога, тоска | — |
-| 17 | W | новое слово: angustiado — встревоженный, измученный тревогой | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la angustia — мучительная тревога, тос……) | — |
-| 19 | I~: диктант | на слух «la ansiedad» → la ansiedad | — |
-| 20 | W | новое слово: temerse lo peor — опасаться худшего | — |
-| 21 | W | новое слово: el alivio — облегчение | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (temerse lo peor — опасаться худшего…) | — |
-| 23 | I: ввод | ¿Cómo se dice «мучительная тревога, тоска»? (con el o la) → la angustia | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la angustia — мучительная тревога, тос……) | — |
-| 25 | I: ввод | Последнюю серию она смотрела с мучительной тревогой: на пли… → angustia | — |
-| 26 | I: ввод | Он в тревоге позвонил в полицию: его пёс научился водить. L… → angustiado | — |
-| 27 | I: ввод | ¿Cómo se dice «облегчение»? (con el o la) → el alivio | — |
-| 28 | I: ввод | Когда гости ушли, облегчение почувствовал даже диван. Cuand… → alivio | — |
-| 29 | C: выбор | Vio a su marido con un martillo y ___: otra estantería. — О… → se temió lo peor | — |
-| 30 | C: выбор | Has perdido el pasaporte… y estaba en tu mano. → ¡Qué alivio! | — |
-| 31 | C: выбор | Tu hijo no contesta al teléfono desde hace cinco horas. → Estás angustiado. | — |
-| 32 | C: выбор | Hace tres listas para ir a comprar pan. → Se agobia por todo. | — |
-| 33 | I: ввод | Os (agobiar) ___ por nada: solo son treinta invitados. → agobiáis | — |
-| 34 | I: ввод | Las dos hermanas llamaron (angustiado) ___ al veterinario. → angustiadas | — |
-| 35 | I: ввод | ¡Qué ___! El examen era mañana, no hoy. (ya no tienes miedo) → alivio | — |
-| 36 | I~: диктант | на слух «Vivía tan estresado que hasta sus plant…» → estresado | — |
-| 37 | I~: диктант | на слух «Se agobia tanto en vacaciones que vuelv…» → agobia | — |
-| 38 | I~: диктант | на слух «Llamó angustiado a la policía: su perro…» → angustiado | — |
-| 39 | B: сборка | Está muy estresada. | — |
-| 40 | B: сборка | No te agobies. | — |
-| 41 | C~: выбор на слух | на слух «Se agobia tanto en vacaciones que vuelv…» → В отпуске она так изводится, что отдыха… | — |
-| 42 | C~: выбор на слух | на слух «Llamó angustiado a la policía: su perro…» → Он в тревоге позвонил в полицию: его пё… | — |
-| 43 | F: мастер фраз | Una hora para ponerse nerviosa con calma. | — |
+| 11 | I: ввод | ¿Cómo se dice «изводиться, паниковать»? → agobiarse | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (estresado — в стрессе, перенапряжённ……) | — |
+| 13 | I: ввод | Он жил в таком стрессе, что даже его цветы просили больничн… → estresado | — |
+| 14 | I: ввод | В отпуске она так изводится, что отдыхать возвращается в оф… → agobia | — |
+| 15 | I: ввод | Её тревога всегда приходила на десять минут раньше её самой… → ansiedad | — |
+| 16 | C: выбор | El día del examen ___ hasta el bolígrafo. — В день экзамена… → estaba de los nervios | — |
+| 17 | W | новое слово: la angustia — мучительная тревога, тоска | — |
+| 18 | W | новое слово: angustiado — встревоженный, измученный тревогой | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la angustia — мучительная тревога, тос……) | — |
+| 20 | I~: диктант | на слух «la ansiedad» → la ansiedad | — |
+| 21 | I: ввод | ¿Cómo se dice «быть на взводе»? → estar de los nervios | — |
+| 22 | W | новое слово: temerse lo peor — опасаться худшего | — |
+| 23 | W | новое слово: el alivio — облегчение | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (temerse lo peor — опасаться худшего…) | — |
+| 25 | I: ввод | ¿Cómo se dice «мучительная тревога, тоска»? (con el o la) → la angustia | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la angustia — мучительная тревога, тос……) | — |
+| 27 | I: ввод | Последнюю серию она смотрела с мучительной тревогой: на пли… → angustia | — |
+| 28 | I: ввод | Он в тревоге позвонил в полицию: его пёс научился водить. L… → angustiado | — |
+| 29 | I: ввод | ¿Cómo se dice «облегчение»? (con el o la) → el alivio | — |
+| 30 | I: ввод | Когда гости ушли, облегчение почувствовал даже диван. Cuand… → alivio | — |
+| 31 | C: выбор | Vio a su marido con un martillo y ___: otra estantería. — О… → se temió lo peor | — |
+| 32 | C: выбор | Has perdido el pasaporte… y estaba en tu mano. → ¡Qué alivio! | — |
+| 33 | C: выбор | Tu hijo no contesta al teléfono desde hace cinco horas. → Estás angustiado. | — |
+| 34 | C: выбор | Hace tres listas para ir a comprar pan. → Se agobia por todo. | — |
+| 35 | I: ввод | Os (agobiar) ___ por nada: solo son treinta invitados. → agobiáis | — |
+| 36 | I: ввод | Las dos hermanas llamaron (angustiado) ___ al veterinario. → angustiadas | — |
+| 37 | I: ввод | ¡Qué ___! El examen era mañana, no hoy. (ya no tienes miedo) → alivio | — |
+| 38 | I~: диктант | на слух «Vivía tan estresado que hasta sus plant…» → estresado | — |
+| 39 | I~: диктант | на слух «Se agobia tanto en vacaciones que vuelv…» → agobia | — |
+| 40 | I~: диктант | на слух «Llamó angustiado a la policía: su perro…» → angustiado | — |
+| 41 | B: сборка | Está muy estresada. | — |
+| 42 | B: сборка | No te agobies. | — |
+| 43 | C~: выбор на слух | на слух «Se agobia tanto en vacaciones que vuelv…» → В отпуске она так изводится, что отдыха… | — |
+| 44 | C~: выбор на слух | на слух «Llamó angustiado a la policía: su perro…» → Он в тревоге позвонил в полицию: его пё… | — |
+| 45 | F: мастер фраз | Una hora para ponerse nerviosa con calma. | — |
 
-Сигнатура: `T(text+table+dialogue) C@temprano_86×2 W×2 M W×2 M I M I×3 C W×2 M I~ W×2 M I M I×4 C×4 I×3 I~×3 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@temprano_86×2 W×2 M W×2 M I×2 M I×3 C W×2 M I~ I W×2 M I M I×4 C×4 I×3 I~×3 B×2 C~×2 F`
 
 ## Урок `agosto/tengo_hechas` — «Tengo hechas las camas»
 
@@ -181,8 +184,8 @@
 ## Урок `agosto/vocab_enfado` — «Dile que el pan no está enfadado»
 
 - **Цель:** назвать обиду и злость — и узнать, как о них говорят грубо.
-- **Длина:** 42 шага, около 17 минут. **Новая лексика:** indignarse, poner negro a alguien, estar mosqueado, estar cabreado, estar de mala leche, dolido, resentido, el resentimiento.
-- **Интерактив:** выбор 11, ввод 12, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 44 шага, около 18 минут. **Новая лексика:** indignarse, poner negro a alguien, estar mosqueado, estar cabreado, estar de mala leche, dolido, resentido, el resentimiento.
+- **Интерактив:** выбор 11, ввод 14, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -196,40 +199,42 @@
 | 8 | W | новое слово: estar cabreado — быть злым, взбешённым | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (estar mosqueado — дуться; насторожиться…) | — |
 | 10 | B: сборка | poner negro a alguien | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (indignarse — возмущаться…) | — |
-| 12 | I: ввод | Цена так его возмутила, что он купил два — чтобы было на чт… → indignó | — |
-| 13 | C: выбор | Lo ___ que su mujer tuviera razón antes del café. — Его выв… → ponía negro | — |
-| 14 | C: выбор | ___: su marido había fregado sin que nadie se lo pidiera. —… → Estaba mosqueada | — |
-| 15 | C: выбор | El gato ___: le habían cambiado el sofá sin reunión previa.… → estaba cabreado | — |
-| 16 | W | новое слово: estar de mala leche — быть в скверном настроении | — |
-| 17 | W | новое слово: dolido — обиженный, задетый | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (estar de mala leche — быть в скверном настроен……) | — |
-| 19 | I~: диктант | на слух «estar mosqueado» → estar mosqueado | — |
-| 20 | W | новое слово: resentido — затаивший обиду | — |
-| 21 | W | новое слово: el resentimiento — затаённая обида | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (resentido — затаивший обиду…) | — |
-| 23 | I: ввод | ¿Cómo se dice «обиженный, задетый»? → dolido | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (estar de mala leche — быть в скверном настроен……) | — |
-| 25 | I: ввод | Он был задет: на семейном фото есть собака, а его нет. Esta… → dolido | — |
-| 26 | I: ввод | Он с 1987 года держал обиду на свой будильник. Seguía ___ c… → resentido | — |
-| 27 | I: ввод | ¿Cómo se dice «затаивший обиду»? → resentido | — |
-| 28 | I: ввод | Обиды она хранила в морозилке, с датой и именем. Guardaba e… → resentimiento | — |
-| 29 | C: выбор | Antes del café ___; después, también, pero con energía. — Д… → está de mala leche | — |
-| 30 | C: выбор | «Está cabreado» → Está muy enfadado. | — |
-| 31 | C: выбор | «Me pone negro» → Me molesta mucho. | — |
-| 32 | C: выбор | «Está mosqueada» → Está molesta. | — |
-| 33 | I: ввод | Mis abuelos están (dolido) ___: nadie fue a verlos en Navid… → dolidos | — |
-| 34 | I: ввод | Me ___ negro que me hablen antes de las ocho. (poner) → pone | — |
-| 35 | I: ввод | Todavía me lo recuerda, y fue en 1999. Me guarda ___. → resentimiento | — |
-| 36 | I~: диктант | на слух «Se indignó tanto con el precio que comp…» → indignó | — |
-| 37 | I~: диктант | на слух «Estaba dolido: en la foto de familia sa…» → dolido | — |
-| 38 | B: сборка | Está dolida con su hermano. | — |
-| 39 | B: сборка | No le guardo resentimiento. | — |
-| 40 | C~: выбор на слух | на слух «Se indignó tanto con el precio que comp…» → Цена так его возмутила, что он купил дв… | — |
-| 41 | C~: выбор на слух | на слух «Estaba dolido: en la foto de familia sa…» → Он был задет: на семейном фото есть соб… | — |
-| 42 | F: мастер фраз | Trabajo de paloma. | — |
+| 11 | I: ввод | ¿Cómo se dice «возмущаться»? → indignarse | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (indignarse — возмущаться…) | — |
+| 13 | I: ввод | Цена так его возмутила, что он купил два — чтобы было на чт… → indignó | — |
+| 14 | C: выбор | Lo ___ que su mujer tuviera razón antes del café. — Его выв… → ponía negro | — |
+| 15 | C: выбор | ___: su marido había fregado sin que nadie se lo pidiera. —… → Estaba mosqueada | — |
+| 16 | C: выбор | El gato ___: le habían cambiado el sofá sin reunión previa.… → estaba cabreado | — |
+| 17 | W | новое слово: estar de mala leche — быть в скверном настроении | — |
+| 18 | W | новое слово: dolido — обиженный, задетый | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (estar de mala leche — быть в скверном настроен……) | — |
+| 20 | I~: диктант | на слух «estar mosqueado» → estar mosqueado | — |
+| 21 | W | новое слово: resentido — затаивший обиду | — |
+| 22 | W | новое слово: el resentimiento — затаённая обида | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (resentido — затаивший обиду…) | — |
+| 24 | I: ввод | ¿Cómo se dice «обиженный, задетый»? → dolido | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (estar de mala leche — быть в скверном настроен……) | — |
+| 26 | I: ввод | Он был задет: на семейном фото есть собака, а его нет. Esta… → dolido | — |
+| 27 | I: ввод | Он с 1987 года держал обиду на свой будильник. Seguía ___ c… → resentido | — |
+| 28 | I: ввод | ¿Cómo se dice «затаивший обиду»? → resentido | — |
+| 29 | I: ввод | ¿Cómo se dice «затаённая обида»? (con el o la) → el resentimiento | — |
+| 30 | I: ввод | Обиды она хранила в морозилке, с датой и именем. Guardaba e… → resentimiento | — |
+| 31 | C: выбор | Antes del café ___; después, también, pero con energía. — Д… → está de mala leche | — |
+| 32 | C: выбор | «Está cabreado» → Está muy enfadado. | — |
+| 33 | C: выбор | «Me pone negro» → Me molesta mucho. | — |
+| 34 | C: выбор | «Está mosqueada» → Está molesta. | — |
+| 35 | I: ввод | Mis abuelos están (dolido) ___: nadie fue a verlos en Navid… → dolidos | — |
+| 36 | I: ввод | Me ___ negro que me hablen antes de las ocho. (poner) → pone | — |
+| 37 | I: ввод | Todavía me lo recuerda, y fue en 1999. Me guarda ___. → resentimiento | — |
+| 38 | I~: диктант | на слух «Se indignó tanto con el precio que comp…» → indignó | — |
+| 39 | I~: диктант | на слух «Estaba dolido: en la foto de familia sa…» → dolido | — |
+| 40 | B: сборка | Está dolida con su hermano. | — |
+| 41 | B: сборка | No le guardo resentimiento. | — |
+| 42 | C~: выбор на слух | на слух «Se indignó tanto con el precio que comp…» → Цена так его возмутила, что он купил дв… | — |
+| 43 | C~: выбор на слух | на слух «Estaba dolido: en la foto de familia sa…» → Он был задет: на семейном фото есть соб… | — |
+| 44 | F: мастер фраз | Trabajo de paloma. | — |
 
-Сигнатура: `T(text+table+dialogue) C@paloma_86×2 W×2 M W×2 M B M I C×3 W×2 M I~ W×2 M I M I×4 C×4 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@paloma_86×2 W×2 M W×2 M B I M I C×3 W×2 M I~ W×2 M I M I×5 C×4 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `agosto/escucha_uno` — «На слух · Ложка и нервы»
 
@@ -257,8 +262,8 @@
 ## Урок `agosto/grupo` — «Mensajes de madrugada»
 
 - **Цель:** прочитать ночной чат шестерых усталых людей и услышать, чего они не сказали днём.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** frenético, el vértigo, volcarse.
-- **Интерактив:** выбор 6, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** frenético, el vértigo, volcarse.
+- **Интерактив:** выбор 6, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -275,15 +280,16 @@
 | 11 | I: ввод | Он жил в таком бешеном темпе, что обогнал собственную тень.… → frenético | — |
 | 12 | I: ввод | Он влез на стул, у него закружилась голова, и он попросил о… → vértigo | — |
 | 13 | I: ввод | ¿Cómo se dice «полностью отдаваться (делу)»? → volcarse | — |
-| 14 | I: ввод | Искать пса бросилась вся деревня, и пёс тоже. Todo el puebl… → volcó | — |
-| 15 | C~: выбор на слух | на слух «Llevaba un ritmo tan frenético que adel…» → Он жил в таком бешеном темпе, что обогн… | — |
-| 16 | C~: выбор на слух | на слух «Subió a la silla, le dio vértigo y pidi…» → Он влез на стул, у него закружилась гол… | — |
-| 17 | B: сборка | Es un mes frenético. | — |
-| 18 | B: сборка | Se volcó en el trabajo. | — |
-| 19 | O: письмо по признакам | Es la una de la madrugada y tú también estás en el grupo. E…; образец: Llevo fregados cien platos y tengo hech… | — |
-| 20 | F: мастер фраз | Con cara de cuchara. | — |
+| 14 | I: ввод | ¿Cómo se dice «головокружение, страх высоты»? (con el o la) → el vértigo | — |
+| 15 | I: ввод | Искать пса бросилась вся деревня, и пёс тоже. Todo el puebl… → volcó | — |
+| 16 | C~: выбор на слух | на слух «Llevaba un ritmo tan frenético que adel…» → Он жил в таком бешеном темпе, что обогн… | — |
+| 17 | C~: выбор на слух | на слух «Subió a la silla, le dio vértigo y pidi…» → Он влез на стул, у него закружилась гол… | — |
+| 18 | B: сборка | Es un mes frenético. | — |
+| 19 | B: сборка | Se volcó en el trabajo. | — |
+| 20 | O: письмо по признакам | Es la una de la madrugada y tú también estás en el grupo. E…; образец: Llevo fregados cien platos y tengo hech… | — |
+| 21 | F: мастер фраз | Con cara de cuchara. | — |
 
-Сигнатура: `T(text+table+reading) C@grupo_86×4 W×3 M×2 I×4 C~×2 B×2 O F`
+Сигнатура: `T(text+table+reading) C@grupo_86×4 W×3 M×2 I×5 C~×2 B×2 O F`
 
 ## Урок `agosto/anda_preocupado` — «Anda preocupado»
 
@@ -319,8 +325,8 @@
 ## Урок `agosto/vocab_cuerpo` — «Un día libre, en todo el cuerpo»
 
 - **Цель:** понять, что тело говорит об усталости раньше головы.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el agotamiento, debilitar, la contractura muscular, las varices, estar de bajón, hundido, una depresión de caballo, compulsivo.
-- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el agotamiento, debilitar, la contractura muscular, las varices, estar de bajón, hundido, una depresión de caballo, compulsivo.
+- **Интерактив:** выбор 11, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -334,39 +340,41 @@
 | 8 | W | новое слово: las varices — варикозное расширение вен | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la contractura muscular — мышечный зажим, спазм…) | — |
 | 10 | I~: диктант | на слух «debilitar» → debilitar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el agotamiento — истощение, крайняя устал……) | — |
-| 12 | I: ввод | Она была так измотана, что зевала даже в письмах. Era tal s… → agotamiento | — |
-| 13 | I: ввод | Ничто так не ослабляет дружбу, как сборка шкафа вдвоём. Nad… → debilita | — |
-| 14 | C: выбор | Dijo que sí con la cabeza en tantas reuniones que acabó con… → contractura muscular | — |
-| 15 | C: выбор | Enseñaba sus ___ como un mapa: «Aquí, veinte años de peluqu… → varices | — |
-| 16 | W | новое слово: estar de bajón — приуныть, быть в упадке | — |
-| 17 | W | новое слово: hundido — сломленный, раздавленный | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (estar de bajón — приуныть, быть в упадке…) | — |
-| 19 | I: ввод | ¿Cómo se dice «мышечный зажим, спазм»? (con el o la) → la contractura muscular | — |
-| 20 | W | новое слово: una depresión de caballo — тяжелейшая депрессия | — |
-| 21 | W | новое слово: compulsivo — навязчивый, компульсивный | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (una depresión de caballo — тяжелейшая депрессия…) | — |
-| 23 | I: ввод | Está ___.Он совершенно раздавлен. → hundido | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (estar de bajón — приуныть, быть в упадке…) | — |
-| 25 | I: ввод | Он был раздавлен: его команда выиграла, а он ставил против … → hundido | — |
-| 26 | I: ввод | Она составляет списки без остановки: вчера составила список… → compulsiva | — |
-| 27 | I~: диктант | на слух «una depresión de caballo» → una depresión de caballo | — |
-| 28 | C: выбор | ___ y llamó a un amigo; ahora lo están los dos, pero con pi… → Estaba de bajón | — |
-| 29 | C: выбор | Salió de una ___ con médicos, paseos y una hermana muy pesa… → depresión de caballo | — |
-| 30 | C: выбор | Ha llevado cajas todo el día y no puede mover el cuello. → Tiene una contractura. | — |
-| 31 | C: выбор | Ha perdido el trabajo y la casa el mismo mes. → Está hundido. | — |
-| 32 | C: выбор | Compra zapatos todos los martes y no tiene dónde ponerlos. → Es un comprador compulsivo. | — |
-| 33 | I: ввод | Tres días de fiebre la dejaron muy (debilitar) ___. → debilitada | — |
-| 34 | I: ввод | Los chicos volvieron (hundido) ___ del partido: diez a cero. → hundidos | — |
-| 35 | I~: диктант | на слух «Era tal su agotamiento que bostezaba ha…» → agotamiento | — |
-| 36 | I~: диктант | на слух «Dijo que sí con la cabeza en tantas reu…» → contractura muscular | — |
-| 37 | B: сборка | Hoy estoy de bajón. | — |
-| 38 | B: сборка | Es un comprador compulsivo. | — |
-| 39 | C~: выбор на слух | на слух «Nada debilita más una amistad que monta…» → Ничто так не ослабляет дружбу, как сбор… | — |
-| 40 | C~: выбор на слух | на слух «Estaba de bajón y llamó a un amigo; aho…» → Он приуныл и позвонил другу; теперь при… | — |
-| 41 | F: мастер фраз | En todo el cuerpo. | — |
+| 11 | I: ввод | ¿Cómo se dice «истощение, крайняя усталость»? (con el o la) → el agotamiento | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el agotamiento — истощение, крайняя устал……) | — |
+| 13 | I: ввод | Она была так измотана, что зевала даже в письмах. Era tal s… → agotamiento | — |
+| 14 | I: ввод | Ничто так не ослабляет дружбу, как сборка шкафа вдвоём. Nad… → debilita | — |
+| 15 | C: выбор | Dijo que sí con la cabeza en tantas reuniones que acabó con… → contractura muscular | — |
+| 16 | C: выбор | Enseñaba sus ___ como un mapa: «Aquí, veinte años de peluqu… → varices | — |
+| 17 | W | новое слово: estar de bajón — приуныть, быть в упадке | — |
+| 18 | W | новое слово: hundido — сломленный, раздавленный | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (estar de bajón — приуныть, быть в упадке…) | — |
+| 20 | I: ввод | ¿Cómo se dice «мышечный зажим, спазм»? (con el o la) → la contractura muscular | — |
+| 21 | I: ввод | ¿Cómo se dice «варикозное расширение вен»? (con el o la) → las varices | — |
+| 22 | W | новое слово: una depresión de caballo — тяжелейшая депрессия | — |
+| 23 | W | новое слово: compulsivo — навязчивый, компульсивный | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (una depresión de caballo — тяжелейшая депрессия…) | — |
+| 25 | I: ввод | Está ___.Он совершенно раздавлен. → hundido | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (estar de bajón — приуныть, быть в упадке…) | — |
+| 27 | I: ввод | Он был раздавлен: его команда выиграла, а он ставил против … → hundido | — |
+| 28 | I: ввод | Она составляет списки без остановки: вчера составила список… → compulsiva | — |
+| 29 | I~: диктант | на слух «una depresión de caballo» → una depresión de caballo | — |
+| 30 | C: выбор | Estaba de ___ y llamó a un amigo; ahora lo están los dos, p… → bajón | — |
+| 31 | C: выбор | Salió de una ___ con médicos, paseos y una hermana muy pesa… → depresión de caballo | — |
+| 32 | C: выбор | Ha llevado cajas todo el día y no puede mover el cuello. → Tiene una contractura. | — |
+| 33 | C: выбор | Ha perdido el trabajo y la casa el mismo mes. → Está hundido. | — |
+| 34 | C: выбор | Compra zapatos todos los martes y no tiene dónde ponerlos. → Es un comprador compulsivo. | — |
+| 35 | I: ввод | Tres días de fiebre la dejaron muy (debilitar) ___. → debilitada | — |
+| 36 | I: ввод | Los chicos volvieron (hundido) ___ del partido: diez a cero. → hundidos | — |
+| 37 | I~: диктант | на слух «Era tal su agotamiento que bostezaba ha…» → agotamiento | — |
+| 38 | I~: диктант | на слух «Dijo que sí con la cabeza en tantas reu…» → contractura muscular | — |
+| 39 | B: сборка | Hoy estoy de bajón. | — |
+| 40 | B: сборка | Es un comprador compulsivo. | — |
+| 41 | C~: выбор на слух | на слух «Nada debilita más una amistad que monta…» → Ничто так не ослабляет дружбу, как сбор… | — |
+| 42 | C~: выбор на слух | на слух «Estaba de bajón y llamó a un amigo; aho…» → Он приуныл и позвонил другу; теперь при… | — |
+| 43 | F: мастер фраз | En todo el cuerpo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@masaje_86×2 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M I M I×2 I~ C×5 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@masaje_86×2 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I×2 W×2 M I M I×2 I~ C×5 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `agosto/repaso_dos` — «Вспоминаем · бок · судья»
 
@@ -394,8 +402,8 @@
 ## Урок `agosto/articulo` — «Vacaciones que no curan»
 
 - **Цель:** прочитать, почему отпуск не лечит выгорание и что всё-таки помогает.
-- **Длина:** 21 шаг, около 14 минут. **Новая лексика:** la autoestima, la terapia.
-- **Интерактив:** выбор 7, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 22 шага, около 14 минут. **Новая лексика:** la autoestima, la terapia.
+- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -412,16 +420,17 @@
 | 11 | I: ввод | Его самооценка зависела от зеркала в лифте. Su ___ dependía… → autoestima | — |
 | 12 | I: ввод | На групповой терапии никто не говорил, и всем стало лучше. … → terapia | — |
 | 13 | I: ввод | ¿Cómo se dice «терапия»? (con el o la) → la terapia | — |
-| 14 | C~: выбор на слух | на слух «Su autoestima dependía del espejo del a…» → Его самооценка зависела от зеркала в ли… | — |
-| 15 | C~: выбор на слух | на слух «En la terapia de grupo nadie habló, y t…» → На групповой терапии никто не говорил, … | — |
-| 16 | B: сборка | Tiene la autoestima baja. | — |
-| 17 | B: сборка | Voy a terapia los martes. | — |
-| 18 | I: ввод | Julián llegaba a casa (agotar) ___ y se levantaba igual. → agotado | — |
-| 19 | I: ввод | Este mes llevo (hacer) ___ treinta horas de más. → hechas | — |
-| 20 | O: письмо по признакам | ¿Qué te descansa de verdad y qué parece descanso, pero no l…; образец: Me descansa regar las plantas del vecin… | — |
-| 21 | F: мастер фраз | Solo era lunes. | — |
+| 14 | I: ввод | ¿Cómo se dice «самооценка»? (con el o la) → la autoestima | — |
+| 15 | C~: выбор на слух | на слух «Su autoestima dependía del espejo del a…» → Его самооценка зависела от зеркала в ли… | — |
+| 16 | C~: выбор на слух | на слух «En la terapia de grupo nadie habló, y t…» → На групповой терапии никто не говорил, … | — |
+| 17 | B: сборка | Tiene la autoestima baja. | — |
+| 18 | B: сборка | Voy a terapia los martes. | — |
+| 19 | I: ввод | Julián llegaba a casa (agotar) ___ y se levantaba igual. → agotado | — |
+| 20 | I: ввод | Este mes llevo (hacer) ___ treinta horas de más. → hechas | — |
+| 21 | O: письмо по признакам | ¿Qué te descansa de verdad y qué parece descanso, pero no l…; образец: Me descansa regar las plantas del vecin… | — |
+| 22 | F: мастер фраз | Solo era lunes. | — |
 
-Сигнатура: `T(text+table+reading) C@quemados_86×5 W×2 M×2 I×3 C~×2 B×2 I×2 O F`
+Сигнатура: `T(text+table+reading) C@quemados_86×5 W×2 M×2 I×4 C~×2 B×2 I×2 O F`
 
 ## Урок `agosto/ascensor` — «Una pieza larga»
 

@@ -9,8 +9,8 @@
 ## Урок `invierno/caja` — «¿Dónde pongo el pasado?»
 
 - **Цель:** узнать, что хранит архив о деревне.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el expediente, relatar, el testimonio, la autoridad.
-- **Интерактив:** выбор 5, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el expediente, relatar, el testimonio, la autoridad.
+- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: la autoridad — власть, авторитет | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el testimonio — свидетельство, показания…) | — |
 | 11 | I: ввод | Irina abrió ___.Ирина открыла личное дело. → el expediente | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el expediente — личное дело, досье…) | — |
-| 13 | I: ввод | В моём школьном личном деле стоит одно слово: «Болтает». En… → expediente | — |
-| 14 | I: ввод | Он рассказывает об отпуске так подробно, что это длится дол… → Relata | — |
-| 15 | I: ввод | Respeta ___.Он уважает власть. → la autoridad | — |
-| 16 | I: ввод | О торте есть два свидетельства: моего брата и его рубашки. … → testimonios | — |
-| 17 | I: ввод | В моём доме власть — это бабушка. Затем идёт пёс. En mi cas… → autoridad | — |
-| 18 | B: сборка | Irina abrió el expediente de la maestra. | — |
-| 19 | B: сборка | Su testimonio es muy importante para nosotros. | — |
-| 20 | C~: выбор на слух | на слух «Relata sus vacaciones con tanto detalle…» → Он рассказывает об отпуске так подробно… | — |
-| 21 | C~: выбор на слух | на слух «En mi casa la autoridad es la abuela. D…» → В моём доме власть — это бабушка. Затем… | — |
-| 22 | F: мастер фраз | Lo que hay debajo. | — |
+| 12 | I: ввод | ¿Cómo se dice «рассказывать, излагать»? → relatar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el expediente — личное дело, досье…) | — |
+| 14 | I: ввод | В моём школьном личном деле стоит одно слово: «Болтает». En… → expediente | — |
+| 15 | I: ввод | Он рассказывает об отпуске так подробно, что это длится дол… → Relata | — |
+| 16 | I: ввод | Respeta ___.Он уважает власть. → la autoridad | — |
+| 17 | I: ввод | ¿Cómo se dice «свидетельство, показания»? (con el o la) → el testimonio | — |
+| 18 | I: ввод | О торте есть два свидетельства: моего брата и его рубашки. … → testimonios | — |
+| 19 | I: ввод | В моём доме власть — это бабушка. Затем идёт пёс. En mi cas… → autoridad | — |
+| 20 | B: сборка | Irina abrió el expediente de la maestra. | — |
+| 21 | B: сборка | Su testimonio es muy importante para nosotros. | — |
+| 22 | C~: выбор на слух | на слух «Relata sus vacaciones con tanto detalle…» → Он рассказывает об отпуске так подробно… | — |
+| 23 | C~: выбор на слух | на слух «En mi casa la autoridad es la abuela. D…» → В моём доме власть — это бабушка. Затем… | — |
+| 24 | F: мастер фраз | Lo que hay debajo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@caja_90×3 W×2 M W×2 M I M I×5 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@caja_90×3 W×2 M W×2 M I×2 M I×6 B×2 C~×2 F`
 
 ## Урок `invierno/presente_historico` — «En 1944 cruza la montaña»
 
@@ -69,8 +71,8 @@
 ## Урок `invierno/vocab_guerra` — «El país se parte por la mitad»
 
 - **Цель:** понять рассказ о войне, которая началась в 1936 году.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el golpe de Estado, el combatiente, el rebelde, la rebelión, republicano, bombardear, disparar, la invasión.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el golpe de Estado, el combatiente, el rebelde, la rebelión, republicano, bombardear, disparar, la invasión.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -84,46 +86,48 @@
 | 8 | W | новое слово: la rebelión — восстание, мятеж | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el rebelde — мятежник, бунтарь…) | — |
 | 10 | I~: диктант | на слух «el golpe de Estado» → el golpe de Estado | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el golpe de Estado — государственный переворот…) | — |
-| 12 | I: ввод | Переворот начался в июле, и никто не знал, сколько это прод… → golpe | — |
-| 13 | I: ввод | Два бойца узнали друг друга издалека: они ходили в одну шко… → combatientes | — |
-| 14 | I: ввод | Он был бунтарём: съедал десерт раньше супа. Era un ___: se … → rebelde | — |
-| 15 | I: ввод | На кухне был мятеж: никто не захотел почистить ни одной кар… → rebelión | — |
-| 16 | W | новое слово: republicano — республиканец, республиканский | — |
-| 17 | W | новое слово: bombardear — бомбить, засыпать | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (republicano — республиканец, республик……) | — |
-| 19 | I: ввод | ___ duró un día.Восстание длилось один день. → la rebelión | — |
-| 20 | W | новое слово: disparar — стрелять | — |
-| 21 | W | новое слово: la invasión — вторжение | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (disparar — стрелять…) | — |
-| 23 | I: ввод | Su abuelo era ___.Его дедушка был республиканцем. → republicano | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (republicano — республиканец, республик……) | — |
-| 25 | I: ввод | Один дедушка — республиканец, другой — за короля, а диван о… → republicano | — |
-| 26 | I: ввод | Дети засыпали меня вопросами: а рыбы потеют? Los niños me _… → bombardearon | — |
-| 27 | I~: диктант | на слух «la invasión» → la invasión | — |
-| 28 | I: ввод | Она щёлкнула не глядя и сделала прекрасный снимок собственн… → Disparó | — |
-| 29 | I: ввод | Вторжение началось в пятницу: мой шурин, его жена и три чем… → invasión | — |
-| 30 | C: выбор | Una parte del ejército quiere quitar al gobierno por la fue… → Es un golpe de Estado. | — |
-| 31 | C: выбор | Han llegado mi suegra, sus hermanas y un loro. Se quedan un… → Es una invasión. | — |
-| 32 | C: выбор | Toda la clase cierra el libro a la vez y dice «no». → Es una rebelión. | — |
-| 33 | I: ввод | Ayer los periodistas nos (bombardear) ___ a preguntas y nad… → bombardearon | — |
-| 34 | I: ввод | Las (rebelde) ___ de tercero han pintado el baño de rosa. → rebeldes | — |
-| 35 | I: ввод | No (disparar, usted) ___: es mi cuñado, y viene con el post… → dispare | — |
-| 36 | I~: диктант | на слух «Era un rebelde: se comía el postre ante…» → rebelde | — |
-| 37 | I~: диктант | на слух «La invasión empezó el viernes: mi cuñad…» → invasión | — |
-| 38 | B: сборка | Era un combatiente muy joven. | — |
-| 39 | B: сборка | Tenían miedo de una invasión. | — |
-| 40 | C~: выбор на слух | на слух «Dos combatientes se reconocieron de lej…» → Два бойца узнали друг друга издалека: о… | — |
-| 41 | C~: выбор на слух | на слух «Los niños me bombardearon a preguntas: …» → Дети засыпали меня вопросами: а рыбы по… | — |
-| 42 | F: мастер фраз | Se pasaban el pan. | — |
+| 11 | I: ввод | ¿Cómo se dice «боец»? (con el o la) → el combatiente | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el golpe de Estado — государственный переворот…) | — |
+| 13 | I: ввод | Переворот начался в июле, и никто не знал, сколько это прод… → golpe | — |
+| 14 | I: ввод | Два бойца узнали друг друга издалека: они ходили в одну шко… → combatientes | — |
+| 15 | I: ввод | Он был бунтарём: съедал десерт раньше супа. Era un ___: se … → rebelde | — |
+| 16 | I: ввод | На кухне был мятеж: никто не захотел почистить ни одной кар… → rebelión | — |
+| 17 | W | новое слово: republicano — республиканец, республиканский | — |
+| 18 | W | новое слово: bombardear — бомбить, засыпать | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (republicano — республиканец, республик……) | — |
+| 20 | I: ввод | ___ duró un día.Восстание длилось один день. → la rebelión | — |
+| 21 | I: ввод | ¿Cómo se dice «мятежник, бунтарь»? (con el o la) → el rebelde | — |
+| 22 | W | новое слово: disparar — стрелять | — |
+| 23 | W | новое слово: la invasión — вторжение | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (disparar — стрелять…) | — |
+| 25 | I: ввод | Su abuelo era ___.Его дедушка был республиканцем. → republicano | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (republicano — республиканец, республик……) | — |
+| 27 | I: ввод | Один дедушка — республиканец, другой — за короля, а диван о… → republicano | — |
+| 28 | I: ввод | Дети засыпали меня вопросами: а рыбы потеют? Los niños me _… → bombardearon | — |
+| 29 | I~: диктант | на слух «la invasión» → la invasión | — |
+| 30 | I: ввод | Она щёлкнула не глядя и сделала прекрасный снимок собственн… → Disparó | — |
+| 31 | I: ввод | Вторжение началось в пятницу: мой шурин, его жена и три чем… → invasión | — |
+| 32 | C: выбор | Una parte del ejército quiere quitar al gobierno por la fue… → Es un golpe de Estado. | — |
+| 33 | C: выбор | Han llegado mi suegra, sus hermanas y un loro. Se quedan un… → Es una invasión. | — |
+| 34 | C: выбор | Toda la clase cierra el libro a la vez y dice «no». → Es una rebelión. | — |
+| 35 | I: ввод | Ayer los periodistas nos (bombardear) ___ a preguntas y nad… → bombardearon | — |
+| 36 | I: ввод | Las (rebelde) ___ de tercero han pintado el baño de rosa. → rebeldes | — |
+| 37 | I: ввод | No (disparar, usted) ___: es mi cuñado, y viene con el post… → dispare | — |
+| 38 | I~: диктант | на слух «Era un rebelde: se comía el postre ante…» → rebelde | — |
+| 39 | I~: диктант | на слух «La invasión empezó el viernes: mi cuñad…» → invasión | — |
+| 40 | B: сборка | Era un combatiente muy joven. | — |
+| 41 | B: сборка | Tenían miedo de una invasión. | — |
+| 42 | C~: выбор на слух | на слух «Dos combatientes se reconocieron de lej…» → Два бойца узнали друг друга издалека: о… | — |
+| 43 | C~: выбор на слух | на слух «Los niños me bombardearon a preguntas: …» → Дети засыпали меня вопросами: а рыбы по… | — |
+| 44 | F: мастер фраз | Se pasaban el pan. | — |
 
-Сигнатура: `T(text+table+dialogue) C@guerra_90×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@guerra_90×2 W×2 M W×2 M I~ I M I×4 W×2 M I×2 W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `invierno/libro` — «Página 214»
 
 - **Цель:** прочитать страницу учебника и увидеть, чего в ней нет.
-- **Длина:** 24 шага, около 12 минут. **Новая лексика:** civil, la dictadura, la posguerra, el exilio.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 25 шагов, около 13 минут. **Новая лексика:** civil, la dictadura, la posguerra, el exilio.
+- **Интерактив:** выбор 6, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -143,16 +147,17 @@
 | 14 | I: ввод | Гражданская война не кончается в тот день, когда кончается.… → civil | — |
 | 15 | I: ввод | Диктатура длилась почти сорок лет, и бабушка до сих пор гов… → dictadura | — |
 | 16 | I: ввод | Nació en ___.Он родился в послевоенные годы. → la posguerra | — |
-| 17 | I: ввод | Моя бабушка из послевоенных лет: если роняет хлеб, целует е… → posguerra | — |
-| 18 | I: ввод | Он вернулся из изгнания с одним чемоданом и двумя акцентами… → exilio | — |
-| 19 | B: сборка | Se casaron por lo civil. | — |
-| 20 | B: сборка | Murió en el exilio. | — |
-| 21 | C~: выбор на слух | на слух «Una guerra civil no termina el día en q…» → Гражданская война не кончается в тот де… | — |
-| 22 | C~: выбор на слух | на слух «Mi abuela es de la posguerra: si se le …» → Моя бабушка из послевоенных лет: если р… | — |
-| 23 | O: письмо по признакам | La página habla de miles de personas y no dice ningún nombr…; образец: Una niña de Jaca se llama Luisa y tiene… | — |
-| 24 | F: мастер фраз | Escucha más de lo que escribes. | — |
+| 17 | I: ввод | ¿Cómo se dice «изгнание, эмиграция»? (con el o la) → el exilio | — |
+| 18 | I: ввод | Моя бабушка из послевоенных лет: если роняет хлеб, целует е… → posguerra | — |
+| 19 | I: ввод | Он вернулся из изгнания с одним чемоданом и двумя акцентами… → exilio | — |
+| 20 | B: сборка | Se casaron por lo civil. | — |
+| 21 | B: сборка | Murió en el exilio. | — |
+| 22 | C~: выбор на слух | на слух «Una guerra civil no termina el día en q…» → Гражданская война не кончается в тот де… | — |
+| 23 | C~: выбор на слух | на слух «Mi abuela es de la posguerra: si se le …» → Моя бабушка из послевоенных лет: если р… | — |
+| 24 | O: письмо по признакам | La página habla de miles de personas y no dice ningún nombr…; образец: Una niña de Jaca se llama Luisa y tiene… | — |
+| 25 | F: мастер фраз | Escucha más de lo que escribes. | — |
 
-Сигнатура: `T(text+table+reading) C@pagina_214×4 W×2 M W×2 M I M I×5 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@pagina_214×4 W×2 M W×2 M I M I×6 B×2 C~×2 O F`
 
 ## Урок `invierno/repaso_uno` — «Вспоминаем · узкий · молить»
 
@@ -207,8 +212,8 @@
 ## Урок `invierno/vocab_orden` — «¿Qué rana?»
 
 - **Цель:** прочитать бумагу, которая закрыла школу.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el régimen, la censura, la represión, reprimir, imponer, la imposición, someter a, la persecución.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el régimen, la censura, la represión, reprimir, imponer, la imposición, someter a, la persecución.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -222,40 +227,42 @@
 | 8 | W | новое слово: reprimir — подавлять, сдерживать | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la represión — репрессии…) | — |
 | 10 | I: ввод | ¿Cómo se dice «режим»? (con el o la) → el régimen | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el régimen — режим…) | — |
-| 12 | I: ввод | О политическом режиме он знал много, а о том, что прописал … → régimen | — |
-| 13 | I: ввод | Цензура убрала поцелуй и оставила убийство. La ___ quitó el… → censura | — |
-| 14 | I: ввод | О репрессиях говорили на кухне, включив радио погромче. De … → represión | — |
-| 15 | I: ввод | Он не смог сдержать смех, а это была его собственная свадьб… → reprimir | — |
-| 16 | W | новое слово: imponer — навязывать, вводить | — |
-| 17 | W | новое слово: la imposición — навязывание | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (imponer — навязывать, вводить…) | — |
-| 19 | I: ввод | ¿Cómo se dice «подавлять, сдерживать»? → reprimir | — |
-| 20 | W | новое слово: someter a — подвергать | — |
-| 21 | W | новое слово: la persecución — преследование, погоня | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (someter a — подвергать…) | — |
-| 23 | I~: диктант | на слух «imponer» → imponer | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (imponer — навязывать, вводить…) | — |
-| 25 | I: ввод | Дочь ввела правило: в её комнату входят танцуя. Mi hija ___… → impuso | — |
-| 26 | I: ввод | «Я не навязываю, я советую», — сказала тёща и сменила шторы… → imposición | — |
-| 27 | I: ввод | ¿Cómo se dice «преследование, погоня»? (con el o la) → la persecución | — |
-| 28 | I: ввод | Она подвергла жениха трём испытаниям: тортильей, котом и ба… → Sometió | — |
-| 29 | I: ввод | Погоня длилась двадцать минут: впереди пёс, сзади я, а межд… → persecución | — |
-| 30 | C: выбор | En la película falta una escena, y el actor sale con otra c… → La cortó la censura. | — |
-| 31 | C: выбор | «Aquí se hace lo que yo digo, y se acabó». → Es una imposición. | — |
-| 32 | C: выбор | Tres coches corren detrás de una moto. → Es una persecución. | — |
-| 33 | I: ввод | Cada vez que mi hermano toca la flauta, nos (someter) ___ a… → somete | — |
-| 34 | I: ввод | En el examen no (reprimir, ella) ___ un «¡ja!». Aprobó igua… → reprimió | — |
-| 35 | I: ввод | Mi hijo (imponer) ___ silencio con un tambor: yo no lo he c… → impone | — |
-| 36 | I~: диктант | на слух «La censura quitó el beso y dejó el ases…» → censura | — |
-| 37 | I~: диктант | на слух «La persecución duró veinte minutos: del…» → persecución | — |
-| 38 | B: сборка | La censura cortó la escena. | — |
-| 39 | B: сборка | Lo sometieron a una prueba. | — |
-| 40 | C~: выбор на слух | на слух «No pudo reprimir la risa, y era su prop…» → Он не смог сдержать смех, а это была ег… | — |
-| 41 | C~: выбор на слух | на слух «Mi hija impuso una norma: en su cuarto …» → Дочь ввела правило: в её комнату входят… | — |
-| 42 | F: мастер фраз | La que no sabía callarse. | — |
+| 11 | I: ввод | ¿Cómo se dice «цензура»? (con el o la) → la censura | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el régimen — режим…) | — |
+| 13 | I: ввод | О политическом режиме он знал много, а о том, что прописал … → régimen | — |
+| 14 | I: ввод | Цензура убрала поцелуй и оставила убийство. La ___ quitó el… → censura | — |
+| 15 | I: ввод | О репрессиях говорили на кухне, включив радио погромче. De … → represión | — |
+| 16 | I: ввод | Он не смог сдержать смех, а это была его собственная свадьб… → reprimir | — |
+| 17 | W | новое слово: imponer — навязывать, вводить | — |
+| 18 | W | новое слово: la imposición — навязывание | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (imponer — навязывать, вводить…) | — |
+| 20 | I: ввод | ¿Cómo se dice «подавлять, сдерживать»? → reprimir | — |
+| 21 | I: ввод | ¿Cómo se dice «репрессии»? (con el o la) → la represión | — |
+| 22 | W | новое слово: someter a — подвергать | — |
+| 23 | W | новое слово: la persecución — преследование, погоня | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (someter a — подвергать…) | — |
+| 25 | I~: диктант | на слух «imponer» → imponer | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (imponer — навязывать, вводить…) | — |
+| 27 | I: ввод | Дочь ввела правило: в её комнату входят танцуя. Mi hija ___… → impuso | — |
+| 28 | I: ввод | «Я не навязываю, я советую», — сказала тёща и сменила шторы… → imposición | — |
+| 29 | I: ввод | ¿Cómo se dice «преследование, погоня»? (con el o la) → la persecución | — |
+| 30 | I: ввод | Она подвергла жениха трём испытаниям: тортильей, котом и ба… → Sometió | — |
+| 31 | I: ввод | Погоня длилась двадцать минут: впереди пёс, сзади я, а межд… → persecución | — |
+| 32 | C: выбор | En la película falta una escena, y el actor sale con otra c… → La cortó la censura. | — |
+| 33 | C: выбор | «Aquí se hace lo que yo digo, y se acabó». → Es una imposición. | — |
+| 34 | C: выбор | Tres coches corren detrás de una moto. → Es una persecución. | — |
+| 35 | I: ввод | Cada vez que mi hermano toca la flauta, nos (someter) ___ a… → somete | — |
+| 36 | I: ввод | En el examen no (reprimir, ella) ___ un «¡ja!». Aprobó igua… → reprimió | — |
+| 37 | I: ввод | Mi hijo (imponer) ___ silencio con un tambor: yo no lo he c… → impone | — |
+| 38 | I~: диктант | на слух «La censura quitó el beso y dejó el ases…» → censura | — |
+| 39 | I~: диктант | на слух «La persecución duró veinte minutos: del…» → persecución | — |
+| 40 | B: сборка | La censura cortó la escena. | — |
+| 41 | B: сборка | Lo sometieron a una prueba. | — |
+| 42 | C~: выбор на слух | на слух «No pudo reprimir la risa, y era su prop…» → Он не смог сдержать смех, а это была ег… | — |
+| 43 | C~: выбор на слух | на слух «Mi hija impuso una norma: en su cuarto …» → Дочь ввела правило: в её комнату входят… | — |
+| 44 | F: мастер фраз | La que no sabía callarse. | — |
 
-Сигнатура: `T(text+table+dialogue) C@rana_90×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@rana_90×2 W×2 M W×2 M I×2 M I×4 W×2 M I×2 W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `invierno/escucha_uno` — «На слух · Коробка и карандаш»
 
@@ -283,8 +290,8 @@
 ## Урок `invierno/interrogatorio` — «Una noche de once platos»
 
 - **Цель:** прочитать допрос, на который никто не ответил.
-- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** el interrogatorio, interrogar, el cuartel, la denuncia.
-- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** el interrogatorio, interrogar, el cuartel, la denuncia.
+- **Интерактив:** выбор 6, ввод 10, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -300,22 +307,24 @@
 | 10 | W | новое слово: la denuncia — донос; заявление (в полицию) | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el cuartel — казарма, участок…) | — |
 | 12 | I~: диктант | на слух «el interrogatorio» → el interrogatorio | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (el interrogatorio — допрос…) | — |
-| 14 | I: ввод | Вернуться домой поздно значило попасть на допрос, с кухонно… → interrogatorio | — |
-| 15 | I: ввод | Мама допрашивает моих девушек крокетами: на третьей тарелке… → interroga | — |
-| 16 | I: ввод | ¿Cómo se dice «донос; заявление (в полицию)»? (con el o la) → la denuncia | — |
-| 17 | I: ввод | Мой дядя управляет домом, как казармой: в семь в кроватях н… → cuartel | — |
-| 18 | I: ввод | Он подал заявление на петуха: тот начинал раньше времени. P… → denuncia | — |
-| 19 | I: ввод | El sargento escribió la última frase a lápiz, en ___ margen. → el | — |
-| 20 | I: ввод | En 1944 Anselmo (contestar) ___ a todo y no cuenta nada. Es… → contesta | — |
-| 21 | B: сборка | El interrogatorio duró una hora. | — |
-| 22 | B: сборка | Vivían al lado del cuartel. | — |
-| 23 | C~: выбор на слух | на слух «Mi madre interroga a mis novias con cro…» → Мама допрашивает моих девушек крокетами… | — |
-| 24 | C~: выбор на слух | на слух «Puso una denuncia contra el gallo por e…» → Он подал заявление на петуха: тот начин… | — |
-| 25 | O: письмо по признакам | Falta la última croqueta. Escribe un interrogatorio con cua…; образец: —¿Quién estaba en la cocina a las once?… | — |
-| 26 | F: мастер фраз | Es lo que me pregunto yo. | — |
+| 13 | I: ввод | ¿Cómo se dice «допрашивать»? → interrogar | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (el interrogatorio — допрос…) | — |
+| 15 | I: ввод | Вернуться домой поздно значило попасть на допрос, с кухонно… → interrogatorio | — |
+| 16 | I: ввод | Мама допрашивает моих девушек крокетами: на третьей тарелке… → interroga | — |
+| 17 | I: ввод | ¿Cómo se dice «донос; заявление (в полицию)»? (con el o la) → la denuncia | — |
+| 18 | I: ввод | ¿Cómo se dice «казарма, участок»? (con el o la) → el cuartel | — |
+| 19 | I: ввод | Мой дядя управляет домом, как казармой: в семь в кроватях н… → cuartel | — |
+| 20 | I: ввод | Он подал заявление на петуха: тот начинал раньше времени. P… → denuncia | — |
+| 21 | I: ввод | El sargento escribió la última frase a lápiz, en ___ margen. → el | — |
+| 22 | I: ввод | En 1944 Anselmo (contestar) ___ a todo y no cuenta nada. Es… → contesta | — |
+| 23 | B: сборка | El interrogatorio duró una hora. | — |
+| 24 | B: сборка | Vivían al lado del cuartel. | — |
+| 25 | C~: выбор на слух | на слух «Mi madre interroga a mis novias con cro…» → Мама допрашивает моих девушек крокетами… | — |
+| 26 | C~: выбор на слух | на слух «Puso una denuncia contra el gallo por e…» → Он подал заявление на петуха: тот начин… | — |
+| 27 | O: письмо по признакам | Falta la última croqueta. Escribe un interrogatorio con cua…; образец: —¿Quién estaba en la cocina a las once?… | — |
+| 28 | F: мастер фраз | Es lo que me pregunto yo. | — |
 
-Сигнатура: `T(text+table+reading) C@expediente_214×4 W×2 M W×2 M I~ M I×7 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@expediente_214×4 W×2 M W×2 M I~ I M I×8 B×2 C~×2 O F`
 
 ## Урок `invierno/apenas` — «Apenas hubo amanecido»
 
@@ -348,8 +357,8 @@
 ## Урок `invierno/vocab_fuego` — «Nadie mira debajo de una oveja»
 
 - **Цель:** узнать, как пастух спас школьные книги.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** incendiar, arder, en llamas, la escopeta, el atentado, brutal, la crueldad, la humillación.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** incendiar, arder, en llamas, la escopeta, el atentado, brutal, la crueldad, la humillación.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -363,40 +372,42 @@
 | 8 | W | новое слово: la escopeta — ружьё | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (en llamas — в огне…) | — |
 | 10 | I: ввод | ¿Cómo se dice «поджигать»? → incendiar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (incendiar — поджигать…) | — |
-| 12 | I: ввод | Она поставила на дедушкин торт девяносто свечей и подожгла … → incendió | — |
-| 13 | I: ввод | У меня горели уши: в баре обо мне говорили. Me ___ las orej… → ardían | — |
-| 14 | I: ввод | Курица вышла из духовки в огне, и все захлопали. El pollo s… → en llamas | — |
-| 15 | I: ввод | Он спустился в пижаме и с ружьём. Это был кот. Bajó en pija… → escopeta | — |
-| 16 | W | новое слово: el atentado — покушение, теракт | — |
-| 17 | W | новое слово: brutal — жестокий; разг. потрясающий | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (el atentado — покушение, теракт…) | — |
-| 19 | I~: диктант | на слух «la escopeta» → la escopeta | — |
-| 20 | W | новое слово: la crueldad — жестокость | — |
-| 21 | W | новое слово: la humillación — унижение | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la crueldad — жестокость…) | — |
-| 23 | I: ввод | ¿Cómo se dice «покушение, теракт»? (con el o la) → el atentado | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (el atentado — покушение, теракт…) | — |
-| 25 | I: ввод | О дне теракта все помнят одно и то же: что они тогда готови… → atentado | — |
-| 26 | I: ввод | Концерт был потрясающий: я потерял голос, ботинок и двоюрод… → brutal | — |
-| 27 | I: ввод | ¿Cómo se dice «унижение»? (con el o la) → la humillación | — |
-| 28 | I: ввод | Съесть последний крокет, глядя мне в глаза, — это чистая же… → crueldad | — |
-| 29 | I: ввод | Какое унижение! Шестилетняя девочка обыграла меня в шахматы… → humillación | — |
-| 30 | C: выбор | Hay humo, y se ven luces rojas dentro del garaje. → El garaje está en llamas. | — |
-| 31 | C: выбор | «¡Tío, qué pasada de concierto!». → Fue brutal. | — |
-| 32 | C: выбор | Le quitó el bastón a un señor mayor para reírse. → Es una crueldad. | — |
-| 33 | I: ввод | Dejé la sartén sola un minuto y ahora la cocina está en ___… → llamas | — |
-| 34 | I: ввод | Las cartas de su ex (arder) ___ bien: eran muy secas. → ardieron | — |
-| 35 | I: ввод | Un vecino casi (incendiar) ___ el edificio por ahorrar en l… → incendia | — |
-| 36 | I~: диктант | на слух «El pollo salió del horno en llamas, y t…» → en llamas | — |
-| 37 | I~: диктант | на слух «¡Qué humillación! Una niña de seis años…» → humillación | — |
-| 38 | B: сборка | La leña seca arde bien. | — |
-| 39 | B: сборка | El coche está en llamas. | — |
-| 40 | C~: выбор на слух | на слух «Me ardían las orejas: en el bar estaban…» → У меня горели уши: в баре обо мне говор… | — |
-| 41 | C~: выбор на слух | на слух «Del día del atentado todos recuerdan lo…» → О дне теракта все помнят одно и то же: … | — |
-| 42 | F: мастер фраз | Huelen. | — |
+| 11 | I: ввод | ¿Cómo se dice «гореть»? → arder | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (incendiar — поджигать…) | — |
+| 13 | I: ввод | Она поставила на дедушкин торт девяносто свечей и подожгла … → incendió | — |
+| 14 | I: ввод | У меня горели уши: в баре обо мне говорили. Me ___ las orej… → ardían | — |
+| 15 | I: ввод | Курица вышла из духовки в огне, и все захлопали. El pollo s… → en llamas | — |
+| 16 | I: ввод | Он спустился в пижаме и с ружьём. Это был кот. Bajó en pija… → escopeta | — |
+| 17 | W | новое слово: el atentado — покушение, теракт | — |
+| 18 | W | новое слово: brutal — жестокий; разг. потрясающий | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (el atentado — покушение, теракт…) | — |
+| 20 | I~: диктант | на слух «la escopeta» → la escopeta | — |
+| 21 | W | новое слово: la crueldad — жестокость | — |
+| 22 | W | новое слово: la humillación — унижение | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la crueldad — жестокость…) | — |
+| 24 | I: ввод | ¿Cómo se dice «покушение, теракт»? (con el o la) → el atentado | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (el atentado — покушение, теракт…) | — |
+| 26 | I: ввод | О дне теракта все помнят одно и то же: что они тогда готови… → atentado | — |
+| 27 | I: ввод | Концерт был потрясающий: я потерял голос, ботинок и двоюрод… → brutal | — |
+| 28 | I: ввод | ¿Cómo se dice «унижение»? (con el o la) → la humillación | — |
+| 29 | I: ввод | ¿Cómo se dice «жестокость»? (con el o la) → la crueldad | — |
+| 30 | I: ввод | Съесть последний крокет, глядя мне в глаза, — это чистая же… → crueldad | — |
+| 31 | I: ввод | Какое унижение! Шестилетняя девочка обыграла меня в шахматы… → humillación | — |
+| 32 | C: выбор | Hay humo, y se ven luces rojas dentro del garaje. → El garaje está en llamas. | — |
+| 33 | C: выбор | «¡Tío, qué pasada de concierto!». → Fue brutal. | — |
+| 34 | C: выбор | Le quitó el bastón a un señor mayor para reírse. → Es una crueldad. | — |
+| 35 | I: ввод | Dejé la sartén sola un minuto y ahora la cocina está en ___… → llamas | — |
+| 36 | I: ввод | Las cartas de su ex (arder) ___ bien: eran muy secas. → ardieron | — |
+| 37 | I: ввод | Un vecino casi (incendiar) ___ el edificio por ahorrar en l… → incendia | — |
+| 38 | I~: диктант | на слух «El pollo salió del horno en llamas, y t…» → en llamas | — |
+| 39 | I~: диктант | на слух «¡Qué humillación! Una niña de seis años…» → humillación | — |
+| 40 | B: сборка | La leña seca arde bien. | — |
+| 41 | B: сборка | El coche está en llamas. | — |
+| 42 | C~: выбор на слух | на слух «Me ardían las orejas: en el bar estaban…» → У меня горели уши: в баре обо мне говор… | — |
+| 43 | C~: выбор на слух | на слух «Del día del atentado todos recuerdan lo…» → О дне теракта все помнят одно и то же: … | — |
+| 44 | F: мастер фраз | Huelen. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ovejas_90×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@ovejas_90×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ W×2 M I M I×6 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `invierno/repaso_dos` — «Вспоминаем · вечный · фиалка»
 
@@ -424,8 +435,8 @@
 ## Урок `invierno/vocab_frontera` — «Tenía las manos azules»
 
 - **Цель:** понять, кто нарисовал карту на стене и зачем.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** camuflar, denunciar, tomar el mando, el asilo, expulsar, la expulsión, diplomático, el mendigo.
-- **Интерактив:** выбор 8, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** camuflar, denunciar, tomar el mando, el asilo, expulsar, la expulsión, diplomático, el mendigo.
+- **Интерактив:** выбор 8, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -440,40 +451,42 @@
 | 9 | W | новое слово: el asilo — убежище; приют | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (tomar el mando — принять командование…) | — |
 | 11 | I: ввод | ¿Cómo se dice «маскировать»? → camuflar | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (camuflar — маскировать…) | — |
-| 13 | I: ввод | Она замаскировала овощи в крокетах, и ребёнок нашёл их все.… → Camufló | — |
-| 14 | I: ввод | Он подал на соседа жалобу за игру на трубе, а теперь они иг… → Denunció | — |
-| 15 | I: ввод | Бабушка взяла командование на себя: машиной, телевизором и … → tomó | — |
-| 16 | I: ввод | Он попросил убежища у сестры: у него дома шла покраска. Pid… → asilo | — |
-| 17 | W | новое слово: expulsar — выгонять, исключать | — |
-| 18 | W | новое слово: la expulsión — исключение, выдворение | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (expulsar — выгонять, исключать…) | — |
-| 20 | I: ввод | ¿Cómo se dice «убежище; приют»? (con el o la) → el asilo | — |
-| 21 | W | новое слово: diplomático — дипломатичный; дипломатический | — |
-| 22 | W | новое слово: el mendigo — нищий | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (diplomático — дипломатичный; дипломати……) | — |
-| 24 | I~: диктант | на слух «expulsar» → expulsar | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (expulsar — выгонять, исключать…) | — |
-| 26 | I: ввод | Его выгнали из библиотеки за то, что он храпел по-французск… → expulsaron | — |
-| 27 | I: ввод | После удаления вратаря матч оказался в руках моего дедушки.… → expulsión | — |
-| 28 | I: ввод | ¿Cómo se dice «нищий»? (con el o la) → el mendigo | — |
-| 29 | I: ввод | Она была очень дипломатична: сказала, что мой суп «очень го… → diplomática | — |
-| 30 | I: ввод | Нищий в парке рассказывал сказку каждому, кто приносил ему … → mendigo | — |
-| 31 | C: выбор | Ha puesto la tarta detrás de la lechuga para que no la vean. → La ha camuflado. | — |
-| 32 | C: выбор | No le gusta el regalo y dice: «¡Qué original!». → Es muy diplomática. | — |
-| 33 | C: выбор | Tiene que salir de su país y busca otro que lo proteja. → Pide asilo. | — |
-| 34 | I: ввод | Me (expulsar, ellos) ___ del coro ayer. Dicen que cantaba c… → expulsaron | — |
-| 35 | I: ввод | Nuestra (diplomático) ___ tía dijo que el cuadro «tenía muc… → diplomática | — |
-| 36 | I: ввод | En mi casa el ___ lo tiene la gata: decide ella quién se si… → mando | — |
-| 37 | I~: диктант | на слух «Pidió asilo en casa de su hermana: en l…» → asilo | — |
-| 38 | I~: диктант | на слух «Lo expulsaron de la biblioteca por ronc…» → expulsaron | — |
-| 39 | B: сборка | Nadie quería tomar el mando. | — |
-| 40 | B: сборка | Es un hombre muy diplomático. | — |
-| 41 | C~: выбор на слух | на слух «Denunció a su vecino por tocar la tromp…» → Он подал на соседа жалобу за игру на тр… | — |
-| 42 | C~: выбор на слух | на слух «Fue muy diplomática: dijo que mi sopa e…» → Она была очень дипломатична: сказала, ч… | — |
-| 43 | F: мастер фраз | Eran pastores. | — |
+| 12 | I: ввод | ¿Cómo se dice «доносить, заявлять»? → denunciar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (camuflar — маскировать…) | — |
+| 14 | I: ввод | Она замаскировала овощи в крокетах, и ребёнок нашёл их все.… → Camufló | — |
+| 15 | I: ввод | Он подал на соседа жалобу за игру на трубе, а теперь они иг… → Denunció | — |
+| 16 | I: ввод | Бабушка взяла командование на себя: машиной, телевизором и … → tomó | — |
+| 17 | I: ввод | Он попросил убежища у сестры: у него дома шла покраска. Pid… → asilo | — |
+| 18 | W | новое слово: expulsar — выгонять, исключать | — |
+| 19 | W | новое слово: la expulsión — исключение, выдворение | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (expulsar — выгонять, исключать…) | — |
+| 21 | I: ввод | ¿Cómo se dice «убежище; приют»? (con el o la) → el asilo | — |
+| 22 | W | новое слово: diplomático — дипломатичный; дипломатический | — |
+| 23 | W | новое слово: el mendigo — нищий | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (diplomático — дипломатичный; дипломати……) | — |
+| 25 | I~: диктант | на слух «expulsar» → expulsar | — |
+| 26 | I: ввод | ¿Cómo se dice «исключение, выдворение»? (con el o la) → la expulsión | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (expulsar — выгонять, исключать…) | — |
+| 28 | I: ввод | Его выгнали из библиотеки за то, что он храпел по-французск… → expulsaron | — |
+| 29 | I: ввод | После удаления вратаря матч оказался в руках моего дедушки.… → expulsión | — |
+| 30 | I: ввод | ¿Cómo se dice «нищий»? (con el o la) → el mendigo | — |
+| 31 | I: ввод | Она была очень дипломатична: сказала, что мой суп «очень го… → diplomática | — |
+| 32 | I: ввод | Нищий в парке рассказывал сказку каждому, кто приносил ему … → mendigo | — |
+| 33 | C: выбор | Ha puesto la tarta detrás de la lechuga para que no la vean. → La ha camuflado. | — |
+| 34 | C: выбор | No le gusta el regalo y dice: «¡Qué original!». → Es muy diplomática. | — |
+| 35 | C: выбор | Tiene que salir de su país y busca otro que lo proteja. → Pide asilo. | — |
+| 36 | I: ввод | Me (expulsar, ellos) ___ del coro ayer. Dicen que cantaba c… → expulsaron | — |
+| 37 | I: ввод | Nuestra (diplomático) ___ tía dijo que el cuadro «tenía muc… → diplomática | — |
+| 38 | I: ввод | En mi casa el ___ lo tiene la gata: decide ella quién se si… → mando | — |
+| 39 | I~: диктант | на слух «Pidió asilo en casa de su hermana: en l…» → asilo | — |
+| 40 | I~: диктант | на слух «Lo expulsaron de la biblioteca por ronc…» → expulsaron | — |
+| 41 | B: сборка | Nadie quería tomar el mando. | — |
+| 42 | B: сборка | Es un hombre muy diplomático. | — |
+| 43 | C~: выбор на слух | на слух «Denunció a su vecino por tocar la tromp…» → Он подал на соседа жалобу за игру на тр… | — |
+| 44 | C~: выбор на слух | на слух «Fue muy diplomática: dijo que mi sopa e…» → Она была очень дипломатична: сказала, ч… | — |
+| 45 | F: мастер фраз | Eran pastores. | — |
 
-Сигнатура: `T(text+table+dialogue) C@azul_90×3 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@azul_90×3 W×2 M W×2 M I×2 M I×4 W×2 M I W×2 M I~ I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `invierno/testigo` — «Preguntar con cuidado»
 
@@ -508,8 +521,8 @@
 ## Урок `invierno/cosme` — «Once. Los conté yo»
 
 - **Цель:** прочитать воспоминание мальчика, который смотрел в окно.
-- **Длина:** 23 шага, около 14 минут. **Новая лексика:** el pecado, creyente, la insignia.
-- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 25 шагов, около 15 минут. **Новая лексика:** el pecado, creyente, la insignia.
+- **Интерактив:** выбор 7, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -527,17 +540,19 @@
 | 12 | I: ввод | Взять вторую порцию десерта не грех, а вот спрятать — грех.… → pecado | — |
 | 13 | I: ввод | Он не был верующим, но, теряя ключи, говорил сразу с тремя … → creyente | — |
 | 14 | I~: диктант | на слух «creyente» → creyente | — |
-| 15 | I: ввод | Ему дали значок работника месяца. Он был единственным работ… → insignia | — |
-| 16 | I: ввод | Una noche de 1944, un niño (levantarse) ___ a beber agua. E… → se levanta | — |
-| 17 | I: ввод | Desde la ventana (ver) ___ a once personas y las cuenta. → ve | — |
-| 18 | B: сборка | Eso no es ningún pecado. | — |
-| 19 | B: сборка | Lleva una insignia en la chaqueta. | — |
-| 20 | C~: выбор на слух | на слух «Repetir postre no es pecado; esconderlo…» → Взять вторую порцию десерта не грех, а … | — |
-| 21 | C~: выбор на слух | на слух «No era creyente, pero cuando perdía las…» → Он не был верующим, но, теряя ключи, го… | — |
-| 22 | O: письмо по признакам | Cosme quiere contestar a la carta, él también. Escribe por …; образец: Maestra: Soy Cosme, el del cuartel, el … | — |
-| 23 | F: мастер фраз | Para que no tropiece nadie. | — |
+| 15 | I: ввод | ¿Cómo se dice «грех»? (con el o la) → el pecado | — |
+| 16 | I: ввод | ¿Cómo se dice «значок»? (con el o la) → la insignia | — |
+| 17 | I: ввод | Ему дали значок работника месяца. Он был единственным работ… → insignia | — |
+| 18 | I: ввод | Una noche de 1944, un niño (levantarse) ___ a beber agua. E… → se levanta | — |
+| 19 | I: ввод | Desde la ventana (ver) ___ a once personas y las cuenta. → ve | — |
+| 20 | B: сборка | Eso no es ningún pecado. | — |
+| 21 | B: сборка | Lleva una insignia en la chaqueta. | — |
+| 22 | C~: выбор на слух | на слух «Repetir postre no es pecado; esconderlo…» → Взять вторую порцию десерта не грех, а … | — |
+| 23 | C~: выбор на слух | на слух «No era creyente, pero cuando perdía las…» → Он не был верующим, но, теряя ключи, го… | — |
+| 24 | O: письмо по признакам | Cosme quiere contestar a la carta, él también. Escribe por …; образец: Maestra: Soy Cosme, el del cuartel, el … | — |
+| 25 | F: мастер фраз | Para que no tropiece nadie. | — |
 
-Сигнатура: `T(text+table+reading) C@cosme_1944×5 W×3 M×2 I×2 I~ I×3 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@cosme_1944×5 W×3 M×2 I×2 I~ I×5 B×2 C~×2 O F`
 
 ## Урок `invierno/escucha_dos` — «На слух · Печка и лампа»
 
@@ -565,8 +580,8 @@
 ## Урок `invierno/vocab_duras` — «La letra de la mano izquierda»
 
 - **Цель:** решить, хотим ли мы знать имя.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** la dominación, la unificación, policial, sangriento, la tortura, torturar, ejecutar, la pena de muerte.
-- **Интерактив:** выбор 12, ввод 11, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** la dominación, la unificación, policial, sangriento, la tortura, torturar, ejecutar, la pena de muerte.
+- **Интерактив:** выбор 12, ввод 13, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -580,39 +595,41 @@
 | 8 | W | новое слово: sangriento — кровавый | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (policial — полицейский…) | — |
 | 10 | I: ввод | ___ duró siglos.Господство длилось веками. → la dominación | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la dominación — господство…) | — |
-| 12 | I: ввод | Римское господство оставило мосты, вино и споры о лучшей до… → dominación | — |
-| 13 | I: ввод | Объединение двух кухонь стоило одной стены и чуть не стоило… → unificación | — |
-| 14 | I: ввод | С двумя полицейскими машинами у входа вечеринка закончилась… → policiales | — |
-| 15 | C: выбор | Una guerra ___ cabe en tres líneas de un libro. En una fami… → sangrienta | — |
-| 16 | W | новое слово: la tortura — пытка, мучение | — |
-| 17 | W | новое слово: torturar — пытать, мучить | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la tortura — пытка, мучение…) | — |
-| 19 | I~: диктант | на слух «sangriento» → sangriento | — |
-| 20 | W | новое слово: ejecutar — казнить; исполнять | — |
-| 21 | W | новое слово: la pena de muerte — смертная казнь | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (ejecutar — казнить; исполнять…) | — |
-| 23 | I: ввод | ___ está prohibida.Пытки запрещены. → la tortura | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la tortura — пытка, мучение…) | — |
-| 25 | C: выбор | Estos zapatos son una ___, pero me hacen más alta. — Эти ту… → tortura | — |
-| 26 | C: выбор | No me ___ más: dime ya quién ganó. — Не мучай меня: говори … → tortures | — |
-| 27 | I: ввод | Allí no existe ___.Там нет смертной казни. → la pena de muerte | — |
-| 28 | C: выбор | ___ la pieza sin un solo error y sin un solo espectador. — … → Ejecutó | — |
-| 29 | C: выбор | En mi clase discutimos sobre la ___ de muerte, y por una ve… → pena | — |
-| 30 | C: выбор | «Esta silla es una tortura». → Es muy incómoda. | — |
-| 31 | C: выбор | «El pianista ejecutó la obra». → La tocó. | — |
-| 32 | C: выбор | «Lo ejecutaron al terminar la guerra». → Lo mataron. | — |
-| 33 | I: ввод | La (unificar) ___ de los tres grupos de WhatsApp de la fami… → unificación | — |
-| 34 | I: ввод | Hay dos controles (policía) ___ en la carretera y un señor … → policiales | — |
-| 35 | I~: диктант | на слух «La dominación romana dejó puentes, vino…» → dominación | — |
-| 36 | I~: диктант | на слух «Con dos coches policiales en la puerta,…» → policiales | — |
-| 37 | B: сборка | La dominación duró siglos. | — |
-| 38 | B: сборка | La unificación tardó años. | — |
-| 39 | C~: выбор на слух | на слух «La dominación romana dejó puentes, vino…» → Римское господство оставило мосты, вино… | — |
-| 40 | C~: выбор на слух | на слух «La unificación de las dos cocinas costó…» → Объединение двух кухонь стоило одной ст… | — |
-| 41 | F: мастер фраз | Ponle la goma. | — |
+| 11 | I: ввод | ¿Cómo se dice «объединение»? (con el o la) → la unificación | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la dominación — господство…) | — |
+| 13 | I: ввод | Римское господство оставило мосты, вино и споры о лучшей до… → dominación | — |
+| 14 | I: ввод | Объединение двух кухонь стоило одной стены и чуть не стоило… → unificación | — |
+| 15 | I: ввод | С двумя полицейскими машинами у входа вечеринка закончилась… → policiales | — |
+| 16 | C: выбор | Una guerra ___ cabe en tres líneas de un libro. En una fami… → sangrienta | — |
+| 17 | W | новое слово: la tortura — пытка, мучение | — |
+| 18 | W | новое слово: torturar — пытать, мучить | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la tortura — пытка, мучение…) | — |
+| 20 | I~: диктант | на слух «sangriento» → sangriento | — |
+| 21 | W | новое слово: ejecutar — казнить; исполнять | — |
+| 22 | W | новое слово: la pena de muerte — смертная казнь | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (ejecutar — казнить; исполнять…) | — |
+| 24 | I: ввод | ___ está prohibida.Пытки запрещены. → la tortura | — |
+| 25 | I: ввод | ¿Cómo se dice «пытать, мучить»? → torturar | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la tortura — пытка, мучение…) | — |
+| 27 | C: выбор | Estos zapatos son una ___, pero me hacen más alta. — Эти ту… → tortura | — |
+| 28 | C: выбор | No me ___ más: dime ya quién ganó. — Не мучай меня: говори … → tortures | — |
+| 29 | I: ввод | Allí no existe ___.Там нет смертной казни. → la pena de muerte | — |
+| 30 | C: выбор | ___ la pieza sin un solo error y sin un solo espectador. — … → Ejecutó | — |
+| 31 | C: выбор | En mi clase discutimos sobre la ___ de muerte, y por una ve… → pena | — |
+| 32 | C: выбор | «Esta silla es una tortura». → Es muy incómoda. | — |
+| 33 | C: выбор | «El pianista ejecutó la obra». → La tocó. | — |
+| 34 | C: выбор | «Lo ejecutaron al terminar la guerra». → Lo mataron. | — |
+| 35 | I: ввод | La (unificar) ___ de los tres grupos de WhatsApp de la fami… → unificación | — |
+| 36 | I: ввод | Hay dos controles (policía) ___ en la carretera y un señor … → policiales | — |
+| 37 | I~: диктант | на слух «La dominación romana dejó puentes, vino…» → dominación | — |
+| 38 | I~: диктант | на слух «Con dos coches policiales en la puerta,…» → policiales | — |
+| 39 | B: сборка | La dominación duró siglos. | — |
+| 40 | B: сборка | La unificación tardó años. | — |
+| 41 | C~: выбор на слух | на слух «La dominación romana dejó puentes, vino…» → Римское господство оставило мосты, вино… | — |
+| 42 | C~: выбор на слух | на слух «La unificación de las dos cocinas costó…» → Объединение двух кухонь стоило одной ст… | — |
+| 43 | F: мастер фраз | Ponle la goma. | — |
 
-Сигнатура: `T(text+table+dialogue) C@mano_izquierda×2 W×2 M W×2 M I M I×3 C W×2 M I~ W×2 M I M C×2 I C×5 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@mano_izquierda×2 W×2 M W×2 M I×2 M I×3 C W×2 M I~ W×2 M I×2 M C×2 I C×5 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `invierno/practica` — «El mismo día, dos veces»
 
@@ -671,8 +688,8 @@
 ## Урок `invierno/vocab_prensa` — «Titulares de otro siglo»
 
 - **Цель:** узнать слова старых газет, но не говорить ими.
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** el franco, el motín, el manicomio, el gabinete, el paquete bomba.
-- **Интерактив:** выбор 10, ввод 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 2 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el franco, el motín, el manicomio, el gabinete, el paquete bomba.
+- **Интерактив:** выбор 10, ввод 4, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -689,18 +706,20 @@
 | 11 | W | новое слово: el paquete bomba — посылка со взрывчаткой | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (el gabinete — кабинет (министров, врач……) | — |
 | 13 | I: ввод | ¿Cómo se dice «франк»? (con el o la) → el franco | — |
-| 14 | M: пары | Relaciona las parejas: 2 пар (el gabinete — кабинет (министров, врач……) | — |
-| 15 | C: выбор | El ___ de crisis eran mi madre, mi tía y una tortilla. — Ан… → gabinete | — |
-| 16 | C: выбор | El «___» del periódico era un queso muy curado. — «Посылка … → paquete bomba | — |
-| 17 | I~: диктант | на слух «el gabinete» → el gabinete | — |
-| 18 | C: выбор | Un médico habla de su hospital. ¿Qué palabra no va a usar? → Manicomio. | — |
-| 19 | C: выбор | «El presidente reúne a su gabinete». ¿A quién reúne? → A sus ministros. | — |
-| 20 | C: выбор | Dos paquetes peligrosos en un titular. → Dos paquetes bomba. | — |
-| 21 | C~: выбор на слух | на слух «Hubo un motín en el comedor del colegio…» → В школьной столовой случился бунт: опят… | — |
-| 22 | C~: выбор на слух | на слух ««Esta casa es un manicomio», decía mi a…» → «Этот дом — сумасшедший», — говорила ба… | — |
-| 23 | F: мастер фраз | De paso, los lee. | — |
+| 14 | I: ввод | ¿Cómo se dice «бунт»? (con el o la) → el motín | — |
+| 15 | M: пары | Relaciona las parejas: 2 пар (el gabinete — кабинет (министров, врач……) | — |
+| 16 | C: выбор | El ___ de crisis eran mi madre, mi tía y una tortilla. — Ан… → gabinete | — |
+| 17 | C: выбор | El «___» del periódico era un queso muy curado. — «Посылка … → paquete bomba | — |
+| 18 | I~: диктант | на слух «el gabinete» → el gabinete | — |
+| 19 | I: ввод | ¿Cómo se dice «сумасшедший дом»? (con el o la) → el manicomio | — |
+| 20 | C: выбор | Un médico habla de su hospital. ¿Qué palabra no va a usar? → Manicomio. | — |
+| 21 | C: выбор | «El presidente reúne a su gabinete». ¿A quién reúne? → A sus ministros. | — |
+| 22 | C: выбор | Dos paquetes peligrosos en un titular. → Dos paquetes bomba. | — |
+| 23 | C~: выбор на слух | на слух «Hubo un motín en el comedor del colegio…» → В школьной столовой случился бунт: опят… | — |
+| 24 | C~: выбор на слух | на слух ««Esta casa es un manicomio», decía mi a…» → «Этот дом — сумасшедший», — говорила ба… | — |
+| 25 | F: мастер фраз | De paso, los lee. | — |
 
-Сигнатура: `T(text+table) W×3 M×2 C×3 W×2 M I M C×2 I~ C×3 C~×2 F`
+Сигнатура: `T(text+table) W×3 M×2 C×3 W×2 M I×2 M C×2 I~ I C×3 C~×2 F`
 
 ## Урок `invierno/escribe` — «Una vida en presente»
 

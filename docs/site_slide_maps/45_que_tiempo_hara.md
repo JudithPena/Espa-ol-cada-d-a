@@ -9,8 +9,8 @@
 ## Урок `que_tiempo_hara/galicia` — «¿Lloverá en Galicia?»
 
 - **Цель:** понять спор о прогнозе погоды.
-- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** la probabilidad, despejado/a, mañana será martes.
-- **Интерактив:** выбор 6, ввод 2, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+- **Длина:** 18 шагов, около 8 минут. **Новая лексика:** la probabilidad, despejado/a, mañana será martes.
+- **Интерактив:** выбор 6, ввод 4, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,12 +26,14 @@
 | 10 | T: text | Чтобы сказать, что будет, Диего не всегда берёт va a llover. У испанского есть и будущее … | — |
 | 11 | C~: выбор на слух | на слух «El sábado lloverá en el norte.» → Будет дождь. | — |
 | 12 | C: выбор |  → despejado/a | — |
-| 13 | C~: выбор на слух | на слух «El sábado llovió en el norte.» → Был дождь. | — |
-| 14 | I: ввод | Вероятность снега очень низкая. La ___ de nieve es muy baja. → probabilidad | — |
-| 15 | I: ввод | Завтра нас ждёт ясная ночь. Mañana tendremos una noche ___. → despejada | — |
-| 16 | B: сборка | Hoy es lunes y mañana será martes. | — |
+| 13 | I: ввод | вероятность → la probabilidad | — |
+| 14 | I: ввод | завтра будет вторник → mañana será martes | — |
+| 15 | C~: выбор на слух | на слух «El sábado llovió en el norte.» → Был дождь. | — |
+| 16 | I: ввод | Вероятность снега очень низкая. La ___ de nieve es muy baja. → probabilidad | — |
+| 17 | I: ввод | Завтра нас ждёт ясная ночь. Mañana tendremos una noche ___. → despejada | — |
+| 18 | B: сборка | Hoy es lunes y mañana será martes. | — |
 
-Сигнатура: `T(text+dialogue) C@pronostico×3 W×3 M×2 T(text) C~ V C~ I×2 B`
+Сигнатура: `T(text+dialogue) C@pronostico×3 W×3 M×2 T(text) C~ V I×2 C~ I×2 B`
 
 ## Урок `que_tiempo_hara/futuro` — «Lloverá, tendremos, habrá»
 
@@ -65,8 +67,8 @@
 ## Урок `que_tiempo_hara/vocab_cielo` — «El cielo de esta tarde»
 
 - **Цель:** рассказать, как меняется небо.
-- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** nublarse, cubierto/a, aclararse, despejarse, el arco iris, la sombra, brillar, ¡Vaya tiempo tan bueno!.
-- **Интерактив:** выбор 12, ввод 7, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** nublarse, cubierto/a, aclararse, despejarse, el arco iris, la sombra, brillar, ¡Vaya tiempo tan bueno!.
+- **Интерактив:** выбор 12, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -78,35 +80,37 @@
 | 6 | W | новое слово: despejarse — проясняться, расчищаться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (aclararse — проясняться…) | — |
 | 8 | C: выбор |  → cubierto/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (nublarse — заволакиваться тучами…) | — |
-| 10 | W | новое слово: el arco iris — радуга | — |
-| 11 | W | новое слово: la sombra — тень | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el arco iris — радуга…) | — |
-| 13 | I~: диктант | на слух «aclararse» → aclararse | — |
-| 14 | W | новое слово: brillar — сиять, блестеть | — |
-| 15 | W | новое слово: ¡Vaya tiempo tan bueno! — Какая чудесная погода! | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (brillar — сиять, блестеть…) | — |
-| 17 | I: ввод | Vamos a ___, hace calor.Пойдём в тень, жарко. → la sombra | — |
-| 18 | C: выбор | Después de la lluvia salió el ___. — После дождя появилась … → arco iris | — |
-| 19 | C: выбор | Dejé el coche a la ___. — Я оставил машину в тени. → sombra | — |
-| 20 | C: выбор | Esta noche las estrellas ___ mucho. — Этой ночью звёзды ярк… → brillan | — |
-| 21 | I: ввод | Вспомните по карточке: сиять, блестеть → brillar | — |
-| 22 | C: выбор | ___ hace hoy! — Какая чудесная сегодня погода! → ¡Vaya tiempo tan bueno | — |
-| 23 | T: reading | Fotos desde mi ventana | — |
-| 24 | C: выбор | ¿Qué tiempo hacía a las nueve? → Estaba nublado. | `ventana` |
-| 25 | C: выбор | ¿Cuándo salió el arco iris? → Después de la lluvia. | `ventana` |
-| 26 | C: выбор | ¿Cuál es el problema de Diego? → El tiempo cambia todo el día. | `ventana` |
-| 27 | I: ввод | После обеда на побережье станет облачно. Por la tarde ___ e… → se nublará | — |
-| 28 | I: ввод | День начался с пасмурного неба. El día empezó con el cielo … → cubierto | — |
-| 29 | I: ввод | Если погода прояснится, мы выйдем. Si el tiempo ___, saldre… → se aclara | — |
-| 30 | I: ввод | Наконец небо расчистилось. Por fin ___ el cielo. → se ha despejado | — |
-| 31 | C~: выбор на слух | на слух «Dejé el coche a la sombra.» → Я оставил машину в тени. | — |
-| 32 | C~: выбор на слух | на слух «El sol brilla sobre el mar.» → Солнце сияет над морем. | — |
-| 33 | C: выбор | На небе ни облака: → El cielo está despejado. | — |
-| 34 | C: выбор | Небо целиком в тучах: → El cielo está cubierto. | — |
-| 35 | B: сборка | Después de la lluvia salió el arco iris. | — |
+| 9 | I: ввод | заволакиваться тучами → nublarse | — |
+| 10 | M: пары | Соедините пары: 4 пар (nublarse — заволакиваться тучами…) | — |
+| 11 | W | новое слово: el arco iris — радуга | — |
+| 12 | W | новое слово: la sombra — тень | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el arco iris — радуга…) | — |
+| 14 | I~: диктант | на слух «aclararse» → aclararse | — |
+| 15 | I: ввод | проясняться, расчищаться → despejarse | — |
+| 16 | W | новое слово: brillar — сиять, блестеть | — |
+| 17 | W | новое слово: ¡Vaya tiempo tan bueno! — Какая чудесная погода! | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (brillar — сиять, блестеть…) | — |
+| 19 | I: ввод | Vamos a ___, hace calor.Пойдём в тень, жарко. → la sombra | — |
+| 20 | C: выбор | Después de la lluvia salió el ___. — После дождя появилась … → arco iris | — |
+| 21 | C: выбор | Dejé el coche a la ___. — Я оставил машину в тени. → sombra | — |
+| 22 | C: выбор | Esta noche las estrellas ___ mucho. — Этой ночью звёзды ярк… → brillan | — |
+| 23 | I: ввод | сиять, блестеть → brillar | — |
+| 24 | C: выбор | ___ hace hoy! — Какая чудесная сегодня погода! → ¡Vaya tiempo tan bueno | — |
+| 25 | T: reading | Fotos desde mi ventana | — |
+| 26 | C: выбор | ¿Qué tiempo hacía a las nueve? → Estaba nublado. | `ventana` |
+| 27 | C: выбор | ¿Cuándo salió el arco iris? → Después de la lluvia. | `ventana` |
+| 28 | C: выбор | ¿Cuál es el problema de Diego? → El tiempo cambia todo el día. | `ventana` |
+| 29 | I: ввод | После обеда на побережье станет облачно. Por la tarde ___ e… → se nublará | — |
+| 30 | I: ввод | День начался с пасмурного неба. El día empezó con el cielo … → cubierto | — |
+| 31 | I: ввод | Если погода прояснится, мы выйдем. Si el tiempo ___, saldre… → se aclara | — |
+| 32 | I: ввод | Наконец небо расчистилось. Por fin ___ el cielo. → se ha despejado | — |
+| 33 | C~: выбор на слух | на слух «Dejé el coche a la sombra.» → Я оставил машину в тени. | — |
+| 34 | C~: выбор на слух | на слух «El sol brilla sobre el mar.» → Солнце сияет над морем. | — |
+| 35 | C: выбор | На небе ни облака: → El cielo está despejado. | — |
+| 36 | C: выбор | Небо целиком в тучах: → El cielo está cubierto. | — |
+| 37 | B: сборка | Después de la lluvia salió el arco iris. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M I~ W×2 M I C×3 I C T(reading) C@ventana×3 I×4 C~×2 C×2 B`
+Сигнатура: `T(text) W×2 M W×2 M V I M W×2 M I~ I W×2 M I C×3 I C T(reading) C@ventana×3 I×4 C~×2 C×2 B`
 
 ## Урок `que_tiempo_hara/escucha_cielo` — «На слух · Небо меняется»
 
@@ -140,8 +144,8 @@
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | T: text + examples + note | План Ирины на субботу зависит от неба. | — |
-| 2 | C: выбор | Как правильно? → Si llueve, no saldremos. | — |
-| 3 | C: выбор | Как правильно? → Te llamaré si tengo tiempo. | — |
+| 2 | C: выбор | Как сказать «если пойдёт дождь»? → Si llueve, no saldremos. | — |
+| 3 | C: выбор | Как сказать «если будет время»? → Te llamaré si tengo tiempo. | — |
 | 4 | I: ввод | Si (hacer) ___ viento, no iremos en barco. → hace | — |
 | 5 | I: ввод | Si perdemos el tren, (dormir, nosotros) ___ en la estación. → dormiremos | — |
 | 6 | I: ввод | Si (venir, tú) ___ a Galicia, te enseñaré el faro. → vienes | — |
@@ -158,8 +162,8 @@
 ## Урок `que_tiempo_hara/vocab_tormenta` — «Truenos y rayos»
 
 - **Цель:** описать грозу и холодную погоду.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** el trueno, el rayo, soplar, ventoso/a, intenso/a, helar, temblar, la bola de nieve.
-- **Интерактив:** выбор 9, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** el trueno, el rayo, soplar, ventoso/a, intenso/a, helar, temblar, la bola de nieve.
+- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -170,36 +174,38 @@
 | 5 | W | новое слово: soplar — дуть | — |
 | 6 | W | новое слово: ventoso/a — ветреный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (soplar — дуть…) | — |
-| 8 | I: ввод | Вспомните по карточке: гром (с артиклем) → el trueno | — |
-| 9 | C: выбор | Oímos un ___ muy fuerte. — Мы услышали очень сильный раскат… → trueno | — |
-| 10 | C: выбор | Un ___ de sol entró por la ventana. — В окно проник луч сол… → rayo | — |
-| 11 | C: выбор | ___ mucho viento en la playa. — На пляже дует сильный ветер. → Sopla | — |
-| 12 | C: выбор | La costa gallega es muy ___. — Галисийское побережье очень … → ventosa | — |
-| 13 | W | новое слово: intenso/a — сильный, интенсивный | — |
-| 14 | W | новое слово: helar — морозить; подмораживать | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (intenso/a — сильный, интенсивный…) | — |
-| 16 | C: выбор |  → ventoso/a | — |
-| 17 | W | новое слово: temblar — дрожать | — |
-| 18 | W | новое слово: la bola de nieve — снежок | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (temblar — дрожать…) | — |
-| 20 | C: выбор |  → intenso/a | — |
-| 21 | M: пары | Соедините пары: 4 пар (intenso/a — сильный, интенсивный…) | — |
-| 22 | B: сборка | la bola de nieve | — |
-| 23 | T: dialogue | Перед грозой | — |
-| 24 | C: выбор | ¿Cómo sabe Diego que la tormenta está cerca? → Cuenta entre el rayo y el trueno. | `tormenta` |
-| 25 | C: выбор | ¿Por qué tiembla Diego de verdad? → Tiene miedo. | `tormenta` |
-| 26 | C: выбор | ¿Está preocupada Irina? → No, tiene todo lo necesario. | `tormenta` |
-| 27 | I: ввод | Мы услышали очень сильный раскат грома. Oímos un ___ muy fu… → trueno | — |
-| 28 | I: ввод | На пляже дует сильный ветер. ___ mucho viento en la playa. → Sopla | — |
-| 29 | I: ввод | Ночью подморозило, и на улицах опасно. Anoche ___ y las cal… → heló | — |
-| 30 | I: ввод | Собака дрожала под кроватью. El perro ___ debajo de la cama. → temblaba | — |
-| 31 | I~: диктант | на слух «Un rayo de sol entró por la ventana.» → rayo | — |
-| 32 | I~: диктант | на слух «Sintió un dolor intenso.» → intenso | — |
-| 33 | I: ввод | Hace mucho viento: es un día ___. → ventoso | — |
-| 34 | I: ввод | Después del rayo se oye el ___. → trueno | — |
-| 35 | B: сборка | Mi perro tiene miedo a los truenos. | — |
+| 8 | I: ввод | гром → el trueno | — |
+| 9 | I: ввод | молния; луч → el rayo | — |
+| 10 | C: выбор | Oímos un ___ muy fuerte. — Мы услышали очень сильный раскат… → trueno | — |
+| 11 | C: выбор | Un ___ de sol entró por la ventana. — В окно проник луч сол… → rayo | — |
+| 12 | C: выбор | ___ mucho viento en la playa. — На пляже дует сильный ветер. → Sopla | — |
+| 13 | C: выбор | La costa gallega es muy ___. — Галисийское побережье очень … → ventosa | — |
+| 14 | W | новое слово: intenso/a — сильный, интенсивный | — |
+| 15 | W | новое слово: helar — морозить; подмораживать | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (intenso/a — сильный, интенсивный…) | — |
+| 17 | C: выбор |  → ventoso/a | — |
+| 18 | I: ввод | дуть → soplar | — |
+| 19 | W | новое слово: temblar — дрожать | — |
+| 20 | W | новое слово: la bola de nieve — снежок | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (temblar — дрожать…) | — |
+| 22 | C: выбор |  → intenso/a | — |
+| 23 | M: пары | Соедините пары: 4 пар (intenso/a — сильный, интенсивный…) | — |
+| 24 | B: сборка | la bola de nieve | — |
+| 25 | T: dialogue | Перед грозой | — |
+| 26 | C: выбор | ¿Cómo sabe Diego que la tormenta está cerca? → Cuenta entre el rayo y el trueno. | `tormenta` |
+| 27 | C: выбор | ¿Por qué tiembla Diego de verdad? → Tiene miedo. | `tormenta` |
+| 28 | C: выбор | ¿Está preocupada Irina? → No, tiene todo lo necesario. | `tormenta` |
+| 29 | I: ввод | Мы услышали очень сильный раскат грома. Oímos un ___ muy fu… → trueno | — |
+| 30 | I: ввод | На пляже дует сильный ветер. ___ mucho viento en la playa. → Sopla | — |
+| 31 | I: ввод | Ночью подморозило, и на улицах опасно. Anoche ___ y las cal… → heló | — |
+| 32 | I: ввод | Собака дрожала под кроватью. El perro ___ debajo de la cama. → temblaba | — |
+| 33 | I~: диктант | на слух «Un rayo de sol entró por la ventana.» → rayo | — |
+| 34 | I~: диктант | на слух «Sintió un dolor intenso.» → intenso | — |
+| 35 | I: ввод | Hace mucho viento: es un día ___. → ventoso | — |
+| 36 | I: ввод | Después del rayo se oye el ___. → trueno | — |
+| 37 | B: сборка | Mi perro tiene miedo a los truenos. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M V W×2 M V M B T(dialogue) C@tormenta×3 I×4 I~×2 I×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M V I W×2 M V M B T(dialogue) C@tormenta×3 I×4 I~×2 I×2 B`
 
 ## Урок `que_tiempo_hara/hubo` — «Hubo, había, habrá»
 
@@ -249,8 +255,8 @@
 ## Урок `que_tiempo_hara/radio` — «El tiempo en la radio»
 
 - **Цель:** понять прогноз и решить, куда ехать.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** cálido/a, moderado/a, la presión, grado centígrado.
-- **Интерактив:** выбор 7, ввод 4, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** cálido/a, moderado/a, la presión, grado centígrado.
+- **Интерактив:** выбор 7, ввод 5, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -264,25 +270,26 @@
 | 8 | C: выбор |  → moderado/a | — |
 | 9 | M: пары | Соедините пары: 4 пар (cálido/a — тёплый, жаркий…) | — |
 | 10 | I~: диктант | на слух «la presión» → la presión | — |
-| 11 | T: reading + table | El tiempo para mañana | — |
-| 12 | C: выбор | ¿Cuándo es mejor pasear por la costa de Galicia? → Por la tarde. | `parte` |
-| 13 | C: выбор | ¿Dónde hay que conducir con cuidado? → En las montañas del centro. | `parte` |
-| 14 | C: выбор | ¿Qué ciudad tendrá el mejor día? → Málaga. | `parte` |
-| 15 | C: выбор | ¿Qué dice la radio del domingo? → Que no es seguro. | `parte` |
-| 16 | C~: выбор на слух | на слух «En Canarias el clima es cálido todo el …» → На Канарах круглый год тёплый климат. | — |
-| 17 | C~: выбор на слух | на слух «La presión está bajando.» → Давление падает. | — |
-| 18 | I: ввод | На Канарах круглый год тёплый климат. En Canarias el clima … → cálido | — |
-| 19 | I: ввод | Сегодня умеренная температура. Hoy tenemos temperaturas ___. → moderadas | — |
-| 20 | I: ввод | При высоком давлении будет солнечно. Con las altas ___ tend… → presiones | — |
-| 21 | O: письмо по признакам | Вы ведёте выпуск погоды. Расскажите о завтрашнем дне в ваше…; образец: Mañana en Odesa el cielo estará cubiert… | — |
+| 11 | I: ввод | градус Цельсия → grado centígrado | — |
+| 12 | T: reading + table | El tiempo para mañana | — |
+| 13 | C: выбор | ¿Cuándo es mejor pasear por la costa de Galicia? → Por la tarde. | `parte` |
+| 14 | C: выбор | ¿Dónde hay que conducir con cuidado? → En las montañas del centro. | `parte` |
+| 15 | C: выбор | ¿Qué ciudad tendrá el mejor día? → Málaga. | `parte` |
+| 16 | C: выбор | ¿Qué dice la radio del domingo? → Que no es seguro. | `parte` |
+| 17 | C~: выбор на слух | на слух «En Canarias el clima es cálido todo el …» → На Канарах круглый год тёплый климат. | — |
+| 18 | C~: выбор на слух | на слух «La presión está bajando.» → Давление падает. | — |
+| 19 | I: ввод | На Канарах круглый год тёплый климат. En Canarias el clima … → cálido | — |
+| 20 | I: ввод | Сегодня умеренная температура. Hoy tenemos temperaturas ___. → moderadas | — |
+| 21 | I: ввод | При высоком давлении будет солнечно. Con las altas ___ tend… → presiones | — |
+| 22 | O: письмо по признакам | Вы ведёте выпуск погоды. Расскажите о завтрашнем дне в ваше…; образец: Mañana en Odesa el cielo estará cubiert… | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M I~ T(reading+table) C@parte×4 C~×2 I×3 O`
+Сигнатура: `T(text) W×2 M W×2 M V M I~ I T(reading+table) C@parte×4 C~×2 I×3 O`
 
 ## Урок `que_tiempo_hara/vocab_horas` — «De la madrugada al anochecer»
 
 - **Цель:** назвать время суток по свету.
-- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la madrugada, amanecer, el atardecer, el anochecer, la luna llena, estrellado/a, iluminar, húmedo/a.
-- **Интерактив:** выбор 10, ввод 7, сборка 1, пары 5, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** la madrugada, amanecer, el atardecer, el anochecer, la luna llena, estrellado/a, iluminar, húmedo/a.
+- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -298,30 +305,32 @@
 | 10 | W | новое слово: la luna llena — полнолуние, полная луна | — |
 | 11 | W | новое слово: estrellado/a — звёздный | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (la luna llena — полнолуние, полная луна…) | — |
-| 13 | I: ввод | Вспомните по карточке: сумерки, наступление ночи (с артикле… → el anochecer | — |
-| 14 | W | новое слово: iluminar — освещать | — |
-| 15 | W | новое слово: húmedo/a — влажный, сырой | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (iluminar — освещать…) | — |
-| 17 | I: ввод | Вспомните по карточке: полнолуние, полная луна (с артиклем) → la luna llena | — |
-| 18 | C: выбор | Con ___ duermo muy mal. — В полнолуние я плохо сплю. → luna llena | — |
-| 19 | C: выбор | Fue una noche tranquila y ___. — Это была тихая звёздная но… → estrellada | — |
-| 20 | C: выбор | El faro ___ el puerto. — Маяк освещает порт. → ilumina | — |
-| 21 | C: выбор |  → húmedo/a | — |
-| 22 | C: выбор | La ropa todavía está ___. — Одежда ещё влажная. → húmeda | — |
-| 23 | T: reading | Una noche en Vigo | — |
-| 24 | C: выбор | ¿Por qué salió Diego de noche? → No podía dormir. | `noche` |
-| 25 | C: выбор | ¿Quién lo invitó a un café? → Un pescador. | `noche` |
-| 26 | C: выбор | ¿Cuándo se despertó Diego por fin? → Al final de la tarde. | `noche` |
-| 27 | I: ввод | Перед рассветом на улице никого. De ___ no hay nadie en la … → madrugada | — |
-| 28 | I: ввод | Мы вышли на рассвете. Salimos al ___. → amanecer | — |
-| 29 | I: ввод | Погуляем на закате. Pasearemos al ___. → atardecer | — |
-| 30 | I: ввод | С наступлением темноты зажигают огни. Al ___ encienden las … → anochecer | — |
-| 31 | S: группы | Свет или темнота?: светло / темно | — |
-| 32 | C~: выбор на слух | на слух «El faro ilumina el puerto.» → Маяк освещает порт. | — |
-| 33 | C~: выбор на слух | на слух «Con luna llena duermo muy mal.» → В полнолуние я плохо сплю. | — |
-| 34 | B: сборка | Volvimos a las tres de la madrugada. | — |
+| 13 | I: ввод | сумерки, наступление ночи → el anochecer | — |
+| 14 | I: ввод | закат, предвечерье → el atardecer | — |
+| 15 | W | новое слово: iluminar — освещать | — |
+| 16 | W | новое слово: húmedo/a — влажный, сырой | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (iluminar — освещать…) | — |
+| 18 | I: ввод | полнолуние, полная луна → la luna llena | — |
+| 19 | C: выбор | Con ___ duermo muy mal. — В полнолуние я плохо сплю. → luna llena | — |
+| 20 | C: выбор | Fue una noche tranquila y ___. — Это была тихая звёздная но… → estrellada | — |
+| 21 | C: выбор | El faro ___ el puerto. — Маяк освещает порт. → ilumina | — |
+| 22 | C: выбор |  → húmedo/a | — |
+| 23 | I: ввод | освещать → iluminar | — |
+| 24 | C: выбор | La ropa todavía está ___. — Одежда ещё влажная. → húmeda | — |
+| 25 | T: reading | Una noche en Vigo | — |
+| 26 | C: выбор | ¿Por qué salió Diego de noche? → No podía dormir. | `noche` |
+| 27 | C: выбор | ¿Quién lo invitó a un café? → Un pescador. | `noche` |
+| 28 | C: выбор | ¿Cuándo se despertó Diego por fin? → Al final de la tarde. | `noche` |
+| 29 | I: ввод | Перед рассветом на улице никого. De ___ no hay nadie en la … → madrugada | — |
+| 30 | I: ввод | Мы вышли на рассвете. Salimos al ___. → amanecer | — |
+| 31 | I: ввод | Погуляем на закате. Pasearemos al ___. → atardecer | — |
+| 32 | I: ввод | С наступлением темноты зажигают огни. Al ___ encienden las … → anochecer | — |
+| 33 | S: группы | Свет или темнота?: светло / темно | — |
+| 34 | C~: выбор на слух | на слух «El faro ilumina el puerto.» → Маяк освещает порт. | — |
+| 35 | C~: выбор на слух | на слух «Con luna llena duermo muy mal.» → В полнолуние я плохо сплю. | — |
+| 36 | B: сборка | Volvimos a las tres de la madrugada. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 V C T(reading) C@noche×3 I×4 S C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I×2 W×2 M I C×3 V I C T(reading) C@noche×3 I×4 S C~×2 B`
 
 ## Урок `que_tiempo_hara/repaso_2` — «Вспоминаем · жаркий · весёлый»
 
@@ -347,8 +356,8 @@
 ## Урок `que_tiempo_hara/vocab_desastres` — «Cuando la naturaleza se enfada»
 
 - **Цель:** рассказать о стихийном бедствии.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el desastre, la inundación, el huracán, el terremoto, rescatar, resistir, cubrir, tremendo/a.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el desastre, la inundación, el huracán, el terremoto, rescatar, resistir, cubrir, tremendo/a.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -359,42 +368,44 @@
 | 5 | W | новое слово: el huracán — ураган | — |
 | 6 | W | новое слово: el terremoto — землетрясение | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el huracán — ураган…) | — |
-| 8 | I: ввод | Вспомните по карточке: бедствие, катастрофа (с артиклем) → el desastre | — |
-| 9 | M: пары | Соедините пары: 4 пар (el desastre — бедствие, катастрофа…) | — |
-| 10 | W | новое слово: rescatar — спасать | — |
-| 11 | W | новое слово: resistir — выдерживать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (rescatar — спасать…) | — |
-| 13 | I~: диктант | на слух «el terremoto» → el terremoto | — |
-| 14 | W | новое слово: cubrir — накрывать, покрывать | — |
-| 15 | W | новое слово: tremendo/a — ужасный, огромный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (cubrir — накрывать, покрывать…) | — |
-| 17 | I: ввод | Вспомните по карточке: спасать → rescatar | — |
-| 18 | C: выбор | Van a ___ a los turistas en barco. — Туристов будут спасать… → rescatar | — |
-| 19 | C: выбор | Este puente ___ un terremoto. — Этот мост выдержит землетря… → resistirá | — |
-| 20 | C: выбор | ___ a la niña con una manta. — Я накрыл девочку одеялом. → Cubrí | — |
-| 21 | C: выбор |  → tremendo/a | — |
-| 22 | C: выбор | Oímos un ruido ___. — Мы услышали ужасный грохот. → tremendo | — |
-| 23 | T: reading + table | Habla una bombera | — |
-| 24 | C: выбор | ¿Qué le da más trabajo a Nuria? → El agua. | `bomberos` |
-| 25 | C: выбор | ¿Por qué no quería salir la señora? → Creía que la casa era segura. | `bomberos` |
-| 26 | C: выбор | ¿Qué hizo Nuria por ella? → Le dio su chaqueta. | `bomberos` |
-| 27 | I: ввод | Поездка вышла катастрофой. El viaje fue un ___. → desastre | — |
-| 28 | I: ввод | После наводнения не было чистой воды. Después de la ___ no … → inundación | — |
-| 29 | I: ввод | На Карибах ураганы бывают каждую осень. En el Caribe hay __… → huracanes | — |
-| 30 | I: ввод | Землетрясение длилось десять секунд. El ___ duró diez segun… → terremoto | — |
-| 31 | I: ввод | La tierra tembló diez segundos. Fue un ___. → terremoto | — |
-| 32 | I: ввод | El agua entró en todas las casas. Fue una ___. → inundación | — |
-| 33 | C~: выбор на слух | на слух «Este puente resistirá un terremoto.» → Этот мост выдержит землетрясение. | — |
-| 34 | C~: выбор на слух | на слух «Los bomberos rescataron a la familia.» → Пожарные спасли семью. | — |
-| 35 | B: сборка | La nieve cubre el camino. | — |
+| 8 | I: ввод | бедствие, катастрофа → el desastre | — |
+| 9 | I: ввод | наводнение → la inundación | — |
+| 10 | M: пары | Соедините пары: 4 пар (el desastre — бедствие, катастрофа…) | — |
+| 11 | W | новое слово: rescatar — спасать | — |
+| 12 | W | новое слово: resistir — выдерживать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (rescatar — спасать…) | — |
+| 14 | I~: диктант | на слух «el terremoto» → el terremoto | — |
+| 15 | I: ввод | ураган → el huracán | — |
+| 16 | W | новое слово: cubrir — накрывать, покрывать | — |
+| 17 | W | новое слово: tremendo/a — ужасный, огромный | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (cubrir — накрывать, покрывать…) | — |
+| 19 | I: ввод | спасать → rescatar | — |
+| 20 | C: выбор | Van a ___ a los turistas en barco. — Туристов будут спасать… → rescatar | — |
+| 21 | C: выбор | Este puente ___ un terremoto. — Этот мост выдержит землетря… → resistirá | — |
+| 22 | C: выбор | ___ a la niña con una manta. — Я накрыл девочку одеялом. → Cubrí | — |
+| 23 | C: выбор |  → tremendo/a | — |
+| 24 | C: выбор | Oímos un ruido ___. — Мы услышали ужасный грохот. → tremendo | — |
+| 25 | T: reading + table | Habla una bombera | — |
+| 26 | C: выбор | ¿Qué le da más trabajo a Nuria? → El agua. | `bomberos` |
+| 27 | C: выбор | ¿Por qué no quería salir la señora? → Creía que la casa era segura. | `bomberos` |
+| 28 | C: выбор | ¿Qué hizo Nuria por ella? → Le dio su chaqueta. | `bomberos` |
+| 29 | I: ввод | Поездка вышла катастрофой. El viaje fue un ___. → desastre | — |
+| 30 | I: ввод | После наводнения не было чистой воды. Después de la ___ no … → inundación | — |
+| 31 | I: ввод | На Карибах ураганы бывают каждую осень. En el Caribe hay __… → huracanes | — |
+| 32 | I: ввод | Землетрясение длилось десять секунд. El ___ duró diez segun… → terremoto | — |
+| 33 | I: ввод | La tierra tembló diez segundos. Fue un ___. → terremoto | — |
+| 34 | I: ввод | El agua entró en todas las casas. Fue una ___. → inundación | — |
+| 35 | C~: выбор на слух | на слух «Este puente resistirá un terremoto.» → Этот мост выдержит землетрясение. | — |
+| 36 | C~: выбор на слух | на слух «Los bomberos rescataron a la familia.» → Пожарные спасли семью. | — |
+| 37 | B: сборка | La nieve cubre el camino. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 V C T(reading+table) C@bomberos×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 V C T(reading+table) C@bomberos×3 I×6 C~×2 B`
 
 ## Урок `que_tiempo_hara/frases_tiempo` — «¿Nos vamos o nos quedamos?»
 
 - **Цель:** обсудить погоду и принять решение.
-- **Длина:** 25 шагов, около 10 минут. **Новая лексика:** la humedad, estable, cubierto/a de, la bola.
-- **Интерактив:** выбор 12, ввод 4, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** la humedad, estable, cubierto/a de, la bola.
+- **Интерактив:** выбор 12, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -406,25 +417,27 @@
 | 6 | W | новое слово: la bola — шар, шарик | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (cubierto/a de — покрытый чем-то…) | — |
 | 8 | I~: диктант | на слух «estable» → estable | — |
-| 9 | C: выбор | Con esta ___ no se seca la ropa. — При такой влажности бель… → humedad | — |
-| 10 | C: выбор | Busco un trabajo ___. — Я ищу постоянную работу. → estable | — |
-| 11 | C: выбор | La mesa estaba ___ libros. — Стол был завален книгами. → cubierta de | — |
-| 12 | C: выбор |  → cubierto/a de | — |
-| 13 | C: выбор | Quiero dos ___ de helado. — Мне два шарика мороженого. → bolas | — |
-| 14 | T: dialogue | Ехать или нет? | — |
-| 15 | C: выбор | ¿Qué pasará si el capitán tiene razón? → Diego pagará la cena. | `islas` |
-| 16 | C: выбор | ¿Por qué no hay más gente en el barco? → Seguramente por el mal tiempo. | `islas` |
-| 17 | C: выбор | ¿Qué convence a Diego? → Un helado. | `islas` |
-| 18 | I: ввод | При такой влажности бельё не сохнет. Con esta ___ no se sec… → humedad | — |
-| 19 | I: ввод | Я ищу постоянную работу. Busco un trabajo ___. → estable | — |
-| 20 | I: ввод | Стол был завален книгами. La mesa estaba ___ libros. → cubierta de | — |
-| 21 | C: выбор | Предложите музей. → Si llueve, iremos al museo. | — |
-| 22 | C: выбор | Пообещайте. → Sí, te llamaré a las nueve. | — |
-| 23 | C~: выбор на слух | на слух «Busco un trabajo estable.» → Я ищу постоянную работу. | — |
-| 24 | C~: выбор на слух | на слух «El monte está cubierto de nieve.» → Гора покрыта снегом. | — |
-| 25 | B: сборка | Aquí hay mucha humedad. | — |
+| 9 | I: ввод | влажность → la humedad | — |
+| 10 | C: выбор | Con esta ___ no se seca la ropa. — При такой влажности бель… → humedad | — |
+| 11 | C: выбор | Busco un trabajo ___. — Я ищу постоянную работу. → estable | — |
+| 12 | C: выбор | La mesa estaba ___ libros. — Стол был завален книгами. → cubierta de | — |
+| 13 | C: выбор |  → cubierto/a de | — |
+| 14 | I: ввод | шар, шарик → la bola | — |
+| 15 | C: выбор | Quiero dos ___ de helado. — Мне два шарика мороженого. → bolas | — |
+| 16 | T: dialogue | Ехать или нет? | — |
+| 17 | C: выбор | ¿Qué pasará si el capitán tiene razón? → Diego pagará la cena. | `islas` |
+| 18 | C: выбор | ¿Por qué no hay más gente en el barco? → Seguramente por el mal tiempo. | `islas` |
+| 19 | C: выбор | ¿Qué convence a Diego? → Un helado. | `islas` |
+| 20 | I: ввод | При такой влажности бельё не сохнет. Con esta ___ no se sec… → humedad | — |
+| 21 | I: ввод | Я ищу постоянную работу. Busco un trabajo ___. → estable | — |
+| 22 | I: ввод | Стол был завален книгами. La mesa estaba ___ libros. → cubierta de | — |
+| 23 | C: выбор | Предложите музей. → Si llueve, iremos al museo. | — |
+| 24 | C: выбор | Пообещайте. → Sí, te llamaré a las nueve. | — |
+| 25 | C~: выбор на слух | на слух «Busco un trabajo estable.» → Я ищу постоянную работу. | — |
+| 26 | C~: выбор на слух | на слух «El monte está cubierto de nieve.» → Гора покрыта снегом. | — |
+| 27 | B: сборка | Aquí hay mucha humedad. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×3 V C T(dialogue) C@islas×3 I×3 C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I C×3 V I C T(dialogue) C@islas×3 I×3 C×2 C~×2 B`
 
 ## Урок `que_tiempo_hara/escucha_desastres` — «На слух · Гроза и новости»
 
@@ -514,12 +527,12 @@
 
 - **Цель:** не путать прошедшее, настоящее и будущее.
 - **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 7, ввод 6, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Интерактив:** выбор 6, ввод 8, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | Entré sin encender la luz. | — |
-| 2 | C: выбор | Cuando ___ a casa, mi madre ya se había acostado. → volví | — |
+| 1 | I: ввод | Когда я открыл холодильник, я увидел торт. ___ la nevera, v… → Al abrir | — |
+| 2 | I: ввод | Encontré las llaves que (perder, yo) ___. → había perdido | — |
 | 3 | C: выбор | El año que viene mis padres ___ a Canarias. → irán | — |
 | 4 | C: выбор | El invierno pasado ___ mucho. → nevó | — |
 | 5 | C: выбор | Cuando llegamos a la cima, ya ___ la niebla. → se había ido | — |
