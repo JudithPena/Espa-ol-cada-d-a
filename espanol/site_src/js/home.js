@@ -80,10 +80,11 @@ function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true">${uiIcon("lock")}</span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
-    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
+    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1></div><ul class="home-levels">${ready.map(level).join("")}${soon.map(soonLevel).join("")}</ul></section>
     ${homeResume()}
     <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}

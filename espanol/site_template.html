@@ -842,14 +842,18 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home h2 { margin-bottom: 14px; font-size: 22px; }
 .home ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .home ul button { width: 100%; height: 100%; border: 0; border-radius: 20px; overflow: hidden; color: var(--ink); text-align: left; }
-.home .home-levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-levels button { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
+.home .home-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-levels :is(button, .home-next) { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
 .home-levels img { display: block; width: 100%; height: 84px; object-fit: cover; object-position: 50% 60%; }
 .home-levels [data-pic="A1"] { object-position: 82% 50%; }
 .home-levels [data-pic="A2"] { object-position: 36% 60%; }
-.home-level { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 10px 12px 14px; }
+.home-next { height: 100%; border-radius: 20px; overflow: hidden; }   /* заглушка уровня, который ещё не готов */
+.home-next-art { display: grid; place-items: center; height: 84px; background: var(--sunken); color: var(--muted); }
+.home-next-art .gi { width: 26px; height: 26px; }
+.home-level { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 10px 9px 14px; }
 .home-level b { display: block; color: var(--accent); font-family: var(--display); font-size: 24px; line-height: 1.2; }
 .home-level strong { display: none; margin-top: 4px; font-size: 17px; line-height: 1.3; }
+.home .home-next b { color: var(--muted); }
 .home-level small { display: block; margin: 2px 0 10px; color: var(--muted); font-size: 13px; }
 .home ul button:is(:hover, :focus-visible) :is(.home-level strong, .home-level b, b) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .home .home-door { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 112px; padding: 16px 20px; background: var(--accent-soft); }
@@ -862,8 +866,7 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home-round { display: grid; place-items: center; border-radius: 50%; background: var(--good); color: var(--on-accent); }
 .home-round .gi { width: 36px; height: 36px; }
 .home-covers { flex: none; width: 114px; height: 78px; }
-@media (max-width: 359px) { .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
-.home-soon { margin: 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 359px) { .home-level { padding-inline: 7px; } .home-level small { font-size: 12px; } .home .home-door { gap: 10px; padding-inline: 16px; } .home-tiles, .home-round { width: 64px; height: 64px; } .home-covers { width: 82px; height: 56px; } }
 .home-credit { margin: 0; color: var(--muted); font-size: 14px; }
 .home-credit a { display: inline-block; padding: 12px 4px; margin: -12px -4px; color: inherit; }
 @media (min-width: 600px) {
@@ -877,29 +880,19 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home-resume b { font-size: 18px; }
   .home-resume .btn { padding-inline: 26px; font-size: 17px; }
   .home ul { gap: 20px; }
-  .home-levels img { height: 150px; }
-  .home-level { padding: 16px 20px 20px; }
+  .home-levels :is(img, .home-next-art) { height: 110px; }
+  .home-level { display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; column-gap: 8px; padding: 12px 18px 18px; }
   .home-level b { font-size: 30px; }
-  .home-level strong { display: block; }
-  .home-level small { font-size: 15px; }
+  .home-level strong { display: block; grid-area: 2 / 1 / auto / -1; margin: 2px 0 12px; }
+  .home-level small { grid-area: 1 / 2; margin: 0; font-size: 15px; }
+  .home-level progress { grid-column: 1 / -1; align-self: end; }
   .home .home-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: 1 / -1; }
 }
 @media (min-width: 1000px) {
   .home { --photo: 400px; padding-top: 170px; }
-  .home .home-levels { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-  .home-levels img { height: 140px; }
-  .home-level { padding: 14px 16px 18px; }
-  .home-level strong { min-height: 2.6em; }   /* названия в одну и две строки: счётчики стоят на одной высоте */
   .home .home-doors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .home-doors li:nth-child(3) { grid-column: auto; }
-}
-@media (max-width: 999px) {
-  /* Уровней нечётное число: последний занимает весь ряд, картинка слева. */
-  .home-levels li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .home-levels li:last-child:nth-child(odd) button { flex-direction: row; }
-  .home-levels li:last-child:nth-child(odd) img { flex: none; width: 50%; height: auto; min-height: 100%; }
-  .home-levels li:last-child:nth-child(odd) .home-level { width: auto; min-width: 0; }
 }
 /* ---------- картина раздела с карточкой заголовка */
 .scover { margin-bottom: 20px; }
@@ -5035,10 +5028,11 @@ function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
   const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
+  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true">${uiIcon("lock")}</span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
-    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1>${soon.length ? `<p class="home-soon">Скоро: ${soon.map(s => s.lv).join(", ")}</p>` : ""}</div><ul class="home-levels">${ready.map(level).join("")}</ul></section>
+    <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1></div><ul class="home-levels">${ready.map(level).join("")}${soon.map(soonLevel).join("")}</ul></section>
     ${homeResume()}
     <section><h2>Больше испанского</h2><ul class="home-doors">
       ${door("grammar", "Грамматика", `${grammar.filter(gUnitComplete).length} из ${grammar.length} ${plural(grammar.length, "урока", "уроков", "уроков")}`, '<span class="home-tiles" aria-hidden="true"></span>')}

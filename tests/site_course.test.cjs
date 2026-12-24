@@ -66,6 +66,8 @@ test('home card offers the same lesson as the course page and lists every open l
   assert.ok(html.indexOf('home-levels') < html.indexOf('home-resume'), 'уровни стоят выше текущего урока');
   assert.deepEqual(Array.from(html.matchAll(/data-level="([^"]+)"/g), m => m[1]), JSON.parse(run('JSON.stringify(LEVELS.filter(l => levelStats(l).n && !levelStats(l).closed))')));
   for (const tab of ['grammar', 'books']) assert.ok(html.includes(`data-tab="${tab}"`));
+  // Уровень, которого ещё нет, — карточка-заглушка без кнопки.
+  assert.match(html, /<li><div class="home-next">(?:(?!<\/li>)[^])*<b>C1<\/b><small>Скоро<\/small>/);
 });
 
 test('legacy lesson keeps the old order: all words, explanation with its exercise, then practice', () => {
