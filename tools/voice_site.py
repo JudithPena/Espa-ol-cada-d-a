@@ -3,8 +3,8 @@
 
   python tools/voice_site.py
 
-Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока и примеры к ним читает диктор
-(без записи диктора — готовая реплика персонажа). Записи автора из других папок
+Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока, примеры к ним и фразы заданий
+A0–A2 читает диктор (без записи диктора — готовая реплика персонажа). Записи автора из других папок
 content/audio главнее: их ключи пропускаем. Запускать после новых записей и после правки реплик или голосов CAST.
 """
 from __future__ import annotations
@@ -18,11 +18,13 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 from espanol.course import load_course  # noqa: E402
 from espanol.site import site_data  # noqa: E402
+from espanol.site_audio import audio_texts  # noqa: E402
 from espanol.wordcards import load_cards  # noqa: E402
 from voice_script import clean, role, sound, spoken  # noqa: E402
 
 AUDIO = ROOT / "content/audio"
 NEW = AUDIO / "voces"
+TASKS = ("A0", "A1", "A2")    # уровни, где и фразы заданий читает диктор
 
 
 def lines(lesson: dict):
@@ -48,8 +50,9 @@ def main() -> int:
     for index in sorted(NEW.glob("*/clips.json")):
         for c in json.loads(index.read_text(encoding="utf-8")):
             where = index.parent.name, "clips/" + c["file"]
-            clips.setdefault((c["voice"], sound(c["text"])), where)
-            anyone.setdefault(sound(c["text"]), where)
+            say = sound(spoken(c["text"]))
+            clips.setdefault((c["voice"], say), where)
+            anyone.setdefault(say, where)
             for text in c["site"]:
                 texts.setdefault(clean(text), where)
     out: dict[str, dict] = {d.name: {} for d in sorted(NEW.iterdir()) if d.is_dir()}
@@ -63,14 +66,16 @@ def main() -> int:
         for b in L["blocks"]:
             if b["t"] == "reading" and (clip := texts.get(clean(b.get("say")))):
                 keys[clean(b["say"])] = clip
-        for w in L["words"]:    # слово и примеры при изучении читает диктор
-            for text in [w.get("say")] + [e[0] for e in w.get("ex") or []]:
-                text = clean(text)
-                say = sound(spoken(text))
-                # диктор не читал — берём реплику персонажа: сначала из этого же урока
-                here = next((c for k, c in keys.items() if sound(spoken(k.split("|")[-1])) == say), None)
-                if clip := clips.get(("d1", say)) or clips.get(("d2", say)) or here or anyone.get(say):
-                    keys.setdefault(text, clip)
+        # слово, примеры к нему и фразы заданий читает диктор
+        said = [t for w in L["words"] for t in [w.get("say")] + [e[0] for e in w.get("ex") or []]]
+        if L["level"] in TASKS:
+            said += [t for t in audio_texts({"lessons": [L]}) if not t.startswith("@")]
+        for text in map(clean, said):
+            say = sound(spoken(text))
+            # диктор не читал — берём реплику персонажа: сначала из этого же урока
+            here = next((c for k, c in keys.items() if sound(spoken(k.split("|")[-1])) == say), None)
+            if say and (clip := clips.get(("d1", say)) or clips.get(("d2", say)) or here or anyone.get(say)):
+                keys.setdefault(text, clip)
         for key, (level, file) in keys.items():
             if key not in own.get(L["id"], ()):
                 out[level].setdefault(L["id"], {})[key] = file
