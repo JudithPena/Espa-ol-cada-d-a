@@ -423,9 +423,18 @@ function shuffleBuildTiles(arr, cands) {
   const rev = [...arr].reverse();
   return isBad(rev) ? [...rev.slice(1), rev[0]] : rev;
 }
+// Заглавная в середине фразы — имя или название (Lucía, España, Navidad): остаётся, даже если такое слово есть и
+// среди обычных (lucía — форма lucir). В начале фразы имя узнаём по словарю курса или по NAME_FORMS.
+const NAME_FORMS = new Set(["lucía", "rosa"]);
+function tileText(tok, starts) {
+  const b = bareTok(tok), low = b.toLowerCase();
+  if (b === low || !starts || NAME_FORMS.has(low) || /^\p{Lu}/u.test(FORMS[low] || "")) return b;
+  return FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low) ? low : b;
+}
+const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
 function buildTiles(st, cands) {
-  const show = t => { const b = bareTok(t), low = b.toLowerCase(); return b !== low && (FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low)) ? low : b; };
-  return shuffleBuildTiles(st.es.split(" ").map(show).concat((st.extra || []).map(show)), cands);
+  const toks = st.es.split(" ");
+  return shuffleBuildTiles(toks.map((t, k) => tileText(t, startsPhrase(toks, k))).concat((st.extra || []).map(t => tileText(t, true))), cands);
 }
 function buildPick(k) {
   const st = S.steps[S.at], s = S.state, cands = s.cands || [tokens(st)], want = cands[0][s.n];

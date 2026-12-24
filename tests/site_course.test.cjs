@@ -1712,3 +1712,13 @@ test('sort speaks the card on the screen: the first one on entry, then each next
   run('sortPick(1); sortPick(0)');
   assert.deepEqual(J(run, 'said'), ['libro', 'mesa', 'gato'], 'после последней карточки лишнего звука нет');
 });
+
+test('build tiles keep names capitalized even when the course has the same ordinary word', () => {
+  const run = context(site);
+  const tiles = es => J(run, `buildTiles({es: ${JSON.stringify(es)}, extra: ["Buenos"]}, []).sort()`);
+  assert.deepEqual(tiles('¡Buenas tardes, Lucía! ¿Qué tal?'), ['Lucía', 'buenas', 'buenos', 'qué', 'tal', 'tardes']);
+  assert.ok(tiles('Lucía es de España.').includes('Lucía'));
+  assert.ok(tiles('Rosa no pudo identificar las voces.').includes('Rosa'));
+  assert.ok(tiles('Yo soy de Ucrania, ¿y tú?').includes('Ucrania'));
+  assert.ok(tiles('¿Quién es? — Es Carlos.').every(t => t !== 'Es' && t !== 'Quién'));
+});
