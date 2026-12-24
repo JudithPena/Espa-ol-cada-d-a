@@ -1722,3 +1722,15 @@ test('build tiles keep names capitalized even when the course has the same ordin
   assert.ok(tiles('Yo soy de Ucrania, ¿y tú?').includes('Ucrania'));
   assert.ok(tiles('¿Quién es? — Es Carlos.').every(t => t !== 'Es' && t !== 'Quién'));
 });
+
+test("Русская «с» вместо латинской «c» и невидимые знаки не делают верный ответ ошибкой", () => {
+  const c = context(site);
+  const res = (a, typed) => J(c, `writeResult({ type: "write", a: ${JSON.stringify(a)}, mistakes: {} }, ${JSON.stringify(typed)})`);
+  assert.equal(res(["¿Cómo estás?"], "cómo estás").ok, true);
+  assert.equal(res(["¿Cómo estás?"], "\u0441ómo estás").ok, true, "русская с");
+  assert.equal(res(["¿Cómo estás?"], "\u0421\u043e\u0301mo estás").ok, true, "русские С и о с отдельным знаком ударения");
+  assert.equal(res(["¿Cómo estás?"], "cómo\u200b estás").ok, true, "невидимый знак");
+  assert.equal(res(["¿Cómo estás?"], "\u0441omo estás").ok, false, "ударение по-прежнему важно");
+  assert.equal(res(["¿Cómo estás?"], "\u0441ómo está").ok, false);
+  assert.equal(res(["сок"], "сок").ok, true, "русский ответ сравнивается как раньше");
+});
