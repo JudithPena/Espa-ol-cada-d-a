@@ -50,8 +50,9 @@ def main() -> int:
     for index in sorted(NEW.glob("*/clips.json")):
         for c in json.loads(index.read_text(encoding="utf-8")):
             where = index.parent.name, "clips/" + c["file"]
-            clips.setdefault((c["voice"], sound(c["text"])), where)
-            anyone.setdefault(sound(c["text"]), where)
+            say = sound(spoken(c["text"]))
+            clips.setdefault((c["voice"], say), where)
+            anyone.setdefault(say, where)
             for text in c["site"]:
                 texts.setdefault(clean(text), where)
     out: dict[str, dict] = {d.name: {} for d in sorted(NEW.iterdir()) if d.is_dir()}
