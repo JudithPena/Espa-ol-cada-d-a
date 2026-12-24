@@ -3,7 +3,7 @@
 
   python tools/voice_site.py
 
-Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока читает диктор. Записи автора из других папок
+Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока и примеры к ним читает диктор. Записи автора из других папок
 content/audio главнее: их ключи пропускаем. Запускать после новых записей и после правки реплик или голосов CAST.
 """
 from __future__ import annotations
@@ -65,6 +65,10 @@ def main() -> int:
             say = sound(spoken(clean(w.get("say"))))
             if clip := clips.get(("d1", say)) or clips.get(("d2", say)):
                 keys.setdefault(clean(w["say"]), clip)
+            for example, *_ in w.get("ex") or []:
+                say = sound(spoken(clean(example)))
+                if clip := clips.get(("d1", say)) or clips.get(("d2", say)):
+                    keys.setdefault(clean(example), clip)
         for key, (level, file) in keys.items():
             if key not in own.get(L["id"], ()):
                 out[level].setdefault(L["id"], {})[key] = file
