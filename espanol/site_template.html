@@ -746,7 +746,7 @@ main > .wrap:has(> .academy) { max-width:990px; }
 @media(min-width:620px) {
   .ac-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
   .ac-cover img { position:absolute; inset:0; height:100%; z-index:-2; object-position:center; }
-  .ac-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#081e41f5,#102a54c9 34%,transparent 75%); }
+  .ac-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#081e41f5,#102a54e0 36%,#102a54b8 55%,transparent 82%); }
   .ac-cover > div { align-self:center; width:58%; padding:38px; }
   .ac-cover { min-height:clamp(270px,32vw,345px); }
   .ac-grid b { font-size:18px; }
@@ -844,12 +844,11 @@ main > .wrap:has(> .home) { max-width: 1192px; }
 .home ul button { width: 100%; height: 100%; border: 0; border-radius: 20px; overflow: hidden; color: var(--ink); text-align: left; }
 .home .home-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-levels :is(button, .home-next) { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
-.home-levels img { display: block; width: 100%; height: 84px; object-fit: cover; object-position: 50% 60%; }
-.home-levels [data-pic="A1"] { object-position: 82% 50%; }
-.home-levels [data-pic="A2"] { object-position: 36% 60%; }
+.home-levels img { display: block; width: 100%; height: 84px; object-fit: cover; }   /* главный предмет картины в центре файла */
 .home-next { height: 100%; border-radius: 20px; overflow: hidden; }   /* заглушка уровня, который ещё не готов */
-.home-next-art { display: grid; place-items: center; height: 84px; background: var(--sunken); color: var(--muted); }
-.home-next-art .gi { width: 26px; height: 26px; }
+.home-next-art { position: relative; display: block; background: var(--sunken); }
+.home-next-art img { opacity: .4; filter: saturate(.6); }
+.home-next-art i { position: absolute; inset: 0; display: grid; place-items: center; width: 44px; height: 44px; margin: auto; border-radius: 50%; background: var(--surface); color: var(--ink); }
 .home-level { display: flex; flex: 1; flex-direction: column; width: 100%; padding: 10px 9px 14px; }
 .home-level b { display: block; color: var(--accent); font-family: var(--display); font-size: 24px; line-height: 1.2; }
 .home-level strong { display: none; margin-top: 4px; font-size: 17px; line-height: 1.3; }
@@ -880,7 +879,7 @@ main > .wrap:has(> .home) { max-width: 1192px; }
   .home-resume b { font-size: 18px; }
   .home-resume .btn { padding-inline: 26px; font-size: 17px; }
   .home ul { gap: 20px; }
-  .home-levels :is(img, .home-next-art) { height: 110px; }
+  .home-levels img { height: 110px; }
   .home-level { display: grid; grid-template: auto 1fr auto / 1fr auto; align-items: baseline; column-gap: 8px; padding: 12px 18px 18px; }
   .home-level b { font-size: 30px; }
   .home-level strong { display: block; grid-area: 2 / 1 / auto / -1; margin: 2px 0 12px; }
@@ -1030,9 +1029,7 @@ main > .wrap:has(> .progress-page) { max-width: 1192px; }
 .st-route button { position: relative; display: flex; align-items: center; gap: 16px; width: 100%; padding: 8px; border: 0; border-radius: 18px; background: none; color: #fff; text-align: left; }
 .st-route :focus-visible { outline-color: #fff; }
 .st-route button:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.st-route img { flex: none; width: 72px; height: 72px; border: 4px solid #5a7199; border-radius: 50%; object-fit: cover; object-position: 50% 60%; }
-.st-route [data-pic="A1"] { object-position: 82% 50%; }
-.st-route [data-pic="A2"] { object-position: 36% 60%; }
+.st-route img { flex: none; width: 72px; height: 72px; border: 4px solid #5a7199; border-radius: 50%; object-fit: cover; }
 .st-here img { border-color: #ffce79; }
 .st-stop { flex: 1; min-width: 0; }
 .st-stop b { font-family: var(--display); font-size: 24px; line-height: 1.2; }
@@ -5026,9 +5023,9 @@ function homeResume() {
 /* «Открытка»: картина времени суток во всю ширину, на ней уровни курса, ниже текущий урок и остальные разделы. */
 function homeView() {
   const stats = LEVELS.map(lv => ({lv, ...levelStats(lv)})), ready = stats.filter(s => s.n && !s.closed), soon = stats.filter(s => !ready.includes(s));
-  const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
+  const level = ({lv, n, done}) => `<li><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt=""><span class="home-level"><b>${lv}</b><strong>${LEVEL_NAMES[lv] || ""}</strong>
     <small>${done} из ${n}<span class="gsr"> ${plural(n, "урока", "уроков", "уроков")}</span></small><progress max="${n}" value="${done}" aria-hidden="true"></progress></span></button></li>`;
-  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true">${uiIcon("lock")}</span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
+  const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true"><img src="academy/${lv}-card.webp" alt=""><i>${uiIcon("lock")}</i></span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
   return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
@@ -7022,7 +7019,7 @@ function statsView() {
   const current = LESSONS.filter((_, i) => isCurrent(i)).length;
   const here = levelOf(hereLesson()), grammar = COURSE.grammar || [], gDone = grammar.filter(gUnitComplete).length;
   const notes = [credited ? `По тесту зачтено: ${credited}` : "", current < doneN - credited ? `В новой версии пройдено: ${current}` : ""].filter(Boolean);
-  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
+  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt=""><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
       <span class="st-bar"><progress max="${s.n}" value="${s.done}" aria-hidden="true"></progress><small>${s.done} из ${s.n}</small></span></span></button></li>`; };
   const training = practicePanel(), able = skillsPanel(), reports = reportsPanel();
   return `<div class="progress-page"><h1>Ваш прогресс</h1>

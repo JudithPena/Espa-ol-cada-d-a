@@ -68,6 +68,10 @@ test('home card offers the same lesson as the course page and lists every open l
   for (const tab of ['grammar', 'books']) assert.ok(html.includes(`data-tab="${tab}"`));
   // Уровень, которого ещё нет, — карточка-заглушка без кнопки.
   assert.match(html, /<li><div class="home-next">(?:(?!<\/li>)[^])*<b>C1<\/b><small>Скоро<\/small>/);
+  // У каждого уровня своя картина: ни одна не повторяет другую и картины главной.
+  const art = path.join(__dirname, "../espanol/site_src/academy");
+  const pics = [...["A0", "A1", "A2", "B1", "B2", "C1"].flatMap(l => [l, l + "-card"]), "home-morning", "home-day", "home-evening", "home-night"].map(n => fs.readFileSync(path.join(art, n + ".webp")).toString("base64"));
+  assert.equal(new Set(pics).size, pics.length);
 });
 
 test('legacy lesson keeps the old order: all words, explanation with its exercise, then practice', () => {

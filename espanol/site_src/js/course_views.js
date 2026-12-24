@@ -163,7 +163,7 @@ function statsView() {
   const current = LESSONS.filter((_, i) => isCurrent(i)).length;
   const here = levelOf(hereLesson()), grammar = COURSE.grammar || [], gDone = grammar.filter(gUnitComplete).length;
   const notes = [credited ? `По тесту зачтено: ${credited}` : "", current < doneN - credited ? `В новой версии пройдено: ${current}` : ""].filter(Boolean);
-  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt="" data-pic="${lv}"><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
+  const stop = lv => { const s = levelStats(lv); return `<li${lv === here ? ' class="st-here"' : ""}><button data-level="${lv}"><img src="academy/${LEVEL_NAMES[lv] ? lv : "A2"}-card.webp" alt=""><span class="st-stop"><b>${lv}</b>${lv === here ? "<em>вы здесь</em>" : ""}<span>${LEVEL_NAMES[lv] || ""}</span>
       <span class="st-bar"><progress max="${s.n}" value="${s.done}" aria-hidden="true"></progress><small>${s.done} из ${s.n}</small></span></span></button></li>`; };
   const training = practicePanel(), able = skillsPanel(), reports = reportsPanel();
   return `<div class="progress-page"><h1>Ваш прогресс</h1>
