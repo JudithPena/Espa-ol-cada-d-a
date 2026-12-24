@@ -1689,3 +1689,13 @@ test('a drill without a goal shows no goal line and stays in the practice list',
   run('P.done[LESSONS[2].id] = {stars: 1, acc: 40}; P.ver[LESSONS[2].id] = {v: 2, acc: 40}');
   assert.match(run('practicePanel()'), /На слух · Первые слова/);
 });
+
+test('a gap from a card shows only the sentence and its translation, without a heading', () => {
+  const data = mini([{id: 'a', kind: 'vocab', version: 2, goal: 'g', vocab: ['buenas noches — доброй ночи :: Buenas noches, Ana. — Спокойной ночи, Ана.'], blocks: [{learn: ['buenas noches']}]}]);
+  const run = context(data);
+  run('startLesson(1); S.steps = [practicePrompt(WORDS.get("buenas noches"), 0, 1)]; S.at = 0; S.state = null');
+  const html = run('playerView()');
+  assert.match(html, /___, Ana\./);
+  assert.match(html, /Спокойной ночи, Ана\./);
+  assert.doesNotMatch(html, /Вставьте выражение|class="kicker"/);
+});

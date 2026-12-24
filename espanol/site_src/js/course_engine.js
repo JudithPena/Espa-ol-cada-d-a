@@ -490,7 +490,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es,
-        T.gap + " · " + esc(w.ru));
+        T.gap + " · " + esc(w.ru), {bare:true});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
@@ -955,6 +955,7 @@ function chatHTML(st) {
   }).join("")}<div class="msg gap${names.length % 2 ? " r" : ""}"><span class="ava" aria-hidden="true">${AVA_ICON}</span><span class="who">Вы</span><div class="bubble">…</div></div></div>`;
 }
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
+  : st.bare && !st.review && !st.mission ? ""
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
