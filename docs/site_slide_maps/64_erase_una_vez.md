@@ -9,8 +9,8 @@
 ## Урок `erase_una_vez/campana` — «La campana rota»
 
 - **Цель:** понять, что случилось с колоколом.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** la campana, la torre, actualmente, el inicio.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la campana, la torre, actualmente, el inicio.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,25 +25,27 @@
 | 9 | W | новое слово: el inicio — начало | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (actualmente — в настоящее время, сейчас…) | — |
 | 11 | I: ввод | ___ mide noventa metros.Высота башни девяносто метров. → la torre | — |
-| 12 | M: пары | Соедините пары: 4 пар (la campana — колокол…) | — |
-| 13 | T: text | Ирина говорит: Fue construida en el siglo dieciocho — «был построен» (construir — строить… | — |
-| 14 | C: выбор | La torre fue construida por un rey. → Построил король. | — |
-| 15 | I~: диктант | на слух «actualmente» → actualmente | — |
-| 16 | I: ввод | Слышны колокола. Se oyen las ___. → campanas | — |
-| 17 | I: ввод | Мы поднялись на башню. Subimos a la ___. → torre | — |
-| 18 | I: ввод | Сейчас это музей. ___ es un museo. → Actualmente | — |
-| 19 | I: ввод | Начало романа. El ___ de la novela. → inicio | — |
-| 20 | C~: выбор на слух | на слух «Subimos a la torre.» → Мы поднялись на башню. | — |
-| 21 | C~: выбор на слух | на слух «Al inicio nadie lo creía.» → Вначале никто в это не верил. | — |
-| 22 | B: сборка | Actualmente vive en Toledo. | — |
+| 12 | I: ввод | колокол → la campana | — |
+| 13 | M: пары | Соедините пары: 4 пар (la campana — колокол…) | — |
+| 14 | T: text | Ирина говорит: Fue construida en el siglo dieciocho — «был построен» (construir — строить… | — |
+| 15 | C: выбор | La torre fue construida por un rey. → Построил король. | — |
+| 16 | I~: диктант | на слух «actualmente» → actualmente | — |
+| 17 | I: ввод | начало → el inicio | — |
+| 18 | I: ввод | Слышны колокола. Se oyen las ___. → campanas | — |
+| 19 | I: ввод | Мы поднялись на башню. Subimos a la ___. → torre | — |
+| 20 | I: ввод | Сейчас это музей. ___ es un museo. → Actualmente | — |
+| 21 | I: ввод | Начало романа. El ___ de la novela. → inicio | — |
+| 22 | C~: выбор на слух | на слух «Subimos a la torre.» → Мы поднялись на башню. | — |
+| 23 | C~: выбор на слух | на слух «Al inicio nadie lo creía.» → Вначале никто в это не верил. | — |
+| 24 | B: сборка | Actualmente vive en Toledo. | — |
 
-Сигнатура: `T(text+dialogue) C@toledo_1×3 W×2 M W×2 M I M T(text) C I~ I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@toledo_1×3 W×2 M W×2 M I×2 M T(text) C I~ I×5 C~×2 B`
 
 ## Урок `erase_una_vez/fue_fundada` — «Fue fundada por los romanos»
 
 - **Цель:** понять и сказать «был построен».
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** fundar, conservar.
-- **Интерактив:** выбор 6, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** fundar, conservar.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -63,18 +65,19 @@
 | 14 | I: ввод | Этот бар основал мой дед. Mi abuelo ___ este bar. → fundó | — |
 | 15 | I: ввод | Я храню все твои письма. ___ todas tus cartas. → Conservo | — |
 | 16 | I~: диктант | на слух «fundar» → fundar | — |
-| 17 | C~: выбор на слух | на слух «Fue descubierto por un pastor.» → Его обнаружил пастух. | — |
-| 18 | B: сборка | El puente fue construido por los romanos. | — |
-| 19 | I: ввод | Дом был построен в 1900 году. (год — цифрами) → La casa fue construida en 1900 | — |
-| 20 | O: письмо по признакам | Расскажите историю дома, школы или бара: когда построен, ке…; образец: Mi escuela fue construida en 1936 por u… | — |
+| 17 | I: ввод | сохранять → conservar | — |
+| 18 | C~: выбор на слух | на слух «Fue descubierto por un pastor.» → Его обнаружил пастух. | — |
+| 19 | B: сборка | El puente fue construido por los romanos. | — |
+| 20 | I: ввод | Дом был построен в 1900 году. (год — цифрами) → La casa fue construida en 1900 | — |
+| 21 | O: письмо по признакам | Расскажите историю дома, школы или бара: когда построен, ке…; образец: Mi escuela fue construida en 1936 por u… | — |
 
-Сигнатура: `T(table+compare+note) C×5 I×3 W×2 M×2 I×2 I~ C~ B I O`
+Сигнатура: `T(table+compare+note) C×5 I×3 W×2 M×2 I×2 I~ I C~ B I O`
 
 ## Урок `erase_una_vez/vocab_epocas` — «Antes de Cristo»
 
 - **Цель:** назвать эпоху и примерную дату.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** el periodo, romano/a, medieval, antes de Cristo, la civilización, aproximado/a, a partir de, el acontecimiento.
-- **Интерактив:** выбор 11, ввод 9, сборка 3, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** el periodo, romano/a, medieval, antes de Cristo, la civilización, aproximado/a, a partir de, el acontecimiento.
+- **Интерактив:** выбор 11, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,38 +89,40 @@
 | 6 | W | новое слово: antes de Cristo — до нашей эры | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (medieval — средневековый…) | — |
 | 8 | C: выбор |  → romano/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (el periodo — период…) | — |
-| 10 | W | новое слово: la civilización — цивилизация | — |
-| 11 | W | новое слово: aproximado/a — примерный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la civilización — цивилизация…) | — |
-| 13 | I: ввод | Una ciudad ___.Средневековый город. → medieval | — |
-| 14 | W | новое слово: a partir de — начиная с | — |
-| 15 | W | новое слово: el acontecimiento — событие | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (a partir de — начиная с…) | — |
-| 17 | C: выбор |  → aproximado/a | — |
-| 18 | C: выбор | Echo de menos la ___. — Я скучаю по цивилизации. → civilización | — |
-| 19 | C: выбор | Dime un precio ___. — Назови примерную цену. → aproximado | — |
-| 20 | C: выбор | ___ 1561, la capital fue Madrid. — С 1561 года столицей был… → A partir de | — |
-| 21 | I: ввод | ___ mañana, no fumo.С завтрашнего дня не курю. → a partir de | — |
-| 22 | C: выбор | Los ___ del año. — События года. → acontecimientos | — |
-| 23 | T: dialogue | Линия времени | — |
-| 24 | C: выбор | ¿Qué hay al principio de la línea? → Los romanos. | `linea` |
-| 25 | C: выбор | ¿Es exacta la fecha? → No, es más o menos. | `linea` |
-| 26 | C: выбор | ¿Cuál es el «acontecimiento importante»? → Comer. | `linea` |
-| 27 | I: ввод | Это был худший период в моей жизни. Fue el peor ___ de mi v… → periodo | — |
-| 28 | I: ввод | Средневековые улицы узкие. Las calles ___ son estrechas. → medievales | — |
-| 29 | I: ввод | Я скучаю по цивилизации. Echo de menos la ___. → civilización | — |
-| 30 | I: ввод | Назови примерную цену. Dime un precio ___. → aproximado | — |
-| 31 | I: ввод | События года. Los ___ del año. → acontecimientos | — |
-| 32 | B: сборка | En el siglo dos antes de Cristo. | — |
-| 33 | B: сборка | A partir de mañana, no fumo. | — |
-| 34 | I: ввод | De la época de los castillos: ___. → medieval | — |
-| 35 | I: ввод | No es exacto, es ___. → aproximado | — |
-| 36 | C~: выбор на слух | на слух «Los romanos hacían buenas carreteras.» → Римляне строили хорошие дороги. | — |
-| 37 | C~: выбор на слух | на слух «A partir de mañana, no fumo.» → С завтрашнего дня не курю. | — |
-| 38 | B: сборка | Un puente romano. | — |
+| 9 | I: ввод | период → el periodo | — |
+| 10 | M: пары | Соедините пары: 4 пар (el periodo — период…) | — |
+| 11 | W | новое слово: la civilización — цивилизация | — |
+| 12 | W | новое слово: aproximado/a — примерный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la civilización — цивилизация…) | — |
+| 14 | I: ввод | Una ciudad ___.Средневековый город. → medieval | — |
+| 15 | W | новое слово: a partir de — начиная с | — |
+| 16 | W | новое слово: el acontecimiento — событие | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (a partir de — начиная с…) | — |
+| 18 | C: выбор |  → aproximado/a | — |
+| 19 | I: ввод | цивилизация → la civilización | — |
+| 20 | C: выбор | Echo de menos la ___. — Я скучаю по цивилизации. → civilización | — |
+| 21 | C: выбор | Dime un precio ___. — Назови примерную цену. → aproximado | — |
+| 22 | C: выбор | ___ 1561, la capital fue Madrid. — С 1561 года столицей был… → A partir de | — |
+| 23 | I: ввод | ___ mañana, no fumo.С завтрашнего дня не курю. → a partir de | — |
+| 24 | C: выбор | Los ___ del año. — События года. → acontecimientos | — |
+| 25 | T: dialogue | Линия времени | — |
+| 26 | C: выбор | ¿Qué hay al principio de la línea? → Los romanos. | `linea` |
+| 27 | C: выбор | ¿Es exacta la fecha? → No, es más o menos. | `linea` |
+| 28 | C: выбор | ¿Cuál es el «acontecimiento importante»? → Comer. | `linea` |
+| 29 | I: ввод | Это был худший период в моей жизни. Fue el peor ___ de mi v… → periodo | — |
+| 30 | I: ввод | Средневековые улицы узкие. Las calles ___ son estrechas. → medievales | — |
+| 31 | I: ввод | Я скучаю по цивилизации. Echo de menos la ___. → civilización | — |
+| 32 | I: ввод | Назови примерную цену. Dime un precio ___. → aproximado | — |
+| 33 | I: ввод | События года. Los ___ del año. → acontecimientos | — |
+| 34 | B: сборка | En el siglo dos antes de Cristo. | — |
+| 35 | B: сборка | A partir de mañana, no fumo. | — |
+| 36 | I: ввод | De la época de los castillos: ___. → medieval | — |
+| 37 | I: ввод | No es exacto, es ___. → aproximado | — |
+| 38 | C~: выбор на слух | на слух «Los romanos hacían buenas carreteras.» → Римляне строили хорошие дороги. | — |
+| 39 | C~: выбор на слух | на слух «A partir de mañana, no fumo.» → С завтрашнего дня не курю. | — |
+| 40 | B: сборка | Un puente romano. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M I W×2 M V C×3 I C T(dialogue) C@linea×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M V I M W×2 M I W×2 M V I C×3 I C T(dialogue) C@linea×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `erase_una_vez/escucha_epocas` — «На слух · Эпохи»
 
@@ -145,8 +150,8 @@
 ## Урок `erase_una_vez/vocab_reino` — «Un reino en cada colina»
 
 - **Цель:** рассказать, кто и чем правил.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** el reino, gobernar, pertenecer a, poderoso/a, la riqueza, el territorio, el origen, la nación.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** el reino, gobernar, pertenecer a, poderoso/a, la riqueza, el territorio, el origen, la nación.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -158,38 +163,40 @@
 | 6 | W | новое слово: poderoso/a — могущественный, мощный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (pertenecer a — принадлежать…) | — |
 | 8 | I~: диктант | на слух «gobernar» → gobernar | — |
-| 9 | M: пары | Соедините пары: 4 пар (el reino — королевство…) | — |
-| 10 | W | новое слово: la riqueza — богатство | — |
-| 11 | W | новое слово: el territorio — территория | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la riqueza — богатство…) | — |
-| 13 | I: ввод | принадлежать → pertenecer a | — |
-| 14 | W | новое слово: el origen — происхождение, начало | — |
-| 15 | W | новое слово: la nación — нация, государство | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el origen — происхождение, начало…) | — |
-| 17 | I: ввод | территория → el territorio | — |
-| 18 | C: выбор | La mayor ___ es el tiempo. — Главное богатство — время. → riqueza | — |
-| 19 | C: выбор | Mi gato defiende su ___. — Мой кот защищает свою территорию. → territorio | — |
-| 20 | C: выбор | Es de ___ árabe. — Оно арабского происхождения. → origen | — |
-| 21 | I~: диктант | на слух «el origen» → el origen | — |
-| 22 | C: выбор | Las ___ Unidas. — Организация Объединённых Наций. → Naciones | — |
-| 23 | T: text + dialogue | На табличках вы увидите слово la Corte — королевский двор: король, его семья, советники. … | — |
-| 24 | C: выбор | ¿Por qué cayó el reino de los visigodos, según Irina? → Había luchas entre reyes. | `mirador` |
-| 25 | C: выбор | ¿Cuánto tiempo fue árabe la ciudad? → Casi cuatrocientos años. | `mirador` |
-| 26 | C: выбор | ¿Con qué compara la señora la historia? → Con su edificio. | `mirador` |
-| 27 | I: ввод | Эта кухня — моё королевство. Esta cocina es mi ___. → reino | — |
-| 28 | I: ввод | Кто у вас дома главный? ¿Quién ___ en tu casa? → gobierna | — |
-| 29 | I: ввод | Это самая могущественная семья. Es la familia más ___. → poderosa | — |
-| 30 | I: ввод | Главное богатство — время. La mayor ___ es el tiempo. → riqueza | — |
-| 31 | I: ввод | Оно арабского происхождения. Es de ___ árabe. → origen | — |
-| 32 | B: сборка | El castillo pertenece a una familia. | — |
-| 33 | B: сборка | El presidente habló a la nación. | — |
-| 34 | I: ввод | El país de un rey: un ___. → reino | — |
-| 35 | I: ввод | Mandar en un país: ___. → gobernar | — |
-| 36 | C~: выбор на слух | на слух «Mi gato defiende su territorio.» → Мой кот защищает свою территорию. | — |
-| 37 | C~: выбор на слух | на слух «¿Quién gobierna en tu casa?» → Кто у вас дома главный? | — |
-| 38 | B: сборка | Perdieron la mitad del territorio. | — |
+| 9 | I: ввод | королевство → el reino | — |
+| 10 | M: пары | Соедините пары: 4 пар (el reino — королевство…) | — |
+| 11 | W | новое слово: la riqueza — богатство | — |
+| 12 | W | новое слово: el territorio — территория | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la riqueza — богатство…) | — |
+| 14 | I: ввод | принадлежать → pertenecer a | — |
+| 15 | W | новое слово: el origen — происхождение, начало | — |
+| 16 | W | новое слово: la nación — нация, государство | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el origen — происхождение, начало…) | — |
+| 18 | I: ввод | территория → el territorio | — |
+| 19 | I: ввод | богатство → la riqueza | — |
+| 20 | C: выбор | La mayor ___ es el tiempo. — Главное богатство — время. → riqueza | — |
+| 21 | C: выбор | Mi gato defiende su ___. — Мой кот защищает свою территорию. → territorio | — |
+| 22 | C: выбор | Es de ___ árabe. — Оно арабского происхождения. → origen | — |
+| 23 | I~: диктант | на слух «el origen» → el origen | — |
+| 24 | C: выбор | Las ___ Unidas. — Организация Объединённых Наций. → Naciones | — |
+| 25 | T: text + dialogue | На табличках вы увидите слово la Corte — королевский двор: король, его семья, советники. … | — |
+| 26 | C: выбор | ¿Por qué cayó el reino de los visigodos, según Irina? → Había luchas entre reyes. | `mirador` |
+| 27 | C: выбор | ¿Cuánto tiempo fue árabe la ciudad? → Casi cuatrocientos años. | `mirador` |
+| 28 | C: выбор | ¿Con qué compara la señora la historia? → Con su edificio. | `mirador` |
+| 29 | I: ввод | Эта кухня — моё королевство. Esta cocina es mi ___. → reino | — |
+| 30 | I: ввод | Кто у вас дома главный? ¿Quién ___ en tu casa? → gobierna | — |
+| 31 | I: ввод | Это самая могущественная семья. Es la familia más ___. → poderosa | — |
+| 32 | I: ввод | Главное богатство — время. La mayor ___ es el tiempo. → riqueza | — |
+| 33 | I: ввод | Оно арабского происхождения. Es de ___ árabe. → origen | — |
+| 34 | B: сборка | El castillo pertenece a una familia. | — |
+| 35 | B: сборка | El presidente habló a la nación. | — |
+| 36 | I: ввод | El país de un rey: un ___. → reino | — |
+| 37 | I: ввод | Mandar en un país: ___. → gobernar | — |
+| 38 | C~: выбор на слух | на слух «Mi gato defiende su territorio.» → Мой кот защищает свою территорию. | — |
+| 39 | C~: выбор на слух | на слух «¿Quién gobierna en tu casa?» → Кто у вас дома главный? | — |
+| 40 | B: сборка | Perdieron la mitad del territorio. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(text+dialogue) C@mirador×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 C×3 I~ C T(text+dialogue) C@mirador×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `erase_una_vez/repaso_1` — «Вспоминаем · обычно · скромный»
 
@@ -215,8 +222,8 @@
 ## Урок `erase_una_vez/desde_hasta` — «Desde, hasta, hacia»
 
 - **Цель:** назвать срок.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** a lo largo de, tener lugar.
-- **Интерактив:** выбор 5, ввод 7, сборка 3, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** a lo largo de, tener lugar.
+- **Интерактив:** выбор 5, ввод 8, сборка 3, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -236,19 +243,20 @@
 | 14 | I: ввод | Концерт состоится в мае. El concierto ___ en mayo. → tendrá lugar | — |
 | 15 | B: сборка | A lo largo de la historia. | — |
 | 16 | I: ввод | происходить, состояться → tener lugar | — |
-| 17 | B: сборка | Llovió a lo largo de todo el día. | — |
-| 18 | B: сборка | La capital fue Toledo hasta 1561. | — |
-| 19 | I: ввод | Я живу здесь с 2010 года. → Vivo aquí desde 2010 | — |
-| 20 | I: ввод | Мы ждали до пяти. → Esperamos hasta las cinco | — |
-| 21 | O: письмо по признакам | Расскажите свою жизнь тремя датами: с какого года, до каког…; образец: Desde 1995 tengo miedo a los payasos. H… | — |
+| 17 | I: ввод | на протяжении, в течение → a lo largo de | — |
+| 18 | B: сборка | Llovió a lo largo de todo el día. | — |
+| 19 | B: сборка | La capital fue Toledo hasta 1561. | — |
+| 20 | I: ввод | Я живу здесь с 2010 года. → Vivo aquí desde 2010 | — |
+| 21 | I: ввод | Мы ждали до пяти. → Esperamos hasta las cinco | — |
+| 22 | O: письмо по признакам | Расскажите свою жизнь тремя датами: с какого года, до каког…; образец: Desde 1995 tengo miedo a los payasos. H… | — |
 
-Сигнатура: `T(table+note) C×3 C~×2 I×3 W×2 M×2 I B I B×2 I×2 O`
+Сигнатура: `T(table+note) C×3 C~×2 I×3 W×2 M×2 I B I×2 B×2 I×2 O`
 
 ## Урок `erase_una_vez/vocab_batalla` — «La batalla y el puente»
 
 - **Цель:** рассказать о войне и мире.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la batalla, el soldado, el ejército, el / la militar, el frente, la bomba, luchar, retirarse.
-- **Интерактив:** выбор 9, ввод 10, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** la batalla, el soldado, el ejército, el / la militar, el frente, la bomba, luchar, retirarse.
+- **Интерактив:** выбор 9, ввод 12, сборка 4, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -260,44 +268,46 @@
 | 6 | W | новое слово: el / la militar — военный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el ejército — армия, войско…) | — |
 | 8 | I~: диктант | на слух «la batalla» → la batalla | — |
-| 9 | M: пары | Соедините пары: 4 пар (la batalla — сражение, битва…) | — |
-| 10 | W | новое слово: el frente — фронт; перед | — |
-| 11 | W | новое слово: la bomba — бомба; насос | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el frente — фронт; перед…) | — |
-| 13 | C: выбор |  → el / la militar | — |
-| 14 | W | новое слово: luchar — бороться, сражаться | — |
-| 15 | W | новое слово: retirarse — отступать, уходить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (luchar — бороться, сражаться…) | — |
-| 17 | I: ввод | Escribía desde ___.Он писал с фронта. → el frente | — |
-| 18 | C: выбор | La fiesta fue la ___. — Вечеринка была огонь. → bomba | — |
-| 19 | C: выбор | ___ contra el sueño. — Я борюсь со сном. → Lucho | — |
-| 20 | C: выбор | ___ a los sesenta. — Он ушёл на покой в шестьдесят. → Se retiró | — |
-| 21 | I~: диктант | на слух «retirarse» → retirarse | — |
-| 22 | T: dialogue | Меч Тома | — |
-| 23 | C: выбор | ¿Qué era la «espada»? → Un paraguas viejo. | `espada` |
-| 24 | C: выбор | ¿Por qué ganaron los que ganaron? → Tenían comida. | `espada` |
-| 25 | C: выбор | ¿Qué hicieron los otros? → Se fueron. | `espada` |
-| 26 | I: ввод | Это была долгая битва. Fue una ___ larga. → batalla | — |
-| 27 | I: ввод | Мой прадед был солдатом. Mi bisabuelo fue ___. → soldado | — |
-| 28 | I: ввод | Войско перешло реку. El ___ cruzó el río. → ejército | — |
-| 29 | I: ввод | Вечеринка была огонь. La fiesta fue la ___. → bomba | — |
-| 30 | I: ввод | Я борюсь со сном. ___ contra el sueño. → Lucho | — |
-| 31 | B: сборка | Su padre es militar. | — |
-| 32 | B: сборка | Escribía desde el frente. | — |
-| 33 | B: сборка | El ejército se retiró de noche. | — |
-| 34 | I: ввод | Muchos soldados juntos: un ___. → ejército | — |
-| 35 | I: ввод | No quiso seguir y se ___. (отступил) → retiró | — |
-| 36 | C~: выбор на слух | на слух «Un avión militar.» → Военный самолёт. | — |
-| 37 | C~: выбор на слух | на слух «Lucho contra el sueño.» → Я борюсь со сном. | — |
-| 38 | B: сборка | Lucharon por su tierra. | — |
+| 9 | I: ввод | солдат → el soldado | — |
+| 10 | M: пары | Соедините пары: 4 пар (la batalla — сражение, битва…) | — |
+| 11 | W | новое слово: el frente — фронт; перед | — |
+| 12 | W | новое слово: la bomba — бомба; насос | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el frente — фронт; перед…) | — |
+| 14 | C: выбор |  → el / la militar | — |
+| 15 | I: ввод | армия, войско → el ejército | — |
+| 16 | W | новое слово: luchar — бороться, сражаться | — |
+| 17 | W | новое слово: retirarse — отступать, уходить | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (luchar — бороться, сражаться…) | — |
+| 19 | I: ввод | Escribía desde ___.Он писал с фронта. → el frente | — |
+| 20 | C: выбор | La fiesta fue la ___. — Вечеринка была огонь. → bomba | — |
+| 21 | C: выбор | ___ contra el sueño. — Я борюсь со сном. → Lucho | — |
+| 22 | C: выбор | ___ a los sesenta. — Он ушёл на покой в шестьдесят. → Se retiró | — |
+| 23 | I~: диктант | на слух «retirarse» → retirarse | — |
+| 24 | T: dialogue | Меч Тома | — |
+| 25 | C: выбор | ¿Qué era la «espada»? → Un paraguas viejo. | `espada` |
+| 26 | C: выбор | ¿Por qué ganaron los que ganaron? → Tenían comida. | `espada` |
+| 27 | C: выбор | ¿Qué hicieron los otros? → Se fueron. | `espada` |
+| 28 | I: ввод | Это была долгая битва. Fue una ___ larga. → batalla | — |
+| 29 | I: ввод | Мой прадед был солдатом. Mi bisabuelo fue ___. → soldado | — |
+| 30 | I: ввод | Войско перешло реку. El ___ cruzó el río. → ejército | — |
+| 31 | I: ввод | Вечеринка была огонь. La fiesta fue la ___. → bomba | — |
+| 32 | I: ввод | Я борюсь со сном. ___ contra el sueño. → Lucho | — |
+| 33 | B: сборка | Su padre es militar. | — |
+| 34 | B: сборка | Escribía desde el frente. | — |
+| 35 | B: сборка | El ejército se retiró de noche. | — |
+| 36 | I: ввод | Muchos soldados juntos: un ___. → ejército | — |
+| 37 | I: ввод | No quiso seguir y se ___. (отступил) → retiró | — |
+| 38 | C~: выбор на слух | на слух «Un avión militar.» → Военный самолёт. | — |
+| 39 | C~: выбор на слух | на слух «Lucho contra el sueño.» → Я борюсь со сном. | — |
+| 40 | B: сборка | Lucharon por su tierra. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M I C×3 I~ T(dialogue) C@espada×3 I×5 B×3 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M V I W×2 M I C×3 I~ T(dialogue) C@espada×3 I×5 B×3 I×2 C~×2 B`
 
 ## Урок `erase_una_vez/vocab_fe` — «Tres religiones, una calle»
 
 - **Цель:** рассказать о вере и свободе.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la fe, rezar, el cura, el judío / la judía, la libertad, unirse, cruel, el campesino / la campesina.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** la fe, rezar, el cura, el judío / la judía, la libertad, unirse, cruel, el campesino / la campesina.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -309,38 +319,40 @@
 | 6 | W | новое слово: el judío / la judía — еврей / еврейка; еврейский | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el cura — священник…) | — |
 | 8 | I: ввод | молиться → rezar | — |
-| 9 | M: пары | Соедините пары: 4 пар (la fe — вера…) | — |
-| 10 | W | новое слово: la libertad — свобода | — |
-| 11 | W | новое слово: unirse — объединяться, присоединяться | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la libertad — свобода…) | — |
-| 13 | I: ввод | Los casó ___ del pueblo.Их обвенчал деревенский священник. → el cura | — |
-| 14 | W | новое слово: cruel — жестокий | — |
-| 15 | W | новое слово: el campesino / la campesina — крестьянин / крестьянка | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (cruel — жестокий…) | — |
-| 17 | I~: диктант | на слух «unirse» → unirse | — |
-| 18 | C: выбор | Con total ___. — Совершенно свободно. → libertad | — |
-| 19 | C: выбор | ¿___ nosotros? — Присоединишься к нам? → Te unes a | — |
-| 20 | C: выбор | No seas tan ___. — Не будь таким жестоким. → cruel | — |
-| 21 | I: ввод | Un rey ___.Жестокий король. → cruel | — |
-| 22 | C: выбор | Una ___ de Castilla. — Крестьянка из Кастилии. → campesina | — |
-| 23 | T: dialogue | Синие плитки | — |
-| 24 | C: выбор | ¿Qué hacían juntos los sabios de las tres religiones? → Traducir. | `juderia` |
-| 25 | C: выбор | ¿Qué pasó en 1492? → Una parte de la gente tuvo que irse. | `juderia` |
-| 26 | C: выбор | ¿Qué guardan todavía algunas familias? → La llave de su casa. | `juderia` |
-| 27 | I: ввод | Я в тебя верю. Tengo ___ en ti. → fe | — |
-| 28 | I: ввод | Священник играет на гитаре. El ___ toca la guitarra. → cura | — |
-| 29 | I: ввод | Еврейская семья. Una familia ___. → judía | — |
-| 30 | I: ввод | Совершенно свободно. Con total ___. → libertad | — |
-| 31 | I: ввод | Не будь таким жестоким. No seas tan ___. → cruel | — |
-| 32 | B: сборка | Los dos reinos se unieron. | — |
-| 33 | B: сборка | Tengo fe en ti. | — |
-| 34 | I: ввод | Trabaja la tierra: es un ___. → campesino | — |
-| 35 | I: ввод | El que dice la misa: el ___. → cura | — |
-| 36 | C~: выбор на слух | на слух «Con total libertad.» → Совершенно свободно. | — |
-| 37 | C~: выбор на слух | на слух «Los dos reinos se unieron.» → Два королевства объединились. | — |
-| 38 | B: сборка | Los campesinos pagaban con trigo. | — |
+| 9 | I: ввод | вера → la fe | — |
+| 10 | M: пары | Соедините пары: 4 пар (la fe — вера…) | — |
+| 11 | W | новое слово: la libertad — свобода | — |
+| 12 | W | новое слово: unirse — объединяться, присоединяться | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la libertad — свобода…) | — |
+| 14 | I: ввод | Los casó ___ del pueblo.Их обвенчал деревенский священник. → el cura | — |
+| 15 | W | новое слово: cruel — жестокий | — |
+| 16 | W | новое слово: el campesino / la campesina — крестьянин / крестьянка | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (cruel — жестокий…) | — |
+| 18 | I~: диктант | на слух «unirse» → unirse | — |
+| 19 | I: ввод | свобода → la libertad | — |
+| 20 | C: выбор | Con total ___. — Совершенно свободно. → libertad | — |
+| 21 | C: выбор | ¿___ nosotros? — Присоединишься к нам? → Te unes a | — |
+| 22 | C: выбор | No seas tan ___. — Не будь таким жестоким. → cruel | — |
+| 23 | I: ввод | Un rey ___.Жестокий король. → cruel | — |
+| 24 | C: выбор | Una ___ de Castilla. — Крестьянка из Кастилии. → campesina | — |
+| 25 | T: dialogue | Синие плитки | — |
+| 26 | C: выбор | ¿Qué hacían juntos los sabios de las tres religiones? → Traducir. | `juderia` |
+| 27 | C: выбор | ¿Qué pasó en 1492? → Una parte de la gente tuvo que irse. | `juderia` |
+| 28 | C: выбор | ¿Qué guardan todavía algunas familias? → La llave de su casa. | `juderia` |
+| 29 | I: ввод | Я в тебя верю. Tengo ___ en ti. → fe | — |
+| 30 | I: ввод | Священник играет на гитаре. El ___ toca la guitarra. → cura | — |
+| 31 | I: ввод | Еврейская семья. Una familia ___. → judía | — |
+| 32 | I: ввод | Совершенно свободно. Con total ___. → libertad | — |
+| 33 | I: ввод | Не будь таким жестоким. No seas tan ___. → cruel | — |
+| 34 | B: сборка | Los dos reinos se unieron. | — |
+| 35 | B: сборка | Tengo fe en ti. | — |
+| 36 | I: ввод | Trabaja la tierra: es un ___. → campesino | — |
+| 37 | I: ввод | El que dice la misa: el ___. → cura | — |
+| 38 | C~: выбор на слух | на слух «Con total libertad.» → Совершенно свободно. | — |
+| 39 | C~: выбор на слух | на слух «Los dos reinos se unieron.» → Два королевства объединились. | — |
+| 40 | B: сборка | Los campesinos pagaban con trigo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@juderia×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I W×2 M I~ I C×3 I C T(dialogue) C@juderia×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `erase_una_vez/repaso_2` — «Вспоминаем · рост · ценить»
 
@@ -418,8 +430,8 @@
 ## Урок `erase_una_vez/vocab_mar` — «Navegar hacia lo desconocido»
 
 - **Цель:** рассказать об экспедициях.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** navegar, el marinero, el capitán, la expedición, el descubrimiento, la conquista, indígena, latinoamericano/a.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** navegar, el marinero, el capitán, la expedición, el descubrimiento, la conquista, indígena, latinoamericano/a.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -436,33 +448,35 @@
 | 11 | W | новое слово: la conquista — завоевание | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el descubrimiento — открытие…) | — |
 | 13 | I~: диктант | на слух «el capitán» → el capitán | — |
-| 14 | W | новое слово: indígena — коренной (о народах) | — |
-| 15 | W | новое слово: latinoamericano/a — латиноамериканский | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (indígena — коренной (о народах)…) | — |
-| 17 | I: ввод | ___ de México.Завоевание Мексики. → la conquista | — |
-| 18 | C: выбор | Este bar ha sido un ___. — Этот бар стал настоящим открытие… → descubrimiento | — |
-| 19 | C: выбор | Escribió sobre la ___. — Он писал о завоевании. → conquista | — |
-| 20 | C: выбор | Una lengua ___. — Язык коренного народа. → indígena | — |
-| 21 | I: ввод | коренной (о народах) → indígena | — |
-| 22 | C: выбор | Un escritor ___. — Латиноамериканский писатель. → latinoamericano | — |
-| 23 | T: dialogue | Звонок из музея | — |
-| 24 | C: выбор | ¿Cómo era el barco? → Muy pequeño. | `museo_mar` |
-| 25 | C: выбор | ¿Qué temían los marineros? → No volver nunca. | `museo_mar` |
-| 26 | C: выбор | ¿Por qué no era un «descubrimiento» para todos? → Allí ya vivía gente. | `museo_mar` |
-| 27 | I: ввод | Я сижу в интернете. ___ por internet. → Navego | — |
-| 28 | I: ввод | Деревня моряков. Un pueblo de ___. → marineros | — |
-| 29 | I: ввод | Он капитан команды. Es el ___ del equipo. → capitán | — |
-| 30 | I: ввод | Он отправился с первой экспедицией. Salió con la primera __… → expedición | — |
-| 31 | I: ввод | Язык коренного народа. Una lengua ___. → indígena | — |
-| 32 | B: сборка | Un descubrimiento científico. | — |
-| 33 | B: сборка | Escribió sobre la conquista. | — |
-| 34 | I: ввод | Manda en el barco: el ___. → capitán | — |
-| 35 | I: ввод | Viajar en barco: ___. → navegar | — |
-| 36 | C~: выбор на слух | на слух «Este bar ha sido un descubrimiento.» → Этот бар стал настоящим открытием. | — |
-| 37 | C~: выбор на слух | на слух «Música latinoamericana.» → Латиноамериканская музыка. | — |
-| 38 | B: сборка | Un escritor latinoamericano. | — |
+| 14 | I: ввод | экспедиция → la expedición | — |
+| 15 | W | новое слово: indígena — коренной (о народах) | — |
+| 16 | W | новое слово: latinoamericano/a — латиноамериканский | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (indígena — коренной (о народах)…) | — |
+| 18 | I: ввод | ___ de México.Завоевание Мексики. → la conquista | — |
+| 19 | I: ввод | открытие → el descubrimiento | — |
+| 20 | C: выбор | Este bar ha sido un ___. — Этот бар стал настоящим открытие… → descubrimiento | — |
+| 21 | C: выбор | Escribió sobre la ___. — Он писал о завоевании. → conquista | — |
+| 22 | C: выбор | Una lengua ___. — Язык коренного народа. → indígena | — |
+| 23 | I: ввод | коренной (о народах) → indígena | — |
+| 24 | C: выбор | Un escritor ___. — Латиноамериканский писатель. → latinoamericano | — |
+| 25 | T: dialogue | Звонок из музея | — |
+| 26 | C: выбор | ¿Cómo era el barco? → Muy pequeño. | `museo_mar` |
+| 27 | C: выбор | ¿Qué temían los marineros? → No volver nunca. | `museo_mar` |
+| 28 | C: выбор | ¿Por qué no era un «descubrimiento» para todos? → Allí ya vivía gente. | `museo_mar` |
+| 29 | I: ввод | Я сижу в интернете. ___ por internet. → Navego | — |
+| 30 | I: ввод | Деревня моряков. Un pueblo de ___. → marineros | — |
+| 31 | I: ввод | Он капитан команды. Es el ___ del equipo. → capitán | — |
+| 32 | I: ввод | Он отправился с первой экспедицией. Salió con la primera __… → expedición | — |
+| 33 | I: ввод | Язык коренного народа. Una lengua ___. → indígena | — |
+| 34 | B: сборка | Un descubrimiento científico. | — |
+| 35 | B: сборка | Escribió sobre la conquista. | — |
+| 36 | I: ввод | Manda en el barco: el ___. → capitán | — |
+| 37 | I: ввод | Viajar en barco: ___. → navegar | — |
+| 38 | C~: выбор на слух | на слух «Este bar ha sido un descubrimiento.» → Этот бар стал настоящим открытием. | — |
+| 39 | C~: выбор на слух | на слух «Música latinoamericana.» → Латиноамериканская музыка. | — |
+| 40 | B: сборка | Un escritor latinoamericano. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@museo_mar×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ I W×2 M I×2 C×3 I C T(dialogue) C@museo_mar×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `erase_una_vez/el_guia_dijo` — «Explicó que había sido un palacio»
 
@@ -577,13 +591,13 @@
 
 - **Цель:** закрепить пассив, сроки и пересказ.
 - **Длина:** 12 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 6, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 3, ввод 7, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «¿Te has vuelto loco?» → Ты с ума сошёл? | — |
-| 2 | I: ввод | Todavía ___ rojo cuando habla en público. (se…) → se pone | — |
-| 3 | C~: выбор на слух | на слух «La paella está rica.» → Паэлья вкусная. | — |
+| 1 | B: сборка | El pelo se volvió completamente verde. | — |
+| 2 | I: ввод | Al ver las flores, ___ furioso. → se puso | — |
+| 3 | I: ввод | Он умный. → Es listo | — |
 | 4 | C: выбор | Las casas ___ construidas en 1920. → fueron | — |
 | 5 | C: выбор | El vino es ___ por mi tío. → hecho | — |
 | 6 | I: ввод | No abren ___ las diez. (до) → hasta | — |

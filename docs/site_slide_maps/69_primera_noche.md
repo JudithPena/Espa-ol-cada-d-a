@@ -9,8 +9,8 @@
 ## Урок `primera_noche/llegada` — «El viento ha dicho «perdón»»
 
 - **Цель:** понять, что не так с отелем и с ветром.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la linterna, por si las moscas, en plena noche, maldito/a.
-- **Интерактив:** выбор 10, ввод 3, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la linterna, por si las moscas, en plena noche, maldito/a.
+- **Интерактив:** выбор 10, ввод 4, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -29,17 +29,18 @@
 | 13 | T: note + more | Nuria no quería tirar la linterna. Por eso no dice «he tirado la linterna», sino se me ha… | — |
 | 14 | C: выбор | «Se me ha caído el vaso». ¿Lo has hecho a propósito? → No, ha sido sin querer. | — |
 | 15 | C: выбор |  → maldito/a | — |
-| 16 | C: выбор | Hace sol, pero lleva el paraguas, ___. — Светит солнце, но … → por si las moscas | — |
-| 17 | C: выбор | Se despertó ___ y no pudo volver a dormirse. — Она проснула… → en plena noche | — |
-| 18 | I: ввод | Включи фонарик, а то я ничего не вижу. Enciende la ___, que… → linterna | — |
-| 19 | I: ввод | Эта проклятая дверь не открывается. Esta ___ puerta no se a… → maldita | — |
-| 20 | B: сборка | Se me ha caído la linterna en plena noche. | — |
-| 21 | C~: выбор на слух | на слух «Hace sol, pero lleva el paraguas, por s…» → Светит солнце, но зонт возьми, на всяки… | — |
-| 22 | C~: выбор на слух | на слух «¡Maldito viento!» → Проклятый ветер! | — |
-| 23 | C~: выбор на слух | на слух «maldito, maldita» → проклятый | — |
-| 24 | F: мастер фраз | Por lo menos es educado. | — |
+| 16 | I: ввод | ¿Cómo se dice «посреди ночи»? → en plena noche | — |
+| 17 | C: выбор | Hace sol, pero lleva el paraguas, ___. — Светит солнце, но … → por si las moscas | — |
+| 18 | C: выбор | Se despertó ___ y no pudo volver a dormirse. — Она проснула… → en plena noche | — |
+| 19 | I: ввод | Включи фонарик, а то я ничего не вижу. Enciende la ___, que… → linterna | — |
+| 20 | I: ввод | Эта проклятая дверь не открывается. Esta ___ puerta no se a… → maldita | — |
+| 21 | B: сборка | Se me ha caído la linterna en plena noche. | — |
+| 22 | C~: выбор на слух | на слух «Hace sol, pero lleva el paraguas, por s…» → Светит солнце, но зонт возьми, на всяки… | — |
+| 23 | C~: выбор на слух | на слух «¡Maldito viento!» → Проклятый ветер! | — |
+| 24 | C~: выбор на слух | на слух «maldito, maldita» → проклятый | — |
+| 25 | F: мастер фраз | Por lo menos es educado. | — |
 
-Сигнатура: `T(text+dialogue) C@llegada_69×3 W×2 M W×2 M I M T(note+more) C V C×2 I×2 B C~×2 V~ F`
+Сигнатура: `T(text+dialogue) C@llegada_69×3 W×2 M W×2 M I M T(note+more) C V I C×2 I×2 B C~×2 V~ F`
 
 ## Урок `primera_noche/se_me_cayo` — «Se me cayó, se le olvidó»
 
@@ -75,8 +76,8 @@
 ## Урок `primera_noche/vocab_muebles` — «Un diván con historia»
 
 - **Цель:** описать старую мебель и выбрать, на чём спать.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** el diván, la mecedora, el taburete, el aparador, el mobiliario, plegable, oval, el bufete.
-- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 20 минут. **Новая лексика:** el diván, la mecedora, el taburete, el aparador, el mobiliario, plegable, oval, el bufete.
+- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -91,37 +92,39 @@
 | 9 | W | новое слово: el aparador — буфет (мебель) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el taburete — табурет…) | — |
 | 11 | I~: диктант | на слух «el diván» → el diván | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el diván — диван, кушетка…) | — |
-| 13 | I: ввод | Он лёг на кушетку и заговорил о своей матери. Se tumbó en e… → diván | — |
-| 14 | I: ввод | Встань на табурет и достань верхнюю книгу. Súbete al ___ y … → taburete | — |
-| 15 | C: выбор | Se durmió en la ___ con el libro abierto. — Он уснул в крес… → mecedora | — |
-| 16 | C: выбор | Abrió el ___ y sacó las copas buenas. — Она открыла буфет и… → aparador | — |
-| 17 | W | новое слово: el mobiliario — мебель, обстановка | — |
-| 18 | W | новое слово: plegable — складной | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el mobiliario — мебель, обстановка…) | — |
-| 20 | I: ввод | Los platos están en ___.Тарелки в буфете. → el aparador | — |
-| 21 | W | новое слово: oval — овальный | — |
-| 22 | W | новое слово: el bufete — адвокатская контора; (редко) буфет | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (oval — овальный…) | — |
-| 24 | I: ввод | Todo ___ es de madera.Вся мебель деревянная. → el mobiliario | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el mobiliario — мебель, обстановка…) | — |
-| 26 | C: выбор | El ___ de la oficina es de 1970. — Обстановка в офисе — 197… → mobiliario | — |
-| 27 | C: выбор | Trae la silla ___, que no hay sitio. — Принеси складной сту… → plegable | — |
-| 28 | I~: диктант | на слух «el bufete» → el bufete | — |
-| 29 | I: ввод | Se mueve un poco cuando te sientas, y mi abuela siempre se … → mecedora | — |
-| 30 | I: ввод | Es una silla sin brazos y sin sitio para apoyar la espalda.… → taburete | — |
-| 31 | I: ввод | Ahí se guardan los platos y las copas: el ___. → aparador | — |
-| 32 | I: ввод | La abres para comer y la cierras para guardarla: una mesa _… → plegable | — |
-| 33 | C~: выбор на слух | на слух «Trae la silla plegable, que no hay siti…» → Принеси складной стул, а то нет места. | — |
-| 34 | C~: выбор на слух | на слух «En la barra hay seis taburetes.» → У стойки шесть табуретов. | — |
-| 35 | I~: диктант | на слух «El mobiliario de la oficina es de 1970.» → mobiliario | — |
-| 36 | I~: диктант | на слух «Tiene la cara oval y los ojos verdes.» → oval | — |
-| 37 | B: сборка | El gato duerme en el diván. | — |
-| 38 | B: сборка | Se durmió en la mecedora con el libro abierto. | — |
-| 39 | O: письмо по признакам | Describe en dos o tres frases un mueble de tu casa: qué es,…; образец: En mi cocina hay un taburete rojo de tr… | — |
-| 40 | F: мастер фраз | El suelo es lo mejor de la casa. | — |
+| 12 | I: ввод | ¿Cómo se dice «кресло-качалка»? (con el o la) → la mecedora | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el diván — диван, кушетка…) | — |
+| 14 | I: ввод | Он лёг на кушетку и заговорил о своей матери. Se tumbó en e… → diván | — |
+| 15 | I: ввод | Встань на табурет и достань верхнюю книгу. Súbete al ___ y … → taburete | — |
+| 16 | C: выбор | Se durmió en la ___ con el libro abierto. — Он уснул в крес… → mecedora | — |
+| 17 | C: выбор | Abrió el ___ y sacó las copas buenas. — Она открыла буфет и… → aparador | — |
+| 18 | W | новое слово: el mobiliario — мебель, обстановка | — |
+| 19 | W | новое слово: plegable — складной | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el mobiliario — мебель, обстановка…) | — |
+| 21 | I: ввод | Los platos están en ___.Тарелки в буфете. → el aparador | — |
+| 22 | I: ввод | ¿Cómo se dice «табурет»? (con el o la) → el taburete | — |
+| 23 | W | новое слово: oval — овальный | — |
+| 24 | W | новое слово: el bufete — адвокатская контора; (редко) буфет | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (oval — овальный…) | — |
+| 26 | I: ввод | Todo ___ es de madera.Вся мебель деревянная. → el mobiliario | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el mobiliario — мебель, обстановка…) | — |
+| 28 | C: выбор | El ___ de la oficina es de 1970. — Обстановка в офисе — 197… → mobiliario | — |
+| 29 | C: выбор | Trae la silla ___, que no hay sitio. — Принеси складной сту… → plegable | — |
+| 30 | I~: диктант | на слух «el bufete» → el bufete | — |
+| 31 | I: ввод | Se mueve un poco cuando te sientas, y mi abuela siempre se … → mecedora | — |
+| 32 | I: ввод | Es una silla sin brazos y sin sitio para apoyar la espalda.… → taburete | — |
+| 33 | I: ввод | Ahí se guardan los platos y las copas: el ___. → aparador | — |
+| 34 | I: ввод | La abres para comer y la cierras para guardarla: una mesa _… → plegable | — |
+| 35 | C~: выбор на слух | на слух «Trae la silla plegable, que no hay siti…» → Принеси складной стул, а то нет места. | — |
+| 36 | C~: выбор на слух | на слух «En la barra hay seis taburetes.» → У стойки шесть табуретов. | — |
+| 37 | I~: диктант | на слух «El mobiliario de la oficina es de 1970.» → mobiliario | — |
+| 38 | I~: диктант | на слух «Tiene la cara oval y los ojos verdes.» → oval | — |
+| 39 | B: сборка | El gato duerme en el diván. | — |
+| 40 | B: сборка | Se durmió en la mecedora con el libro abierto. | — |
+| 41 | O: письмо по признакам | Describe en dos o tres frases un mueble de tu casa: qué es,…; образец: En mi cocina hay un taburete rojo de tr… | — |
+| 42 | F: мастер фраз | El suelo es lo mejor de la casa. | — |
 
-Сигнатура: `T(text+table+dialogue) C@muebles_69×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M I M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@muebles_69×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I×2 W×2 M I M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `primera_noche/escucha_muebles` — «На слух · Свечи и табуреты»
 
@@ -180,8 +183,8 @@
 ## Урок `primera_noche/vocab_ruidos` — «Cobertura en el tercer escalón»
 
 - **Цель:** описать, что слышно и видно ночью.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** crujir, rondar, asomar, asomarse a, de golpe, descorrer las cortinas, el reflejo, en esto.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** crujir, rondar, asomar, asomarse a, de golpe, descorrer las cortinas, el reflejo, en esto.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -196,37 +199,39 @@
 | 9 | W | новое слово: asomarse a — выглядывать, высовываться | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (asomar — показаться, высунуть…) | — |
 | 11 | I~: диктант | на слух «rondar» → rondar | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (crujir — скрипеть…) | — |
-| 13 | I: ввод | Снег скрипит под сапогами. La nieve ___ bajo las botas. → cruje | — |
-| 14 | I: ввод | Кто тут бродит в такой час? ¿Quién ___ por aquí a estas hor… → ronda | — |
-| 15 | C: выбор | Por la puerta ___ una nariz roja. — Из-за двери показался к… → asomó | — |
-| 16 | C: выбор | No ___ al balcón, que está roto. — Не высовывайся с балкона… → te asomes | — |
-| 17 | W | новое слово: de golpe — вдруг, резко | — |
-| 18 | W | новое слово: descorrer las cortinas — раздвигать занавески (задёргивать — cor… | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (de golpe — вдруг, резко…) | — |
-| 20 | I: ввод | ¿Cómo se dice «показаться, высунуть»? → asomar | — |
-| 21 | W | новое слово: el reflejo — отражение, отблеск | — |
-| 22 | W | новое слово: en esto — и тут, в этот момент | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el reflejo — отражение, отблеск…) | — |
-| 24 | B: сборка | descorrer las cortinas | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (de golpe — вдруг, резко…) | — |
-| 26 | C: выбор | El coche frenó ___. — Машина резко затормозила. → de golpe | — |
-| 27 | C: выбор | Íbamos a cenar y, ___, llamaron a la puerta. — Мы собиралис… → en esto | — |
-| 28 | I~: диктант | на слух «el reflejo» → el reflejo | — |
-| 29 | I: ввод | Alguien anda despacio y el suelo hace ruido: el suelo ___. → cruje | — |
-| 30 | I: ввод | Quiero más luz. Voy a ___ las cortinas. → descorrer | — |
-| 31 | I: ввод | No era un fantasma: era mi ___ en el espejo. → reflejo | — |
-| 32 | I: ввод | Estaba todo tranquilo y, en ___, sonó el teléfono. → esto | — |
-| 33 | C~: выбор на слух | на слух «No te asomes al balcón, que está roto.» → Не высовывайся с балкона, он сломан. | — |
-| 34 | C~: выбор на слух | на слух «Por la puerta asomó una nariz roja.» → Из-за двери показался красный нос. | — |
-| 35 | I~: диктант | на слух «El coche frenó de golpe.» → de golpe | — |
-| 36 | I~: диктант | на слух «En el lago se ve el reflejo de la monta…» → reflejo | — |
-| 37 | B: сборка | La nieve cruje bajo las botas. | — |
-| 38 | B: сборка | Descorrió las cortinas y vio el valle. | — |
-| 39 | O: письмо по признакам | Cuenta en dos o tres frases qué ruidos se oyen en tu casa p…; образец: Mi nevera habla sola a las tres de la m… | — |
-| 40 | F: мастер фраз | La luna no se apaga cuando la miras. | — |
+| 12 | I: ввод | ¿Cómo se dice «скрипеть»? → crujir | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (crujir — скрипеть…) | — |
+| 14 | I: ввод | Снег скрипит под сапогами. La nieve ___ bajo las botas. → cruje | — |
+| 15 | I: ввод | Кто тут бродит в такой час? ¿Quién ___ por aquí a estas hor… → ronda | — |
+| 16 | C: выбор | Por la puerta ___ una nariz roja. — Из-за двери показался к… → asomó | — |
+| 17 | C: выбор | No ___ al balcón, que está roto. — Не высовывайся с балкона… → te asomes | — |
+| 18 | W | новое слово: de golpe — вдруг, резко | — |
+| 19 | W | новое слово: descorrer las cortinas — раздвигать занавески (задёргивать — cor… | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (de golpe — вдруг, резко…) | — |
+| 21 | I: ввод | ¿Cómo se dice «показаться, высунуть»? → asomar | — |
+| 22 | I: ввод | ¿Cómo se dice «выглядывать, высовываться»? → asomarse a | — |
+| 23 | W | новое слово: el reflejo — отражение, отблеск | — |
+| 24 | W | новое слово: en esto — и тут, в этот момент | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (el reflejo — отражение, отблеск…) | — |
+| 26 | B: сборка | descorrer las cortinas | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (de golpe — вдруг, резко…) | — |
+| 28 | C: выбор | El coche frenó ___. — Машина резко затормозила. → de golpe | — |
+| 29 | C: выбор | Íbamos a cenar y, ___, llamaron a la puerta. — Мы собиралис… → en esto | — |
+| 30 | I~: диктант | на слух «el reflejo» → el reflejo | — |
+| 31 | I: ввод | Alguien anda despacio y el suelo hace ruido: el suelo ___. → cruje | — |
+| 32 | I: ввод | Quiero más luz. Voy a ___ las cortinas. → descorrer | — |
+| 33 | I: ввод | No era un fantasma: era mi ___ en el espejo. → reflejo | — |
+| 34 | I: ввод | Estaba todo tranquilo y, en ___, sonó el teléfono. → esto | — |
+| 35 | C~: выбор на слух | на слух «No te asomes al balcón, que está roto.» → Не высовывайся с балкона, он сломан. | — |
+| 36 | C~: выбор на слух | на слух «Por la puerta asomó una nariz roja.» → Из-за двери показался красный нос. | — |
+| 37 | I~: диктант | на слух «El coche frenó de golpe.» → de golpe | — |
+| 38 | I~: диктант | на слух «En el lago se ve el reflejo de la monta…» → reflejo | — |
+| 39 | B: сборка | La nieve cruje bajo las botas. | — |
+| 40 | B: сборка | Descorrió las cortinas y vio el valle. | — |
+| 41 | O: письмо по признакам | Cuenta en dos o tres frases qué ruidos se oyen en tu casa p…; образец: Mi nevera habla sola a las tres de la m… | — |
+| 42 | F: мастер фраз | La luna no se apaga cuando la miras. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ruidos_69×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M B M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@ruidos_69×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I×2 W×2 M B M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `primera_noche/repaso_uno` — «Вспоминаем · интерес · сборная»
 
@@ -278,8 +283,8 @@
 ## Урок `primera_noche/vocab_trastero` — «Hay de todo menos sitio»
 
 - **Цель:** разобрать кладовку и решить, что выбросить.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el trastero, el trasto, el ama de llaves, habitar, desocupado/a, el hueco, desarreglar.
-- **Интерактив:** выбор 10, ввод 10, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 18 минут. **Новая лексика:** el trastero, el trasto, el ama de llaves, habitar, desocupado/a, el hueco, desarreglar.
+- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -294,34 +299,36 @@
 | 9 | W | новое слово: habitar — обитать, жить (где-либо) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el ama de llaves — экономка…) | — |
 | 11 | I~: диктант | на слух «el trastero» → el trastero | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el trastero — кладовка, чулан…) | — |
-| 13 | I: ввод | Отнеси эти коробки в кладовку, тут они не помещаются. Baja … → trastero | — |
-| 14 | I: ввод | Этот компьютер — рухлядь: включается десять минут. Este ord… → trasto | — |
-| 15 | C: выбор | La vieja ___ conocía todos los secretos. — Старая экономка … → ama de llaves | — |
-| 16 | C: выбор | En esta casa ___ tres familias. — В этом доме жили три семь… → habitaron | — |
-| 17 | W | новое слово: desocupado/a — свободный, незанятый | — |
-| 18 | W | новое слово: el hueco — дыра, пустое место, просвет | — |
-| 19 | W | новое слово: desarreglar — устраивать беспорядок | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (desocupado/a — свободный, незанятый…) | — |
-| 21 | I: ввод | ¿Cómo se dice «обитать, жить (где-либо)»? → habitar | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (desocupado/a — свободный, незанятый…) | — |
-| 23 | C: выбор | El piso lleva dos años ___. — Квартира пустует два года. → desocupado | — |
-| 24 | C: выбор | El viento me ___ el pelo. — Ветер растрепал мне волосы. → ha desarreglado | — |
-| 25 | C: выбор |  → desocupado/a | — |
-| 26 | I: ввод | No tiramos nada: lo guardamos todo en el ___. → trastero | — |
-| 27 | I: ввод | Perdone, ¿esta silla está ocupada o ___? → desocupada | — |
-| 28 | I: ввод | Se cayó el espejo y en la pared quedó un ___. → hueco | — |
-| 29 | I: ввод | Acabo de ordenar el salón. ¡No lo ___, niños! → desarregléis | — |
-| 30 | C~: выбор на слух | на слух «Tengo un hueco a las cinco: ¿nos vemos?» → У меня есть окошко в пять: увидимся? | — |
-| 31 | C~: выбор на слух | на слух «Este ordenador es un trasto: tarda diez…» → Этот компьютер — рухлядь: включается де… | — |
-| 32 | I~: диктант | на слух «En esta casa habitaron tres familias.» → habitaron | — |
-| 33 | I~: диктант | на слух «El piso lleva dos años desocupado.» → desocupado | — |
-| 34 | B: сборка | La vieja ama de llaves conocía todos los secretos. | — |
-| 35 | B: сборка | La bici está en el trastero. | — |
-| 36 | O: письмо по признакам | Tienes que tirar una cosa vieja, pero no puedes. Escribe do…; образец: En el trastero guardo una radio vieja q… | — |
-| 37 | F: мастер фраз | Los ratones tienen muy buen gusto. | — |
+| 12 | I: ввод | ¿Cómo se dice «старая ненужная вещь, хлам»? (con el o la) → el trasto | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el trastero — кладовка, чулан…) | — |
+| 14 | I: ввод | Отнеси эти коробки в кладовку, тут они не помещаются. Baja … → trastero | — |
+| 15 | I: ввод | Этот компьютер — рухлядь: включается десять минут. Este ord… → trasto | — |
+| 16 | C: выбор | La vieja ___ conocía todos los secretos. — Старая экономка … → ama de llaves | — |
+| 17 | C: выбор | En esta casa ___ tres familias. — В этом доме жили три семь… → habitaron | — |
+| 18 | W | новое слово: desocupado/a — свободный, незанятый | — |
+| 19 | W | новое слово: el hueco — дыра, пустое место, просвет | — |
+| 20 | W | новое слово: desarreglar — устраивать беспорядок | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (desocupado/a — свободный, незанятый…) | — |
+| 22 | I: ввод | ¿Cómo se dice «обитать, жить (где-либо)»? → habitar | — |
+| 23 | I: ввод | ¿Cómo se dice «экономка»? (con el o la) → el ama de llaves | — |
+| 24 | M: пары | Relaciona las parejas: 3 пар (desocupado/a — свободный, незанятый…) | — |
+| 25 | C: выбор | El piso lleva dos años ___. — Квартира пустует два года. → desocupado | — |
+| 26 | C: выбор | El viento me ___ el pelo. — Ветер растрепал мне волосы. → ha desarreglado | — |
+| 27 | C: выбор |  → desocupado/a | — |
+| 28 | I: ввод | No tiramos nada: lo guardamos todo en el ___. → trastero | — |
+| 29 | I: ввод | Perdone, ¿esta silla está ocupada o ___? → desocupada | — |
+| 30 | I: ввод | Se cayó el espejo y en la pared quedó un ___. → hueco | — |
+| 31 | I: ввод | Acabo de ordenar el salón. ¡No lo ___, niños! → desarregléis | — |
+| 32 | C~: выбор на слух | на слух «Tengo un hueco a las cinco: ¿nos vemos?» → У меня есть окошко в пять: увидимся? | — |
+| 33 | C~: выбор на слух | на слух «Este ordenador es un trasto: tarda diez…» → Этот компьютер — рухлядь: включается де… | — |
+| 34 | I~: диктант | на слух «En esta casa habitaron tres familias.» → habitaron | — |
+| 35 | I~: диктант | на слух «El piso lleva dos años desocupado.» → desocupado | — |
+| 36 | B: сборка | La vieja ama de llaves conocía todos los secretos. | — |
+| 37 | B: сборка | La bici está en el trastero. | — |
+| 38 | O: письмо по признакам | Tienes que tirar una cosa vieja, pero no puedes. Escribe do…; образец: En el trastero guardo una radio vieja q… | — |
+| 39 | F: мастер фраз | Los ratones tienen muy buen gusto. | — |
 
-Сигнатура: `T(text+table+dialogue) C@trastero_69×3 W×2 M W×2 M I~ M I×2 C×2 W×3 M I M C×2 V I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@trastero_69×3 W×2 M W×2 M I~ I M I×2 C×2 W×3 M I×2 M C×2 V I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `primera_noche/senti_llegar` — «Sentí llegar a alguien»
 
@@ -358,8 +365,8 @@
 ## Урок `primera_noche/vocab_miedo` — «Mensajes sin enviar»
 
 - **Цель:** рассказать, что вы чувствуете, когда страшно.
-- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** el escalofrío, ponérsele a uno los pelos de punta, la inquietud, tropezar con, inexplicable, el indicio, sombrío/a.
-- **Интерактив:** выбор 11, ввод 10, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 40 шагов, около 19 минут. **Новая лексика:** el escalofrío, ponérsele a uno los pelos de punta, la inquietud, tropezar con, inexplicable, el indicio, sombrío/a.
+- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -384,25 +391,27 @@
 | 19 | W | новое слово: sombrío/a — мрачный, тёмный | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (inexplicable — необъяснимый…) | — |
 | 21 | I~: диктант | на слух «tropezar con» → tropezar con | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (inexplicable — необъяснимый…) | — |
-| 23 | C: выбор | Es ___: la llave ha vuelto sola. — Необъяснимо: ключ вернул… → inexplicable | — |
-| 24 | C: выбор | Hoy tienes una cara muy ___. — У тебя сегодня очень мрачное… → sombría | — |
-| 25 | C: выбор |  → sombrío/a | — |
-| 26 | I: ввод | Alguien me tocó la espalda y me dio un ___. → escalofrío | — |
-| 27 | I: ввод | No había luz y ___ con la mesa. (yo, ayer) → tropecé | — |
-| 28 | I: ввод | La policía buscó, pero no encontró ningún ___. → indicio | — |
-| 29 | I: ввод | Se me pusieron los pelos de ___. → punta | — |
-| 30 | C~: выбор на слух | на слух «Hay mucha inquietud en el pueblo: nadie…» → В деревне большое беспокойство: никто н… | — |
-| 31 | C~: выбор на слух | на слух «Ayer tropecé con un viejo amigo en el m…» → Вчера на рынке я столкнулся со старым д… | — |
-| 32 | I~: диктант | на слух «Un papel de chocolate es un buen indici…» → indicio | — |
-| 33 | I~: диктант | на слух «Hoy tienes una cara muy sombría.» → sombría | — |
-| 34 | B: сборка | Se me pusieron los pelos de punta. | — |
-| 35 | B: сборка | Es inexplicable: la llave ha vuelto sola. | — |
-| 36 | O: письмо по признакам | Cuenta en dos o tres frases qué te daba miedo cuando eras p…; образец: De pequeña me daba miedo el armario de … | — |
-| 37 | C~: выбор на слух | на слух «sombrío, sombría» → мрачный, тёмный | — |
-| 38 | F: мастер фраз | Será el frío. | — |
+| 22 | I: ввод | ¿Cómo se dice «беспокойство, тревога»? (con el o la) → la inquietud | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (inexplicable — необъяснимый…) | — |
+| 24 | C: выбор | Es ___: la llave ha vuelto sola. — Необъяснимо: ключ вернул… → inexplicable | — |
+| 25 | C: выбор | Hoy tienes una cara muy ___. — У тебя сегодня очень мрачное… → sombría | — |
+| 26 | C: выбор |  → sombrío/a | — |
+| 27 | I: ввод | ¿Cómo se dice «признак, улика»? (con el o la) → el indicio | — |
+| 28 | I: ввод | Alguien me tocó la espalda y me dio un ___. → escalofrío | — |
+| 29 | I: ввод | No había luz y ___ con la mesa. (yo, ayer) → tropecé | — |
+| 30 | I: ввод | La policía buscó, pero no encontró ningún ___. → indicio | — |
+| 31 | I: ввод | Se me pusieron los pelos de ___. → punta | — |
+| 32 | C~: выбор на слух | на слух «Hay mucha inquietud en el pueblo: nadie…» → В деревне большое беспокойство: никто н… | — |
+| 33 | C~: выбор на слух | на слух «Ayer tropecé con un viejo amigo en el m…» → Вчера на рынке я столкнулся со старым д… | — |
+| 34 | I~: диктант | на слух «Un papel de chocolate es un buen indici…» → indicio | — |
+| 35 | I~: диктант | на слух «Hoy tienes una cara muy sombría.» → sombría | — |
+| 36 | B: сборка | Se me pusieron los pelos de punta. | — |
+| 37 | B: сборка | Es inexplicable: la llave ha vuelto sola. | — |
+| 38 | O: письмо по признакам | Cuenta en dos o tres frases qué te daba miedo cuando eras p…; образец: De pequeña me daba miedo el armario de … | — |
+| 39 | C~: выбор на слух | на слух «sombrío, sombría» → мрачный, тёмный | — |
+| 40 | F: мастер фраз | Será el frío. | — |
 
-Сигнатура: `T(text+reading) C@mensajes_69×3 W×2 M W×2 M I M I×2 C×2 W×3 M I~ M C×2 V I×4 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+reading) C@mensajes_69×3 W×2 M W×2 M I M I×2 C×2 W×3 M I~ I M C×2 V I×5 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `primera_noche/repaso_dos` — «Вспоминаем · маска · абсурд»
 
@@ -430,8 +439,8 @@
 ## Урок `primera_noche/subir_o_no` — «¿Subimos o esperamos?»
 
 - **Цель:** выслушать обе стороны и убедить осторожного.
-- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** el camisón, pellizcar, hacerse el muerto / la muerta, el cadáver, la momia.
-- **Интерактив:** выбор 9, ввод 3, сборка 1, пары 3, группы 1, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 31 шаг, около 15 минут. **Новая лексика:** el camisón, pellizcar, hacerse el muerto / la muerta, el cadáver, la momia.
+- **Интерактив:** выбор 9, ввод 5, сборка 1, пары 3, группы 1, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -448,24 +457,26 @@
 | 11 | W | новое слово: la momia — мумия | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (el cadáver — труп, тело…) | — |
 | 13 | C: выбор |  → hacerse el muerto / la muerta | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (el camisón — ночная рубашка…) | — |
-| 15 | I: ввод | Она открыла дверь в ночной рубашке и накинутом пальто. Abri… → camisón | — |
-| 16 | I: ввод | В стольких одеялах ты похож на мумию. Con tantas mantas par… → momia | — |
-| 17 | I: ввод | ¿Cómo se dice «мумия»? (con el o la) → la momia | — |
-| 18 | C: выбор | Cuando le toca fregar, ___. — Когда его очередь мыть посуду… → se hace el muerto | — |
-| 19 | C: выбор | En la primera página de la novela ya hay un ___. — На перво… → cadáver | — |
-| 20 | C~: выбор на слух | на слух «Abrió la puerta en camisón y con un abr…» → Она открыла дверь в ночной рубашке и на… | — |
-| 21 | C~: выбор на слух | на слух «Pellízcame, que no me lo creo.» → Ущипни меня, я не верю своим глазам. | — |
-| 22 | S: группы | ¿A favor de qué?: subir ahora / esperar | — |
-| 23 | T: table + more | Para convencer a alguien con miedo | — |
-| 24 | H: ход разговора (письмо) | Pilar: Yo de aquí no me muevo. ¿Y si es un ladrón? → ответить от себя; образец: Entiendo que tenga miedo, pero un ladró… | — |
-| 25 | H: ход разговора (письмо) | Pilar: A mí se me han caído las gafas. Sin gafas no subo. → ответить от себя; образец: No se preocupe: yo busco sus gafas y vo… | — |
-| 26 | H: ход разговора (сборка) | Pilar: ¿Ha oído eso? ¡Ha tosido! → собрать: Lo he oído toser detrás de la puerta. | — |
-| 27 | H: ход разговора (письмо) | Pilar: Bueno. Subo, pero solo si usted me promete una co… → ответить от себя; образец: Dígame qué quiere. Le prometo que, si p… | — |
-| 28 | HL: лента разговора | весь разговор «Pilar en la escalera»; Pilar: Que no se enfade usted con él. Con el gato, quier… | — |
-| 29 | F: мастер фраз | Un gato no pide perdón. | — |
+| 14 | I: ввод | ¿Cómo se dice «ночная рубашка»? (con el o la) → el camisón | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (el camisón — ночная рубашка…) | — |
+| 16 | I: ввод | Она открыла дверь в ночной рубашке и накинутом пальто. Abri… → camisón | — |
+| 17 | I: ввод | В стольких одеялах ты похож на мумию. Con tantas mantas par… → momia | — |
+| 18 | I: ввод | ¿Cómo se dice «мумия»? (con el o la) → la momia | — |
+| 19 | I: ввод | ¿Cómo se dice «щипать»? → pellizcar | — |
+| 20 | C: выбор | Cuando le toca fregar, ___. — Когда его очередь мыть посуду… → se hace el muerto | — |
+| 21 | C: выбор | En la primera página de la novela ya hay un ___. — На перво… → cadáver | — |
+| 22 | C~: выбор на слух | на слух «Abrió la puerta en camisón y con un abr…» → Она открыла дверь в ночной рубашке и на… | — |
+| 23 | C~: выбор на слух | на слух «Pellízcame, que no me lo creo.» → Ущипни меня, я не верю своим глазам. | — |
+| 24 | S: группы | ¿A favor de qué?: subir ahora / esperar | — |
+| 25 | T: table + more | Para convencer a alguien con miedo | — |
+| 26 | H: ход разговора (письмо) | Pilar: Yo de aquí no me muevo. ¿Y si es un ladrón? → ответить от себя; образец: Entiendo que tenga miedo, pero un ladró… | — |
+| 27 | H: ход разговора (письмо) | Pilar: A mí se me han caído las gafas. Sin gafas no subo. → ответить от себя; образец: No se preocupe: yo busco sus gafas y vo… | — |
+| 28 | H: ход разговора (сборка) | Pilar: ¿Ha oído eso? ¡Ha tosido! → собрать: Lo he oído toser detrás de la puerta. | — |
+| 29 | H: ход разговора (письмо) | Pilar: Bueno. Subo, pero solo si usted me promete una co… → ответить от себя; образец: Dígame qué quiere. Le prometo que, si p… | — |
+| 30 | HL: лента разговора | весь разговор «Pilar en la escalera»; Pilar: Que no se enfade usted con él. Con el gato, quier… | — |
+| 31 | F: мастер фраз | Un gato no pide perdón. | — |
 
-Сигнатура: `T(text+table+dialogue) C@subir_69×4 W×3 M W×2 M V M I×3 C×2 C~×2 S T(table+more) HO×2 HB HO HL F`
+Сигнатура: `T(text+table+dialogue) C@subir_69×4 W×3 M W×2 M V I M I×4 C×2 C~×2 S T(table+more) HO×2 HB HO HL F`
 
 ## Урок `primera_noche/habitacion_13` — «La habitación 13»
 

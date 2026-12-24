@@ -9,8 +9,8 @@
 ## Урок `ojala/invitacion` — «¿Correr? ¡Ni hablar!»
 
 - **Цель:** понять, кого и как уговорили бежать.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** tener un compromiso, ni hablar, ¡qué va!, la ocasión.
-- **Интерактив:** выбор 6, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** tener un compromiso, ni hablar, ¡qué va!, la ocasión.
+- **Интерактив:** выбор 6, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,25 +25,27 @@
 | 9 | W | новое слово: la ocasión — случай, повод | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (¡qué va! — да ну, вовсе нет…) | — |
 | 11 | I~: диктант | на слух «ni hablar» → ni hablar | — |
-| 12 | M: пары | Соедините пары: 4 пар (tener un compromiso — быть занятым, иметь дого……) | — |
-| 13 | T: text | Лусия говорит: La jefa me pidió que buscara un equipo. Просьба уже в прошлом — и после qu… | — |
-| 14 | C: выбор | Me pidió que buscara un equipo. → Раньше, в прошлом. | — |
-| 15 | I: ввод | да ну, вовсе нет → ¡qué va! | — |
-| 16 | I: ввод | О деньгах и речи быть не может. De dinero, ___. → ni hablar | — |
-| 17 | I: ввод | Дорого? Вовсе нет! Это бесплатно. ¿Caro? ___ Es gratis. → ¡Qué va! | — |
-| 18 | I: ввод | Мы упустили случай. Perdimos la ___. → ocasión | — |
-| 19 | B: сборка | Lo siento, tengo un compromiso. | — |
-| 20 | C~: выбор на слух | на слух «Esa tarde tenía un compromiso.» → В тот вечер у меня была назначена встре… | — |
-| 21 | C~: выбор на слух | на слух «Perdimos la ocasión.» → Мы упустили случай. | — |
-| 22 | B: сборка | Es una buena ocasión para hablar. | — |
+| 12 | I: ввод | быть занятым, иметь договорённость → tener un compromiso | — |
+| 13 | M: пары | Соедините пары: 4 пар (tener un compromiso — быть занятым, иметь дого……) | — |
+| 14 | T: text | Лусия говорит: La jefa me pidió que buscara un equipo. Просьба уже в прошлом — и после qu… | — |
+| 15 | C: выбор | Me pidió que buscara un equipo. → Раньше, в прошлом. | — |
+| 16 | I: ввод | да ну, вовсе нет → ¡qué va! | — |
+| 17 | I: ввод | случай, повод → la ocasión | — |
+| 18 | I: ввод | О деньгах и речи быть не может. De dinero, ___. → ni hablar | — |
+| 19 | I: ввод | Дорого? Вовсе нет! Это бесплатно. ¿Caro? ___ Es gratis. → ¡Qué va! | — |
+| 20 | I: ввод | Мы упустили случай. Perdimos la ___. → ocasión | — |
+| 21 | B: сборка | Lo siento, tengo un compromiso. | — |
+| 22 | C~: выбор на слух | на слух «Esa tarde tenía un compromiso.» → В тот вечер у меня была назначена встре… | — |
+| 23 | C~: выбор на слух | на слух «Perdimos la ocasión.» → Мы упустили случай. | — |
+| 24 | B: сборка | Es una buena ocasión para hablar. | — |
 
-Сигнатура: `T(text+dialogue) C@portal_66×3 W×2 M W×2 M I~ M T(text) C I×4 B C~×2 B`
+Сигнатура: `T(text+dialogue) C@portal_66×3 W×2 M W×2 M I~ I M T(text) C I×5 B C~×2 B`
 
 ## Урок `ojala/pidio_que` — «Me pidió que fuera»
 
 - **Цель:** пересказать просьбу из прошлого.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** entretener, alcanzar.
-- **Интерактив:** выбор 5, ввод 9, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** entretener, alcanzar.
+- **Интерактив:** выбор 5, ввод 10, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -62,20 +64,21 @@
 | 13 | I: ввод | Больше тебя не задерживаю. No te ___ más. → entretengo | — |
 | 14 | I: ввод | Я не дотягиваюсь до верхней тарелки. No ___ el plato de arr… → alcanzo | — |
 | 15 | I: ввод | развлекать; задерживать → entretener | — |
-| 16 | C~: выбор на слух | на слух «Me dijo que no la esperara.» → Она сказала, чтобы я её не ждал. | — |
-| 17 | C~: выбор на слух | на слух «Nos pide que corramos.» → Он просит нас бежать. | — |
-| 18 | B: сборка | Me pidieron que hiciera la cena. | — |
-| 19 | I: ввод | Он попросил меня прийти. → Me pidió que fuera | — |
-| 20 | I: ввод | Она хотела, чтобы я позвонил. → Quería que llamara | — |
-| 21 | O: письмо по признакам | Вспомните три просьбы, которые вам досталось услышать в дет…; образец: Mi abuela me pedía que comiera más. Mi … | — |
+| 16 | I: ввод | догонять, достигать; дотягиваться → alcanzar | — |
+| 17 | C~: выбор на слух | на слух «Me dijo que no la esperara.» → Она сказала, чтобы я её не ждал. | — |
+| 18 | C~: выбор на слух | на слух «Nos pide que corramos.» → Он просит нас бежать. | — |
+| 19 | B: сборка | Me pidieron que hiciera la cena. | — |
+| 20 | I: ввод | Он попросил меня прийти. → Me pidió que fuera | — |
+| 21 | I: ввод | Она хотела, чтобы я позвонил. → Quería que llamara | — |
+| 22 | O: письмо по признакам | Вспомните три просьбы, которые вам досталось услышать в дет…; образец: Mi abuela me pedía que comiera más. Mi … | — |
 
-Сигнатура: `T(compare+table+note) C×3 I×4 W×2 M×2 I×3 C~×2 B I×2 O`
+Сигнатура: `T(compare+table+note) C×3 I×4 W×2 M×2 I×4 C~×2 B I×2 O`
 
 ## Урок `ojala/vocab_carrera` — «Un equipo de cinco kilómetros»
 
 - **Цель:** рассказать о соревнованиях и болельщиках.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** ser aficionado/a a, la competición, el campeonato, la pista, tomar parte en, mundial, la medalla, la selección.
-- **Интерактив:** выбор 9, ввод 12, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** ser aficionado/a a, la competición, el campeonato, la pista, tomar parte en, mundial, la medalla, la selección.
+- **Интерактив:** выбор 9, ввод 14, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -92,34 +95,36 @@
 | 11 | W | новое слово: mundial — мировой | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (tomar parte en — принимать участие в…) | — |
 | 13 | I~: диктант | на слух «el campeonato» → el campeonato | — |
-| 14 | W | новое слово: la medalla — медаль | — |
-| 15 | W | новое слово: la selección — сборная; отбор | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la medalla — медаль…) | — |
-| 17 | I: ввод | Es un récord ___.Это мировой рекорд. → mundial | — |
-| 18 | C: выбор | ¿Vas a ___ parte? — Ты будешь участвовать? → tomar | — |
-| 19 | C: выбор | Una estrella ___. — Мировая звезда. → mundial | — |
-| 20 | C: выбор | Lleva la ___ de su abuela. — Она носит бабушкин медальон. → medalla | — |
-| 21 | I: ввод | медаль → la medalla | — |
-| 22 | C: выбор | Hoy juega la ___. — Сегодня играет сборная. → selección | — |
-| 23 | T: dialogue | Первая тренировка | — |
-| 24 | C: выбор | ¿Qué deporte hace Tom? → Ninguno, solo lo mira. | `entreno` |
-| 25 | C: выбор | ¿Cuánta gente jugó contra Irina? → Una persona. | `entreno` |
-| 26 | C: выбор | ¿Por qué casi entró don Antonio en la selección? → Abrió la puerta equivocada. | `entreno` |
-| 27 | I: ввод | Она большая любительница футбола. Es muy ___ al fútbol. → aficionada | — |
-| 28 | I: ввод | Мне не нравится соревноваться. No me gusta la ___. → competición | — |
-| 29 | I: ввод | Чемпионат Испании. El ___ de España. → campeonato | — |
-| 30 | I: ввод | Каток. Una ___ de hielo. → pista | — |
-| 31 | I: ввод | Она носит бабушкин медальон. Lleva la ___ de su abuela. → medalla | — |
-| 32 | I: ввод | Сегодня играет сборная. Hoy juega la ___. → selección | — |
-| 33 | B: сборка | Tomé parte en la carrera. | — |
-| 34 | B: сборка | Es un récord mundial. | — |
-| 35 | I: ввод | El que gana recibe una ___. → medalla | — |
-| 36 | I: ввод | El equipo de un país: la ___. → selección | — |
-| 37 | C~: выбор на слух | на слух «Una pista de hielo.» → Каток. | — |
-| 38 | C~: выбор на слух | на слух «No me gusta la competición.» → Мне не нравится соревноваться. | — |
-| 39 | B: сборка | La competición empieza a las cinco. | — |
+| 14 | I: ввод | площадка, трек, дорожка → la pista | — |
+| 15 | W | новое слово: la medalla — медаль | — |
+| 16 | W | новое слово: la selección — сборная; отбор | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la medalla — медаль…) | — |
+| 18 | I: ввод | Es un récord ___.Это мировой рекорд. → mundial | — |
+| 19 | C: выбор | ¿Vas a ___ parte? — Ты будешь участвовать? → tomar | — |
+| 20 | C: выбор | Una estrella ___. — Мировая звезда. → mundial | — |
+| 21 | C: выбор | Lleva la ___ de su abuela. — Она носит бабушкин медальон. → medalla | — |
+| 22 | I: ввод | медаль → la medalla | — |
+| 23 | I: ввод | сборная; отбор → la selección | — |
+| 24 | C: выбор | Hoy juega la ___. — Сегодня играет сборная. → selección | — |
+| 25 | T: dialogue | Первая тренировка | — |
+| 26 | C: выбор | ¿Qué deporte hace Tom? → Ninguno, solo lo mira. | `entreno` |
+| 27 | C: выбор | ¿Cuánta gente jugó contra Irina? → Una persona. | `entreno` |
+| 28 | C: выбор | ¿Por qué casi entró don Antonio en la selección? → Abrió la puerta equivocada. | `entreno` |
+| 29 | I: ввод | Она большая любительница футбола. Es muy ___ al fútbol. → aficionada | — |
+| 30 | I: ввод | Мне не нравится соревноваться. No me gusta la ___. → competición | — |
+| 31 | I: ввод | Чемпионат Испании. El ___ de España. → campeonato | — |
+| 32 | I: ввод | Каток. Una ___ de hielo. → pista | — |
+| 33 | I: ввод | Она носит бабушкин медальон. Lleva la ___ de su abuela. → medalla | — |
+| 34 | I: ввод | Сегодня играет сборная. Hoy juega la ___. → selección | — |
+| 35 | B: сборка | Tomé parte en la carrera. | — |
+| 36 | B: сборка | Es un récord mundial. | — |
+| 37 | I: ввод | El que gana recibe una ___. → medalla | — |
+| 38 | I: ввод | El equipo de un país: la ___. → selección | — |
+| 39 | C~: выбор на слух | на слух «Una pista de hielo.» → Каток. | — |
+| 40 | C~: выбор на слух | на слух «No me gusta la competición.» → Мне не нравится соревноваться. | — |
+| 41 | B: сборка | La competición empieza a las cinco. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@entreno×3 I×6 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ I W×2 M I C×3 I×2 C T(dialogue) C@entreno×3 I×6 B×2 I×2 C~×2 B`
 
 ## Урок `ojala/escucha_carrera` — «На слух · Команда подъезда»
 
@@ -147,8 +152,8 @@
 ## Урок `ojala/vocab_deporte` — «Al aire libre»
 
 - **Цель:** рассказать, каким спортом вы занимаетесь.
-- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** al aire libre, marcar un gol, el nadador / la nadadora, el buceo, los patines, la pesca, el concurso, probar suerte.
-- **Интерактив:** выбор 10, ввод 11, сборка 4, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 18 минут. **Новая лексика:** al aire libre, marcar un gol, el nadador / la nadadora, el buceo, los patines, la pesca, el concurso, probar suerte.
+- **Интерактив:** выбор 10, ввод 13, сборка 4, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -165,35 +170,37 @@
 | 11 | W | новое слово: la pesca — рыбалка | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (los patines — коньки; ролики…) | — |
 | 13 | C: выбор |  → el nadador / la nadadora | — |
-| 14 | W | новое слово: el concurso — конкурс | — |
-| 15 | W | новое слово: probar suerte — попытать счастья | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el concurso — конкурс…) | — |
-| 17 | I~: диктант | на слух «la pesca» → la pesca | — |
-| 18 | C: выбор | ¿Dónde están mis ___? — Где мои коньки? → patines | — |
-| 19 | C: выбор | Fuimos de ___. — Мы ездили на рыбалку. → pesca | — |
-| 20 | C: выбор | Es un ___ de la tele. — Это телевикторина. → concurso | — |
-| 21 | I: ввод | конкурс → el concurso | — |
-| 22 | C: выбор | ___ suerte en Madrid. — Он попытал счастья в Мадриде. → Probó | — |
-| 23 | T: dialogue | Анкета | — |
-| 24 | C: выбор | ¿Dónde hace «buceo» Tom? → En el baño. | `anketa_sport` |
-| 25 | C: выбор | ¿Por qué no está orgulloso Pablo de su gol? → Lo marcó contra su equipo. | `anketa_sport` |
-| 26 | C: выбор | ¿Por qué le gusta la pesca a don Antonio? → Hay silencio. | `anketa_sport` |
-| 27 | I: ввод | Концерт под открытым небом. Un concierto al ___ libre. → aire | — |
-| 28 | I: ввод | Я ни разу не забил гол. Nunca he ___ un gol. → marcado | — |
-| 29 | I: ввод | Пловцы входят в воду. Los ___ entran al agua. → nadadores | — |
-| 30 | I: ввод | Подводное плавание меня пугает. El ___ me da miedo. → buceo | — |
-| 31 | I: ввод | Где мои коньки? ¿Dónde están mis ___? → patines | — |
-| 32 | I: ввод | Мы ездили на рыбалку. Fuimos de ___. → pesca | — |
-| 33 | I: ввод | Он попытал счастья в Мадриде. ___ suerte en Madrid. → Probó | — |
-| 34 | B: сборка | Ganó un concurso de tartas. | — |
-| 35 | B: сборка | Cenamos al aire libre. | — |
-| 36 | I: ввод | Nada muy bien: es un gran ___. → nadador | — |
-| 37 | I: ввод | Para el hielo necesitas unos ___. → patines | — |
-| 38 | C~: выбор на слух | на слух «Fuimos de pesca.» → Мы ездили на рыбалку. | — |
-| 39 | C~: выбор на слух | на слух «El buceo me da miedo.» → Подводное плавание меня пугает. | — |
-| 40 | B: сборка | Voy a probar suerte. | — |
+| 14 | I: ввод | подводное плавание, дайвинг → el buceo | — |
+| 15 | W | новое слово: el concurso — конкурс | — |
+| 16 | W | новое слово: probar suerte — попытать счастья | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el concurso — конкурс…) | — |
+| 18 | I~: диктант | на слух «la pesca» → la pesca | — |
+| 19 | I: ввод | коньки; ролики → los patines | — |
+| 20 | C: выбор | ¿Dónde están mis ___? — Где мои коньки? → patines | — |
+| 21 | C: выбор | Fuimos de ___. — Мы ездили на рыбалку. → pesca | — |
+| 22 | C: выбор | Es un ___ de la tele. — Это телевикторина. → concurso | — |
+| 23 | I: ввод | конкурс → el concurso | — |
+| 24 | C: выбор | ___ suerte en Madrid. — Он попытал счастья в Мадриде. → Probó | — |
+| 25 | T: dialogue | Анкета | — |
+| 26 | C: выбор | ¿Dónde hace «buceo» Tom? → En el baño. | `anketa_sport` |
+| 27 | C: выбор | ¿Por qué no está orgulloso Pablo de su gol? → Lo marcó contra su equipo. | `anketa_sport` |
+| 28 | C: выбор | ¿Por qué le gusta la pesca a don Antonio? → Hay silencio. | `anketa_sport` |
+| 29 | I: ввод | Концерт под открытым небом. Un concierto al ___ libre. → aire | — |
+| 30 | I: ввод | Я ни разу не забил гол. Nunca he ___ un gol. → marcado | — |
+| 31 | I: ввод | Пловцы входят в воду. Los ___ entran al agua. → nadadores | — |
+| 32 | I: ввод | Подводное плавание меня пугает. El ___ me da miedo. → buceo | — |
+| 33 | I: ввод | Где мои коньки? ¿Dónde están mis ___? → patines | — |
+| 34 | I: ввод | Мы ездили на рыбалку. Fuimos de ___. → pesca | — |
+| 35 | I: ввод | Он попытал счастья в Мадриде. ___ suerte en Madrid. → Probó | — |
+| 36 | B: сборка | Ganó un concurso de tartas. | — |
+| 37 | B: сборка | Cenamos al aire libre. | — |
+| 38 | I: ввод | Nada muy bien: es un gran ___. → nadador | — |
+| 39 | I: ввод | Para el hielo necesitas unos ___. → patines | — |
+| 40 | C~: выбор на слух | на слух «Fuimos de pesca.» → Мы ездили на рыбалку. | — |
+| 41 | C~: выбор на слух | на слух «El buceo me da miedo.» → Подводное плавание меня пугает. | — |
+| 42 | B: сборка | Voy a probar suerte. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B M W×2 M V W×2 M I~ C×3 I C T(dialogue) C@anketa_sport×3 I×7 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M B M W×2 M V I W×2 M I~ I C×3 I C T(dialogue) C@anketa_sport×3 I×7 B×2 I×2 C~×2 B`
 
 ## Урок `ojala/repaso_1` — «Вспоминаем · место · эпизод»
 
@@ -219,8 +226,8 @@
 ## Урок `ojala/ojala_pudiera` — «Ojalá pudiera»
 
 - **Цель:** сказать «вот бы» — с надеждой и без.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** da lo mismo, guay.
-- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 22 шага, около 10 минут. **Новая лексика:** da lo mismo, guay.
+- **Интерактив:** выбор 6, ввод 9, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -239,20 +246,21 @@
 | 13 | I: ввод | Чай или кофе? — Всё равно. ¿Té o café? — ___ lo mismo. → Da | — |
 | 14 | I: ввод | Это классное место. Es un sitio muy ___. → guay | — |
 | 15 | I~: диктант | на слух «guay» → guay | — |
-| 16 | C~: выбор на слух | на слух «Ojalá estuvieras aquí.» → Вот бы ты был здесь. | — |
-| 17 | C~: выбор на слух | на слух «Ojalá ganemos.» → Хоть бы мы выиграли. | — |
-| 18 | B: сборка | Ojalá tuviera más tiempo libre. | — |
-| 19 | I: ввод | Вот бы сегодня была пятница! → ¡Ojalá fuera viernes! | — |
-| 20 | I: ввод | Рад бы, да не могу. → Ojalá pudiera | — |
-| 21 | O: письмо по признакам | Загадайте три желания: два несбыточных и одно вполне возмож…; образец: Ojalá los gatos pudieran hablar. Ojalá … | — |
+| 16 | I: ввод | всё равно, без разницы → da lo mismo | — |
+| 17 | C~: выбор на слух | на слух «Ojalá estuvieras aquí.» → Вот бы ты был здесь. | — |
+| 18 | C~: выбор на слух | на слух «Ojalá ganemos.» → Хоть бы мы выиграли. | — |
+| 19 | B: сборка | Ojalá tuviera más tiempo libre. | — |
+| 20 | I: ввод | Вот бы сегодня была пятница! → ¡Ojalá fuera viernes! | — |
+| 21 | I: ввод | Рад бы, да не могу. → Ojalá pudiera | — |
+| 22 | O: письмо по признакам | Загадайте три желания: два несбыточных и одно вполне возмож…; образец: Ojalá los gatos pudieran hablar. Ojalá … | — |
 
-Сигнатура: `T(compare+table+note) C×4 I×3 W×2 M×2 I×2 I~ C~×2 B I×2 O`
+Сигнатура: `T(compare+table+note) C×4 I×3 W×2 M×2 I×2 I~ I C~×2 B I×2 O`
 
 ## Урок `ojala/vocab_fiesta` — «El patio adornado»
 
 - **Цель:** подготовить праздник и поздравить соседей.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** celebrarse, adornado/a, la felicitación, la máscara, la feria, el santo / la santa, en compañía de, toda clase de.
-- **Интерактив:** выбор 9, ввод 12, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** celebrarse, adornado/a, la felicitación, la máscara, la feria, el santo / la santa, en compañía de, toda clase de.
+- **Интерактив:** выбор 9, ввод 14, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -269,40 +277,42 @@
 | 11 | W | новое слово: el santo / la santa — святой / святая; именины | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (la feria — ярмарка…) | — |
 | 13 | I: ввод | Se quitó ___.Он снял маску. → la máscara | — |
-| 14 | W | новое слово: en compañía de — в компании, вместе с | — |
-| 15 | W | новое слово: toda clase de — всевозможные, всякого рода | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (en compañía de — в компании, вместе с…) | — |
-| 17 | I~: диктант | на слух «la feria» → la feria | — |
-| 18 | C: выбор | La ___ del libro. — Книжная ярмарка. → feria | — |
-| 19 | C: выбор | Tienes la paciencia de un ___. — У тебя ангельское терпение. → santo | — |
-| 20 | C: выбор | Todo es mejor en ___. — В компании всё лучше. → compañía | — |
-| 21 | I: ввод | Había ___ dulces.Там были всевозможные сладости. → toda clase de | — |
-| 22 | C: выбор | Vende toda ___ de cosas. — Он продаёт всякую всячину. → clase | — |
-| 23 | T: dialogue | Гирлянда и пианино | — |
-| 24 | C: выбор | ¿Qué hay de especial en el piano? → Da tomates. | `patio_66` |
-| 25 | C: выбор | ¿Qué le falta a la felicitación? → La firma. | `patio_66` |
-| 26 | C: выбор | ¿Quién la escribió? → Don Antonio. | `patio_66` |
-| 27 | I: ввод | Это отмечают в январе. ___ en enero. → Se celebra | — |
-| 28 | I: ввод | Улица украшена. La calle está ___. → adornada | — |
-| 29 | I: ввод | Рождественская открытка. Una ___ de Navidad. → felicitación | — |
-| 30 | I: ввод | На нём была маска кота. Llevaba una ___ de gato. → máscara | — |
-| 31 | I: ввод | Книжная ярмарка. La ___ del libro. → feria | — |
-| 32 | I: ввод | У тебя ангельское терпение. Tienes la paciencia de un ___. → santo | — |
-| 33 | B: сборка | Cenó en compañía de su gato. | — |
-| 34 | B: сборка | Había toda clase de dulces. | — |
-| 35 | I: ввод | Me la pongo en la cara: una ___. → máscara | — |
-| 36 | I: ввод | Con luces y flores: un patio ___. → adornado | — |
-| 37 | C~: выбор на слух | на слух «Hoy es mi santo.» → Сегодня мои именины. | — |
-| 38 | C~: выбор на слух | на слух «Todo es mejor en compañía.» → В компании всё лучше. | — |
-| 39 | B: сборка | La fiesta se celebra en el patio. | — |
+| 14 | I: ввод | поздравление, открытка → la felicitación | — |
+| 15 | W | новое слово: en compañía de — в компании, вместе с | — |
+| 16 | W | новое слово: toda clase de — всевозможные, всякого рода | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (en compañía de — в компании, вместе с…) | — |
+| 18 | I~: диктант | на слух «la feria» → la feria | — |
+| 19 | C: выбор | La ___ del libro. — Книжная ярмарка. → feria | — |
+| 20 | C: выбор | Tienes la paciencia de un ___. — У тебя ангельское терпение. → santo | — |
+| 21 | C: выбор | Todo es mejor en ___. — В компании всё лучше. → compañía | — |
+| 22 | I: ввод | Había ___ dulces.Там были всевозможные сладости. → toda clase de | — |
+| 23 | I: ввод | в компании, вместе с → en compañía de | — |
+| 24 | C: выбор | Vende toda ___ de cosas. — Он продаёт всякую всячину. → clase | — |
+| 25 | T: dialogue | Гирлянда и пианино | — |
+| 26 | C: выбор | ¿Qué hay de especial en el piano? → Da tomates. | `patio_66` |
+| 27 | C: выбор | ¿Qué le falta a la felicitación? → La firma. | `patio_66` |
+| 28 | C: выбор | ¿Quién la escribió? → Don Antonio. | `patio_66` |
+| 29 | I: ввод | Это отмечают в январе. ___ en enero. → Se celebra | — |
+| 30 | I: ввод | Улица украшена. La calle está ___. → adornada | — |
+| 31 | I: ввод | Рождественская открытка. Una ___ de Navidad. → felicitación | — |
+| 32 | I: ввод | На нём была маска кота. Llevaba una ___ de gato. → máscara | — |
+| 33 | I: ввод | Книжная ярмарка. La ___ del libro. → feria | — |
+| 34 | I: ввод | У тебя ангельское терпение. Tienes la paciencia de un ___. → santo | — |
+| 35 | B: сборка | Cenó en compañía de su gato. | — |
+| 36 | B: сборка | Había toda clase de dulces. | — |
+| 37 | I: ввод | Me la pongo en la cara: una ___. → máscara | — |
+| 38 | I: ввод | Con luces y flores: un patio ___. → adornado | — |
+| 39 | C~: выбор на слух | на слух «Hoy es mi santo.» → Сегодня мои именины. | — |
+| 40 | C~: выбор на слух | на слух «Todo es mejor en compañía.» → В компании всё лучше. | — |
+| 41 | B: сборка | La fiesta se celebra en el patio. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@patio_66×3 I×6 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I×2 W×2 M I~ C×3 I×2 C T(dialogue) C@patio_66×3 I×6 B×2 I×2 C~×2 B`
 
 ## Урок `ojala/mensajes` — «Once respuestas y media»
 
 - **Цель:** прочитать приглашение и ответы на него.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** aparte de, el interés.
-- **Интерактив:** выбор 7, ввод 5, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** aparte de, el interés.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -312,21 +322,22 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (aparte de — помимо, кроме…) | — |
 | 5 | M: пары | Соедините пары: 2 пар (aparte de — помимо, кроме…) | — |
 | 6 | I: ввод | интерес → el interés | — |
-| 7 | T: reading + table | Los del portal | — |
-| 8 | C: выбор | ¿Por qué no viene Li? → Tiene que trabajar. | `chat_66` |
-| 9 | C: выбор | ¿Qué hará Carlos? → Esperar al final con mantas. | `chat_66` |
-| 10 | C: выбор | ¿Qué le pidió Marina a Álex? → Que buscara trenes. | `chat_66` |
-| 11 | C: выбор | ¿Por qué corre bien Víctor? → Ya se escapó una vez. | `chat_66` |
-| 12 | C: выбор | ¿Qué opina la jefa del chat? → Le ha gustado. | `chat_66` |
-| 13 | I: ввод | Она не только поёт, но и танцует. ___ de cantar, baila. → Aparte | — |
-| 14 | I: ввод | Его ничто не интересует. No tiene ___ por nada. → interés | — |
-| 15 | I: ввод | «Busca un equipo». → La jefa me pidió que ___ un equipo. → buscara | — |
-| 16 | I: ввод | «Mira los trenes». → Marina le pidió que ___ los trenes. → mirara | — |
-| 17 | C~: выбор на слух | на слух «Aparte de ti, nadie lo sabe.» → Кроме тебя, никто не знает. | — |
-| 18 | C~: выбор на слух | на слух «No tiene interés por nada.» → Его ничто не интересует. | — |
-| 19 | B: сборка | Ojalá la paloma estuviera aquí. | — |
+| 7 | I: ввод | помимо, кроме → aparte de | — |
+| 8 | T: reading + table | Los del portal | — |
+| 9 | C: выбор | ¿Por qué no viene Li? → Tiene que trabajar. | `chat_66` |
+| 10 | C: выбор | ¿Qué hará Carlos? → Esperar al final con mantas. | `chat_66` |
+| 11 | C: выбор | ¿Qué le pidió Marina a Álex? → Que buscara trenes. | `chat_66` |
+| 12 | C: выбор | ¿Por qué corre bien Víctor? → Ya se escapó una vez. | `chat_66` |
+| 13 | C: выбор | ¿Qué opina la jefa del chat? → Le ha gustado. | `chat_66` |
+| 14 | I: ввод | Она не только поёт, но и танцует. ___ de cantar, baila. → Aparte | — |
+| 15 | I: ввод | Его ничто не интересует. No tiene ___ por nada. → interés | — |
+| 16 | I: ввод | «Busca un equipo». → La jefa me pidió que ___ un equipo. → buscara | — |
+| 17 | I: ввод | «Mira los trenes». → Marina le pidió que ___ los trenes. → mirara | — |
+| 18 | C~: выбор на слух | на слух «Aparte de ti, nadie lo sabe.» → Кроме тебя, никто не знает. | — |
+| 19 | C~: выбор на слух | на слух «No tiene interés por nada.» → Его ничто не интересует. | — |
+| 20 | B: сборка | Ojalá la paloma estuviera aquí. | — |
 
-Сигнатура: `T(text) W×2 M×2 I T(reading+table) C@chat_66×5 I×4 C~×2 B`
+Сигнатура: `T(text) W×2 M×2 I×2 T(reading+table) C@chat_66×5 I×4 C~×2 B`
 
 ## Урок `ojala/escucha_fiesta` — «На слух · Спорт и праздник»
 
@@ -403,8 +414,8 @@
 ## Урок `ojala/vocab_juegos` — «Mil piezas y falta una»
 
 - **Цель:** рассказать об играх и коллекциях.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** el crucigrama, el rompecabezas, el tablero, coleccionar, la corrida de toros.
-- **Интерактив:** выбор 5, ввод 9, сборка 3, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** el crucigrama, el rompecabezas, el tablero, coleccionar, la corrida de toros.
+- **Интерактив:** выбор 5, ввод 11, сборка 3, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -418,26 +429,28 @@
 | 8 | W | новое слово: la corrida de toros — коррида | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (el tablero — доска (игровая)…) | — |
 | 10 | I~: диктант | на слух «el rompecabezas» → el rompecabezas | — |
-| 11 | M: пары | Соедините пары: 3 пар (el tablero — доска (игровая)…) | — |
-| 12 | I: ввод | коррида → la corrida de toros | — |
-| 13 | T: dialogue | Последняя деталь | — |
-| 14 | C: выбор | ¿Por qué no estaba terminado el rompecabezas? → Faltaba una pieza. | `piezas` |
-| 15 | C: выбор | ¿Dónde estaba la pieza? → En un libro prestado. | `piezas` |
-| 16 | C: выбор | ¿Por qué «no ve bien» la señora? → Está emocionada. | `piezas` |
-| 17 | I: ввод | Очень трудный кроссворд. Un ___ muy difícil. → crucigrama | — |
-| 18 | I: ввод | Это головоломка. Esto es un ___. → rompecabezas | — |
-| 19 | I: ввод | Настольная игра. Un juego de ___. → tablero | — |
-| 20 | I: ввод | Ты что-нибудь собираешь? ¿___ algo? → Coleccionas | — |
-| 21 | I: ввод | Они против корриды. Están en contra de las ___ de toros. → corridas | — |
-| 22 | B: сборка | Hago el crucigrama del domingo. | — |
-| 23 | B: сборка | Colecciona llaves viejas. | — |
-| 24 | I: ввод | Mil piezas y una imagen: un ___. → rompecabezas | — |
-| 25 | I: ввод | Guardar cosas del mismo tipo: ___. → coleccionar | — |
-| 26 | C~: выбор на слух | на слух «Colecciona llaves viejas.» → Он коллекционирует старые ключи. | — |
-| 27 | C~: выбор на слух | на слух «Un juego de tablero.» → Настольная игра. | — |
-| 28 | B: сборка | Nunca he visto una corrida de toros. | — |
+| 11 | I: ввод | кроссворд → el crucigrama | — |
+| 12 | M: пары | Соедините пары: 3 пар (el tablero — доска (игровая)…) | — |
+| 13 | I: ввод | коррида → la corrida de toros | — |
+| 14 | I: ввод | доска (игровая) → el tablero | — |
+| 15 | T: dialogue | Последняя деталь | — |
+| 16 | C: выбор | ¿Por qué no estaba terminado el rompecabezas? → Faltaba una pieza. | `piezas` |
+| 17 | C: выбор | ¿Dónde estaba la pieza? → En un libro prestado. | `piezas` |
+| 18 | C: выбор | ¿Por qué «no ve bien» la señora? → Está emocionada. | `piezas` |
+| 19 | I: ввод | Очень трудный кроссворд. Un ___ muy difícil. → crucigrama | — |
+| 20 | I: ввод | Это головоломка. Esto es un ___. → rompecabezas | — |
+| 21 | I: ввод | Настольная игра. Un juego de ___. → tablero | — |
+| 22 | I: ввод | Ты что-нибудь собираешь? ¿___ algo? → Coleccionas | — |
+| 23 | I: ввод | Они против корриды. Están en contra de las ___ de toros. → corridas | — |
+| 24 | B: сборка | Hago el crucigrama del domingo. | — |
+| 25 | B: сборка | Colecciona llaves viejas. | — |
+| 26 | I: ввод | Mil piezas y una imagen: un ___. → rompecabezas | — |
+| 27 | I: ввод | Guardar cosas del mismo tipo: ___. → coleccionar | — |
+| 28 | C~: выбор на слух | на слух «Colecciona llaves viejas.» → Он коллекционирует старые ключи. | — |
+| 29 | C~: выбор на слух | на слух «Un juego de tablero.» → Настольная игра. | — |
+| 30 | B: сборка | Nunca he visto una corrida de toros. | — |
 
-Сигнатура: `T(text) W×2 M×2 W×3 M I~ M I T(dialogue) C@piezas×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M×2 W×3 M I~ I M I×2 T(dialogue) C@piezas×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `ojala/repaso_3` — «Вспоминаем · глупый · призрак»
 
@@ -524,13 +537,13 @@
 
 - **Цель:** закрепить форму на -ra.
 - **Длина:** 12 шагов, около 5 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 6, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Интерактив:** выбор 5, ввод 6, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | Nunca lo había visto llorar. | — |
-| 2 | I: ввод | Parecía que esperaba a alguien. → Parecía ___ a alguien. → esperar | — |
-| 3 | I: ввод | Mi hermana y yo ___ llamamos cada día. → nos | — |
+| 1 | I: ввод | Я слышу, как поют соседи. → Oigo cantar a los vecinos | — |
+| 2 | C: выбор | Parece que está cansada. → Parece ___ cansada. → estar | — |
+| 3 | I: ввод | Я не слышал, как он вышел. → No lo oí salir | — |
 | 4 | C: выбор | Nos dijo que no ___ ruido. → hiciéramos | — |
 | 5 | C: выбор | Te pido que no ___ tarde. → llegues | — |
 | 6 | I: ввод | Me pidió que (venir) ___ solo. (yo) → viniera | — |

@@ -9,8 +9,8 @@
 ## Урок `selectividad/firma` — «Una firma antes del viernes»
 
 - **Цель:** понять, что Матео скрывал с июня.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** el agobio, quedarse en blanco, ¡Jo!, pillar.
-- **Интерактив:** выбор 5, ввод 4, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** el agobio, quedarse en blanco, ¡Jo!, pillar.
+- **Интерактив:** выбор 5, ввод 6, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,18 +25,20 @@
 | 9 | W | новое слово: pillar — поймать, застать; схватить (простуду) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (¡Jo! — ну вот!, блин! (мягко)…) | — |
 | 11 | B: сборка | quedarse en blanco | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el agobio — гнёт, загруженность, «вс……) | — |
-| 13 | I: ввод | У меня ужасный стресс: три свободных часа, а куда их деть, … → agobio | — |
-| 14 | I: ввод | Меня спросили, как меня зовут, и у меня всё вылетело из гол… → en blanco | — |
-| 15 | I: ввод | ¿Cómo se dice «ну вот!, блин! (мягко)»? → ¡Jo! | — |
-| 16 | I: ввод | Мама застала меня за учёбой и спросила, не заболел ли я. Mi… → pilló | — |
-| 17 | B: сборка | Me quedé en blanco en la primera pregunta. | — |
-| 18 | B: сборка | El plazo termina antes de su cumpleaños. | — |
-| 19 | C~: выбор на слух | на слух «Me preguntaron mi nombre y me quedé en …» → Меня спросили, как меня зовут, и у меня… | — |
-| 20 | C~: выбор на слух | на слух «Mi madre me pilló estudiando y preguntó…» → Мама застала меня за учёбой и спросила,… | — |
-| 21 | F: мастер фраз | Deja ahí el papel. | — |
+| 12 | I: ввод | ¿Cómo se dice «гнёт, загруженность, «всё навалилось»»? (con… → el agobio | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el agobio — гнёт, загруженность, «вс……) | — |
+| 14 | I: ввод | У меня ужасный стресс: три свободных часа, а куда их деть, … → agobio | — |
+| 15 | I: ввод | Меня спросили, как меня зовут, и у меня всё вылетело из гол… → en blanco | — |
+| 16 | I: ввод | ¿Cómo se dice «ну вот!, блин! (мягко)»? → ¡Jo! | — |
+| 17 | I: ввод | ¿Cómo se dice «поймать, застать; схватить (простуду)»? → pillar | — |
+| 18 | I: ввод | Мама застала меня за учёбой и спросила, не заболел ли я. Mi… → pilló | — |
+| 19 | B: сборка | Me quedé en blanco en la primera pregunta. | — |
+| 20 | B: сборка | El plazo termina antes de su cumpleaños. | — |
+| 21 | C~: выбор на слух | на слух «Me preguntaron mi nombre y me quedé en …» → Меня спросили, как меня зовут, и у меня… | — |
+| 22 | C~: выбор на слух | на слух «Mi madre me pilló estudiando y preguntó…» → Мама застала меня за учёбой и спросила,… | — |
+| 23 | F: мастер фраз | Deja ahí el papel. | — |
 
-Сигнатура: `T(text+table+dialogue) C@firma_94×3 W×2 M W×2 M B M I×4 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@firma_94×3 W×2 M W×2 M B I M I×5 B×2 C~×2 F`
 
 ## Урок `selectividad/mixto` — «Ahora estaría en Zaragoza»
 
@@ -71,8 +73,8 @@
 ## Урок `selectividad/vocab_examen` — «Doce coma nueve»
 
 - **Цель:** говорить о баллах, местах и результатах.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** la PAU, la Selectividad, la nota de corte, las plazas disponibles, el sobresaliente, la Matrícula de Honor, el expediente académico, el rendimiento.
-- **Интерактив:** выбор 7, ввод 15, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 43 шага, около 21 минут. **Новая лексика:** la PAU, la Selectividad, la nota de corte, las plazas disponibles, el sobresaliente, la Matrícula de Honor, el expediente académico, el rendimiento.
+- **Интерактив:** выбор 7, ввод 17, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,45 +88,47 @@
 | 8 | W | новое слово: las plazas disponibles — свободные места | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la nota de corte — проходной балл…) | — |
 | 10 | I~: диктант | на слух «la Selectividad» → la Selectividad | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la PAU — вступительный экзамен в ……) | — |
-| 12 | I: ввод | Мой отец говорит «селективидад», «кассета» и «пришлю факсом… → Selectividad | — |
-| 13 | I: ввод | У нас дома на десерт проходной балл, и я не прохожу. En mi … → nota de | — |
-| 14 | I: ввод | В сердце моей кошки свободных мест нет. En el corazón de mi… → plazas disponibles | — |
-| 15 | W | новое слово: el sobresaliente — «отлично» (оценка) | — |
-| 16 | W | новое слово: la Matrícula de Honor — высшая оценка с отличием | — |
-| 17 | M: пары | Relaciona de memoria: 3 пар (el sobresaliente — «отлично» (оценка)…) | — |
-| 18 | I: ввод | ___ ha subido.Проходной балл вырос. → la nota de corte | — |
-| 19 | W | новое слово: el expediente académico — табель, академическая успеваемость | — |
-| 20 | W | новое слово: el rendimiento — успеваемость; отдача | — |
-| 21 | M: пары | Relaciona de memoria: 3 пар (el expediente académico — табель, академическая ус……) | — |
-| 22 | B: сборка | la Matrícula de Honor | — |
-| 23 | M: пары | Relaciona las parejas: 4 пар (el sobresaliente — «отлично» (оценка)…) | — |
-| 24 | I: ввод | Бабушка поставила моему рису «отлично», а моему парню — «уд… → sobresaliente | — |
-| 25 | I: ввод | У меня диплом с отличием по поиску очков, которые на мне. T… → Matrícula de | — |
-| 26 | I~: диктант | на слух «el expediente académico» → el expediente académico | — |
-| 27 | I: ввод | В моём табеле есть пометка на полях: «Разговаривает. Много»… → expediente académico | — |
-| 28 | I: ввод | Моя производительность растёт от кофе и падает от второго к… → rendimiento | — |
-| 29 | C: выбор | Con 13,05 te quedas fuera, y con 13,1 entras. → De la nota de corte. | — |
-| 30 | C: выбор | Hay doscientas sillas para mil doscientos estudiantes. → De las plazas disponibles. | — |
-| 31 | C: выбор | Es la carpeta donde están todas tus notas, desde los doce a… → Del expediente académico. | — |
-| 32 | I: ввод | Los profesores están preocupados por el bajo (rendir → sust… → rendimiento | — |
-| 33 | I: ввод | Quedan tres plazas (disponible) ___ y una es al lado del ba… → disponibles | — |
-| 34 | I: ввод | En mi hoja de notas no pone «nueve»: pone «___». La he enma… → sobresaliente | — |
-| 35 | I~: диктант | на слух «En el corazón de mi gata no hay plazas …» → plazas disponibles | — |
-| 36 | I~: диктант | на слух «Mi rendimiento sube con el café y baja …» → rendimiento | — |
-| 37 | B: сборка | Sacó un sobresaliente. | — |
-| 38 | B: сборка | Terminó con Matrícula de Honor. | — |
-| 39 | C~: выбор на слух | на слух «En mi casa hay nota de corte para el po…» → У нас дома на десерт проходной балл, и … | — |
-| 40 | C~: выбор на слух | на слух «Mi rendimiento sube con el café y baja …» → Моя производительность растёт от кофе и… | — |
-| 41 | F: мастер фраз | No supe por dónde empezar. | — |
+| 11 | I: ввод | ¿Cómo se dice «вступительный экзамен в университет»? (con e… → la PAU | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la PAU — вступительный экзамен в ……) | — |
+| 13 | I: ввод | Мой отец говорит «селективидад», «кассета» и «пришлю факсом… → Selectividad | — |
+| 14 | I: ввод | У нас дома на десерт проходной балл, и я не прохожу. En mi … → nota de | — |
+| 15 | I: ввод | В сердце моей кошки свободных мест нет. En el corazón de mi… → plazas disponibles | — |
+| 16 | W | новое слово: el sobresaliente — «отлично» (оценка) | — |
+| 17 | W | новое слово: la Matrícula de Honor — высшая оценка с отличием | — |
+| 18 | M: пары | Relaciona de memoria: 3 пар (el sobresaliente — «отлично» (оценка)…) | — |
+| 19 | I: ввод | ___ ha subido.Проходной балл вырос. → la nota de corte | — |
+| 20 | I: ввод | ¿Cómo se dice «свободные места»? (con el o la) → las plazas disponibles | — |
+| 21 | W | новое слово: el expediente académico — табель, академическая успеваемость | — |
+| 22 | W | новое слово: el rendimiento — успеваемость; отдача | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (el expediente académico — табель, академическая ус……) | — |
+| 24 | B: сборка | la Matrícula de Honor | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (el sobresaliente — «отлично» (оценка)…) | — |
+| 26 | I: ввод | Бабушка поставила моему рису «отлично», а моему парню — «уд… → sobresaliente | — |
+| 27 | I: ввод | У меня диплом с отличием по поиску очков, которые на мне. T… → Matrícula de | — |
+| 28 | I~: диктант | на слух «el expediente académico» → el expediente académico | — |
+| 29 | I: ввод | В моём табеле есть пометка на полях: «Разговаривает. Много»… → expediente académico | — |
+| 30 | I: ввод | Моя производительность растёт от кофе и падает от второго к… → rendimiento | — |
+| 31 | C: выбор | Con 13,05 te quedas fuera, y con 13,1 entras. → De la nota de corte. | — |
+| 32 | C: выбор | Hay doscientas sillas para mil doscientos estudiantes. → De las plazas disponibles. | — |
+| 33 | C: выбор | Es la carpeta donde están todas tus notas, desde los doce a… → Del expediente académico. | — |
+| 34 | I: ввод | Los profesores están preocupados por el bajo (rendir → sust… → rendimiento | — |
+| 35 | I: ввод | Quedan tres plazas (disponible) ___ y una es al lado del ba… → disponibles | — |
+| 36 | I: ввод | En mi hoja de notas no pone «nueve»: pone «___». La he enma… → sobresaliente | — |
+| 37 | I~: диктант | на слух «En el corazón de mi gata no hay plazas …» → plazas disponibles | — |
+| 38 | I~: диктант | на слух «Mi rendimiento sube con el café y baja …» → rendimiento | — |
+| 39 | B: сборка | Sacó un sobresaliente. | — |
+| 40 | B: сборка | Terminó con Matrícula de Honor. | — |
+| 41 | C~: выбор на слух | на слух «En mi casa hay nota de corte para el po…» → У нас дома на десерт проходной балл, и … | — |
+| 42 | C~: выбор на слух | на слух «Mi rendimiento sube con el café y baja …» → Моя производительность растёт от кофе и… | — |
+| 43 | F: мастер фраз | No supe por dónde empezar. | — |
 
-Сигнатура: `T(text+table+dialogue) C@nota_94×2 W×2 M W×2 M I~ M I×3 W×2 M I W×2 M B M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@nota_94×2 W×2 M W×2 M I~ I M I×3 W×2 M I×2 W×2 M B M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `selectividad/decimas` — «Dos décimas»
 
 - **Цель:** прочитать, что на самом деле случилось в июне.
-- **Длина:** 20 шагов, около 11 минут. **Новая лексика:** la vocación, aspirar a, la madurez.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 22 шага, около 13 минут. **Новая лексика:** la vocación, aspirar a, la madurez.
+- **Интерактив:** выбор 5, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -140,16 +144,18 @@
 | 10 | I: ввод | Моё призвание — сиеста, но мне за неё никто не платит. Mi _… → vocación | — |
 | 11 | I: ввод | Мечтаю однажды прийти на работу в двух одинаковых ботинках.… → Aspiro a | — |
 | 12 | I: ввод | ¿Cómo se dice «зрелость»? (con el o la) → la madurez | — |
-| 13 | I: ввод | Он достиг зрелости: больше не спорит с навигатором. Llegó a… → madurez | — |
-| 14 | I: ввод | Se quedó en blanco, y ahora no está en Zaragoza. → Si no se… → hubiera quedado | — |
-| 15 | I: ввод | No lo contó en junio, y ahora lee a escondidas. → Si lo ___… → hubiera contado | — |
-| 16 | B: сборка | Si nadie se hubiera caído hoy sería periodista. | — |
-| 17 | C~: выбор на слух | на слух «Mi vocación es la siesta, pero nadie me…» → Моё призвание — сиеста, но мне за неё н… | — |
-| 18 | C~: выбор на слух | на слух «Aspiro a llegar un día a la oficina con…» → Мечтаю однажды прийти на работу в двух … | — |
-| 19 | O: письмо по признакам | Escribe a Mateo una nota corta para dejarla debajo del azuc…; образец: Mateo: ahora entiendo por qué la luz de… | — |
-| 20 | F: мастер фраз | A veces una nota está bien y no llega. | — |
+| 13 | I: ввод | ¿Cómo se dice «призвание»? (con el o la) → la vocación | — |
+| 14 | I: ввод | ¿Cómo se dice «стремиться к, претендовать на»? → aspirar a | — |
+| 15 | I: ввод | Он достиг зрелости: больше не спорит с навигатором. Llegó a… → madurez | — |
+| 16 | I: ввод | Se quedó en blanco, y ahora no está en Zaragoza. → Si no se… → hubiera quedado | — |
+| 17 | I: ввод | No lo contó en junio, y ahora lee a escondidas. → Si lo ___… → hubiera contado | — |
+| 18 | B: сборка | Si nadie se hubiera caído hoy sería periodista. | — |
+| 19 | C~: выбор на слух | на слух «Mi vocación es la siesta, pero nadie me…» → Моё призвание — сиеста, но мне за неё н… | — |
+| 20 | C~: выбор на слух | на слух «Aspiro a llegar un día a la oficina con…» → Мечтаю однажды прийти на работу в двух … | — |
+| 21 | O: письмо по признакам | Escribe a Mateo una nota corta para dejarla debajo del azuc…; образец: Mateo: ahora entiendo por qué la luz de… | — |
+| 22 | F: мастер фраз | A veces una nota está bien y no llega. | — |
 
-Сигнатура: `T(text+table+reading) C@dos_decimas×3 W×3 M×2 I×6 B C~×2 O F`
+Сигнатура: `T(text+table+reading) C@dos_decimas×3 W×3 M×2 I×8 B C~×2 O F`
 
 ## Урок `selectividad/repaso_uno` — «Вспоминаем · умерять · с лишним»
 
@@ -177,8 +183,8 @@
 ## Урок `selectividad/vocab_carreras` — «Todos eligen por él»
 
 - **Цель:** назвать специальности и сказать, кто что выбрал.
-- **Длина:** 42 шага, около 20 минут. **Новая лексика:** Letras, las humanidades, las ciencias experimentales, las enseñanzas técnicas, la pedagogía, el ciclo formativo, el área de conocimiento, optar por.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 22 минут. **Новая лексика:** Letras, las humanidades, las ciencias experimentales, las enseñanzas técnicas, la pedagogía, el ciclo formativo, el área de conocimiento, optar por.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -192,40 +198,42 @@
 | 8 | W | новое слово: las enseñanzas técnicas — технические специальности | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (las ciencias experimenta… — экспериментальные науки…) | — |
 | 10 | I~: диктант | на слух «Letras» → Letras | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (Letras — гуманитарные науки (напр……) | — |
-| 12 | I: ввод | Я гуманитарий: сдачу пересчитай сам. Soy de ___: el cambio,… → Letras | — |
-| 13 | I: ввод | Он изучал гуманитарные науки и теперь спорит с духовкой на … → humanidades | — |
-| 14 | I: ввод | Мой сын занимается экспериментальной наукой на моём йогурте… → ciencias experimentales | — |
-| 15 | I: ввод | Благодаря техническому образованию моя кузина открывает люб… → enseñanzas técnicas | — |
-| 16 | W | новое слово: la pedagogía — педагогика | — |
-| 17 | W | новое слово: el ciclo formativo — программа профобразования | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la pedagogía — педагогика…) | — |
-| 19 | I: ввод | ___ tienen muchas salidas.С техническим образованием легко … → las enseñanzas técnicas | — |
-| 20 | W | новое слово: el área de conocimiento — область знаний | — |
-| 21 | W | новое слово: optar por — выбрать, остановиться на | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el área de conocimiento — область знаний…) | — |
-| 23 | I: ввод | ¿Cómo se dice «педагогика»? (con el o la) → la pedagogía | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la pedagogía — педагогика…) | — |
-| 25 | I: ввод | Вся бабушкина педагогика умещалась в одном взгляде. La ___ … → pedagogía | — |
-| 26 | I: ввод | Она окончила курс парикмахеров, и пёс теперь ходит как лект… → ciclo formativo | — |
-| 27 | I~: диктант | на слух «optar por» → optar por | — |
-| 28 | I: ввод | Моя область знаний — акции в супермаркете. Mi ___ conocimie… → área de | — |
-| 29 | I: ввод | Между «встать рано» и «опоздать на поезд» я выбрал опоздать… → opté por | — |
-| 30 | C: выбор | Lee latín por placer y paga con billetes grandes para no co… → Es de Letras. | — |
-| 31 | C: выбор | En dos años aprendió a arreglar cocinas y ya trabaja. → Un ciclo formativo. | — |
-| 32 | C: выбор | Sabe por qué un niño llora antes de que empiece a llorar. → Pedagogía. | — |
-| 33 | I: ввод | Entre la moto y la familia, optó ___ la moto. La familia lo… → por | — |
-| 34 | I: ввод | En la guerra de la nevera, yo (optar) ___ siempre por rendi… → opto | — |
-| 35 | I: ввод | Las ciencias (experimental) ___ exigen paciencia y otra cam… → experimentales | — |
-| 36 | I~: диктант | на слух «Mi hijo practica las ciencias experimen…» → ciencias experimentales | — |
-| 37 | I~: диктант | на слух «Terminó un ciclo formativo de peluquerí…» → ciclo formativo | — |
-| 38 | B: сборка | Las humanidades enseñan a preguntar. | — |
-| 39 | B: сборка | Hizo un ciclo formativo de cocina. | — |
-| 40 | C~: выбор на слух | на слух «Soy de Letras: el cambio, cuéntalo tú.» → Я гуманитарий: сдачу пересчитай сам. | — |
-| 41 | C~: выбор на слух | на слух «Entre madrugar y perder el tren, opté p…» → Между «встать рано» и «опоздать на поез… | — |
-| 42 | F: мастер фраз | Nada. Tiende. | — |
+| 11 | I: ввод | ¿Cómo se dice «гуманитарные дисциплины»? (con el o la) → las humanidades | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (Letras — гуманитарные науки (напр……) | — |
+| 13 | I: ввод | Я гуманитарий: сдачу пересчитай сам. Soy de ___: el cambio,… → Letras | — |
+| 14 | I: ввод | Он изучал гуманитарные науки и теперь спорит с духовкой на … → humanidades | — |
+| 15 | I: ввод | Мой сын занимается экспериментальной наукой на моём йогурте… → ciencias experimentales | — |
+| 16 | I: ввод | Благодаря техническому образованию моя кузина открывает люб… → enseñanzas técnicas | — |
+| 17 | W | новое слово: la pedagogía — педагогика | — |
+| 18 | W | новое слово: el ciclo formativo — программа профобразования | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la pedagogía — педагогика…) | — |
+| 20 | I: ввод | ___ tienen muchas salidas.С техническим образованием легко … → las enseñanzas técnicas | — |
+| 21 | I: ввод | ¿Cómo se dice «экспериментальные науки»? (con el o la) → las ciencias experimentales | — |
+| 22 | W | новое слово: el área de conocimiento — область знаний | — |
+| 23 | W | новое слово: optar por — выбрать, остановиться на | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el área de conocimiento — область знаний…) | — |
+| 25 | I: ввод | ¿Cómo se dice «педагогика»? (con el o la) → la pedagogía | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la pedagogía — педагогика…) | — |
+| 27 | I: ввод | Вся бабушкина педагогика умещалась в одном взгляде. La ___ … → pedagogía | — |
+| 28 | I: ввод | Она окончила курс парикмахеров, и пёс теперь ходит как лект… → ciclo formativo | — |
+| 29 | I~: диктант | на слух «optar por» → optar por | — |
+| 30 | I: ввод | Моя область знаний — акции в супермаркете. Mi ___ conocimie… → área de | — |
+| 31 | I: ввод | Между «встать рано» и «опоздать на поезд» я выбрал опоздать… → opté por | — |
+| 32 | C: выбор | Lee latín por placer y paga con billetes grandes para no co… → Es de Letras. | — |
+| 33 | C: выбор | En dos años aprendió a arreglar cocinas y ya trabaja. → Un ciclo formativo. | — |
+| 34 | C: выбор | Sabe por qué un niño llora antes de que empiece a llorar. → Pedagogía. | — |
+| 35 | I: ввод | Entre la moto y la familia, optó ___ la moto. La familia lo… → por | — |
+| 36 | I: ввод | En la guerra de la nevera, yo (optar) ___ siempre por rendi… → opto | — |
+| 37 | I: ввод | Las ciencias (experimental) ___ exigen paciencia y otra cam… → experimentales | — |
+| 38 | I~: диктант | на слух «Mi hijo practica las ciencias experimen…» → ciencias experimentales | — |
+| 39 | I~: диктант | на слух «Terminó un ciclo formativo de peluquerí…» → ciclo formativo | — |
+| 40 | B: сборка | Las humanidades enseñan a preguntar. | — |
+| 41 | B: сборка | Hizo un ciclo formativo de cocina. | — |
+| 42 | C~: выбор на слух | на слух «Soy de Letras: el cambio, cuéntalo tú.» → Я гуманитарий: сдачу пересчитай сам. | — |
+| 43 | C~: выбор на слух | на слух «Entre madrugar y perder el tren, opté p…» → Между «встать рано» и «опоздать на поез… | — |
+| 44 | F: мастер фраз | Nada. Tiende. | — |
 
-Сигнатура: `T(text+table+dialogue) C@carreras_94×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@carreras_94×2 W×2 M W×2 M I~ I M I×4 W×2 M I×2 W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `selectividad/al_reves` — «Si fuera más ordenado»
 
@@ -282,8 +290,8 @@
 ## Урок `selectividad/vocab_clase` — «La penúltima fila»
 
 - **Цель:** говорить об учёбе, привычках и одноклассниках.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** tomar apuntes, aplicado, disciplinado, comprensivo, la promoción, estudiantil, el monitor del grupo, el liceo.
-- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** tomar apuntes, aplicado, disciplinado, comprensivo, la promoción, estudiantil, el monitor del grupo, el liceo.
+- **Интерактив:** выбор 9, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -310,33 +318,35 @@
 | 21 | W | новое слово: el liceo — лицей | — |
 | 22 | M: пары | Relaciona de memoria: 3 пар (el monitor del grupo — староста; ведущий группы…) | — |
 | 23 | I: ввод | Fue una protesta ___.Это был студенческий протест. → estudiantil | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la promoción — выпуск (курса); рекламна……) | — |
-| 25 | I: ввод | Из нашего выпуска вышли двое судей и один вор. Они часто ви… → promoción | — |
-| 26 | I: ввод | Он живёт в студенческом общежитии и различает двенадцать ви… → estudiantil | — |
-| 27 | I~: диктант | на слух «el monitor del grupo» → el monitor del grupo | — |
-| 28 | C: выбор | El ___ grupo nos contó a todos y se olvidó de sí mismo. — С… → monitor del | — |
-| 29 | C: выбор | Estudió en un ___ con jardín y sin calefacción. — Он учился… → liceo | — |
-| 30 | C: выбор | Entrega todo a tiempo, subraya con regla y pide más deberes. → Aplicado. | — |
-| 31 | C: выбор | Le conté que mi perro se había comido el examen, y me creyó. → Es muy comprensiva. | — |
-| 32 | C: выбор | Escribe todo lo que dice el profesor, hasta los chistes. → Toma apuntes. | — |
-| 33 | I: ввод | Las profesoras fueron muy (comprensivo) ___: también a ella… → comprensivas | — |
-| 34 | I: ввод | ¿Me dejas tus (apuntar → sustantivo) ___ de ayer? Estuve en… → apuntes | — |
-| 35 | I: ввод | En la cena de mi (promover → sustantivo) ___ todos hemos en… → promoción | — |
-| 36 | I~: диктант | на слух «Mi suegra toma apuntes cuando discutimo…» → toma apuntes | — |
-| 37 | I~: диктант | на слух «De mi promoción han salido dos jueces y…» → promoción | — |
-| 38 | B: сборка | Es una alumna muy aplicada. | — |
-| 39 | B: сборка | Tuvo un profesor muy comprensivo. | — |
-| 40 | C~: выбор на слух | на слух «Mi suegra toma apuntes cuando discutimo…» → Моя тёща ведёт конспект, когда мы ссори… | — |
-| 41 | C~: выбор на слух | на слух «De mi promoción han salido dos jueces y…» → Из нашего выпуска вышли двое судей и од… | — |
-| 42 | F: мастер фраз | Mi padre no firmó. | — |
+| 24 | I: ввод | ¿Cómo se dice «выпуск (курса); рекламная акция»? (con el o … → la promoción | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (la promoción — выпуск (курса); рекламна……) | — |
+| 26 | I: ввод | Из нашего выпуска вышли двое судей и один вор. Они часто ви… → promoción | — |
+| 27 | I: ввод | Он живёт в студенческом общежитии и различает двенадцать ви… → estudiantil | — |
+| 28 | I~: диктант | на слух «el monitor del grupo» → el monitor del grupo | — |
+| 29 | I: ввод | ¿Cómo se dice «лицей»? (con el o la) → el liceo | — |
+| 30 | C: выбор | El ___ grupo nos contó a todos y se olvidó de sí mismo. — С… → monitor del | — |
+| 31 | C: выбор | Estudió en un ___ con jardín y sin calefacción. — Он учился… → liceo | — |
+| 32 | C: выбор | Entrega todo a tiempo, subraya con regla y pide más deberes. → Aplicado. | — |
+| 33 | C: выбор | Le conté que mi perro se había comido el examen, y me creyó. → Es muy comprensiva. | — |
+| 34 | C: выбор | Escribe todo lo que dice el profesor, hasta los chistes. → Toma apuntes. | — |
+| 35 | I: ввод | Las profesoras fueron muy (comprensivo) ___: también a ella… → comprensivas | — |
+| 36 | I: ввод | ¿Me dejas tus (apuntar → sustantivo) ___ de ayer? Estuve en… → apuntes | — |
+| 37 | I: ввод | En la cena de mi (promover → sustantivo) ___ todos hemos en… → promoción | — |
+| 38 | I~: диктант | на слух «Mi suegra toma apuntes cuando discutimo…» → toma apuntes | — |
+| 39 | I~: диктант | на слух «De mi promoción han salido dos jueces y…» → promoción | — |
+| 40 | B: сборка | Es una alumna muy aplicada. | — |
+| 41 | B: сборка | Tuvo un profesor muy comprensivo. | — |
+| 42 | C~: выбор на слух | на слух «Mi suegra toma apuntes cuando discutimo…» → Моя тёща ведёт конспект, когда мы ссори… | — |
+| 43 | C~: выбор на слух | на слух «De mi promoción han salido dos jueces y…» → Из нашего выпуска вышли двое судей и од… | — |
+| 44 | F: мастер фраз | Mi padre no firmó. | — |
 
-Сигнатура: `T(text+table+dialogue) C@fila_94×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I M I×2 I~ C×5 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@fila_94×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M I×2 M I×2 I~ I C×5 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `selectividad/requisitos` — «El punto siete»
 
 - **Цель:** прочитать условия стипендии до конца.
-- **Длина:** 33 шага, около 16 минут. **Новая лексика:** acceder a, el ingreso, la convocatoria, costearse los gastos, la obtención, el preuniversitario.
-- **Интерактив:** выбор 5, ввод 12, сборка 3, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 35 шагов, около 18 минут. **Новая лексика:** acceder a, el ingreso, la convocatoria, costearse los gastos, la obtención, el preuniversitario.
+- **Интерактив:** выбор 5, ввод 14, сборка 3, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -357,24 +367,26 @@
 | 15 | W | новое слово: el preuniversitario — поступающий в университет, абитуриент | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (costearse los gastos — самому оплачивать расходы…) | — |
 | 17 | I: ввод | Ha salido ___.Объявлен конкурс. → la convocatoria | — |
-| 18 | M: пары | Relaciona las parejas: 3 пар (costearse los gastos — самому оплачивать расходы…) | — |
-| 19 | I: ввод | Племянник сам оплачивает расходы: выгуливает собак, а собак… → se costea | — |
-| 20 | I: ввод | Получение прав обошлось ему в шесть лет и три фонаря. La __… → obtención | — |
-| 21 | B: сборка | costearse los gastos | — |
-| 22 | I: ввод | Абитуриента я узнаю по кругам под глазами и по чужому рюкза… → preuniversitario | — |
-| 23 | I: ввод | Para la (obtener → sustantivo) ___ del carné hacen falta do… → obtención | — |
-| 24 | I: ввод | Solo se accede ___ la terraza por la ventana del baño. → a | — |
-| 25 | I: ввод | Mi abuelo se (costear) ___ los viajes jugando a las cartas … → costeaba | — |
-| 26 | I~: диктант | на слух «Aprobé Física en la última convocatoria…» → convocatoria | — |
-| 27 | I~: диктант | на слух «Mi sobrino se costea los gastos paseand…» → se costea | — |
-| 28 | B: сборка | Quiere acceder a la universidad. | — |
-| 29 | B: сборка | Es un curso para preuniversitarios. | — |
-| 30 | C~: выбор на слух | на слух «Para acceder a mi cocina hay que saltar…» → Чтобы попасть на мою кухню, надо перепр… | — |
-| 31 | C~: выбор на слух | на слух «Reconozco a un preuniversitario por las…» → Абитуриента я узнаю по кругам под глаза… | — |
-| 32 | O: письмо по признакам | Pilar solo ha leído hasta el punto tres. Explícale la beca …; образец: Le pagan los estudios enteros: la habit… | — |
-| 33 | F: мастер фраз | Me ha entrado hambre. | — |
+| 18 | I: ввод | ¿Cómo se dice «поступление»? (con el o la) → el ingreso | — |
+| 19 | M: пары | Relaciona las parejas: 3 пар (costearse los gastos — самому оплачивать расходы…) | — |
+| 20 | I: ввод | Племянник сам оплачивает расходы: выгуливает собак, а собак… → se costea | — |
+| 21 | I: ввод | Получение прав обошлось ему в шесть лет и три фонаря. La __… → obtención | — |
+| 22 | B: сборка | costearse los gastos | — |
+| 23 | I: ввод | ¿Cómo se dice «получение»? (con el o la) → la obtención | — |
+| 24 | I: ввод | Абитуриента я узнаю по кругам под глазами и по чужому рюкза… → preuniversitario | — |
+| 25 | I: ввод | Para la (obtener → sustantivo) ___ del carné hacen falta do… → obtención | — |
+| 26 | I: ввод | Solo se accede ___ la terraza por la ventana del baño. → a | — |
+| 27 | I: ввод | Mi abuelo se (costear) ___ los viajes jugando a las cartas … → costeaba | — |
+| 28 | I~: диктант | на слух «Aprobé Física en la última convocatoria…» → convocatoria | — |
+| 29 | I~: диктант | на слух «Mi sobrino se costea los gastos paseand…» → se costea | — |
+| 30 | B: сборка | Quiere acceder a la universidad. | — |
+| 31 | B: сборка | Es un curso para preuniversitarios. | — |
+| 32 | C~: выбор на слух | на слух «Para acceder a mi cocina hay que saltar…» → Чтобы попасть на мою кухню, надо перепр… | — |
+| 33 | C~: выбор на слух | на слух «Reconozco a un preuniversitario por las…» → Абитуриента я узнаю по кругам под глаза… | — |
+| 34 | O: письмо по признакам | Pilar solo ha leído hasta el punto tres. Explícale la beca …; образец: Le pagan los estudios enteros: la habit… | — |
+| 35 | F: мастер фраз | Me ha entrado hambre. | — |
 
-Сигнатура: `T(text+table+reading) C@bases_94×3 W×3 M×2 I×3 W×3 M I M I×2 B I×4 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@bases_94×3 W×3 M×2 I×3 W×3 M I×2 M I×2 B I×5 I~×2 B×2 C~×2 O F`
 
 ## Урок `selectividad/tres_tipos` — «Cuatro frases con «si»»
 
@@ -431,8 +443,8 @@
 ## Урок `selectividad/vocab_universidad` — «El esqueleto»
 
 - **Цель:** назвать людей и бумаги университета.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el rector, el decano, impartir, prestigioso, la tesis doctoral, la titulación, el título académico oficial, las instituciones públicas.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** el rector, el decano, impartir, prestigioso, la tesis doctoral, la titulación, el título académico oficial, las instituciones públicas.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -446,46 +458,48 @@
 | 8 | W | новое слово: prestigioso — престижный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (impartir — вести (занятия), препода……) | — |
 | 10 | I: ввод | Habló con ___ de la facultad.Он поговорил с деканом факульт… → el decano | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el rector — ректор…) | — |
-| 12 | I: ввод | Ректор два часа говорил о пользе краткости. El ___ habló do… → rector | — |
-| 13 | I: ввод | Декан попросил меня не шуметь, а я всего лишь думал. El ___… → decano | — |
-| 14 | I: ввод | Мой трёхлетний сын ведёт у всей семьи занятия по слову «нет… → imparte | — |
-| 15 | I: ввод | Он работает в престижной больнице и паркуется на клумбе. Tr… → prestigioso | — |
-| 16 | W | новое слово: la tesis doctoral — докторская диссертация | — |
-| 17 | W | новое слово: la titulación — образование, квалификация (по диплому) | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la tesis doctoral — докторская диссертация…) | — |
-| 19 | I: ввод | ¿Cómo se dice «вести (занятия), преподавать»? → impartir | — |
-| 20 | W | новое слово: el título académico oficial — официальный диплом | — |
-| 21 | W | новое слово: las instituciones públicas — государственные учреждения | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el título académico ofic… — официальный диплом…) | — |
-| 23 | I~: диктант | на слух «la titulación» → la titulación | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la tesis doctoral — докторская диссертация…) | — |
-| 25 | I: ввод | Когда он начинал диссертацию, волос у него было куда больше… → tesis doctoral | — |
-| 26 | I: ввод | На эту должность требуют высшее образование и умение открыв… → titulación | — |
-| 27 | I: ввод | ¿Cómo se dice «официальный диплом»? (con el o la) → el título académico oficial | — |
-| 28 | I: ввод | Свой официальный диплом он держит в туалете: говорит, там е… → título académico | — |
-| 29 | I: ввод | В госучреждениях всегда не хватает одной бумаги — той, что … → instituciones públicas | — |
-| 30 | C: выбор | Manda en toda la universidad y sale en todas las fotos. → El rector. | — |
-| 31 | C: выбор | Tarda cinco años, tiene cuatrocientas páginas y la leen tre… → Una tesis doctoral. | — |
-| 32 | C: выбор | Cuando dices el nombre de su escuela, todos levantan las ce… → Es prestigiosa. | — |
-| 33 | I: ввод | Mi tía (impartir) ___ clases de yoga y grita más que nadie. → imparte | — |
-| 34 | I: ввод | Las instituciones (público) ___ abren a las nueve; el bar d… → públicas | — |
-| 35 | I: ввод | La jefa de la facultad es la (decano) ___, y su madre todav… → decana | — |
-| 36 | I~: диктант | на слух «El rector habló dos horas sobre las ven…» → rector | — |
-| 37 | I~: диктант | на слух «Para este puesto piden titulación unive…» → titulación | — |
-| 38 | B: сборка | Habló con el decano de la facultad. | — |
-| 39 | B: сборка | Es una escuela muy prestigiosa. | — |
-| 40 | C~: выбор на слух | на слух «Mi hijo de tres años imparte clases de …» → Мой трёхлетний сын ведёт у всей семьи з… | — |
-| 41 | C~: выбор на слух | на слух «Tiene en el baño su título académico of…» → Свой официальный диплом он держит в туа… | — |
-| 42 | F: мастер фраз | Es un elogio. | — |
+| 11 | I: ввод | ¿Cómo se dice «ректор»? (con el o la) → el rector | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el rector — ректор…) | — |
+| 13 | I: ввод | Ректор два часа говорил о пользе краткости. El ___ habló do… → rector | — |
+| 14 | I: ввод | Декан попросил меня не шуметь, а я всего лишь думал. El ___… → decano | — |
+| 15 | I: ввод | Мой трёхлетний сын ведёт у всей семьи занятия по слову «нет… → imparte | — |
+| 16 | I: ввод | Он работает в престижной больнице и паркуется на клумбе. Tr… → prestigioso | — |
+| 17 | W | новое слово: la tesis doctoral — докторская диссертация | — |
+| 18 | W | новое слово: la titulación — образование, квалификация (по диплому) | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la tesis doctoral — докторская диссертация…) | — |
+| 20 | I: ввод | ¿Cómo se dice «вести (занятия), преподавать»? → impartir | — |
+| 21 | W | новое слово: el título académico oficial — официальный диплом | — |
+| 22 | W | новое слово: las instituciones públicas — государственные учреждения | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (el título académico ofic… — официальный диплом…) | — |
+| 24 | I~: диктант | на слух «la titulación» → la titulación | — |
+| 25 | I: ввод | ¿Cómo se dice «докторская диссертация»? (con el o la) → la tesis doctoral | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la tesis doctoral — докторская диссертация…) | — |
+| 27 | I: ввод | Когда он начинал диссертацию, волос у него было куда больше… → tesis doctoral | — |
+| 28 | I: ввод | На эту должность требуют высшее образование и умение открыв… → titulación | — |
+| 29 | I: ввод | ¿Cómo se dice «официальный диплом»? (con el o la) → el título académico oficial | — |
+| 30 | I: ввод | Свой официальный диплом он держит в туалете: говорит, там е… → título académico | — |
+| 31 | I: ввод | В госучреждениях всегда не хватает одной бумаги — той, что … → instituciones públicas | — |
+| 32 | C: выбор | Manda en toda la universidad y sale en todas las fotos. → El rector. | — |
+| 33 | C: выбор | Tarda cinco años, tiene cuatrocientas páginas y la leen tre… → Una tesis doctoral. | — |
+| 34 | C: выбор | Cuando dices el nombre de su escuela, todos levantan las ce… → Es prestigiosa. | — |
+| 35 | I: ввод | Mi tía (impartir) ___ clases de yoga y grita más que nadie. → imparte | — |
+| 36 | I: ввод | Las instituciones (público) ___ abren a las nueve; el bar d… → públicas | — |
+| 37 | I: ввод | La jefa de la facultad es la (decano) ___, y su madre todav… → decana | — |
+| 38 | I~: диктант | на слух «El rector habló dos horas sobre las ven…» → rector | — |
+| 39 | I~: диктант | на слух «Para este puesto piden titulación unive…» → titulación | — |
+| 40 | B: сборка | Habló con el decano de la facultad. | — |
+| 41 | B: сборка | Es una escuela muy prestigiosa. | — |
+| 42 | C~: выбор на слух | на слух «Mi hijo de tres años imparte clases de …» → Мой трёхлетний сын ведёт у всей семьи з… | — |
+| 43 | C~: выбор на слух | на слух «Tiene en el baño su título académico of…» → Свой официальный диплом он держит в туа… | — |
+| 44 | F: мастер фраз | Es un elogio. | — |
 
-Сигнатура: `T(text+table+dialogue) C@esqueleto_94×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@esqueleto_94×2 W×2 M W×2 M I×2 M I×4 W×2 M I W×2 M I~ I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `selectividad/oposiciones` — «A la cuarta»
 
 - **Цель:** понять историю Тересы и сказать, на чём держится решение.
-- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** las oposiciones, el licenciado, el fundamento, verbal, ¡joder!.
-- **Интерактив:** выбор 8, ввод 9, сборка 1, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 31 шаг, около 14 минут. **Новая лексика:** las oposiciones, el licenciado, el fundamento, verbal, ¡joder!.
+- **Интерактив:** выбор 8, ввод 11, сборка 1, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -503,23 +517,25 @@
 | 12 | W | новое слово: ¡joder! — чёрт!, твою мать! (грубое) | — |
 | 13 | M: пары | Relaciona de memoria: 3 пар (el fundamento — основание, основа…) | — |
 | 14 | I: ввод | ¿Cómo se dice «конкурсный экзамен на госслужбу»? (con el o … → las oposiciones | — |
-| 15 | M: пары | Relaciona las parejas: 3 пар (el fundamento — основание, основа…) | — |
-| 16 | I: ввод | У его страхов нет оснований, но они лают. Sus miedos no tie… → fundamento | — |
-| 17 | I: ввод | У нас был устный договор: он говорил, а я соглашался. Tenía… → verbal | — |
-| 18 | I~: диктант | на слух «verbal» → verbal | — |
-| 19 | C: выбор | ___, dijo la notaria, y todos lo apuntamos. — «Твою мать!» … → «¡Joder!» | — |
-| 20 | C: выбор | Hay ocho mil personas, doscientos puestos de cartero y un e… → De unas oposiciones. | — |
-| 21 | C: выбор | Lo hablamos en el bar, nos dimos la mano y no firmamos nada. → De un acuerdo verbal. | — |
-| 22 | C: выбор | Dicen que el cartero es un espía, porque silba. → De algo sin fundamento. | — |
-| 23 | I: ввод | Mi prima es (licenciado) ___ en Física, pero la lavadora la… → licenciada | — |
-| 24 | I: ввод | Los tiempos (verbal) ___ son como los tíos: siempre aparece… → verbales | — |
-| 25 | I: ввод | Tus celos no tienen (fundar → sustantivo) ___: ese señor es… → fundamento | — |
-| 26 | B: сборка | Si lo hubiera dejado ahora no sería notaria. | — |
-| 27 | C~: выбор на слух | на слух «Preparó oposiciones cinco años: sabe de…» → Он пять лет готовился к конкурсу: знает… | — |
-| 28 | C~: выбор на слух | на слух «Teníamos un acuerdo verbal: él hablaba …» → У нас был устный договор: он говорил, а… | — |
-| 29 | F: мастер фраз | «Cena». | — |
+| 15 | I: ввод | ¿Cómo se dice «специалист с дипломом (до 2010-х)»? (con el … → el licenciado | — |
+| 16 | M: пары | Relaciona las parejas: 3 пар (el fundamento — основание, основа…) | — |
+| 17 | I: ввод | У его страхов нет оснований, но они лают. Sus miedos no tie… → fundamento | — |
+| 18 | I: ввод | У нас был устный договор: он говорил, а я соглашался. Tenía… → verbal | — |
+| 19 | I~: диктант | на слух «verbal» → verbal | — |
+| 20 | I: ввод | ¿Cómo se dice «основание, основа»? (con el o la) → el fundamento | — |
+| 21 | C: выбор | ___, dijo la notaria, y todos lo apuntamos. — «Твою мать!» … → «¡Joder!» | — |
+| 22 | C: выбор | Hay ocho mil personas, doscientos puestos de cartero y un e… → De unas oposiciones. | — |
+| 23 | C: выбор | Lo hablamos en el bar, nos dimos la mano y no firmamos nada. → De un acuerdo verbal. | — |
+| 24 | C: выбор | Dicen que el cartero es un espía, porque silba. → De algo sin fundamento. | — |
+| 25 | I: ввод | Mi prima es (licenciado) ___ en Física, pero la lavadora la… → licenciada | — |
+| 26 | I: ввод | Los tiempos (verbal) ___ son como los tíos: siempre aparece… → verbales | — |
+| 27 | I: ввод | Tus celos no tienen (fundar → sustantivo) ___: ese señor es… → fundamento | — |
+| 28 | B: сборка | Si lo hubiera dejado ahora no sería notaria. | — |
+| 29 | C~: выбор на слух | на слух «Preparó oposiciones cinco años: sabe de…» → Он пять лет готовился к конкурсу: знает… | — |
+| 30 | C~: выбор на слух | на слух «Teníamos un acuerdo verbal: él hablaba …» → У нас был устный договор: он говорил, а… | — |
+| 31 | F: мастер фраз | «Cena». | — |
 
-Сигнатура: `T(text+table+dialogue) C@teresa_94×2 W×2 M×2 I×2 W×3 M I M I×2 I~ C×4 I×3 B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@teresa_94×2 W×2 M×2 I×2 W×3 M I×2 M I×2 I~ I C×4 I×3 B C~×2 F`
 
 ## Урок `selectividad/hablar` — «Los martes»
 
@@ -578,8 +594,8 @@
 ## Урок `selectividad/vocab_estudios` — «Es mi nombre»
 
 - **Цель:** рассказать, что и где вы изучали.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** cursar, profundizar en, proseguir los estudios, el dominio, al término de, el ámbito, las enseñanzas, el fonolaboratorio.
-- **Интерактив:** выбор 8, ввод 16, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** cursar, profundizar en, proseguir los estudios, el dominio, al término de, el ámbito, las enseñanzas, el fonolaboratorio.
+- **Интерактив:** выбор 8, ввод 18, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -593,40 +609,42 @@
 | 8 | W | новое слово: el dominio — владение (языком, темой) | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (proseguir los estudios — продолжить учёбу…) | — |
 | 10 | I: ввод | Hay que ___ el tema.Надо углубиться в тему. → profundizar en | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (cursar — учиться на, проходить (к……) | — |
-| 12 | I: ввод | Брат учился на трёх факультетах, а до финиша дошёл один раз… → cursó | — |
-| 13 | I: ввод | Чем глубже я зарываюсь в шкаф, тем моложе я на фотографиях.… → profundizo en | — |
-| 14 | I: ввод | Он не смог продолжить учёбу: осёл съел конспекты. No pudo _… → proseguir | — |
-| 15 | I: ввод | Я отлично владею французским, пока не появится француз. Ten… → dominio | — |
-| 16 | W | новое слово: al término de — по окончании | — |
-| 17 | W | новое слово: el ámbito — сфера, среда | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (al término de — по окончании…) | — |
-| 19 | I~: диктант | на слух «proseguir los estudios» → proseguir los estudios | — |
-| 20 | W | новое слово: las enseñanzas — уроки, наставления; обучение | — |
-| 21 | W | новое слово: el fonolaboratorio — лингафонный кабинет | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (las enseñanzas — уроки, наставления; обуч……) | — |
-| 23 | I: ввод | Trabaja en ___ de la salud.Он работает в сфере здравоохране… → el ámbito | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (al término de — по окончании…) | — |
-| 25 | I: ввод | По окончании свадьбы невеста попросила счёт и развод. Al __… → término de | — |
-| 26 | I: ввод | В семейной среде царь тот, у кого пульт. En el ___ familiar… → ámbito | — |
-| 27 | I: ввод | ¿Cómo se dice «уроки, наставления; обучение»? (con el o la) → las enseñanzas | — |
-| 28 | I: ввод | Из дедовых наставлений я помню одно: «Не подписывай на голо… → enseñanzas | — |
-| 29 | C: выбор | En el ___ dormíamos en cuatro idiomas. — В лингафонном каби… → fonolaboratorio | — |
-| 30 | C: выбор | «Al término del acto se servirá un vino». ¿Cuándo hay vino? → Cuando se acaba el acto. | — |
-| 31 | C: выбор | Cuenta chistes en alemán y se ríen los alemanes. → Tiene un gran dominio del alemán. | — |
-| 32 | C: выбор | Lleva tres horas leyendo sobre la vida privada de los pulpo… → Ha profundizado en el tema. | — |
-| 33 | I: ввод | Si (profundizar, tú) ___ un poco en mi bolso, encontrarás P… → profundizas | — |
-| 34 | I: ввод | Al término ___ concierto aplaudieron también los que dormía… → del | — |
-| 35 | I: ввод | A los ochenta y dos años (proseguir, ella) ___ los estudios… → prosiguió | — |
-| 36 | I~: диктант | на слух «No pudo proseguir los estudios: el burr…» → proseguir | — |
-| 37 | I~: диктант | на слух «Tengo un gran dominio del francés hasta…» → dominio | — |
-| 38 | B: сборка | Cursa segundo de Derecho. | — |
-| 39 | B: сборка | Me quedo con sus enseñanzas. | — |
-| 40 | C~: выбор на слух | на слух «Cuanto más profundizo en el armario, má…» → Чем глубже я зарываюсь в шкаф, тем моло… | — |
-| 41 | C~: выбор на слух | на слух «Al término de la boda, la novia pidió l…» → По окончании свадьбы невеста попросила … | — |
-| 42 | F: мастер фраз | Hoy no es martes. | — |
+| 11 | I: ввод | ¿Cómo se dice «учиться на, проходить (курс)»? → cursar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (cursar — учиться на, проходить (к……) | — |
+| 13 | I: ввод | Брат учился на трёх факультетах, а до финиша дошёл один раз… → cursó | — |
+| 14 | I: ввод | Чем глубже я зарываюсь в шкаф, тем моложе я на фотографиях.… → profundizo en | — |
+| 15 | I: ввод | Он не смог продолжить учёбу: осёл съел конспекты. No pudo _… → proseguir | — |
+| 16 | I: ввод | Я отлично владею французским, пока не появится француз. Ten… → dominio | — |
+| 17 | W | новое слово: al término de — по окончании | — |
+| 18 | W | новое слово: el ámbito — сфера, среда | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (al término de — по окончании…) | — |
+| 20 | I~: диктант | на слух «proseguir los estudios» → proseguir los estudios | — |
+| 21 | I: ввод | ¿Cómo se dice «владение (языком, темой)»? (con el o la) → el dominio | — |
+| 22 | W | новое слово: las enseñanzas — уроки, наставления; обучение | — |
+| 23 | W | новое слово: el fonolaboratorio — лингафонный кабинет | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (las enseñanzas — уроки, наставления; обуч……) | — |
+| 25 | I: ввод | Trabaja en ___ de la salud.Он работает в сфере здравоохране… → el ámbito | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (al término de — по окончании…) | — |
+| 27 | I: ввод | По окончании свадьбы невеста попросила счёт и развод. Al __… → término de | — |
+| 28 | I: ввод | В семейной среде царь тот, у кого пульт. En el ___ familiar… → ámbito | — |
+| 29 | I: ввод | ¿Cómo se dice «уроки, наставления; обучение»? (con el o la) → las enseñanzas | — |
+| 30 | I: ввод | Из дедовых наставлений я помню одно: «Не подписывай на голо… → enseñanzas | — |
+| 31 | C: выбор | En el ___ dormíamos en cuatro idiomas. — В лингафонном каби… → fonolaboratorio | — |
+| 32 | C: выбор | «Al término del acto se servirá un vino». ¿Cuándo hay vino? → Cuando se acaba el acto. | — |
+| 33 | C: выбор | Cuenta chistes en alemán y se ríen los alemanes. → Tiene un gran dominio del alemán. | — |
+| 34 | C: выбор | Lleva tres horas leyendo sobre la vida privada de los pulpo… → Ha profundizado en el tema. | — |
+| 35 | I: ввод | Si (profundizar, tú) ___ un poco en mi bolso, encontrarás P… → profundizas | — |
+| 36 | I: ввод | Al término ___ concierto aplaudieron también los que dormía… → del | — |
+| 37 | I: ввод | A los ochenta y dos años (proseguir, ella) ___ los estudios… → prosiguió | — |
+| 38 | I~: диктант | на слух «No pudo proseguir los estudios: el burr…» → proseguir | — |
+| 39 | I~: диктант | на слух «Tengo un gran dominio del francés hasta…» → dominio | — |
+| 40 | B: сборка | Cursa segundo de Derecho. | — |
+| 41 | B: сборка | Me quedo con sus enseñanzas. | — |
+| 42 | C~: выбор на слух | на слух «Cuanto más profundizo en el armario, má…» → Чем глубже я зарываюсь в шкаф, тем моло… | — |
+| 43 | C~: выбор на слух | на слух «Al término de la boda, la novia pidió l…» → По окончании свадьбы невеста попросила … | — |
+| 44 | F: мастер фраз | Hoy no es martes. | — |
 
-Сигнатура: `T(text+table+dialogue) C@nombre_94×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×4 C×4 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@nombre_94×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×4 C×4 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `selectividad/carta` — «Ni un adjetivo»
 

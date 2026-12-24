@@ -9,8 +9,8 @@
 ## Урок `como_si/armarios` — «Volverá»
 
 - **Цель:** понять, почему чужая вещь может ждать полвека.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** con sumo cuidado, el forro, el sastre, el alfiler, arrugarse, como si.
-- **Интерактив:** выбор 10, ввод 4, сборка 1, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** con sumo cuidado, el forro, el sastre, el alfiler, arrugarse, como si.
+- **Интерактив:** выбор 10, ввод 6, сборка 1, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -29,21 +29,23 @@
 | 13 | W | новое слово: como si — как будто, словно | — |
 | 14 | M: пары | Relaciona de memoria: 3 пар (el alfiler — булавка…) | — |
 | 15 | I: ввод | ¿Cómo se dice «портной»? (con el o la) → el sastre | — |
-| 16 | M: пары | Relaciona las parejas: 3 пар (el alfiler — булавка…) | — |
-| 17 | T: note + more | Valeria abre la puerta: «Es como si estuvieran aquí». No están. Pero lo parece. | — |
-| 18 | C: выбор | «Es como si estuvieran aquí». → No están aquí. | — |
-| 19 | I: ввод | ¿Cómo se dice «булавка»? (con el o la) → el alfiler | — |
-| 20 | C: выбор | Llevó la tarta ___ hasta la puerta. Luego llegó el perro. —… → con sumo cuidado | — |
-| 21 | C: выбор | Por fuera, el abrigo era gris; el ___ guardaba el secreto: … → forro | — |
-| 22 | C: выбор | El ___ sabía quién engordaba en cada familia, y nunca dijo … → sastre | — |
-| 23 | I: ввод | Булавку, которую искал, он нашёл, когда сел. Encontró el __… → alfiler | — |
-| 24 | I: ввод | Костюм помялся в чемодане, а он сам — в самолёте. El traje … → se arrugó | — |
-| 25 | B: сборка | Encontró el alfiler que buscaba al sentarse. | — |
-| 26 | C~: выбор на слух | на слух «Llevó la tarta con sumo cuidado hasta l…» → Он с превеликой осторожностью донёс тор… | — |
-| 27 | C~: выбор на слух | на слух «El sastre sabía quién engordaba en cada…» → Портной знал, кто в какой семье толстее… | — |
-| 28 | F: мастер фраз | Uno, a por un calcetín. | — |
+| 16 | I: ввод | ¿Cómo se dice «подкладка»? (con el o la) → el forro | — |
+| 17 | M: пары | Relaciona las parejas: 3 пар (el alfiler — булавка…) | — |
+| 18 | T: note + more | Valeria abre la puerta: «Es como si estuvieran aquí». No están. Pero lo parece. | — |
+| 19 | C: выбор | «Es como si estuvieran aquí». → No están aquí. | — |
+| 20 | I: ввод | ¿Cómo se dice «булавка»? (con el o la) → el alfiler | — |
+| 21 | I: ввод | ¿Cómo se dice «мяться, помяться»? → arrugarse | — |
+| 22 | C: выбор | Llevó la tarta ___ hasta la puerta. Luego llegó el perro. —… → con sumo cuidado | — |
+| 23 | C: выбор | Por fuera, el abrigo era gris; el ___ guardaba el secreto: … → forro | — |
+| 24 | C: выбор | El ___ sabía quién engordaba en cada familia, y nunca dijo … → sastre | — |
+| 25 | I: ввод | Булавку, которую искал, он нашёл, когда сел. Encontró el __… → alfiler | — |
+| 26 | I: ввод | Костюм помялся в чемодане, а он сам — в самолёте. El traje … → se arrugó | — |
+| 27 | B: сборка | Encontró el alfiler que buscaba al sentarse. | — |
+| 28 | C~: выбор на слух | на слух «Llevó la tarta con sumo cuidado hasta l…» → Он с превеликой осторожностью донёс тор… | — |
+| 29 | C~: выбор на слух | на слух «El sastre sabía quién engordaba en cada…» → Портной знал, кто в какой семье толстее… | — |
+| 30 | F: мастер фраз | Uno, a por un calcetín. | — |
 
-Сигнатура: `T(text+table+dialogue) C@volvera_76×4 W×3 M×2 W×3 M I M T(note+more) C I C×3 I×2 B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@volvera_76×4 W×3 M×2 W×3 M I×2 M T(note+more) C I×2 C×3 I×2 B C~×2 F`
 
 ## Урок `como_si/como_si_fuera` — «Habla como si fuera el dueño»
 
@@ -85,8 +87,8 @@
 ## Урок `como_si/vocab_telas` — «Con los ojos cerrados»
 
 - **Цель:** узнать ткань на ощупь и сказать, из чего вещь.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el tejido, el lino, el paño, el ante, el cuero artificial, el nailon, la paja, absorber.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el tejido, el lino, el paño, el ante, el cuero artificial, el nailon, la paja, absorber.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -110,29 +112,31 @@
 | 18 | W | новое слово: el nailon — нейлон | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (el cuero artificial — искусственная кожа…) | — |
 | 20 | I: ввод | ¿Cómo se dice «сукно»? (con el o la) → el paño | — |
-| 21 | W | новое слово: la paja — солома | — |
-| 22 | W | новое слово: absorber — впитывать | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la paja — солома…) | — |
-| 24 | I: ввод | ¿Cómo se dice «нейлон»? (con el o la) → el nailon | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el cuero artificial — искусственная кожа…) | — |
-| 26 | I: ввод | Ковёр впитал вино, кофе и три ссоры. La alfombra ___ el vin… → absorbió | — |
-| 27 | C: выбор | El sofá de ___ no te deja ir: en agosto, te pegas a él. — Д… → cuero artificial | — |
-| 28 | I~: диктант | на слух «la paja» → la paja | — |
-| 29 | C: выбор | Las primeras medias de ___ duraban más que muchos novios. —… → nailon | — |
-| 30 | C: выбор | Perdió el sombrero de ___; lo encontró un caballo. — Она по… → paja | — |
-| 31 | I: ввод | Fresco, de verano, y se arruga solo con mirarlo: ___. → lino | — |
-| 32 | I: ввод | Con la lluvia, los zapatos de ___ se mueren. → ante | — |
-| 33 | I: ввод | Las medias finas de 1950 eran de ___. → nailon | — |
-| 34 | C~: выбор на слух | на слух «Con aquel abrigo de paño no pasaba el f…» → Сквозь то суконное пальто холод не прох… | — |
-| 35 | C~: выбор на слух | на слух «Las primeras medias de nailon duraban m…» → Первые нейлоновые чулки служили дольше … | — |
-| 36 | I~: диктант | на слух «El sofá de cuero artificial no te deja …» → cuero artificial | — |
-| 37 | I~: диктант | на слух «La alfombra absorbió el vino, el café y…» → absorbió | — |
-| 38 | B: сборка | El lino se arruga solo con mirarlo. | — |
-| 39 | B: сборка | La alfombra absorbió el vino, el café y tres discusiones. | — |
-| 40 | O: письмо по признакам | ¿De qué tejidos es la ropa que llevas hoy? Describe dos pre…; образец: Llevo un jersey de lana de mi hermano. … | — |
-| 41 | F: мастер фраз | Perdón, ratón. | — |
+| 21 | I: ввод | ¿Cómo se dice «замша»? (con el o la) → el ante | — |
+| 22 | W | новое слово: la paja — солома | — |
+| 23 | W | новое слово: absorber — впитывать | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (la paja — солома…) | — |
+| 25 | I: ввод | ¿Cómo se dice «нейлон»? (con el o la) → el nailon | — |
+| 26 | I: ввод | ¿Cómo se dice «искусственная кожа»? (con el o la) → el cuero artificial | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el cuero artificial — искусственная кожа…) | — |
+| 28 | I: ввод | Ковёр впитал вино, кофе и три ссоры. La alfombra ___ el vin… → absorbió | — |
+| 29 | C: выбор | El sofá de ___ no te deja ir: en agosto, te pegas a él. — Д… → cuero artificial | — |
+| 30 | I~: диктант | на слух «la paja» → la paja | — |
+| 31 | C: выбор | Las primeras medias de ___ duraban más que muchos novios. —… → nailon | — |
+| 32 | C: выбор | Perdió el sombrero de ___; lo encontró un caballo. — Она по… → paja | — |
+| 33 | I: ввод | Fresco, de verano, y se arruga solo con mirarlo: ___. → lino | — |
+| 34 | I: ввод | Con la lluvia, los zapatos de ___ se mueren. → ante | — |
+| 35 | I: ввод | Las medias finas de 1950 eran de ___. → nailon | — |
+| 36 | C~: выбор на слух | на слух «Con aquel abrigo de paño no pasaba el f…» → Сквозь то суконное пальто холод не прох… | — |
+| 37 | C~: выбор на слух | на слух «Las primeras medias de nailon duraban m…» → Первые нейлоновые чулки служили дольше … | — |
+| 38 | I~: диктант | на слух «El sofá de cuero artificial no te deja …» → cuero artificial | — |
+| 39 | I~: диктант | на слух «La alfombra absorbió el vino, el café y…» → absorbió | — |
+| 40 | B: сборка | El lino se arruga solo con mirarlo. | — |
+| 41 | B: сборка | La alfombra absorbió el vino, el café y tres discusiones. | — |
+| 42 | O: письмо по признакам | ¿De qué tejidos es la ropa que llevas hoy? Describe dos pre…; образец: Llevo un jersey de lana de mi hermano. … | — |
+| 43 | F: мастер фраз | Perdón, ratón. | — |
 
-Сигнатура: `T(text+table+dialogue) C@telas_76×3 W×2 M W×2 M I~ M I C×3 W×2 M I W×2 M I M I C I~ C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@telas_76×3 W×2 M W×2 M I~ M I C×3 W×2 M I×2 W×2 M I×2 M I C I~ C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `como_si/escucha_uno` — «На слух · Ткани»
 
@@ -160,8 +164,8 @@
 ## Урок `como_si/cosas` — «Cosas que no volvieron a buscar»
 
 - **Цель:** понять каталог, в котором о людях рассказывают их забытые вещи.
-- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** el abanico, la boina, bordado, el broche, la cadenita, la sortija.
-- **Интерактив:** выбор 10, ввод 6, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 32 шага, около 16 минут. **Новая лексика:** el abanico, la boina, bordado, el broche, la cadenita, la sortija.
+- **Интерактив:** выбор 10, ввод 8, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -183,20 +187,22 @@
 | 16 | W | новое слово: la sortija — перстень, кольцо с камнем | — |
 | 17 | M: пары | Relaciona de memoria: 3 пар (el broche — брошь…) | — |
 | 18 | I: ввод | ¿Cómo se dice «веер»? (con el o la) → el abanico | — |
-| 19 | M: пары | Relaciona las parejas: 3 пар (el broche — брошь…) | — |
-| 20 | I: ввод | Он подарил ей чудесную брошь, а она вернула её обратно. Le … → broche | — |
-| 21 | I: ввод | Она носила цепочку с ключом, который ничего не открывал. Ll… → cadenita | — |
-| 22 | I~: диктант | на слух «la cadenita» → la cadenita | — |
-| 23 | C: выбор | Se probó la ___ «solo un momento». Hubo que llamar a los bo… → sortija | — |
-| 24 | C~: выбор на слух | на слух «Cerró el abanico de golpe, y en la igle…» → Она резко захлопнула веер, и в церкви с… | — |
-| 25 | C~: выбор на слух | на слух «Se probó la sortija «solo un momento». …» → Она примерила перстень «на минуточку». … | — |
-| 26 | I: ввод | Hablaba con el abanico como si (ser) ___ un teléfono. → fuera | — |
-| 27 | I: ввод | Llevaba la boina a los museos como si su amigo (poder) ___ … → pudiera | — |
-| 28 | B: сборка | Nadie olvida una sortija sin querer. | — |
-| 29 | O: письмо по признакам | Escribe una etiqueta más para doña Rosario: qué es, habitac…; образец: N.º 41. Reloj de bolsillo parado. Habit… | — |
-| 30 | F: мастер фраз | Volvió. | — |
+| 19 | I: ввод | ¿Cómo se dice «берет»? (con el o la) → la boina | — |
+| 20 | M: пары | Relaciona las parejas: 3 пар (el broche — брошь…) | — |
+| 21 | I: ввод | Он подарил ей чудесную брошь, а она вернула её обратно. Le … → broche | — |
+| 22 | I: ввод | Она носила цепочку с ключом, который ничего не открывал. Ll… → cadenita | — |
+| 23 | I~: диктант | на слух «la cadenita» → la cadenita | — |
+| 24 | I: ввод | ¿Cómo se dice «брошь»? (con el o la) → el broche | — |
+| 25 | C: выбор | Se probó la ___ «solo un momento». Hubo que llamar a los bo… → sortija | — |
+| 26 | C~: выбор на слух | на слух «Cerró el abanico de golpe, y en la igle…» → Она резко захлопнула веер, и в церкви с… | — |
+| 27 | C~: выбор на слух | на слух «Se probó la sortija «solo un momento». …» → Она примерила перстень «на минуточку». … | — |
+| 28 | I: ввод | Hablaba con el abanico como si (ser) ___ un teléfono. → fuera | — |
+| 29 | I: ввод | Llevaba la boina a los museos como si su amigo (poder) ___ … → pudiera | — |
+| 30 | B: сборка | Nadie olvida una sortija sin querer. | — |
+| 31 | O: письмо по признакам | Escribe una etiqueta más para doña Rosario: qué es, habitac…; образец: N.º 41. Reloj de bolsillo parado. Habit… | — |
+| 32 | F: мастер фраз | Volvió. | — |
 
-Сигнатура: `T(text+table+reading) C@cosas_76×4 W×3 M×2 C×3 W×3 M I M I×2 I~ C C~×2 I×2 B O F`
+Сигнатура: `T(text+table+reading) C@cosas_76×4 W×3 M×2 C×3 W×3 M I×2 M I×2 I~ I C C~×2 I×2 B O F`
 
 ## Урок `como_si/como_un` — «Cose como un sastre, trabaja como sastre»
 
@@ -255,8 +261,8 @@
 ## Урок `como_si/vocab_adornos` — «Quince minutos de condesa»
 
 - **Цель:** описать украшение и то, как человек его носит.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** los aros, el brazalete, la esmeralda, llamativo, vistoso, lucir, sofisticado, distintivo.
-- **Интерактив:** выбор 12, ввод 9, сборка 1, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** los aros, el brazalete, la esmeralda, llamativo, vistoso, lucir, sofisticado, distintivo.
+- **Интерактив:** выбор 12, ввод 11, сборка 1, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -271,42 +277,44 @@
 | 9 | W | новое слово: llamativo — броский, вызывающий | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la esmeralda — изумруд…) | — |
 | 11 | I: ввод | ¿Cómo se dice «серьги-кольца»? (con el o la) → los aros | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (los aros — серьги-кольца…) | — |
-| 13 | I: ввод | В таких серьгах небольшой попугай мог бы ехать с комфортом.… → aros | — |
-| 14 | I: ввод | Ей подарили такой тяжёлый браслет, что она машет другой рук… → brazalete | — |
-| 15 | C: выбор | Perdió la ___ en la ensalada y nadie quiso repetir. — Она у… → esmeralda | — |
-| 16 | C: выбор | Llevaba una corbata tan ___ que nadie recuerda qué dijo. — … → llamativa | — |
-| 17 | W | новое слово: vistoso — яркий, нарядный | — |
-| 18 | W | новое слово: lucir — блистать; носить с гордостью | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (vistoso — яркий, нарядный…) | — |
-| 20 | I~: диктант | на слух «llamativo» → llamativo | — |
-| 21 | W | новое слово: sofisticado — изысканный, утончённый | — |
-| 22 | W | новое слово: distintivo — отличительный, характерный | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (sofisticado — изысканный, утончённый…) | — |
-| 24 | I: ввод | Un vestido muy ___.Очень нарядное платье. → vistoso | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (vistoso — яркий, нарядный…) | — |
-| 26 | I: ввод | Она прошлась в новом платье по всему дому. Дом промолчал. _… → Lució | — |
-| 27 | C: выбор | El pavo es ___ por detrás; por delante, un pollo con dudas.… → vistoso | — |
-| 28 | I: ввод | Es un rasgo ___.Это отличительная черта. → distintivo | — |
-| 29 | C: выбор | Pidió algo ___ y le trajeron un plato casi vacío. — Он попр… → sofisticado | — |
-| 30 | C: выбор | Su nota ___ es la risa: se oye desde la calle. — Её отличит… → distintiva | — |
-| 31 | C: выбор | Un traje negro, sin joyas, muy bien cortado. → sofisticado | — |
-| 32 | C: выбор | Unas botas rojas con luces. → llamativas | — |
-| 33 | C~: выбор на слух | на слух «Llevaba una corbata tan llamativa que n…» → На нём был такой броский галстук, что н… | — |
-| 34 | C~: выбор на слух | на слух «Lució el vestido nuevo por toda la casa…» → Она прошлась в новом платье по всему до… | — |
-| 35 | I~: диктант | на слух «Le regalaron un brazalete tan pesado qu…» → brazalete | — |
-| 36 | I~: диктант | на слух «Su nota distintiva es la risa: se oye d…» → distintiva | — |
-| 37 | B: сборка | Perdió la esmeralda en la ensalada y nadie quiso repetir. | — |
-| 38 | O: письмо по признакам | ¿Te han regalado alguna vez algo demasiado vistoso o demasi…; образец: Mi suegra me regaló unos aros dorados t… | — |
-| 39 | F: мастер фраз | O vistosa o invisible. | — |
+| 12 | I: ввод | ¿Cómo se dice «широкий браслет»? (con el o la) → el brazalete | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (los aros — серьги-кольца…) | — |
+| 14 | I: ввод | В таких серьгах небольшой попугай мог бы ехать с комфортом.… → aros | — |
+| 15 | I: ввод | Ей подарили такой тяжёлый браслет, что она машет другой рук… → brazalete | — |
+| 16 | C: выбор | Perdió la ___ en la ensalada y nadie quiso repetir. — Она у… → esmeralda | — |
+| 17 | C: выбор | Llevaba una corbata tan ___ que nadie recuerda qué dijo. — … → llamativa | — |
+| 18 | W | новое слово: vistoso — яркий, нарядный | — |
+| 19 | W | новое слово: lucir — блистать; носить с гордостью | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (vistoso — яркий, нарядный…) | — |
+| 21 | I~: диктант | на слух «llamativo» → llamativo | — |
+| 22 | I: ввод | ¿Cómo se dice «изумруд»? (con el o la) → la esmeralda | — |
+| 23 | W | новое слово: sofisticado — изысканный, утончённый | — |
+| 24 | W | новое слово: distintivo — отличительный, характерный | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (sofisticado — изысканный, утончённый…) | — |
+| 26 | I: ввод | Un vestido muy ___.Очень нарядное платье. → vistoso | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (vistoso — яркий, нарядный…) | — |
+| 28 | I: ввод | Она прошлась в новом платье по всему дому. Дом промолчал. _… → Lució | — |
+| 29 | C: выбор | El pavo es ___ por detrás; por delante, un pollo con dudas.… → vistoso | — |
+| 30 | I: ввод | Es un rasgo ___.Это отличительная черта. → distintivo | — |
+| 31 | C: выбор | Pidió algo ___ y le trajeron un plato casi vacío. — Он попр… → sofisticado | — |
+| 32 | C: выбор | Su nota ___ es la risa: se oye desde la calle. — Её отличит… → distintiva | — |
+| 33 | C: выбор | Un traje negro, sin joyas, muy bien cortado. → sofisticado | — |
+| 34 | C: выбор | Unas botas rojas con luces. → llamativas | — |
+| 35 | C~: выбор на слух | на слух «Llevaba una corbata tan llamativa que n…» → На нём был такой броский галстук, что н… | — |
+| 36 | C~: выбор на слух | на слух «Lució el vestido nuevo por toda la casa…» → Она прошлась в новом платье по всему до… | — |
+| 37 | I~: диктант | на слух «Le regalaron un brazalete tan pesado qu…» → brazalete | — |
+| 38 | I~: диктант | на слух «Su nota distintiva es la risa: se oye d…» → distintiva | — |
+| 39 | B: сборка | Perdió la esmeralda en la ensalada y nadie quiso repetir. | — |
+| 40 | O: письмо по признакам | ¿Te han regalado alguna vez algo demasiado vistoso o demasi…; образец: Mi suegra me regaló unos aros dorados t… | — |
+| 41 | F: мастер фраз | O vistosa o invisible. | — |
 
-Сигнатура: `T(text+table+dialogue) C@joyas_76×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I M I C I C×4 C~×2 I~×2 B O F`
+Сигнатура: `T(text+table+dialogue) C@joyas_76×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I~ I W×2 M I M I C I C×4 C~×2 I~×2 B O F`
 
 ## Урок `como_si/uniforme` — «Crecerá»
 
 - **Цель:** примерить форму и сказать, что не так, не обидев портниху.
-- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** el taller de costura, retocar, encajar, abotonar, abrochar.
-- **Интерактив:** выбор 9, ввод 6, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 29 шагов, около 13 минут. **Новая лексика:** el taller de costura, retocar, encajar, abotonar, abrochar.
+- **Интерактив:** выбор 9, ввод 8, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -322,23 +330,25 @@
 | 10 | W | новое слово: abrochar — застёгивать (пуговицы, кнопки, ремень) | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (abotonar — застёгивать на пуговицы…) | — |
 | 12 | I~: диктант | на слух «retocar» → retocar | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (el taller de costura — швейная мастерская…) | — |
-| 14 | C: выбор | En el ___ se cosía poco y se sabía todo. — В швейной мастер… → taller de costura | — |
-| 15 | C: выбор | La historia ___ demasiado bien: nadie se la creyó. — Истори… → encajaba | — |
-| 16 | I: ввод | ¿Cómo se dice «застёгивать на пуговицы»? → abotonar | — |
-| 17 | C: выбор | Se ___ la camisa a oscuras y salió torcido a la vida. — Он … → abotonó | — |
-| 18 | C: выбор | «___ los cinturones», dijo la abuela, y sacó las fotos. — «… → Abróchense | — |
-| 19 | I: ввод | Он так отретушировал фото, что мать спросила, кто это. ___ … → Retocó | — |
-| 20 | B: сборка | La historia encajaba demasiado bien: nadie se la creyó. | — |
-| 21 | C~: выбор на слух | на слух «Retocó tanto la foto que su madre pregu…» → Он так отретушировал фото, что мать спр… | — |
-| 22 | C~: выбор на слух | на слух «Se abotonó la camisa a oscuras y salió …» → Он застегнулся в темноте и вышел в жизн… | — |
-| 23 | I: ввод | Me pongo la chaqueta y no puedo respirar: me ___. → aprieta | — |
-| 24 | I: ввод | Hace frío, así que ___ el abrigo, hijo. (tú) → abróchate | — |
-| 25 | I: ввод | La tapa no ___ en la caja: es más grande. → encaja | — |
-| 26 | O: письмо по признакам | Diseña un uniforme para tu trabajo o tu familia: prenda, te…; образец: En mi oficina, el uniforme sería un pij… | — |
-| 27 | F: мастер фраз | No me aprieta. Me abraza. | — |
+| 13 | I: ввод | ¿Cómo se dice «швейная мастерская»? (con el o la) → el taller de costura | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (el taller de costura — швейная мастерская…) | — |
+| 15 | C: выбор | En el ___ se cosía poco y se sabía todo. — В швейной мастер… → taller de costura | — |
+| 16 | C: выбор | La historia ___ demasiado bien: nadie se la creyó. — Истори… → encajaba | — |
+| 17 | I: ввод | ¿Cómo se dice «застёгивать на пуговицы»? → abotonar | — |
+| 18 | I: ввод | ¿Cómo se dice «подходить (по размеру), вставать на место»? → encajar | — |
+| 19 | C: выбор | Se ___ la camisa a oscuras y salió torcido a la vida. — Он … → abotonó | — |
+| 20 | C: выбор | «___ los cinturones», dijo la abuela, y sacó las fotos. — «… → Abróchense | — |
+| 21 | I: ввод | Он так отретушировал фото, что мать спросила, кто это. ___ … → Retocó | — |
+| 22 | B: сборка | La historia encajaba demasiado bien: nadie se la creyó. | — |
+| 23 | C~: выбор на слух | на слух «Retocó tanto la foto que su madre pregu…» → Он так отретушировал фото, что мать спр… | — |
+| 24 | C~: выбор на слух | на слух «Se abotonó la camisa a oscuras y salió …» → Он застегнулся в темноте и вышел в жизн… | — |
+| 25 | I: ввод | Me pongo la chaqueta y no puedo respirar: me ___. → aprieta | — |
+| 26 | I: ввод | Hace frío, así que ___ el abrigo, hijo. (tú) → abróchate | — |
+| 27 | I: ввод | La tapa no ___ en la caja: es más grande. → encaja | — |
+| 28 | O: письмо по признакам | Diseña un uniforme para tu trabajo o tu familia: prenda, te…; образец: En mi oficina, el uniforme sería un pij… | — |
+| 29 | F: мастер фраз | No me aprieta. Me abraza. | — |
 
-Сигнатура: `T(text+table+dialogue) C@prueba_76×3 W×3 M W×2 M I~ M C×2 I C×2 I B C~×2 I×3 O F`
+Сигнатура: `T(text+table+dialogue) C@prueba_76×3 W×3 M W×2 M I~ I M C×2 I×2 C×2 I B C~×2 I×3 O F`
 
 ## Урок `como_si/como_si_nada` — «¡Ni que fueras rico!»
 
@@ -377,8 +387,8 @@
 ## Урок `como_si/vocab_ropa` — «¿Qué le pongo a quién?»
 
 - **Цель:** подобрать каждому одежду по характеру.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** la americana cruzada, la americana de una fila, el traje de calle, el traje pantalón, la parka, el abrigo de pieles, voluminoso, la vestimenta.
-- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** la americana cruzada, la americana de una fila, el traje de calle, el traje pantalón, la parka, el abrigo de pieles, voluminoso, la vestimenta.
+- **Интерактив:** выбор 10, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -393,38 +403,40 @@
 | 9 | W | новое слово: el traje pantalón — брючный костюм | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el traje de calle — повседневный костюм…) | — |
 | 11 | I: ввод | Prefiero ___.Я предпочитаю однобортный пиджак. → la americana de una fila | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la americana cruzada — двубортный пиджак…) | — |
-| 13 | I: ввод | У двубортного пиджака шесть пуговиц; он умеет пользоваться … → americana cruzada | — |
-| 14 | C: выбор | Con una ___ se puede ir a una boda y a un banco sin cambiar… → americana de una fila | — |
-| 15 | C: выбор | Invitó a todos «en ___», y uno vino de semáforo. — Он позва… → traje de calle | — |
-| 16 | C: выбор | Con ___, la escalera se sube de dos en dos. — В брючном кос… → traje pantalón | — |
-| 17 | W | новое слово: la parka — парка | — |
-| 18 | W | новое слово: el abrigo de pieles — шуба | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la parka — парка…) | — |
-| 20 | I~: диктант | на слух «el traje de calle» → el traje de calle | — |
-| 21 | W | новое слово: voluminoso — объёмный, громоздкий | — |
-| 22 | W | новое слово: la vestimenta — одежда, облачение | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (voluminoso — объёмный, громоздкий…) | — |
-| 24 | I: ввод | Ya no se pone ___.Шубу она больше не носит. → el abrigo de pieles | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la parka — парка…) | — |
-| 26 | I: ввод | Подарок был объёмный, а дом — нет. Теперь они все втроём жи… → voluminoso | — |
-| 27 | I: ввод | В приглашении стояло «парадная одежда»; собака пришла в гал… → vestimenta | — |
-| 28 | I: ввод | Un paquete muy ___.Очень объёмная посылка. → voluminoso | — |
-| 29 | C: выбор | En los bolsillos de su ___ vive un invierno entero. — В кар… → parka | — |
-| 30 | C: выбор | Vendió el ___ y durmió mejor; el armario, también. — Она пр… → abrigo de pieles | — |
-| 31 | I: ввод | Seis botones, dos filas: una americana ___. (una palabra) → cruzada | — |
-| 32 | I: ввод | Chaqueta y pantalón a juego, para ella: un traje ___. (una … → pantalón | — |
-| 33 | I: ввод | Nieva y tienes que ir al pueblo a pie: te pones la ___. (un… → parka | — |
-| 34 | C~: выбор на слух | на слух «Invitó a todos «en traje de calle», y u…» → Он позвал всех «в уличных костюмах», и … | — |
-| 35 | C~: выбор на слух | на слух «Vendió el abrigo de pieles y durmió mej…» → Она продала шубу и стала лучше спать; ш… | — |
-| 36 | I~: диктант | на слух «Con traje pantalón, la escalera se sube…» → traje pantalón | — |
-| 37 | I~: диктант | на слух «La invitación decía «vestimenta elegant…» → vestimenta | — |
-| 38 | B: сборка | En los bolsillos de su parka vive un invierno entero. | — |
-| 39 | B: сборка | Un paquete muy voluminoso. | — |
-| 40 | O: письмо по признакам | Reparte la ropa de esta lección entre tres personas que con…; образец: A mi jefe, el abrigo de pieles, para qu… | — |
-| 41 | F: мастер фраз | Tengo calle. | — |
+| 12 | I: ввод | ¿Cómo se dice «двубортный пиджак»? (con el o la) → la americana cruzada | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la americana cruzada — двубортный пиджак…) | — |
+| 14 | I: ввод | У двубортного пиджака шесть пуговиц; он умеет пользоваться … → americana cruzada | — |
+| 15 | C: выбор | Con una ___ se puede ir a una boda y a un banco sin cambiar… → americana de una fila | — |
+| 16 | C: выбор | Invitó a todos «en ___», y uno vino de semáforo. — Он позва… → traje de calle | — |
+| 17 | C: выбор | Con ___, la escalera se sube de dos en dos. — В брючном кос… → traje pantalón | — |
+| 18 | W | новое слово: la parka — парка | — |
+| 19 | W | новое слово: el abrigo de pieles — шуба | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la parka — парка…) | — |
+| 21 | I~: диктант | на слух «el traje de calle» → el traje de calle | — |
+| 22 | I: ввод | ¿Cómo se dice «брючный костюм»? (con el o la) → el traje pantalón | — |
+| 23 | W | новое слово: voluminoso — объёмный, громоздкий | — |
+| 24 | W | новое слово: la vestimenta — одежда, облачение | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (voluminoso — объёмный, громоздкий…) | — |
+| 26 | I: ввод | Ya no se pone ___.Шубу она больше не носит. → el abrigo de pieles | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la parka — парка…) | — |
+| 28 | I: ввод | Подарок был объёмный, а дом — нет. Теперь они все втроём жи… → voluminoso | — |
+| 29 | I: ввод | В приглашении стояло «парадная одежда»; собака пришла в гал… → vestimenta | — |
+| 30 | I: ввод | Un paquete muy ___.Очень объёмная посылка. → voluminoso | — |
+| 31 | C: выбор | En los bolsillos de su ___ vive un invierno entero. — В кар… → parka | — |
+| 32 | C: выбор | Vendió el ___ y durmió mejor; el armario, también. — Она пр… → abrigo de pieles | — |
+| 33 | I: ввод | Seis botones, dos filas: una americana ___. (una palabra) → cruzada | — |
+| 34 | I: ввод | Chaqueta y pantalón a juego, para ella: un traje ___. (una … → pantalón | — |
+| 35 | I: ввод | Nieva y tienes que ir al pueblo a pie: te pones la ___. (un… → parka | — |
+| 36 | C~: выбор на слух | на слух «Invitó a todos «en traje de calle», y u…» → Он позвал всех «в уличных костюмах», и … | — |
+| 37 | C~: выбор на слух | на слух «Vendió el abrigo de pieles y durmió mej…» → Она продала шубу и стала лучше спать; ш… | — |
+| 38 | I~: диктант | на слух «Con traje pantalón, la escalera se sube…» → traje pantalón | — |
+| 39 | I~: диктант | на слух «La invitación decía «vestimenta elegant…» → vestimenta | — |
+| 40 | B: сборка | En los bolsillos de su parka vive un invierno entero. | — |
+| 41 | B: сборка | Un paquete muy voluminoso. | — |
+| 42 | O: письмо по признакам | Reparte la ropa de esta lección entre tres personas que con…; образец: A mi jefe, el abrigo de pieles, para qu… | — |
+| 43 | F: мастер фраз | Tengo calle. | — |
 
-Сигнатура: `T(text+table+dialogue) C@reparto_76×3 W×2 M W×2 M I M I C×3 W×2 M I~ W×2 M I M I×3 C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@reparto_76×3 W×2 M W×2 M I×2 M I C×3 W×2 M I~ I W×2 M I M I×3 C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `como_si/repaso_dos` — «Вспоминаем · крайне · блатной»
 
@@ -452,8 +464,8 @@
 ## Урок `como_si/vocab_rebajas` — «Liquidación por jubilación»
 
 - **Цель:** купить дёшево и понять, что написано на вывеске.
-- **Длина:** 32 шага, около 15 минут. **Новая лексика:** la liquidación, los saldos, la confección, el textil, por el estilo, oportunidades.
-- **Интерактив:** выбор 12, ввод 5, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 34 шага, около 16 минут. **Новая лексика:** la liquidación, los saldos, la confección, el textil, por el estilo, oportunidades.
+- **Интерактив:** выбор 12, ввод 7, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -474,23 +486,25 @@
 | 15 | W | новое слово: oportunidades — «отдел уценённых товаров» | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (el textil — текстиль, текстильное пр……) | — |
 | 17 | I: ввод | ¿Cómo se dice «готовая одежда; пошив»? (con el o la) → la confección | — |
-| 18 | M: пары | Relaciona las parejas: 3 пар (el textil — текстиль, текстильное пр……) | — |
-| 19 | I: ввод | Текстиль кормил весь городок, а потом остались одни разгово… → textil | — |
-| 20 | C: выбор | Me llamó sol, cielo y cosas ___, y luego me pidió dinero. —… → por el estilo | — |
-| 21 | I: ввод | Trabaja en ___.Он работает в текстильной отрасли. → el textil | — |
-| 22 | C: выбор | En ___ solo quedaban un esquí y mi vecina. — В отделе уценк… → oportunidades | — |
-| 23 | C: выбор | «TODO AL 70 %. CERRAMOS EL SÁBADO». → En una liquidación. | — |
-| 24 | C: выбор | «Traje de caballero. Tallas 48–56». → En una tienda de confección. | — |
-| 25 | C~: выбор на слух | на слух «En los saldos encontró un traje perfect…» → Среди уценённых вещей он нашёл костюм, … | — |
-| 26 | C~: выбор на слух | на слух «Me llamó sol, cielo y cosas por el esti…» → Он звал меня солнышком и всё в этом род… | — |
-| 27 | I~: диктант | на слух «Llevan veinte años en liquidación total…» → liquidación | — |
-| 28 | I~: диктант | на слух «En los saldos encontró un traje perfect…» → saldos | — |
-| 29 | B: сборка | En confección todos somos una letra, y yo soy dos. | — |
-| 30 | B: сборка | Trabaja en el textil. | — |
-| 31 | O: письмо по признакам | Escribe el cartel de una tienda que cierra (o que dice que …; образец: LIQUIDACIÓN TOTAL. Paraguas de señora, … | — |
-| 32 | F: мастер фраз | Desde 2009. | — |
+| 18 | I: ввод | ¿Cómo se dice «распродажа (всего товара)»? (con el o la) → la liquidación | — |
+| 19 | M: пары | Relaciona las parejas: 3 пар (el textil — текстиль, текстильное пр……) | — |
+| 20 | I: ввод | Текстиль кормил весь городок, а потом остались одни разгово… → textil | — |
+| 21 | C: выбор | Me llamó sol, cielo y cosas ___, y luego me pidió dinero. —… → por el estilo | — |
+| 22 | I: ввод | Trabaja en ___.Он работает в текстильной отрасли. → el textil | — |
+| 23 | I: ввод | ¿Cómo se dice «остатки по сниженным ценам»? (con el o la) → los saldos | — |
+| 24 | C: выбор | En ___ solo quedaban un esquí y mi vecina. — В отделе уценк… → oportunidades | — |
+| 25 | C: выбор | «TODO AL 70 %. CERRAMOS EL SÁBADO». → En una liquidación. | — |
+| 26 | C: выбор | «Traje de caballero. Tallas 48–56». → En una tienda de confección. | — |
+| 27 | C~: выбор на слух | на слух «En los saldos encontró un traje perfect…» → Среди уценённых вещей он нашёл костюм, … | — |
+| 28 | C~: выбор на слух | на слух «Me llamó sol, cielo y cosas por el esti…» → Он звал меня солнышком и всё в этом род… | — |
+| 29 | I~: диктант | на слух «Llevan veinte años en liquidación total…» → liquidación | — |
+| 30 | I~: диктант | на слух «En los saldos encontró un traje perfect…» → saldos | — |
+| 31 | B: сборка | En confección todos somos una letra, y yo soy dos. | — |
+| 32 | B: сборка | Trabaja en el textil. | — |
+| 33 | O: письмо по признакам | Escribe el cartel de una tienda que cierra (o que dice que …; образец: LIQUIDACIÓN TOTAL. Paraguas de señora, … | — |
+| 34 | F: мастер фраз | Desde 2009. | — |
 
-Сигнатура: `T(text+table+dialogue) C@saldos_76×3 W×3 M×2 C×3 W×3 M I M I C I C×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@saldos_76×3 W×3 M×2 C×3 W×3 M I×2 M I C I×2 C×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `como_si/escucha_dos` — «На слух · Одежда»
 
@@ -572,8 +586,8 @@
 ## Урок `como_si/vocab_lana` — «Bufanda para una serpiente»
 
 - **Цель:** научиться чему-то руками и продать это туристам.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** hacer punto, tejer, los artículos de artesanía, los artículos de género de punto, el pulóver.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** hacer punto, tejer, los artículos de artesanía, los artículos de género de punto, el pulóver.
+- **Интерактив:** выбор 10, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -593,20 +607,22 @@
 | 14 | W | новое слово: el pulóver — пуловер; на Кубе — футболка | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (los artículos de género … — трикотажные изделия…) | — |
 | 16 | I: ввод | ¿Cómo se dice «вязать (спицами)»? → hacer punto | — |
-| 17 | C: выбор | «___ para señora y caballero», decía el cartel. Dentro habí… → Artículos de género de punto | — |
-| 18 | C: выбор | Pidió un ___ en La Habana y pasó frío: le dieron una camise… → pulóver | — |
-| 19 | I: ввод | Она связала свитер с тремя рукавами — вдруг кому-то понадоб… → Tejió | — |
-| 20 | I~: диктант | на слух «los artículos de género de punto» → los artículos de género de punto | — |
-| 21 | B: сборка | Mi abuela hace punto por la noche. | — |
-| 22 | B: сборка | Ha tejido un gorro. | — |
-| 23 | C~: выбор на слух | на слух «Hace punto en las reuniones; sale con m…» → Она вяжет на совещаниях: выходит с поло… | — |
-| 24 | C~: выбор на слух | на слух «Tejió un jersey de tres mangas: por si …» → Она связала свитер с тремя рукавами — в… | — |
-| 25 | I: ввод | Con dos agujas y lana, mi tía hace ___. → punto | — |
-| 26 | I: ввод | Mi abuela ha ___ una bufanda de cuatro metros. (связать) → tejido | — |
-| 27 | O: письмо по признакам | Describe algo hecho a mano (por ti o por alguien): qué es, …; образец: Mi padre me hizo una silla. Tiene cuatr… | — |
-| 28 | F: мастер фраз | Ni en el mismo par. | — |
+| 17 | I: ввод | ¿Cómo se dice «вязать; ткать»? → tejer | — |
+| 18 | C: выбор | «___ para señora y caballero», decía el cartel. Dentro habí… → Artículos de género de punto | — |
+| 19 | C: выбор | Pidió un ___ en La Habana y pasó frío: le dieron una camise… → pulóver | — |
+| 20 | I: ввод | Она связала свитер с тремя рукавами — вдруг кому-то понадоб… → Tejió | — |
+| 21 | I~: диктант | на слух «los artículos de género de punto» → los artículos de género de punto | — |
+| 22 | I: ввод | ¿Cómo se dice «изделия ручной работы, народных промыслов»? … → los artículos de artesanía | — |
+| 23 | B: сборка | Mi abuela hace punto por la noche. | — |
+| 24 | B: сборка | Ha tejido un gorro. | — |
+| 25 | C~: выбор на слух | на слух «Hace punto en las reuniones; sale con m…» → Она вяжет на совещаниях: выходит с поло… | — |
+| 26 | C~: выбор на слух | на слух «Tejió un jersey de tres mangas: por si …» → Она связала свитер с тремя рукавами — в… | — |
+| 27 | I: ввод | Con dos agujas y lana, mi tía hace ___. → punto | — |
+| 28 | I: ввод | Mi abuela ha ___ una bufanda de cuatro metros. (связать) → tejido | — |
+| 29 | O: письмо по признакам | Describe algo hecho a mano (por ti o por alguien): qué es, …; образец: Mi padre me hizo una silla. Tiene cuatr… | — |
+| 30 | F: мастер фраз | Ni en el mismo par. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lana_76×3 W×3 M×2 C×3 W×2 M I C×2 I I~ B×2 C~×2 I×2 O F`
+Сигнатура: `T(text+table+dialogue) C@lana_76×3 W×3 M×2 C×3 W×2 M I×2 C×2 I I~ I B×2 C~×2 I×2 O F`
 
 ## Урок `como_si/plan` — «Me sobra manga y me falta aire»
 

@@ -9,8 +9,8 @@
 ## Урок `una_vida/picasso` — «La vida de Picasso»
 
 - **Цель:** понять короткую биографию и сказать, где вы родились.
-- **Длина:** 32 шага, около 15 минут. **Новая лексика:** la vida, nacer, morir, el mundo, el pintor / la pintora, pintar, el cuadro, famoso/a.
-- **Интерактив:** выбор 8, ввод 6, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 34 шага, около 16 минут. **Новая лексика:** la vida, nacer, morir, el mundo, el pintor / la pintora, pintar, el cuadro, famoso/a.
+- **Интерактив:** выбор 8, ввод 8, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -21,39 +21,41 @@
 | 5 | W | новое слово: el mundo — мир, свет | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (morir — умирать…) | — |
 | 7 | I: ввод | рождаться → nacer | — |
-| 8 | M: пары | Соедините пары: 4 пар (nacer — рождаться…) | — |
-| 9 | W | новое слово: el pintor / la pintora — художник, художница | — |
-| 10 | W | новое слово: pintar — писать красками, рисовать | — |
-| 11 | M: пары | Найдите пары по памяти: 3 пар (el pintor / la pintora — художник, художница…) | — |
-| 12 | I~: диктант | на слух «morir» → morir | — |
-| 13 | W | новое слово: el cuadro — картина | — |
-| 14 | W | новое слово: famoso/a — знаменитый, известный | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (el cuadro — картина…) | — |
-| 16 | I: ввод | писать красками, рисовать → pintar | — |
-| 17 | C: выбор | Picasso es un ___ muy famoso. → pintor | — |
-| 18 | C~: выбор на слух | на слух «Es un cuadro muy famoso.» → Это очень известная картина. | — |
-| 19 | I: ввод | картина → el cuadro | — |
-| 20 | T: text + reading | Биография — это цепочка дат и событий. Прочитайте, как прошла жизнь Пикассо. | — |
-| 21 | C: выбор | ¿Dónde nació Picasso? → En Málaga. | `picasso` |
-| 22 | C: выбор | ¿Qué hizo Picasso a los ocho años? → Pintó su primer cuadro. | `picasso` |
-| 23 | C: выбор | ¿En qué año pintó el «Guernica»? → En 1937. | `picasso` |
-| 24 | C: выбор | ¿Cuántos años vivió Picasso? → Noventa y uno. | `picasso` |
-| 25 | I: ввод | ¿En qué año nació Picasso? → En 1881 | `picasso` |
-| 26 | I: ввод | Как в тексте сказано «он умер в 1973 году»? → Murió en 1973 | `picasso` |
-| 27 | T: text | О себе говорят nací — «я родился, я родилась»: Nací en Kiev. О другом человеке — nació: M… | — |
-| 28 | C: выбор | Вы родились в Киеве. → Nací en Kiev. | — |
-| 29 | C: выбор | Mi abuelo ___ en 1940 y ___ en 2015. → nació … murió | — |
-| 30 | B: сборка | Picasso nació en Málaga en 1881. | — |
-| 31 | B: сборка | Es uno de los pintores más famosos del mundo. | — |
-| 32 | O: письмо по признакам | ¿Dónde naciste? Ответьте о себе одной фразой.; образец: Nací en Kiev. | — |
+| 8 | I: ввод | жизнь → la vida | — |
+| 9 | M: пары | Соедините пары: 4 пар (nacer — рождаться…) | — |
+| 10 | W | новое слово: el pintor / la pintora — художник, художница | — |
+| 11 | W | новое слово: pintar — писать красками, рисовать | — |
+| 12 | M: пары | Найдите пары по памяти: 3 пар (el pintor / la pintora — художник, художница…) | — |
+| 13 | I~: диктант | на слух «morir» → morir | — |
+| 14 | I: ввод | мир, свет → el mundo | — |
+| 15 | W | новое слово: el cuadro — картина | — |
+| 16 | W | новое слово: famoso/a — знаменитый, известный | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el cuadro — картина…) | — |
+| 18 | I: ввод | писать красками, рисовать → pintar | — |
+| 19 | C: выбор | Picasso es un ___ muy famoso. → pintor | — |
+| 20 | C~: выбор на слух | на слух «Es un cuadro muy famoso.» → Это очень известная картина. | — |
+| 21 | I: ввод | картина → el cuadro | — |
+| 22 | T: text + reading | Биография — это цепочка дат и событий. Прочитайте, как прошла жизнь Пикассо. | — |
+| 23 | C: выбор | ¿Dónde nació Picasso? → En Málaga. | `picasso` |
+| 24 | C: выбор | ¿Qué hizo Picasso a los ocho años? → Pintó su primer cuadro. | `picasso` |
+| 25 | C: выбор | ¿En qué año pintó el «Guernica»? → En 1937. | `picasso` |
+| 26 | C: выбор | ¿Cuántos años vivió Picasso? → Noventa y uno. | `picasso` |
+| 27 | I: ввод | ¿En qué año nació Picasso? → En 1881 | `picasso` |
+| 28 | I: ввод | Как в тексте сказано «он умер в 1973 году»? → Murió en 1973 | `picasso` |
+| 29 | T: text | О себе говорят nací — «я родился, я родилась»: Nací en Kiev. О другом человеке — nació: M… | — |
+| 30 | C: выбор | Вы родились в Киеве. → Nací en Kiev. | — |
+| 31 | C: выбор | Mi abuelo ___ en 1940 y ___ en 2015. → nació … murió | — |
+| 32 | B: сборка | Picasso nació en Málaga en 1881. | — |
+| 33 | B: сборка | Es uno de los pintores más famosos del mundo. | — |
+| 34 | O: письмо по признакам | ¿Dónde naciste? Ответьте о себе одной фразой.; образец: Nací en Kiev. | — |
 
-Сигнатура: `W×2 M W×2 M I M W×2 M I~ W×2 M I C C~ I T(text+reading) C@picasso×4 I@picasso×2 T(text) C×2 B×2 O`
+Сигнатура: `W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C C~ I T(text+reading) C@picasso×4 I@picasso×2 T(text) C×2 B×2 O`
 
 ## Урок `una_vida/anos` — «Годы: mil novecientos noventa»
 
 - **Цель:** назвать год и понять его на слух.
-- **Длина:** 34 шага, около 14 минут. **Новая лексика:** ciento, doscientos/as, quinientos/as, setecientos/as, novecientos/as, ¿En qué año?, el siglo.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 36 шагов, около 15 минут. **Новая лексика:** ciento, doscientos/as, quinientos/as, setecientos/as, novecientos/as, ¿En qué año?, el siglo.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -66,39 +68,41 @@
 | 7 | W | новое слово: novecientos/as — девятьсот | — |
 | 8 | M: пары | Найдите пары по памяти: 3 пар (setecientos/as — семьсот…) | — |
 | 9 | C: выбор |  → doscientos/as | — |
-| 10 | M: пары | Соедините пары: 5 пар (200 — doscientos…) | — |
-| 11 | I: ввод | 500 → quinientos | — |
-| 12 | I: ввод | 900 → novecientos | — |
-| 13 | I: ввод | 150 → ciento cincuenta | — |
-| 14 | T: rule | Год читается как обычное число — тысячи, сотни, десятки: 1995 — mil novecientos noventa y… | — |
-| 15 | C: выбор | mil novecientos ochenta y cinco → 1985 | — |
-| 16 | C: выбор | dos mil veintidós → 2022 | — |
-| 17 | C~: выбор на слух | на слух «mil ochocientos ochenta y uno» → 1881 | — |
-| 18 | I~: диктант | на слух «mil novecientos noventa y dos» → 1992 | — |
-| 19 | I~: диктант | на слух «dos mil diez» → 2010 | — |
-| 20 | I~: диктант | на слух «mil novecientos setenta y tres» → 1973 | — |
-| 21 | I~: диктант | на слух «dos mil veinticinco» → 2025 | — |
-| 22 | I: ввод | 2020 → dos mil veinte | — |
-| 23 | I: ввод | 1999 → mil novecientos noventa y nueve | — |
-| 24 | W | новое слово: ¿En qué año? — в каком году? | — |
-| 25 | W | новое слово: el siglo — век, столетие | — |
-| 26 | M: пары | Найдите пары по памяти: 3 пар (¿En qué año? — в каком году?…) | — |
-| 27 | C: выбор |  → novecientos/as | — |
-| 28 | C: выбор | Вы родились в 1990 году. → Nací en mil novecientos noventa. | — |
-| 29 | C: выбор | 1937 — ¿qué siglo es? → El siglo veinte. | — |
-| 30 | B: сборка | ¿En qué año naciste? | — |
-| 31 | I: ввод | в каком году? → ¿En qué año? | — |
-| 32 | O: письмо по признакам | ¿En qué año naciste? Ответьте фразой и напишите год словами.; образец: Nací en mil novecientos noventa. | — |
-| 33 | Q: тест | Как сказать «500»? → quinientos | — |
-| 34 | Q: тест | mil novecientos sesenta y seis → 1966 | — |
+| 10 | I: ввод | сто (перед другим числом) → ciento | — |
+| 11 | M: пары | Соедините пары: 5 пар (200 — doscientos…) | — |
+| 12 | I: ввод | 500 → quinientos | — |
+| 13 | I: ввод | 900 → novecientos | — |
+| 14 | I: ввод | 150 → ciento cincuenta | — |
+| 15 | T: rule | Год читается как обычное число — тысячи, сотни, десятки: 1995 — mil novecientos noventa y… | — |
+| 16 | C: выбор | mil novecientos ochenta y cinco → 1985 | — |
+| 17 | C: выбор | dos mil veintidós → 2022 | — |
+| 18 | C~: выбор на слух | на слух «mil ochocientos ochenta y uno» → 1881 | — |
+| 19 | I~: диктант | на слух «mil novecientos noventa y dos» → 1992 | — |
+| 20 | I~: диктант | на слух «dos mil diez» → 2010 | — |
+| 21 | I~: диктант | на слух «mil novecientos setenta y tres» → 1973 | — |
+| 22 | I~: диктант | на слух «dos mil veinticinco» → 2025 | — |
+| 23 | I: ввод | 2020 → dos mil veinte | — |
+| 24 | I: ввод | 1999 → mil novecientos noventa y nueve | — |
+| 25 | W | новое слово: ¿En qué año? — в каком году? | — |
+| 26 | W | новое слово: el siglo — век, столетие | — |
+| 27 | M: пары | Найдите пары по памяти: 3 пар (¿En qué año? — в каком году?…) | — |
+| 28 | C: выбор |  → novecientos/as | — |
+| 29 | C: выбор | Вы родились в 1990 году. → Nací en mil novecientos noventa. | — |
+| 30 | C: выбор | 1937 — ¿qué siglo es? → El siglo veinte. | — |
+| 31 | B: сборка | ¿En qué año naciste? | — |
+| 32 | I: ввод | в каком году? → ¿En qué año? | — |
+| 33 | I: ввод | век, столетие → el siglo | — |
+| 34 | O: письмо по признакам | ¿En qué año naciste? Ответьте фразой и напишите год словами.; образец: Nací en mil novecientos noventa. | — |
+| 35 | Q: тест | Как сказать «500»? → quinientos | — |
+| 36 | Q: тест | mil novecientos sesenta y seis → 1966 | — |
 
-Сигнатура: `T(text+table) W×3 M W×2 M V M I×3 T(rule) C×2 C~ I~×4 I×2 W×2 M V C×2 B I O Q×2`
+Сигнатура: `T(text+table) W×3 M W×2 M V I M I×3 T(rule) C×2 C~ I~×4 I×2 W×2 M V C×2 B I×2 O Q×2`
 
 ## Урок `una_vida/etapas` — «Этапы жизни»
 
 - **Цель:** рассказать о главных событиях в жизни человека — вырос, переехал, женился.
-- **Длина:** 32 шага, около 15 минут. **Новая лексика:** crecer, mudarse, casarse, la boda, jubilarse, a los... años.
-- **Интерактив:** выбор 8, ввод 9, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 34 шага, около 15 минут. **Новая лексика:** crecer, mudarse, casarse, la boda, jubilarse, a los... años.
+- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -113,35 +117,37 @@
 | 9 | W | новое слово: a los... años — в … лет | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la boda — свадьба…) | — |
 | 11 | I: ввод | жениться, выходить замуж → casarse | — |
-| 12 | I: ввод | свадьба → la boda | — |
-| 13 | C: выбор | ¿Dónde nació la abuela de Lucía? → En un pueblo de Andalucía. | `abuelos` |
-| 14 | C: выбор | ¿Para qué se mudó a Madrid? → Para trabajar. | `abuelos` |
-| 15 | C: выбор | ¿En qué año se casaron los abuelos? → En 1967. | `abuelos` |
-| 16 | C: выбор | ¿Qué hizo la abuela en 2010? → Se jubiló. | `abuelos` |
-| 17 | T: compare | Когда это случилось | — |
-| 18 | M: пары | Соедините пары: 6 пар (nacer — родиться…) | — |
-| 19 | I: ввод | Mi hermana (casarse) se ___ en 2019. → casó | — |
-| 20 | I: ввод | A los veinte años (yo, empezar) ___ a trabajar. → empecé | — |
-| 21 | I: ввод | Mis padres se (conocer) ___ en la universidad. → conocieron | — |
-| 22 | I: ввод | Mi abuelo (jubilarse) se ___ a los sesenta y cinco años. → jubiló | — |
-| 23 | I: ввод | (yo, crecer) ___ en una ciudad pequeña. → crecí | — |
-| 24 | C~: выбор на слух | на слух «Me casé a los treinta años.» → Я женился в тридцать лет. | — |
-| 25 | C~: выбор на слух | на слух «Fue una boda muy bonita.» → Это была очень красивая свадьба. | — |
-| 26 | B: сборка | Mis abuelos se casaron en 1967. | — |
-| 27 | B: сборка | A los dieciocho años se mudó a Madrid. | — |
-| 28 | I: ввод | Я вырос в Одессе. → Crecí en Odesa | — |
-| 29 | I: ввод | В двадцать лет я начал работать. → A los veinte años empecé a trabajar | — |
-| 30 | O: письмо по признакам | Напишите две-три фразы о родителях или о бабушке с дедушкой…; образец: Mi madre nació en Odesa en 1965. Mis pa… | — |
-| 31 | Q: тест | A ___ veinte años me mudé a Valencia. → los | — |
-| 32 | Q: тест | Mis padres ___ en 1990: fue una boda pequeña. → se casaron | — |
+| 12 | I: ввод | расти, вырастать → crecer | — |
+| 13 | I: ввод | свадьба → la boda | — |
+| 14 | I: ввод | переезжать → mudarse | — |
+| 15 | C: выбор | ¿Dónde nació la abuela de Lucía? → En un pueblo de Andalucía. | `abuelos` |
+| 16 | C: выбор | ¿Para qué se mudó a Madrid? → Para trabajar. | `abuelos` |
+| 17 | C: выбор | ¿En qué año se casaron los abuelos? → En 1967. | `abuelos` |
+| 18 | C: выбор | ¿Qué hizo la abuela en 2010? → Se jubiló. | `abuelos` |
+| 19 | T: compare | Когда это случилось | — |
+| 20 | M: пары | Соедините пары: 6 пар (nacer — родиться…) | — |
+| 21 | I: ввод | Mi hermana (casarse) se ___ en 2019. → casó | — |
+| 22 | I: ввод | A los veinte años (yo, empezar) ___ a trabajar. → empecé | — |
+| 23 | I: ввод | Mis padres se (conocer) ___ en la universidad. → conocieron | — |
+| 24 | I: ввод | Mi abuelo (jubilarse) se ___ a los sesenta y cinco años. → jubiló | — |
+| 25 | I: ввод | (yo, crecer) ___ en una ciudad pequeña. → crecí | — |
+| 26 | C~: выбор на слух | на слух «Me casé a los treinta años.» → Я женился в тридцать лет. | — |
+| 27 | C~: выбор на слух | на слух «Fue una boda muy bonita.» → Это была очень красивая свадьба. | — |
+| 28 | B: сборка | Mis abuelos se casaron en 1967. | — |
+| 29 | B: сборка | A los dieciocho años se mudó a Madrid. | — |
+| 30 | I: ввод | Я вырос в Одессе. → Crecí en Odesa | — |
+| 31 | I: ввод | В двадцать лет я начал работать. → A los veinte años empecé a trabajar | — |
+| 32 | O: письмо по признакам | Напишите две-три фразы о родителях или о бабушке с дедушкой…; образец: Mi madre nació en Odesa en 1965. Mis pa… | — |
+| 33 | Q: тест | A ___ veinte años me mudé a Valencia. → los | — |
+| 34 | Q: тест | Mis padres ___ en 1990: fue una boda pequeña. → se casaron | — |
 
-Сигнатура: `T(text+dialogue) W×3 M×2 W×3 M I×2 C@abuelos×4 T(compare) M I×5 C~×2 B×2 I×2 O Q×2`
+Сигнатура: `T(text+dialogue) W×3 M×2 W×3 M I×4 C@abuelos×4 T(compare) M I×5 C~×2 B×2 I×2 O Q×2`
 
 ## Урок `una_vida/hace_anos` — «Hace dos años: сколько времени назад»
 
 - **Цель:** сказать, сколько времени назад что-то случилось.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** hace poco, hace mucho, último/a, por primera vez.
-- **Интерактив:** выбор 6, ввод 7, сборка 3, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** hace poco, hace mucho, último/a, por primera vez.
+- **Интерактив:** выбор 6, ввод 8, сборка 3, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -158,20 +164,21 @@
 | 11 | W | новое слово: por primera vez — впервые, в первый раз | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (último/a — последний…) | — |
 | 13 | I: ввод | Me mudé ___.Я недавно переехал. → hace poco | — |
-| 14 | C: выбор | Вы приехали три года назад. → Hace tres años. | — |
-| 15 | C~: выбор на слух | на слух «Estuve en México hace mucho.» → Я был в Мексике давно. | — |
-| 16 | C: выбор | Mi hermana se casó ___: la boda fue en septiembre. → hace poco | — |
-| 17 | B: сборка | por primera vez | — |
-| 18 | C~: выбор на слух | на слух «¿Cuándo fuiste al cine por última vez?» → Когда ты в последний раз ходил в кино? | — |
-| 19 | B: сборка | En 2019 fui a España por primera vez. | — |
-| 20 | B: сборка | Mis padres se casaron hace treinta años. | — |
-| 21 | I: ввод | Я приехал в Мадрид два года назад. → Llegué a Madrid hace dos años | — |
-| 22 | I: ввод | Мы познакомились недавно. → Nos conocimos hace poco | — |
-| 23 | O: письмо по признакам | ¿Cuándo empezaste a estudiar español? ¿Cuándo fuiste al cin…; образец: Empecé a estudiar español hace un año. … | — |
-| 24 | Q: тест | Llegué a Madrid ___ dos años. → hace | — |
-| 25 | Q: тест | Vivo en Madrid ___ dos años. → desde hace | — |
+| 14 | I: ввод | давно → hace mucho | — |
+| 15 | C: выбор | Вы приехали три года назад. → Hace tres años. | — |
+| 16 | C~: выбор на слух | на слух «Estuve en México hace mucho.» → Я был в Мексике давно. | — |
+| 17 | C: выбор | Mi hermana se casó ___: la boda fue en septiembre. → hace poco | — |
+| 18 | B: сборка | por primera vez | — |
+| 19 | C~: выбор на слух | на слух «¿Cuándo fuiste al cine por última vez?» → Когда ты в последний раз ходил в кино? | — |
+| 20 | B: сборка | En 2019 fui a España por primera vez. | — |
+| 21 | B: сборка | Mis padres se casaron hace treinta años. | — |
+| 22 | I: ввод | Я приехал в Мадрид два года назад. → Llegué a Madrid hace dos años | — |
+| 23 | I: ввод | Мы познакомились недавно. → Nos conocimos hace poco | — |
+| 24 | O: письмо по признакам | ¿Cuándo empezaste a estudiar español? ¿Cuándo fuiste al cin…; образец: Empecé a estudiar español hace un año. … | — |
+| 25 | Q: тест | Llegué a Madrid ___ dos años. → hace | — |
+| 26 | Q: тест | Vivo en Madrid ___ dos años. → desde hace | — |
 
-Сигнатура: `T(text+compare) S I×4 W×2 M W×2 M I C C~ C B C~ B×2 I×2 O Q×2`
+Сигнатура: `T(text+compare) S I×4 W×2 M W×2 M I×2 C C~ C B C~ B×2 I×2 O Q×2`
 
 ## Урок `una_vida/uso_espanol_y_yo_vocab_aula_a2` — «Что взять на занятия?»
 
@@ -215,8 +222,8 @@
 ## Урок `una_vida/otros_irregulares` — «Pude, quise, vine, dije»
 
 - **Цель:** сказать, что вы не смогли, захотели, пришли и что вам сказали.
-- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** venir, decir, la verdad, la noticia, por fin.
-- **Интерактив:** выбор 6, ввод 10, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 32 шага, около 14 минут. **Новая лексика:** venir, decir, la verdad, la noticia, por fin.
+- **Интерактив:** выбор 6, ввод 12, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -239,25 +246,27 @@
 | 17 | W | новое слово: por fin — наконец, наконец-то | — |
 | 18 | M: пары | Найдите пары по памяти: 3 пар (la verdad — правда…) | — |
 | 19 | I: ввод | говорить, сказать → decir | — |
-| 20 | C~: выбор на слух | на слух «No pude venir porque tuve que trabajar.» → Я не смог прийти, потому что мне пришло… | — |
-| 21 | C~: выбор на слух | на слух «Por fin me dijo la verdad.» → Наконец он сказал мне правду. | — |
-| 22 | M: пары | Вопрос — ответ: 4 пар (¿Por qué no viniste? — No pude: tuve un examen.…) | — |
-| 23 | I~: диктант | на слух «la noticia» → la noticia | — |
-| 24 | B: сборка | Ayer no pude ir a clase. | — |
-| 25 | B: сборка | Mi abuelo vino a Madrid por primera vez. | — |
-| 26 | I: ввод | Что он сказал? → ¿Qué dijo? | — |
-| 27 | I: ввод | Я не смог прийти. → No pude venir | — |
-| 28 | O: письмо по признакам | Что вы не смогли сделать на прошлой неделе и почему? Напиши…; образец: La semana pasada no pude ir a clase por… | — |
-| 29 | Q: тест | — ¿Qué te ___ el médico? — Que tengo que descansar. → dijo | — |
-| 30 | Q: тест | Ayer mis amigos no ___ venir. → pudieron | — |
+| 20 | I: ввод | приходить, приезжать (сюда) → venir | — |
+| 21 | C~: выбор на слух | на слух «No pude venir porque tuve que trabajar.» → Я не смог прийти, потому что мне пришло… | — |
+| 22 | C~: выбор на слух | на слух «Por fin me dijo la verdad.» → Наконец он сказал мне правду. | — |
+| 23 | M: пары | Вопрос — ответ: 4 пар (¿Por qué no viniste? — No pude: tuve un examen.…) | — |
+| 24 | I~: диктант | на слух «la noticia» → la noticia | — |
+| 25 | I: ввод | правда → la verdad | — |
+| 26 | B: сборка | Ayer no pude ir a clase. | — |
+| 27 | B: сборка | Mi abuelo vino a Madrid por primera vez. | — |
+| 28 | I: ввод | Что он сказал? → ¿Qué dijo? | — |
+| 29 | I: ввод | Я не смог прийти. → No pude venir | — |
+| 30 | O: письмо по признакам | Что вы не смогли сделать на прошлой неделе и почему? Напиши…; образец: La semana pasada no pude ir a clase por… | — |
+| 31 | Q: тест | — ¿Qué te ___ el médico? — Que tengo que descansar. → dijo | — |
+| 32 | Q: тест | Ayer mis amigos no ___ venir. → pudieron | — |
 
-Сигнатура: `T(text) W×2 M T(compare) C×2 T(text+table+more) I×6 W×3 M I C~×2 M I~ B×2 I×2 O Q×2`
+Сигнатура: `T(text) W×2 M T(compare) C×2 T(text+table+more) I×6 W×3 M I×2 C~×2 M I~ I B×2 I×2 O Q×2`
 
 ## Урок `una_vida/lectura` — «La vida de mi abuelo»
 
 - **Цель:** понять рассказ о жизни человека и написать биографию близкого.
-- **Длина:** 22 шага, около 14 минут. **Новая лексика:** de niño / de niña, la capital, al principio, el éxito.
-- **Интерактив:** выбор 10, ввод 3, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 24 шага, около 15 минут. **Новая лексика:** de niño / de niña, la capital, al principio, el éxito.
+- **Интерактив:** выбор 10, ввод 5, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -268,34 +277,36 @@
 | 5 | W | новое слово: el éxito — успех | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (al principio — сначала, поначалу…) | — |
 | 7 | C: выбор |  → de niño / de niña | — |
-| 8 | C: выбор | Kiev es la ___ de Ucrania. → capital | — |
-| 9 | C~: выбор на слух | на слух «Al principio fue muy difícil.» → Поначалу было очень трудно. | — |
-| 10 | C: выбор | ___ viví en un pueblo pequeño; ahora vivo en la capital. → De niño | — |
-| 11 | I: ввод | успех → el éxito | — |
-| 12 | C: выбор | La película tuvo mucho ___: la vio todo el mundo. → éxito | — |
-| 13 | T: text + reading | Диего рассказывает о своём дедушке из Мексики. | — |
-| 14 | C: выбор | ¿Por qué no pudo ir mucho a la escuela? → Porque tuvo que trabajar en el campo. | `abuelo` |
-| 15 | C: выбор | ¿Qué hizo a los dieciséis años? → Se mudó a la capital. | `abuelo` |
-| 16 | C: выбор | ¿Dónde conoció a su mujer? → En un restaurante. | `abuelo` |
-| 17 | C: выбор | ¿Cuándo se jubiló? → Hace quince años. | `abuelo` |
-| 18 | C: выбор | ¿Qué quiere hacer ahora? → Aprender inglés. | `abuelo` |
-| 19 | S: группы | До 1970 года или после?: antes de 1970 / después de 1970 | `abuelo` |
-| 20 | I: ввод | ¿Cuántos hijos tuvieron los abuelos? → Cuatro | `abuelo` |
-| 21 | I: ввод | Как в тексте сказано «поначалу было очень трудно»? → Al principio fue muy difícil | `abuelo` |
-| 22 | O: письмо по признакам | Напишите биографию человека из вашей семьи или известного ч…; образец: Mi abuela Olga nació en 1950 en un pueb… | — |
+| 8 | I: ввод | столица → la capital | — |
+| 9 | C: выбор | Kiev es la ___ de Ucrania. → capital | — |
+| 10 | C~: выбор на слух | на слух «Al principio fue muy difícil.» → Поначалу было очень трудно. | — |
+| 11 | C: выбор | ___ viví en un pueblo pequeño; ahora vivo en la capital. → De niño | — |
+| 12 | I: ввод | успех → el éxito | — |
+| 13 | I: ввод | сначала, поначалу → al principio | — |
+| 14 | C: выбор | La película tuvo mucho ___: la vio todo el mundo. → éxito | — |
+| 15 | T: text + reading | Диего рассказывает о своём дедушке из Мексики. | — |
+| 16 | C: выбор | ¿Por qué no pudo ir mucho a la escuela? → Porque tuvo que trabajar en el campo. | `abuelo` |
+| 17 | C: выбор | ¿Qué hizo a los dieciséis años? → Se mudó a la capital. | `abuelo` |
+| 18 | C: выбор | ¿Dónde conoció a su mujer? → En un restaurante. | `abuelo` |
+| 19 | C: выбор | ¿Cuándo se jubiló? → Hace quince años. | `abuelo` |
+| 20 | C: выбор | ¿Qué quiere hacer ahora? → Aprender inglés. | `abuelo` |
+| 21 | S: группы | До 1970 года или после?: antes de 1970 / después de 1970 | `abuelo` |
+| 22 | I: ввод | ¿Cuántos hijos tuvieron los abuelos? → Cuatro | `abuelo` |
+| 23 | I: ввод | Как в тексте сказано «поначалу было очень трудно»? → Al principio fue muy difícil | `abuelo` |
+| 24 | O: письмо по признакам | Напишите биографию человека из вашей семьи или известного ч…; образец: Mi abuela Olga nació en 1950 en un pueb… | — |
 
-Сигнатура: `W×2 M W×2 M V C C~ C I C T(text+reading) C@abuelo×5 S I@abuelo×2 O`
+Сигнатура: `W×2 M W×2 M V I C C~ C I×2 C T(text+reading) C@abuelo×5 S I@abuelo×2 O`
 
 ## Урок `una_vida/mision` — «Расскажите о себе»
 
 - **Цель:** понять рассказ человека о его жизни и рассказать о своей.
-- **Длина:** 16 шагов, около 14 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 1, сборка 1, письмо 6; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 16 шагов, около 13 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 1, письмо 6; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Habló con el jefe.» → Он поговорил с начальником. | — |
-| 2 | B: сборка | El sábado hicimos un picnic y nos reímos mucho. | — |
+| 1 | C: выбор | Mi equipo ___ el partido: tres a cero. → ganó | — |
+| 2 | C~: выбор на слух | на слух «El sábado estuvimos en un pueblo muy bo…» → В субботу мы были в очень красивом горо… | — |
 | 3 | T: text + dialogue | Первое занятие в языковой школе. Преподавательница Кармен рассказывает о себе. Послушайте… | — |
 | 4 | C: выбор | ¿En qué año nació Carmen? → En 1985. | `carmen` |
 | 5 | C: выбор | ¿Dónde estudió? → En Granada. | `carmen` |
@@ -354,8 +365,8 @@
 ## Урок `una_vida/vocab_historia_a2` — «История и эпохи (nacimiento, guerra, paz, rey, palacio)»
 
 - **Цель:** говорить об исторических событиях и биографиях (nacimiento, muerte, guerra, paz, rey, reina, palacio, real).
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el nacimiento, la muerte, la guerra, la paz, el rey, la reina, el palacio, real.
-- **Интерактив:** выбор 3, ввод 7, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** el nacimiento, la muerte, la guerra, la paz, el rey, la reina, el palacio, real.
+- **Интерактив:** выбор 3, ввод 9, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -368,27 +379,29 @@
 | 7 | W | новое слово: la reina — королева | — |
 | 8 | M: пары | Найдите пары по памяти: 3 пар (la paz — мир, покой…) | — |
 | 9 | I: ввод | Mi abuelo nació antes de ___.Мой дедушка родился до войны. → la guerra | — |
-| 10 | W | новое слово: el palacio — дворец | — |
-| 11 | W | новое слово: real — королевский; реальный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el palacio — дворец…) | — |
-| 13 | I: ввод | мир, покой → la paz | — |
-| 14 | C~: выбор на слух | на слух «En 2018 visitamos el Palacio Real de Ma…» → Королевский дворец в Мадриде | — |
-| 15 | C~: выбор на слух | на слух «El nacimiento del pintor fue en mil och…» → о рождении художника в 1881 году | — |
-| 16 | C: выбор | Антоним слова «la guerra» (война): → la paz | — |
-| 17 | I~: диктант | на слух «el palacio» → el palacio | — |
-| 18 | M: пары | Соедините пары: 6 пар (el nacimiento — рождение…) | — |
-| 19 | I: ввод | рождение → el nacimiento | — |
-| 20 | I: ввод | мир (покой) → la paz | — |
-| 21 | I: ввод | королева → la reina | — |
-| 22 | I: ввод | дворец → el palacio | — |
+| 10 | I: ввод | смерть → la muerte | — |
+| 11 | W | новое слово: el palacio — дворец | — |
+| 12 | W | новое слово: real — королевский; реальный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el palacio — дворец…) | — |
+| 14 | I: ввод | мир, покой → la paz | — |
+| 15 | I: ввод | король → el rey | — |
+| 16 | C~: выбор на слух | на слух «En 2018 visitamos el Palacio Real de Ma…» → Королевский дворец в Мадриде | — |
+| 17 | C~: выбор на слух | на слух «El nacimiento del pintor fue en mil och…» → о рождении художника в 1881 году | — |
+| 18 | C: выбор | Антоним слова «la guerra» (война): → la paz | — |
+| 19 | I~: диктант | на слух «el palacio» → el palacio | — |
+| 20 | M: пары | Соедините пары: 6 пар (el nacimiento — рождение…) | — |
+| 21 | I: ввод | рождение → el nacimiento | — |
+| 22 | I: ввод | мир (покой) → la paz | — |
+| 23 | I: ввод | королева → la reina | — |
+| 24 | I: ввод | дворец → el palacio | — |
 
-Сигнатура: `W×3 M W×3 M I W×2 M I C~×2 C I~ M I×4`
+Сигнатура: `W×3 M W×3 M I×2 W×2 M I×2 C~×2 C I~ M I×4`
 
 ## Урок `una_vida/vocab_ciencia_vida` — «Открытия, наука и события (ciencia, descubrir, inventar, cumplir)»
 
 - **Цель:** рассказывать о научных открытиях и важных датах в жизни (presidente, científico, ciencia, descubrir, inventar, aparecer, ocurrir, cumplir).
-- **Длина:** 24 шага, около 10 минут. **Новая лексика:** el presidente / la presidenta, el científico / la científica, la ciencia, descubrir, inventar, aparecer, ocurrir, cumplir.
-- **Интерактив:** выбор 4, ввод 6, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** el presidente / la presidenta, el científico / la científica, la ciencia, descubrir, inventar, aparecer, ocurrir, cumplir.
+- **Интерактив:** выбор 4, ввод 8, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -404,20 +417,22 @@
 | 10 | W | новое слово: aparecer — появляться | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (inventar — изобретать, придумывать…) | — |
 | 12 | I~: диктант | на слух «la ciencia» → la ciencia | — |
-| 13 | W | новое слово: ocurrir — происходить, случаться | — |
-| 14 | W | новое слово: cumplir — исполняться (о возрасте); выполнять | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (ocurrir — происходить, случаться…) | — |
-| 16 | I: ввод | появляться → aparecer | — |
-| 17 | C~: выбор на слух | на слух «El sábado pasado mi hermana cumplió vei…» → сестре исполнилось 25 лет | — |
-| 18 | C~: выбор на слух | на слух «La científica descubrió algo muy import…» → открыла нечто очень важное | — |
-| 19 | C: выбор | Что значит «¿Qué ocurrió?»? → Что произошло? | — |
-| 20 | I: ввод | происходить, случаться → ocurrir | — |
-| 21 | M: пары | Соедините пары: 6 пар (el presidente — президент…) | — |
-| 22 | I: ввод | изобретать → inventar | — |
-| 23 | I: ввод | происходить → ocurrir | — |
-| 24 | I: ввод | Вчера мне исполнилось двадцать лет. → Ayer cumplí veinte años | — |
+| 13 | I: ввод | открывать, обнаруживать → descubrir | — |
+| 14 | W | новое слово: ocurrir — происходить, случаться | — |
+| 15 | W | новое слово: cumplir — исполняться (о возрасте); выполнять | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (ocurrir — происходить, случаться…) | — |
+| 17 | I: ввод | появляться → aparecer | — |
+| 18 | C~: выбор на слух | на слух «El sábado pasado mi hermana cumplió vei…» → сестре исполнилось 25 лет | — |
+| 19 | C~: выбор на слух | на слух «La científica descubrió algo muy import…» → открыла нечто очень важное | — |
+| 20 | C: выбор | Что значит «¿Qué ocurrió?»? → Что произошло? | — |
+| 21 | I: ввод | происходить, случаться → ocurrir | — |
+| 22 | I: ввод | исполняться (о возрасте); выполнять → cumplir | — |
+| 23 | M: пары | Соедините пары: 6 пар (el presidente — президент…) | — |
+| 24 | I: ввод | изобретать → inventar | — |
+| 25 | I: ввод | происходить → ocurrir | — |
+| 26 | I: ввод | Вчера мне исполнилось двадцать лет. → Ayer cumplí veinte años | — |
 
-Сигнатура: `W×2 M W×2 M V T(tip) W×2 M I~ W×2 M I C~×2 C I M I×3`
+Сигнатура: `W×2 M W×2 M V T(tip) W×2 M I~ I W×2 M I C~×2 C I×2 M I×3`
 
 ## Урок `una_vida/escucha_vocab_historia_a2` — «На слух · Экскурсия по дворцу»
 
@@ -442,8 +457,8 @@
 ## Урок `una_vida/vocab_decisiones` — «Решения и жизненный выбор (decidir, conseguir, elegir, intentar)»
 
 - **Цель:** рассказывать о решениях и достижениях в прошлом (decidir, conseguir, elegir, escoger, intentar, dedicarse, presentarse, mandar).
-- **Длина:** 25 шагов, около 10 минут. **Новая лексика:** decidir, conseguir, elegir, escoger, intentar, dedicarse, presentarse, mandar.
-- **Интерактив:** выбор 3, ввод 9, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 27 шагов, около 10 минут. **Новая лексика:** decidir, conseguir, elegir, escoger, intentar, dedicarse, presentarse, mandar.
+- **Интерактив:** выбор 3, ввод 11, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -455,25 +470,27 @@
 | 6 | I~: диктант | на слух «elegir» → elegir | — |
 | 7 | I: ввод | выбирать → escoger | — |
 | 8 | I: ввод | добиваться, получать → conseguir | — |
-| 9 | T: tip | Глаголы elegir и conseguir в 3-м лице Indefinido меняют e → i: eligió / eligieron, consig… | — |
-| 10 | W | новое слово: intentar — пытаться, пробовать | — |
-| 11 | W | новое слово: dedicarse — заниматься (профессией), посвящать себя | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (intentar — пытаться, пробовать…) | — |
-| 13 | I: ввод | выбирать → elegir | — |
-| 14 | W | новое слово: presentarse — являться (на экзамен), представляться | — |
-| 15 | W | новое слово: mandar — посылать, отправлять; отдавать (в школу) | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (presentarse — являться (на экзамен), п……) | — |
-| 17 | I~: диктант | на слух «dedicarse» → dedicarse | — |
-| 18 | C~: выбор на слух | на слух «Por fin consiguió el trabajo que quería.» → наконец-то получил работу | — |
-| 19 | C~: выбор на слух | на слух «Decidí dedicarme a la ciencia y me pres…» → посвятить себя науке и поступать на фак… | — |
-| 20 | C: выбор | Форма «él» в Indefinido от «elegir»: → eligió | — |
-| 21 | I: ввод | являться (на экзамен), представляться → presentarse | — |
-| 22 | M: пары | Соедините пары: 6 пар (decidir — решать…) | — |
-| 23 | I: ввод | пытаться → intentar | — |
-| 24 | I: ввод | выбирать → elegir | — |
-| 25 | I: ввод | Я решил(а) учить испанский. → Decidí estudiar español | — |
+| 9 | I: ввод | решать → decidir | — |
+| 10 | T: tip | Глаголы elegir и conseguir в 3-м лице Indefinido меняют e → i: eligió / eligieron, consig… | — |
+| 11 | W | новое слово: intentar — пытаться, пробовать | — |
+| 12 | W | новое слово: dedicarse — заниматься (профессией), посвящать себя | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (intentar — пытаться, пробовать…) | — |
+| 14 | I: ввод | выбирать → elegir | — |
+| 15 | W | новое слово: presentarse — являться (на экзамен), представляться | — |
+| 16 | W | новое слово: mandar — посылать, отправлять; отдавать (в школу) | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (presentarse — являться (на экзамен), п……) | — |
+| 18 | I~: диктант | на слух «dedicarse» → dedicarse | — |
+| 19 | C~: выбор на слух | на слух «Por fin consiguió el trabajo que quería.» → наконец-то получил работу | — |
+| 20 | C~: выбор на слух | на слух «Decidí dedicarme a la ciencia y me pres…» → посвятить себя науке и поступать на фак… | — |
+| 21 | C: выбор | Форма «él» в Indefinido от «elegir»: → eligió | — |
+| 22 | I: ввод | являться (на экзамен), представляться → presentarse | — |
+| 23 | I: ввод | посылать, отправлять; отдавать (в школу) → mandar | — |
+| 24 | M: пары | Соедините пары: 6 пар (decidir — решать…) | — |
+| 25 | I: ввод | пытаться → intentar | — |
+| 26 | I: ввод | выбирать → elegir | — |
+| 27 | I: ввод | Я решил(а) учить испанский. → Decidí estudiar español | — |
 
-Сигнатура: `W×2 M W×2 I~ I×2 T(tip) W×2 M I W×2 M I~ C~×2 C I M I×3`
+Сигнатура: `W×2 M W×2 I~ I×3 T(tip) W×2 M I W×2 M I~ C~×2 C I×2 M I×3`
 
 ## Урок `una_vida/repaso_ayer_1` — «Вспоминаем · позавчера · экскурсия»
 
@@ -553,8 +570,8 @@
 ## Урок `una_vida/vocab_correo_etapas` — «Документы, почта и возрасты (documento, sello, buzón, adolescente)»
 
 - **Цель:** назвать почту, документы и этапы возраста (documento, sello, agenda, fax, buzón, cartero, adolescente, adulto).
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el documento, el sello, la agenda, el fax, el buzón, el cartero / la cartera, el adolescente / la adolescente, adulto/a.
-- **Интерактив:** выбор 5, ввод 5, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** el documento, el sello, la agenda, el fax, el buzón, el cartero / la cartera, el adolescente / la adolescente, adulto/a.
+- **Интерактив:** выбор 5, ввод 6, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -571,17 +588,18 @@
 | 11 | W | новое слово: adulto/a — взрослый | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el adolescente / la adol… — подросток…) | — |
 | 13 | C: выбор |  → el cartero / la cartera | — |
-| 14 | C~: выбор на слух | на слух «El cartero trajo los documentos hace do…» → два дня назад | — |
-| 15 | C~: выбор на слух | на слух «Compré un sello y eché la tarjeta posta…» → купил марку и опустил открытку в почтов… | — |
-| 16 | C: выбор | Кто такой «el adolescente»? → подросток | — |
-| 17 | C: выбор |  → el adolescente / la adolescente | — |
-| 18 | M: пары | Соедините пары: 6 пар (el documento — документ…) | — |
-| 19 | I: ввод | документ → el documento | — |
-| 20 | I: ввод | ежедневник → la agenda | — |
-| 21 | I: ввод | почтовый ящик → el buzón | — |
-| 22 | I: ввод | подросток → el adolescente | — |
+| 14 | I: ввод | факс → el fax | — |
+| 15 | C~: выбор на слух | на слух «El cartero trajo los documentos hace do…» → два дня назад | — |
+| 16 | C~: выбор на слух | на слух «Compré un sello y eché la tarjeta posta…» → купил марку и опустил открытку в почтов… | — |
+| 17 | C: выбор | Кто такой «el adolescente»? → подросток | — |
+| 18 | C: выбор |  → el adolescente / la adolescente | — |
+| 19 | M: пары | Соедините пары: 6 пар (el documento — документ…) | — |
+| 20 | I: ввод | документ → el documento | — |
+| 21 | I: ввод | ежедневник → la agenda | — |
+| 22 | I: ввод | почтовый ящик → el buzón | — |
+| 23 | I: ввод | подросток → el adolescente | — |
 
-Сигнатура: `W×3 M W×3 M I~ W×2 M V C~×2 C V M I×4`
+Сигнатура: `W×3 M W×3 M I~ W×2 M V I C~×2 C V M I×4`
 
 ## Урок `una_vida/repaso_ayer_3` — «Вспоминаем · сельская местность · как всё прошло?»
 
@@ -601,8 +619,8 @@
 ## Урок `una_vida/drill_vida` — «Тренажёр: хронология, неправильные основы Indefinido и связки времени»
 
 - **Цель:** отработать маркеры времени и слова (anciano, echar, siguiente, pronto, enseguida, rato, único, gran) вместе с особыми глаголами Indefinido.
-- **Длина:** 27 шагов, около 11 минут. **Новая лексика:** el anciano / la anciana, echar, siguiente, pronto, enseguida, el rato, único/a, gran.
-- **Интерактив:** выбор 4, ввод 7, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** el anciano / la anciana, echar, siguiente, pronto, enseguida, el rato, único/a, gran.
+- **Интерактив:** выбор 4, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -613,28 +631,30 @@
 | 5 | W | новое слово: pronto — скоро, рано | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (siguiente — следующий (al día siguie……) | — |
 | 7 | C: выбор |  → el anciano / la anciana | — |
-| 8 | T: tip | Прилагательное grande перед существительным в единственном числе сокращается до gran (для… | — |
-| 9 | W | новое слово: enseguida — сразу же, тотчас | — |
-| 10 | W | новое слово: el rato — промежуток времени, немного времени | — |
-| 11 | M: пары | Найдите пары по памяти: 3 пар (enseguida — сразу же, тотчас…) | — |
-| 12 | I~: диктант | на слух «pronto» → pronto | — |
-| 13 | W | новое слово: único/a — единственный, уникальный | — |
-| 14 | W | новое слово: gran — великий, большой (перед сущ. ед. ч.) | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (único/a — единственный, уникальный…) | — |
-| 16 | I: ввод | Me respondió ___.Он ответил мне сразу же. → enseguida | — |
-| 17 | C~: выбор на слух | на слух «Llegué a Madrid a finales de mayo y al …» → на следующий день после приезда | — |
-| 18 | C~: выбор на слух | на слух «Nos dijo la verdad enseguida y hablamos…» → сразу же | — |
-| 19 | C: выбор | «Великий художник»: un ___ artista. → gran | — |
-| 20 | I: ввод | Fue una ___ noticia para todos.Это была отличная новость дл… → gran | — |
-| 21 | M: пары | Соедините пары: 6 пар (el anciano — пожилой человек, старик…) | — |
-| 22 | I: ввод | Ayer no (yo, poder) ___ venir. → pude | — |
-| 23 | I: ввод | Mi abuelo (traer) ___ un libro. → trajo | — |
-| 24 | I: ввод | Ellos (traducir) ___ el documento enseguida. → tradujeron | — |
-| 25 | I: ввод | Al día siguiente (nosotros, venir) ___ pronto. → vinimos | — |
-| 26 | B: сборка | A finales de año decidí mudarme a Valencia. | — |
-| 27 | B: сборка | Fue un gran día y hablamos un buen rato. | — |
+| 8 | I: ввод | бросать, опускать (в ящик), добавлять → echar | — |
+| 9 | T: tip | Прилагательное grande перед существительным в единственном числе сокращается до gran (для… | — |
+| 10 | W | новое слово: enseguida — сразу же, тотчас | — |
+| 11 | W | новое слово: el rato — промежуток времени, немного времени | — |
+| 12 | M: пары | Найдите пары по памяти: 3 пар (enseguida — сразу же, тотчас…) | — |
+| 13 | I~: диктант | на слух «pronto» → pronto | — |
+| 14 | W | новое слово: único/a — единственный, уникальный | — |
+| 15 | W | новое слово: gran — великий, большой (перед сущ. ед. ч.) | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (único/a — единственный, уникальный…) | — |
+| 17 | I: ввод | Me respondió ___.Он ответил мне сразу же. → enseguida | — |
+| 18 | I: ввод | промежуток времени, немного времени → el rato | — |
+| 19 | C~: выбор на слух | на слух «Llegué a Madrid a finales de mayo y al …» → на следующий день после приезда | — |
+| 20 | C~: выбор на слух | на слух «Nos dijo la verdad enseguida y hablamos…» → сразу же | — |
+| 21 | C: выбор | «Великий художник»: un ___ artista. → gran | — |
+| 22 | I: ввод | Fue una ___ noticia para todos.Это была отличная новость дл… → gran | — |
+| 23 | M: пары | Соедините пары: 6 пар (el anciano — пожилой человек, старик…) | — |
+| 24 | I: ввод | Ayer no (yo, poder) ___ venir. → pude | — |
+| 25 | I: ввод | Mi abuelo (traer) ___ un libro. → trajo | — |
+| 26 | I: ввод | Ellos (traducir) ___ el documento enseguida. → tradujeron | — |
+| 27 | I: ввод | Al día siguiente (nosotros, venir) ___ pronto. → vinimos | — |
+| 28 | B: сборка | A finales de año decidí mudarme a Valencia. | — |
+| 29 | B: сборка | Fue un gran día y hablamos un buen rato. | — |
 
-Сигнатура: `W×2 M W×2 M V T(tip) W×2 M I~ W×2 M I C~×2 C I M I×4 B×2`
+Сигнатура: `W×2 M W×2 M V I T(tip) W×2 M I~ W×2 M I×2 C~×2 C I M I×4 B×2`
 
 ## Урок `una_vida/escucha_vocab_correo_etapas` — «На слух · На почте»
 

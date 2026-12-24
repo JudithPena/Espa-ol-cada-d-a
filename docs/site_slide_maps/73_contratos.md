@@ -9,8 +9,8 @@
 ## Урок `contratos/contratos` — «¿Dónde firmo?»
 
 - **Цель:** понять, на что соглашается человек, который не читает договор.
-- **Длина:** 22 шага, около 11 минут. **Новая лексика:** prescindir de, en negro, sin cobrar un duro, por amor al arte.
-- **Интерактив:** выбор 8, ввод 3, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** prescindir de, en negro, sin cobrar un duro, por amor al arte.
+- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: por amor al arte — бескорыстно, из любви к искусству | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (sin cobrar un duro — не получив ни гроша…) | — |
 | 11 | I: ввод | Le pagan ___.Ему платят вчёрную. → en negro | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (prescindir de — обходиться без…) | — |
-| 13 | T: note + more | Martín solo pone una condición: «Con tal de que nadie toque mi horno». Todo lo demás le d… | — |
-| 14 | C: выбор | «Firmo lo que sea, con tal de que nadie toque mi horno». ¿Q… → Acepta todo, menos eso. | — |
-| 15 | I: ввод | Trabajé un mes ___.Я проработал месяц и не получил ни гроша. → sin cobrar un duro | — |
-| 16 | C: выбор | ___ coche, y ahora conocemos a los vecinos. — Мы отказались… → Prescindimos del | — |
-| 17 | C: выбор | Canta en todas las bodas ___, y nadie se lo ha pedido. — Он… → sin cobrar un duro | — |
-| 18 | I: ввод | Он годами работал неофициально, и теперь у него нет пенсии.… → en negro | — |
-| 19 | B: сборка | Voy contigo con tal de que conduzcas tú. | — |
-| 20 | C~: выбор на слух | на слух «Trabajó años en negro, y ahora no tiene…» → Он годами работал неофициально, и тепер… | — |
-| 21 | C~: выбор на слух | на слух «Limpia la calle por amor al arte y por …» → Он убирает улицу бескорыстно и ради кот… | — |
-| 22 | F: мастер фраз | Póngalo en letra grande. | — |
+| 12 | I: ввод | ¿Cómo se dice «обходиться без»? → prescindir de | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (prescindir de — обходиться без…) | — |
+| 14 | T: note + more | Martín solo pone una condición: «Con tal de que nadie toque mi horno». Todo lo demás le d… | — |
+| 15 | C: выбор | «Firmo lo que sea, con tal de que nadie toque mi horno». ¿Q… → Acepta todo, menos eso. | — |
+| 16 | I: ввод | Trabajé un mes ___.Я проработал месяц и не получил ни гроша. → sin cobrar un duro | — |
+| 17 | I: ввод | ¿Cómo se dice «бескорыстно, из любви к искусству»? → por amor al arte | — |
+| 18 | C: выбор | ___ coche, y ahora conocemos a los vecinos. — Мы отказались… → Prescindimos del | — |
+| 19 | C: выбор | Canta en todas las bodas ___, y nadie se lo ha pedido. — Он… → sin cobrar un duro | — |
+| 20 | I: ввод | Он годами работал неофициально, и теперь у него нет пенсии.… → en negro | — |
+| 21 | B: сборка | Voy contigo con tal de que conduzcas tú. | — |
+| 22 | C~: выбор на слух | на слух «Trabajó años en negro, y ahora no tiene…» → Он годами работал неофициально, и тепер… | — |
+| 23 | C~: выбор на слух | на слух «Limpia la calle por amor al arte y por …» → Он убирает улицу бескорыстно и ради кот… | — |
+| 24 | F: мастер фраз | Póngalo en letra grande. | — |
 
-Сигнатура: `T(text+table+dialogue) C@firmo_73×3 W×2 M W×2 M I M T(note+more) C I C×2 I B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@firmo_73×3 W×2 M W×2 M I×2 M T(note+more) C I×2 C×2 I B C~×2 F`
 
 ## Урок `contratos/con_tal` — «Con tal de que, siempre que»
 
@@ -74,8 +76,8 @@
 ## Урок `contratos/vocab_sueldo` — «¿Adónde se va lo demás?»
 
 - **Цель:** прочитать расчётный листок и понять, куда делись деньги.
-- **Длина:** 42 шага, около 20 минут. **Новая лексика:** el sueldo bruto, el sueldo neto, la nómina, la paga extra, la hora extra, las comisiones, retribuir, cotizar.
-- **Интерактив:** выбор 10, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 44 шага, около 21 минут. **Новая лексика:** el sueldo bruto, el sueldo neto, la nómina, la paga extra, la hora extra, las comisiones, retribuir, cotizar.
+- **Интерактив:** выбор 10, ввод 14, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -90,39 +92,41 @@
 | 9 | W | новое слово: la paga extra — дополнительная зарплата (13-я, 14-я) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la nómina — расчётный листок; зарпла……) | — |
 | 11 | B: сборка | el sueldo neto | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el sueldo bruto — зарплата до вычета налог……) | — |
-| 13 | I: ввод | На собеседовании называют зарплату до вычетов, а правду узн… → sueldo bruto | — |
-| 14 | I: ввод | Он открыл расчётный листок, закрыл и открыл снова. Abrió la… → nómina | — |
-| 15 | C: выбор | Con el ___ pago el alquiler y un café. — Чистой зарплаты мн… → sueldo neto | — |
-| 16 | C: выбор | La ___ llegó el lunes y se fue el martes. — Тринадцатая зар… → paga extra | — |
-| 17 | W | новое слово: la hora extra — сверхурочный час | — |
-| 18 | W | новое слово: las comisiones — комиссионные, процент с продаж | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la hora extra — сверхурочный час…) | — |
-| 20 | I: ввод | Cobro ___ el día treinta.Зарплату я получаю тридцатого. → la nómina | — |
-| 21 | W | новое слово: retribuir — оплачивать (труд), вознаграждать | — |
-| 22 | W | новое слово: cotizar — делать взносы (на пенсию) | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (retribuir — оплачивать (труд), возна……) | — |
-| 24 | I: ввод | ¿Cómo se dice «комиссионные, процент с продаж»? (con el o l… → las comisiones | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la hora extra — сверхурочный час…) | — |
-| 26 | I: ввод | Она живёт на проценты с продаж, поэтому и говорит, что тебе… → comisiones | — |
-| 27 | C: выбор | Le deben doce ___ y una disculpa. — Ему должны двенадцать с… → horas extra | — |
-| 28 | I~: диктант | на слух «retribuir» → retribuir | — |
-| 29 | C: выбор | Las horas extra se ___ aparte. — Сверхурочные часы оплачива… → retribuyen | — |
-| 30 | C: выбор | Ha ___ treinta años y todavía no entiende la nómina. — Он т… → cotizado | — |
-| 31 | I: ввод | Es lo que cobras de verdad, después de los impuestos: el su… → neto | — |
-| 32 | I: ввод | Es el número bonito del anuncio, antes de los impuestos: el… → bruto | — |
-| 33 | I: ввод | Es el papel que explica tu sueldo cada mes: la ___. → nómina | — |
-| 34 | I: ввод | Vende coches, y por cada coche cobra un poco más: cobra ___. → comisiones | — |
-| 35 | C~: выбор на слух | на слух «Abrió la nómina, la cerró y volvió a ab…» → Он открыл расчётный листок, закрыл и от… | — |
-| 36 | C~: выбор на слух | на слух «La paga extra llegó el lunes y se fue e…» → Тринадцатая зарплата пришла в понедельн… | — |
-| 37 | I~: диктант | на слух «Le deben doce horas extra y una disculp…» → horas extra | — |
-| 38 | I~: диктант | на слух «Con el sueldo neto pago el alquiler y u…» → sueldo neto | — |
-| 39 | B: сборка | Le deben doce horas extra y una disculpa. | — |
-| 40 | B: сборка | Cotizo desde los veinte años. | — |
-| 41 | O: письмо по признакам | Cuenta en dos o tres frases qué pasa el día que cobras (o c…; образец: El día uno llega la nómina y me siento … | — |
-| 42 | F: мастер фраз | Lo que queda. | — |
+| 12 | I: ввод | ¿Cómo se dice «зарплата до вычета налогов»? (con el o la) → el sueldo bruto | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el sueldo bruto — зарплата до вычета налог……) | — |
+| 14 | I: ввод | На собеседовании называют зарплату до вычетов, а правду узн… → sueldo bruto | — |
+| 15 | I: ввод | Он открыл расчётный листок, закрыл и открыл снова. Abrió la… → nómina | — |
+| 16 | C: выбор | Con el ___ pago el alquiler y un café. — Чистой зарплаты мн… → sueldo neto | — |
+| 17 | C: выбор | La ___ llegó el lunes y se fue el martes. — Тринадцатая зар… → paga extra | — |
+| 18 | W | новое слово: la hora extra — сверхурочный час | — |
+| 19 | W | новое слово: las comisiones — комиссионные, процент с продаж | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la hora extra — сверхурочный час…) | — |
+| 21 | I: ввод | Cobro ___ el día treinta.Зарплату я получаю тридцатого. → la nómina | — |
+| 22 | I: ввод | ¿Cómo se dice «дополнительная зарплата (13-я, 14-я)»? (con … → la paga extra | — |
+| 23 | W | новое слово: retribuir — оплачивать (труд), вознаграждать | — |
+| 24 | W | новое слово: cotizar — делать взносы (на пенсию) | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (retribuir — оплачивать (труд), возна……) | — |
+| 26 | I: ввод | ¿Cómo se dice «комиссионные, процент с продаж»? (con el o l… → las comisiones | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la hora extra — сверхурочный час…) | — |
+| 28 | I: ввод | Она живёт на проценты с продаж, поэтому и говорит, что тебе… → comisiones | — |
+| 29 | C: выбор | Le deben doce ___ y una disculpa. — Ему должны двенадцать с… → horas extra | — |
+| 30 | I~: диктант | на слух «retribuir» → retribuir | — |
+| 31 | C: выбор | Las horas extra se ___ aparte. — Сверхурочные часы оплачива… → retribuyen | — |
+| 32 | C: выбор | Ha ___ treinta años y todavía no entiende la nómina. — Он т… → cotizado | — |
+| 33 | I: ввод | Es lo que cobras de verdad, después de los impuestos: el su… → neto | — |
+| 34 | I: ввод | Es el número bonito del anuncio, antes de los impuestos: el… → bruto | — |
+| 35 | I: ввод | Es el papel que explica tu sueldo cada mes: la ___. → nómina | — |
+| 36 | I: ввод | Vende coches, y por cada coche cobra un poco más: cobra ___. → comisiones | — |
+| 37 | C~: выбор на слух | на слух «Abrió la nómina, la cerró y volvió a ab…» → Он открыл расчётный листок, закрыл и от… | — |
+| 38 | C~: выбор на слух | на слух «La paga extra llegó el lunes y se fue e…» → Тринадцатая зарплата пришла в понедельн… | — |
+| 39 | I~: диктант | на слух «Le deben doce horas extra y una disculp…» → horas extra | — |
+| 40 | I~: диктант | на слух «Con el sueldo neto pago el alquiler y u…» → sueldo neto | — |
+| 41 | B: сборка | Le deben doce horas extra y una disculpa. | — |
+| 42 | B: сборка | Cotizo desde los veinte años. | — |
+| 43 | O: письмо по признакам | Cuenta en dos o tres frases qué pasa el día que cobras (o c…; образец: El día uno llega la nómina y me siento … | — |
+| 44 | F: мастер фраз | Lo que queda. | — |
 
-Сигнатура: `T(text+table+dialogue) C@nomina_73×3 W×2 M W×2 M B M I×2 C×2 W×2 M I W×2 M I M I C I~ C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@nomina_73×3 W×2 M W×2 M B I M I×2 C×2 W×2 M I×2 W×2 M I M I C I~ C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `contratos/escucha_sueldo` — «На слух · Деньги»
 
@@ -184,8 +188,8 @@
 ## Урок `contratos/vocab_condiciones` — «¿Quién prueba a quién?»
 
 - **Цель:** обсудить условия: график, испытательный срок, постоянное место.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el período de prueba, el horario flexible, el teletrabajo, la plantilla, hacerse fijo/a, gestionar, ejercer (de), el autónomo, la autónoma.
-- **Интерактив:** выбор 11, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** el período de prueba, el horario flexible, el teletrabajo, la plantilla, hacerse fijo/a, gestionar, ejercer (de), el autónomo, la autónoma.
+- **Интерактив:** выбор 11, ввод 14, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -200,40 +204,42 @@
 | 9 | W | новое слово: la plantilla — штат сотрудников | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el teletrabajo — удалённая работа…) | — |
 | 11 | I~: диктант | на слух «el período de prueba» → el período de prueba | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el período de prueba — испытательный срок…) | — |
-| 13 | I: ввод | Благодаря удалёнке я наконец познакомился со своей кухней. … → teletrabajo | — |
-| 14 | I: ввод | Весь штат помещается в одно такси. Toda la ___ cabe en un t… → plantilla | — |
-| 15 | C: выбор | Superó el ___, pero la cafetera no. — Он прошёл испытательн… → período de prueba | — |
-| 16 | C: выбор | Con ___, trabaja a cualquier hora, o sea, a todas. — При ги… → horario flexible | — |
-| 17 | W | новое слово: hacerse fijo/a — попасть в постоянный штат | — |
-| 18 | W | новое слово: gestionar — управлять, вести (дела) | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (hacerse fijo/a — попасть в постоянный штат…) | — |
-| 20 | I: ввод | ¿Cómo se dice «штат сотрудников»? (con el o la) → la plantilla | — |
-| 21 | W | новое слово: ejercer (de) — работать по специальности | — |
-| 22 | W | новое слово: el autónomo, la autónoma — самозанятый | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (ejercer (de) — работать по специальности…) | — |
-| 24 | C: выбор |  → hacerse fijo/a | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (hacerse fijo/a — попасть в постоянный штат…) | — |
-| 26 | I: ввод | Он управляет тремя фирмами и не может найти свои очки. ___ … → Gestiona | — |
-| 27 | I: ввод | Он адвокат, но работает дедушкой. Es abogado, pero ___ de a… → ejerce | — |
-| 28 | B: сборка | el autónomo, la autónoma | — |
-| 29 | C: выбор | ___ el mismo día que quería irse. — Её взяли в постоянный ш… → Se hizo fija | — |
-| 30 | C: выбор | Soy ___: mi jefa es horrible y desayuna conmigo. — Я самоза… → autónoma | — |
-| 31 | I: ввод | Trabajo desde mi casa, con el ordenador y las zapatillas: h… → teletrabajo | — |
-| 32 | I: ввод | No tiene jefe, y paga él mismo todos sus impuestos: es ___. → autónomo | — |
-| 33 | I: ввод | Estudió Medicina, pero nunca ha trabajado de médica: nunca … → ejercido | — |
-| 34 | I: ввод | Son todas las personas que trabajan en la empresa: la ___. → plantilla | — |
-| 35 | C~: выбор на слух | на слух «Con el teletrabajo conocí por fin mi co…» → Благодаря удалёнке я наконец познакомил… | — |
-| 36 | C~: выбор на слух | на слух «Gestiona tres empresas y no encuentra s…» → Он управляет тремя фирмами и не может н… | — |
-| 37 | I~: диктант | на слух «Superó el período de prueba, pero la ca…» → período de prueba | — |
-| 38 | I~: диктант | на слух «Gestiona tres empresas y no encuentra s…» → Gestiona | — |
-| 39 | B: сборка | Tenemos un horario flexible. | — |
-| 40 | B: сборка | Toda la plantilla cabe en un taxi. | — |
-| 41 | O: письмо по признакам | Describe en dos o tres frases tu trabajo soñado: horario, s…; образец: Me gustaría trabajar tres horas al día,… | — |
-| 42 | C~: выбор на слух | на слух «hacerse fijo, fija» → попасть в постоянный штат | — |
-| 43 | F: мастер фраз | ¿Quién prueba a quién? | — |
+| 12 | I: ввод | ¿Cómo se dice «гибкий график»? (con el o la) → el horario flexible | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el período de prueba — испытательный срок…) | — |
+| 14 | I: ввод | Благодаря удалёнке я наконец познакомился со своей кухней. … → teletrabajo | — |
+| 15 | I: ввод | Весь штат помещается в одно такси. Toda la ___ cabe en un t… → plantilla | — |
+| 16 | C: выбор | Superó el ___, pero la cafetera no. — Он прошёл испытательн… → período de prueba | — |
+| 17 | C: выбор | Con ___, trabaja a cualquier hora, o sea, a todas. — При ги… → horario flexible | — |
+| 18 | W | новое слово: hacerse fijo/a — попасть в постоянный штат | — |
+| 19 | W | новое слово: gestionar — управлять, вести (дела) | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (hacerse fijo/a — попасть в постоянный штат…) | — |
+| 21 | I: ввод | ¿Cómo se dice «штат сотрудников»? (con el o la) → la plantilla | — |
+| 22 | I: ввод | ¿Cómo se dice «удалённая работа»? (con el o la) → el teletrabajo | — |
+| 23 | W | новое слово: ejercer (de) — работать по специальности | — |
+| 24 | W | новое слово: el autónomo, la autónoma — самозанятый | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (ejercer (de) — работать по специальности…) | — |
+| 26 | C: выбор |  → hacerse fijo/a | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (hacerse fijo/a — попасть в постоянный штат…) | — |
+| 28 | I: ввод | Он управляет тремя фирмами и не может найти свои очки. ___ … → Gestiona | — |
+| 29 | I: ввод | Он адвокат, но работает дедушкой. Es abogado, pero ___ de a… → ejerce | — |
+| 30 | B: сборка | el autónomo, la autónoma | — |
+| 31 | C: выбор | ___ el mismo día que quería irse. — Её взяли в постоянный ш… → Se hizo fija | — |
+| 32 | C: выбор | Soy ___: mi jefa es horrible y desayuna conmigo. — Я самоза… → autónoma | — |
+| 33 | I: ввод | Trabajo desde mi casa, con el ordenador y las zapatillas: h… → teletrabajo | — |
+| 34 | I: ввод | No tiene jefe, y paga él mismo todos sus impuestos: es ___. → autónomo | — |
+| 35 | I: ввод | Estudió Medicina, pero nunca ha trabajado de médica: nunca … → ejercido | — |
+| 36 | I: ввод | Son todas las personas que trabajan en la empresa: la ___. → plantilla | — |
+| 37 | C~: выбор на слух | на слух «Con el teletrabajo conocí por fin mi co…» → Благодаря удалёнке я наконец познакомил… | — |
+| 38 | C~: выбор на слух | на слух «Gestiona tres empresas y no encuentra s…» → Он управляет тремя фирмами и не может н… | — |
+| 39 | I~: диктант | на слух «Superó el período de prueba, pero la ca…» → período de prueba | — |
+| 40 | I~: диктант | на слух «Gestiona tres empresas y no encuentra s…» → Gestiona | — |
+| 41 | B: сборка | Tenemos un horario flexible. | — |
+| 42 | B: сборка | Toda la plantilla cabe en un taxi. | — |
+| 43 | O: письмо по признакам | Describe en dos o tres frases tu trabajo soñado: horario, s…; образец: Me gustaría trabajar tres horas al día,… | — |
+| 44 | C~: выбор на слух | на слух «hacerse fijo, fija» → попасть в постоянный штат | — |
+| 45 | F: мастер фраз | ¿Quién prueba a quién? | — |
 
-Сигнатура: `T(text+table+dialogue) C@valeria_73×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M V M I×2 B C×2 I×4 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+table+dialogue) C@valeria_73×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I×2 W×2 M V M I×2 B C×2 I×4 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `contratos/repaso_uno` — «Вспоминаем ·  · таять»
 
@@ -284,8 +290,8 @@
 ## Урок `contratos/vocab_companeros` — «El manitas, el enchufado y la pelota»
 
 - **Цель:** рассказать о коллегах живым языком.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el manitas, la manitas, el enchufado, la enchufada, hacer la pelota, el trepa, la trepa, tener madera de, arrimar el hombro, ponerse las pilas, currar.
-- **Интерактив:** выбор 10, ввод 11, сборка 4, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** el manitas, la manitas, el enchufado, la enchufada, hacer la pelota, el trepa, la trepa, tener madera de, arrimar el hombro, ponerse las pilas, currar.
+- **Интерактив:** выбор 10, ввод 13, сборка 4, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -300,39 +306,41 @@
 | 9 | W | новое слово: el trepa, la trepa — карьерист (ради места пойдёт на всё) | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (hacer la pelota — подлизываться…) | — |
 | 11 | B: сборка | el enchufado, la enchufada | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el manitas, la manitas — мастер на все руки…) | — |
-| 13 | I: ввод | Домашний умелец починил кран и сломал стену. El ___ de la c… → manitas | — |
-| 14 | I: ввод | Блатной приходит поздно, уходит рано, зато всегда здоровает… → enchufado | — |
-| 15 | C: выбор | Deja de ___: no voy a invitarte. — Хватит подлизываться: я … → hacer la pelota | — |
-| 16 | C: выбор | La ___ de la oficina ya tiene tu mesa y quiere tu silla. — … → trepa | — |
-| 17 | W | новое слово: tener madera de — иметь задатки (кого-либо) | — |
-| 18 | W | новое слово: arrimar el hombro — подставить плечо, взяться всем вместе | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (tener madera de — иметь задатки (кого-либо)…) | — |
-| 20 | I: ввод | ¿Cómo se dice «подлизываться»? → hacer la pelota | — |
-| 21 | W | новое слово: ponerse las pilas — взяться за ум, собраться | — |
-| 22 | W | новое слово: currar — работать, вкалывать | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (ponerse las pilas — взяться за ум, собраться…) | — |
-| 24 | B: сборка | arrimar el hombro | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (tener madera de — иметь задатки (кого-либо)…) | — |
-| 26 | I: ввод | Она пашет в баре, а ночью учится. ___ en un bar y estudia d… → Curra | — |
-| 27 | C: выбор | Tu hijo ___ abogado: lo discute todo. — У твоего сына задат… → tiene madera de | — |
-| 28 | I~: диктант | на слух «ponerse las pilas» → ponerse las pilas | — |
-| 29 | C: выбор | Si todos ___, acabamos antes de cenar. — Если возьмёмся все… → arrimamos el hombro | — |
-| 30 | C: выбор | ___ la noche antes del examen. — Он взялся за ум в ночь пер… → Se puso las pilas | — |
-| 31 | I: ввод | Le das una silla rota y te la arregla en un minuto: es un _… → manitas | — |
-| 32 | I: ввод | Tiene el puesto porque su padre conoce al director: es un _… → enchufado | — |
-| 33 | I: ввод | ¡Venga, ponte las ___, que el examen es mañana! → pilas | — |
-| 34 | I: ввод | Somos pocos, así que todos arrimamos el ___. → hombro | — |
-| 35 | C~: выбор на слух | на слух «Deja de hacer la pelota: no voy a invit…» → Хватит подлизываться: я тебя не приглаш… | — |
-| 36 | C~: выбор на слух | на слух «Se puso las pilas la noche antes del ex…» → Он взялся за ум в ночь перед экзаменом. | — |
-| 37 | I~: диктант | на слух «El manitas de la casa arregló el grifo …» → manitas | — |
-| 38 | I~: диктант | на слух «Curra en un bar y estudia de noche.» → Curra | — |
-| 39 | B: сборка | Tiene madera de actriz. | — |
-| 40 | B: сборка | Si todos arrimamos el hombro, acabamos antes de cenar. | — |
-| 41 | O: письмо по признакам | Presenta en dos o tres frases a dos compañeros de trabajo o…; образец: Mi compañera Raquel es una manitas: arr… | — |
-| 42 | F: мастер фраз | A los demás, el hueso. | — |
+| 12 | I: ввод | ¿Cómo se dice «мастер на все руки»? (con el o la) → el manitas, la manitas | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el manitas, la manitas — мастер на все руки…) | — |
+| 14 | I: ввод | Домашний умелец починил кран и сломал стену. El ___ de la c… → manitas | — |
+| 15 | I: ввод | Блатной приходит поздно, уходит рано, зато всегда здоровает… → enchufado | — |
+| 16 | C: выбор | Deja de ___: no voy a invitarte. — Хватит подлизываться: я … → hacer la pelota | — |
+| 17 | C: выбор | La ___ de la oficina ya tiene tu mesa y quiere tu silla. — … → trepa | — |
+| 18 | W | новое слово: tener madera de — иметь задатки (кого-либо) | — |
+| 19 | W | новое слово: arrimar el hombro — подставить плечо, взяться всем вместе | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (tener madera de — иметь задатки (кого-либо)…) | — |
+| 21 | I: ввод | ¿Cómo se dice «подлизываться»? → hacer la pelota | — |
+| 22 | I: ввод | ¿Cómo se dice «карьерист (ради места пойдёт на всё)»? (con … → el trepa, la trepa | — |
+| 23 | W | новое слово: ponerse las pilas — взяться за ум, собраться | — |
+| 24 | W | новое слово: currar — работать, вкалывать | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (ponerse las pilas — взяться за ум, собраться…) | — |
+| 26 | B: сборка | arrimar el hombro | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (tener madera de — иметь задатки (кого-либо)…) | — |
+| 28 | I: ввод | Она пашет в баре, а ночью учится. ___ en un bar y estudia d… → Curra | — |
+| 29 | C: выбор | Tu hijo ___ abogado: lo discute todo. — У твоего сына задат… → tiene madera de | — |
+| 30 | I~: диктант | на слух «ponerse las pilas» → ponerse las pilas | — |
+| 31 | C: выбор | Si todos ___, acabamos antes de cenar. — Если возьмёмся все… → arrimamos el hombro | — |
+| 32 | C: выбор | ___ la noche antes del examen. — Он взялся за ум в ночь пер… → Se puso las pilas | — |
+| 33 | I: ввод | Le das una silla rota y te la arregla en un minuto: es un _… → manitas | — |
+| 34 | I: ввод | Tiene el puesto porque su padre conoce al director: es un _… → enchufado | — |
+| 35 | I: ввод | ¡Venga, ponte las ___, que el examen es mañana! → pilas | — |
+| 36 | I: ввод | Somos pocos, así que todos arrimamos el ___. → hombro | — |
+| 37 | C~: выбор на слух | на слух «Deja de hacer la pelota: no voy a invit…» → Хватит подлизываться: я тебя не приглаш… | — |
+| 38 | C~: выбор на слух | на слух «Se puso las pilas la noche antes del ex…» → Он взялся за ум в ночь перед экзаменом. | — |
+| 39 | I~: диктант | на слух «El manitas de la casa arregló el grifo …» → manitas | — |
+| 40 | I~: диктант | на слух «Curra en un bar y estudia de noche.» → Curra | — |
+| 41 | B: сборка | Tiene madera de actriz. | — |
+| 42 | B: сборка | Si todos arrimamos el hombro, acabamos antes de cenar. | — |
+| 43 | O: письмо по признакам | Presenta en dos o tres frases a dos compañeros de trabajo o…; образец: Mi compañera Raquel es una manitas: arr… | — |
+| 44 | F: мастер фраз | A los demás, el hueso. | — |
 
-Сигнатура: `T(text+table+dialogue) C@tipos_73×3 W×2 M W×2 M B M I×2 C×2 W×2 M I W×2 M B M I C I~ C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@tipos_73×3 W×2 M W×2 M B I M I×2 C×2 W×2 M I×2 W×2 M B M I C I~ C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `contratos/en_caso` — «En caso de que nieve»
 
@@ -394,8 +402,8 @@
 ## Урок `contratos/firma` — «El trabajador empieza mañana»
 
 - **Цель:** понять, почему человек боится подписывать, и найти слова, которые он примет.
-- **Длина:** 36 шагов, около 17 минут. **Новая лексика:** la explotación laboral, la economía sumergida, la precariedad, el contrato basura, el funcionario, la funcionaria, el currito, currárselo.
-- **Интерактив:** выбор 11, ввод 4, сборка 2, пары 5, письмо 3; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 38 шагов, около 19 минут. **Новая лексика:** la explotación laboral, la economía sumergida, la precariedad, el contrato basura, el funcionario, la funcionaria, el currito, currárselo.
+- **Интерактив:** выбор 11, ввод 6, сборка 2, пары 5, письмо 3; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -411,32 +419,34 @@
 | 10 | W | новое слово: el contrato basura — кабальный, ненадёжный договор | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (la precariedad — нестабильность, ненадёжн……) | — |
 | 12 | I~: диктант | на слух «la explotación laboral» → la explotación laboral | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (la explotación laboral — трудовая эксплуатация…) | — |
-| 14 | C: выбор | Trabajar doce horas sin descanso es ___, no «ser como una f… → explotación laboral | — |
-| 15 | C: выбор | En la ___ nadie tiene nómina ni vacaciones. — В теневой эко… → economía sumergida | — |
-| 16 | C: выбор | Con tres ___ no se paga un piso. — С тремя ненадёжными дого… → contratos basura | — |
-| 17 | W | новое слово: el funcionario, la funcionaria — государственный служащий | — |
-| 18 | W | новое слово: el currito — простой работяга | — |
-| 19 | W | новое слово: currárselo — постараться, вложить душу | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (el funcionario, la funci… — государственный служащий…) | — |
-| 21 | B: сборка | el contrato basura | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (el funcionario, la funci… — государственный служащий…) | — |
-| 23 | I: ввод | Нестабильность — это не знать, будет ли у тебя в марте рабо… → precariedad | — |
-| 24 | I: ввод | Служащий из третьего окошка вышел позавтракать. El ___ de l… → funcionario | — |
-| 25 | I: ввод | ¿Cómo se dice «государственный служащий»? (con el o la) → el funcionario, la funcionaria | — |
-| 26 | C: выбор | Los ___ entran a las siete; los jefes, cuando quieren. — Ра… → curritos | — |
-| 27 | C: выбор | ¡Qué tarta! ¡Cómo ___! — Какой торт! Как же ты постаралась! → te lo has currado | — |
-| 28 | C~: выбор на слух | на слух «La precariedad es no saber si en marzo …» → Нестабильность — это не знать, будет ли… | — |
-| 29 | C~: выбор на слух | на слух «El funcionario de la ventanilla tres ha…» → Служащий из третьего окошка вышел позав… | — |
-| 30 | T: table + more | Explicar un papel con palabras fáciles | — |
-| 31 | H: ход разговора (письмо) | Ignacio: Yo no leo papeles. ¿Qué pone aquí? → ответить от себя; образец: Pone que trabaja de ocho a tres, de lun… | — |
-| 32 | H: ход разговора (письмо) | Ignacio: ¿Y si me caigo del tejado? → ответить от себя; образец: En caso de que se caiga, el seguro paga… | — |
-| 33 | H: ход разговора (сборка) | Ignacio: ¿Y si nieva? → собрать: No sube al tejado a menos que usted qui… | — |
-| 34 | H: ход разговора (письмо) | Ignacio: Ya. ¿Y qué es lo malo? Siempre hay algo malo. → ответить от себя; образец: Lo malo es el frío, y que Martín cocina… | — |
-| 35 | HL: лента разговора | весь разговор «Ignacio y el papel»; Ignacio: Eso ya lo sabía. Entonces no me engaña. ¿Tiene un… | — |
-| 36 | F: мастер фраз | Escrito. | — |
+| 13 | I: ввод | ¿Cómo se dice «теневая экономика»? (con el o la) → la economía sumergida | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (la explotación laboral — трудовая эксплуатация…) | — |
+| 15 | C: выбор | Trabajar doce horas sin descanso es ___, no «ser como una f… → explotación laboral | — |
+| 16 | C: выбор | En la ___ nadie tiene nómina ni vacaciones. — В теневой эко… → economía sumergida | — |
+| 17 | C: выбор | Con tres ___ no se paga un piso. — С тремя ненадёжными дого… → contratos basura | — |
+| 18 | W | новое слово: el funcionario, la funcionaria — государственный служащий | — |
+| 19 | W | новое слово: el currito — простой работяга | — |
+| 20 | W | новое слово: currárselo — постараться, вложить душу | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (el funcionario, la funci… — государственный служащий…) | — |
+| 22 | B: сборка | el contrato basura | — |
+| 23 | I: ввод | ¿Cómo se dice «нестабильность, ненадёжность»? (con el o la) → la precariedad | — |
+| 24 | M: пары | Relaciona las parejas: 3 пар (el funcionario, la funci… — государственный служащий…) | — |
+| 25 | I: ввод | Нестабильность — это не знать, будет ли у тебя в марте рабо… → precariedad | — |
+| 26 | I: ввод | Служащий из третьего окошка вышел позавтракать. El ___ de l… → funcionario | — |
+| 27 | I: ввод | ¿Cómo se dice «государственный служащий»? (con el o la) → el funcionario, la funcionaria | — |
+| 28 | C: выбор | Los ___ entran a las siete; los jefes, cuando quieren. — Ра… → curritos | — |
+| 29 | C: выбор | ¡Qué tarta! ¡Cómo ___! — Какой торт! Как же ты постаралась! → te lo has currado | — |
+| 30 | C~: выбор на слух | на слух «La precariedad es no saber si en marzo …» → Нестабильность — это не знать, будет ли… | — |
+| 31 | C~: выбор на слух | на слух «El funcionario de la ventanilla tres ha…» → Служащий из третьего окошка вышел позав… | — |
+| 32 | T: table + more | Explicar un papel con palabras fáciles | — |
+| 33 | H: ход разговора (письмо) | Ignacio: Yo no leo papeles. ¿Qué pone aquí? → ответить от себя; образец: Pone que trabaja de ocho a tres, de lun… | — |
+| 34 | H: ход разговора (письмо) | Ignacio: ¿Y si me caigo del tejado? → ответить от себя; образец: En caso de que se caiga, el seguro paga… | — |
+| 35 | H: ход разговора (сборка) | Ignacio: ¿Y si nieva? → собрать: No sube al tejado a menos que usted qui… | — |
+| 36 | H: ход разговора (письмо) | Ignacio: Ya. ¿Y qué es lo malo? Siempre hay algo malo. → ответить от себя; образец: Lo malo es el frío, y que Martín cocina… | — |
+| 37 | HL: лента разговора | весь разговор «Ignacio y el papel»; Ignacio: Eso ya lo sabía. Entonces no me engaña. ¿Tiene un… | — |
+| 38 | F: мастер фраз | Escrito. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ignacio_73×4 W×2 M W×2 M I~ M C×3 W×3 M B M I×3 C×2 C~×2 T(table+more) HO×2 HB HO HL F`
+Сигнатура: `T(text+table+dialogue) C@ignacio_73×4 W×2 M W×2 M I~ I M C×3 W×3 M B I M I×3 C×2 C~×2 T(table+more) HO×2 HB HO HL F`
 
 ## Урок `contratos/horas_extra` — «Horas extra, palabras clave»
 

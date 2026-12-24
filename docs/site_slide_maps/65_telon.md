@@ -9,8 +9,8 @@
 ## Урок `telon/ensayo_general` — «¿Alguien ha visto a Víctor?»
 
 - **Цель:** понять, кто пропал и кто его заменит.
-- **Длина:** 22 шага, около 9 минут. **Новая лексика:** ensayar, el escenario, la actuación, actuar.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** ensayar, el escenario, la actuación, actuar.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,25 +25,27 @@
 | 9 | W | новое слово: actuar — играть (на сцене); действовать | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la actuación — выступление, игра…) | — |
 | 11 | I: ввод | репетировать → ensayar | — |
-| 12 | M: пары | Соедините пары: 4 пар (ensayar — репетировать…) | — |
-| 13 | T: text | Лусия говорит: Lo vi salir — «я видела, как он вышел». По-русски нужно целое предложение … | — |
-| 14 | C: выбор | La oí llorar. → Плакала она, слышал я. | — |
-| 15 | I: ввод | играть (на сцене); действовать → actuar | — |
-| 16 | I: ввод | Надо больше репетировать. Hay que ___ más. → ensayar | — |
-| 17 | I: ввод | Сцена очень маленькая. El ___ es muy pequeño. → escenario | — |
-| 18 | I: ввод | Выступление начинается в восемь. La ___ empieza a las ocho. → actuación | — |
-| 19 | I: ввод | Надо действовать быстро. Hay que ___ rápido. → actuar | — |
-| 20 | C~: выбор на слух | на слух «El escenario es muy pequeño.» → Сцена очень маленькая. | — |
-| 21 | C~: выбор на слух | на слух «Hay que actuar rápido.» → Надо действовать быстро. | — |
-| 22 | B: сборка | La actuación empieza a las ocho. | — |
+| 12 | I: ввод | сцена (подмостки) → el escenario | — |
+| 13 | M: пары | Соедините пары: 4 пар (ensayar — репетировать…) | — |
+| 14 | T: text | Лусия говорит: Lo vi salir — «я видела, как он вышел». По-русски нужно целое предложение … | — |
+| 15 | C: выбор | La oí llorar. → Плакала она, слышал я. | — |
+| 16 | I: ввод | играть (на сцене); действовать → actuar | — |
+| 17 | I: ввод | выступление, игра → la actuación | — |
+| 18 | I: ввод | Надо больше репетировать. Hay que ___ más. → ensayar | — |
+| 19 | I: ввод | Сцена очень маленькая. El ___ es muy pequeño. → escenario | — |
+| 20 | I: ввод | Выступление начинается в восемь. La ___ empieza a las ocho. → actuación | — |
+| 21 | I: ввод | Надо действовать быстро. Hay que ___ rápido. → actuar | — |
+| 22 | C~: выбор на слух | на слух «El escenario es muy pequeño.» → Сцена очень маленькая. | — |
+| 23 | C~: выбор на слух | на слух «Hay que actuar rápido.» → Надо действовать быстро. | — |
+| 24 | B: сборка | La actuación empieza a las ocho. | — |
 
-Сигнатура: `T(text+dialogue) C@sala_teatro×3 W×2 M W×2 M I M T(text) C I×5 C~×2 B`
+Сигнатура: `T(text+dialogue) C@sala_teatro×3 W×2 M W×2 M I×2 M T(text) C I×6 C~×2 B`
 
 ## Урок `telon/vi_entrar` — «La vi entrar»
 
 - **Цель:** рассказать, что видели и слышали.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** silbar, el comienzo.
-- **Интерактив:** выбор 5, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** silbar, el comienzo.
+- **Интерактив:** выбор 5, ввод 9, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -61,20 +63,21 @@
 | 12 | I: ввод | Публика освистала. El público ___. → silbó | — |
 | 13 | I: ввод | С самого начала. Desde el ___. → comienzo | — |
 | 14 | I: ввод | ___ fue lento.Начало было медленным. → el comienzo | — |
-| 15 | C~: выбор на слух | на слух «No te oí llegar.» → Я не слышал, как ты пришёл. | — |
-| 16 | C~: выбор на слух | на слух «¿Me viste bailar?» → Ты видел, как я танцую? | — |
-| 17 | B: сборка | Nunca lo había visto llorar. | — |
-| 18 | I: ввод | Я видел, как она вошла. → La vi entrar | — |
-| 19 | I: ввод | Я слышу, как поют соседи. → Oigo cantar a los vecinos | — |
-| 20 | O: письмо по признакам | Вы не спали и смотрели в окно. Расскажите полиции, что виде…; образец: A las tres vi a un hombre bajar por la … | — |
+| 15 | I: ввод | свистеть, насвистывать → silbar | — |
+| 16 | C~: выбор на слух | на слух «No te oí llegar.» → Я не слышал, как ты пришёл. | — |
+| 17 | C~: выбор на слух | на слух «¿Me viste bailar?» → Ты видел, как я танцую? | — |
+| 18 | B: сборка | Nunca lo había visto llorar. | — |
+| 19 | I: ввод | Я видел, как она вошла. → La vi entrar | — |
+| 20 | I: ввод | Я слышу, как поют соседи. → Oigo cantar a los vecinos | — |
+| 21 | O: письмо по признакам | Вы не спали и смотрели в окно. Расскажите полиции, что виде…; образец: A las tres vi a un hombre bajar por la … | — |
 
-Сигнатура: `T(table+compare+note) C×3 I×3 W×2 M×2 I×3 C~×2 B I×2 O`
+Сигнатура: `T(table+compare+note) C×3 I×3 W×2 M×2 I×4 C~×2 B I×2 O`
 
 ## Урок `telon/vocab_teatro` — «Dos localidades, por favor»
 
 - **Цель:** купить билет и занять место.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** la localidad, la butaca, el taquillero / la taquillera, la obra, representar, la duración, gratuito/a, en directo.
-- **Интерактив:** выбор 9, ввод 12, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** la localidad, la butaca, el taquillero / la taquillera, la obra, representar, la duración, gratuito/a, en directo.
+- **Интерактив:** выбор 9, ввод 14, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,39 +89,41 @@
 | 6 | W | новое слово: la obra — пьеса, произведение | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el taquillero / la taqui… — кассир / кассирша…) | — |
 | 8 | I~: диктант | на слух «la localidad» → la localidad | — |
-| 9 | M: пары | Соедините пары: 4 пар (la localidad — место, билет (в театр); ……) | — |
-| 10 | W | новое слово: representar — ставить, играть; представлять | — |
-| 11 | W | новое слово: la duración — продолжительность | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (representar — ставить, играть; предста……) | — |
-| 13 | I: ввод | пьеса, произведение → la obra | — |
-| 14 | W | новое слово: gratuito/a — бесплатный | — |
-| 15 | W | новое слово: en directo — в прямом эфире, вживую | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (gratuito/a — бесплатный…) | — |
-| 17 | I: ввод | ставить, играть; представлять → representar | — |
-| 18 | C: выбор | ¿Qué ___ este cuadro? — Что изображает эта картина? → representa | — |
-| 19 | C: выбор | Una película de corta ___. — Короткометражный фильм. → duración | — |
-| 20 | C: выбор | Un curso ___. — Бесплатный курс. → gratuito | — |
-| 21 | I~: диктант | на слух «en directo» → en directo | — |
-| 22 | C: выбор | Música ___. — Живая музыка. → en directo | — |
-| 23 | T: dialogue | У кассы | — |
-| 24 | C: выбор | ¿Cuánto se paga por entrar? → Nada. | `taquilla` |
-| 25 | C: выбор | ¿Qué hay que pagar? → La salida. | `taquilla` |
-| 26 | C: выбор | ¿Cuándo será más corta la obra? → Si se olvidan del texto. | `taquilla` |
-| 27 | I: ввод | Населённый пункт на севере. Una ___ del norte. → localidad | — |
-| 28 | I: ввод | Дед спит в своём кресле. Mi abuelo duerme en su ___. → butaca | — |
-| 29 | I: ввод | Произведение искусства. Una ___ de arte. → obra | — |
-| 30 | I: ввод | Что изображает эта картина? ¿Qué ___ este cuadro? → representa | — |
-| 31 | I: ввод | Короткометражный фильм. Una película de corta ___. → duración | — |
-| 32 | I: ввод | Бесплатный курс. Un curso ___. → gratuito | — |
-| 33 | B: сборка | La taquillera tiene nueve años. | — |
-| 34 | B: сборка | Lo vi en directo. | — |
-| 35 | I: ввод | No cuesta nada: es ___. → gratuito | — |
-| 36 | I: ввод | Me siento en la ___ número doce. → butaca | — |
-| 37 | C~: выбор на слух | на слух «Una obra de arte.» → Произведение искусства. | — |
-| 38 | C~: выбор на слух | на слух «Música en directo.» → Живая музыка. | — |
-| 39 | B: сборка | La duración es de dos horas. | — |
+| 9 | I: ввод | кресло (в зале) → la butaca | — |
+| 10 | M: пары | Соедините пары: 4 пар (la localidad — место, билет (в театр); ……) | — |
+| 11 | W | новое слово: representar — ставить, играть; представлять | — |
+| 12 | W | новое слово: la duración — продолжительность | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (representar — ставить, играть; предста……) | — |
+| 14 | I: ввод | пьеса, произведение → la obra | — |
+| 15 | W | новое слово: gratuito/a — бесплатный | — |
+| 16 | W | новое слово: en directo — в прямом эфире, вживую | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (gratuito/a — бесплатный…) | — |
+| 18 | I: ввод | ставить, играть; представлять → representar | — |
+| 19 | I: ввод | продолжительность → la duración | — |
+| 20 | C: выбор | ¿Qué ___ este cuadro? — Что изображает эта картина? → representa | — |
+| 21 | C: выбор | Una película de corta ___. — Короткометражный фильм. → duración | — |
+| 22 | C: выбор | Un curso ___. — Бесплатный курс. → gratuito | — |
+| 23 | I~: диктант | на слух «en directo» → en directo | — |
+| 24 | C: выбор | Música ___. — Живая музыка. → en directo | — |
+| 25 | T: dialogue | У кассы | — |
+| 26 | C: выбор | ¿Cuánto se paga por entrar? → Nada. | `taquilla` |
+| 27 | C: выбор | ¿Qué hay que pagar? → La salida. | `taquilla` |
+| 28 | C: выбор | ¿Cuándo será más corta la obra? → Si se olvidan del texto. | `taquilla` |
+| 29 | I: ввод | Населённый пункт на севере. Una ___ del norte. → localidad | — |
+| 30 | I: ввод | Дед спит в своём кресле. Mi abuelo duerme en su ___. → butaca | — |
+| 31 | I: ввод | Произведение искусства. Una ___ de arte. → obra | — |
+| 32 | I: ввод | Что изображает эта картина? ¿Qué ___ este cuadro? → representa | — |
+| 33 | I: ввод | Короткометражный фильм. Una película de corta ___. → duración | — |
+| 34 | I: ввод | Бесплатный курс. Un curso ___. → gratuito | — |
+| 35 | B: сборка | La taquillera tiene nueve años. | — |
+| 36 | B: сборка | Lo vi en directo. | — |
+| 37 | I: ввод | No cuesta nada: es ___. → gratuito | — |
+| 38 | I: ввод | Me siento en la ___ número doce. → butaca | — |
+| 39 | C~: выбор на слух | на слух «Una obra de arte.» → Произведение искусства. | — |
+| 40 | C~: выбор на слух | на слух «Música en directo.» → Живая музыка. | — |
+| 41 | B: сборка | La duración es de dos horas. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@taquilla×3 I×6 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I W×2 M I×2 C×3 I~ C T(dialogue) C@taquilla×3 I×6 B×2 I×2 C~×2 B`
 
 ## Урок `telon/escucha_teatro` — «На слух · В театре»
 
@@ -146,8 +151,8 @@
 ## Урок `telon/vocab_cuento` — «La bruja, el ángel y el diablo»
 
 - **Цель:** узнать героев пьесы.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** el fantasma, la bruja, el ángel, el diablo, la magia, mágico/a, imaginario/a, la imaginación.
-- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** el fantasma, la bruja, el ángel, el diablo, la magia, mágico/a, imaginario/a, la imaginación.
+- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -159,38 +164,40 @@
 | 6 | W | новое слово: el diablo — дьявол, чёрт | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el ángel — ангел…) | — |
 | 8 | I: ввод | призрак → el fantasma | — |
-| 9 | M: пары | Соедините пары: 4 пар (el fantasma — призрак…) | — |
-| 10 | W | новое слово: la magia — магия, волшебство | — |
-| 11 | W | новое слово: mágico/a — волшебный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la magia — магия, волшебство…) | — |
-| 13 | I~: диктант | на слух «el diablo» → el diablo | — |
-| 14 | W | новое слово: imaginario/a — воображаемый | — |
-| 15 | W | новое слово: la imaginación — воображение | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (imaginario/a — воображаемый…) | — |
-| 17 | I: ввод | магия, волшебство → la magia | — |
-| 18 | C: выбор | Aquí no hay ___, hay trabajo. — Тут нет волшебства, есть ра… → magia | — |
-| 19 | C: выбор | Fue un momento ___. — Это был волшебный миг. → mágico | — |
-| 20 | C: выбор | Un país ___. — Воображаемая страна. → imaginario | — |
-| 21 | I: ввод | воображение → la imaginación | — |
-| 22 | C: выбор | Usa la ___. — Включи воображение. → imaginación | — |
-| 23 | T: dialogue | Кто кого играет | — |
-| 24 | C: выбор | ¿Qué hace el diablo en la obra? → Lo mismo que don Antonio en la vida. | `reparto` |
-| 25 | C: выбор | ¿Por qué duda Pablo? → Por el color de su pelo. | `reparto` |
-| 26 | C: выбор | ¿Es largo el papel de Tom? → Sí, tres páginas. | `reparto` |
-| 27 | I: ввод | Я не верю в привидения. No creo en ___. → fantasmas | — |
-| 28 | I: ввод | Моя соседка — ведьма. Mi vecina es una ___. → bruja | — |
-| 29 | I: ввод | Ты ангел. Eres un ___. → ángel | — |
-| 30 | I: ввод | Тут нет волшебства, есть работа. Aquí no hay ___, hay traba… → magia | — |
-| 31 | I: ввод | Это был волшебный миг. Fue un momento ___. → mágico | — |
-| 32 | I: ввод | Включи воображение. Usa la ___. → imaginación | — |
-| 33 | B: сборка | Tiene un amigo imaginario. | — |
-| 34 | I: ввод | Vuela en una escoba: la ___. → bruja | — |
-| 35 | I: ввод | No existe de verdad: es ___. → imaginario | — |
-| 36 | C~: выбор на слух | на слух «No creo en fantasmas.» → Я не верю в привидения. | — |
-| 37 | C~: выбор на слух | на слух «Un pobre diablo.» → Бедолага (букв. «бедный чёрт»). | — |
-| 38 | B: сборка | Eres un ángel. | — |
+| 9 | I: ввод | ведьма → la bruja | — |
+| 10 | M: пары | Соедините пары: 4 пар (el fantasma — призрак…) | — |
+| 11 | W | новое слово: la magia — магия, волшебство | — |
+| 12 | W | новое слово: mágico/a — волшебный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la magia — магия, волшебство…) | — |
+| 14 | I~: диктант | на слух «el diablo» → el diablo | — |
+| 15 | I: ввод | ангел → el ángel | — |
+| 16 | W | новое слово: imaginario/a — воображаемый | — |
+| 17 | W | новое слово: la imaginación — воображение | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (imaginario/a — воображаемый…) | — |
+| 19 | I: ввод | магия, волшебство → la magia | — |
+| 20 | C: выбор | Aquí no hay ___, hay trabajo. — Тут нет волшебства, есть ра… → magia | — |
+| 21 | C: выбор | Fue un momento ___. — Это был волшебный миг. → mágico | — |
+| 22 | C: выбор | Un país ___. — Воображаемая страна. → imaginario | — |
+| 23 | I: ввод | воображение → la imaginación | — |
+| 24 | C: выбор | Usa la ___. — Включи воображение. → imaginación | — |
+| 25 | T: dialogue | Кто кого играет | — |
+| 26 | C: выбор | ¿Qué hace el diablo en la obra? → Lo mismo que don Antonio en la vida. | `reparto` |
+| 27 | C: выбор | ¿Por qué duda Pablo? → Por el color de su pelo. | `reparto` |
+| 28 | C: выбор | ¿Es largo el papel de Tom? → Sí, tres páginas. | `reparto` |
+| 29 | I: ввод | Я не верю в привидения. No creo en ___. → fantasmas | — |
+| 30 | I: ввод | Моя соседка — ведьма. Mi vecina es una ___. → bruja | — |
+| 31 | I: ввод | Ты ангел. Eres un ___. → ángel | — |
+| 32 | I: ввод | Тут нет волшебства, есть работа. Aquí no hay ___, hay traba… → magia | — |
+| 33 | I: ввод | Это был волшебный миг. Fue un momento ___. → mágico | — |
+| 34 | I: ввод | Включи воображение. Usa la ___. → imaginación | — |
+| 35 | B: сборка | Tiene un amigo imaginario. | — |
+| 36 | I: ввод | Vuela en una escoba: la ___. → bruja | — |
+| 37 | I: ввод | No existe de verdad: es ___. → imaginario | — |
+| 38 | C~: выбор на слух | на слух «No creo en fantasmas.» → Я не верю в привидения. | — |
+| 39 | C~: выбор на слух | на слух «Un pobre diablo.» → Бедолага (букв. «бедный чёрт»). | — |
+| 40 | B: сборка | Eres un ángel. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@reparto×3 I×6 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(dialogue) C@reparto×3 I×6 B I×2 C~×2 B`
 
 ## Урок `telon/repaso_1` — «Вспоминаем · фронт · колокол»
 
@@ -216,8 +223,8 @@
 ## Урок `telon/parece_saber` — «Parece saberlo todo»
 
 - **Цель:** сказать «кажется» — без que.
-- **Длина:** 18 шагов, около 8 минут. **Новая лексика:** interpretar, la realidad.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** interpretar, la realidad.
+- **Интерактив:** выбор 5, ввод 7, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -235,18 +242,19 @@
 | 12 | I: ввод | Не знаю, как это понимать. No sé cómo ___ eso. → interpretar | — |
 | 13 | I: ввод | На самом деле я не знаю. En ___, no lo sé. → realidad | — |
 | 14 | I: ввод | исполнять, играть; толковать → interpretar | — |
-| 15 | C~: выбор на слух | на слух «Parece no tener prisa.» → Кажется, он не спешит. | — |
-| 16 | B: сборка | Nadie parecía darse cuenta de nada. | — |
-| 17 | I: ввод | Кажется, она всё знает. → Parece saberlo todo | — |
-| 18 | O: письмо по признакам | За соседним столиком сидит странный человек. Опишите: чем о…; образец: Parece esperar a alguien, porque ha ped… | — |
+| 15 | I: ввод | реальность → la realidad | — |
+| 16 | C~: выбор на слух | на слух «Parece no tener prisa.» → Кажется, он не спешит. | — |
+| 17 | B: сборка | Nadie parecía darse cuenta de nada. | — |
+| 18 | I: ввод | Кажется, она всё знает. → Parece saberlo todo | — |
+| 19 | O: письмо по признакам | За соседним столиком сидит странный человек. Опишите: чем о…; образец: Parece esperar a alguien, porque ha ped… | — |
 
-Сигнатура: `T(table+note) C×4 I×2 W×2 M×2 I×3 C~ B I O`
+Сигнатура: `T(table+note) C×4 I×2 W×2 M×2 I×4 C~ B I O`
 
 ## Урок `telon/vocab_musica` — «El coro y el arpa»
 
 - **Цель:** рассказать о музыке и успехе.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** el ritmo, el coro, el arpa (f), componer, grabar, la grabación, tener éxito, la fama.
-- **Интерактив:** выбор 10, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el ritmo, el coro, el arpa (f), componer, grabar, la grabación, tener éxito, la fama.
+- **Интерактив:** выбор 10, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -258,45 +266,47 @@
 | 6 | W | новое слово: componer — сочинять (музыку) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el arpa (f) — арфа…) | — |
 | 8 | I: ввод | хор → el coro | — |
-| 9 | M: пары | Соедините пары: 4 пар (el ritmo — ритм…) | — |
-| 10 | W | новое слово: grabar — записывать | — |
-| 11 | W | новое слово: la grabación — запись | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (grabar — записывать…) | — |
-| 13 | C: выбор |  → el arpa (f) | — |
-| 14 | W | новое слово: tener éxito — иметь успех | — |
-| 15 | W | новое слово: la fama — слава, известность | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (tener éxito — иметь успех…) | — |
-| 17 | I: ввод | ___ se oye mal.Запись плохо слышно. → la grabación | — |
-| 18 | C: выбор | ¿Puedo ___ la clase? — Можно записать урок? → grabar | — |
-| 19 | C: выбор | Perdí la ___. — Я потерял запись. → grabación | — |
-| 20 | C: выбор | No ___. — Успеха это не имело. → tuvo éxito | — |
-| 21 | I: ввод | иметь успех → tener éxito | — |
-| 22 | C: выбор | Tiene ___ de raro. — Он слывёт странным. → fama | — |
-| 23 | T: dialogue | Репетиция оркестра | — |
-| 24 | C: выбор | ¿Quién escribió la canción? → Don Antonio. | `musica_obra` |
-| 25 | C: выбор | ¿Dónde está Marina? → En un café de Portugal. | `musica_obra` |
-| 26 | C: выбор | ¿Cuánta gente ha visto la grabación? → Muy poca. | `musica_obra` |
-| 27 | I: ввод | Я не выдерживаю твоего темпа. No puedo seguir tu ___. → ritmo | — |
-| 28 | I: ввод | Старинная арфа. Un ___ antigua. → arpa | — |
-| 29 | I: ввод | Она сочиняет на кухне. ___ en la cocina. → Compone | — |
-| 30 | I: ввод | Можно записать урок? ¿Puedo ___ la clase? → grabar | — |
-| 31 | I: ввод | Я потерял запись. Perdí la ___. → grabación | — |
-| 32 | I: ввод | Он слывёт странным. Tiene ___ de raro. → fama | — |
-| 33 | B: сборка | Canto en un coro. | — |
-| 34 | B: сборка | La obra tuvo éxito. | — |
-| 35 | I: ввод | Mucha gente que canta junta: un ___. → coro | — |
-| 36 | I: ввод | La obra gustó mucho: tuvo ___. → éxito | — |
-| 37 | C~: выбор на слух | на слух «Compone en la cocina.» → Она сочиняет на кухне. | — |
-| 38 | C~: выбор на слух | на слух «Tiene fama de raro.» → Он слывёт странным. | — |
-| 39 | B: сборка | No tuvo éxito. | — |
+| 9 | I: ввод | ритм → el ritmo | — |
+| 10 | M: пары | Соедините пары: 4 пар (el ritmo — ритм…) | — |
+| 11 | W | новое слово: grabar — записывать | — |
+| 12 | W | новое слово: la grabación — запись | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (grabar — записывать…) | — |
+| 14 | C: выбор |  → el arpa (f) | — |
+| 15 | I: ввод | сочинять (музыку) → componer | — |
+| 16 | W | новое слово: tener éxito — иметь успех | — |
+| 17 | W | новое слово: la fama — слава, известность | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (tener éxito — иметь успех…) | — |
+| 19 | I: ввод | ___ se oye mal.Запись плохо слышно. → la grabación | — |
+| 20 | C: выбор | ¿Puedo ___ la clase? — Можно записать урок? → grabar | — |
+| 21 | C: выбор | Perdí la ___. — Я потерял запись. → grabación | — |
+| 22 | C: выбор | No ___. — Успеха это не имело. → tuvo éxito | — |
+| 23 | I: ввод | иметь успех → tener éxito | — |
+| 24 | C: выбор | Tiene ___ de raro. — Он слывёт странным. → fama | — |
+| 25 | T: dialogue | Репетиция оркестра | — |
+| 26 | C: выбор | ¿Quién escribió la canción? → Don Antonio. | `musica_obra` |
+| 27 | C: выбор | ¿Dónde está Marina? → En un café de Portugal. | `musica_obra` |
+| 28 | C: выбор | ¿Cuánta gente ha visto la grabación? → Muy poca. | `musica_obra` |
+| 29 | I: ввод | Я не выдерживаю твоего темпа. No puedo seguir tu ___. → ritmo | — |
+| 30 | I: ввод | Старинная арфа. Un ___ antigua. → arpa | — |
+| 31 | I: ввод | Она сочиняет на кухне. ___ en la cocina. → Compone | — |
+| 32 | I: ввод | Можно записать урок? ¿Puedo ___ la clase? → grabar | — |
+| 33 | I: ввод | Я потерял запись. Perdí la ___. → grabación | — |
+| 34 | I: ввод | Он слывёт странным. Tiene ___ de raro. → fama | — |
+| 35 | B: сборка | Canto en un coro. | — |
+| 36 | B: сборка | La obra tuvo éxito. | — |
+| 37 | I: ввод | Mucha gente que canta junta: un ___. → coro | — |
+| 38 | I: ввод | La obra gustó mucho: tuvo ___. → éxito | — |
+| 39 | C~: выбор на слух | на слух «Compone en la cocina.» → Она сочиняет на кухне. | — |
+| 40 | C~: выбор на слух | на слух «Tiene fama de raro.» → Он слывёт странным. | — |
+| 41 | B: сборка | No tuvo éxito. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V W×2 M I C×3 I C T(dialogue) C@musica_obra×3 I×6 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M V I W×2 M I C×3 I C T(dialogue) C@musica_obra×3 I×6 B×2 I×2 C~×2 B`
 
 ## Урок `telon/vocab_libro` — «Un ejemplar, dos lectores»
 
 - **Цель:** рассказать о книге.
-- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** el verso, el poeta / la poeta, publicar, editar, el ejemplar, el capítulo, releer, el ensayo.
-- **Интерактив:** выбор 9, ввод 12, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** el verso, el poeta / la poeta, publicar, editar, el ejemplar, el capítulo, releer, el ensayo.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -317,30 +327,31 @@
 | 15 | W | новое слово: el ensayo — эссе; репетиция | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (releer — перечитывать…) | — |
 | 17 | I: ввод | экземпляр → el ejemplar | — |
-| 18 | C: выбор | Un ___ con dedicatoria. — Экземпляр с автографом. → ejemplar | — |
-| 19 | C: выбор | Me dormí en el segundo ___. — Я уснул на второй серии. → capítulo | — |
-| 20 | C: выбор | Lo ___ tres veces. — Я перечитал это трижды. → releí | — |
-| 21 | I~: диктант | на слух «el ensayo» → el ensayo | — |
-| 22 | C: выбор | El ___ es a las siete. — Репетиция в семь. → ensayo | — |
-| 23 | T: dialogue | Поэт с четвёртого этажа | — |
-| 24 | C: выбор | ¿Quién compró los seis libros? → La madre del poeta. | `libros_i` |
-| 25 | C: выбор | ¿Por qué le gusta a Tom? → Se reconoce en el texto. | `libros_i` |
-| 26 | C: выбор | ¿Qué se descubre al final? → Don Antonio conoce muy bien el libro. | `libros_i` |
-| 27 | I: ввод | Он пишет стихами. Escribe en ___. → verso | — |
-| 28 | I: ввод | Никто не захотел это печатать. Nadie lo quiso ___. → publicar | — |
-| 29 | I: ввод | Мне нужно смонтировать видео. Tengo que ___ el vídeo. → editar | — |
-| 30 | I: ввод | Экземпляр с автографом. Un ___ con dedicatoria. → ejemplar | — |
-| 31 | I: ввод | Я уснул на второй серии. Me dormí en el segundo ___. → capítulo | — |
-| 32 | I: ввод | Я перечитал это трижды. Lo ___ tres veces. → releí | — |
-| 33 | B: сборка | Un poeta sin dinero. | — |
-| 34 | B: сборка | El ensayo es a las siete. | — |
-| 35 | I: ввод | Leer otra vez: ___. → releer | — |
-| 36 | I: ввод | Una parte de una novela: un ___. → capítulo | — |
-| 37 | C~: выбор на слух | на слух «Nadie lo quiso publicar.» → Никто не захотел это печатать. | — |
-| 38 | C~: выбор на слух | на слух «El ensayo es a las siete.» → Репетиция в семь. | — |
-| 39 | B: сборка | Me dormí en el segundo capítulo. | — |
+| 18 | I: ввод | глава; серия → el capítulo | — |
+| 19 | C: выбор | Un ___ con dedicatoria. — Экземпляр с автографом. → ejemplar | — |
+| 20 | C: выбор | Me dormí en el segundo ___. — Я уснул на второй серии. → capítulo | — |
+| 21 | C: выбор | Lo ___ tres veces. — Я перечитал это трижды. → releí | — |
+| 22 | I~: диктант | на слух «el ensayo» → el ensayo | — |
+| 23 | C: выбор | El ___ es a las siete. — Репетиция в семь. → ensayo | — |
+| 24 | T: dialogue | Поэт с четвёртого этажа | — |
+| 25 | C: выбор | ¿Quién compró los seis libros? → La madre del poeta. | `libros_i` |
+| 26 | C: выбор | ¿Por qué le gusta a Tom? → Se reconoce en el texto. | `libros_i` |
+| 27 | C: выбор | ¿Qué se descubre al final? → Don Antonio conoce muy bien el libro. | `libros_i` |
+| 28 | I: ввод | Он пишет стихами. Escribe en ___. → verso | — |
+| 29 | I: ввод | Никто не захотел это печатать. Nadie lo quiso ___. → publicar | — |
+| 30 | I: ввод | Мне нужно смонтировать видео. Tengo que ___ el vídeo. → editar | — |
+| 31 | I: ввод | Экземпляр с автографом. Un ___ con dedicatoria. → ejemplar | — |
+| 32 | I: ввод | Я уснул на второй серии. Me dormí en el segundo ___. → capítulo | — |
+| 33 | I: ввод | Я перечитал это трижды. Lo ___ tres veces. → releí | — |
+| 34 | B: сборка | Un poeta sin dinero. | — |
+| 35 | B: сборка | El ensayo es a las siete. | — |
+| 36 | I: ввод | Leer otra vez: ___. → releer | — |
+| 37 | I: ввод | Una parte de una novela: un ___. → capítulo | — |
+| 38 | C~: выбор на слух | на слух «Nadie lo quiso publicar.» → Никто не захотел это печатать. | — |
+| 39 | C~: выбор на слух | на слух «El ensayo es a las siete.» → Репетиция в семь. | — |
+| 40 | B: сборка | Me dormí en el segundo capítulo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@libros_i×3 I×6 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I×2 C×3 I~ C T(dialogue) C@libros_i×3 I×6 B×2 I×2 C~×2 B`
 
 ## Урок `telon/repaso_2` — «Вспоминаем · язык · окошко»
 
@@ -389,8 +400,8 @@
 ## Урок `telon/escena` — «El fantasma del segundo»
 
 - **Цель:** прочитать сцену из пьесы.
-- **Длина:** 18 шагов, около 9 минут. **Новая лексика:** tratarse de, el pensamiento.
-- **Интерактив:** выбор 7, ввод 4, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** tratarse de, el pensamiento.
+- **Интерактив:** выбор 7, ввод 5, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -400,20 +411,21 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (tratarse de — речь идёт о; касаться…) | — |
 | 5 | M: пары | Соедините пары: 2 пар (tratarse de — речь идёт о; касаться…) | — |
 | 6 | I~: диктант | на слух «el pensamiento» → el pensamiento | — |
-| 7 | T: reading + table | Escena segunda | — |
-| 8 | C: выбор | ¿Por qué no se asusta la vecina? → Ha visto cosas peores. | `escena_2` |
-| 9 | C: выбор | ¿Qué le gusta al fantasma de la nevera? → La luz. | `escena_2` |
-| 10 | C: выбор | ¿Qué ha olvidado el fantasma? → A quién espera. | `escena_2` |
-| 11 | C: выбор | ¿Qué le dice por fin la vecina? → Que lleva mal puesta la ropa. | `escena_2` |
-| 12 | C: выбор | ¿Qué hace ella al irse? → Le deja la luz. | `escena_2` |
-| 13 | I: ввод | О чём пьеса? ¿De qué ___ la obra? → trata | — |
-| 14 | I: ввод | Грустная мысль. Un ___ triste. → pensamiento | — |
-| 15 | I: ввод | Parece que es de día. → Parece ___ de día. → ser | — |
-| 16 | C~: выбор на слух | на слух «¿De qué trata la obra?» → О чём пьеса? | — |
-| 17 | C~: выбор на слух | на слух «Me lees el pensamiento.» → Ты читаешь мои мысли. | — |
-| 18 | B: сборка | Los vi salir por la ventana. | — |
+| 7 | I: ввод | речь идёт о; касаться → tratarse de | — |
+| 8 | T: reading + table | Escena segunda | — |
+| 9 | C: выбор | ¿Por qué no se asusta la vecina? → Ha visto cosas peores. | `escena_2` |
+| 10 | C: выбор | ¿Qué le gusta al fantasma de la nevera? → La luz. | `escena_2` |
+| 11 | C: выбор | ¿Qué ha olvidado el fantasma? → A quién espera. | `escena_2` |
+| 12 | C: выбор | ¿Qué le dice por fin la vecina? → Que lleva mal puesta la ropa. | `escena_2` |
+| 13 | C: выбор | ¿Qué hace ella al irse? → Le deja la luz. | `escena_2` |
+| 14 | I: ввод | О чём пьеса? ¿De qué ___ la obra? → trata | — |
+| 15 | I: ввод | Грустная мысль. Un ___ triste. → pensamiento | — |
+| 16 | I: ввод | Parece que es de día. → Parece ___ de día. → ser | — |
+| 17 | C~: выбор на слух | на слух «¿De qué trata la obra?» → О чём пьеса? | — |
+| 18 | C~: выбор на слух | на слух «Me lees el pensamiento.» → Ты читаешь мои мысли. | — |
+| 19 | B: сборка | Los vi salir por la ventana. | — |
 
-Сигнатура: `T(text) W×2 M×2 I~ T(reading+table) C@escena_2×5 I×3 C~×2 B`
+Сигнатура: `T(text) W×2 M×2 I~ I T(reading+table) C@escena_2×5 I×3 C~×2 B`
 
 ## Урок `telon/se_miraron` — «Se miraron el uno al otro»
 
@@ -448,8 +460,8 @@
 ## Урок `telon/vocab_cine` — «Terror, acción y extraterrestres»
 
 - **Цель:** обсудить кино.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** filmar, la ficción, el extraterrestre, el terror, el episodio, la imagen, la acción, la tragedia.
-- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** filmar, la ficción, el extraterrestre, el terror, el episodio, la imagen, la acción, la tragedia.
+- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -460,39 +472,41 @@
 | 5 | W | новое слово: el extraterrestre — инопланетянин | — |
 | 6 | W | новое слово: el terror — ужас | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el extraterrestre — инопланетянин…) | — |
-| 8 | I: ввод | вымысел, художественная выдумка (с а… → la ficción | — |
-| 9 | M: пары | Соедините пары: 4 пар (filmar — снимать (фильм)…) | — |
-| 10 | W | новое слово: el episodio — эпизод, серия | — |
-| 11 | W | новое слово: la imagen — изображение, образ | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el episodio — эпизод, серия…) | — |
-| 13 | I~: диктант | на слух «el extraterrestre» → el extraterrestre | — |
-| 14 | W | новое слово: la acción — действие | — |
-| 15 | W | новое слово: la tragedia — трагедия | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la acción — действие…) | — |
-| 17 | I: ввод | ___ se ve mal.Изображение плохое. → la imagen | — |
-| 18 | C: выбор | Fue un ___ triste. — Это был грустный эпизод. → episodio | — |
-| 19 | C: выбор | Cuida su ___. — Он заботится о своём имидже. → imagen | — |
-| 20 | C: выбор | Una buena ___. — Хороший поступок. → acción | — |
-| 21 | I: ввод | действие → la acción | — |
-| 22 | C: выбор | No hagas de esto una ___. — Не делай из этого трагедию. → tragedia | — |
-| 23 | T: dialogue | Сорок минут выбора | — |
-| 24 | C: выбор | ¿Qué pasa en la película de Irina? → Muy poco. | `eleccion` |
-| 25 | C: выбор | ¿Qué propone ver Ana? → El ensayo. | `eleccion` |
-| 26 | C: выбор | ¿Qué opina Lucía del ensayo? → Que da miedo. | `eleccion` |
-| 27 | I: ввод | Он снимает свой первый фильм. Está ___ su primera película. → filmando | — |
-| 28 | I: ввод | Очень вежливый инопланетянин. Un ___ muy educado. → extraterrestre | — |
-| 29 | I: ввод | Он в ужасе от зубного. Le tiene ___ al dentista. → terror | — |
-| 30 | I: ввод | Это был грустный эпизод. Fue un ___ triste. → episodio | — |
-| 31 | I: ввод | Хороший поступок. Una buena ___. → acción | — |
-| 32 | I: ввод | Не делай из этого трагедию. No hagas de esto una ___. → tragedia | — |
-| 33 | B: сборка | La imagen se ve mal. | — |
-| 34 | I: ввод | Viene de otro planeta: un ___. → extraterrestre | — |
-| 35 | I: ввод | Una película que da mucho miedo es de ___. → terror | — |
-| 36 | C~: выбор на слух | на слух «Cuida su imagen.» → Он заботится о своём имидже. | — |
-| 37 | C~: выбор на слух | на слух «Una película de ciencia ficción.» → Научно-фантастический фильм. | — |
-| 38 | B: сборка | Una película de ciencia ficción. | — |
+| 8 | I: ввод | вымысел, художественная выдумка → la ficción | — |
+| 9 | I: ввод | снимать (фильм) → filmar | — |
+| 10 | M: пары | Соедините пары: 4 пар (filmar — снимать (фильм)…) | — |
+| 11 | W | новое слово: el episodio — эпизод, серия | — |
+| 12 | W | новое слово: la imagen — изображение, образ | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el episodio — эпизод, серия…) | — |
+| 14 | I~: диктант | на слух «el extraterrestre» → el extraterrestre | — |
+| 15 | W | новое слово: la acción — действие | — |
+| 16 | W | новое слово: la tragedia — трагедия | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la acción — действие…) | — |
+| 18 | I: ввод | ___ se ve mal.Изображение плохое. → la imagen | — |
+| 19 | I: ввод | эпизод, серия → el episodio | — |
+| 20 | C: выбор | Fue un ___ triste. — Это был грустный эпизод. → episodio | — |
+| 21 | C: выбор | Cuida su ___. — Он заботится о своём имидже. → imagen | — |
+| 22 | C: выбор | Una buena ___. — Хороший поступок. → acción | — |
+| 23 | I: ввод | действие → la acción | — |
+| 24 | C: выбор | No hagas de esto una ___. — Не делай из этого трагедию. → tragedia | — |
+| 25 | T: dialogue | Сорок минут выбора | — |
+| 26 | C: выбор | ¿Qué pasa en la película de Irina? → Muy poco. | `eleccion` |
+| 27 | C: выбор | ¿Qué propone ver Ana? → El ensayo. | `eleccion` |
+| 28 | C: выбор | ¿Qué opina Lucía del ensayo? → Que da miedo. | `eleccion` |
+| 29 | I: ввод | Он снимает свой первый фильм. Está ___ su primera película. → filmando | — |
+| 30 | I: ввод | Очень вежливый инопланетянин. Un ___ muy educado. → extraterrestre | — |
+| 31 | I: ввод | Он в ужасе от зубного. Le tiene ___ al dentista. → terror | — |
+| 32 | I: ввод | Это был грустный эпизод. Fue un ___ triste. → episodio | — |
+| 33 | I: ввод | Хороший поступок. Una buena ___. → acción | — |
+| 34 | I: ввод | Не делай из этого трагедию. No hagas de esto una ___. → tragedia | — |
+| 35 | B: сборка | La imagen se ve mal. | — |
+| 36 | I: ввод | Viene de otro planeta: un ___. → extraterrestre | — |
+| 37 | I: ввод | Una película que da mucho miedo es de ___. → terror | — |
+| 38 | C~: выбор на слух | на слух «Cuida su imagen.» → Он заботится о своём имидже. | — |
+| 39 | C~: выбор на слух | на слух «Una película de ciencia ficción.» → Научно-фантастический фильм. | — |
+| 40 | B: сборка | Una película de ciencia ficción. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@eleccion×3 I×6 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 C×3 I C T(dialogue) C@eleccion×3 I×6 B I×2 C~×2 B`
 
 ## Урок `telon/repaso_3` — «Вспоминаем · вера · найти»
 
@@ -518,8 +532,8 @@
 ## Урок `telon/vocab_arte` — «Un retrato original»
 
 - **Цель:** описать картину и того, кто её создал.
-- **Длина:** 33 шага, около 13 минут. **Новая лексика:** la colección, dedicar, crear, creativo/a, original, el estilo, sentimental.
-- **Интерактив:** выбор 8, ввод 10, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 34 шага, около 14 минут. **Новая лексика:** la colección, dedicar, crear, creativo/a, original, el estilo, sentimental.
+- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -531,33 +545,34 @@
 | 6 | W | новое слово: creativo/a — творческий | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (crear — создавать…) | — |
 | 8 | I: ввод | посвящать → dedicar | — |
-| 9 | M: пары | Соедините пары: 4 пар (la colección — коллекция…) | — |
-| 10 | W | новое слово: original — оригинальный | — |
-| 11 | W | новое слово: el estilo — стиль | — |
-| 12 | W | новое слово: sentimental — сентиментальный | — |
-| 13 | M: пары | Найдите пары по памяти: 3 пар (original — оригинальный…) | — |
-| 14 | I: ввод | создавать → crear | — |
-| 15 | C: выбор | El cuadro ___ está en Madrid. — Подлинник картины в Мадриде. → original | — |
-| 16 | C: выбор | No es mi ___. — Это не в моём стиле. → estilo | — |
-| 17 | C: выбор | Una novela ___. — Сентиментальный роман. → sentimental | — |
-| 18 | I~: диктант | на слух «el estilo» → el estilo | — |
-| 19 | T: dialogue | Выставка в фойе | — |
-| 20 | C: выбор | ¿Para qué sirve el tercer ojo de don Antonio? → Para vigilar la calle. | `exposicion` |
-| 21 | C: выбор | ¿Por qué se emociona la señora? → Se reconoce de joven. | `exposicion` |
-| 22 | C: выбор | ¿Qué pide al final? → Que digan algo malo. | `exposicion` |
-| 23 | I: ввод | Осенняя коллекция. La ___ de otoño. → colección | — |
-| 24 | I: ввод | Подпишете мне книгу? ¿Me ___ el libro? → dedica | — |
-| 25 | I: ввод | Творческая работа. Un trabajo ___. → creativo | — |
-| 26 | I: ввод | Это не в моём стиле. No es mi ___. → estilo | — |
-| 27 | I: ввод | Сентиментальный роман. Una novela ___. → sentimental | — |
-| 28 | B: сборка | Creó un mundo entero. | — |
-| 29 | I: ввод | Un cuadro de la cara de alguien: un ___. → retrato | — |
-| 30 | I: ввод | Siempre tiene ideas nuevas: es muy ___. → creativo | — |
-| 31 | C~: выбор на слух | на слух «¿Me dedica el libro?» → Подпишете мне книгу? | — |
-| 32 | C~: выбор на слух | на слух «El cuadro original está en Madrid.» → Подлинник картины в Мадриде. | — |
-| 33 | B: сборка | No es mi estilo. | — |
+| 9 | I: ввод | коллекция → la colección | — |
+| 10 | M: пары | Соедините пары: 4 пар (la colección — коллекция…) | — |
+| 11 | W | новое слово: original — оригинальный | — |
+| 12 | W | новое слово: el estilo — стиль | — |
+| 13 | W | новое слово: sentimental — сентиментальный | — |
+| 14 | M: пары | Найдите пары по памяти: 3 пар (original — оригинальный…) | — |
+| 15 | I: ввод | создавать → crear | — |
+| 16 | C: выбор | El cuadro ___ está en Madrid. — Подлинник картины в Мадриде. → original | — |
+| 17 | C: выбор | No es mi ___. — Это не в моём стиле. → estilo | — |
+| 18 | C: выбор | Una novela ___. — Сентиментальный роман. → sentimental | — |
+| 19 | I~: диктант | на слух «el estilo» → el estilo | — |
+| 20 | T: dialogue | Выставка в фойе | — |
+| 21 | C: выбор | ¿Para qué sirve el tercer ojo de don Antonio? → Para vigilar la calle. | `exposicion` |
+| 22 | C: выбор | ¿Por qué se emociona la señora? → Se reconoce de joven. | `exposicion` |
+| 23 | C: выбор | ¿Qué pide al final? → Que digan algo malo. | `exposicion` |
+| 24 | I: ввод | Осенняя коллекция. La ___ de otoño. → colección | — |
+| 25 | I: ввод | Подпишете мне книгу? ¿Me ___ el libro? → dedica | — |
+| 26 | I: ввод | Творческая работа. Un trabajo ___. → creativo | — |
+| 27 | I: ввод | Это не в моём стиле. No es mi ___. → estilo | — |
+| 28 | I: ввод | Сентиментальный роман. Una novela ___. → sentimental | — |
+| 29 | B: сборка | Creó un mundo entero. | — |
+| 30 | I: ввод | Un cuadro de la cara de alguien: un ___. → retrato | — |
+| 31 | I: ввод | Siempre tiene ideas nuevas: es muy ___. → creativo | — |
+| 32 | C~: выбор на слух | на слух «¿Me dedica el libro?» → Подпишете мне книгу? | — |
+| 33 | C~: выбор на слух | на слух «El cuadro original está en Madrid.» → Подлинник картины в Мадриде. | — |
+| 34 | B: сборка | No es mi estilo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×3 M I C×3 I~ T(dialogue) C@exposicion×3 I×5 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×3 M I C×3 I~ T(dialogue) C@exposicion×3 I×5 B I×2 C~×2 B`
 
 ## Урок `telon/resena_perejil` — «Una noche con paloma»
 
@@ -625,11 +640,11 @@
 
 - **Цель:** закрепить инфинитив после видеть, слышать, казаться.
 - **Длина:** 12 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 3, ввод 8, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Интерактив:** выбор 4, ввод 7, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I~: диктант | на слух «La ciudad fue fundada por los romanos.» → La ciudad fue fundada por los romanos | — |
+| 1 | C: выбор | El museo ___ inaugurado por la reina. → fue | — |
 | 2 | I: ввод | Мы закрыты до понедельника. → Estamos cerrados hasta el lunes | — |
 | 3 | I: ввод | Он объяснил, что это была тюрьма. → Explicó que había sido una cárcel | — |
 | 4 | C: выбор | Te vi ___ con el director. → hablar | — |

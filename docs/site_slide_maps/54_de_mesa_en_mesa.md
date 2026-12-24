@@ -9,8 +9,8 @@
 ## Урок `de_mesa_en_mesa/apertura` — «La primera noche»
 
 - **Цель:** понять, кого ждут в ресторане Ли.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** el ambiente, auténtico/a, el cubierto, la bandeja.
-- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** el ambiente, auténtico/a, el cubierto, la bandeja.
+- **Интерактив:** выбор 5, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -29,13 +29,14 @@
 | 13 | I: ввод | Мне нравится обстановка в этом баре. Me gusta el ___ de est… → ambiente | — |
 | 14 | I: ввод | Настоящий повар обходится без часов. Un ___ cocinero no usa… → auténtico | — |
 | 15 | I: ввод | Lleva ___ con una mano.Он несёт поднос одной рукой. → la bandeja | — |
-| 16 | I: ввод | Приборы в ящике. Los ___ están en el cajón. → cubiertos | — |
-| 17 | I: ввод | Я уронил поднос. Se me cayó la ___. → bandeja | — |
-| 18 | C~: выбор на слух | на слух «Falta un cubierto en la mesa dos.» → На втором столе не хватает прибора. | — |
-| 19 | C~: выбор на слух | на слух «Se me cayó la bandeja.» → Я уронил поднос. | — |
-| 20 | B: сборка | Es comida china auténtica. | — |
+| 16 | I: ввод | столовый прибор → el cubierto | — |
+| 17 | I: ввод | Приборы в ящике. Los ___ están en el cajón. → cubiertos | — |
+| 18 | I: ввод | Я уронил поднос. Se me cayó la ___. → bandeja | — |
+| 19 | C~: выбор на слух | на слух «Falta un cubierto en la mesa dos.» → На втором столе не хватает прибора. | — |
+| 20 | C~: выбор на слух | на слух «Se me cayó la bandeja.» → Я уронил поднос. | — |
+| 21 | B: сборка | Es comida china auténtica. | — |
 
-Сигнатура: `T(text+dialogue) C@critico×3 W×2 M W×2 M I M I×5 C~×2 B`
+Сигнатура: `T(text+dialogue) C@critico×3 W×2 M W×2 M I M I×6 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/lo_mejor` — «Lo mejor es que…»
 
@@ -66,8 +67,8 @@
 ## Урок `de_mesa_en_mesa/vocab_entrantes` — «Para empezar»
 
 - **Цель:** выбрать закуску.
-- **Длина:** 34 шага, около 15 минут. **Новая лексика:** los entremeses, la empanada, los mejillones, la sardina, los garbanzos, el caldo, la guarnición, a la romana.
-- **Интерактив:** выбор 8, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** los entremeses, la empanada, los mejillones, la sardina, los garbanzos, el caldo, la guarnición, a la romana.
+- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -79,34 +80,36 @@
 | 6 | W | новое слово: la sardina — сардина | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (los mejillones — мидии…) | — |
 | 8 | I~: диктант | на слух «los entremeses» → los entremeses | — |
-| 9 | M: пары | Соедините пары: 4 пар (los entremeses — закуски…) | — |
-| 10 | W | новое слово: los garbanzos — нут | — |
-| 11 | W | новое слово: el caldo — бульон | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (los garbanzos — нут…) | — |
-| 13 | I: ввод | сардина → la sardina | — |
-| 14 | W | новое слово: la guarnición — гарнир | — |
-| 15 | W | новое слово: a la romana — в кляре | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la guarnición — гарнир…) | — |
-| 17 | I: ввод | нут → los garbanzos | — |
-| 18 | C: выбор | Los ___ tardan mucho en cocerse. — Нут варится долго. → garbanzos | — |
-| 19 | C: выбор | El ___ de pollo lo cura todo. — Куриный бульон лечит всё. → caldo | — |
-| 20 | C: выбор | De ___, patatas o arroz. — На гарнир картошка или рис. → guarnición | — |
-| 21 | B: сборка | a la romana | — |
-| 22 | C: выбор | Merluza ___ con ensalada. — Хек в кляре с салатом. → a la romana | — |
-| 23 | T: dialogue | Первый заказ | — |
-| 24 | C: выбор | ¿Por qué no pide la empanada? → Lleva pescado. | `comanda` |
-| 25 | C: выбор | ¿Qué puede comer la señora? → La sopa de pollo. | `comanda` |
-| 26 | I: ввод | Закуски ставят в центр. Los ___ van en el centro. → entremeses | — |
-| 27 | I: ввод | Мидии от жара сами открываются. Los ___ se abren solos al c… → mejillones | — |
-| 28 | I: ввод | Нут варится долго. Los ___ tardan mucho en cocerse. → garbanzos | — |
-| 29 | I: ввод | На гарнир картошка или рис. De ___, patatas o arroz. → guarnición | — |
-| 30 | I: ввод | Lo que acompaña a la carne o al pescado: la ___. → guarnición | — |
-| 31 | I: ввод | Una sopa casi sin nada, solo agua con sabor: el ___. → caldo | — |
-| 32 | C~: выбор на слух | на слух «Una sardina cuesta menos que un café.» → Сардина стоит дешевле кофе. | — |
-| 33 | C~: выбор на слух | на слух «Calamares a la romana.» → Кальмары в кляре. | — |
-| 34 | B: сборка | Una empanada de atún, por favor. | — |
+| 9 | I: ввод | пирог с начинкой, эмпанада → la empanada | — |
+| 10 | M: пары | Соедините пары: 4 пар (los entremeses — закуски…) | — |
+| 11 | W | новое слово: los garbanzos — нут | — |
+| 12 | W | новое слово: el caldo — бульон | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (los garbanzos — нут…) | — |
+| 14 | I: ввод | сардина → la sardina | — |
+| 15 | I: ввод | мидии → los mejillones | — |
+| 16 | W | новое слово: la guarnición — гарнир | — |
+| 17 | W | новое слово: a la romana — в кляре | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la guarnición — гарнир…) | — |
+| 19 | I: ввод | нут → los garbanzos | — |
+| 20 | C: выбор | Los ___ tardan mucho en cocerse. — Нут варится долго. → garbanzos | — |
+| 21 | C: выбор | El ___ de pollo lo cura todo. — Куриный бульон лечит всё. → caldo | — |
+| 22 | C: выбор | De ___, patatas o arroz. — На гарнир картошка или рис. → guarnición | — |
+| 23 | B: сборка | a la romana | — |
+| 24 | C: выбор | Merluza ___ con ensalada. — Хек в кляре с салатом. → a la romana | — |
+| 25 | T: dialogue | Первый заказ | — |
+| 26 | C: выбор | ¿Por qué no pide la empanada? → Lleva pescado. | `comanda` |
+| 27 | C: выбор | ¿Qué puede comer la señora? → La sopa de pollo. | `comanda` |
+| 28 | I: ввод | Закуски ставят в центр. Los ___ van en el centro. → entremeses | — |
+| 29 | I: ввод | Мидии от жара сами открываются. Los ___ se abren solos al c… → mejillones | — |
+| 30 | I: ввод | Нут варится долго. Los ___ tardan mucho en cocerse. → garbanzos | — |
+| 31 | I: ввод | На гарнир картошка или рис. De ___, patatas o arroz. → guarnición | — |
+| 32 | I: ввод | Lo que acompaña a la carne o al pescado: la ___. → guarnición | — |
+| 33 | I: ввод | Una sopa casi sin nada, solo agua con sabor: el ___. → caldo | — |
+| 34 | C~: выбор на слух | на слух «Una sardina cuesta menos que un café.» → Сардина стоит дешевле кофе. | — |
+| 35 | C~: выбор на слух | на слух «Calamares a la romana.» → Кальмары в кляре. | — |
+| 36 | B: сборка | Una empanada de atún, por favor. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 B C T(dialogue) C@comanda×2 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 B C T(dialogue) C@comanda×2 I×6 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/escucha_entrantes` — «На слух · Первый заказ»
 
@@ -134,8 +137,8 @@
 ## Урок `de_mesa_en_mesa/vocab_carne` — «A la parrilla»
 
 - **Цель:** выбрать мясное блюдо.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el cordero, la chuleta, las albóndigas, la pechuga, el bistec, el asado, la parrilla, tierno/a.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el cordero, la chuleta, las albóndigas, la pechuga, el bistec, el asado, la parrilla, tierno/a.
+- **Интерактив:** выбор 11, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -147,35 +150,37 @@
 | 6 | W | новое слово: la pechuga — грудка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (las albóndigas — фрикадельки…) | — |
 | 8 | I: ввод | ___ se hace despacio.Баранину готовят медленно. → el cordero | — |
-| 9 | C: выбор | Hoy hay ___ al horno. — Сегодня запечённый ягнёнок. → cordero | — |
-| 10 | C: выбор | Estas ___ son enormes. — Эти отбивные огромные. → chuletas | — |
-| 11 | C: выбор | Pide ___ en salsa. — Он заказывает фрикадельки в соусе. → albóndigas | — |
-| 12 | C: выбор | La ___ está un poco seca. — Грудка суховата. → pechuga | — |
-| 13 | W | новое слово: el bistec — бифштекс | — |
-| 14 | W | новое слово: el asado — жаркое; асадо | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (el bistec — бифштекс…) | — |
-| 16 | I~: диктант | на слух «la pechuga» → la pechuga | — |
-| 17 | W | новое слово: la parrilla — решётка, гриль | — |
-| 18 | W | новое слово: tierno/a — нежный, мягкий | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (la parrilla — решётка, гриль…) | — |
-| 20 | I: ввод | ¿Cómo quiere ___?Как вам прожарить бифштекс? → el bistec | — |
-| 21 | M: пары | Соедините пары: 4 пар (el bistec — бифштекс…) | — |
-| 22 | C: выбор |  → tierno/a | — |
-| 23 | T: dialogue | На кухне | — |
-| 24 | C: выбор | ¿Qué ha cenado el técnico? → Cordero. | `cocina_noche` |
-| 25 | C: выбор | ¿Por qué no cierra Li el gas? → Está asando carne. | `cocina_noche` |
-| 26 | C: выбор | ¿Qué hace la señora? → Ayuda en la cocina. | `cocina_noche` |
-| 27 | I: ввод | Сегодня запечённый ягнёнок. Hoy hay ___ al horno. → cordero | — |
-| 28 | I: ввод | Эти отбивные огромные. Estas ___ son enormes. → chuletas | — |
-| 29 | I: ввод | В Аргентине асадо — это праздник. En Argentina, el ___ es u… → asado | — |
-| 30 | I: ввод | Мягкий хлеб, сегодняшний. Un pan ___, de hoy. → tierno | — |
-| 31 | C: выбор | Мясо: → los garbanzos | — |
-| 32 | I: ввод | La carne no está dura, está ___. → tierna | — |
-| 33 | C~: выбор на слух | на слух «La pechuga está un poco seca.» → Грудка суховата. | — |
-| 34 | C~: выбор на слух | на слух «¿Cómo quiere el bistec?» → Как вам прожарить бифштекс? | — |
-| 35 | B: сборка | Verduras a la parrilla. | — |
+| 9 | I: ввод | отбивная → la chuleta | — |
+| 10 | C: выбор | Hoy hay ___ al horno. — Сегодня запечённый ягнёнок. → cordero | — |
+| 11 | C: выбор | Estas ___ son enormes. — Эти отбивные огромные. → chuletas | — |
+| 12 | C: выбор | Pide ___ en salsa. — Он заказывает фрикадельки в соусе. → albóndigas | — |
+| 13 | C: выбор | La ___ está un poco seca. — Грудка суховата. → pechuga | — |
+| 14 | W | новое слово: el bistec — бифштекс | — |
+| 15 | W | новое слово: el asado — жаркое; асадо | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (el bistec — бифштекс…) | — |
+| 17 | I~: диктант | на слух «la pechuga» → la pechuga | — |
+| 18 | I: ввод | фрикадельки → las albóndigas | — |
+| 19 | W | новое слово: la parrilla — решётка, гриль | — |
+| 20 | W | новое слово: tierno/a — нежный, мягкий | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (la parrilla — решётка, гриль…) | — |
+| 22 | I: ввод | ¿Cómo quiere ___?Как вам прожарить бифштекс? → el bistec | — |
+| 23 | M: пары | Соедините пары: 4 пар (el bistec — бифштекс…) | — |
+| 24 | C: выбор |  → tierno/a | — |
+| 25 | T: dialogue | На кухне | — |
+| 26 | C: выбор | ¿Qué ha cenado el técnico? → Cordero. | `cocina_noche` |
+| 27 | C: выбор | ¿Por qué no cierra Li el gas? → Está asando carne. | `cocina_noche` |
+| 28 | C: выбор | ¿Qué hace la señora? → Ayuda en la cocina. | `cocina_noche` |
+| 29 | I: ввод | Сегодня запечённый ягнёнок. Hoy hay ___ al horno. → cordero | — |
+| 30 | I: ввод | Эти отбивные огромные. Estas ___ son enormes. → chuletas | — |
+| 31 | I: ввод | В Аргентине асадо — это праздник. En Argentina, el ___ es u… → asado | — |
+| 32 | I: ввод | Мягкий хлеб, сегодняшний. Un pan ___, de hoy. → tierno | — |
+| 33 | C: выбор | Мясо: → los garbanzos | — |
+| 34 | I: ввод | La carne no está dura, está ___. → tierna | — |
+| 35 | C~: выбор на слух | на слух «La pechuga está un poco seca.» → Грудка суховата. | — |
+| 36 | C~: выбор на слух | на слух «¿Cómo quiere el bistec?» → Как вам прожарить бифштекс? | — |
+| 37 | B: сборка | Verduras a la parrilla. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M V T(dialogue) C@cocina_noche×3 I×4 C I C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M I M V T(dialogue) C@cocina_noche×3 I×4 C I C~×2 B`
 
 ## Урок `de_mesa_en_mesa/repaso_1` — «Вспоминаем · варить · корица»
 
@@ -231,8 +236,8 @@
 ## Урок `de_mesa_en_mesa/vocab_pescado` — «Del mar y de cada región»
 
 - **Цель:** выбрать рыбу и региональное блюдо.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** la merluza, el bacalao, la marisquería, el cocido, relleno/a, gallego/a, vasco/a, valenciano/a.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la merluza, el bacalao, la marisquería, el cocido, relleno/a, gallego/a, vasco/a, valenciano/a.
+- **Интерактив:** выбор 11, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -244,41 +249,43 @@
 | 6 | W | новое слово: el cocido — косидо (густой суп с нутом и мясом) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la marisquería — рыбный ресторан, рестора……) | — |
 | 8 | I: ввод | ___ se deja en agua un día.Треску вымачивают сутки. → el bacalao | — |
-| 9 | M: пары | Соедините пары: 4 пар (la merluza — хек…) | — |
-| 10 | W | новое слово: relleno/a — фаршированный | — |
-| 11 | W | новое слово: gallego/a — галисийский | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (relleno/a — фаршированный…) | — |
-| 13 | I~: диктант | на слух «la marisquería» → la marisquería | — |
-| 14 | W | новое слово: vasco/a — баскский | — |
-| 15 | W | новое слово: valenciano/a — валенсийский | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (vasco/a — баскский…) | — |
-| 17 | C: выбор |  → gallego/a | — |
-| 18 | C: выбор | Un calabacín ___ de carne. — Кабачок, фаршированный мясом. → relleno | — |
-| 19 | C: выбор | Un vino ___, por favor. — Галисийское вино, пожалуйста. → gallego | — |
-| 20 | C: выбор | Es un cocinero ___. — Это баскский повар. → vasco | — |
-| 21 | C: выбор |  → vasco/a | — |
-| 22 | C: выбор | Mi suegro es ___. — Мой тесть — валенсиец. → valenciano | — |
-| 23 | T: dialogue | Карта Испании | — |
-| 24 | C: выбор | ¿Qué plato es de Madrid? → El cocido. | `mapa` |
-| 25 | C: выбор | ¿De qué están rellenos los pimientos? → De pescado. | `mapa` |
-| 26 | C: выбор | ¿Por qué no le trae Ana la paella? → Con chorizo no es auténtica. | `mapa` |
-| 27 | I: ввод | В хеке мало костей. La ___ no tiene muchas espinas. → merluza | — |
-| 28 | I: ввод | На Рождество едят треску. En Navidad hay ___. → bacalao | — |
-| 29 | I: ввод | Кабачок, фаршированный мясом. Un calabacín ___ de carne. → relleno | — |
-| 30 | I: ввод | Галисийское вино, пожалуйста. Un vino ___, por favor. → gallego | — |
-| 31 | I: ввод | La paella es de Valencia: es un plato ___. → valenciano | — |
-| 32 | I: ввод | Esta tarta es de Galicia: es una tarta ___. → gallega | — |
-| 33 | C~: выбор на слух | на слух «Cenamos en una marisquería.» → Мы ужинали в ресторане морепродуктов. | — |
-| 34 | C~: выбор на слух | на слух «Después del cocido, siesta.» → После косидо — сиеста. | — |
-| 35 | B: сборка | Mi suegro es valenciano. | — |
+| 9 | I: ввод | хек → la merluza | — |
+| 10 | M: пары | Соедините пары: 4 пар (la merluza — хек…) | — |
+| 11 | W | новое слово: relleno/a — фаршированный | — |
+| 12 | W | новое слово: gallego/a — галисийский | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (relleno/a — фаршированный…) | — |
+| 14 | I~: диктант | на слух «la marisquería» → la marisquería | — |
+| 15 | I: ввод | косидо (густой суп с нутом и мясом) → el cocido | — |
+| 16 | W | новое слово: vasco/a — баскский | — |
+| 17 | W | новое слово: valenciano/a — валенсийский | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (vasco/a — баскский…) | — |
+| 19 | C: выбор |  → gallego/a | — |
+| 20 | C: выбор | Un calabacín ___ de carne. — Кабачок, фаршированный мясом. → relleno | — |
+| 21 | C: выбор | Un vino ___, por favor. — Галисийское вино, пожалуйста. → gallego | — |
+| 22 | C: выбор | Es un cocinero ___. — Это баскский повар. → vasco | — |
+| 23 | C: выбор |  → vasco/a | — |
+| 24 | C: выбор | Mi suegro es ___. — Мой тесть — валенсиец. → valenciano | — |
+| 25 | T: dialogue | Карта Испании | — |
+| 26 | C: выбор | ¿Qué plato es de Madrid? → El cocido. | `mapa` |
+| 27 | C: выбор | ¿De qué están rellenos los pimientos? → De pescado. | `mapa` |
+| 28 | C: выбор | ¿Por qué no le trae Ana la paella? → Con chorizo no es auténtica. | `mapa` |
+| 29 | I: ввод | В хеке мало костей. La ___ no tiene muchas espinas. → merluza | — |
+| 30 | I: ввод | На Рождество едят треску. En Navidad hay ___. → bacalao | — |
+| 31 | I: ввод | Кабачок, фаршированный мясом. Un calabacín ___ de carne. → relleno | — |
+| 32 | I: ввод | Галисийское вино, пожалуйста. Un vino ___, por favor. → gallego | — |
+| 33 | I: ввод | La paella es de Valencia: es un plato ___. → valenciano | — |
+| 34 | I: ввод | Esta tarta es de Galicia: es una tarta ___. → gallega | — |
+| 35 | C~: выбор на слух | на слух «Cenamos en una marisquería.» → Мы ужинали в ресторане морепродуктов. | — |
+| 36 | C~: выбор на слух | на слух «Después del cocido, siesta.» → После косидо — сиеста. | — |
+| 37 | B: сборка | Mi suegro es valenciano. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M V C×3 V C T(dialogue) C@mapa×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M V C×3 V C T(dialogue) C@mapa×3 I×6 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/vocab_sabor` — «¿A qué sabe?»
 
 - **Цель:** описать вкус — и хороший, и плохой.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** saber a, sabroso/a, agrio/a, la mostaza, asqueroso/a, ¡qué asco!, magnífico/a, extraordinario/a.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** saber a, sabroso/a, agrio/a, la mostaza, asqueroso/a, ¡qué asco!, magnífico/a, extraordinario/a.
+- **Интерактив:** выбор 11, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -299,26 +306,27 @@
 | 15 | W | новое слово: extraordinario/a — необыкновенный | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (magnífico/a — великолепный…) | — |
 | 17 | C: выбор |  → asqueroso/a | — |
-| 18 | C: выбор | El baño estaba ___. — Туалет был отвратительный. → asqueroso | — |
-| 19 | C: выбор | ___ Huele a pescado viejo. — Какая гадость! Пахнет старой р… → ¡Qué asco! | — |
-| 20 | C: выбор | Tienen un vino ___. — У них великолепное вино. → magnífico | — |
-| 21 | C: выбор |  → extraordinario/a | — |
-| 22 | C: выбор | Fue una noche ___. — Это был необыкновенный вечер. → extraordinaria | — |
-| 23 | T: dialogue | Контроль качества | — |
-| 24 | C: выбор | ¿Qué estaba agrio? → Un producto de limpieza. | `control_calidad` |
-| 25 | C: выбор | ¿Para qué le da pan la señora? → Para quitar el mal sabor. | `control_calidad` |
-| 26 | C: выбор | ¿Quién ha hecho las albóndigas? → La señora. | `control_calidad` |
-| 27 | I: ввод | Этот суп совершенно безвкусный. Esta sopa no ___ nada. → sabe a | — |
-| 28 | I: ввод | Этот йогурт слишком кислый. Este yogur es demasiado ___. → agrio | — |
-| 29 | I: ввод | Туалет был отвратительный. El baño estaba ___. → asqueroso | — |
-| 30 | I: ввод | Это был необыкновенный вечер. Fue una noche ___. → extraordinaria | — |
-| 31 | I: ввод | Este pastel no tiene sabor: no ___ a nada. → sabe | — |
-| 32 | I: ввод | Está muy rico: está muy ___. → sabroso | — |
-| 33 | C~: выбор на слух | на слух «La mostaza pica mucho.» → Горчица очень острая. | — |
-| 34 | C~: выбор на слух | на слух «¡Qué asco! ¡Hay un pelo!» → Какая гадость! Тут волос! | — |
-| 35 | B: сборка | Tienen un vino magnífico. | — |
+| 18 | I: ввод | какая гадость! → ¡qué asco! | — |
+| 19 | C: выбор | El baño estaba ___. — Туалет был отвратительный. → asqueroso | — |
+| 20 | C: выбор | ___ Huele a pescado viejo. — Какая гадость! Пахнет старой р… → ¡Qué asco! | — |
+| 21 | C: выбор | Tienen un vino ___. — У них великолепное вино. → magnífico | — |
+| 22 | C: выбор |  → extraordinario/a | — |
+| 23 | C: выбор | Fue una noche ___. — Это был необыкновенный вечер. → extraordinaria | — |
+| 24 | T: dialogue | Контроль качества | — |
+| 25 | C: выбор | ¿Qué estaba agrio? → Un producto de limpieza. | `control_calidad` |
+| 26 | C: выбор | ¿Para qué le da pan la señora? → Para quitar el mal sabor. | `control_calidad` |
+| 27 | C: выбор | ¿Quién ha hecho las albóndigas? → La señora. | `control_calidad` |
+| 28 | I: ввод | Этот суп совершенно безвкусный. Esta sopa no ___ nada. → sabe a | — |
+| 29 | I: ввод | Этот йогурт слишком кислый. Este yogur es demasiado ___. → agrio | — |
+| 30 | I: ввод | Туалет был отвратительный. El baño estaba ___. → asqueroso | — |
+| 31 | I: ввод | Это был необыкновенный вечер. Fue una noche ___. → extraordinaria | — |
+| 32 | I: ввод | Este pastel no tiene sabor: no ___ a nada. → sabe | — |
+| 33 | I: ввод | Está muy rico: está muy ___. → sabroso | — |
+| 34 | C~: выбор на слух | на слух «La mostaza pica mucho.» → Горчица очень острая. | — |
+| 35 | C~: выбор на слух | на слух «¡Qué asco! ¡Hay un pelo!» → Какая гадость! Тут волос! | — |
+| 36 | B: сборка | Tienen un vino magnífico. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M V C×3 V C T(dialogue) C@control_calidad×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M V I C×3 V C T(dialogue) C@control_calidad×3 I×6 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/escucha_sabor` — «На слух · Мясо, рыба, вкус»
 
@@ -367,8 +375,8 @@
 ## Урок `de_mesa_en_mesa/menu_li` — «La carta de Li»
 
 - **Цель:** прочитать меню и выбрать ужин.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** comer a la carta, la sugerencia, las natillas, la fruta del tiempo.
-- **Интерактив:** выбор 10, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** comer a la carta, la sugerencia, las natillas, la fruta del tiempo.
+- **Интерактив:** выбор 10, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -380,26 +388,28 @@
 | 6 | W | новое слово: la fruta del tiempo — сезонные фрукты | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (las natillas — заварной крем…) | — |
 | 8 | I~: диктант | на слух «la sugerencia» → la sugerencia | — |
-| 9 | M: пары | Соедините пары: 4 пар (comer a la carta — есть по меню, заказывать……) | — |
-| 10 | I: ввод | заварной крем → las natillas | — |
-| 11 | T: reading + table | De mesa en mesa · Carta de marzo | — |
-| 12 | C: выбор | ¿Qué puede pedir una persona que no come carne ni pescado? → Los canelones. | `carta` |
-| 13 | C: выбор | ¿Qué plato lleva más tiempo en el horno? → El cordero. | `carta` |
-| 14 | C: выбор | ¿Por qué hay que preguntar por las fresas? → A veces no quedan. | `carta` |
-| 15 | C: выбор | ¿Cuándo hay menú del día? → Entre semana. | `carta` |
-| 16 | C: выбор | ¿Quién tiene café gratis? → Los estudiantes. | `carta` |
-| 17 | I: ввод | Заказывать по меню дороже, чем брать комплексный обед. Es m… → carta | — |
-| 18 | I: ввод | Вы что-нибудь посоветуете? ¿Tienen alguna ___? → sugerencia | — |
-| 19 | I: ввод | На десерт — заварной крем. De postre, ___. → natillas | — |
-| 20 | I: ввод | На десерт сезонные фрукты. De postre hay ___. → fruta del tiempo | — |
-| 21 | C: выбор | las trufas → конфеты | — |
-| 22 | C: выбор | la cantina → столовая, буфет | — |
-| 23 | C: выбор | los canelones → трубочки из теста с начинкой | — |
-| 24 | C~: выбор на слух | на слух «Hoy comemos a la carta.» → Сегодня заказываем по меню. | — |
-| 25 | C~: выбор на слух | на слух «La sugerencia del día es el cordero.» → Рекомендация дня — ягнёнок. | — |
-| 26 | B: сборка | ¿Qué fruta del tiempo hay? — Fresas. | — |
+| 9 | I: ввод | есть по меню, заказывать порционные блюда → comer a la carta | — |
+| 10 | M: пары | Соедините пары: 4 пар (comer a la carta — есть по меню, заказывать……) | — |
+| 11 | I: ввод | заварной крем → las natillas | — |
+| 12 | I: ввод | сезонные фрукты → la fruta del tiempo | — |
+| 13 | T: reading + table | De mesa en mesa · Carta de marzo | — |
+| 14 | C: выбор | ¿Qué puede pedir una persona que no come carne ni pescado? → Los canelones. | `carta` |
+| 15 | C: выбор | ¿Qué plato lleva más tiempo en el horno? → El cordero. | `carta` |
+| 16 | C: выбор | ¿Por qué hay que preguntar por las fresas? → A veces no quedan. | `carta` |
+| 17 | C: выбор | ¿Cuándo hay menú del día? → Entre semana. | `carta` |
+| 18 | C: выбор | ¿Quién tiene café gratis? → Los estudiantes. | `carta` |
+| 19 | I: ввод | Заказывать по меню дороже, чем брать комплексный обед. Es m… → carta | — |
+| 20 | I: ввод | Вы что-нибудь посоветуете? ¿Tienen alguna ___? → sugerencia | — |
+| 21 | I: ввод | На десерт — заварной крем. De postre, ___. → natillas | — |
+| 22 | I: ввод | На десерт сезонные фрукты. De postre hay ___. → fruta del tiempo | — |
+| 23 | C: выбор | las trufas → конфеты | — |
+| 24 | C: выбор | la cantina → столовая, буфет | — |
+| 25 | C: выбор | los canelones → трубочки из теста с начинкой | — |
+| 26 | C~: выбор на слух | на слух «Hoy comemos a la carta.» → Сегодня заказываем по меню. | — |
+| 27 | C~: выбор на слух | на слух «La sugerencia del día es el cordero.» → Рекомендация дня — ягнёнок. | — |
+| 28 | B: сборка | ¿Qué fruta del tiempo hay? — Fresas. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M I T(reading+table) C@carta×5 I×4 C×3 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M I×2 T(reading+table) C@carta×5 I×4 C×3 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/copita` — «Una copita, un poquito»
 
@@ -429,8 +439,8 @@
 ## Урок `de_mesa_en_mesa/vocab_servicio` — «Un trato estupendo»
 
 - **Цель:** обслужить гостя и расплатиться.
-- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** tomar nota, la recomendación, el trato, cóbrese, por favor, el apetito, el placer, los palillos, la jarra.
-- **Интерактив:** выбор 11, ввод 8, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** tomar nota, la recomendación, el trato, cóbrese, por favor, el apetito, el placer, los palillos, la jarra.
+- **Интерактив:** выбор 11, ввод 10, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -454,30 +464,32 @@
 | 18 | W | новое слово: la jarra — кувшин, графин | — |
 | 19 | M: пары | Найдите пары по памяти: 3 пар (los palillos — палочки для еды…) | — |
 | 20 | I: ввод | удовольствие → el placer | — |
-| 21 | M: пары | Соедините пары: 4 пар (el apetito — аппетит…) | — |
-| 22 | I: ввод | палочки для еды → los palillos | — |
-| 23 | T: dialogue | Газовщик ужинает | — |
-| 24 | C: выбор | ¿Con qué come el señor? → Con palillos. | `servicio` |
-| 25 | C: выбор | ¿Por qué no paga la cena? → Ha hecho un trabajo para Li. | `servicio` |
-| 26 | C: выбор | ¿Qué va a mandar mañana? → La cuenta de su trabajo. | `servicio` |
-| 27 | I: ввод | Официант ничего не записал. El camarero no ___ de nada. → tomó nota | — |
-| 28 | I: ввод | Мы вернёмся: здесь прекрасно обслуживают. Volveremos por el… → trato | — |
-| 29 | I: ввод | У меня пропал аппетит. He perdido el ___. → apetito | — |
-| 30 | I: ввод | Графин с вином пуст. La ___ de vino está vacía. → jarra | — |
-| 31 | B: сборка | Cóbrese, por favor. Está todo riquísimo. | — |
-| 32 | C: выбор | Вы даёте официанту деньги: → Cóbrese, por favor. | — |
-| 33 | C: выбор | Официант готов записать заказ: → ¿Les tomo nota? | — |
-| 34 | C~: выбор на слух | на слух «Fuimos por recomendación de Tom.» → Мы пошли по совету Тома. | — |
-| 35 | C~: выбор на слух | на слух «No sé comer con palillos.» → Я не умею есть палочками. | — |
-| 36 | B: сборка | Fue un placer conocerle. | — |
+| 21 | I: ввод | аппетит → el apetito | — |
+| 22 | M: пары | Соедините пары: 4 пар (el apetito — аппетит…) | — |
+| 23 | I: ввод | палочки для еды → los palillos | — |
+| 24 | I: ввод | кувшин, графин → la jarra | — |
+| 25 | T: dialogue | Газовщик ужинает | — |
+| 26 | C: выбор | ¿Con qué come el señor? → Con palillos. | `servicio` |
+| 27 | C: выбор | ¿Por qué no paga la cena? → Ha hecho un trabajo para Li. | `servicio` |
+| 28 | C: выбор | ¿Qué va a mandar mañana? → La cuenta de su trabajo. | `servicio` |
+| 29 | I: ввод | Официант ничего не записал. El camarero no ___ de nada. → tomó nota | — |
+| 30 | I: ввод | Мы вернёмся: здесь прекрасно обслуживают. Volveremos por el… → trato | — |
+| 31 | I: ввод | У меня пропал аппетит. He perdido el ___. → apetito | — |
+| 32 | I: ввод | Графин с вином пуст. La ___ de vino está vacía. → jarra | — |
+| 33 | B: сборка | Cóbrese, por favor. Está todo riquísimo. | — |
+| 34 | C: выбор | Вы даёте официанту деньги: → Cóbrese, por favor. | — |
+| 35 | C: выбор | Официант готов записать заказ: → ¿Les tomo nota? | — |
+| 36 | C~: выбор на слух | на слух «Fuimos por recomendación de Tom.» → Мы пошли по совету Тома. | — |
+| 37 | C~: выбор на слух | на слух «No sé comer con palillos.» → Я не умею есть палочками. | — |
+| 38 | B: сборка | Fue un placer conocerle. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M I T(dialogue) C@servicio×3 I×4 B C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I×2 M I×2 T(dialogue) C@servicio×3 I×4 B C×2 C~×2 B`
 
 ## Урок `de_mesa_en_mesa/vocab_brindis` — «¡Brindemos!»
 
 - **Цель:** поднять тост и вовремя остановиться.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** brindar por, la sidra, el agua tónica, unas copas de más, emborracharse, borracho/a, quedarse charlando, la churrería.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** brindar por, la sidra, el agua tónica, unas copas de más, emborracharse, borracho/a, quedarse charlando, la churrería.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -489,37 +501,39 @@
 | 6 | W | новое слово: unas copas de más — лишняя рюмка-другая | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el agua tónica — тоник…) | — |
 | 8 | I~: диктант | на слух «brindar por» → brindar por | — |
-| 9 | M: пары | Соедините пары: 4 пар (brindar por — поднять тост за…) | — |
-| 10 | W | новое слово: emborracharse — напиться | — |
-| 11 | W | новое слово: borracho/a — пьяный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (emborracharse — напиться…) | — |
-| 13 | I: ввод | Bebió ___.Он выпил лишнего. → unas copas de más | — |
-| 14 | W | новое слово: quedarse charlando — засидеться за разговором | — |
-| 15 | W | новое слово: la churrería — чуррерия (где продают чуррос) | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (quedarse charlando — засидеться за разговором…) | — |
-| 17 | I: ввод | напиться → emborracharse | — |
-| 18 | C: выбор | No quiero ___. — Я не хочу напиться. → emborracharme | — |
-| 19 | C: выбор | Nunca conduzcas ___. — Никогда не садись за руль пьяным. → borracho | — |
-| 20 | C: выбор | Nos gusta ___. — Мы любим засиживаться за разговором. → quedarnos charlando | — |
-| 21 | I~: диктант | на слух «la churrería» → la churrería | — |
-| 22 | C: выбор | Acabamos la noche en una ___. — Мы закончили ночь в чуррери… → churrería | — |
-| 23 | T: dialogue | Тост | — |
-| 24 | C: выбор | ¿Qué bebe Tom? → Una bebida sin alcohol. | `brindis` |
-| 25 | C: выбор | ¿Quién canta? → El técnico del gas. | `brindis` |
-| 26 | C: выбор | ¿Quién escribe en el periódico? → La señora del perejil. | `brindis` |
-| 27 | I: ввод | Они подняли тост за молодожёнов. Brindaron ___ los novios. → por | — |
-| 28 | I: ввод | Бутылка сидра из Астурии. Una botella de ___ de Asturias. → sidra | — |
-| 29 | I: ввод | Я не хочу напиться. No quiero ___. → emborracharme | — |
-| 30 | I: ввод | Никогда не садись за руль пьяным. Nunca conduzcas ___. → borracho | — |
-| 31 | I: ввод | Мы закончили ночь в чуррерии. Acabamos la noche en una ___. → churrería | — |
-| 32 | I: ввод | Ha bebido demasiado: está ___. → borracho | — |
-| 33 | I: ввод | Levantamos las copas: vamos a ___ por los novios. → brindar | — |
-| 34 | C~: выбор на слух | на слух «Bebió unas copas de más.» → Он выпил лишнего. | — |
-| 35 | C~: выбор на слух | на слух «Nos quedamos charlando hasta las dos.» → Мы засиделись за разговором до двух. | — |
-| 36 | B: сборка | Nos quedamos charlando hasta las dos. | — |
-| 37 | B: сборка | Bebió unas copas de más. | — |
+| 9 | I: ввод | сидр → la sidra | — |
+| 10 | M: пары | Соедините пары: 4 пар (brindar por — поднять тост за…) | — |
+| 11 | W | новое слово: emborracharse — напиться | — |
+| 12 | W | новое слово: borracho/a — пьяный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (emborracharse — напиться…) | — |
+| 14 | I: ввод | Bebió ___.Он выпил лишнего. → unas copas de más | — |
+| 15 | I: ввод | тоник → el agua tónica | — |
+| 16 | W | новое слово: quedarse charlando — засидеться за разговором | — |
+| 17 | W | новое слово: la churrería — чуррерия (где продают чуррос) | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (quedarse charlando — засидеться за разговором…) | — |
+| 19 | I: ввод | напиться → emborracharse | — |
+| 20 | C: выбор | No quiero ___. — Я не хочу напиться. → emborracharme | — |
+| 21 | C: выбор | Nunca conduzcas ___. — Никогда не садись за руль пьяным. → borracho | — |
+| 22 | C: выбор | Nos gusta ___. — Мы любим засиживаться за разговором. → quedarnos charlando | — |
+| 23 | I~: диктант | на слух «la churrería» → la churrería | — |
+| 24 | C: выбор | Acabamos la noche en una ___. — Мы закончили ночь в чуррери… → churrería | — |
+| 25 | T: dialogue | Тост | — |
+| 26 | C: выбор | ¿Qué bebe Tom? → Una bebida sin alcohol. | `brindis` |
+| 27 | C: выбор | ¿Quién canta? → El técnico del gas. | `brindis` |
+| 28 | C: выбор | ¿Quién escribe en el periódico? → La señora del perejil. | `brindis` |
+| 29 | I: ввод | Они подняли тост за молодожёнов. Brindaron ___ los novios. → por | — |
+| 30 | I: ввод | Бутылка сидра из Астурии. Una botella de ___ de Asturias. → sidra | — |
+| 31 | I: ввод | Я не хочу напиться. No quiero ___. → emborracharme | — |
+| 32 | I: ввод | Никогда не садись за руль пьяным. Nunca conduzcas ___. → borracho | — |
+| 33 | I: ввод | Мы закончили ночь в чуррерии. Acabamos la noche en una ___. → churrería | — |
+| 34 | I: ввод | Ha bebido demasiado: está ___. → borracho | — |
+| 35 | I: ввод | Levantamos las copas: vamos a ___ por los novios. → brindar | — |
+| 36 | C~: выбор на слух | на слух «Bebió unas copas de más.» → Он выпил лишнего. | — |
+| 37 | C~: выбор на слух | на слух «Nos quedamos charlando hasta las dos.» → Мы засиделись за разговором до двух. | — |
+| 38 | B: сборка | Nos quedamos charlando hasta las dos. | — |
+| 39 | B: сборка | Bebió unas copas de más. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@brindis×3 I×7 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 I~ C T(dialogue) C@brindis×3 I×7 C~×2 B×2`
 
 ## Урок `de_mesa_en_mesa/repaso_3` — «Вспоминаем · кекс · злить»
 
@@ -620,9 +634,9 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Me alegra que te quedes.» → Я рад, что ты остаёшься. | — |
-| 2 | C: выбор | Quiero ___ contigo. (я сам) → hablar | — |
-| 3 | C: выбор | En España se ___ mucho pescado. → come | — |
+| 1 | C: выбор | Me alegro de que ___ aquí. (вы, vosotros) → estéis | — |
+| 2 | C~: выбор на слух | на слух «Prefiero ir sola.» → Я лучше пойду одна. | — |
+| 3 | C: выбор | ¿Cómo se ___ esta fruta en español? → llama | — |
 | 4 | C: выбор | ___ más rico es la salsa. → Lo | — |
 | 5 | C: выбор | Es ___ salsa más rica del mundo. → la | — |
 | 6 | C: выбор | ___ bueno de vivir aquí es el mercado. → Lo | — |

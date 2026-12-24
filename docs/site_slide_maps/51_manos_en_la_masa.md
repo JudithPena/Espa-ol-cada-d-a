@@ -9,8 +9,8 @@
 ## Урок `manos_en_la_masa/clase_li` — «Hoy cocinamos nosotros»
 
 - **Цель:** понять первый урок Ли.
-- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** la masa, la harina, la mezcla, remover.
-- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** la masa, la harina, la mezcla, remover.
+- **Интерактив:** выбор 6, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,18 +25,20 @@
 | 9 | W | новое слово: remover — помешивать | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (la mezcla — смесь…) | — |
 | 11 | I: ввод | ___ está lista.Тесто готово. → la masa | — |
-| 12 | M: пары | Соедините пары: 4 пар (la masa — тесто; масса…) | — |
-| 13 | T: text | Ли не говорит «ты кладёшь» или «я кладу». Она говорит: se pone, se añade, se remueve — «к… | — |
-| 14 | C: выбор | Se añade el agua. → Неважно кто: так делают. | — |
-| 15 | I: ввод | помешивать → remover | — |
-| 16 | I: ввод | Дай тесту отдохнуть час. Deja descansar la ___ una hora. → masa | — |
-| 17 | I: ввод | У тебя мука на носу. Tienes ___ en la nariz. → harina | — |
-| 18 | I: ввод | Это смесь мёда и лимона. Es una ___ de miel y limón. → mezcla | — |
-| 19 | C~: выбор на слух | на слух «La masa está lista.» → Тесто готово. | — |
-| 20 | C~: выбор на слух | на слух «Es una mezcla de miel y limón.» → Это смесь мёда и лимона. | — |
-| 21 | B: сборка | Remueve la sopa cada cinco minutos. | — |
+| 12 | I: ввод | мука → la harina | — |
+| 13 | M: пары | Соедините пары: 4 пар (la masa — тесто; масса…) | — |
+| 14 | T: text | Ли не говорит «ты кладёшь» или «я кладу». Она говорит: se pone, se añade, se remueve — «к… | — |
+| 15 | C: выбор | Se añade el agua. → Неважно кто: так делают. | — |
+| 16 | I: ввод | помешивать → remover | — |
+| 17 | I: ввод | смесь → la mezcla | — |
+| 18 | I: ввод | Дай тесту отдохнуть час. Deja descansar la ___ una hora. → masa | — |
+| 19 | I: ввод | У тебя мука на носу. Tienes ___ en la nariz. → harina | — |
+| 20 | I: ввод | Это смесь мёда и лимона. Es una ___ de miel y limón. → mezcla | — |
+| 21 | C~: выбор на слух | на слух «La masa está lista.» → Тесто готово. | — |
+| 22 | C~: выбор на слух | на слух «Es una mezcla de miel y limón.» → Это смесь мёда и лимона. | — |
+| 23 | B: сборка | Remueve la sopa cada cinco minutos. | — |
 
-Сигнатура: `T(text+dialogue) C@empanada×3 W×2 M W×2 M I M T(text) C I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@empanada×3 W×2 M W×2 M I×2 M T(text) C I×5 C~×2 B`
 
 ## Урок `manos_en_la_masa/se_pela` — «Se pela, se cortan»
 
@@ -68,8 +70,8 @@
 ## Урок `manos_en_la_masa/vocab_cocinar` — «Hervir, cocer, enfriar»
 
 - **Цель:** назвать, что делают с продуктами.
-- **Длина:** 32 шага, около 13 минут. **Новая лексика:** hervir, cocer, enfriar, tapar, agregar, dividir, quemarse.
-- **Интерактив:** выбор 9, ввод 9, сборка 1, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 34 шага, около 13 минут. **Новая лексика:** hervir, cocer, enfriar, tapar, agregar, dividir, quemarse.
+- **Интерактив:** выбор 9, ввод 11, сборка 1, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -81,32 +83,34 @@
 | 6 | W | новое слово: tapar — накрывать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (enfriar — остудить…) | — |
 | 8 | I~: диктант | на слух «hervir» → hervir | — |
-| 9 | C: выбор | Hay que ___ la leche. — Молоко надо вскипятить. → hervir | — |
-| 10 | C: выбор | La pasta se ___ sin tapa. — Макароны варят без крышки. → cuece | — |
-| 11 | C: выбор | ___ el vino en la nevera. — Охлади вино в холодильнике. → Enfría | — |
-| 12 | C: выбор | Se ___ con un paño limpio. — Накрывают чистым полотенцем. → tapa | — |
-| 13 | W | новое слово: agregar — добавлять | — |
-| 14 | W | новое слово: dividir — делить | — |
-| 15 | W | новое слово: quemarse — подгореть; обжечься | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (agregar — добавлять…) | — |
-| 17 | I: ввод | накрывать → tapar | — |
-| 18 | M: пары | Соедините пары: 3 пар (agregar — добавлять…) | — |
-| 19 | I: ввод | добавлять → agregar | — |
-| 20 | T: dialogue | Пабло у плиты | — |
-| 21 | C: выбор | ¿Cuándo se echa la pasta? → Cuando el agua hierve. | `olla` |
-| 22 | C: выбор | ¿Qué se ha quemado? → Un paño. | `olla` |
-| 23 | C: выбор | ¿Qué no hay que hacer con la pasta? → Taparla. | `olla` |
-| 24 | I: ввод | Молоко надо вскипятить. Hay que ___ la leche. → hervir | — |
-| 25 | I: ввод | Макароны варят без крышки. La pasta se ___ sin tapa. → cuece | — |
-| 26 | I: ввод | Охлади вино в холодильнике. ___ el vino en la nevera. → Enfría | — |
-| 27 | I: ввод | Добавляют стакан молока. Se ___ un vaso de leche. → agrega | — |
-| 28 | I: ввод | La sopa está demasiado caliente: hay que ___ un poco. → enfriarla | — |
-| 29 | I: ввод | Somos cuatro y hay una pizza: hay que ___ en cuatro partes. → dividirla | — |
-| 30 | C~: выбор на слух | на слух «Dividimos la cuenta entre cuatro.» → Мы разделили счёт на четверых. | — |
-| 31 | C~: выбор на слух | на слух «Se ha quemado el arroz.» → Рис подгорел. | — |
-| 32 | B: сборка | Agrega la sal al final. | — |
+| 9 | I: ввод | варить → cocer | — |
+| 10 | C: выбор | Hay que ___ la leche. — Молоко надо вскипятить. → hervir | — |
+| 11 | C: выбор | La pasta se ___ sin tapa. — Макароны варят без крышки. → cuece | — |
+| 12 | C: выбор | ___ el vino en la nevera. — Охлади вино в холодильнике. → Enfría | — |
+| 13 | C: выбор | Se ___ con un paño limpio. — Накрывают чистым полотенцем. → tapa | — |
+| 14 | W | новое слово: agregar — добавлять | — |
+| 15 | W | новое слово: dividir — делить | — |
+| 16 | W | новое слово: quemarse — подгореть; обжечься | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (agregar — добавлять…) | — |
+| 18 | I: ввод | накрывать → tapar | — |
+| 19 | I: ввод | остудить → enfriar | — |
+| 20 | M: пары | Соедините пары: 3 пар (agregar — добавлять…) | — |
+| 21 | I: ввод | добавлять → agregar | — |
+| 22 | T: dialogue | Пабло у плиты | — |
+| 23 | C: выбор | ¿Cuándo se echa la pasta? → Cuando el agua hierve. | `olla` |
+| 24 | C: выбор | ¿Qué se ha quemado? → Un paño. | `olla` |
+| 25 | C: выбор | ¿Qué no hay que hacer con la pasta? → Taparla. | `olla` |
+| 26 | I: ввод | Молоко надо вскипятить. Hay que ___ la leche. → hervir | — |
+| 27 | I: ввод | Макароны варят без крышки. La pasta se ___ sin tapa. → cuece | — |
+| 28 | I: ввод | Охлади вино в холодильнике. ___ el vino en la nevera. → Enfría | — |
+| 29 | I: ввод | Добавляют стакан молока. Se ___ un vaso de leche. → agrega | — |
+| 30 | I: ввод | La sopa está demasiado caliente: hay que ___ un poco. → enfriarla | — |
+| 31 | I: ввод | Somos cuatro y hay una pizza: hay que ___ en cuatro partes. → dividirla | — |
+| 32 | C~: выбор на слух | на слух «Dividimos la cuenta entre cuatro.» → Мы разделили счёт на четверых. | — |
+| 33 | C~: выбор на слух | на слух «Se ha quemado el arroz.» → Рис подгорел. | — |
+| 34 | B: сборка | Agrega la sal al final. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×3 M I M I T(dialogue) C@olla×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I C×4 W×3 M I×2 M I T(dialogue) C@olla×3 I×6 C~×2 B`
 
 ## Урок `manos_en_la_masa/escucha_cocina` — «На слух · Команды на кухне»
 
@@ -134,8 +138,8 @@
 ## Урок `manos_en_la_masa/vocab_verduras` — «Lo verde de la vida»
 
 - **Цель:** назвать овощи на рынке.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** la berenjena, el calabacín, la calabaza, la col, los guisantes, las judías, el perejil, la cabeza de ajo.
-- **Интерактив:** выбор 11, ввод 7, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la berenjena, el calabacín, la calabaza, la col, los guisantes, las judías, el perejil, la cabeza de ajo.
+- **Интерактив:** выбор 11, ввод 9, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -147,35 +151,37 @@
 | 6 | W | новое слово: la col — капуста | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la calabaza — тыква…) | — |
 | 8 | I: ввод | баклажан → la berenjena | — |
-| 9 | M: пары | Соедините пары: 4 пар (la berenjena — баклажан…) | — |
-| 10 | W | новое слово: los guisantes — горошек | — |
-| 11 | W | новое слово: las judías — фасоль | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (los guisantes — горошек…) | — |
-| 13 | I~: диктант | на слух «la col» → la col | — |
-| 14 | W | новое слово: el perejil — петрушка | — |
-| 15 | W | новое слово: la cabeza de ajo — головка чеснока | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el perejil — петрушка…) | — |
-| 17 | I: ввод | горошек → los guisantes | — |
-| 18 | C: выбор | Los ___ congelados también valen. — Замороженный горошек то… → guisantes | — |
-| 19 | C: выбор | Comemos ___ los jueves. — По четвергам мы едим фасоль. → judías | — |
-| 20 | C: выбор | En el mercado te regalan el ___. — На рынке петрушку дают б… → perejil | — |
-| 21 | B: сборка | la cabeza de ajo | — |
-| 22 | C: выбор | Compra dos ___. — Купи две головки чеснока. → cabezas de ajo | — |
-| 23 | T: dialogue | У прилавка | — |
-| 24 | C: выбор | ¿Qué no compra Li? → Guisantes. | `puesto` |
-| 25 | C: выбор | ¿Quién lleva la calabaza? → Pablo. | `puesto` |
-| 26 | C: выбор | ¿Cuánto cuesta el perejil? → Nada. | `puesto` |
-| 27 | I: ввод | Ненавижу баклажаны. Odio la ___. → berenjena | — |
-| 28 | I: ввод | Это тыква на шесть кило. Es una ___ de seis kilos. → calabaza | — |
-| 29 | I: ввод | Замороженный горошек тоже подойдёт. Los ___ congelados tamb… → guisantes | — |
-| 30 | I: ввод | На рынке петрушку дают бесплатно. En el mercado te regalan … → perejil | — |
-| 31 | C: выбор | Для сладкого пирога: → la col | — |
-| 32 | C: выбор | Зелёное: → la berenjena | — |
-| 33 | C~: выбор на слух | на слух «La col se corta muy fina.» → Капусту режут очень тонко. | — |
-| 34 | C~: выбор на слух | на слух «Comemos judías los jueves.» → По четвергам мы едим фасоль. | — |
-| 35 | B: сборка | Hice una crema de calabacín. | — |
+| 9 | I: ввод | кабачок → el calabacín | — |
+| 10 | M: пары | Соедините пары: 4 пар (la berenjena — баклажан…) | — |
+| 11 | W | новое слово: los guisantes — горошек | — |
+| 12 | W | новое слово: las judías — фасоль | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (los guisantes — горошек…) | — |
+| 14 | I~: диктант | на слух «la col» → la col | — |
+| 15 | I: ввод | тыква → la calabaza | — |
+| 16 | W | новое слово: el perejil — петрушка | — |
+| 17 | W | новое слово: la cabeza de ajo — головка чеснока | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el perejil — петрушка…) | — |
+| 19 | I: ввод | горошек → los guisantes | — |
+| 20 | C: выбор | Los ___ congelados también valen. — Замороженный горошек то… → guisantes | — |
+| 21 | C: выбор | Comemos ___ los jueves. — По четвергам мы едим фасоль. → judías | — |
+| 22 | C: выбор | En el mercado te regalan el ___. — На рынке петрушку дают б… → perejil | — |
+| 23 | B: сборка | la cabeza de ajo | — |
+| 24 | C: выбор | Compra dos ___. — Купи две головки чеснока. → cabezas de ajo | — |
+| 25 | T: dialogue | У прилавка | — |
+| 26 | C: выбор | ¿Qué no compra Li? → Guisantes. | `puesto` |
+| 27 | C: выбор | ¿Quién lleva la calabaza? → Pablo. | `puesto` |
+| 28 | C: выбор | ¿Cuánto cuesta el perejil? → Nada. | `puesto` |
+| 29 | I: ввод | Ненавижу баклажаны. Odio la ___. → berenjena | — |
+| 30 | I: ввод | Это тыква на шесть кило. Es una ___ de seis kilos. → calabaza | — |
+| 31 | I: ввод | Замороженный горошек тоже подойдёт. Los ___ congelados tamb… → guisantes | — |
+| 32 | I: ввод | На рынке петрушку дают бесплатно. En el mercado te regalan … → perejil | — |
+| 33 | C: выбор | Для сладкого пирога: → la col | — |
+| 34 | C: выбор | Зелёное: → la berenjena | — |
+| 35 | C~: выбор на слух | на слух «La col se corta muy fina.» → Капусту режут очень тонко. | — |
+| 36 | C~: выбор на слух | на слух «Comemos judías los jueves.» → По четвергам мы едим фасоль. | — |
+| 37 | B: сборка | Hice una crema de calabacín. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 B C T(dialogue) C@puesto×3 I×4 C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 B C T(dialogue) C@puesto×3 I×4 C×2 C~×2 B`
 
 ## Урок `manos_en_la_masa/repaso_1` — «Вспоминаем · пробка · решать»
 
@@ -201,8 +207,8 @@
 ## Урок `manos_en_la_masa/un_tercio` — «Medio, un tercio, tres cuartos»
 
 - **Цель:** назвать половину, треть и три четверти.
-- **Длина:** 22 шага, около 9 минут. **Новая лексика:** bastar, sobrar.
-- **Интерактив:** выбор 7, ввод 7, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** bastar, sobrar.
+- **Интерактив:** выбор 7, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -223,19 +229,20 @@
 | 15 | C: выбор | Necesitas dos huevos y tienes seis: → Sobran cuatro. | — |
 | 16 | C: выбор | Necesitas media taza y tienes media taza: → Basta. | — |
 | 17 | I: ввод | хватать, быть достаточным → bastar | — |
-| 18 | I: ввод | Достаточно половины чашки. ___ con media taza. → Basta | — |
-| 19 | I: ввод | Осталась треть теста. Ha ___ un tercio de la masa. → sobrado | — |
-| 20 | B: сборка | Se añade un kilo y medio de harina. | — |
-| 21 | B: сборка | Con un cuarto de litro basta. | — |
-| 22 | O: письмо по признакам | Рецепт на шестерых: 600 граммов муки, 3 яйца, 300 миллилитр…; образец: Se pone la mitad de todo: trescientos g… | — |
+| 18 | I: ввод | оставаться, быть лишним → sobrar | — |
+| 19 | I: ввод | Достаточно половины чашки. ___ con media taza. → Basta | — |
+| 20 | I: ввод | Осталась треть теста. Ha ___ un tercio de la masa. → sobrado | — |
+| 21 | B: сборка | Se añade un kilo y medio de harina. | — |
+| 22 | B: сборка | Con un cuarto de litro basta. | — |
+| 23 | O: письмо по признакам | Рецепт на шестерых: 600 граммов муки, 3 яйца, 300 миллилитр…; образец: Se pone la mitad de todo: trescientos g… | — |
 
-Сигнатура: `T(table+note) C×3 C~×2 I×4 W×2 M×2 C×2 I×3 B×2 O`
+Сигнатура: `T(table+note) C×3 C~×2 I×4 W×2 M×2 C×2 I×4 B×2 O`
 
 ## Урок `manos_en_la_masa/vocab_frutas` — «Del árbol al plato»
 
 - **Цель:** назвать фрукты и орехи — и деревья, на которых они растут.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** el albaricoque, la ciruela, la frambuesa, el coco, la almendra, la nuez, el cacahuete, las frutas secas.
-- **Интерактив:** выбор 8, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el albaricoque, la ciruela, la frambuesa, el coco, la almendra, la nuez, el cacahuete, las frutas secas.
+- **Интерактив:** выбор 8, ввод 13, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -247,35 +254,37 @@
 | 6 | W | новое слово: el coco — кокос | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la frambuesa — малина…) | — |
 | 8 | I: ввод | слива → la ciruela | — |
-| 9 | M: пары | Соедините пары: 4 пар (el albaricoque — абрикос…) | — |
-| 10 | W | новое слово: la almendra — миндаль | — |
-| 11 | W | новое слово: la nuez — грецкий орех | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la almendra — миндаль…) | — |
-| 13 | I~: диктант | на слух «la frambuesa» → la frambuesa | — |
-| 14 | W | новое слово: el cacahuete — арахис | — |
-| 15 | W | новое слово: las frutas secas — сухофрукты | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el cacahuete — арахис…) | — |
-| 17 | I: ввод | грецкий орех → la nuez | — |
-| 18 | C: выбор | Echa un poco de ___ encima. — Посыпь сверху миндалём. → almendra | — |
-| 19 | C: выбор | Rompe la ___ con cuidado. — Аккуратно расколи орех. → nuez | — |
-| 20 | C: выбор | Un ___ no es una nuez. — Арахис — это не орех. → cacahuete | — |
-| 21 | I: ввод | арахис → el cacahuete | — |
-| 22 | C: выбор | En Navidad comemos ___ y turrón. — На Рождество мы едим сух… → frutas secas | — |
-| 23 | T: compare + note | Плод и дерево | — |
-| 24 | C: выбор | El naranjo da sombra. → Дерево. | — |
-| 25 | C: выбор | Pela la naranja, por favor. → Плод. | — |
-| 26 | I: ввод | la manzana → el ___ → manzano | — |
-| 27 | I: ввод | la almendra → el ___ → almendro | — |
-| 28 | I: ввод | la ciruela → el ___ → ciruelo | — |
-| 29 | I: ввод | Эти абрикосы неспелые. Estos ___ no están maduros. → albaricoques | — |
-| 30 | I: ввод | Хочу малиновое мороженое. Quiero un helado de ___. → frambuesa | — |
-| 31 | I: ввод | Посыпь сверху миндалём. Echa un poco de ___ encima. → almendra | — |
-| 32 | I: ввод | Арахис — это не орех. Un ___ no es una nuez. → cacahuete | — |
-| 33 | C~: выбор на слух | на слух «Me comí una ciruela verde.» → Я съел зелёную сливу. | — |
-| 34 | C~: выбор на слух | на слух «Pan con nueces y miel.» → Хлеб с орехами и мёдом. | — |
-| 35 | B: сборка | Me encanta la leche de coco. | — |
+| 9 | I: ввод | абрикос → el albaricoque | — |
+| 10 | M: пары | Соедините пары: 4 пар (el albaricoque — абрикос…) | — |
+| 11 | W | новое слово: la almendra — миндаль | — |
+| 12 | W | новое слово: la nuez — грецкий орех | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la almendra — миндаль…) | — |
+| 14 | I~: диктант | на слух «la frambuesa» → la frambuesa | — |
+| 15 | I: ввод | кокос → el coco | — |
+| 16 | W | новое слово: el cacahuete — арахис | — |
+| 17 | W | новое слово: las frutas secas — сухофрукты | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el cacahuete — арахис…) | — |
+| 19 | I: ввод | грецкий орех → la nuez | — |
+| 20 | C: выбор | Echa un poco de ___ encima. — Посыпь сверху миндалём. → almendra | — |
+| 21 | C: выбор | Rompe la ___ con cuidado. — Аккуратно расколи орех. → nuez | — |
+| 22 | C: выбор | Un ___ no es una nuez. — Арахис — это не орех. → cacahuete | — |
+| 23 | I: ввод | арахис → el cacahuete | — |
+| 24 | C: выбор | En Navidad comemos ___ y turrón. — На Рождество мы едим сух… → frutas secas | — |
+| 25 | T: compare + note | Плод и дерево | — |
+| 26 | C: выбор | El naranjo da sombra. → Дерево. | — |
+| 27 | C: выбор | Pela la naranja, por favor. → Плод. | — |
+| 28 | I: ввод | la manzana → el ___ → manzano | — |
+| 29 | I: ввод | la almendra → el ___ → almendro | — |
+| 30 | I: ввод | la ciruela → el ___ → ciruelo | — |
+| 31 | I: ввод | Эти абрикосы неспелые. Estos ___ no están maduros. → albaricoques | — |
+| 32 | I: ввод | Хочу малиновое мороженое. Quiero un helado de ___. → frambuesa | — |
+| 33 | I: ввод | Посыпь сверху миндалём. Echa un poco de ___ encima. → almendra | — |
+| 34 | I: ввод | Арахис — это не орех. Un ___ no es una nuez. → cacahuete | — |
+| 35 | C~: выбор на слух | на слух «Me comí una ciruela verde.» → Я съел зелёную сливу. | — |
+| 36 | C~: выбор на слух | на слух «Pan con nueces y miel.» → Хлеб с орехами и мёдом. | — |
+| 37 | B: сборка | Me encanta la leche de coco. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(compare+note) C×2 I×7 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(compare+note) C×2 I×7 C~×2 B`
 
 ## Урок `manos_en_la_masa/escucha_mercado` — «На слух · Рынок»
 
@@ -324,8 +333,8 @@
 ## Урок `manos_en_la_masa/vocab_dulces` — «Algo dulce»
 
 - **Цель:** назвать выпечку и её состав.
-- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** el bizcocho, el bollo, la magdalena, las pasas, la canela, maduro/a, el grano, la rebanada.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** el bizcocho, el bollo, la magdalena, las pasas, la canela, maduro/a, el grano, la rebanada.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -337,41 +346,43 @@
 | 6 | W | новое слово: las pasas — изюм | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la magdalena — кекс, мадлен…) | — |
 | 8 | I: ввод | бисквит → el bizcocho | — |
-| 9 | C: выбор | El ___ ha subido mucho. — Бисквит хорошо поднялся. → bizcocho | — |
-| 10 | C: выбор | Los ___ están recién hechos. — Булочки только что из печи. → bollos | — |
-| 11 | C: выбор | Hicimos doce ___. — Мы сделали двенадцать кексов. → magdalenas | — |
-| 12 | C: выбор | Quita las ___ del bollo. — Он выковыривает изюм из булки. → pasas | — |
-| 13 | W | новое слово: la canela — корица | — |
-| 14 | W | новое слово: maduro/a — спелый; зрелый | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (la canela — корица…) | — |
-| 16 | I~: диктант | на слух «las pasas» → las pasas | — |
-| 17 | W | новое слово: el grano — зерно | — |
-| 18 | W | новое слово: la rebanada — ломоть, кусок (хлеба) | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (el grano — зерно…) | — |
-| 20 | I: ввод | корица → la canela | — |
-| 21 | M: пары | Соедините пары: 4 пар (la canela — корица…) | — |
-| 22 | I: ввод | ломоть, кусок (хлеба) → la rebanada | — |
-| 23 | T: reading | El secreto de la panadería | — |
-| 24 | C: выбор | ¿Qué compra sobre todo la gente? → El bizcocho de plátano. | `panaderia` |
-| 25 | C: выбор | ¿Qué plátanos se usan? → Los muy maduros. | `panaderia` |
-| 26 | C: выбор | ¿Qué no le gusta a la dueña? → Las pasas. | `panaderia` |
-| 27 | I: ввод | Булочки только что из печи. Los ___ están recién hechos. → bollos | — |
-| 28 | I: ввод | Рис с молоком и корицей. Arroz con leche y ___. → canela | — |
-| 29 | I: ввод | Выбери спелую дыню. Elige un melón ___. → maduro | — |
-| 30 | I: ввод | Отрежь тонкий ломтик. Corta una ___ fina. → rebanada | — |
-| 31 | I: ввод | Arroz con leche y un poco de ___. → canela | — |
-| 32 | I: ввод | Para el desayuno, dos ___ de pan con tomate. → rebanadas | — |
-| 33 | C~: выбор на слух | на слух «El bizcocho ha subido mucho.» → Бисквит хорошо поднялся. | — |
-| 34 | C~: выбор на слух | на слух «Quita las pasas del bollo.» → Он выковыривает изюм из булки. | — |
-| 35 | B: сборка | Mojo la magdalena en la leche. | — |
+| 9 | I: ввод | сдобная булочка → el bollo | — |
+| 10 | C: выбор | El ___ ha subido mucho. — Бисквит хорошо поднялся. → bizcocho | — |
+| 11 | C: выбор | Los ___ están recién hechos. — Булочки только что из печи. → bollos | — |
+| 12 | C: выбор | Hicimos doce ___. — Мы сделали двенадцать кексов. → magdalenas | — |
+| 13 | C: выбор | Quita las ___ del bollo. — Он выковыривает изюм из булки. → pasas | — |
+| 14 | W | новое слово: la canela — корица | — |
+| 15 | W | новое слово: maduro/a — спелый; зрелый | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (la canela — корица…) | — |
+| 17 | I~: диктант | на слух «las pasas» → las pasas | — |
+| 18 | I: ввод | кекс, мадлен → la magdalena | — |
+| 19 | W | новое слово: el grano — зерно | — |
+| 20 | W | новое слово: la rebanada — ломоть, кусок (хлеба) | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (el grano — зерно…) | — |
+| 22 | I: ввод | корица → la canela | — |
+| 23 | M: пары | Соедините пары: 4 пар (la canela — корица…) | — |
+| 24 | I: ввод | ломоть, кусок (хлеба) → la rebanada | — |
+| 25 | T: reading | El secreto de la panadería | — |
+| 26 | C: выбор | ¿Qué compra sobre todo la gente? → El bizcocho de plátano. | `panaderia` |
+| 27 | C: выбор | ¿Qué plátanos se usan? → Los muy maduros. | `panaderia` |
+| 28 | C: выбор | ¿Qué no le gusta a la dueña? → Las pasas. | `panaderia` |
+| 29 | I: ввод | Булочки только что из печи. Los ___ están recién hechos. → bollos | — |
+| 30 | I: ввод | Рис с молоком и корицей. Arroz con leche y ___. → canela | — |
+| 31 | I: ввод | Выбери спелую дыню. Elige un melón ___. → maduro | — |
+| 32 | I: ввод | Отрежь тонкий ломтик. Corta una ___ fina. → rebanada | — |
+| 33 | I: ввод | Arroz con leche y un poco de ___. → canela | — |
+| 34 | I: ввод | Para el desayuno, dos ___ de pan con tomate. → rebanadas | — |
+| 35 | C~: выбор на слух | на слух «El bizcocho ha subido mucho.» → Бисквит хорошо поднялся. | — |
+| 36 | C~: выбор на слух | на слух «Quita las pasas del bollo.» → Он выковыривает изюм из булки. | — |
+| 37 | B: сборка | Mojo la magdalena en la leche. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M I T(reading) C@panaderia×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M I M I T(reading) C@panaderia×3 I×6 C~×2 B`
 
 ## Урок `manos_en_la_masa/vocab_despensa` — «¿Qué hay en el armario?»
 
 - **Цель:** проверить запасы и годность продуктов.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** caducar, congelar, crudo/a, los productos lácteos, los mariscos, el pavo, el salchichón, los fideos.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** caducar, congelar, crudo/a, los productos lácteos, los mariscos, el pavo, el salchichón, los fideos.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -383,35 +394,37 @@
 | 6 | W | новое слово: los productos lácteos — молочные продукты | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (crudo/a — сырой…) | — |
 | 8 | I~: диктант | на слух «congelar» → congelar | — |
-| 9 | M: пары | Соедините пары: 4 пар (caducar — истекать (о сроке годнос……) | — |
-| 10 | W | новое слово: los mariscos — морепродукты | — |
-| 11 | W | новое слово: el pavo — индейка | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (los mariscos — морепродукты…) | — |
-| 13 | C: выбор |  → crudo/a | — |
-| 14 | W | новое слово: el salchichón — сухая колбаса | — |
-| 15 | W | новое слово: los fideos — вермишель | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el salchichón — сухая колбаса…) | — |
-| 17 | I: ввод | ___ se hace en el horno.Индейку готовят в духовке. → el pavo | — |
-| 18 | C: выбор | Es alérgica a los ___. — У неё аллергия на морепродукты. → mariscos | — |
-| 19 | C: выбор | Un bocadillo de ___, por favor. — Бутерброд с индейкой, пож… → pavo | — |
-| 20 | C: выбор | Solo queda un trozo de ___. — Остался только кусок колбасы. → salchichón | — |
-| 21 | I~: диктант | на слух «el salchichón» → el salchichón | — |
-| 22 | C: выбор | Los ___ se cuecen en tres minutos. — Вермишель варится три … → fideos | — |
-| 23 | T: dialogue | Ревизия | — |
-| 24 | C: выбор | ¿Qué hay que tirar? → El yogur. | `armario_pablo` |
-| 25 | C: выбор | ¿Por qué no ha comido el pavo? → No sabe prepararlo. | `armario_pablo` |
-| 26 | C: выбор | ¿De quién es el regalo? → De su madre. | `armario_pablo` |
-| 27 | I: ввод | Молоко просрочено с марта. La leche ___ en marzo. → caducó | — |
-| 28 | I: ввод | Хлеб можно замораживать. El pan se puede ___. → congelar | — |
-| 29 | I: ввод | Я не люблю сырую рыбу. El pescado ___ no me gusta. → crudo | — |
-| 30 | I: ввод | Вермишель варится три минуты. Los ___ se cuecen en tres min… → fideos | — |
-| 31 | I: ввод | No está cocinado: está ___. → crudo | — |
-| 32 | I: ввод | La fecha del yogur ya pasó: el yogur ha ___. → caducado | — |
-| 33 | C~: выбор на слух | на слух «Es alérgica a los mariscos.» → У неё аллергия на морепродукты. | — |
-| 34 | C~: выбор на слух | на слух «Corta el salchichón muy fino.» → Режь колбасу очень тонко. | — |
-| 35 | B: сборка | El pavo se hace en el horno. | — |
+| 9 | I: ввод | истекать (о сроке годности) → caducar | — |
+| 10 | M: пары | Соедините пары: 4 пар (caducar — истекать (о сроке годнос……) | — |
+| 11 | W | новое слово: los mariscos — морепродукты | — |
+| 12 | W | новое слово: el pavo — индейка | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (los mariscos — морепродукты…) | — |
+| 14 | C: выбор |  → crudo/a | — |
+| 15 | I: ввод | молочные продукты → los productos lácteos | — |
+| 16 | W | новое слово: el salchichón — сухая колбаса | — |
+| 17 | W | новое слово: los fideos — вермишель | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el salchichón — сухая колбаса…) | — |
+| 19 | I: ввод | ___ se hace en el horno.Индейку готовят в духовке. → el pavo | — |
+| 20 | C: выбор | Es alérgica a los ___. — У неё аллергия на морепродукты. → mariscos | — |
+| 21 | C: выбор | Un bocadillo de ___, por favor. — Бутерброд с индейкой, пож… → pavo | — |
+| 22 | C: выбор | Solo queda un trozo de ___. — Остался только кусок колбасы. → salchichón | — |
+| 23 | I~: диктант | на слух «el salchichón» → el salchichón | — |
+| 24 | C: выбор | Los ___ se cuecen en tres minutos. — Вермишель варится три … → fideos | — |
+| 25 | T: dialogue | Ревизия | — |
+| 26 | C: выбор | ¿Qué hay que tirar? → El yogur. | `armario_pablo` |
+| 27 | C: выбор | ¿Por qué no ha comido el pavo? → No sabe prepararlo. | `armario_pablo` |
+| 28 | C: выбор | ¿De quién es el regalo? → De su madre. | `armario_pablo` |
+| 29 | I: ввод | Молоко просрочено с марта. La leche ___ en marzo. → caducó | — |
+| 30 | I: ввод | Хлеб можно замораживать. El pan se puede ___. → congelar | — |
+| 31 | I: ввод | Я не люблю сырую рыбу. El pescado ___ no me gusta. → crudo | — |
+| 32 | I: ввод | Вермишель варится три минуты. Los ___ se cuecen en tres min… → fideos | — |
+| 33 | I: ввод | No está cocinado: está ___. → crudo | — |
+| 34 | I: ввод | La fecha del yogur ya pasó: el yogur ha ___. → caducado | — |
+| 35 | C~: выбор на слух | на слух «Es alérgica a los mariscos.» → У неё аллергия на морепродукты. | — |
+| 36 | C~: выбор на слух | на слух «Corta el salchichón muy fino.» → Режь колбасу очень тонко. | — |
+| 37 | B: сборка | El pavo se hace en el horno. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M I C×3 I~ C T(dialogue) C@armario_pablo×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M V I W×2 M I C×3 I~ C T(dialogue) C@armario_pablo×3 I×6 C~×2 B`
 
 ## Урок `manos_en_la_masa/repaso_3` — «Вспоминаем · ведро · свеча»
 
@@ -437,8 +450,8 @@
 ## Урок `manos_en_la_masa/vocab_medidas` — «Una cucharada, un pedazo»
 
 - **Цель:** отмерить продукты без весов.
-- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la cucharada, la cucharilla, el pedazo, el platillo, la olla, el saco, al gusto, contener.
-- **Интерактив:** выбор 10, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** la cucharada, la cucharilla, el pedazo, el platillo, la olla, el saco, al gusto, contener.
+- **Интерактив:** выбор 10, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -450,40 +463,42 @@
 | 6 | W | новое слово: el platillo — блюдце | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el pedazo — кусок…) | — |
 | 8 | I: ввод | Remueve con ___.Помешай чайной ложкой. → la cucharilla | — |
-| 9 | C: выбор | Echa una ___ de miel. — Добавь ложку мёда. → cucharada | — |
-| 10 | C: выбор | Falta una ___. — Не хватает одной чайной ложки. → cucharilla | — |
-| 11 | C: выбор | Se cortó en ___. — Нарезали на куски. → pedazos | — |
-| 12 | C: выбор | Pon la leche del gato en un ___. — Налей коту молока в блюд… → platillo | — |
-| 13 | W | новое слово: la olla — кастрюля | — |
-| 14 | W | новое слово: el saco — мешок | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (la olla — кастрюля…) | — |
-| 16 | I~: диктант | на слух «el pedazo» → el pedazo | — |
-| 17 | W | новое слово: al gusto — по вкусу | — |
-| 18 | W | новое слово: contener — содержать | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (al gusto — по вкусу…) | — |
-| 20 | I: ввод | мешок → el saco | — |
-| 21 | M: пары | Соедините пары: 4 пар (la olla — кастрюля…) | — |
-| 22 | I: ввод | Sal y pimienta ___.Соль и перец по вкусу. → al gusto | — |
-| 23 | T: dialogue | «На глаз» | — |
-| 24 | C: выбор | ¿Por qué no entiende Tom la receta? → Li no da medidas exactas. | `ojo` |
-| 25 | C: выбор | ¿Cuánta sal se echa? → Muy poca. | `ojo` |
-| 26 | I: ввод | Добавь ложку мёда. Echa una ___ de miel. → cucharada | — |
-| 27 | I: ввод | Нарезали на куски. Se cortó en ___. → pedazos | — |
-| 28 | I: ввод | Накрой кастрюлю. Tapa la ___. → olla | — |
-| 29 | I: ввод | В этом соке много сахара. Este zumo ___ mucho azúcar. → contiene | — |
-| 30 | C: выбор | Azúcar para un café: → una cucharilla | — |
-| 31 | C: выбор | Patatas para un restaurante: → un saco | — |
-| 32 | C~: выбор на слух | на слух «Pon la leche del gato en un platillo.» → Налей коту молока в блюдце. | — |
-| 33 | C~: выбор на слух | на слух «Falta una cucharilla.» → Не хватает одной чайной ложки. | — |
-| 34 | B: сборка | Sal y pimienta al gusto. | — |
+| 9 | I: ввод | столовая ложка (мера) → la cucharada | — |
+| 10 | C: выбор | Echa una ___ de miel. — Добавь ложку мёда. → cucharada | — |
+| 11 | C: выбор | Falta una ___. — Не хватает одной чайной ложки. → cucharilla | — |
+| 12 | C: выбор | Se cortó en ___. — Нарезали на куски. → pedazos | — |
+| 13 | C: выбор | Pon la leche del gato en un ___. — Налей коту молока в блюд… → platillo | — |
+| 14 | W | новое слово: la olla — кастрюля | — |
+| 15 | W | новое слово: el saco — мешок | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (la olla — кастрюля…) | — |
+| 17 | I~: диктант | на слух «el pedazo» → el pedazo | — |
+| 18 | I: ввод | блюдце → el platillo | — |
+| 19 | W | новое слово: al gusto — по вкусу | — |
+| 20 | W | новое слово: contener — содержать | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (al gusto — по вкусу…) | — |
+| 22 | I: ввод | мешок → el saco | — |
+| 23 | M: пары | Соедините пары: 4 пар (la olla — кастрюля…) | — |
+| 24 | I: ввод | Sal y pimienta ___.Соль и перец по вкусу. → al gusto | — |
+| 25 | T: dialogue | «На глаз» | — |
+| 26 | C: выбор | ¿Por qué no entiende Tom la receta? → Li no da medidas exactas. | `ojo` |
+| 27 | C: выбор | ¿Cuánta sal se echa? → Muy poca. | `ojo` |
+| 28 | I: ввод | Добавь ложку мёда. Echa una ___ de miel. → cucharada | — |
+| 29 | I: ввод | Нарезали на куски. Se cortó en ___. → pedazos | — |
+| 30 | I: ввод | Накрой кастрюлю. Tapa la ___. → olla | — |
+| 31 | I: ввод | В этом соке много сахара. Este zumo ___ mucho azúcar. → contiene | — |
+| 32 | C: выбор | Azúcar para un café: → una cucharilla | — |
+| 33 | C: выбор | Patatas para un restaurante: → un saco | — |
+| 34 | C~: выбор на слух | на слух «Pon la leche del gato en un platillo.» → Налей коту молока в блюдце. | — |
+| 35 | C~: выбор на слух | на слух «Falta una cucharilla.» → Не хватает одной чайной ложки. | — |
+| 36 | B: сборка | Sal y pimienta al gusto. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M I T(dialogue) C@ojo×2 I×4 C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M I M I T(dialogue) C@ojo×2 I×4 C×2 C~×2 B`
 
 ## Урок `manos_en_la_masa/receta` — «Empanada de Li»
 
 - **Цель:** прочитать рецепт целиком и приготовить по порядку.
-- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** a continuación, en lugar de, las legumbres.
-- **Интерактив:** выбор 6, ввод 7, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 22 шага, около 12 минут. **Новая лексика:** a continuación, en lugar de, las legumbres.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -494,22 +509,23 @@
 | 5 | M: пары | Найдите пары по памяти: 3 пар (a continuación — затем, далее…) | — |
 | 6 | M: пары | Соедините пары: 3 пар (a continuación — затем, далее…) | — |
 | 7 | I~: диктант | на слух «en lugar de» → en lugar de | — |
-| 8 | T: reading + table | Empanada para seis (o para Tom) | — |
-| 9 | C: выбор | ¿Qué se hace mientras descansa la masa? → No se toca. | `empanada_li` |
-| 10 | C: выбор | ¿Cuándo se agrega el atún? → Cuando las verduras están frías. | `empanada_li` |
-| 11 | C: выбор | ¿Qué parte de la masa va arriba? → La pequeña. | `empanada_li` |
-| 12 | C: выбор | ¿Cuánto tiempo está en el horno? → Cuarenta y cinco minutos. | `empanada_li` |
-| 13 | C: выбор | ¿Qué quiere decir la última frase? → Que Tom come mucho. | `empanada_li` |
-| 14 | I: ввод | (Mezclar) ___ la harina y la sal. → Se mezclan | — |
-| 15 | I: ввод | (Dejar) ___ descansar la masa. → Se deja | — |
-| 16 | I: ввод | (Cortar) ___ las verduras. → Se cortan | — |
-| 17 | I: ввод | Затем накрывают кастрюлю. ___, se tapa la olla. → A continuación | — |
-| 18 | I: ввод | Вместо Тома пришла Ана. Vino Ana ___ Tom. → en lugar de | — |
-| 19 | I: ввод | Чечевица — бобовое. Las lentejas son ___. → legumbres | — |
-| 20 | C~: выбор на слух | на слух «Pon miel en lugar de azúcar.» → Положи мёд вместо сахара. | — |
-| 21 | B: сборка | A continuación, se añaden los huevos. | — |
+| 8 | I: ввод | бобовые → las legumbres | — |
+| 9 | T: reading + table | Empanada para seis (o para Tom) | — |
+| 10 | C: выбор | ¿Qué se hace mientras descansa la masa? → No se toca. | `empanada_li` |
+| 11 | C: выбор | ¿Cuándo se agrega el atún? → Cuando las verduras están frías. | `empanada_li` |
+| 12 | C: выбор | ¿Qué parte de la masa va arriba? → La pequeña. | `empanada_li` |
+| 13 | C: выбор | ¿Cuánto tiempo está en el horno? → Cuarenta y cinco minutos. | `empanada_li` |
+| 14 | C: выбор | ¿Qué quiere decir la última frase? → Que Tom come mucho. | `empanada_li` |
+| 15 | I: ввод | (Mezclar) ___ la harina y la sal. → Se mezclan | — |
+| 16 | I: ввод | (Dejar) ___ descansar la masa. → Se deja | — |
+| 17 | I: ввод | (Cortar) ___ las verduras. → Se cortan | — |
+| 18 | I: ввод | Затем накрывают кастрюлю. ___, se tapa la olla. → A continuación | — |
+| 19 | I: ввод | Вместо Тома пришла Ана. Vino Ana ___ Tom. → en lugar de | — |
+| 20 | I: ввод | Чечевица — бобовое. Las lentejas son ___. → legumbres | — |
+| 21 | C~: выбор на слух | на слух «Pon miel en lugar de azúcar.» → Положи мёд вместо сахара. | — |
+| 22 | B: сборка | A continuación, se añaden los huevos. | — |
 
-Сигнатура: `T(text) W×3 M×2 I~ T(reading+table) C@empanada_li×5 I×6 C~ B`
+Сигнатура: `T(text) W×3 M×2 I~ I T(reading+table) C@empanada_li×5 I×6 C~ B`
 
 ## Урок `manos_en_la_masa/escucha_receta` — «На слух · Диктуют рецепт»
 
@@ -537,8 +553,8 @@
 ## Урок `manos_en_la_masa/almendra` — «Cómo llegó la almendra a la tarta»
 
 - **Цель:** прочитать историю одного торта.
-- **Длина:** 17 шагов, около 9 минут. **Новая лексика:** oler a, los frijoles.
-- **Интерактив:** выбор 7, ввод 3, сборка 1, пары 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 18 шагов, около 9 минут. **Новая лексика:** oler a, los frijoles.
+- **Интерактив:** выбор 7, ввод 4, сборка 1, пары 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -548,19 +564,20 @@
 | 4 | M: пары | Найдите пары по памяти: 2 пар (oler a — пахнуть (чем-то)…) | — |
 | 5 | M: пары | Соедините пары: 2 пар (oler a — пахнуть (чем-то)…) | — |
 | 6 | I: ввод | пахнуть (чем-то) → oler a | — |
-| 7 | T: reading + table | Una tarta sin harina | — |
-| 8 | C: выбор | ¿Qué no lleva la tarta de Santiago? → Harina. | `santiago` |
-| 9 | C: выбор | ¿Por qué eran caras las almendras en Galicia? → Venían de lejos. | `santiago` |
-| 10 | C: выбор | ¿Para qué puso el pastelero la cruz? → Para tener una tarta diferente. | `santiago` |
-| 11 | C: выбор | ¿Qué se hace si la tarta se rompe? → Se pone más azúcar. | `santiago` |
-| 12 | C: выбор | Los ___ están en flor en febrero. → almendros | — |
-| 13 | C: выбор | La tarta lleva ___ molida. → almendra | — |
-| 14 | I: ввод | Твои руки пахнут чесноком. Tus manos ___ ajo. → huelen a | — |
-| 15 | I: ввод | Такос с фасолью и сыром. Tacos con ___ y queso. → frijoles | — |
-| 16 | C~: выбор на слух | на слух «La cocina huele a quemado.» → На кухне пахнет горелым. | — |
-| 17 | B: сборка | La tarta se hace con almendras, huevos y azúcar. | — |
+| 7 | I: ввод | фасоль (в Латинской Америке) → los frijoles | — |
+| 8 | T: reading + table | Una tarta sin harina | — |
+| 9 | C: выбор | ¿Qué no lleva la tarta de Santiago? → Harina. | `santiago` |
+| 10 | C: выбор | ¿Por qué eran caras las almendras en Galicia? → Venían de lejos. | `santiago` |
+| 11 | C: выбор | ¿Para qué puso el pastelero la cruz? → Para tener una tarta diferente. | `santiago` |
+| 12 | C: выбор | ¿Qué se hace si la tarta se rompe? → Se pone más azúcar. | `santiago` |
+| 13 | C: выбор | Los ___ están en flor en febrero. → almendros | — |
+| 14 | C: выбор | La tarta lleva ___ molida. → almendra | — |
+| 15 | I: ввод | Твои руки пахнут чесноком. Tus manos ___ ajo. → huelen a | — |
+| 16 | I: ввод | Такос с фасолью и сыром. Tacos con ___ y queso. → frijoles | — |
+| 17 | C~: выбор на слух | на слух «La cocina huele a quemado.» → На кухне пахнет горелым. | — |
+| 18 | B: сборка | La tarta se hace con almendras, huevos y azúcar. | — |
 
-Сигнатура: `T(text) W×2 M×2 I T(reading+table) C@santiago×4 C×2 I×2 C~ B`
+Сигнатура: `T(text) W×2 M×2 I×2 T(reading+table) C@santiago×4 C×2 I×2 C~ B`
 
 ## Урок `manos_en_la_masa/repaso_4` — «Вспоминаем · смета · починка»
 
@@ -604,14 +621,14 @@
 ## Урок `manos_en_la_masa/drill` — «Одну чистят, много чистят»
 
 - **Цель:** закрепить se, доли и запреты на кухне.
-- **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 7, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 14 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 7, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «No lleves ropa oscura.» → Не носи тёмную одежду. | — |
-| 2 | C: выбор | Enséñasela. → → No se la enseñes. | — |
-| 3 | I: ввод | Los azulejos están (despegar) ___. → despegados | — |
+| 1 | I: ввод | Corre. → ___ → No corras | — |
+| 2 | C~: выбор на слух | на слух «No le hagas caso, está de broma.» → Не слушай его, он шутит. | — |
+| 3 | C~: выбор на слух | на слух «La luz está apagada.» → Свет выключен. | — |
 | 4 | C: выбор | En España se ___ mucho pescado. → come | — |
 | 5 | C: выбор | Los fideos se ___ en tres minutos. → cuecen | — |
 | 6 | C: выбор | ¿Cómo se ___ esta fruta en español? → llama | — |

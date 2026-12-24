@@ -9,8 +9,8 @@
 ## Урок `huespedes/cuaderno` — «Huéspedes. No tocar»
 
 - **Цель:** понять, куда пропала зелёная тетрадь и кто её читает вслух.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** arisco, ser buena gente, ser un sol, entrometerse en, hacerse el gracioso.
-- **Интерактив:** выбор 8, ввод 5, сборка 3, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** arisco, ser buena gente, ser un sol, entrometerse en, hacerse el gracioso.
+- **Интерактив:** выбор 8, ввод 7, сборка 3, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: hacerse el gracioso — строить из себя остряка | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (entrometerse en — вмешиваться, совать нос…) | — |
 | 12 | I~: диктант | на слух «ser buena gente» → ser buena gente | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (arisco — колючий, нелюдимый…) | — |
-| 14 | I: ввод | Он был такой нелюдимый, что здоровался точкой. Era tan ___ … → arisco | — |
-| 15 | I: ввод | Он влез в ссору супругов, и теперь к психологу они ходят вт… → entrometió en | — |
-| 16 | B: сборка | hacerse el gracioso | — |
-| 17 | C: выбор | El perro ___; del dueño no tengo datos. — Пёс — душевный че… → es buena gente | — |
-| 18 | C: выбор | Mi vecina ___: sale tarde y se pone roja. — Моя соседка — с… → es un sol | — |
-| 19 | C: выбор | Se ___ en la aduana y conoció bien la aduana. — На таможне … → hizo el gracioso | — |
-| 20 | B: сборка | Tu primo es buena gente. | — |
-| 21 | B: сборка | No te entrometas en mi vida. | — |
-| 22 | C~: выбор на слух | на слух «Era tan arisco que saludaba con un punt…» → Он был такой нелюдимый, что здоровался … | — |
-| 23 | C~: выбор на слух | на слух «Se entrometió en una discusión de parej…» → Он влез в ссору супругов, и теперь к пс… | — |
-| 24 | I: ввод | Me ha traído sopa y no ha preguntado nada. Es un ___. → sol | — |
-| 25 | I: ввод | Es muy buena ___: te deja el coche y encima con gasolina. → gente | — |
-| 26 | F: мастер фраз | ¿Pero tengo? | — |
+| 13 | I: ввод | ¿Cómo se dice «быть золотым человеком»? → ser un sol | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (arisco — колючий, нелюдимый…) | — |
+| 15 | I: ввод | Он был такой нелюдимый, что здоровался точкой. Era tan ___ … → arisco | — |
+| 16 | I: ввод | Он влез в ссору супругов, и теперь к психологу они ходят вт… → entrometió en | — |
+| 17 | B: сборка | hacerse el gracioso | — |
+| 18 | I: ввод | ¿Cómo se dice «вмешиваться, совать нос»? → entrometerse en | — |
+| 19 | C: выбор | El perro ___; del dueño no tengo datos. — Пёс — душевный че… → es buena gente | — |
+| 20 | C: выбор | Mi vecina ___: sale tarde y se pone roja. — Моя соседка — с… → es un sol | — |
+| 21 | C: выбор | Se ___ en la aduana y conoció bien la aduana. — На таможне … → hizo el gracioso | — |
+| 22 | B: сборка | Tu primo es buena gente. | — |
+| 23 | B: сборка | No te entrometas en mi vida. | — |
+| 24 | C~: выбор на слух | на слух «Era tan arisco que saludaba con un punt…» → Он был такой нелюдимый, что здоровался … | — |
+| 25 | C~: выбор на слух | на слух «Se entrometió en una discusión de parej…» → Он влез в ссору супругов, и теперь к пс… | — |
+| 26 | I: ввод | Me ha traído sopa y no ha preguntado nada. Es un ___. → sol | — |
+| 27 | I: ввод | Es muy buena ___: te deja el coche y encima con gasolina. → gente | — |
+| 28 | F: мастер фраз | ¿Pero tengo? | — |
 
-Сигнатура: `T(text+table+dialogue) C@cuaderno_84×3 W×3 M W×2 M I~ M I×2 B C×3 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@cuaderno_84×3 W×3 M W×2 M I~ I M I×2 B I C×3 B×2 C~×2 I×2 F`
 
 ## Урок `huespedes/es_un_listo` — «Con «un» o sin «un»»
 
@@ -79,8 +81,8 @@
 ## Урок `huespedes/vocab_dificil` — «Aquí silba el viento»
 
 - **Цель:** описать трудного человека, не повышая голоса.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** la prepotencia, borde, cortante, irritable, cínico, dominante, fanfarrón, impresentable.
-- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 42 шага, около 17 минут. **Новая лексика:** la prepotencia, borde, cortante, irritable, cínico, dominante, fanfarrón, impresentable.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -94,45 +96,46 @@
 | 8 | W | новое слово: irritable — раздражительный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (cortante — резкий, отрывистый (о то……) | — |
 | 10 | I: ввод | ¿Cómo se dice «высокомерие, надменность»? (con el o la) → la prepotencia | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la prepotencia — высокомерие, надменность…) | — |
-| 12 | C: выбор | La camarera era ___ con todos menos con el café. — Официант… → borde | — |
-| 13 | I: ввод | Его высокомерие входило в лифт, и больше никто не помещался… → prepotencia | — |
-| 14 | I: ввод | Она ответила так резко, что разговор пришлось зашивать. Fue… → cortante | — |
-| 15 | I: ввод | Без кофе он раздражительный, с кофе — раздражительный и быс… → irritable | — |
-| 16 | W | новое слово: cínico — циничный; циник | — |
-| 17 | W | новое слово: dominante — властный | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (cínico — циничный; циник…) | — |
-| 19 | I~: диктант | на слух «irritable» → irritable | — |
-| 20 | W | новое слово: fanfarrón — хвастун, хвастливый | — |
-| 21 | W | новое слово: impresentable — недостойный; человек, с которым стыдно … | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (fanfarrón — хвастун, хвастливый…) | — |
-| 23 | I: ввод | Es un comentario ___.Это циничное замечание. → cínico | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (cínico — циничный; циник…) | — |
-| 25 | I: ввод | Циник прислал цветы на собственные проводы. El ___ mandó fl… → cínico | — |
-| 26 | I: ввод | Кот властного нрава уступал нам диван по воскресеньям. El g… → dominante | — |
-| 27 | I: ввод | Es un ___.Он ведёт себя недостойно. → impresentable | — |
-| 28 | I: ввод | Хвастун рассказал, что плавал с акулами, а в Теруэле моря н… → fanfarrón | — |
-| 29 | C: выбор | Llegó tarde, borracho y con nuestra tarta empezada: un ___.… → impresentable | — |
-| 30 | C: выбор | Cuenta que le enseñó a jugar a Messi. → Es un fanfarrón. | — |
-| 31 | C: выбор | Decide qué cenamos, a qué hora y qué opinamos. → Es dominante. | — |
-| 32 | C: выбор | Le preguntas la hora y te dice: «Compra un reloj». → Es un borde. | — |
-| 33 | I: ввод | «¡Qué borde eres!» → «Me ha parecido usted un poco ___». (e… → cortante | — |
-| 34 | I: ввод | Hoy salta por todo. Está muy ___. (salta por nada) → irritable | — |
-| 35 | I~: диктант | на слух «Su prepotencia entraba en el ascensor y…» → prepotencia | — |
-| 36 | I~: диктант | на слух «Sin café es irritable; con café es irri…» → irritable | — |
-| 37 | B: сборка | Me contestó en un tono cortante. | — |
-| 38 | B: сборка | Su madre es muy dominante. | — |
-| 39 | C~: выбор на слух | на слух «La camarera era borde con todos menos c…» → Официантка грубила всем, кроме кофе. | — |
-| 40 | C~: выбор на слух | на слух «El fanfarrón contó que había nadado con…» → Хвастун рассказал, что плавал с акулами… | — |
-| 41 | F: мастер фраз | Y pan. | — |
+| 11 | I: ввод | ¿Cómo se dice «грубый, резкий»? → borde | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la prepotencia — высокомерие, надменность…) | — |
+| 13 | C: выбор | La camarera era ___ con todos menos con el café. — Официант… → borde | — |
+| 14 | I: ввод | Его высокомерие входило в лифт, и больше никто не помещался… → prepotencia | — |
+| 15 | I: ввод | Она ответила так резко, что разговор пришлось зашивать. Fue… → cortante | — |
+| 16 | I: ввод | Без кофе он раздражительный, с кофе — раздражительный и быс… → irritable | — |
+| 17 | W | новое слово: cínico — циничный; циник | — |
+| 18 | W | новое слово: dominante — властный | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (cínico — циничный; циник…) | — |
+| 20 | I~: диктант | на слух «irritable» → irritable | — |
+| 21 | W | новое слово: fanfarrón — хвастун, хвастливый | — |
+| 22 | W | новое слово: impresentable — недостойный; человек, с которым стыдно … | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (fanfarrón — хвастун, хвастливый…) | — |
+| 24 | I: ввод | Es un comentario ___.Это циничное замечание. → cínico | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (cínico — циничный; циник…) | — |
+| 26 | I: ввод | Циник прислал цветы на собственные проводы. El ___ mandó fl… → cínico | — |
+| 27 | I: ввод | Кот властного нрава уступал нам диван по воскресеньям. El g… → dominante | — |
+| 28 | I: ввод | Es un ___.Он ведёт себя недостойно. → impresentable | — |
+| 29 | I: ввод | Хвастун рассказал, что плавал с акулами, а в Теруэле моря н… → fanfarrón | — |
+| 30 | C: выбор | Llegó tarde, borracho y con nuestra tarta empezada: un ___.… → impresentable | — |
+| 31 | C: выбор | Cuenta que le enseñó a jugar a Messi. → Es un fanfarrón. | — |
+| 32 | C: выбор | Decide qué cenamos, a qué hora y qué opinamos. → Es dominante. | — |
+| 33 | C: выбор | Le preguntas la hora y te dice: «Compra un reloj». → Es un borde. | — |
+| 34 | I: ввод | «¡Qué borde eres!» → «Me ha parecido usted un poco ___». (e… → cortante | — |
+| 35 | I: ввод | Hoy salta por todo. Está muy ___. (salta por nada) → irritable | — |
+| 36 | I~: диктант | на слух «Su prepotencia entraba en el ascensor y…» → prepotencia | — |
+| 37 | I~: диктант | на слух «Sin café es irritable; con café es irri…» → irritable | — |
+| 38 | B: сборка | Me contestó en un tono cortante. | — |
+| 39 | B: сборка | Su madre es muy dominante. | — |
+| 40 | C~: выбор на слух | на слух «La camarera era borde con todos menos c…» → Официантка грубила всем, кроме кофе. | — |
+| 41 | C~: выбор на слух | на слух «El fanfarrón contó que había nadado con…» → Хвастун рассказал, что плавал с акулами… | — |
+| 42 | F: мастер фраз | Y pan. | — |
 
-Сигнатура: `T(text+table+dialogue) C@dificil_84×2 W×2 M W×2 M I M C I×3 W×2 M I~ W×2 M I M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@dificil_84×2 W×2 M W×2 M I×2 M C I×3 W×2 M I~ W×2 M I M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `huespedes/vocab_bueno` — «La gorra de la 16»
 
 - **Цель:** похвалить человека точнее, чем словом «bueno».
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** altruista, desinteresado, ingenuo, miedoso, ser legal, tener muchas luces, tener buena mano con, la oveja negra.
-- **Интерактив:** выбор 10, ввод 12, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** altruista, desinteresado, ingenuo, miedoso, ser legal, tener muchas luces, tener buena mano con, la oveja negra.
+- **Интерактив:** выбор 10, ввод 14, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -159,26 +162,28 @@
 | 21 | W | новое слово: la oveja negra — паршивая овца, белая ворона | — |
 | 22 | M: пары | Relaciona de memoria: 3 пар (tener buena mano con — уметь обращаться с…) | — |
 | 23 | B: сборка | tener muchas luces | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (ser legal — быть порядочным, надёжным…) | — |
-| 25 | I: ввод | В семье адвокатов он был паршивой овцой: говорил правду. Er… → oveja negra | — |
-| 26 | C: выбор | Tu primo ___: me devolvió el dinero y el paraguas de otro. … → es legal | — |
-| 27 | I~: диктант | на слух «tener buena mano con» → tener buena mano con | — |
-| 28 | C: выбор | No ___, pero sabía cuál de los cables no tocar. — Соображал… → tenía muchas luces | — |
-| 29 | C: выбор | ___ las plantas y mala con los nombres: a todas las llamaba… → Tenía buena mano con | — |
-| 30 | C: выбор | Todos en su casa son médicos. Él toca el tambor. → Es la oveja negra. | — |
-| 31 | C: выбор | Encontró una cartera con mil euros y llamó al dueño. → Es legal. | — |
-| 32 | C: выбор | Se cree que el príncipe de internet le va a mandar un milló… → Es ingenuo. | — |
-| 33 | I: ввод | Tiene buena ___ con los motores: los mira y arrancan. → mano | — |
-| 34 | I: ввод | No tiene muchas ___, pero sí muchas ganas. → luces | — |
-| 35 | I~: диктант | на слух «Me dio un consejo desinteresado y, lueg…» → desinteresado | — |
-| 36 | I~: диктант | на слух «El fantasma era miedoso: dormía con la …» → miedoso | — |
-| 37 | B: сборка | Tiene buena mano con los niños. | — |
-| 38 | B: сборка | Soy la oveja negra de la familia. | — |
-| 39 | C~: выбор на слух | на слух «Fui tan ingenuo que leí las condiciones…» → Я был так наивен, что дочитал условия д… | — |
-| 40 | C~: выбор на слух | на слух «Era la oveja negra de una familia de ab…» → В семье адвокатов он был паршивой овцой… | — |
-| 41 | F: мастер фраз | Dentro estaba nuestra mantequilla. | — |
+| 24 | I: ввод | ¿Cómo se dice «быть порядочным, надёжным»? → ser legal | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (ser legal — быть порядочным, надёжным…) | — |
+| 26 | I: ввод | В семье адвокатов он был паршивой овцой: говорил правду. Er… → oveja negra | — |
+| 27 | C: выбор | Tu primo ___: me devolvió el dinero y el paraguas de otro. … → es legal | — |
+| 28 | I~: диктант | на слух «tener buena mano con» → tener buena mano con | — |
+| 29 | I: ввод | ¿Cómo se dice «паршивая овца, белая ворона»? (con el o la) → la oveja negra | — |
+| 30 | C: выбор | No ___, pero sabía cuál de los cables no tocar. — Соображал… → tenía muchas luces | — |
+| 31 | C: выбор | ___ las plantas y mala con los nombres: a todas las llamaba… → Tenía buena mano con | — |
+| 32 | C: выбор | Todos en su casa son médicos. Él toca el tambor. → Es la oveja negra. | — |
+| 33 | C: выбор | Encontró una cartera con mil euros y llamó al dueño. → Es legal. | — |
+| 34 | C: выбор | Se cree que el príncipe de internet le va a mandar un milló… → Es ingenuo. | — |
+| 35 | I: ввод | Tiene buena ___ con los motores: los mira y arrancan. → mano | — |
+| 36 | I: ввод | No tiene muchas ___, pero sí muchas ganas. → luces | — |
+| 37 | I~: диктант | на слух «Me dio un consejo desinteresado y, lueg…» → desinteresado | — |
+| 38 | I~: диктант | на слух «El fantasma era miedoso: dormía con la …» → miedoso | — |
+| 39 | B: сборка | Tiene buena mano con los niños. | — |
+| 40 | B: сборка | Soy la oveja negra de la familia. | — |
+| 41 | C~: выбор на слух | на слух «Fui tan ingenuo que leí las condiciones…» → Я был так наивен, что дочитал условия д… | — |
+| 42 | C~: выбор на слух | на слух «Era la oveja negra de una familia de ab…» → В семье адвокатов он был паршивой овцой… | — |
+| 43 | F: мастер фраз | Dentro estaba nuestra mantequilla. | — |
 
-Сигнатура: `T(text+table+dialogue) C@bueno_84×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M B M I C I~ C×5 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@bueno_84×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M B I M I C I~ I C×5 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `huespedes/escucha_uno` — «На слух · Характеры»
 
@@ -262,8 +267,8 @@
 ## Урок `huespedes/vocab_estilo` — «Jersey en julio»
 
 - **Цель:** описать стиль и манеры — с иронией, но без злобы.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** el guiri, pijo, cursi, frívolo, chulo, inmaduro, el fracasado, el niño bien.
-- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 18 минут. **Новая лексика:** el guiri, pijo, cursi, frívolo, chulo, inmaduro, el fracasado, el niño bien.
+- **Интерактив:** выбор 11, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -277,45 +282,47 @@
 | 8 | W | новое слово: frívolo — легкомысленный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (cursi — слащавый, манерный, безв……) | — |
 | 10 | I: ввод | Es un barrio muy ___.Это очень мажорный район. → pijo | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el guiri — иностранец, турист…) | — |
-| 12 | C: выбор | El ___ pidió sangría en enero, y el camarero se la puso con… → guiri | — |
-| 13 | C: выбор | Era tan ___ que hasta la lluvia la pedía de marca. — Она бы… → pija | — |
-| 14 | I: ввод | Он написал ей такое слащавое письмо, что оно липло к пальца… → cursi | — |
-| 15 | I: ввод | Он казался легкомысленным: приходил на похороны с балериной… → frívolo | — |
-| 16 | W | новое слово: chulo — классный (о вещи); наглый (о человеке) | — |
-| 17 | W | новое слово: inmaduro — незрелый | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (chulo — классный (о вещи); наглы……) | — |
-| 19 | I: ввод | Es una canción un poco ___.Песня немного слащавая. → cursi | — |
-| 20 | W | новое слово: el fracasado — неудачник | — |
-| 21 | W | новое слово: el niño bien — золотая молодёжь, мажор | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el fracasado — неудачник…) | — |
-| 23 | I~: диктант | на слух «inmaduro» → inmaduro | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (chulo — классный (о вещи); наглы……) | — |
-| 25 | I: ввод | В пятьдесят он был всё ещё незрел, и мать с гордостью собир… → inmaduro | — |
-| 26 | I: ввод | «Неудачник» класса купил школу и закрыл её по понедельникам… → fracasado | — |
-| 27 | I: ввод | ¿Cómo se dice «неудачник»? (con el o la) → el fracasado | — |
-| 28 | C: выбор | Se puso ___ con la máquina de café, y la máquina se quedó c… → chulo | — |
-| 29 | C: выбор | El ___ quiso trabajar un día, y su padre le compró uno. — М… → niño bien | — |
-| 30 | C: выбор | «¡Qué bici más chula!» → Le gusta la bici. | — |
-| 31 | C: выбор | «No te pongas chulo conmigo». → Le pide que no sea maleducado. | — |
-| 32 | C: выбор | «Esa carta es un poco cursi». → Tiene demasiado azúcar. | — |
-| 33 | I: ввод | Es un bar de guiris. → Es un bar de ___. → turistas | — |
-| 34 | I: ввод | Tiene cuarenta años y le esconde las llaves a su novia para… → inmaduro | — |
-| 35 | I~: диктант | на слух «Le escribió una carta tan cursi que se …» → cursi | — |
-| 36 | I~: диктант | на слух «A los cincuenta seguía siendo inmaduro,…» → inmaduro | — |
-| 37 | B: сборка | Es una conversación frívola. | — |
-| 38 | B: сборка | Es un hombre muy inmaduro. | — |
-| 39 | C~: выбор на слух | на слух «Era tan pija que hasta la lluvia la ped…» → Она была такой снобкой, что даже дождь … | — |
-| 40 | C~: выбор на слух | на слух «Se puso chulo con la máquina de café, y…» → Он стал хамить кофейному автомату, и ав… | — |
-| 41 | F: мастер фраз | De la temporada pasada. | — |
+| 11 | I: ввод | ¿Cómo se dice «иностранец, турист»? (con el o la) → el guiri | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el guiri — иностранец, турист…) | — |
+| 13 | C: выбор | El ___ pidió sangría en enero, y el camarero se la puso con… → guiri | — |
+| 14 | C: выбор | Era tan ___ que hasta la lluvia la pedía de marca. — Она бы… → pija | — |
+| 15 | I: ввод | Он написал ей такое слащавое письмо, что оно липло к пальца… → cursi | — |
+| 16 | I: ввод | Он казался легкомысленным: приходил на похороны с балериной… → frívolo | — |
+| 17 | W | новое слово: chulo — классный (о вещи); наглый (о человеке) | — |
+| 18 | W | новое слово: inmaduro — незрелый | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (chulo — классный (о вещи); наглы……) | — |
+| 20 | I: ввод | Es una canción un poco ___.Песня немного слащавая. → cursi | — |
+| 21 | W | новое слово: el fracasado — неудачник | — |
+| 22 | W | новое слово: el niño bien — золотая молодёжь, мажор | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (el fracasado — неудачник…) | — |
+| 24 | I~: диктант | на слух «inmaduro» → inmaduro | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (chulo — классный (о вещи); наглы……) | — |
+| 26 | I: ввод | В пятьдесят он был всё ещё незрел, и мать с гордостью собир… → inmaduro | — |
+| 27 | I: ввод | «Неудачник» класса купил школу и закрыл её по понедельникам… → fracasado | — |
+| 28 | I: ввод | ¿Cómo se dice «неудачник»? (con el o la) → el fracasado | — |
+| 29 | I: ввод | ¿Cómo se dice «золотая молодёжь, мажор»? (con el o la) → el niño bien | — |
+| 30 | C: выбор | Se puso ___ con la máquina de café, y la máquina se quedó c… → chulo | — |
+| 31 | C: выбор | El ___ quiso trabajar un día, y su padre le compró uno. — М… → niño bien | — |
+| 32 | C: выбор | «¡Qué bici más chula!» → Le gusta la bici. | — |
+| 33 | C: выбор | «No te pongas chulo conmigo». → Le pide que no sea maleducado. | — |
+| 34 | C: выбор | «Esa carta es un poco cursi». → Tiene demasiado azúcar. | — |
+| 35 | I: ввод | Es un bar de guiris. → Es un bar de ___. → turistas | — |
+| 36 | I: ввод | Tiene cuarenta años y le esconde las llaves a su novia para… → inmaduro | — |
+| 37 | I~: диктант | на слух «Le escribió una carta tan cursi que se …» → cursi | — |
+| 38 | I~: диктант | на слух «A los cincuenta seguía siendo inmaduro,…» → inmaduro | — |
+| 39 | B: сборка | Es una conversación frívola. | — |
+| 40 | B: сборка | Es un hombre muy inmaduro. | — |
+| 41 | C~: выбор на слух | на слух «Era tan pija que hasta la lluvia la ped…» → Она была такой снобкой, что даже дождь … | — |
+| 42 | C~: выбор на слух | на слух «Se puso chulo con la máquina de café, y…» → Он стал хамить кофейному автомату, и ав… | — |
+| 43 | F: мастер фраз | De la temporada pasada. | — |
 
-Сигнатура: `T(text+table+dialogue) C@estilo_84×2 W×2 M W×2 M I M C×2 I×2 W×2 M I W×2 M I~ M I×3 C×5 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@estilo_84×2 W×2 M W×2 M I×2 M C×2 I×2 W×2 M I W×2 M I~ M I×4 C×5 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `huespedes/paginas` — «El cuaderno verde»
 
 - **Цель:** прочитать портреты гостей и найти в каждом то, что Пилар на самом деле думает.
-- **Длина:** 19 шагов, около 9 минут. **Новая лексика:** ser el blanco de todas las miradas, dar mal rollo, quedarse con alguien.
-- **Интерактив:** выбор 10, ввод 1, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 2 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** ser el blanco de todas las miradas, dar mal rollo, quedarse con alguien.
+- **Интерактив:** выбор 10, ввод 3, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -333,13 +340,15 @@
 | 12 | C: выбор | Con aquel sombrero ___ y de dos palomas. — В этой шляпе она… → era el blanco de todas las miradas | — |
 | 13 | C: выбор | Las muñecas antiguas ___, sobre todo si saludan. — От стари… → dan mal rollo | — |
 | 14 | I: ввод | ¿Cómo se dice «быть в центре всеобщего внимания»? → ser el blanco de todas las miradas | — |
-| 15 | C: выбор | Pensé que ___, pero el caballo sí sabía abrir la puerta. — … → se quedaba conmigo | — |
-| 16 | B: сборка | Fue el blanco de todas las miradas. | — |
-| 17 | C~: выбор на слух | на слух «Las muñecas antiguas dan mal rollo, sob…» → От старинных кукол не по себе, особенно… | — |
-| 18 | C~: выбор на слух | на слух «Pensé que se quedaba conmigo, pero el c…» → Я думал, он меня разыгрывает, но конь д… | — |
-| 19 | F: мастер фраз | Donde ponía «miedo». | — |
+| 15 | I: ввод | ¿Cómo se dice «вызывать неприятное чувство»? → dar mal rollo | — |
+| 16 | I: ввод | ¿Cómo se dice «разыгрывать, морочить голову»? → quedarse con alguien | — |
+| 17 | C: выбор | Pensé que ___, pero el caballo sí sabía abrir la puerta. — … → se quedaba conmigo | — |
+| 18 | B: сборка | Fue el blanco de todas las miradas. | — |
+| 19 | C~: выбор на слух | на слух «Las muñecas antiguas dan mal rollo, sob…» → От старинных кукол не по себе, особенно… | — |
+| 20 | C~: выбор на слух | на слух «Pensé que se quedaba conmigo, pero el c…» → Я думал, он меня разыгрывает, но конь д… | — |
+| 21 | F: мастер фраз | Donde ponía «miedo». | — |
 
-Сигнатура: `T(text+table+reading) C@paginas_84×5 W×3 M×2 C×2 I C B C~×2 F`
+Сигнатура: `T(text+table+reading) C@paginas_84×5 W×3 M×2 C×2 I×3 C B C~×2 F`
 
 ## Урок `huespedes/mas_raro` — «Más raro que un perro verde»
 
@@ -374,8 +383,8 @@
 ## Урок `huespedes/vocab_calle` — «Depende del pan»
 
 - **Цель:** понять уличное слово, не повторять его и найти приличное.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** cachas, el niñato, pirado, el capullo, manosear, estar en la parra, el morro, tocar las narices.
-- **Интерактив:** выбор 16, ввод 6, сборка 3, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 43 шага, около 18 минут. **Новая лексика:** cachas, el niñato, pirado, el capullo, manosear, estar en la parra, el morro, tocar las narices.
+- **Интерактив:** выбор 16, ввод 8, сборка 3, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -389,39 +398,41 @@
 | 8 | W | новое слово: el capullo — придурок; бутон | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (pirado — чокнутый, свихнувшийся…) | — |
 | 10 | I: ввод | Está muy ___.Он очень накачанный. → cachas | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (cachas — накачанный, мускулистый…) | — |
-| 12 | C: выбор | Está tan ___ que abre las puertas de «Tirar» empujando. — О… → cachas | — |
-| 13 | C: выбор | El ___ aparcó en la plaza del alcalde y volvió a casa en bu… → niñato | — |
-| 14 | C: выбор | Un científico ___ le enseñó a su loro a mentir. — Чокнутый … → pirado | — |
-| 15 | C: выбор | En el jardín, un ___ es una promesa; en la carretera, un co… → capullo | — |
-| 16 | W | новое слово: manosear — лапать, хватать руками; затаскать | — |
-| 17 | W | новое слово: estar en la parra — витать в облаках | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (manosear — лапать, хватать руками; ……) | — |
-| 19 | I: ввод | ¿Cómo se dice «придурок; бутон»? (con el o la) → el capullo | — |
-| 20 | W | новое слово: el morro — наглость | — |
-| 21 | W | новое слово: tocar las narices — доставать, действовать на нервы | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el morro — наглость…) | — |
-| 23 | I~: диктант | на слух «manosear» → manosear | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (manosear — лапать, хватать руками; ……) | — |
-| 25 | C: выбор | El chiste estaba tan ___ que se reía antes el público. — Шу… → manoseado | — |
-| 26 | C: выбор | ___ el día que repartieron los paraguas. — Когда раздавали … → Estaba en la parra | — |
-| 27 | B: сборка | tocar las narices | — |
-| 28 | C: выбор | Con un ___ increíble, pidió la receta y luego el horno. — С… → morro | — |
-| 29 | C: выбор | Se dedicaba a ___ a los vecinos, y un día le tocó uno con g… → tocar las narices | — |
-| 30 | C: выбор | «Está en la parra». → Está distraído. | — |
-| 31 | C: выбор | «¡Qué morro tiene!» → Tiene mucha cara. | — |
-| 32 | C: выбор | «Deja de tocarme las narices». → No me moleste, por favor. | — |
-| 33 | C: выбор | «Es un niñato». → Es un joven maleducado. | — |
-| 34 | I: ввод | El profesor está pirado. → El profesor está ___. → loco | — |
-| 35 | I: ввод | No manosees los tomates. → No ___ los tomates. → toques | — |
-| 36 | I: ввод | Ese chico está cachas. → Ese chico está ___. → fuerte | — |
-| 37 | C~: выбор на слух | на слух «Está tan cachas que abre las puertas de…» → Он такой накачанный, что двери с надпис… | — |
-| 38 | C~: выбор на слух | на слух «Estaba en la parra el día que repartier…» → Когда раздавали зонты, он витал в облак… | — |
-| 39 | B: сборка | No manosees la fruta. | — |
-| 40 | B: сборка | Perdona, estaba en la parra. | — |
-| 41 | F: мастер фраз | Depende del pan. | — |
+| 11 | I: ввод | ¿Cómo se dice «сопляк, наглый юнец»? (con el o la) → el niñato | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (cachas — накачанный, мускулистый…) | — |
+| 13 | C: выбор | Está tan ___ que abre las puertas de «Tirar» empujando. — О… → cachas | — |
+| 14 | C: выбор | El ___ aparcó en la plaza del alcalde y volvió a casa en bu… → niñato | — |
+| 15 | C: выбор | Un científico ___ le enseñó a su loro a mentir. — Чокнутый … → pirado | — |
+| 16 | C: выбор | En el jardín, un ___ es una promesa; en la carretera, un co… → capullo | — |
+| 17 | W | новое слово: manosear — лапать, хватать руками; затаскать | — |
+| 18 | W | новое слово: estar en la parra — витать в облаках | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (manosear — лапать, хватать руками; ……) | — |
+| 20 | I: ввод | ¿Cómo se dice «придурок; бутон»? (con el o la) → el capullo | — |
+| 21 | W | новое слово: el morro — наглость | — |
+| 22 | W | новое слово: tocar las narices — доставать, действовать на нервы | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (el morro — наглость…) | — |
+| 24 | I~: диктант | на слух «manosear» → manosear | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (manosear — лапать, хватать руками; ……) | — |
+| 26 | C: выбор | El chiste estaba tan ___ que se reía antes el público. — Шу… → manoseado | — |
+| 27 | C: выбор | ___ el día que repartieron los paraguas. — Когда раздавали … → Estaba en la parra | — |
+| 28 | B: сборка | tocar las narices | — |
+| 29 | I: ввод | ¿Cómo se dice «наглость»? (con el o la) → el morro | — |
+| 30 | C: выбор | Con un ___ increíble, pidió la receta y luego el horno. — С… → morro | — |
+| 31 | C: выбор | Se dedicaba a ___ a los vecinos, y un día le tocó uno con g… → tocar las narices | — |
+| 32 | C: выбор | «Está en la parra». → Está distraído. | — |
+| 33 | C: выбор | «¡Qué morro tiene!» → Tiene mucha cara. | — |
+| 34 | C: выбор | «Deja de tocarme las narices». → No me moleste, por favor. | — |
+| 35 | C: выбор | «Es un niñato». → Es un joven maleducado. | — |
+| 36 | I: ввод | El profesor está pirado. → El profesor está ___. → loco | — |
+| 37 | I: ввод | No manosees los tomates. → No ___ los tomates. → toques | — |
+| 38 | I: ввод | Ese chico está cachas. → Ese chico está ___. → fuerte | — |
+| 39 | C~: выбор на слух | на слух «Está tan cachas que abre las puertas de…» → Он такой накачанный, что двери с надпис… | — |
+| 40 | C~: выбор на слух | на слух «Estaba en la parra el día que repartier…» → Когда раздавали зонты, он витал в облак… | — |
+| 41 | B: сборка | No manosees la fruta. | — |
+| 42 | B: сборка | Perdona, estaba en la parra. | — |
+| 43 | F: мастер фраз | Depende del pan. | — |
 
-Сигнатура: `T(text+table+dialogue) C@calle_84×2 W×2 M W×2 M I M C×4 W×2 M I W×2 M I~ M C×2 B C×6 I×3 C~×2 B×2 F`
+Сигнатура: `T(text+table+dialogue) C@calle_84×2 W×2 M W×2 M I×2 M C×4 W×2 M I W×2 M I~ M C×2 B I C×6 I×3 C~×2 B×2 F`
 
 ## Урок `huespedes/repaso_dos` — «Вспоминаем · таро · ворота»
 

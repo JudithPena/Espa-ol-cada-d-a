@@ -9,8 +9,8 @@
 ## Урок `viral/fantasma` — «Salgo de perfil»
 
 - **Цель:** понять, что показали в ролике.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** hacerse viral, alucinar, el seguidor, el comentario.
-- **Интерактив:** выбор 5, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** hacerse viral, alucinar, el seguidor, el comentario.
+- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: el comentario — комментарий | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el seguidor — подписчик…) | — |
 | 11 | I~: диктант | на слух «hacerse viral» → hacerse viral | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (hacerse viral — разлететься по сети, ста……) | — |
-| 13 | I: ввод | Мой танец на свадьбе разлетелся по сети, а я собирался стат… → viral | — |
-| 14 | I: ввод | Бабушка обалдевает, когда стиральная машина поёт. Mi abuela… → alucina | — |
-| 15 | I: ввод | ¿Cómo se dice «комментарий»? (con el o la) → el comentario | — |
-| 16 | I: ввод | У моей рыбки подписчиков больше, чем у меня, и лицо приятне… → seguidores | — |
-| 17 | I: ввод | Дядя написал под фотографией супа комментарий на три страни… → comentario | — |
-| 18 | B: сборка | Alucino con los precios. | — |
-| 19 | B: сборка | Tiene mil seguidores. | — |
-| 20 | C~: выбор на слух | на слух «Mi baile en la boda se hizo viral, y yo…» → Мой танец на свадьбе разлетелся по сети… | — |
-| 21 | C~: выбор на слух | на слух «Mi pez tiene más seguidores que yo, y m…» → У моей рыбки подписчиков больше, чем у … | — |
-| 22 | F: мастер фраз | Alguien tendrá que hacer la cena. | — |
+| 12 | I: ввод | ¿Cómo se dice «обалдеть, быть в шоке»? → alucinar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (hacerse viral — разлететься по сети, ста……) | — |
+| 14 | I: ввод | Мой танец на свадьбе разлетелся по сети, а я собирался стат… → viral | — |
+| 15 | I: ввод | Бабушка обалдевает, когда стиральная машина поёт. Mi abuela… → alucina | — |
+| 16 | I: ввод | ¿Cómo se dice «комментарий»? (con el o la) → el comentario | — |
+| 17 | I: ввод | ¿Cómo se dice «подписчик»? (con el o la) → el seguidor | — |
+| 18 | I: ввод | У моей рыбки подписчиков больше, чем у меня, и лицо приятне… → seguidores | — |
+| 19 | I: ввод | Дядя написал под фотографией супа комментарий на три страни… → comentario | — |
+| 20 | B: сборка | Alucino con los precios. | — |
+| 21 | B: сборка | Tiene mil seguidores. | — |
+| 22 | C~: выбор на слух | на слух «Mi baile en la boda se hizo viral, y yo…» → Мой танец на свадьбе разлетелся по сети… | — |
+| 23 | C~: выбор на слух | на слух «Mi pez tiene más seguidores que yo, y m…» → У моей рыбки подписчиков больше, чем у … | — |
+| 24 | F: мастер фраз | Alguien tendrá que hacer la cena. | — |
 
-Сигнатура: `T(text+table+dialogue) C@fantasma_95×3 W×2 M W×2 M I~ M I×5 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@fantasma_95×3 W×2 M W×2 M I~ I M I×6 B×2 C~×2 F`
 
 ## Урок `viral/tiempos` — «Dijo que nunca había gritado»
 
@@ -71,8 +73,8 @@
 ## Урок `viral/vocab_red` — «Catorce mil comentarios»
 
 - **Цель:** говорить о сети, ссылках и подписках.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** la red social, el enlace, la captura de pantalla, bloquear, el algoritmo, el dispositivo, la suscripción, enganchar.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** la red social, el enlace, la captura de pantalla, bloquear, el algoritmo, el dispositivo, la suscripción, enganchar.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,46 +88,48 @@
 | 8 | W | новое слово: bloquear — блокировать | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la captura de pantalla — скриншот…) | — |
 | 10 | I: ввод | Se borró de ___.Он удалился из соцсети. → la red social | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la red social — социальная сеть…) | — |
-| 12 | I: ввод | В соцсети моей деревни три пользователя и осёл. En la ___ d… → red social | — |
-| 13 | I: ввод | Я открыл ссылку на рецепт, и теперь у меня в Бельгии стирал… → enlace | — |
-| 14 | I: ввод | Мама прислала мне скриншот, снятый фотоаппаратом. Mi madre … → captura | — |
-| 15 | I: ввод | Я заблокировал будильник, и меня уволили. ___ al despertado… → Bloqueé | — |
-| 16 | W | новое слово: el algoritmo — алгоритм | — |
-| 17 | W | новое слово: el dispositivo — устройство | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (el algoritmo — алгоритм…) | — |
-| 19 | I~: диктант | на слух «bloquear» → bloquear | — |
-| 20 | W | новое слово: la suscripción — подписка (платная) | — |
-| 21 | W | новое слово: enganchar — зацепить, подсадить | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la suscripción — подписка (платная)…) | — |
-| 23 | I: ввод | ___ elige los vídeos.Видео подбирает алгоритм. → el algoritmo | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (el algoritmo — алгоритм…) | — |
-| 25 | I: ввод | Алгоритм узнаёт, что мне грустно, раньше моего мужа. El ___… → algoritmo | — |
-| 26 | I: ввод | У нас дома одиннадцать устройств, и ни одно не умеет открыв… → dispositivos | — |
-| 27 | I: ввод | ¿Cómo se dice «зацепить, подсадить»? → enganchar | — |
-| 28 | I: ввод | Я плачу за абонемент в спортзал, чтобы говорить, что у меня… → suscripción | — |
-| 29 | I: ввод | Этот роман меня так затянул, что у меня сгорели три тортиль… → enganchó | — |
-| 30 | C: выбор | Quieres guardar un mensaje antes de que lo borren. → Una captura de pantalla. | — |
-| 31 | C: выбор | Un desconocido te escribe cuarenta veces al día. → Bloquearlo. | — |
-| 32 | C: выбор | Todas las semanas te cobran por una revista que no lees. → Cancelar la suscripción. | — |
-| 33 | I: ввод | Me (enganchar) ___ a una serie de médicos y ahora me duele … → enganché | — |
-| 34 | I: ввод | Mi suegra ha descubierto las (red) ___ sociales. Rezad por … → redes | — |
-| 35 | I: ввод | Te mando el ___ de una página. Para ver la receta hay que a… → enlace | — |
-| 36 | I~: диктант | на слух «Mi madre me mandó una captura de pantal…» → captura | — |
-| 37 | I~: диктант | на слух «Esta novela me enganchó: se me quemaron…» → enganchó | — |
-| 38 | B: сборка | Te mando el enlace. | — |
-| 39 | B: сборка | El algoritmo elige los vídeos. | — |
-| 40 | C~: выбор на слух | на слух «Abrí el enlace de una receta y ahora te…» → Я открыл ссылку на рецепт, и теперь у м… | — |
-| 41 | C~: выбор на слух | на слух «Pago la suscripción del gimnasio para p…» → Я плачу за абонемент в спортзал, чтобы … | — |
-| 42 | F: мастер фраз | Fantasma no me dejaban. | — |
+| 11 | I: ввод | ¿Cómo se dice «ссылка»? (con el o la) → el enlace | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la red social — социальная сеть…) | — |
+| 13 | I: ввод | В соцсети моей деревни три пользователя и осёл. En la ___ d… → red social | — |
+| 14 | I: ввод | Я открыл ссылку на рецепт, и теперь у меня в Бельгии стирал… → enlace | — |
+| 15 | I: ввод | Мама прислала мне скриншот, снятый фотоаппаратом. Mi madre … → captura | — |
+| 16 | I: ввод | Я заблокировал будильник, и меня уволили. ___ al despertado… → Bloqueé | — |
+| 17 | W | новое слово: el algoritmo — алгоритм | — |
+| 18 | W | новое слово: el dispositivo — устройство | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (el algoritmo — алгоритм…) | — |
+| 20 | I~: диктант | на слух «bloquear» → bloquear | — |
+| 21 | I: ввод | ¿Cómo se dice «скриншот»? (con el o la) → la captura de pantalla | — |
+| 22 | W | новое слово: la suscripción — подписка (платная) | — |
+| 23 | W | новое слово: enganchar — зацепить, подсадить | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (la suscripción — подписка (платная)…) | — |
+| 25 | I: ввод | ___ elige los vídeos.Видео подбирает алгоритм. → el algoritmo | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (el algoritmo — алгоритм…) | — |
+| 27 | I: ввод | Алгоритм узнаёт, что мне грустно, раньше моего мужа. El ___… → algoritmo | — |
+| 28 | I: ввод | У нас дома одиннадцать устройств, и ни одно не умеет открыв… → dispositivos | — |
+| 29 | I: ввод | ¿Cómo se dice «зацепить, подсадить»? → enganchar | — |
+| 30 | I: ввод | Я плачу за абонемент в спортзал, чтобы говорить, что у меня… → suscripción | — |
+| 31 | I: ввод | Этот роман меня так затянул, что у меня сгорели три тортиль… → enganchó | — |
+| 32 | C: выбор | Quieres guardar un mensaje antes de que lo borren. → Una captura de pantalla. | — |
+| 33 | C: выбор | Un desconocido te escribe cuarenta veces al día. → Bloquearlo. | — |
+| 34 | C: выбор | Todas las semanas te cobran por una revista que no lees. → Cancelar la suscripción. | — |
+| 35 | I: ввод | Me (enganchar) ___ a una serie de médicos y ahora me duele … → enganché | — |
+| 36 | I: ввод | Mi suegra ha descubierto las (red) ___ sociales. Rezad por … → redes | — |
+| 37 | I: ввод | Te mando el ___ de una página. Para ver la receta hay que a… → enlace | — |
+| 38 | I~: диктант | на слух «Mi madre me mandó una captura de pantal…» → captura | — |
+| 39 | I~: диктант | на слух «Esta novela me enganchó: se me quemaron…» → enganchó | — |
+| 40 | B: сборка | Te mando el enlace. | — |
+| 41 | B: сборка | El algoritmo elige los vídeos. | — |
+| 42 | C~: выбор на слух | на слух «Abrí el enlace de una receta y ahora te…» → Я открыл ссылку на рецепт, и теперь у м… | — |
+| 43 | C~: выбор на слух | на слух «Pago la suscripción del gimnasio para p…» → Я плачу за абонемент в спортзал, чтобы … | — |
+| 44 | F: мастер фраз | Fantasma no me dejaban. | — |
 
-Сигнатура: `T(text+table+dialogue) C@red_95×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@red_95×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `viral/tres_noticias` — «Una noticia, tres periódicos»
 
 - **Цель:** сравнить, как об одном ролике пишут три издания.
-- **Длина:** 27 шагов, около 17 минут. **Новая лексика:** el titular, la fuente de información, la prensa amarilla, el ovni, infinidad de.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 29 шагов, около 18 минут. **Новая лексика:** el titular, la fuente de información, la prensa amarilla, el ovni, infinidad de.
+- **Интерактив:** выбор 5, ввод 10, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -145,19 +149,21 @@
 | 14 | W | новое слово: infinidad de — бесчисленное множество | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (el ovni — НЛО…) | — |
 | 16 | B: сборка | la fuente de información | — |
-| 17 | M: пары | Relaciona las parejas: 2 пар (el ovni — НЛО…) | — |
-| 18 | I: ввод | НЛО оказался соседкиной лампой. Мы ей до сих пор за неё дол… → ovni | — |
-| 19 | I: ввод | У неё несметное число туфель и всего две ноги. Tiene ___ za… → infinidad de | — |
-| 20 | I: ввод | ¿Cómo se dice «НЛО»? (con el o la) → el ovni | — |
-| 21 | I: ввод | «La bata no es mía.» → La propietaria dijo que la bata no (… → era | — |
-| 22 | I: ввод | «Todavía tiemblo.» → El testigo aseguró que todavía (tembla… → temblaba | — |
-| 23 | B: сборка | Aseguró que no había pagado ningún vídeo. | — |
-| 24 | C~: выбор на слух | на слух «Mi fuente es una señora que lo oyó en l…» → Мой источник — сеньора, которая слышала… | — |
-| 25 | C~: выбор на слух | на слух «El ovni era la lámpara de la vecina. To…» → НЛО оказался соседкиной лампой. Мы ей д… | — |
-| 26 | O: письмо по признакам | Elige el periódico que más te convence y el que menos. Expl…; образец: Me convence más el primero, porque ha h… | — |
-| 27 | F: мастер фраз | O quizá una cuchara. | — |
+| 17 | I: ввод | ¿Cómo se dice «заголовок»? (con el o la) → el titular | — |
+| 18 | M: пары | Relaciona las parejas: 2 пар (el ovni — НЛО…) | — |
+| 19 | I: ввод | НЛО оказался соседкиной лампой. Мы ей до сих пор за неё дол… → ovni | — |
+| 20 | I: ввод | У неё несметное число туфель и всего две ноги. Tiene ___ za… → infinidad de | — |
+| 21 | I: ввод | ¿Cómo se dice «НЛО»? (con el o la) → el ovni | — |
+| 22 | I: ввод | ¿Cómo se dice «жёлтая пресса»? (con el o la) → la prensa amarilla | — |
+| 23 | I: ввод | «La bata no es mía.» → La propietaria dijo que la bata no (… → era | — |
+| 24 | I: ввод | «Todavía tiemblo.» → El testigo aseguró que todavía (tembla… → temblaba | — |
+| 25 | B: сборка | Aseguró que no había pagado ningún vídeo. | — |
+| 26 | C~: выбор на слух | на слух «Mi fuente es una señora que lo oyó en l…» → Мой источник — сеньора, которая слышала… | — |
+| 27 | C~: выбор на слух | на слух «El ovni era la lámpara de la vecina. To…» → НЛО оказался соседкиной лампой. Мы ей д… | — |
+| 28 | O: письмо по признакам | Elige el periódico que más te convence y el que menos. Expl…; образец: Me convence más el primero, porque ha h… | — |
+| 29 | F: мастер фраз | O quizá una cuchara. | — |
 
-Сигнатура: `T(text+table+reading) C@tres_noticias_95×3 W×3 M×2 I×3 W×2 M B M I×5 B C~×2 O F`
+Сигнатура: `T(text+table+reading) C@tres_noticias_95×3 W×3 M×2 I×3 W×2 M B I M I×6 B C~×2 O F`
 
 ## Урок `viral/repaso_uno` — «Вспоминаем · сфера · табель»
 
@@ -185,8 +191,8 @@
 ## Урок `viral/vocab_prensa` — «¿Quién lo dice?»
 
 - **Цель:** назвать источник, фейк и предвзятость.
-- **Длина:** 42 шага, около 17 минут. **Новая лексика:** la rueda de prensa, contrastar, el bulo, la desinformación, sesgado, manipular, erróneo, la editorial.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** la rueda de prensa, contrastar, el bulo, la desinformación, sesgado, manipular, erróneo, la editorial.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -200,40 +206,42 @@
 | 8 | W | новое слово: la desinformación — дезинформация | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el bulo — фейк, ложный слух…) | — |
 | 10 | I: ввод | Hay que ___ los datos.Данные надо сверить. → contrastar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la rueda de prensa — пресс-конференция…) | — |
-| 12 | I: ввод | Сын созвал пресс-конференцию, чтобы объяснить историю с ваз… → rueda | — |
-| 13 | I: ввод | Я сверил новость с бабушкой, и теперь новостей две. ___ la … → Contrasté | — |
-| 14 | I: ввод | Фейк облетает землю, пока правда ищет очки. Un ___ da la vu… → bulo | — |
-| 15 | I: ввод | В моей семье дезинформация начинается со слов «только не се… → desinformación | — |
-| 16 | W | новое слово: sesgado — предвзятый, однобокий | — |
-| 17 | W | новое слово: manipular — искажать; манипулировать | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (sesgado — предвзятый, однобокий…) | — |
-| 19 | I~: диктант | на слух «el bulo» → el bulo | — |
-| 20 | W | новое слово: erróneo — ошибочный | — |
-| 21 | W | новое слово: la editorial — издательство | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (erróneo — ошибочный…) | — |
-| 23 | I: ввод | ¿Cómo se dice «искажать; манипулировать»? → manipular | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (sesgado — предвзятый, однобокий…) | — |
-| 25 | I: ввод | У мамы очень предвзятое мнение: она говорит, что я красивый… → sesgada | — |
-| 26 | I: ввод | Кот манипулирует мной одной бровью. El gato me ___ con una … → manipula | — |
-| 27 | I: ввод | Es un dato ___.Это ошибочные данные. → erróneo | — |
-| 28 | I: ввод | Мой вывод был ошибочным: это была не моя машина. Но я её уж… → errónea | — |
-| 29 | I: ввод | Издательство вернуло мне роман с рецептом супа. La ___ me d… → editorial | — |
-| 30 | C: выбор | Le ponen gafas a la foto de un perro y la venden como foto … → La han manipulado. | — |
-| 31 | C: выбор | Lo comparten mil personas, y no hay ni una fuente. → Seguramente es un bulo. | — |
-| 32 | C: выбор | Llamas a dos personas que estuvieron allí y comparas. → Contrastas la noticia. | — |
-| 33 | I: ввод | La encuesta era un poco (sesgado) ___: solo preguntaron a m… → sesgada | — |
-| 34 | I: ввод | Los datos eran (erróneo) ___, pero la presentación tenía mú… → erróneos | — |
-| 35 | I: ввод | La ministra convocó una ___ de prensa para decir que no dir… → rueda | — |
-| 36 | I~: диктант | на слух «Contrasté la noticia con mi abuela, y a…» → Contrasté | — |
-| 37 | I~: диктант | на слух «La editorial me devolvió la novela con …» → editorial | — |
-| 38 | B: сборка | Es un bulo. | — |
-| 39 | B: сборка | Es una pregunta sesgada. | — |
-| 40 | C~: выбор на слух | на слух «Un bulo da la vuelta al mundo mientras …» → Фейк облетает землю, пока правда ищет о… | — |
-| 41 | C~: выбор на слух | на слух «Mi conclusión fue errónea: aquel no era…» → Мой вывод был ошибочным: это была не мо… | — |
-| 42 | F: мастер фраз | Todo el mundo no tiene teléfono. | — |
+| 11 | I: ввод | ¿Cómo se dice «пресс-конференция»? (con el o la) → la rueda de prensa | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la rueda de prensa — пресс-конференция…) | — |
+| 13 | I: ввод | Сын созвал пресс-конференцию, чтобы объяснить историю с ваз… → rueda | — |
+| 14 | I: ввод | Я сверил новость с бабушкой, и теперь новостей две. ___ la … → Contrasté | — |
+| 15 | I: ввод | Фейк облетает землю, пока правда ищет очки. Un ___ da la vu… → bulo | — |
+| 16 | I: ввод | В моей семье дезинформация начинается со слов «только не се… → desinformación | — |
+| 17 | W | новое слово: sesgado — предвзятый, однобокий | — |
+| 18 | W | новое слово: manipular — искажать; манипулировать | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (sesgado — предвзятый, однобокий…) | — |
+| 20 | I~: диктант | на слух «el bulo» → el bulo | — |
+| 21 | I: ввод | ¿Cómo se dice «дезинформация»? (con el o la) → la desinformación | — |
+| 22 | W | новое слово: erróneo — ошибочный | — |
+| 23 | W | новое слово: la editorial — издательство | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (erróneo — ошибочный…) | — |
+| 25 | I: ввод | ¿Cómo se dice «искажать; манипулировать»? → manipular | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (sesgado — предвзятый, однобокий…) | — |
+| 27 | I: ввод | У мамы очень предвзятое мнение: она говорит, что я красивый… → sesgada | — |
+| 28 | I: ввод | Кот манипулирует мной одной бровью. El gato me ___ con una … → manipula | — |
+| 29 | I: ввод | Es un dato ___.Это ошибочные данные. → erróneo | — |
+| 30 | I: ввод | Мой вывод был ошибочным: это была не моя машина. Но я её уж… → errónea | — |
+| 31 | I: ввод | Издательство вернуло мне роман с рецептом супа. La ___ me d… → editorial | — |
+| 32 | C: выбор | Le ponen gafas a la foto de un perro y la venden como foto … → La han manipulado. | — |
+| 33 | C: выбор | Lo comparten mil personas, y no hay ni una fuente. → Seguramente es un bulo. | — |
+| 34 | C: выбор | Llamas a dos personas que estuvieron allí y comparas. → Contrastas la noticia. | — |
+| 35 | I: ввод | La encuesta era un poco (sesgado) ___: solo preguntaron a m… → sesgada | — |
+| 36 | I: ввод | Los datos eran (erróneo) ___, pero la presentación tenía mú… → erróneos | — |
+| 37 | I: ввод | La ministra convocó una ___ de prensa para decir que no dir… → rueda | — |
+| 38 | I~: диктант | на слух «Contrasté la noticia con mi abuela, y a…» → Contrasté | — |
+| 39 | I~: диктант | на слух «La editorial me devolvió la novela con …» → editorial | — |
+| 40 | B: сборка | Es un bulo. | — |
+| 41 | B: сборка | Es una pregunta sesgada. | — |
+| 42 | C~: выбор на слух | на слух «Un bulo da la vuelta al mundo mientras …» → Фейк облетает землю, пока правда ищет о… | — |
+| 43 | C~: выбор на слух | на слух «Mi conclusión fue errónea: aquel no era…» → Мой вывод был ошибочным: это была не мо… | — |
+| 44 | F: мастер фраз | Todo el mundo no tiene teléfono. | — |
 
-Сигнатура: `T(text+table+dialogue) C@quien_95×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@quien_95×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `viral/titulares` — «Médicos recomiendan sopa»
 
@@ -320,8 +328,8 @@
 ## Урок `viral/entrevista` — «Nueve segundos»
 
 - **Цель:** взять интервью у автора ролика.
-- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** enfocar, el extra, la bobada, el becario, nos llega a hacer creer.
-- **Интерактив:** выбор 6, ввод 9, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 30 шагов, около 15 минут. **Новая лексика:** enfocar, el extra, la bobada, el becario, nos llega a hacer creer.
+- **Интерактив:** выбор 6, ввод 11, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -341,20 +349,22 @@
 | 14 | W | новое слово: nos llega a hacer creer — он (даже) заставит нас поверить | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (el becario — стажёр; стипендиат…) | — |
 | 16 | I~: диктант | на слух «el extra» → el extra | — |
-| 17 | M: пары | Relaciona las parejas: 2 пар (el becario — стажёр; стипендиат…) | — |
-| 18 | I: ввод | Стажёр знает пароль, правду и где лежит кофе. El ___ sabe l… → becario | — |
-| 19 | C: выбор | Mi hijo nos llegó a ___ que la escuela había cerrado. — Сын… → hacer creer | — |
-| 20 | I: ввод | ___ lleva dos meses aquí.Стажёр здесь уже два месяца. → el becario | — |
-| 21 | I: ввод | «Los gritos son de una película.» → Nico reconoció que los … → eran | — |
-| 22 | I: ввод | «Le pagué una pizza.» → Contó que le ___ una pizza a su pri… → había pagado | — |
-| 23 | I: ввод | «Perdonadme.» → Les pidió que lo ___. → perdonaran | — |
-| 24 | B: сборка | Reconoció que nadie había visto la versión corta. | — |
-| 25 | C~: выбор на слух | на слух «Enfocó al cura, al perro y a la tarta, …» → Он навёл камеру на священника, на собак… | — |
-| 26 | C~: выбор на слух | на слух «El becario sabe la contraseña, la verda…» → Стажёр знает пароль, правду и где лежит… | — |
-| 27 | O: письмо по признакам | Vas a entrevistar a alguien que ha contado una mentira muy …; образец: ¿Cuándo te diste cuenta de que ya no po… | — |
-| 28 | F: мастер фраз | Una pizza. Mediana. | — |
+| 17 | I: ввод | ¿Cómo se dice «наводить (камеру); подойти (к теме)»? → enfocar | — |
+| 18 | M: пары | Relaciona las parejas: 2 пар (el becario — стажёр; стипендиат…) | — |
+| 19 | I: ввод | Стажёр знает пароль, правду и где лежит кофе. El ___ sabe l… → becario | — |
+| 20 | C: выбор | Mi hijo nos llegó a ___ que la escuela había cerrado. — Сын… → hacer creer | — |
+| 21 | I: ввод | ___ lleva dos meses aquí.Стажёр здесь уже два месяца. → el becario | — |
+| 22 | I: ввод | ¿Cómo se dice «ерунда, глупость»? (con el o la) → la bobada | — |
+| 23 | I: ввод | «Los gritos son de una película.» → Nico reconoció que los … → eran | — |
+| 24 | I: ввод | «Le pagué una pizza.» → Contó que le ___ una pizza a su pri… → había pagado | — |
+| 25 | I: ввод | «Perdonadme.» → Les pidió que lo ___. → perdonaran | — |
+| 26 | B: сборка | Reconoció que nadie había visto la versión corta. | — |
+| 27 | C~: выбор на слух | на слух «Enfocó al cura, al perro y a la tarta, …» → Он навёл камеру на священника, на собак… | — |
+| 28 | C~: выбор на слух | на слух «El becario sabe la contraseña, la verda…» → Стажёр знает пароль, правду и где лежит… | — |
+| 29 | O: письмо по признакам | Vas a entrevistar a alguien que ha contado una mentira muy …; образец: ¿Cuándo te diste cuenta de que ya no po… | — |
+| 30 | F: мастер фраз | Una pizza. Mediana. | — |
 
-Сигнатура: `T(text+table+dialogue) C@nico_95×3 W×3 M×2 I×3 W×2 M I~ M I C I×4 B C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@nico_95×3 W×3 M×2 I×3 W×2 M I~ I M I C I×5 B C~×2 O F`
 
 ## Урок `viral/repaso_dos` — «Вспоминаем · гнёт · норма»
 
@@ -382,8 +392,8 @@
 ## Урок `viral/vocab_efecto` — «Novecientos mensajes»
 
 - **Цель:** рассказать, что вызвала новость.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** provocar, generar, invadir, extender, alterar, la indignación, escandalizarse, el acoso.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** provocar, generar, invadir, extender, alterar, la indignación, escandalizarse, el acoso.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -397,46 +407,48 @@
 | 8 | W | новое слово: extender — распространять; расширять | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (invadir — заполонить, вторгнуться…) | — |
 | 10 | I: ввод | ¿Cómo se dice «порождать, создавать»? → generar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (provocar — вызывать, провоцировать…) | — |
-| 12 | I: ввод | Моя паэлья вызвала два развода и звонок из Валенсии. Mi pae… → provocó | — |
-| 13 | I: ввод | Каждый ролик порождает десять роликов о том, как его смотря… → genera | — |
-| 14 | I: ввод | Фотографии тёщи заполонили коридор. Las fotos de mi suegra … → han invadido | — |
-| 15 | I: ввод | Новость разошлась раньше, чем я успел её рассказать. La not… → se extendió | — |
-| 16 | W | новое слово: alterar — изменять, искажать; выбивать из колеи | — |
-| 17 | W | новое слово: la indignación — возмущение | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (alterar — изменять, искажать; выби……) | — |
-| 19 | I~: диктант | на слух «invadir» → invadir | — |
-| 20 | W | новое слово: escandalizarse — приходить в ужас, возмущаться | — |
-| 21 | W | новое слово: el acoso — травля, преследование | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (escandalizarse — приходить в ужас, возмущ……) | — |
-| 23 | I: ввод | ¿Cómo se dice «возмущение»? (con el o la) → la indignación | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (alterar — изменять, искажать; выби……) | — |
-| 25 | I: ввод | Перевод часов выбивает из колеи собаку, коров и мою тётю. E… → altera | — |
-| 26 | I: ввод | Кот с большим возмущением отверг дешёвую рыбу. El gato rech… → indignación | — |
-| 27 | I: ввод | ¿Cómo se dice «приходить в ужас, возмущаться»? → escandalizarse | — |
-| 28 | I: ввод | Бабушка приходит в ужас от моих рваных джинсов и зашивает и… → se escandaliza | — |
-| 29 | I: ввод | Девять звонков в день — это не предложение, это преследован… → acoso | — |
-| 30 | C: выбор | Novecientos desconocidos insultan a la misma persona durant… → Es acoso. | — |
-| 31 | C: выбор | Le han quitado las arrugas, las gafas y un brazo. → Han alterado la foto. | — |
-| 32 | C: выбор | En agosto no cabe nadie más en la playa de mi pueblo. → La han invadido. | — |
-| 33 | I: ввод | Mi comentario sobre la tortilla (provocar) ___ una guerra q… → provocó | — |
-| 34 | I: ввод | La foto causó una gran (indignar → sustantivo) ___, sobre t… → indignación | — |
-| 35 | I: ввод | La noticia se (extender) ___ ayer por el pueblo más rápido … → extendió | — |
-| 36 | I~: диктант | на слух «Mi paella provocó dos divorcios y una l…» → provocó | — |
-| 37 | I~: диктант | на слух «Mi abuela se escandaliza con mis vaquer…» → se escandaliza | — |
-| 38 | B: сборка | El turismo genera empleo. | — |
-| 39 | B: сборка | No extiendas el rumor. | — |
-| 40 | C~: выбор на слух | на слух «La noticia se extendió antes de que yo …» → Новость разошлась раньше, чем я успел е… | — |
-| 41 | C~: выбор на слух | на слух «El gato rechazó el pescado barato con g…» → Кот с большим возмущением отверг дешёву… | — |
-| 42 | F: мастер фраз | Mintió treinta y ocho segundos. | — |
+| 11 | I: ввод | ¿Cómo se dice «вызывать, провоцировать»? → provocar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (provocar — вызывать, провоцировать…) | — |
+| 13 | I: ввод | Моя паэлья вызвала два развода и звонок из Валенсии. Mi pae… → provocó | — |
+| 14 | I: ввод | Каждый ролик порождает десять роликов о том, как его смотря… → genera | — |
+| 15 | I: ввод | Фотографии тёщи заполонили коридор. Las fotos de mi suegra … → han invadido | — |
+| 16 | I: ввод | Новость разошлась раньше, чем я успел её рассказать. La not… → se extendió | — |
+| 17 | W | новое слово: alterar — изменять, искажать; выбивать из колеи | — |
+| 18 | W | новое слово: la indignación — возмущение | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (alterar — изменять, искажать; выби……) | — |
+| 20 | I~: диктант | на слух «invadir» → invadir | — |
+| 21 | I: ввод | ¿Cómo se dice «распространять; расширять»? → extender | — |
+| 22 | W | новое слово: escandalizarse — приходить в ужас, возмущаться | — |
+| 23 | W | новое слово: el acoso — травля, преследование | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (escandalizarse — приходить в ужас, возмущ……) | — |
+| 25 | I: ввод | ¿Cómo se dice «возмущение»? (con el o la) → la indignación | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (alterar — изменять, искажать; выби……) | — |
+| 27 | I: ввод | Перевод часов выбивает из колеи собаку, коров и мою тётю. E… → altera | — |
+| 28 | I: ввод | Кот с большим возмущением отверг дешёвую рыбу. El gato rech… → indignación | — |
+| 29 | I: ввод | ¿Cómo se dice «приходить в ужас, возмущаться»? → escandalizarse | — |
+| 30 | I: ввод | Бабушка приходит в ужас от моих рваных джинсов и зашивает и… → se escandaliza | — |
+| 31 | I: ввод | Девять звонков в день — это не предложение, это преследован… → acoso | — |
+| 32 | C: выбор | Novecientos desconocidos insultan a la misma persona durant… → Es acoso. | — |
+| 33 | C: выбор | Le han quitado las arrugas, las gafas y un brazo. → Han alterado la foto. | — |
+| 34 | C: выбор | En agosto no cabe nadie más en la playa de mi pueblo. → La han invadido. | — |
+| 35 | I: ввод | Mi comentario sobre la tortilla (provocar) ___ una guerra q… → provocó | — |
+| 36 | I: ввод | La foto causó una gran (indignar → sustantivo) ___, sobre t… → indignación | — |
+| 37 | I: ввод | La noticia se (extender) ___ ayer por el pueblo más rápido … → extendió | — |
+| 38 | I~: диктант | на слух «Mi paella provocó dos divorcios y una l…» → provocó | — |
+| 39 | I~: диктант | на слух «Mi abuela se escandaliza con mis vaquer…» → se escandaliza | — |
+| 40 | B: сборка | El turismo genera empleo. | — |
+| 41 | B: сборка | No extiendas el rumor. | — |
+| 42 | C~: выбор на слух | на слух «La noticia se extendió antes de que yo …» → Новость разошлась раньше, чем я успел е… | — |
+| 43 | C~: выбор на слух | на слух «El gato rechazó el pescado barato con g…» → Кот с большим возмущением отверг дешёву… | — |
+| 44 | F: мастер фраз | Mintió treinta y ocho segundos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@mensajes_95×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@mensajes_95×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `viral/desmentir` — «Primero, la verdad»
 
 - **Цель:** опровергнуть слух, не повторяя его.
-- **Длина:** 27 шагов, около 17 минут. **Новая лексика:** la privacidad, los datos personales, la libertad de expresión.
-- **Интерактив:** выбор 5, ввод 7, сборка 2, пары 2, письмо 4; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 29 шагов, около 18 минут. **Новая лексика:** la privacidad, los datos personales, la libertad de expresión.
+- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 2, письмо 4; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -450,25 +462,27 @@
 | 8 | I: ввод | В этом доме частная жизнь длится столько, сколько мама подн… → privacidad | — |
 | 9 | I: ввод | Я дал свои персональные данные гороскопу, и теперь мне пише… → datos personales | — |
 | 10 | I~: диктант | на слух «los datos personales» → los datos personales | — |
-| 11 | I: ввод | Мой попугай злоупотребляет свободой слова, особенно в шесть… → libertad | — |
-| 12 | C: выбор | «He oído que en vuestra piscina hay un cocodrilo». → La piscina está abierta y no hay ningún… | — |
-| 13 | C: выбор | «¿Quién es la señora del vídeo? ¿Dónde vive?» → Es una vecina, y su nombre es cosa suya. | — |
-| 14 | C: выбор | «El del vídeo merece que lo echen de su trabajo». → Mintió y ha pedido perdón. No lo insult… | — |
-| 15 | I: ввод | Os pedimos que no (compartir) ___ el número de la vecina. Y… → compartáis | — |
-| 16 | I: ввод | Se dijo que la sopa (estar) ___ envenenada. No es cierto: e… → estaba | — |
-| 17 | I: ввод | No es verdad que el hotel (haber) ___ pagado el vídeo. → haya | — |
-| 18 | B: сборка | No hay ningún fantasma hay una luz. | — |
-| 19 | B: сборка | Os pedimos que no insultéis a nadie. | — |
-| 20 | C~: выбор на слух | на слух «No es cierto que nuestro perro muerda: …» → Неправда, что наша собака кусается: про… | — |
-| 21 | C~: выбор на слух | на слух «La foto es real, pero el jabalí del asc…» → Фотография настоящая, а вот кабан в лиф… | — |
-| 22 | H: ход разговора (письмо) | Nuria: Trescientas cuarenta peticiones. Con eso pago la … → ответить от себя; образец: Ganamos una caldera. Y perdemos la conf… | — |
-| 23 | H: ход разговора (письмо) | Nuria: Pilar dice que a ella le da igual. No le da igual. → ответить от себя; образец: Decimos que hay una luz y una persona q… | — |
-| 24 | H: ход разговора (письмо) | Nuria: Dame la primera frase. La primera es la que se co… → ответить от себя; образец: En el hotel Universo no hay ningún fant… | — |
-| 25 | HL: лента разговора | весь разговор «Nuria, con la calculadora»; Nuria: Apúntala. Y apunta lo de la caldera, para que me … | — |
-| 26 | O: письмо по признакам | Contesta a estos tres comentarios, dos frases para cada uno…; образец: Todo no es falso: la luz es verdad, y l… | — |
-| 27 | F: мастер фраз | Para que me duela. | — |
+| 11 | I: ввод | ¿Cómo se dice «частная жизнь, приватность»? (con el o la) → la privacidad | — |
+| 12 | I: ввод | ¿Cómo se dice «свобода слова»? (con el o la) → la libertad de expresión | — |
+| 13 | I: ввод | Мой попугай злоупотребляет свободой слова, особенно в шесть… → libertad | — |
+| 14 | C: выбор | «He oído que en vuestra piscina hay un cocodrilo». → La piscina está abierta y no hay ningún… | — |
+| 15 | C: выбор | «¿Quién es la señora del vídeo? ¿Dónde vive?» → Es una vecina, y su nombre es cosa suya. | — |
+| 16 | C: выбор | «El del vídeo merece que lo echen de su trabajo». → Mintió y ha pedido perdón. No lo insult… | — |
+| 17 | I: ввод | Os pedimos que no (compartir) ___ el número de la vecina. Y… → compartáis | — |
+| 18 | I: ввод | Se dijo que la sopa (estar) ___ envenenada. No es cierto: e… → estaba | — |
+| 19 | I: ввод | No es verdad que el hotel (haber) ___ pagado el vídeo. → haya | — |
+| 20 | B: сборка | No hay ningún fantasma hay una luz. | — |
+| 21 | B: сборка | Os pedimos que no insultéis a nadie. | — |
+| 22 | C~: выбор на слух | на слух «No es cierto que nuestro perro muerda: …» → Неправда, что наша собака кусается: про… | — |
+| 23 | C~: выбор на слух | на слух «La foto es real, pero el jabalí del asc…» → Фотография настоящая, а вот кабан в лиф… | — |
+| 24 | H: ход разговора (письмо) | Nuria: Trescientas cuarenta peticiones. Con eso pago la … → ответить от себя; образец: Ganamos una caldera. Y perdemos la conf… | — |
+| 25 | H: ход разговора (письмо) | Nuria: Pilar dice que a ella le da igual. No le da igual. → ответить от себя; образец: Decimos que hay una luz y una persona q… | — |
+| 26 | H: ход разговора (письмо) | Nuria: Dame la primera frase. La primera es la que se co… → ответить от себя; образец: En el hotel Universo no hay ningún fant… | — |
+| 27 | HL: лента разговора | весь разговор «Nuria, con la calculadora»; Nuria: Apúntala. Y apunta lo de la caldera, para que me … | — |
+| 28 | O: письмо по признакам | Contesta a estos tres comentarios, dos frases para cada uno…; образец: Todo no es falso: la luz es verdad, y l… | — |
+| 29 | F: мастер фраз | Para que me duela. | — |
 
-Сигнатура: `T(text+table) T(table+more+note+more) W×3 M×2 I×2 I~ I C×3 I×3 B×2 C~×2 HO×3 HL O F`
+Сигнатура: `T(text+table) T(table+more+note+more) W×3 M×2 I×2 I~ I×3 C×3 I×3 B×2 C~×2 HO×3 HL O F`
 
 ## Урок `viral/vocab_opinar` — «Literalmente»
 
@@ -549,8 +563,8 @@
 ## Урок `viral/vocab_avance` — «Falta una por abrir»
 
 - **Цель:** сказать о заслугах, наградах и выводах.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la inteligencia artificial, el avance, el reconocimiento, destacado, otorgar, concluir, respectivamente.
-- **Интерактив:** выбор 7, ввод 15, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** la inteligencia artificial, el avance, el reconocimiento, destacado, otorgar, concluir, respectivamente.
+- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -564,36 +578,38 @@
 | 8 | W | новое слово: destacado — выдающийся, известный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el reconocimiento — признание…) | — |
 | 10 | I~: диктант | на слух «el avance» → el avance | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la inteligencia artifici… — искусственный интеллект…) | — |
-| 12 | I: ввод | Искусственный интеллект пишет стихи, а посуду по-прежнему м… → inteligencia artificial | — |
-| 13 | I: ввод | Дедушка выключил телефон и не швырнул его: это прогресс. Mi… → avance | — |
-| 14 | I: ввод | Он вынес мусор и потребовал общественного признания. Bajó l… → reconocimiento | — |
-| 15 | I: ввод | Он известный специалист по неотвеченным сообщениям. Es un _… → destacado | — |
-| 16 | W | новое слово: otorgar — присуждать, предоставлять | — |
-| 17 | W | новое слово: concluir — приходить к выводу; завершать | — |
-| 18 | W | новое слово: respectivamente — соответственно | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (otorgar — присуждать, предоставлять…) | — |
-| 20 | I: ввод | ¿Cómo se dice «признание»? (con el o la) → el reconocimiento | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (otorgar — присуждать, предоставлять…) | — |
-| 22 | I: ввод | Жюри присудило премию единственной участнице, а она возмути… → otorgó | — |
-| 23 | I: ввод | После двух часов совещания мы пришли к выводу, что нужно ещ… → concluimos | — |
-| 24 | I: ввод | ¿Cómo se dice «присуждать, предоставлять»? → otorgar | — |
-| 25 | I: ввод | Собака и сын съели книгу и носок соответственно. Mi perro y… → respectivamente | — |
-| 26 | C: выбор | Han comido sopa y tarta, respectivamente, Ana y Li. ¿Quién … → Li. | — |
-| 27 | C: выбор | Después de probar catorce sopas, el experto habla por fin. → Concluye algo. | — |
-| 28 | C: выбор | Ayer mi suegra me llamó por mi nombre, y no «este». → Es un avance. | — |
-| 29 | I: ввод | Le (otorgar, ellos) ___ ayer el premio a la mejor siesta, y… → otorgaron | — |
-| 30 | I: ввод | Tras catorce sopas, el jurado (concluir) ___ que tenía sed. → concluyó | — |
-| 31 | I: ввод | Nadie me aplaude cuando frego. Solo pido un poco de (recono… → reconocimiento | — |
-| 32 | I~: диктант | на слух «Mi abuelo ha apagado el móvil sin tirar…» → avance | — |
-| 33 | I~: диктант | на слух «Es un destacado experto en no contestar.» → destacado | — |
-| 34 | B: сборка | La voz es de inteligencia artificial. | — |
-| 35 | B: сборка | Le otorgaron un premio. | — |
-| 36 | C~: выбор на слух | на слух «Mi abuelo ha apagado el móvil sin tirar…» → Дедушка выключил телефон и не швырнул е… | — |
-| 37 | C~: выбор на слух | на слух «El jurado otorgó el premio a la única q…» → Жюри присудило премию единственной учас… | — |
-| 38 | F: мастер фраз | Cuando nieve. | — |
+| 11 | I: ввод | ¿Cómo se dice «искусственный интеллект»? (con el o la) → la inteligencia artificial | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la inteligencia artifici… — искусственный интеллект…) | — |
+| 13 | I: ввод | Искусственный интеллект пишет стихи, а посуду по-прежнему м… → inteligencia artificial | — |
+| 14 | I: ввод | Дедушка выключил телефон и не швырнул его: это прогресс. Mi… → avance | — |
+| 15 | I: ввод | Он вынес мусор и потребовал общественного признания. Bajó l… → reconocimiento | — |
+| 16 | I: ввод | Он известный специалист по неотвеченным сообщениям. Es un _… → destacado | — |
+| 17 | W | новое слово: otorgar — присуждать, предоставлять | — |
+| 18 | W | новое слово: concluir — приходить к выводу; завершать | — |
+| 19 | W | новое слово: respectivamente — соответственно | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (otorgar — присуждать, предоставлять…) | — |
+| 21 | I: ввод | ¿Cómo se dice «признание»? (con el o la) → el reconocimiento | — |
+| 22 | M: пары | Relaciona las parejas: 3 пар (otorgar — присуждать, предоставлять…) | — |
+| 23 | I: ввод | Жюри присудило премию единственной участнице, а она возмути… → otorgó | — |
+| 24 | I: ввод | После двух часов совещания мы пришли к выводу, что нужно ещ… → concluimos | — |
+| 25 | I: ввод | ¿Cómo se dice «присуждать, предоставлять»? → otorgar | — |
+| 26 | I: ввод | ¿Cómo se dice «приходить к выводу; завершать»? → concluir | — |
+| 27 | I: ввод | Собака и сын съели книгу и носок соответственно. Mi perro y… → respectivamente | — |
+| 28 | C: выбор | Han comido sopa y tarta, respectivamente, Ana y Li. ¿Quién … → Li. | — |
+| 29 | C: выбор | Después de probar catorce sopas, el experto habla por fin. → Concluye algo. | — |
+| 30 | C: выбор | Ayer mi suegra me llamó por mi nombre, y no «este». → Es un avance. | — |
+| 31 | I: ввод | Le (otorgar, ellos) ___ ayer el premio a la mejor siesta, y… → otorgaron | — |
+| 32 | I: ввод | Tras catorce sopas, el jurado (concluir) ___ que tenía sed. → concluyó | — |
+| 33 | I: ввод | Nadie me aplaude cuando frego. Solo pido un poco de (recono… → reconocimiento | — |
+| 34 | I~: диктант | на слух «Mi abuelo ha apagado el móvil sin tirar…» → avance | — |
+| 35 | I~: диктант | на слух «Es un destacado experto en no contestar.» → destacado | — |
+| 36 | B: сборка | La voz es de inteligencia artificial. | — |
+| 37 | B: сборка | Le otorgaron un premio. | — |
+| 38 | C~: выбор на слух | на слух «Mi abuelo ha apagado el móvil sin tirar…» → Дедушка выключил телефон и не швырнул е… | — |
+| 39 | C~: выбор на слух | на слух «El jurado otorgó el premio a la única q…» → Жюри присудило премию единственной учас… | — |
+| 40 | F: мастер фраз | Cuando nieve. | — |
 
-Сигнатура: `T(text+table+dialogue) C@editorial_95×2 W×2 M W×2 M I~ M I×4 W×3 M I M I×4 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@editorial_95×2 W×2 M W×2 M I~ I M I×4 W×3 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `viral/practica` — «Cinco palabras»
 

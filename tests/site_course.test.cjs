@@ -1549,6 +1549,36 @@ test('Every vocabulary card has spaced practice; new runs are limited to three c
   assert.equal(seen.size,new Set(site.lessons.flatMap(l=>l.words.map(w=>w.es))).size);
 });
 
+test('up to two more words per lesson are written from the translation, never the same word twice', () => {
+  const run = context(site);
+  let total = 0;
+  for (const [i, L] of site.lessons.entries()) {
+    run('P=fresh();startLesson(' + i + ')');
+    const steps = J(run, 'S.steps.map(st => ({type: st.type, more: !!st.more, practice: !!st.practice, a: st.a, es: st.es, q: st.q, img: st.img, chat: !!st.chat, word: st.word?.es}))');
+    const more = steps.filter(st => st.more);
+    total += more.length;
+    assert.ok(more.length <= 2, L.id);
+    for (const st of more) {
+      assert.equal(st.type, 'write', L.id);
+      const same = steps.filter(x => x.type === 'write' && x.a?.[0] === st.a[0]);
+      assert.equal(same.length, 1, `${L.id}: «${st.a[0]}» спросили дважды`);
+      const k = steps.indexOf(st);
+      assert.ok(steps.findIndex(x => x.word === st.a[0]) < k, L.id);
+      assert.ok(!(steps[k - 1]?.chat && steps[k + 1]?.chat), `${L.id}: задание разорвало разговор`);
+    }
+  }
+  assert.ok(total > 1000, String(total));
+});
+
+test('a lesson left unfinished before the extra words appeared goes on from the same step', () => {
+  const run = context(site);
+  const i = site.lessons.findIndex((L, k) => { run(`P=fresh();startLesson(${k})`); return run('S.steps.some(st => st.more)'); });
+  const was = run('S.steps.filter(st => !st.more).length');
+  run(`globalThis.__d = {id: LESSONS[${i}].id, v: LESSONS[${i}].version || 1, n: ${was}, at: 3}; localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify(__d)); startLesson(${i})`);
+  assert.equal(run('S.at'), 3);
+  assert.equal(run('S.steps.length'), was);
+});
+
 test('progress page shows the route by level, grammar and a hint for a new student', () => {
   const run = context({...site, videos: []});
   assert.match(run('statsView()'), /Пройдите первый урок/);

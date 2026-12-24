@@ -9,8 +9,8 @@
 ## Урок `al_volante/clase` — «¡Frena, frena!»
 
 - **Цель:** понять урок вождения.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** la autoescuela, el freno, frenar, distraerse.
-- **Интерактив:** выбор 7, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 23 шага, около 10 минут. **Новая лексика:** la autoescuela, el freno, frenar, distraerse.
+- **Интерактив:** выбор 7, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,20 @@
 | 9 | W | новое слово: distraerse — отвлекаться | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (frenar — тормозить…) | — |
 | 11 | I~: диктант | на слух «la autoescuela» → la autoescuela | — |
-| 12 | M: пары | Соедините пары: 4 пар (la autoescuela — автошкола…) | — |
-| 13 | T: text | Пако приказывает двумя способами: mira la calle — «смотри», но no me mires — «не смотри».… | — |
-| 14 | C: выбор | ¡Frena un poco! → Приказ. | — |
-| 15 | I: ввод | отвлекаться → distraerse | — |
-| 16 | C: выбор | ¡No frenes de golpe! → Запрет. | — |
-| 17 | I: ввод | Автошкола напротив банка. La ___ está enfrente del banco. → autoescuela | — |
-| 18 | I: ввод | Нажимай на тормоз плавно. Pisa el ___ despacio. → freno | — |
-| 19 | I: ввод | Надо тормозить до поворота. Tienes que ___ antes de la curv… → frenar | — |
-| 20 | C~: выбор на слух | на слух «El autobús frenó de golpe.» → Автобус резко затормозил. | — |
-| 21 | C~: выбор на слух | на слух «Se distrajo un segundo y perdió el auto…» → Он отвлёкся на секунду и упустил автобу… | — |
-| 22 | B: сборка | Voy a la autoescuela por la tarde. | — |
+| 12 | I: ввод | тормоз → el freno | — |
+| 13 | M: пары | Соедините пары: 4 пар (la autoescuela — автошкола…) | — |
+| 14 | T: text | Пако приказывает двумя способами: mira la calle — «смотри», но no me mires — «не смотри».… | — |
+| 15 | C: выбор | ¡Frena un poco! → Приказ. | — |
+| 16 | I: ввод | отвлекаться → distraerse | — |
+| 17 | C: выбор | ¡No frenes de golpe! → Запрет. | — |
+| 18 | I: ввод | Автошкола напротив банка. La ___ está enfrente del banco. → autoescuela | — |
+| 19 | I: ввод | Нажимай на тормоз плавно. Pisa el ___ despacio. → freno | — |
+| 20 | I: ввод | Надо тормозить до поворота. Tienes que ___ antes de la curv… → frenar | — |
+| 21 | C~: выбор на слух | на слух «El autobús frenó de golpe.» → Автобус резко затормозил. | — |
+| 22 | C~: выбор на слух | на слух «Se distrajo un segundo y perdió el auto…» → Он отвлёкся на секунду и упустил автобу… | — |
+| 23 | B: сборка | Voy a la autoescuela por la tarde. | — |
 
-Сигнатура: `T(text+dialogue) C@volante×3 W×2 M W×2 M I~ M T(text) C I C I×3 C~×2 B`
+Сигнатура: `T(text+dialogue) C@volante×3 W×2 M W×2 M I~ I M T(text) C I C I×3 C~×2 B`
 
 ## Урок `al_volante/no_corras` — «No corras, no frenes»
 
@@ -71,8 +72,8 @@
 ## Урок `al_volante/vocab_coche` — «Más cerca, más lejos»
 
 - **Цель:** понять команды водителю и рассказать о манёвре.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** manejar, el maletero, acercarse a, apartarse, soltar, empujar, detenerse, chocar.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** manejar, el maletero, acercarse a, apartarse, soltar, empujar, detenerse, chocar.
+- **Интерактив:** выбор 11, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -84,35 +85,37 @@
 | 6 | W | новое слово: apartarse — отойти, посторониться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (acercarse a — приближаться, подходить к…) | — |
 | 8 | I: ввод | No sabe ___ esta máquina.Он не умеет обращаться с этой маши… → manejar | — |
-| 9 | M: пары | Соедините пары: 4 пар (manejar — управлять, обращаться с…) | — |
-| 10 | W | новое слово: soltar — отпустить | — |
-| 11 | W | новое слово: empujar — толкать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (soltar — отпустить…) | — |
-| 13 | I~: диктант | на слух «apartarse» → apartarse | — |
-| 14 | W | новое слово: detenerse — остановиться | — |
-| 15 | W | новое слово: chocar — столкнуться, врезаться | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (detenerse — остановиться…) | — |
-| 17 | I: ввод | отпустить → soltar | — |
-| 18 | C: выбор | ___ al gato, no le gusta. — Отпусти кота, ему не нравится. → Suelta | — |
-| 19 | C: выбор | ¡No me ___! — Не толкай меня! → empujes | — |
-| 20 | C: выбор | No ___ aquí. — Не останавливайся здесь. → te detengas | — |
-| 21 | I: ввод | столкнуться, врезаться → chocar | — |
-| 22 | C: выбор | Dos coches han ___ en la plaza. — На площади столкнулись дв… → chocado | — |
-| 23 | T: dialogue | Парковка с болельщиками | — |
-| 24 | C: выбор | ¿Por qué tiene miedo Diego? → Hay muy poco sitio. | `aparcar` |
-| 25 | C: выбор | ¿Qué hacen los vecinos? → Dan consejos contrarios. | `aparcar` |
-| 26 | C: выбор | ¿Dónde ha aparcado al final? → Donde andan los peatones. | `aparcar` |
-| 27 | I: ввод | В этот багажник влезает велосипед. En este ___ cabe una bic… → maletero | — |
-| 28 | I: ввод | Отпусти кота, ему не нравится. ___ al gato, no le gusta. → Suelta | — |
-| 29 | I: ввод | Не толкай меня! ¡No me ___! → empujes | — |
-| 30 | I: ввод | На площади столкнулись две машины. Dos coches han ___ en la… → chocado | — |
-| 31 | C: выбор | Viene un coche y tu amigo está en medio de la calle: → ¡Apártate! | — |
-| 32 | C: выбор | Tu hijo quiere tocar un perro que no conoces: → ¡No te acerques! | — |
-| 33 | C~: выбор на слух | на слух «El tren se detuvo en medio del campo.» → Поезд остановился посреди поля. | — |
-| 34 | C~: выбор на слух | на слух «Se apartó para dejarme pasar.» → Он посторонился, чтобы меня пропустить. | — |
-| 35 | B: сборка | Empujamos el coche hasta la gasolinera. | — |
+| 9 | I: ввод | багажник → el maletero | — |
+| 10 | M: пары | Соедините пары: 4 пар (manejar — управлять, обращаться с…) | — |
+| 11 | W | новое слово: soltar — отпустить | — |
+| 12 | W | новое слово: empujar — толкать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (soltar — отпустить…) | — |
+| 14 | I~: диктант | на слух «apartarse» → apartarse | — |
+| 15 | W | новое слово: detenerse — остановиться | — |
+| 16 | W | новое слово: chocar — столкнуться, врезаться | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (detenerse — остановиться…) | — |
+| 18 | I: ввод | отпустить → soltar | — |
+| 19 | I: ввод | толкать → empujar | — |
+| 20 | C: выбор | ___ al gato, no le gusta. — Отпусти кота, ему не нравится. → Suelta | — |
+| 21 | C: выбор | ¡No me ___! — Не толкай меня! → empujes | — |
+| 22 | C: выбор | No ___ aquí. — Не останавливайся здесь. → te detengas | — |
+| 23 | I: ввод | столкнуться, врезаться → chocar | — |
+| 24 | C: выбор | Dos coches han ___ en la plaza. — На площади столкнулись дв… → chocado | — |
+| 25 | T: dialogue | Парковка с болельщиками | — |
+| 26 | C: выбор | ¿Por qué tiene miedo Diego? → Hay muy poco sitio. | `aparcar` |
+| 27 | C: выбор | ¿Qué hacen los vecinos? → Dan consejos contrarios. | `aparcar` |
+| 28 | C: выбор | ¿Dónde ha aparcado al final? → Donde andan los peatones. | `aparcar` |
+| 29 | I: ввод | В этот багажник влезает велосипед. En este ___ cabe una bic… → maletero | — |
+| 30 | I: ввод | Отпусти кота, ему не нравится. ___ al gato, no le gusta. → Suelta | — |
+| 31 | I: ввод | Не толкай меня! ¡No me ___! → empujes | — |
+| 32 | I: ввод | На площади столкнулись две машины. Dos coches han ___ en la… → chocado | — |
+| 33 | C: выбор | Viene un coche y tu amigo está en medio de la calle: → ¡Apártate! | — |
+| 34 | C: выбор | Tu hijo quiere tocar un perro que no conoces: → ¡No te acerques! | — |
+| 35 | C~: выбор на слух | на слух «El tren se detuvo en medio del campo.» → Поезд остановился посреди поля. | — |
+| 36 | C~: выбор на слух | на слух «Se apartó para dejarme pasar.» → Он посторонился, чтобы меня пропустить. | — |
+| 37 | B: сборка | Empujamos el coche hasta la gasolinera. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@aparcar×3 I×4 C×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 C×3 I C T(dialogue) C@aparcar×3 I×4 C×2 C~×2 B`
 
 ## Урок `al_volante/escucha_clase` — «На слух · Команды водителю»
 
@@ -169,8 +172,8 @@
 ## Урок `al_volante/vocab_calle` — «Calle arriba»
 
 - **Цель:** описать улицу и показать на ней нужное место.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** la acera, el callejón, el letrero, la fachada, la zona residencial, el barrendero / la barrendera, el ciudadano / la ciudadana, señalar.
-- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la acera, el callejón, el letrero, la fachada, la zona residencial, el barrendero / la barrendera, el ciudadano / la ciudadana, señalar.
+- **Интерактив:** выбор 11, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -182,35 +185,37 @@
 | 6 | W | новое слово: la fachada — фасад | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el letrero — вывеска, табличка…) | — |
 | 8 | I: ввод | переулок → el callejón | — |
-| 9 | C: выбор | Hay motos aparcadas en la ___. — На тротуаре стоят мотоцикл… → acera | — |
-| 10 | C: выбор | Es un ___ sin salida. — Это тупик. → callejón | — |
-| 11 | C: выбор | No veo el ___ de la calle. — Не вижу таблички с названием у… → letrero | — |
-| 12 | C: выбор | Están pintando la ___. — Фасад красят. → fachada | — |
-| 13 | W | новое слово: la zona residencial — спальный район | — |
-| 14 | W | новое слово: el barrendero / la barrendera — дворник | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (la zona residencial — спальный район…) | — |
-| 16 | I~: диктант | на слух «el letrero» → el letrero | — |
-| 17 | W | новое слово: el ciudadano / la ciudadana — гражданин, горожанин | — |
-| 18 | W | новое слово: señalar — показывать, указывать | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (el ciudadano / la ciudad… — гражданин, горожанин…) | — |
-| 20 | C: выбор |  → el barrendero / la barrendera | — |
-| 21 | M: пары | Соедините пары: 4 пар (la zona residencial — спальный район…) | — |
-| 22 | C: выбор |  → el ciudadano / la ciudadana | — |
-| 23 | T: reading + table | El navegador sabe más | — |
-| 24 | C: выбор | ¿Por qué no pudo girar Diego? → No había calle. | `callejon` |
-| 25 | C: выбор | ¿Qué le aconseja la barrendera? → Dar la vuelta. | `callejon` |
-| 26 | C: выбор | ¿Qué hace Paco? → Duerme. | `callejon` |
-| 27 | I: ввод | На тротуаре стоят мотоциклы. Hay motos aparcadas en la ___. → acera | — |
-| 28 | I: ввод | Это тупик. Es un ___ sin salida. → callejón | — |
-| 29 | I: ввод | Не вижу таблички с названием улицы. No veo el ___ de la cal… → letrero | — |
-| 30 | I: ввод | Стрелка указывает на выход. La flecha ___ la salida. → señala | — |
-| 31 | I: ввод | Los peatones andan por la ___. → acera | — |
-| 32 | I: ввод | No hay salida: es un ___ sin salida. → callejón | — |
-| 33 | C~: выбор на слух | на слух «Están pintando la fachada.» → Фасад красят. | — |
-| 34 | C~: выбор на слух | на слух «Los ciudadanos piden más parques.» → Горожане просят больше парков. | — |
-| 35 | B: сборка | Viven en una zona residencial. | — |
+| 9 | I: ввод | тротуар → la acera | — |
+| 10 | C: выбор | Hay motos aparcadas en la ___. — На тротуаре стоят мотоцикл… → acera | — |
+| 11 | C: выбор | Es un ___ sin salida. — Это тупик. → callejón | — |
+| 12 | C: выбор | No veo el ___ de la calle. — Не вижу таблички с названием у… → letrero | — |
+| 13 | C: выбор | Están pintando la ___. — Фасад красят. → fachada | — |
+| 14 | W | новое слово: la zona residencial — спальный район | — |
+| 15 | W | новое слово: el barrendero / la barrendera — дворник | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (la zona residencial — спальный район…) | — |
+| 17 | I~: диктант | на слух «el letrero» → el letrero | — |
+| 18 | I: ввод | фасад → la fachada | — |
+| 19 | W | новое слово: el ciudadano / la ciudadana — гражданин, горожанин | — |
+| 20 | W | новое слово: señalar — показывать, указывать | — |
+| 21 | M: пары | Найдите пары по памяти: 3 пар (el ciudadano / la ciudad… — гражданин, горожанин…) | — |
+| 22 | C: выбор |  → el barrendero / la barrendera | — |
+| 23 | M: пары | Соедините пары: 4 пар (la zona residencial — спальный район…) | — |
+| 24 | C: выбор |  → el ciudadano / la ciudadana | — |
+| 25 | T: reading + table | El navegador sabe más | — |
+| 26 | C: выбор | ¿Por qué no pudo girar Diego? → No había calle. | `callejon` |
+| 27 | C: выбор | ¿Qué le aconseja la barrendera? → Dar la vuelta. | `callejon` |
+| 28 | C: выбор | ¿Qué hace Paco? → Duerme. | `callejon` |
+| 29 | I: ввод | На тротуаре стоят мотоциклы. Hay motos aparcadas en la ___. → acera | — |
+| 30 | I: ввод | Это тупик. Es un ___ sin salida. → callejón | — |
+| 31 | I: ввод | Не вижу таблички с названием улицы. No veo el ___ de la cal… → letrero | — |
+| 32 | I: ввод | Стрелка указывает на выход. La flecha ___ la salida. → señala | — |
+| 33 | I: ввод | Los peatones andan por la ___. → acera | — |
+| 34 | I: ввод | No hay salida: es un ___ sin salida. → callejón | — |
+| 35 | C~: выбор на слух | на слух «Están pintando la fachada.» → Фасад красят. | — |
+| 36 | C~: выбор на слух | на слух «Los ciudadanos piden más parques.» → Горожане просят больше парков. | — |
+| 37 | B: сборка | Viven en una zona residencial. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M V M V T(reading+table) C@callejon×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ I W×2 M V M V T(reading+table) C@callejon×3 I×6 C~×2 B`
 
 ## Урок `al_volante/repaso_1` — «Вспоминаем · вред · хоть бы»
 
@@ -236,8 +241,8 @@
 ## Урок `al_volante/bici` — «Ciclista, este texto es para ti»
 
 - **Цель:** прочитать памятку и понять, что можно и чего нельзя.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el límite, obligatorio/a, saltarse, la distancia.
-- **Интерактив:** выбор 7, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** el límite, obligatorio/a, saltarse, la distancia.
+- **Интерактив:** выбор 7, ввод 9, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -249,30 +254,32 @@
 | 6 | W | новое слово: la distancia — расстояние, дистанция | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (saltarse — пропустить; проехать (на……) | — |
 | 8 | C: выбор |  → obligatorio/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (el límite — предел, ограничение…) | — |
-| 10 | I: ввод | пропустить; проехать (на красный) → saltarse | — |
-| 11 | T: reading + table | Diez minutos para leer, muchos años para pedalear | — |
-| 12 | C: выбор | ¿Por dónde va el ciclista si no hay carril bici? → Por la calle, a la derecha. | `norma` |
-| 13 | C: выбор | ¿Por qué hay que dejar un metro y medio? → Alguien puede abrir una puerta. | `norma` |
-| 14 | C: выбор | ¿Qué es obligatorio por la noche? → Llevar luz. | `norma` |
-| 15 | C: выбор | ¿A qué velocidad se puede ir por el parque? → A diez por hora o menos. | `norma` |
-| 16 | C: выбор | ¿Qué piensa el autor de llevar a la novia delante? → Es romántico, pero peligroso. | `norma` |
-| 17 | I: ввод | У моего терпения есть предел. Mi paciencia tiene un ___. → límite | — |
-| 18 | I: ввод | Собрание необязательное. La reunión no es ___. → obligatoria | — |
-| 19 | I: ввод | Не пропускай завтрак. No ___ el desayuno. → te saltes | — |
-| 20 | I: ввод | Держи дистанцию. Mantén la ___. → distancia | — |
-| 21 | I: ввод | Нельзя ехать по тротуару. (ir, tú) → ___ por la acera. → No vayas | — |
-| 22 | I: ввод | Нельзя пользоваться телефоном. (usar, tú) → ___ el móvil. → No uses | — |
-| 23 | C~: выбор на слух | на слух «No lleves ropa oscura.» → Не носи тёмную одежду. | — |
-| 24 | B: сборка | No te saltes el desayuno. | — |
+| 9 | I: ввод | предел, ограничение → el límite | — |
+| 10 | M: пары | Соедините пары: 4 пар (el límite — предел, ограничение…) | — |
+| 11 | I: ввод | пропустить; проехать (на красный) → saltarse | — |
+| 12 | I: ввод | расстояние, дистанция → la distancia | — |
+| 13 | T: reading + table | Diez minutos para leer, muchos años para pedalear | — |
+| 14 | C: выбор | ¿Por dónde va el ciclista si no hay carril bici? → Por la calle, a la derecha. | `norma` |
+| 15 | C: выбор | ¿Por qué hay que dejar un metro y medio? → Alguien puede abrir una puerta. | `norma` |
+| 16 | C: выбор | ¿Qué es obligatorio por la noche? → Llevar luz. | `norma` |
+| 17 | C: выбор | ¿A qué velocidad se puede ir por el parque? → A diez por hora o menos. | `norma` |
+| 18 | C: выбор | ¿Qué piensa el autor de llevar a la novia delante? → Es romántico, pero peligroso. | `norma` |
+| 19 | I: ввод | У моего терпения есть предел. Mi paciencia tiene un ___. → límite | — |
+| 20 | I: ввод | Собрание необязательное. La reunión no es ___. → obligatoria | — |
+| 21 | I: ввод | Не пропускай завтрак. No ___ el desayuno. → te saltes | — |
+| 22 | I: ввод | Держи дистанцию. Mantén la ___. → distancia | — |
+| 23 | I: ввод | Нельзя ехать по тротуару. (ir, tú) → ___ por la acera. → No vayas | — |
+| 24 | I: ввод | Нельзя пользоваться телефоном. (usar, tú) → ___ el móvil. → No uses | — |
+| 25 | C~: выбор на слух | на слух «No lleves ropa oscura.» → Не носи тёмную одежду. | — |
+| 26 | B: сборка | No te saltes el desayuno. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M I T(reading+table) C@norma×5 I×6 C~ B`
+Сигнатура: `T(text) W×2 M W×2 M V I M I×2 T(reading+table) C@norma×5 I×6 C~ B`
 
 ## Урок `al_volante/vocab_normas` — «Una multa de recuerdo»
 
 - **Цель:** объяснить, за что вас оштрафовали.
-- **Длина:** 35 шагов, около 14 минут. **Новая лексика:** la multa, multar, la seguridad, prudente, advertir, impedir, fijarse en, directamente.
-- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** la multa, multar, la seguridad, prudente, advertir, impedir, fijarse en, directamente.
+- **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -284,35 +291,37 @@
 | 6 | W | новое слово: prudente — осторожный, благоразумный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la seguridad — безопасность…) | — |
 | 8 | I: ввод | штраф → la multa | — |
-| 9 | M: пары | Соедините пары: 4 пар (la multa — штраф…) | — |
-| 10 | W | новое слово: advertir — предупреждать | — |
-| 11 | W | новое слово: impedir — мешать, препятствовать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (advertir — предупреждать…) | — |
-| 13 | I~: диктант | на слух «prudente» → prudente | — |
-| 14 | W | новое слово: fijarse en — обратить внимание на | — |
-| 15 | W | новое слово: directamente — прямо, напрямую | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (fijarse en — обратить внимание на…) | — |
-| 17 | I: ввод | предупреждать → advertir | — |
-| 18 | C: выбор | Nos ___ del peligro. — Нас предупредили об опасности. → advirtieron | — |
-| 19 | C: выбор | Nadie te lo ___. — Никто тебе не мешает. → impide | — |
-| 20 | C: выбор | No me ___ en la hora. — Я не обратил внимания на время. → fijé | — |
-| 21 | I: ввод | Fue ___ a casa.Он пошёл прямо домой. → directamente | — |
-| 22 | C: выбор | Habla ___ con el jefe. — Поговори напрямую с начальником. → directamente | — |
-| 23 | T: dialogue | Разговор с полицейской | — |
-| 24 | C: выбор | ¿Qué problema hay con el coche? → No deja pasar a la gente. | `multa` |
-| 25 | C: выбор | ¿Por qué no vale la excusa de Diego? → Hay tres letreros. | `multa` |
-| 26 | C: выбор | ¿Cuánto paga si lo hace hoy? → La mitad. | `multa` |
-| 27 | I: ввод | Он заплатил штраф двести евро. Pagó una ___ de doscientos e… → multa | — |
-| 28 | I: ввод | Его оштрафовали дважды за день. Lo ___ dos veces en un día. → multaron | — |
-| 29 | I: ввод | Нас предупредили об опасности. Nos ___ del peligro. → advirtieron | — |
-| 30 | I: ввод | Я не обратил внимания на время. No me ___ en la hora. → fijé | — |
-| 31 | I: ввод | Conduce con mucho cuidado: es muy ___. → prudente | — |
-| 32 | I: ввод | Tuvo que pagar porque aparcó mal: le pusieron una ___. → multa | — |
-| 33 | C~: выбор на слух | на слух «Un camión impide el paso.» → Грузовик загораживает проезд. | — |
-| 34 | C~: выбор на слух | на слух «Habla directamente con el jefe.» → Поговори напрямую с начальником. | — |
-| 35 | B: сборка | Es por su seguridad. | — |
+| 9 | I: ввод | штрафовать → multar | — |
+| 10 | M: пары | Соедините пары: 4 пар (la multa — штраф…) | — |
+| 11 | W | новое слово: advertir — предупреждать | — |
+| 12 | W | новое слово: impedir — мешать, препятствовать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (advertir — предупреждать…) | — |
+| 14 | I~: диктант | на слух «prudente» → prudente | — |
+| 15 | I: ввод | безопасность → la seguridad | — |
+| 16 | W | новое слово: fijarse en — обратить внимание на | — |
+| 17 | W | новое слово: directamente — прямо, напрямую | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (fijarse en — обратить внимание на…) | — |
+| 19 | I: ввод | предупреждать → advertir | — |
+| 20 | C: выбор | Nos ___ del peligro. — Нас предупредили об опасности. → advirtieron | — |
+| 21 | C: выбор | Nadie te lo ___. — Никто тебе не мешает. → impide | — |
+| 22 | C: выбор | No me ___ en la hora. — Я не обратил внимания на время. → fijé | — |
+| 23 | I: ввод | Fue ___ a casa.Он пошёл прямо домой. → directamente | — |
+| 24 | C: выбор | Habla ___ con el jefe. — Поговори напрямую с начальником. → directamente | — |
+| 25 | T: dialogue | Разговор с полицейской | — |
+| 26 | C: выбор | ¿Qué problema hay con el coche? → No deja pasar a la gente. | `multa` |
+| 27 | C: выбор | ¿Por qué no vale la excusa de Diego? → Hay tres letreros. | `multa` |
+| 28 | C: выбор | ¿Cuánto paga si lo hace hoy? → La mitad. | `multa` |
+| 29 | I: ввод | Он заплатил штраф двести евро. Pagó una ___ de doscientos e… → multa | — |
+| 30 | I: ввод | Его оштрафовали дважды за день. Lo ___ dos veces en un día. → multaron | — |
+| 31 | I: ввод | Нас предупредили об опасности. Nos ___ del peligro. → advirtieron | — |
+| 32 | I: ввод | Я не обратил внимания на время. No me ___ en la hora. → fijé | — |
+| 33 | I: ввод | Conduce con mucho cuidado: es muy ___. → prudente | — |
+| 34 | I: ввод | Tuvo que pagar porque aparcó mal: le pusieron una ___. → multa | — |
+| 35 | C~: выбор на слух | на слух «Un camión impide el paso.» → Грузовик загораживает проезд. | — |
+| 36 | C~: выбор на слух | на слух «Habla directamente con el jefe.» → Поговори напрямую с начальником. | — |
+| 37 | B: сборка | Es por su seguridad. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@multa×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I C×3 I C T(dialogue) C@multa×3 I×6 C~×2 B`
 
 ## Урок `al_volante/escucha_calle` — «На слух · Улица и правила»
 
@@ -390,8 +399,8 @@
 ## Урок `al_volante/vocab_camino` — «No tiene pérdida»
 
 - **Цель:** объяснить дорогу так, чтобы дошли.
-- **Длина:** 36 шагов, около 16 минут. **Новая лексика:** no tiene pérdida, camino de, a mitad de camino, por todas partes, en ninguna parte, el trayecto, la subida, la bajada.
-- **Интерактив:** выбор 10, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** no tiene pérdida, camino de, a mitad de camino, por todas partes, en ninguna parte, el trayecto, la subida, la bajada.
+- **Интерактив:** выбор 10, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -415,24 +424,26 @@
 | 18 | W | новое слово: la bajada — спуск | — |
 | 19 | M: пары | Найдите пары по памяти: 3 пар (la subida — подъём…) | — |
 | 20 | I: ввод | No lo encuentro ___.Нигде не могу его найти. → en ninguna parte | — |
-| 21 | M: пары | Соедините пары: 4 пар (en ninguna parte — нигде…) | — |
-| 22 | I~: диктант | на слух «la bajada» → la bajada | — |
-| 23 | T: dialogue | Салфетка Ли | — |
-| 24 | C: выбор | ¿Qué era el «puente» del dibujo? → Una mancha. | `mapa` |
-| 25 | C: выбор | ¿Dónde está Diego? → Fuera de la ciudad. | `mapa` |
-| 26 | C: выбор | ¿Dónde vive Li? → Enfrente de una gasolinera. | `mapa` |
-| 27 | I: ввод | Мы встретились на полпути. Nos encontramos ___. → a mitad de camino | — |
-| 28 | I: ввод | Я искал ключи повсюду. He buscado las llaves ___. → por todas partes | — |
-| 29 | I: ввод | Я читаю по дороге. Leo durante el ___. → trayecto | — |
-| 30 | I: ввод | Рост цен огромный. La ___ de los precios es enorme. → subida | — |
-| 31 | I: ввод | No está aquí ni allí: no está en ___ parte. → ninguna | — |
-| 32 | I: ввод | Lo vi cuando iba a casa: lo vi ___ de casa. → camino | — |
-| 33 | C~: выбор на слух | на слух «Compré pan camino de la oficina.» → Я купил хлеб по дороге на работу. | — |
-| 34 | C~: выбор на слух | на слух «Empezó a llover a mitad de camino.» → На полпути начался дождь. | — |
-| 35 | C~: выбор на слух | на слух «La subida de los precios es enorme.» → Рост цен огромный. | — |
-| 36 | B: сборка | Sigue recto, no tiene pérdida. | — |
+| 21 | I: ввод | путь, маршрут → el trayecto | — |
+| 22 | M: пары | Соедините пары: 4 пар (en ninguna parte — нигде…) | — |
+| 23 | I~: диктант | на слух «la bajada» → la bajada | — |
+| 24 | I: ввод | подъём → la subida | — |
+| 25 | T: dialogue | Салфетка Ли | — |
+| 26 | C: выбор | ¿Qué era el «puente» del dibujo? → Una mancha. | `mapa` |
+| 27 | C: выбор | ¿Dónde está Diego? → Fuera de la ciudad. | `mapa` |
+| 28 | C: выбор | ¿Dónde vive Li? → Enfrente de una gasolinera. | `mapa` |
+| 29 | I: ввод | Мы встретились на полпути. Nos encontramos ___. → a mitad de camino | — |
+| 30 | I: ввод | Я искал ключи повсюду. He buscado las llaves ___. → por todas partes | — |
+| 31 | I: ввод | Я читаю по дороге. Leo durante el ___. → trayecto | — |
+| 32 | I: ввод | Рост цен огромный. La ___ de los precios es enorme. → subida | — |
+| 33 | I: ввод | No está aquí ni allí: no está en ___ parte. → ninguna | — |
+| 34 | I: ввод | Lo vi cuando iba a casa: lo vi ___ de casa. → camino | — |
+| 35 | C~: выбор на слух | на слух «Compré pan camino de la oficina.» → Я купил хлеб по дороге на работу. | — |
+| 36 | C~: выбор на слух | на слух «Empezó a llover a mitad de camino.» → На полпути начался дождь. | — |
+| 37 | C~: выбор на слух | на слух «La subida de los precios es enorme.» → Рост цен огромный. | — |
+| 38 | B: сборка | Sigue recto, no tiene pérdida. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×2 M I W×2 M I M I~ T(dialogue) C@mapa×3 I×6 C~×3 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ C×4 W×2 M I W×2 M I×2 M I~ I T(dialogue) C@mapa×3 I×6 C~×3 B`
 
 ## Урок `al_volante/repaso_3` — «Вспоминаем · глухой · лечение»
 
@@ -458,8 +469,8 @@
 ## Урок `al_volante/atasco` — «Cuatro horas en la M-30»
 
 - **Цель:** прочитать рассказ о пробке и понять, почему автор не жалуется.
-- **Длина:** 24 шага, около 12 минут. **Новая лексика:** el atasco, las horas punta, pincharse, el taller.
-- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 26 шагов, около 13 минут. **Новая лексика:** el atasco, las horas punta, pincharse, el taller.
+- **Интерактив:** выбор 6, ввод 10, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -471,24 +482,26 @@
 | 6 | W | новое слово: el taller — мастерская | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (pincharse — проколоться (о шине)…) | — |
 | 8 | I: ввод | пробка → el atasco | — |
-| 9 | M: пары | Соедините пары: 4 пар (el atasco — пробка…) | — |
-| 10 | I~: диктант | на слух «el taller» → el taller | — |
-| 11 | T: reading + table | Mi primer viaje solo | — |
-| 12 | C: выбор | ¿Qué error cometió Diego? → Salió a la peor hora. | `m30` |
-| 13 | C: выбор | ¿Qué hacían los conductores en el atasco? → Merendaban y tocaban música. | `m30` |
-| 14 | C: выбор | ¿Quién cambió la rueda? → Paco. | `m30` |
-| 15 | C: выбор | ¿Adónde tiene que llevar la rueda vieja? → A un taller. | `m30` |
-| 16 | C: выбор | ¿Qué van a hacer el próximo viernes? → Verse otra vez en el atasco. | `m30` |
-| 17 | I: ввод | Mamá: «Es mejor no salir ahora» → «___ ahora». → No salgas | — |
-| 18 | I: ввод | Un conductor: «Es mejor no bajarse» → «___». (tú) → No te bajes | — |
-| 19 | C~: выбор на слух | на слух «No cojas la M-30 en horas punta.» → Не езди по М-30 в часы пик. | — |
-| 20 | I: ввод | Я опоздал из-за пробки. Llegué tarde por el ___. → atasco | — |
-| 21 | I: ввод | В часы пик метро переполнено. En ___ el metro va lleno. → horas punta | — |
-| 22 | I: ввод | Прокололось заднее колесо. ___ la rueda de atrás. → Se ha pinchado | — |
-| 23 | I: ввод | Я знаю недорогую мастерскую. Conozco un ___ barato. → taller | — |
-| 24 | B: сборка | Llegué tarde por el atasco. | — |
+| 9 | I: ввод | часы пик → las horas punta | — |
+| 10 | M: пары | Соедините пары: 4 пар (el atasco — пробка…) | — |
+| 11 | I~: диктант | на слух «el taller» → el taller | — |
+| 12 | I: ввод | проколоться (о шине) → pincharse | — |
+| 13 | T: reading + table | Mi primer viaje solo | — |
+| 14 | C: выбор | ¿Qué error cometió Diego? → Salió a la peor hora. | `m30` |
+| 15 | C: выбор | ¿Qué hacían los conductores en el atasco? → Merendaban y tocaban música. | `m30` |
+| 16 | C: выбор | ¿Quién cambió la rueda? → Paco. | `m30` |
+| 17 | C: выбор | ¿Adónde tiene que llevar la rueda vieja? → A un taller. | `m30` |
+| 18 | C: выбор | ¿Qué van a hacer el próximo viernes? → Verse otra vez en el atasco. | `m30` |
+| 19 | I: ввод | Mamá: «Es mejor no salir ahora» → «___ ahora». → No salgas | — |
+| 20 | I: ввод | Un conductor: «Es mejor no bajarse» → «___». (tú) → No te bajes | — |
+| 21 | C~: выбор на слух | на слух «No cojas la M-30 en horas punta.» → Не езди по М-30 в часы пик. | — |
+| 22 | I: ввод | Я опоздал из-за пробки. Llegué tarde por el ___. → atasco | — |
+| 23 | I: ввод | В часы пик метро переполнено. En ___ el metro va lleno. → horas punta | — |
+| 24 | I: ввод | Прокололось заднее колесо. ___ la rueda de atrás. → Se ha pinchado | — |
+| 25 | I: ввод | Я знаю недорогую мастерскую. Conozco un ___ barato. → taller | — |
+| 26 | B: сборка | Llegué tarde por el atasco. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M I~ T(reading+table) C@m30×5 I×2 C~ I×4 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M I~ I T(reading+table) C@m30×5 I×2 C~ I×4 B`
 
 ## Урок `al_volante/escucha_camino` — «На слух · Дорога и пробки»
 
@@ -557,13 +570,13 @@
 
 - **Цель:** различить приказ, запрет, пожелание и совет.
 - **Длина:** 16 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 10, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Интерактив:** выбор 6, ввод 8, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Ли открывает ресторан. ¡Que (tener, tú) ___ muchos clientes! → tengas | — |
-| 2 | I: ввод | Ojalá (haber) ___ entradas para el sábado. → haya | — |
-| 3 | C: выбор | Посоветуйте вызвать мастера. → Yo, en tu lugar, llamaría al técnico. | — |
+| 1 | C: выбор | В конце сообщения: → ¡Que te mejores! | — |
+| 2 | B: сборка | Ojalá esté abierta la farmacia. | — |
+| 3 | C: выбор | Yo que tú, no ___ sin recibo. → pagaría | — |
 | 4 | C: выбор | ___ el freno, Diego, que hay niños. → Pisa | — |
 | 5 | C: выбор | No ___ el freno todavía. → sueltes | — |
 | 6 | C: выбор | ¡Que ___ buen viaje! → tengas | — |

@@ -9,8 +9,8 @@
 ## Урок `de_pequeno/infancia` — «¿Cómo era tu vida?»
 
 - **Цель:** понять на слух рассказ о детстве.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** cuando, antes, el vecino / la vecina, los dibujos animados, el juguete, feliz.
-- **Интерактив:** выбор 8, ввод 3, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** cuando, antes, el vecino / la vecina, los dibujos animados, el juguete, feliz.
+- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -28,26 +28,28 @@
 | 12 | M: пары | Найдите пары по памяти: 3 пар (los dibujos animados — мультфильмы…) | — |
 | 13 | I~: диктант | на слух «antes» → antes | — |
 | 14 | I: ввод | Era un niño ___.Я был счастливым ребёнком. → feliz | — |
-| 15 | C: выбор | Кто были друзья Диего? → Sus vecinos. | `recuerdos` |
-| 16 | C: выбор | Когда Диего смотрел мультики? → Los sábados por la mañana. | `recuerdos` |
-| 17 | C: выбор | На чём он ездил в школу? → En bici. | `recuerdos` |
-| 18 | C: выбор | Какой, по словам Диего, была жизнь раньше? → Más tranquila. | `recuerdos` |
-| 19 | T: text + examples | Диего говорит не о разовых событиях, а о том, как всё было обычно: жил, играл каждый вече… | — |
-| 20 | S: группы | Один раз или обычно?: один раз / обычно, раньше | — |
-| 21 | M: пары | Соедините пары: 5 пар (antes — раньше…) | — |
-| 22 | I~: диктант | на слух «Cuando era pequeño, vivía en un pueblo.» → Cuando era pequeño, vivía en un pueblo | — |
-| 23 | C: выбор | Да, очень. → Sí, era muy feliz. | — |
-| 24 | C~: выбор на слух | на слух «Antes vivía cerca del mar.» → Раньше я жил рядом с морем. | — |
-| 25 | B: сборка | Antes la vida era más tranquila. | — |
-| 26 | B: сборка | Cuando era pequeño, tenía una bici roja. | — |
+| 15 | I: ввод | мультфильмы → los dibujos animados | — |
+| 16 | I: ввод | игрушка → el juguete | — |
+| 17 | C: выбор | Кто были друзья Диего? → Sus vecinos. | `recuerdos` |
+| 18 | C: выбор | Когда Диего смотрел мультики? → Los sábados por la mañana. | `recuerdos` |
+| 19 | C: выбор | На чём он ездил в школу? → En bici. | `recuerdos` |
+| 20 | C: выбор | Какой, по словам Диего, была жизнь раньше? → Más tranquila. | `recuerdos` |
+| 21 | T: text + examples | Диего говорит не о разовых событиях, а о том, как всё было обычно: жил, играл каждый вече… | — |
+| 22 | S: группы | Один раз или обычно?: один раз / обычно, раньше | — |
+| 23 | M: пары | Соедините пары: 5 пар (antes — раньше…) | — |
+| 24 | I~: диктант | на слух «Cuando era pequeño, vivía en un pueblo.» → Cuando era pequeño, vivía en un pueblo | — |
+| 25 | C: выбор | Да, очень. → Sí, era muy feliz. | — |
+| 26 | C~: выбор на слух | на слух «Antes vivía cerca del mar.» → Раньше я жил рядом с морем. | — |
+| 27 | B: сборка | Antes la vida era más tranquila. | — |
+| 28 | B: сборка | Cuando era pequeño, tenía una bici roja. | — |
 
-Сигнатура: `T(text+dialogue) C@recuerdos×2 W×3 M×2 W×3 M I~ I C@recuerdos×4 T(text+examples) S M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@recuerdos×2 W×3 M×2 W×3 M I~ I×3 C@recuerdos×4 T(text+examples) S M I~ C C~ B×2`
 
 ## Урок `de_pequeno/verbos_ar` — «Jugaba, jugabas, jugaba: глаголы на -ar»
 
 - **Цель:** рассказать, что вы обычно делали в детстве, глаголами на -ar.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** dibujar, la pelota, la muñeca, montar en bici.
-- **Интерактив:** выбор 6, ввод 10, сборка 2, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** dibujar, la pelota, la muñeca, montar en bici.
+- **Интерактив:** выбор 6, ввод 12, сборка 2, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -65,22 +67,24 @@
 | 12 | W | новое слово: montar en bici — кататься на велосипеде | — |
 | 13 | M: пары | Найдите пары по памяти: 3 пар (la muñeca — кукла…) | — |
 | 14 | I: ввод | мяч → la pelota | — |
-| 15 | T: compare | Слова-подсказки | — |
-| 16 | S: группы | С каким временем?: jugaba / jugué | — |
-| 17 | C: выбор | Ayer ___ al fútbol con mis compañeros. → jugué | — |
-| 18 | I: ввод | кукла → la muñeca | — |
-| 19 | C: выбор | De niño ___ al fútbol todos los días. → jugaba | — |
-| 20 | C: выбор | Antes mi madre ___ en un hospital; ahora trabaja en una far… → trabajaba | — |
-| 21 | C~: выбор на слух | на слух «De niña montaba en bici todos los días.» → В детстве я каждый день каталась на вел… | — |
-| 22 | B: сборка | Mi hermana jugaba con muñecas y yo con una pelota. | — |
-| 23 | B: сборка | Antes escuchábamos música todas las tardes. | — |
-| 24 | I: ввод | В детстве я много рисовал. → De niño dibujaba mucho | — |
-| 25 | I: ввод | Раньше мы работали вместе с Аной. → Antes trabajábamos con Ana | — |
-| 26 | O: письмо по признакам | ¿A qué jugabas de niño? Напишите две фразы о том, что вы об…; образец: De niño jugaba al fútbol con mis vecino… | — |
-| 27 | Q: тест | Cuando era pequeña, mi abuela me ___ canciones. → cantaba | — |
-| 28 | Q: тест | Какая форма значит «мы играли (раньше, обычно)»? → jugábamos | — |
+| 15 | I: ввод | рисовать → dibujar | — |
+| 16 | T: compare | Слова-подсказки | — |
+| 17 | S: группы | С каким временем?: jugaba / jugué | — |
+| 18 | C: выбор | Ayer ___ al fútbol con mis compañeros. → jugué | — |
+| 19 | I: ввод | кукла → la muñeca | — |
+| 20 | I: ввод | кататься на велосипеде → montar en bici | — |
+| 21 | C: выбор | De niño ___ al fútbol todos los días. → jugaba | — |
+| 22 | C: выбор | Antes mi madre ___ en un hospital; ahora trabaja en una far… → trabajaba | — |
+| 23 | C~: выбор на слух | на слух «De niña montaba en bici todos los días.» → В детстве я каждый день каталась на вел… | — |
+| 24 | B: сборка | Mi hermana jugaba con muñecas y yo con una pelota. | — |
+| 25 | B: сборка | Antes escuchábamos música todas las tardes. | — |
+| 26 | I: ввод | В детстве я много рисовал. → De niño dibujaba mucho | — |
+| 27 | I: ввод | Раньше мы работали вместе с Аной. → Antes trabajábamos con Ana | — |
+| 28 | O: письмо по признакам | ¿A qué jugabas de niño? Напишите две фразы о том, что вы об…; образец: De niño jugaba al fútbol con mis vecino… | — |
+| 29 | Q: тест | Cuando era pequeña, mi abuela me ___ canciones. → cantaba | — |
+| 30 | Q: тест | Какая форма значит «мы играли (раньше, обычно)»? → jugábamos | — |
 
-Сигнатура: `T(text+conjugation+note) I×6 W×2 M W×2 M I T(compare) S C I C×2 C~ B×2 I×2 O Q×2`
+Сигнатура: `T(text+conjugation+note) I×6 W×2 M W×2 M I×2 T(compare) S C I×2 C×2 C~ B×2 I×2 O Q×2`
 
 ## Урок `de_pequeno/uso_ayer_vocab_eventos_a2` — «Новости фестиваля»
 
@@ -146,8 +150,8 @@
 ## Урок `de_pequeno/antes_ahora` — «Antes y ahora: ya no, todavía»
 
 - **Цель:** сравнить, как было раньше и как сейчас.
-- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** ya no, la carta, el videojuego, diferente, fumar, el gimnasio.
-- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 31 шаг, около 15 минут. **Новая лексика:** ya no, la carta, el videojuego, diferente, fumar, el gimnasio.
+- **Интерактив:** выбор 6, ввод 10, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -162,26 +166,28 @@
 | 9 | W | новое слово: el gimnasio — спортзал | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (diferente — другой, не такой…) | — |
 | 11 | I: ввод | видеоигра → el videojuego | — |
-| 12 | M: пары | Соедините пары: 5 пар (la carta — письмо…) | — |
-| 13 | C: выбор | Antes ___ cartas a mis amigos; ahora les escribo mensajes. → escribía | — |
-| 14 | C: выбор | De niño no hacía deporte; ahora ___ al gimnasio tres veces … → voy | — |
-| 15 | I: ввод | Ahora mi vida es muy ___.Теперь моя жизнь совсем другая. → diferente | — |
-| 16 | C~: выбор на слух | на слух «Antes no había móviles.» → Раньше не было мобильных телефонов. | — |
-| 17 | T: compare | Ya no и todavía | — |
-| 18 | I: ввод | Antes Pablo fumaba mucho. Ahora no fuma: Pablo ___ fuma. → ya no | — |
-| 19 | I: ввод | Ana vivía en Sevilla y ahora también vive allí: Ana ___ viv… → todavía | — |
-| 20 | I: ввод | De niño jugaba a los videojuegos, pero ahora no: ___ juego … → ya no | — |
-| 21 | I: ввод | Mi abuela tiene ochenta años y ___ monta en bici todos los … → todavía | — |
-| 22 | B: сборка | Ya no vivo con mis padres. | — |
-| 23 | B: сборка | Antes escribíamos cartas y ahora escribimos mensajes. | — |
-| 24 | C~: выбор на слух | на слух «Mi barrio es muy diferente: ya no hay t…» → Мой район стал совсем другим: маленьких… | — |
-| 25 | I: ввод | Раньше я много курил, а теперь хожу в спортзал. → Antes fumaba mucho y ahora voy al gimna… | — |
-| 26 | I: ввод | Я больше не играю в видеоигры. → Ya no juego a los videojuegos | — |
-| 27 | O: письмо по признакам | ¿Qué hacías antes y ya no haces? ¿Qué haces todavía? Напиши…; образец: Antes fumaba y no hacía deporte. Ya no … | — |
-| 28 | Q: тест | Antes iba mucho al cine, pero ___ voy: no tengo tiempo. → ya no | — |
-| 29 | Q: тест | Как сказать «Я всё ещё живу с родителями»? → Todavía vivo con mis padres. | — |
+| 12 | I: ввод | письмо (на бумаге) → la carta | — |
+| 13 | M: пары | Соедините пары: 5 пар (la carta — письмо…) | — |
+| 14 | C: выбор | Antes ___ cartas a mis amigos; ahora les escribo mensajes. → escribía | — |
+| 15 | C: выбор | De niño no hacía deporte; ahora ___ al gimnasio tres veces … → voy | — |
+| 16 | I: ввод | Ahora mi vida es muy ___.Теперь моя жизнь совсем другая. → diferente | — |
+| 17 | I: ввод | курить → fumar | — |
+| 18 | C~: выбор на слух | на слух «Antes no había móviles.» → Раньше не было мобильных телефонов. | — |
+| 19 | T: compare | Ya no и todavía | — |
+| 20 | I: ввод | Antes Pablo fumaba mucho. Ahora no fuma: Pablo ___ fuma. → ya no | — |
+| 21 | I: ввод | Ana vivía en Sevilla y ahora también vive allí: Ana ___ viv… → todavía | — |
+| 22 | I: ввод | De niño jugaba a los videojuegos, pero ahora no: ___ juego … → ya no | — |
+| 23 | I: ввод | Mi abuela tiene ochenta años y ___ monta en bici todos los … → todavía | — |
+| 24 | B: сборка | Ya no vivo con mis padres. | — |
+| 25 | B: сборка | Antes escribíamos cartas y ahora escribimos mensajes. | — |
+| 26 | C~: выбор на слух | на слух «Mi barrio es muy diferente: ya no hay t…» → Мой район стал совсем другим: маленьких… | — |
+| 27 | I: ввод | Раньше я много курил, а теперь хожу в спортзал. → Antes fumaba mucho y ahora voy al gimna… | — |
+| 28 | I: ввод | Я больше не играю в видеоигры. → Ya no juego a los videojuegos | — |
+| 29 | O: письмо по признакам | ¿Qué hacías antes y ya no haces? ¿Qué haces todavía? Напиши…; образец: Antes fumaba y no hacía deporte. Ya no … | — |
+| 30 | Q: тест | Antes iba mucho al cine, pero ___ voy: no tengo tiempo. → ya no | — |
+| 31 | Q: тест | Как сказать «Я всё ещё живу с родителями»? → Todavía vivo con mis padres. | — |
 
-Сигнатура: `T(text+compare) W×3 M×2 W×3 M I M C×2 I C~ T(compare) I×4 B×2 C~ I×2 O Q×2`
+Сигнатура: `T(text+compare) W×3 M×2 W×3 M I×2 M C×2 I×2 C~ T(compare) I×4 B×2 C~ I×2 O Q×2`
 
 ## Урок `de_pequeno/repaso_de_viaje_2` — «Вспоминаем · рейс · посадочный талон»
 
@@ -222,8 +228,8 @@
 ## Урок `de_pequeno/lectura` — «Mi escuela»
 
 - **Цель:** понять рассказ о школе и написать о своей.
-- **Длина:** 22 шага, около 15 минут. **Новая лексика:** la asignatura, las matemáticas, estricto/a, los deberes, el recreo, el patio.
-- **Интерактив:** выбор 6, ввод 3, пары 4, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 24 шага, около 16 минут. **Новая лексика:** la asignatura, las matemáticas, estricto/a, los deberes, el recreo, el patio.
+- **Интерактив:** выбор 6, ввод 5, пары 4, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -237,20 +243,22 @@
 | 8 | W | новое слово: el patio — школьный двор | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (los deberes — домашнее задание (в школ……) | — |
 | 10 | C: выбор |  → estricto/a | — |
-| 11 | M: пары | Соедините пары: 5 пар (la asignatura — школьный предмет…) | — |
-| 12 | I: ввод | Hacía ___ en la cocina.Я делал уроки на кухне. → los deberes | — |
-| 13 | T: text + reading | Ольга вспоминает свою школу в Одессе. | — |
-| 14 | C: выбор | ¿Cómo iba Olga a la escuela? → A pie, con su vecina. | `escuela` |
-| 15 | C: выбор | ¿Cómo era la profesora de matemáticas? → Muy estricta. | `escuela` |
-| 16 | C: выбор | ¿Qué hacían en el recreo? → Comían un bocadillo y jugaban en el pat… | `escuela` |
-| 17 | C: выбор | ¿Qué hace Olga ahora? → Trabaja en un hospital de Valencia. | `escuela` |
-| 18 | S: группы | Antes, todavía или ahora?: antes / todavía / ahora | `escuela` |
-| 19 | I: ввод | ¿Dónde hacía Olga los deberes? → En la cocina | `escuela` |
-| 20 | I: ввод | Как в тексте сказано «С Натальей я больше не вижусь»? → Ya no veo a Natalia | `escuela` |
-| 21 | C~: выбор на слух | на слух «Mi asignatura favorita era la historia.» → Моим любимым предметом была история. | — |
-| 22 | O: письмо по признакам | ¿Cómo era tu escuela? Напишите 4–5 фраз: где она была и как…; образец: Mi escuela estaba en el centro de Kiev … | — |
+| 11 | I: ввод | школьный предмет → la asignatura | — |
+| 12 | M: пары | Соедините пары: 5 пар (la asignatura — школьный предмет…) | — |
+| 13 | I: ввод | Hacía ___ en la cocina.Я делал уроки на кухне. → los deberes | — |
+| 14 | I: ввод | математика → las matemáticas | — |
+| 15 | T: text + reading | Ольга вспоминает свою школу в Одессе. | — |
+| 16 | C: выбор | ¿Cómo iba Olga a la escuela? → A pie, con su vecina. | `escuela` |
+| 17 | C: выбор | ¿Cómo era la profesora de matemáticas? → Muy estricta. | `escuela` |
+| 18 | C: выбор | ¿Qué hacían en el recreo? → Comían un bocadillo y jugaban en el pat… | `escuela` |
+| 19 | C: выбор | ¿Qué hace Olga ahora? → Trabaja en un hospital de Valencia. | `escuela` |
+| 20 | S: группы | Antes, todavía или ahora?: antes / todavía / ahora | `escuela` |
+| 21 | I: ввод | ¿Dónde hacía Olga los deberes? → En la cocina | `escuela` |
+| 22 | I: ввод | Как в тексте сказано «С Натальей я больше не вижусь»? → Ya no veo a Natalia | `escuela` |
+| 23 | C~: выбор на слух | на слух «Mi asignatura favorita era la historia.» → Моим любимым предметом была история. | — |
+| 24 | O: письмо по признакам | ¿Cómo era tu escuela? Напишите 4–5 фраз: где она была и как…; образец: Mi escuela estaba en el centro de Kiev … | — |
 
-Сигнатура: `W×3 M×2 W×3 M V M I T(text+reading) C@escuela×4 S I@escuela×2 C~ O`
+Сигнатура: `W×3 M×2 W×3 M V I M I×2 T(text+reading) C@escuela×4 S I@escuela×2 C~ O`
 
 ## Урок `de_pequeno/mision` — «Каким я был в десять лет»
 
@@ -260,8 +268,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | El fin de semana (yo, estar) ___ en casa de mis abuelos. → estuve | — |
-| 2 | I: ввод | — ¿Has probado la paella? — Sí, la (probar) ___ el sábado. → probé | — |
+| 1 | I: ввод | Ayer (yo, hacer) ___ la cena. → hice | — |
+| 2 | I: ввод | Я никогда не был в Мексике. → Nunca he estado en México | — |
 | 3 | T: text + dialogue | Вы в гостях у подруги Лусии. Её бабушка вспоминает детство. Послушайте: текста нет. | — |
 | 4 | C: выбор | ¿Tenían tele en casa? → No, no tenían. | `pueblo` |
 | 5 | C: выбор | ¿Qué hacía por la tarde? → Trabajaba en el campo con su padre. | `pueblo` |
@@ -316,8 +324,8 @@
 ## Урок `de_pequeno/vocab_animales_granja` — «Ферма и домашние питомцы»
 
 - **Цель:** выучить 8 слов про животных на ферме и домашних питомцев.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la granja, el cerdo, la oveja, la gallina, el pato, el toro, la mascota, los animales de compañía.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la granja, el cerdo, la oveja, la gallina, el pato, el toro, la mascota, los animales de compañía.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -329,31 +337,33 @@
 | 6 | W | новое слово: la gallina — курица | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la oveja — овца…) | — |
 | 8 | I: ввод | свинья → el cerdo | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la granja — ферма…) | — |
-| 10 | W | новое слово: el pato — утка | — |
-| 11 | W | новое слово: el toro — бык | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el pato — утка…) | — |
-| 13 | I~: диктант | на слух «la oveja» → la oveja | — |
-| 14 | W | новое слово: la mascota — домашнее животное, питомец | — |
-| 15 | W | новое слово: los animales de compañía — домашние животные | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la mascota — домашнее животное, питом……) | — |
-| 17 | I: ввод | бык → el toro | — |
-| 18 | M: пары | Соедините пары: 6 пар (la granja — ферма…) | — |
-| 19 | C~: выбор на слух | на слух «Cuando era niño, mi mascota era un gato…» → Когда я был ребёнком, моим питомцем был… | — |
-| 20 | C~: выбор на слух | на слух «A mi hermana le gustan mucho los animal…» → Моей сестре очень нравятся домашние жив… | — |
-| 21 | I: ввод | домашнее животное, питомец (с артикл… → la mascota | — |
-| 22 | C: выбор | En la ___ de mi abuelo había ovejas, gallinas y patos. → granja | — |
-| 23 | I: ввод | домашний питомец → la mascota | — |
-| 24 | I: ввод | домашние животные → los animales de compañía | — |
-| 25 | I: ввод | На ферме были овцы и куры. → En la granja había ovejas y gallinas | — |
+| 9 | I: ввод | ферма → la granja | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la granja — ферма…) | — |
+| 11 | W | новое слово: el pato — утка | — |
+| 12 | W | новое слово: el toro — бык | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el pato — утка…) | — |
+| 14 | I~: диктант | на слух «la oveja» → la oveja | — |
+| 15 | W | новое слово: la mascota — домашнее животное, питомец | — |
+| 16 | W | новое слово: los animales de compañía — домашние животные | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la mascota — домашнее животное, питом……) | — |
+| 18 | I: ввод | бык → el toro | — |
+| 19 | I: ввод | утка → el pato | — |
+| 20 | M: пары | Соедините пары: 6 пар (la granja — ферма…) | — |
+| 21 | C~: выбор на слух | на слух «Cuando era niño, mi mascota era un gato…» → Когда я был ребёнком, моим питомцем был… | — |
+| 22 | C~: выбор на слух | на слух «A mi hermana le gustan mucho los animal…» → Моей сестре очень нравятся домашние жив… | — |
+| 23 | I: ввод | домашнее животное, питомец → la mascota | — |
+| 24 | C: выбор | En la ___ de mi abuelo había ovejas, gallinas y patos. → granja | — |
+| 25 | I: ввод | домашний питомец → la mascota | — |
+| 26 | I: ввод | домашние животные → los animales de compañía | — |
+| 27 | I: ввод | На ферме были овцы и куры. → En la granja había ovejas y gallinas | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 M C~×2 I C I×3`
 
 ## Урок `de_pequeno/vocab_animales_salvajes` — «Дикие животные, птицы и рыбы»
 
 - **Цель:** выучить 8 слов про диких животных, птиц, рыб и пауков.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el pájaro, el pez, el león, el tigre, el oso, el pingüino, el ratón, la araña.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** el pájaro, el pez, el león, el tigre, el oso, el pingüino, el ratón, la araña.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -365,25 +375,27 @@
 | 6 | W | новое слово: el tigre — тигр | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el león — лев…) | — |
 | 8 | I~: диктант | на слух «el pájaro» → el pájaro | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el pájaro — птица…) | — |
-| 10 | W | новое слово: el oso — медведь | — |
-| 11 | W | новое слово: el pingüino — пингвин | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el oso — медведь…) | — |
-| 13 | I: ввод | ___ es un animal muy rápido.Тигр — очень быстрое животное. → el tigre | — |
-| 14 | W | новое слово: el ratón — мышь | — |
-| 15 | W | новое слово: la araña — паук | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el ratón — мышь…) | — |
-| 17 | I: ввод | медведь → el oso | — |
-| 18 | M: пары | Соедините пары: 6 пар (el pájaro — птица…) | — |
-| 19 | C~: выбор на слух | на слух «En la casa vieja había un ratón pequeño.» → В старом доме была маленькая мышь. | — |
-| 20 | C~: выбор на слух | на слух «Mi hermana vio una araña en su habitaci…» → Моя сестра увидела паука в своей комнат… | — |
-| 21 | I~: диктант | на слух «la araña» → la araña | — |
-| 22 | C: выбор | En el río nadan muchos ___. → peces | — |
-| 23 | I: ввод | мышь → el ratón | — |
-| 24 | I: ввод | паук → la araña | — |
-| 25 | I: ввод | много рыб (живых) → muchos peces | — |
+| 9 | I: ввод | рыба (живая) → el pez | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el pájaro — птица…) | — |
+| 11 | W | новое слово: el oso — медведь | — |
+| 12 | W | новое слово: el pingüino — пингвин | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el oso — медведь…) | — |
+| 14 | I: ввод | ___ es un animal muy rápido.Тигр — очень быстрое животное. → el tigre | — |
+| 15 | I: ввод | лев → el león | — |
+| 16 | W | новое слово: el ratón — мышь | — |
+| 17 | W | новое слово: la araña — паук | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el ratón — мышь…) | — |
+| 19 | I: ввод | медведь → el oso | — |
+| 20 | M: пары | Соедините пары: 6 пар (el pájaro — птица…) | — |
+| 21 | C~: выбор на слух | на слух «En la casa vieja había un ratón pequeño.» → В старом доме была маленькая мышь. | — |
+| 22 | C~: выбор на слух | на слух «Mi hermana vio una araña en su habitaci…» → Моя сестра увидела паука в своей комнат… | — |
+| 23 | I~: диктант | на слух «la araña» → la araña | — |
+| 24 | C: выбор | En el río nadan muchos ___. → peces | — |
+| 25 | I: ввод | мышь → el ratón | — |
+| 26 | I: ввод | паук → la araña | — |
+| 27 | I: ввод | много рыб (живых) → muchos peces | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `de_pequeno/repaso_mercado_1` — «Вспоминаем · килограмм · что вам положить? что для вас?»
 
@@ -482,8 +494,8 @@
 ## Урок `de_pequeno/vocab_insectos_ocio` — «Привычки (soler) и отдых на природе»
 
 - **Цель:** выучить глагол soler и 7 выражений про привычки и досуг.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** el insecto, la mosca, soler, generalmente, en general, pasarlo bien, ir de pesca, sacar fotografías.
-- **Интерактив:** выбор 4, ввод 7, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** el insecto, la mosca, soler, generalmente, en general, pasarlo bien, ir de pesca, sacar fotografías.
+- **Интерактив:** выбор 4, ввод 9, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -495,32 +507,34 @@
 | 6 | W | новое слово: generalmente — обычно, как правило | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (soler — иметь обыкновение, обычн……) | — |
 | 8 | I~: диктант | на слух «el insecto» → el insecto | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (el insecto — насекомое…) | — |
-| 10 | W | новое слово: en general — в целом, вообще | — |
-| 11 | W | новое слово: pasarlo bien — отлично проводить время | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (en general — в целом, вообще…) | — |
-| 13 | I: ввод | ___ cenábamos a las nueve.Обычно мы ужинали в девять. → generalmente | — |
-| 14 | W | новое слово: ir de pesca — ездить на рыбалку | — |
-| 15 | W | новое слово: sacar fotografías — фотографировать | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (ir de pesca — ездить на рыбалку…) | — |
-| 17 | I: ввод | ___, era un niño muy tranquilo.В целом я был очень спокойны… → en general | — |
-| 18 | M: пары | Соедините пары: 6 пар (el insecto — насекомое…) | — |
-| 19 | C~: выбор на слух | на слух «De pequeño solía ir de pesca con mi abu…» → В детстве я обычно ездил на рыбалку с д… | — |
-| 20 | C~: выбор на слух | на слух «En las vacaciones me gustaba sacar foto…» → На каникулах мне нравилось фотографиров… | — |
-| 21 | I~: диктант | на слух «sacar fotografías» → sacar fotografías | — |
-| 22 | C: выбор | En agosto este pueblo ___ muy tranquilo. → suele ser | — |
-| 23 | I: ввод | Я ездил на рыбалку. → Iba de pesca | — |
-| 24 | I: ввод | фотографировать (выражение с sacar) → sacar fotografías | — |
-| 25 | I: ввод | Обычно мы хорошо проводили время. → Generalmente lo pasábamos bien | — |
-| 26 | C~: выбор на слух | на слух «ir de pesca» → ездить на рыбалку | — |
+| 9 | I: ввод | муха → la mosca | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (el insecto — насекомое…) | — |
+| 11 | W | новое слово: en general — в целом, вообще | — |
+| 12 | W | новое слово: pasarlo bien — отлично проводить время | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (en general — в целом, вообще…) | — |
+| 14 | I: ввод | ___ cenábamos a las nueve.Обычно мы ужинали в девять. → generalmente | — |
+| 15 | I: ввод | иметь обыкновение, обычно делать → soler | — |
+| 16 | W | новое слово: ir de pesca — ездить на рыбалку | — |
+| 17 | W | новое слово: sacar fotografías — фотографировать | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (ir de pesca — ездить на рыбалку…) | — |
+| 19 | I: ввод | ___, era un niño muy tranquilo.В целом я был очень спокойны… → en general | — |
+| 20 | M: пары | Соедините пары: 6 пар (el insecto — насекомое…) | — |
+| 21 | C~: выбор на слух | на слух «De pequeño solía ir de pesca con mi abu…» → В детстве я обычно ездил на рыбалку с д… | — |
+| 22 | C~: выбор на слух | на слух «En las vacaciones me gustaba sacar foto…» → На каникулах мне нравилось фотографиров… | — |
+| 23 | I~: диктант | на слух «sacar fotografías» → sacar fotografías | — |
+| 24 | C: выбор | En agosto este pueblo ___ muy tranquilo. → suele ser | — |
+| 25 | I: ввод | Я ездил на рыбалку. → Iba de pesca | — |
+| 26 | I: ввод | фотографировать (выражение с sacar) → sacar fotografías | — |
+| 27 | I: ввод | Обычно мы хорошо проводили время. → Generalmente lo pasábamos bien | — |
+| 28 | C~: выбор на слух | на слух «ir de pesca» → ездить на рыбалку | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3 V~`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3 V~`
 
 ## Урок `de_pequeno/vocab_infancia_cosas` — «Воспоминания, привычки и точность»
 
 - **Цель:** выучить 8 слов и выражений для живых рассказов о детстве.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la película de acción, la costumbre, el cigarrillo, hacer pis, a finales de, en seguida, exactamente, un montón de.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** la película de acción, la costumbre, el cigarrillo, hacer pis, a finales de, en seguida, exactamente, un montón de.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -532,25 +546,27 @@
 | 6 | W | новое слово: hacer pis — писать (разг., детск.) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el cigarrillo — сигарета…) | — |
 | 8 | I: ввод | Teníamos ___ de comer juntos los domingos.У нас была привыч… → la costumbre | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la película de acción — боевик…) | — |
-| 10 | W | новое слово: a finales de — в конце (месяца, года) | — |
-| 11 | W | новое слово: en seguida — сразу же (то же, что enseguida) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (a finales de — в конце (месяца, года)…) | — |
-| 13 | I: ввод | сигарета → el cigarrillo | — |
-| 14 | W | новое слово: exactamente — точно, ровно | — |
-| 15 | W | новое слово: un montón de — куча, множество | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (exactamente — точно, ровно…) | — |
-| 17 | I~: диктант | на слух «en seguida» → en seguida | — |
-| 18 | M: пары | Соедините пары: 6 пар (la película de acción — боевик…) | — |
-| 19 | C~: выбор на слух | на слух «Antes tenía un montón de juguetes en mi…» → Раньше у меня в комнате была куча игруш… | — |
-| 20 | C~: выбор на слух | на слух «No sé exactamente cuántos años tenía en…» → Я не знаю точно, сколько мне было лет н… | — |
-| 21 | I: ввод | No recuerdo ___ el año de aquella foto.Я не помню точно год… → exactamente | — |
-| 22 | C: выбор | ___ de junio terminaba la escuela y nos íbamos a la granja. → A finales | — |
-| 23 | I: ввод | точно, ровно → exactamente | — |
-| 24 | I: ввод | куча друзей → un montón de amigos | — |
-| 25 | I: ввод | в конце лета → a finales de verano | — |
+| 9 | I: ввод | боевик → la película de acción | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la película de acción — боевик…) | — |
+| 11 | W | новое слово: a finales de — в конце (месяца, года) | — |
+| 12 | W | новое слово: en seguida — сразу же (то же, что enseguida) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (a finales de — в конце (месяца, года)…) | — |
+| 14 | I: ввод | сигарета → el cigarrillo | — |
+| 15 | W | новое слово: exactamente — точно, ровно | — |
+| 16 | W | новое слово: un montón de — куча, множество | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (exactamente — точно, ровно…) | — |
+| 18 | I~: диктант | на слух «en seguida» → en seguida | — |
+| 19 | M: пары | Соедините пары: 6 пар (la película de acción — боевик…) | — |
+| 20 | C~: выбор на слух | на слух «Antes tenía un montón de juguetes en mi…» → Раньше у меня в комнате была куча игруш… | — |
+| 21 | C~: выбор на слух | на слух «No sé exactamente cuántos años tenía en…» → Я не знаю точно, сколько мне было лет н… | — |
+| 22 | I: ввод | No recuerdo ___ el año de aquella foto.Я не помню точно год… → exactamente | — |
+| 23 | I: ввод | куча, множество → un montón de | — |
+| 24 | C: выбор | ___ de junio terminaba la escuela y nos íbamos a la granja. → A finales | — |
+| 25 | I: ввод | точно, ровно → exactamente | — |
+| 26 | I: ввод | куча друзей → un montón de amigos | — |
+| 27 | I: ввод | в конце лета → a finales de verano | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I W×2 M I~ M C~×2 I×2 C I×3`
 
 ## Урок `de_pequeno/escucha_vocab_insectos_ocio` — «На слух · Летние привычки»
 

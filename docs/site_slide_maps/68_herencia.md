@@ -9,8 +9,8 @@
 ## Урок `herencia/llamada` — «Doce cartas»
 
 - **Цель:** понять, почему отель достался именно ей.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el notario / la notaria, el trámite, quedarse con la boca abierta, hay que ver.
-- **Интерактив:** выбор 9, ввод 2, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el notario / la notaria, el trámite, quedarse con la boca abierta, hay que ver.
+- **Интерактив:** выбор 9, ввод 3, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,20 +26,21 @@
 | 10 | W | новое слово: hay que ver — надо же, подумать только | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (quedarse con la boca abi… — остолбенеть, открыть рот……) | — |
 | 12 | C: выбор |  → el notario / la notaria | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (el notario / la notaria — нотариус…) | — |
-| 14 | T: note + more | Teresa dice: Me alegro de que haya hecho esa pregunta. La pregunta ya está hecha. Por eso… | — |
-| 15 | C: выбор | «Me alegro de que hayas venido». ¿Dónde está la otra person… → Ya está aquí. | — |
-| 16 | B: сборка | hay que ver | — |
-| 17 | C: выбор | Para abrir un bar hacen falta muchos ___. — Чтобы открыть б… → trámites | — |
-| 18 | C: выбор | ¡___ cuánto ha crecido este niño! — Подумать только, как вы… → Hay que ver | — |
-| 19 | I: ввод | Они подписали договор при нотариусе. Firmaron el contrato d… → notario | — |
-| 20 | I: ввод | No supe qué decir: me quedé con la ___. → boca abierta | — |
-| 21 | B: сборка | Hay que ver, doce cartas y ni una respuesta. | — |
-| 22 | C~: выбор на слух | на слух «¡Hay que ver cuánto ha crecido este niñ…» → Подумать только, как вырос этот ребёнок! | — |
-| 23 | C~: выбор на слух | на слух «Para abrir un bar hacen falta muchos tr…» → Чтобы открыть бар, нужно пройти много ф… | — |
-| 24 | F: мастер фраз | ¡Me he quedado con la boca abierta! | — |
+| 13 | I: ввод | ¿Cómo se dice «формальность, оформление бумаг»? (con el o l… → el trámite | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (el notario / la notaria — нотариус…) | — |
+| 15 | T: note + more | Teresa dice: Me alegro de que haya hecho esa pregunta. La pregunta ya está hecha. Por eso… | — |
+| 16 | C: выбор | «Me alegro de que hayas venido». ¿Dónde está la otra person… → Ya está aquí. | — |
+| 17 | B: сборка | hay que ver | — |
+| 18 | C: выбор | Para abrir un bar hacen falta muchos ___. — Чтобы открыть б… → trámites | — |
+| 19 | C: выбор | ¡___ cuánto ha crecido este niño! — Подумать только, как вы… → Hay que ver | — |
+| 20 | I: ввод | Они подписали договор при нотариусе. Firmaron el contrato d… → notario | — |
+| 21 | I: ввод | No supe qué decir: me quedé con la ___. → boca abierta | — |
+| 22 | B: сборка | Hay que ver, doce cartas y ni una respuesta. | — |
+| 23 | C~: выбор на слух | на слух «¡Hay que ver cuánto ha crecido este niñ…» → Подумать только, как вырос этот ребёнок! | — |
+| 24 | C~: выбор на слух | на слух «Para abrir un bar hacen falta muchos tr…» → Чтобы открыть бар, нужно пройти много ф… | — |
+| 25 | F: мастер фраз | ¡Me he quedado con la boca abierta! | — |
 
-Сигнатура: `T(text+table) T(text+dialogue) C@llamada_68×3 W×2 M W×2 M V M T(note+more) C B C×2 I×2 B C~×2 F`
+Сигнатура: `T(text+table) T(text+dialogue) C@llamada_68×3 W×2 M W×2 M V I M T(note+more) C B C×2 I×2 B C~×2 F`
 
 ## Урок `herencia/que_haya` — «Me extraña que no hayan llamado»
 
@@ -75,8 +76,8 @@
 ## Урок `herencia/vocab_herencia` — «El testamento de don Anselmo»
 
 - **Цель:** рассказать, кому что досталось.
-- **Длина:** 36 шагов, около 17 минут. **Новая лексика:** la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario/a.
-- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario/a.
+- **Интерактив:** выбор 8, ввод 13, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -92,32 +93,34 @@
 | 10 | W | новое слово: el testamento — завещание | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el heredero / la heredera — наследник, наследница…) | — |
 | 12 | I: ввод | Se enfadaron por ___.Они поссорились из-за наследства. → la herencia | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (la herencia — наследство…) | — |
-| 14 | I: ввод | От наследства остался только рояль. De la ___ solo quedaba … → herencia | — |
-| 15 | I: ввод | Наследника искали семь лет. Buscaron al ___ durante siete a… → heredero | — |
-| 16 | C: выбор | ___ la nariz de mi abuelo. — Нос мне достался от дедушки. → Heredé | — |
-| 17 | C: выбор | El ___ tenía once páginas. — В завещании было одиннадцать с… → testamento | — |
-| 18 | W | новое слово: poseer — владеть, обладать | — |
-| 19 | W | новое слово: la finca — имение, загородный участок с домом | — |
-| 20 | W | новое слово: inmobiliario/a — относящийся к недвижимости | — |
-| 21 | M: пары | Relaciona de memoria: 3 пар (poseer — владеть, обладать…) | — |
-| 22 | I: ввод | ¿Cómo se dice «завещание»? (con el o la) → el testamento | — |
-| 23 | M: пары | Relaciona las parejas: 3 пар (poseer — владеть, обладать…) | — |
-| 24 | C: выбор | ___ dos casas y ningún paraguas. — У него два дома и ни одн… → Posee | — |
-| 25 | C: выбор | Los precios ___ han vuelto a subir. — Цены на недвижимость … → inmobiliarios | — |
-| 26 | I~: диктант | на слух «la finca» → la finca | — |
-| 27 | I: ввод | Tiene tres hoteles y un barco. En un contrato: ___ tres hot… → posee | — |
-| 28 | I: ввод | Es una casa de campo con tierra y árboles. Es una ___. → finca | — |
-| 29 | I: ввод | Vende y alquila pisos. Trabaja en el mundo ___. → inmobiliario | — |
-| 30 | I: ввод | ¿De quién es el coche? En los papeles está a ___ de mi herm… → nombre | — |
-| 31 | I~: диктант | на слух «Buscaron al heredero durante siete años.» → heredero | — |
-| 32 | I~: диктант | на слух «Pasamos el verano en la finca de mis tí…» → finca | — |
-| 33 | B: сборка | Se enfadaron por la herencia. | — |
-| 34 | B: сборка | Pasamos el verano en la finca de mis tíos. | — |
-| 35 | O: письмо по признакам | ¿Qué has heredado de tu familia? Puede ser un reloj, una re…; образец: He heredado de mi abuela una receta de … | — |
-| 36 | F: мастер фраз | El piano y la deuda no se separan. | — |
+| 13 | I: ввод | ¿Cómo se dice «получить в наследство, унаследовать»? → heredar | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (la herencia — наследство…) | — |
+| 15 | I: ввод | От наследства остался только рояль. De la ___ solo quedaba … → herencia | — |
+| 16 | I: ввод | Наследника искали семь лет. Buscaron al ___ durante siete a… → heredero | — |
+| 17 | C: выбор | ___ la nariz de mi abuelo. — Нос мне достался от дедушки. → Heredé | — |
+| 18 | C: выбор | El ___ tenía once páginas. — В завещании было одиннадцать с… → testamento | — |
+| 19 | W | новое слово: poseer — владеть, обладать | — |
+| 20 | W | новое слово: la finca — имение, загородный участок с домом | — |
+| 21 | W | новое слово: inmobiliario/a — относящийся к недвижимости | — |
+| 22 | M: пары | Relaciona de memoria: 3 пар (poseer — владеть, обладать…) | — |
+| 23 | I: ввод | ¿Cómo se dice «завещание»? (con el o la) → el testamento | — |
+| 24 | M: пары | Relaciona las parejas: 3 пар (poseer — владеть, обладать…) | — |
+| 25 | C: выбор | ___ dos casas y ningún paraguas. — У него два дома и ни одн… → Posee | — |
+| 26 | C: выбор | Los precios ___ han vuelto a subir. — Цены на недвижимость … → inmobiliarios | — |
+| 27 | I~: диктант | на слух «la finca» → la finca | — |
+| 28 | I: ввод | ¿Cómo se dice «владеть, обладать»? → poseer | — |
+| 29 | I: ввод | Tiene tres hoteles y un barco. En un contrato: ___ tres hot… → posee | — |
+| 30 | I: ввод | Es una casa de campo con tierra y árboles. Es una ___. → finca | — |
+| 31 | I: ввод | Vende y alquila pisos. Trabaja en el mundo ___. → inmobiliario | — |
+| 32 | I: ввод | ¿De quién es el coche? En los papeles está a ___ de mi herm… → nombre | — |
+| 33 | I~: диктант | на слух «Buscaron al heredero durante siete años.» → heredero | — |
+| 34 | I~: диктант | на слух «Pasamos el verano en la finca de mis tí…» → finca | — |
+| 35 | B: сборка | Se enfadaron por la herencia. | — |
+| 36 | B: сборка | Pasamos el verano en la finca de mis tíos. | — |
+| 37 | O: письмо по признакам | ¿Qué has heredado de tu familia? Puede ser un reloj, una re…; образец: He heredado de mi abuela una receta de … | — |
+| 38 | F: мастер фраз | El piano y la deuda no se separan. | — |
 
-Сигнатура: `T(text+reading) C@testamento_68×4 W×2 M W×2 M I M I×2 C×2 W×3 M I M C×2 I~ I×4 I~×2 B×2 O F`
+Сигнатура: `T(text+reading) C@testamento_68×4 W×2 M W×2 M I×2 M I×2 C×2 W×3 M I M C×2 I~ I×5 I~×2 B×2 O F`
 
 ## Урок `herencia/escucha_herencia` — «На слух · Нотариус звонит»
 
@@ -173,8 +176,8 @@
 ## Урок `herencia/vocab_tio` — «El hombre de la cuchara»
 
 - **Цель:** рассказать о человеке, которого почти никто не знал.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** el tío abuelo, el tatarabuelo, el bautizo, la vejez, ser de buen genio, noble, enterrar, vamos tirando.
-- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el tío abuelo, el tatarabuelo, el bautizo, la vejez, ser de buen genio, noble, enterrar, vamos tirando.
+- **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -189,37 +192,39 @@
 | 9 | W | новое слово: la vejez — старость | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el bautizo — крестины…) | — |
 | 11 | I: ввод | ¿Cómo se dice «прапрадед»? (con el o la) → el tatarabuelo | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el tío abuelo — двоюродный дед…) | — |
-| 13 | I: ввод | От моего прапрадеда осталась только фотография. De mi ___ s… → tatarabuelo | — |
-| 14 | I: ввод | На крестинах отец плакал больше, чем девочка. En el ___ llo… → bautizo | — |
-| 15 | C: выбор | Pasé el verano en casa de mi ___. — Я провёл лето у двоюрод… → tío abuelo | — |
-| 16 | C: выбор | Dice que la ___ empieza mañana. — Он говорит, что старость … → vejez | — |
-| 17 | W | новое слово: ser de buen genio — быть добродушным, иметь лёгкий характер | — |
-| 18 | W | новое слово: noble — благородный; знатный | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (ser de buen genio — быть добродушным, иметь ……) | — |
-| 20 | I: ввод | Nos vimos en ___ de Nuria.Мы виделись на крестинах Нурии. → el bautizo | — |
-| 21 | W | новое слово: enterrar — хоронить; закапывать | — |
-| 22 | W | новое слово: vamos tirando — потихоньку, живём помаленьку | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (enterrar — хоронить; закапывать…) | — |
-| 24 | I~: диктант | на слух «noble» → noble | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (ser de buen genio — быть добродушным, иметь ……) | — |
-| 26 | C: выбор | Perdonar una deuda es ___ y caro. — Простить долг — благоро… → noble | — |
-| 27 | C: выбор | Ricos no somos, pero ___. — Богатыми нас не назовёшь, но жи… → vamos tirando | — |
-| 28 | I: ввод | ¿Cómo se dice «хоронить; закапывать»? → enterrar | — |
-| 29 | I: ввод | En 1992 fue al ___ de Nuria con una cuchara de plata. → bautizo | — |
-| 30 | I: ввод | Nunca se enfadaba: era de buen ___. → genio | — |
-| 31 | I: ввод | Vivió noventa y ocho años y pasó la ___ solo. → vejez | — |
-| 32 | I: ввод | Lo ___ un martes, y solo fueron cuatro personas. (ellos) → enterraron | — |
-| 33 | C~: выбор на слух | на слух «El perro ha enterrado mis llaves en el …» → Собака закопала мои ключи в саду. | — |
-| 34 | C~: выбор на слух | на слух «Ricos no somos, pero vamos tirando.» → Богатыми нас не назовёшь, но живём пома… | — |
-| 35 | I~: диктант | на слух «Pasé el verano en casa de mi tío abuelo.» → tío abuelo | — |
-| 36 | I~: диктант | на слух «Dice que la vejez empieza mañana.» → vejez | — |
-| 37 | B: сборка | El hotel lo construyó su tatarabuelo. | — |
-| 38 | B: сборка | Perdonar una deuda es noble y caro. | — |
-| 39 | O: письмо по признакам | Cuenta en dos o tres frases cómo es o cómo era alguien de t…; образец: Mi tía abuela Carmen era de buen genio,… | — |
-| 40 | F: мастер фраз | ¿Qué tal? — Vamos tirando. | — |
+| 12 | I: ввод | ¿Cómo se dice «двоюродный дед»? (con el o la) → el tío abuelo | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el tío abuelo — двоюродный дед…) | — |
+| 14 | I: ввод | От моего прапрадеда осталась только фотография. De mi ___ s… → tatarabuelo | — |
+| 15 | I: ввод | На крестинах отец плакал больше, чем девочка. En el ___ llo… → bautizo | — |
+| 16 | C: выбор | Pasé el verano en casa de mi ___. — Я провёл лето у двоюрод… → tío abuelo | — |
+| 17 | C: выбор | Dice que la ___ empieza mañana. — Он говорит, что старость … → vejez | — |
+| 18 | W | новое слово: ser de buen genio — быть добродушным, иметь лёгкий характер | — |
+| 19 | W | новое слово: noble — благородный; знатный | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (ser de buen genio — быть добродушным, иметь ……) | — |
+| 21 | I: ввод | Nos vimos en ___ de Nuria.Мы виделись на крестинах Нурии. → el bautizo | — |
+| 22 | I: ввод | ¿Cómo se dice «старость»? (con el o la) → la vejez | — |
+| 23 | W | новое слово: enterrar — хоронить; закапывать | — |
+| 24 | W | новое слово: vamos tirando — потихоньку, живём помаленьку | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (enterrar — хоронить; закапывать…) | — |
+| 26 | I~: диктант | на слух «noble» → noble | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (ser de buen genio — быть добродушным, иметь ……) | — |
+| 28 | C: выбор | Perdonar una deuda es ___ y caro. — Простить долг — благоро… → noble | — |
+| 29 | C: выбор | Ricos no somos, pero ___. — Богатыми нас не назовёшь, но жи… → vamos tirando | — |
+| 30 | I: ввод | ¿Cómo se dice «хоронить; закапывать»? → enterrar | — |
+| 31 | I: ввод | En 1992 fue al ___ de Nuria con una cuchara de plata. → bautizo | — |
+| 32 | I: ввод | Nunca se enfadaba: era de buen ___. → genio | — |
+| 33 | I: ввод | Vivió noventa y ocho años y pasó la ___ solo. → vejez | — |
+| 34 | I: ввод | Lo ___ un martes, y solo fueron cuatro personas. (ellos) → enterraron | — |
+| 35 | C~: выбор на слух | на слух «El perro ha enterrado mis llaves en el …» → Собака закопала мои ключи в саду. | — |
+| 36 | C~: выбор на слух | на слух «Ricos no somos, pero vamos tirando.» → Богатыми нас не назовёшь, но живём пома… | — |
+| 37 | I~: диктант | на слух «Pasé el verano en casa de mi tío abuelo.» → tío abuelo | — |
+| 38 | I~: диктант | на слух «Dice que la vejez empieza mañana.» → vejez | — |
+| 39 | B: сборка | El hotel lo construyó su tatarabuelo. | — |
+| 40 | B: сборка | Perdonar una deuda es noble y caro. | — |
+| 41 | O: письмо по признакам | Cuenta en dos o tres frases cómo es o cómo era alguien de t…; образец: Mi tía abuela Carmen era de buen genio,… | — |
+| 42 | F: мастер фраз | ¿Qué tal? — Vamos tirando. | — |
 
-Сигнатура: `T(text+table+dialogue) C@madre_68×3 W×2 M W×2 M I M I×2 C×2 W×2 M I W×2 M I~ M C×2 I×5 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@madre_68×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I×2 W×2 M I~ M C×2 I×5 C~×2 I~×2 B×2 O F`
 
 ## Урок `herencia/repaso_uno` — «Вспоминаем · хор · сцена»
 
@@ -245,8 +250,8 @@
 ## Урок `herencia/carta` — «La carta número doce»
 
 - **Цель:** понять официальное письмо и заметить, о чём оно молчит.
-- **Длина:** 24 шага, около 13 минут. **Новая лексика:** no obstante, visto que, a más tardar.
-- **Интерактив:** выбор 9, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 14 минут. **Новая лексика:** no obstante, visto que, a más tardar.
+- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -264,24 +269,25 @@
 | 12 | T: table + more | A una notaria y a una amiga | — |
 | 13 | I: ввод | Ввиду того что света нет, ужинаем в пять. ___ no hay luz, c… → Visto que | — |
 | 14 | I~: диктант | на слух «visto que» → visto que | — |
-| 15 | C: выбор | La obra termina, ___, en junio. — Ремонт закончится самое п… → a más tardar | — |
-| 16 | I: ввод | Quiero ir, pero no tengo botas. → Quiero ir. ___, no tengo … → No obstante | — |
-| 17 | I: ввод | Como no conozco la deuda, prefiero esperar. → ___ no conozc… → Visto que | — |
-| 18 | C: выбор | «Le ruego que me envíe una copia». → A una notaria. | — |
-| 19 | C: выбор | «Siento que no puedas venir». → A una amiga. | — |
-| 20 | C~: выбор на слух | на слух «Visto que no hay luz, cenamos a las cin…» → Ввиду того что света нет, ужинаем в пят… | — |
-| 21 | B: сборка | Nieva. No obstante, el cartero llega. | — |
-| 22 | B: сборка | Visto que no viene nadie, cerramos. | — |
-| 23 | O: письмо по признакам | La carta no lo explica todo. Escribe a Teresa dos o tres pr…; образец: ¿A cuánto sube la deuda y quién la paga… | — |
-| 24 | F: мастер фраз | Venga, a más tardar, el 15 de febrero. | — |
+| 15 | I: ввод | ¿Cómo se dice «самое позднее, не позднее»? → a más tardar | — |
+| 16 | C: выбор | La obra termina, ___, en junio. — Ремонт закончится самое п… → a más tardar | — |
+| 17 | I: ввод | Quiero ir, pero no tengo botas. → Quiero ir. ___, no tengo … → No obstante | — |
+| 18 | I: ввод | Como no conozco la deuda, prefiero esperar. → ___ no conozc… → Visto que | — |
+| 19 | C: выбор | «Le ruego que me envíe una copia». → A una notaria. | — |
+| 20 | C: выбор | «Siento que no puedas venir». → A una amiga. | — |
+| 21 | C~: выбор на слух | на слух «Visto que no hay luz, cenamos a las cin…» → Ввиду того что света нет, ужинаем в пят… | — |
+| 22 | B: сборка | Nieva. No obstante, el cartero llega. | — |
+| 23 | B: сборка | Visto que no viene nadie, cerramos. | — |
+| 24 | O: письмо по признакам | La carta no lo explica todo. Escribe a Teresa dos o tres pr…; образец: ¿A cuánto sube la deuda y quién la paga… | — |
+| 25 | F: мастер фраз | Venga, a más tardar, el 15 de febrero. | — |
 
-Сигнатура: `T(text+table+reading) C@carta_68×5 W×3 M×2 T(table+more) I I~ C I×2 C×2 C~ B×2 O F`
+Сигнатура: `T(text+table+reading) C@carta_68×5 W×3 M×2 T(table+more) I I~ I C I×2 C×2 C~ B×2 O F`
 
 ## Урок `herencia/vocab_papeles` — «El color de los papeles»
 
 - **Цель:** разобраться, кто за что отвечает и что делать сначала.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la burocracia, el lío, entrar en vigor, un sinfín de, declarar, establecer, de antemano, hacerse cargo de.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** la burocracia, el lío, entrar en vigor, un sinfín de, declarar, establecer, de antemano, hacerse cargo de.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -296,37 +302,39 @@
 | 9 | W | новое слово: un sinfín de — бесконечное множество | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (entrar en vigor — вступать в силу…) | — |
 | 11 | I: ввод | ___ no tiene prisa.Бюрократия не торопится. → la burocracia | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la burocracia — бюрократия…) | — |
-| 13 | I: ввод | Из-за бюрократии ремонт начался только осенью. Con tanta __… → burocracia | — |
-| 14 | I: ввод | Он влип в неприятности, потому что не прочитал письмо. Se m… → lío | — |
-| 15 | C: выбор | El contrato ___ ayer. — Договор вступил в силу вчера. → entró en vigor | — |
-| 16 | C: выбор | Me hizo ___ preguntas. — Она задала мне бесчисленное множес… → un sinfín de | — |
-| 17 | W | новое слово: declarar — заявлять; декларировать | — |
-| 18 | W | новое слово: establecer — устанавливать | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (declarar — заявлять; декларировать…) | — |
-| 20 | I: ввод | Hay ___ papeles.Бумаг бесконечное множество. → un sinfín de | — |
-| 21 | W | новое слово: de antemano — заранее | — |
-| 22 | W | новое слово: hacerse cargo de — брать на себя, отвечать за | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (de antemano — заранее…) | — |
-| 24 | I~: диктант | на слух «declarar» → declarar | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (declarar — заявлять; декларировать…) | — |
-| 26 | C: выбор | El alcalde ___ que no sabía nada. — Мэр заявил, что ничего … → declaró | — |
-| 27 | C: выбор | Vamos a ___ un horario. — Давайте установим расписание. → establecer | — |
-| 28 | B: сборка | hacerse cargo de | — |
-| 29 | I: ввод | Los niños tienen hambre. —Tranquilo, yo me hago ___ de la c… → cargo | — |
-| 30 | I: ввод | No ha contestado todavía, pero le escribo: «Gracias de ___ … → antemano | — |
-| 31 | I: ввод | La ley nueva entra en ___ el uno de marzo. → vigor | — |
-| 32 | I: ввод | Hay un ___ de cosas que firmar. → sinfín | — |
-| 33 | C~: выбор на слух | на слух «Se metió en un lío por no leer la carta.» → Он влип в неприятности, потому что не п… | — |
-| 34 | C~: выбор на слух | на слух «¿Quién se hace cargo de la deuda?» → Кто берёт на себя долг? | — |
-| 35 | I~: диктант | на слух «Con tanta burocracia, la obra empezó en…» → burocracia | — |
-| 36 | I~: диктант | на слух «El alcalde declaró que no sabía nada.» → declaró | — |
-| 37 | B: сборка | La ley entra en vigor en marzo. | — |
-| 38 | B: сборка | Yo me hago cargo de la cena. | — |
-| 39 | O: письмо по признакам | Un amigo se muda a tu ciudad. Explícale en tres frases qué …; образец: Primero pide cita en el ayuntamiento y … | — |
-| 40 | F: мастер фраз | Se lo digo de antemano, para que no se asuste. | — |
+| 12 | I: ввод | ¿Cómo se dice «путаница; неприятности»? (con el o la) → el lío | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la burocracia — бюрократия…) | — |
+| 14 | I: ввод | Из-за бюрократии ремонт начался только осенью. Con tanta __… → burocracia | — |
+| 15 | I: ввод | Он влип в неприятности, потому что не прочитал письмо. Se m… → lío | — |
+| 16 | C: выбор | El contrato ___ ayer. — Договор вступил в силу вчера. → entró en vigor | — |
+| 17 | C: выбор | Me hizo ___ preguntas. — Она задала мне бесчисленное множес… → un sinfín de | — |
+| 18 | W | новое слово: declarar — заявлять; декларировать | — |
+| 19 | W | новое слово: establecer — устанавливать | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (declarar — заявлять; декларировать…) | — |
+| 21 | I: ввод | Hay ___ papeles.Бумаг бесконечное множество. → un sinfín de | — |
+| 22 | W | новое слово: de antemano — заранее | — |
+| 23 | W | новое слово: hacerse cargo de — брать на себя, отвечать за | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (de antemano — заранее…) | — |
+| 25 | I~: диктант | на слух «declarar» → declarar | — |
+| 26 | I: ввод | ¿Cómo se dice «устанавливать»? → establecer | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (declarar — заявлять; декларировать…) | — |
+| 28 | C: выбор | El alcalde ___ que no sabía nada. — Мэр заявил, что ничего … → declaró | — |
+| 29 | C: выбор | Vamos a ___ un horario. — Давайте установим расписание. → establecer | — |
+| 30 | B: сборка | hacerse cargo de | — |
+| 31 | I: ввод | Los niños tienen hambre. —Tranquilo, yo me hago ___ de la c… → cargo | — |
+| 32 | I: ввод | No ha contestado todavía, pero le escribo: «Gracias de ___ … → antemano | — |
+| 33 | I: ввод | La ley nueva entra en ___ el uno de marzo. → vigor | — |
+| 34 | I: ввод | Hay un ___ de cosas que firmar. → sinfín | — |
+| 35 | C~: выбор на слух | на слух «Se metió en un lío por no leer la carta.» → Он влип в неприятности, потому что не п… | — |
+| 36 | C~: выбор на слух | на слух «¿Quién se hace cargo de la deuda?» → Кто берёт на себя долг? | — |
+| 37 | I~: диктант | на слух «Con tanta burocracia, la obra empezó en…» → burocracia | — |
+| 38 | I~: диктант | на слух «El alcalde declaró que no sabía nada.» → declaró | — |
+| 39 | B: сборка | La ley entra en vigor en marzo. | — |
+| 40 | B: сборка | Yo me hago cargo de la cena. | — |
+| 41 | O: письмо по признакам | Un amigo se muda a tu ciudad. Explícale en tres frases qué …; образец: Primero pide cita en el ayuntamiento y … | — |
+| 42 | F: мастер фраз | Se lo digo de antemano, para que no se asuste. | — |
 
-Сигнатура: `T(text+dialogue) C@papeles_68×3 W×2 M W×2 M I M I×2 C×2 W×2 M I W×2 M I~ M C×2 B I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+dialogue) C@papeles_68×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I W×2 M I~ I M C×2 B I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `herencia/un_doceavo` — «Un cuarentavo de piano»
 

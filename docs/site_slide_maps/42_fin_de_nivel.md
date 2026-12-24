@@ -175,8 +175,8 @@
 ## Урок `fin_de_nivel/lectura` — «Un viaje inolvidable»
 
 - **Цель:** прочитать рассказ о поездке и найти в нём все времена A2.
-- **Длина:** 14 шагов, около 7 минут. **Новая лексика:** inolvidable, lleno/a.
-- **Интерактив:** выбор 7, ввод 2, пары 1, группы 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 2 заданий.
+- **Длина:** 15 шагов, около 7 минут. **Новая лексика:** inolvidable, lleno/a.
+- **Интерактив:** выбор 7, ввод 3, пары 1, группы 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -184,18 +184,19 @@
 | 2 | W | новое слово: lleno/a — полный, заполненный | — |
 | 3 | M: пары | Найдите пары по памяти: 2 пар (inolvidable — незабываемый…) | — |
 | 4 | C: выбор |  → lleno/a | — |
-| 5 | T: text + reading | Ирина пишет в блог о поездке в Кордову. | — |
-| 6 | C: выбор | ¿Cuándo llegaron a Córdoba? → El viernes por la noche. | `cordoba` |
-| 7 | C: выбор | ¿Cómo era el hotel? → Una casa antigua con un patio. | `cordoba` |
-| 8 | C: выбор | ¿Qué pasó mientras hacían fotos? → Olga perdió su cartera. | `cordoba` |
-| 9 | C: выбор | ¿Cómo es Córdoba para Irina? → Más pequeña y más tranquila que Madrid. | `cordoba` |
-| 10 | C: выбор | ¿Cuándo es mejor ir a Córdoba? → En primavera. | `cordoba` |
-| 11 | S: группы | Как было или что случилось?: как было (фон) / что случилось (событие) | `cordoba` |
-| 12 | I: ввод | Как в тексте сказано «Это была незабываемая поездка»? → Fue un viaje inolvidable | `cordoba` |
-| 13 | I: ввод | ¿Qué compró Irina para su familia? → Recuerdos | `cordoba` |
-| 14 | C~: выбор на слух | на слух «Los patios de Córdoba están llenos de f…» → Дворики Кордовы полны цветов. | — |
+| 5 | I: ввод | незабываемый → inolvidable | — |
+| 6 | T: text + reading | Ирина пишет в блог о поездке в Кордову. | — |
+| 7 | C: выбор | ¿Cuándo llegaron a Córdoba? → El viernes por la noche. | `cordoba` |
+| 8 | C: выбор | ¿Cómo era el hotel? → Una casa antigua con un patio. | `cordoba` |
+| 9 | C: выбор | ¿Qué pasó mientras hacían fotos? → Olga perdió su cartera. | `cordoba` |
+| 10 | C: выбор | ¿Cómo es Córdoba para Irina? → Más pequeña y más tranquila que Madrid. | `cordoba` |
+| 11 | C: выбор | ¿Cuándo es mejor ir a Córdoba? → En primavera. | `cordoba` |
+| 12 | S: группы | Как было или что случилось?: как было (фон) / что случилось (событие) | `cordoba` |
+| 13 | I: ввод | Как в тексте сказано «Это была незабываемая поездка»? → Fue un viaje inolvidable | `cordoba` |
+| 14 | I: ввод | ¿Qué compró Irina para su familia? → Recuerdos | `cordoba` |
+| 15 | C~: выбор на слух | на слух «Los patios de Córdoba están llenos de f…» → Дворики Кордовы полны цветов. | — |
 
-Сигнатура: `W×2 M V T(text+reading) C@cordoba×5 S I@cordoba×2 C~`
+Сигнатура: `W×2 M V I T(text+reading) C@cordoba×5 S I@cordoba×2 C~`
 
 ## Урок `fin_de_nivel/repaso_mundo_hispano_1` — «Вспоминаем · акцент · интересный»
 
@@ -294,13 +295,13 @@
 ## Урок `fin_de_nivel/proyecto` — «Рассказ о поездке»
 
 - **Цель:** рассказать о своей поездке в разговоре и письменно — итоговый проект A2.
-- **Длина:** 10 шагов, около 11 минут. **Новая лексика:** нет.
-- **Интерактив:** ввод 2, сборка 1, письмо 5; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 10 шагов, около 10 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 2, ввод 1, письмо 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I~: диктант | на слух «En México se dice «carro» y en España, …» → En México se dice carro y en España coc… | — |
-| 2 | B: сборка | En Nochevieja se comen doce uvas. | — |
+| 1 | C: выбор | En Argentina, ¿cómo se dice «nevera»? → heladera | — |
+| 2 | C: выбор | En España se ___ tapas en los bares. → comen | — |
 | 3 | T: mission | Рассказ о поездке | — |
 | 4 | H: ход разговора (письмо) | Diego: ¿Cuál es el mejor viaje de tu vida? ¿Adónde fuist… → ответить от себя; образец: Fui a Valencia el verano pasado con mi … | — |
 | 5 | H: ход разговора (письмо) | Diego: ¿Y cómo era? ¿Qué tiempo hacía? → ответить от себя; образец: Era una ciudad muy bonita, con playa. H… | — |

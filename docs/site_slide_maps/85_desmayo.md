@@ -9,8 +9,8 @@
 ## Урок `desmayo/cocina` — «Ni una»
 
 - **Цель:** понять, что случилось на кухне в двадцать минут третьего.
-- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** desmayarse, tenerse en pie, incorporarse, en el acto, no pasar de un susto.
-- **Интерактив:** выбор 8, ввод 5, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** desmayarse, tenerse en pie, incorporarse, en el acto, no pasar de un susto.
+- **Интерактив:** выбор 8, ввод 7, сборка 3, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: no pasar de un susto — отделаться лёгким испугом | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (en el acto — мгновенно, тут же…) | — |
 | 12 | B: сборка | tenerse en pie | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (desmayarse — упасть в обморок…) | — |
-| 14 | I: ввод | Увидев счёт, он упал в обморок, и официант взял с него ещё … → desmayó | — |
-| 15 | I: ввод | Услышав слово «десерт», она приподнялась без посторонней по… → incorporó | — |
-| 16 | I: ввод | Se durmió ___.Он мгновенно уснул. → en el acto | — |
-| 17 | C: выбор | Después de aquella boda no ___ ni la tarta. — После той сва… → se tenía en pie | — |
-| 18 | C: выбор | Supo que no había wifi y ___ hizo la maleta. — Узнав, что в… → en el acto | — |
-| 19 | C: выбор | El fuego ___: solo se quemaron los espaguetis y el orgullo.… → no pasó de un susto | — |
-| 20 | B: сборка | Se desmayó de calor. | — |
-| 21 | B: сборка | Se durmió en el acto. | — |
-| 22 | C~: выбор на слух | на слух «Se desmayó al ver la cuenta, y el camar…» → Увидев счёт, он упал в обморок, и офици… | — |
-| 23 | C~: выбор на слух | на слух «El fuego no pasó de un susto: solo se q…» → Пожар обошёлся лёгким испугом: сгорели … | — |
-| 24 | I: ввод | No ___ incorpores tan rápido: la habitación todavía da vuel… → te | — |
-| 25 | I: ввод | Llevo dos noches sin dormir y no me ___ en pie. → tengo | — |
-| 26 | F: мастер фраз | Ni una. | — |
+| 13 | I: ввод | ¿Cómo se dice «упасть в обморок»? → desmayarse | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (desmayarse — упасть в обморок…) | — |
+| 15 | I: ввод | Увидев счёт, он упал в обморок, и официант взял с него ещё … → desmayó | — |
+| 16 | I: ввод | Услышав слово «десерт», она приподнялась без посторонней по… → incorporó | — |
+| 17 | I: ввод | Se durmió ___.Он мгновенно уснул. → en el acto | — |
+| 18 | I: ввод | ¿Cómo se dice «приподняться, сесть (лёжа)»? → incorporarse | — |
+| 19 | C: выбор | Después de aquella boda no ___ ni la tarta. — После той сва… → se tenía en pie | — |
+| 20 | C: выбор | Supo que no había wifi y ___ hizo la maleta. — Узнав, что в… → en el acto | — |
+| 21 | C: выбор | El fuego ___: solo se quemaron los espaguetis y el orgullo.… → no pasó de un susto | — |
+| 22 | B: сборка | Se desmayó de calor. | — |
+| 23 | B: сборка | Se durmió en el acto. | — |
+| 24 | C~: выбор на слух | на слух «Se desmayó al ver la cuenta, y el camar…» → Увидев счёт, он упал в обморок, и офици… | — |
+| 25 | C~: выбор на слух | на слух «El fuego no pasó de un susto: solo se q…» → Пожар обошёлся лёгким испугом: сгорели … | — |
+| 26 | I: ввод | No ___ incorpores tan rápido: la habitación todavía da vuel… → te | — |
+| 27 | I: ввод | Llevo dos noches sin dormir y no me ___ en pie. → tengo | — |
+| 28 | F: мастер фраз | Ni una. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cocina_85×3 W×3 M W×2 M B M I×3 C×3 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@cocina_85×3 W×3 M W×2 M B I M I×4 C×3 B×2 C~×2 I×2 F`
 
 ## Урок `desmayo/haber_comido` — «Por no haber comido»
 
@@ -76,8 +78,8 @@
 ## Урок `desmayo/vocab_ambulancia` — «Eso lo digo yo»
 
 - **Цель:** вызвать скорую: где, что случилось и как человек себя чувствует.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** la camilla, acudir, estabilizar, el costado, el vientre, las décimas, dar puntos, ahogar.
-- **Интерактив:** выбор 8, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** la camilla, acudir, estabilizar, el costado, el vientre, las décimas, dar puntos, ahogar.
+- **Интерактив:** выбор 8, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -91,39 +93,41 @@
 | 8 | W | новое слово: el costado — бок | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (estabilizar — стабилизировать…) | — |
 | 10 | I: ввод | ¿Cómo se dice «прийти, приехать (на зов)»? → acudir | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la camilla — носилки, каталка…) | — |
-| 12 | I: ввод | Он слез с носилок, выключил духовку и лёг обратно. Se bajó … → camilla | — |
-| 13 | I: ввод | Крика «Пожар!» никто не услышал, зато на крик «Торт!» сбежа… → acudió | — |
-| 14 | I: ввод | Он выровнял стол книгой по экономике: наконец-то она пригод… → Estabilizó | — |
-| 15 | I: ввод | Он всегда спит на одном боку, а другой бок годами не видит … → costado | — |
-| 16 | W | новое слово: el vientre — живот | — |
-| 17 | W | новое слово: las décimas — небольшая температура | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (el vientre — живот…) | — |
-| 19 | I~: диктант | на слух «estabilizar» → estabilizar | — |
-| 20 | W | новое слово: dar puntos — наложить швы | — |
-| 21 | W | новое слово: ahogar — душить; топить | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (dar puntos — наложить швы…) | — |
-| 23 | I: ввод | ¿Cómo se dice «небольшая температура»? (con el o la) → las décimas | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (el vientre — живот…) | — |
-| 25 | I: ввод | Он схватился за живот и посмотрел на майонез другими глазам… → vientre | — |
-| 26 | I: ввод | При температуре 37,3 мой муж уже диктует завещание. Con tre… → décimas | — |
-| 27 | I: ввод | ¿Cómo se dice «наложить швы»? → dar puntos | — |
-| 28 | I: ввод | Галстук его так душил, что он подарил его начальнику. La co… → ahogaba | — |
-| 29 | C: выбор | Le ___ en el dedo y, de paso, le cosieron un botón. — Ему з… → dieron puntos | — |
-| 30 | C: выбор | «¿Tiene fiebre?» El termómetro marca 37,4. → Unas décimas. | — |
-| 31 | C: выбор | «¿Puede andar?» No se tiene en pie. → No, traigan una camilla. | — |
-| 32 | C: выбор | «¿El corte es grande?» Se ve que sí. → Habrá que darle puntos. | — |
-| 33 | I: ввод | Ábranle la camisa: el cuello lo está (ahogar) ___. → ahogando | — |
-| 34 | I: ввод | Al oír los gritos, (acudir) ___ tres vecinos y un perro. → acudieron | — |
-| 35 | I~: диктант | на слух «Estabilizó la mesa con un libro de econ…» → Estabilizó | — |
-| 36 | I~: диктант | на слух «La corbata lo ahogaba tanto que se la r…» → ahogaba | — |
-| 37 | B: сборка | Lo sacaron en camilla. | — |
-| 38 | B: сборка | Me dieron puntos en la mano. | — |
-| 39 | C~: выбор на слух | на слух «Se bajó de la camilla para apagar el ho…» → Он слез с носилок, выключил духовку и л… | — |
-| 40 | C~: выбор на слух | на слух «Con tres décimas, mi marido ya dicta el…» → При температуре 37,3 мой муж уже диктуе… | — |
-| 41 | F: мастер фраз | Eso lo digo yo. | — |
+| 11 | I: ввод | ¿Cómo se dice «носилки, каталка»? (con el o la) → la camilla | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la camilla — носилки, каталка…) | — |
+| 13 | I: ввод | Он слез с носилок, выключил духовку и лёг обратно. Se bajó … → camilla | — |
+| 14 | I: ввод | Крика «Пожар!» никто не услышал, зато на крик «Торт!» сбежа… → acudió | — |
+| 15 | I: ввод | Он выровнял стол книгой по экономике: наконец-то она пригод… → Estabilizó | — |
+| 16 | I: ввод | Он всегда спит на одном боку, а другой бок годами не видит … → costado | — |
+| 17 | W | новое слово: el vientre — живот | — |
+| 18 | W | новое слово: las décimas — небольшая температура | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (el vientre — живот…) | — |
+| 20 | I~: диктант | на слух «estabilizar» → estabilizar | — |
+| 21 | I: ввод | ¿Cómo se dice «бок»? (con el o la) → el costado | — |
+| 22 | W | новое слово: dar puntos — наложить швы | — |
+| 23 | W | новое слово: ahogar — душить; топить | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (dar puntos — наложить швы…) | — |
+| 25 | I: ввод | ¿Cómo se dice «небольшая температура»? (con el o la) → las décimas | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (el vientre — живот…) | — |
+| 27 | I: ввод | Он схватился за живот и посмотрел на майонез другими глазам… → vientre | — |
+| 28 | I: ввод | При температуре 37,3 мой муж уже диктует завещание. Con tre… → décimas | — |
+| 29 | I: ввод | ¿Cómo se dice «наложить швы»? → dar puntos | — |
+| 30 | I: ввод | Галстук его так душил, что он подарил его начальнику. La co… → ahogaba | — |
+| 31 | C: выбор | Le ___ en el dedo y, de paso, le cosieron un botón. — Ему з… → dieron puntos | — |
+| 32 | C: выбор | «¿Tiene fiebre?» El termómetro marca 37,4. → Unas décimas. | — |
+| 33 | C: выбор | «¿Puede andar?» No se tiene en pie. → No, traigan una camilla. | — |
+| 34 | C: выбор | «¿El corte es grande?» Se ve que sí. → Habrá que darle puntos. | — |
+| 35 | I: ввод | Ábranle la camisa: el cuello lo está (ahogar) ___. → ahogando | — |
+| 36 | I: ввод | Al oír los gritos, (acudir) ___ tres vecinos y un perro. → acudieron | — |
+| 37 | I~: диктант | на слух «Estabilizó la mesa con un libro de econ…» → Estabilizó | — |
+| 38 | I~: диктант | на слух «La corbata lo ahogaba tanto que se la r…» → ahogaba | — |
+| 39 | B: сборка | Lo sacaron en camilla. | — |
+| 40 | B: сборка | Me dieron puntos en la mano. | — |
+| 41 | C~: выбор на слух | на слух «Se bajó de la camilla para apagar el ho…» → Он слез с носилок, выключил духовку и л… | — |
+| 42 | C~: выбор на слух | на слух «Con tres décimas, mi marido ya dicta el…» → При температуре 37,3 мой муж уже диктуе… | — |
+| 43 | F: мастер фраз | Eso lo digo yo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ambulancia_85×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@ambulancia_85×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ I W×2 M I M I×4 C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `desmayo/haya_haber` — «Siento… ¿quién lo hizo?»
 
@@ -180,8 +184,8 @@
 ## Урок `desmayo/vocab_alta` — «De alta y de baja»
 
 - **Цель:** понять врача при выписке и не спутать alta и baja.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** dar de alta, dar de baja, el analgésico, el calmante, la indigestión, progresivo, drástico.
-- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** dar de alta, dar de baja, el analgésico, el calmante, la indigestión, progresivo, drástico.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -205,26 +209,28 @@
 | 18 | W | новое слово: drástico — решительный, радикальный | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (la indigestión — несварение желудка…) | — |
 | 20 | I~: диктант | на слух «el calmante» → el calmante | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (la indigestión — несварение желудка…) | — |
-| 22 | I: ввод | У неё случилось несварение от новостей, и неделю она сидела… → indigestión | — |
-| 23 | I: ввод | Он бросал кофе постепенно: сначала сахар, потом чашку. Dejó… → progresiva | — |
-| 24 | I: ввод | ¿Cómo se dice «решительный, радикальный»? → drástico | — |
-| 25 | I: ввод | Решение было радикальным: они продали телевизор и познакоми… → drástica | — |
-| 26 | C: выбор | Puedes irte a casa: el hospital ya no te necesita. → Te dan de alta. | — |
-| 27 | C: выбор | No puedes trabajar hasta el lunes, y lo dice un papel. → Te dan de baja. | — |
-| 28 | C: выбор | «Volverá al trabajo poco a poco: primero, dos horas». → Es una vuelta progresiva. | — |
-| 29 | I: ввод | Me duele la cabeza. ¿Tienes un ___? (quita el dolor) → analgésico | — |
-| 30 | I: ввод | Nada de medias horas: la medida fue (drástico) ___. → drástica | — |
-| 31 | I: ввод | Está de ___ desde el lunes: no puede trabajar. → baja | — |
-| 32 | I~: диктант | на слух «El mejor calmante de la casa pesa cinco…» → calmante | — |
-| 33 | I~: диктант | на слух «La solución fue drástica: vendieron la …» → drástica | — |
-| 34 | B: сборка | Le dieron un calmante. | — |
-| 35 | B: сборка | Tuvo una indigestión. | — |
-| 36 | C~: выбор на слух | на слух «Lo dieron de baja por la espalda, y la …» → Ему дали больничный из-за спины, и спин… | — |
-| 37 | C~: выбор на слух | на слух «Dejó el café de forma progresiva: prime…» → Он бросал кофе постепенно: сначала саха… | — |
-| 38 | F: мастер фраз | Nada, tres veces al día. | — |
+| 21 | I: ввод | ¿Cómo se dice «обезболивающее»? (con el o la) → el analgésico | — |
+| 22 | M: пары | Relaciona las parejas: 3 пар (la indigestión — несварение желудка…) | — |
+| 23 | I: ввод | У неё случилось несварение от новостей, и неделю она сидела… → indigestión | — |
+| 24 | I: ввод | Он бросал кофе постепенно: сначала сахар, потом чашку. Dejó… → progresiva | — |
+| 25 | I: ввод | ¿Cómo se dice «решительный, радикальный»? → drástico | — |
+| 26 | I: ввод | ¿Cómo se dice «несварение желудка»? (con el o la) → la indigestión | — |
+| 27 | I: ввод | Решение было радикальным: они продали телевизор и познакоми… → drástica | — |
+| 28 | C: выбор | Puedes irte a casa: el hospital ya no te necesita. → Te dan de alta. | — |
+| 29 | C: выбор | No puedes trabajar hasta el lunes, y lo dice un papel. → Te dan de baja. | — |
+| 30 | C: выбор | «Volverá al trabajo poco a poco: primero, dos horas». → Es una vuelta progresiva. | — |
+| 31 | I: ввод | Me duele la cabeza. ¿Tienes un ___? (quita el dolor) → analgésico | — |
+| 32 | I: ввод | Nada de medias horas: la medida fue (drástico) ___. → drástica | — |
+| 33 | I: ввод | Está de ___ desde el lunes: no puede trabajar. → baja | — |
+| 34 | I~: диктант | на слух «El mejor calmante de la casa pesa cinco…» → calmante | — |
+| 35 | I~: диктант | на слух «La solución fue drástica: vendieron la …» → drástica | — |
+| 36 | B: сборка | Le dieron un calmante. | — |
+| 37 | B: сборка | Tuvo una indigestión. | — |
+| 38 | C~: выбор на слух | на слух «Lo dieron de baja por la espalda, y la …» → Ему дали больничный из-за спины, и спин… | — |
+| 39 | C~: выбор на слух | на слух «Dejó el café de forma progresiva: prime…» → Он бросал кофе постепенно: сначала саха… | — |
+| 40 | F: мастер фраз | Nada, tres veces al día. | — |
 
-Сигнатура: `T(text+dialogue) C@alta_85×2 W×2 M W×2 M I M I×2 C×2 W×3 M I~ M I×4 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+dialogue) C@alta_85×2 W×2 M W×2 M I M I×2 C×2 W×3 M I~ I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `desmayo/escucha_uno` — «На слух · Поднос и носилки»
 
@@ -252,8 +258,8 @@
 ## Урок `desmayo/informe` — «El informe de alta»
 
 - **Цель:** прочитать выписку, где вылечить надо не бровь.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** el exceso, nutrirse, recuperarse.
-- **Интерактив:** выбор 7, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** el exceso, nutrirse, recuperarse.
+- **Интерактив:** выбор 7, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -270,16 +276,17 @@
 | 11 | I: ввод | Его остановили за превышение скорости: он опаздывал на йогу… → exceso | — |
 | 12 | I: ввод | Она питается кофе и чужими проблемами. Se ___ de café y de … → nutre | — |
 | 13 | I: ввод | ¿Cómo se dice «поправиться, восстановиться»? → recuperarse | — |
-| 14 | I: ввод | От гриппа он оправился, а от советов тёщи — нет. Se ___ de … → recuperó | — |
-| 15 | C~: выбор на слух | на слух «Lo pararon por exceso de velocidad: lle…» → Его остановили за превышение скорости: … | — |
-| 16 | C~: выбор на слух | на слух «Se recuperó de la gripe, pero no de los…» → От гриппа он оправился, а от советов тё… | — |
-| 17 | B: сборка | Las plantas se nutren de la tierra. | — |
-| 18 | B: сборка | Se recupera muy rápido. | — |
-| 19 | C: выбор | Martín huele el pasillo y dice algo. ¿Qué frase le prohíbe … → Si yo estoy bien. | — |
-| 20 | O: письмо по признакам | Escribe la nota de Pilar para la puerta de la cocina: por q…; образец: Martín está de baja hasta el martes por… | — |
-| 21 | F: мастер фраз | Todavía. | — |
+| 14 | I: ввод | ¿Cómo se dice «избыток, излишек»? (con el o la) → el exceso | — |
+| 15 | I: ввод | От гриппа он оправился, а от советов тёщи — нет. Se ___ de … → recuperó | — |
+| 16 | C~: выбор на слух | на слух «Lo pararon por exceso de velocidad: lle…» → Его остановили за превышение скорости: … | — |
+| 17 | C~: выбор на слух | на слух «Se recuperó de la gripe, pero no de los…» → От гриппа он оправился, а от советов тё… | — |
+| 18 | B: сборка | Las plantas se nutren de la tierra. | — |
+| 19 | B: сборка | Se recupera muy rápido. | — |
+| 20 | C: выбор | Martín huele el pasillo y dice algo. ¿Qué frase le prohíbe … → Si yo estoy bien. | — |
+| 21 | O: письмо по признакам | Escribe la nota de Pilar para la puerta de la cocina: por q…; образец: Martín está de baja hasta el martes por… | — |
+| 22 | F: мастер фраз | Todavía. | — |
 
-Сигнатура: `T(text+table+reading) C@informe_85×4 W×3 M×2 I×4 C~×2 B×2 C O F`
+Сигнатура: `T(text+table+reading) C@informe_85×4 W×3 M×2 I×5 C~×2 B×2 C O F`
 
 ## Урок `desmayo/haber_avisado` — «¡Haber avisado!»
 
@@ -315,8 +322,8 @@
 ## Урок `desmayo/vocab_urgencias` — «Lo de usted»
 
 - **Цель:** поговорить в приёмном покое и понять, кого там правда жалеют.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** atropellar, el parto, prematuro, la criatura, la epidemia, prevenir, la prevención.
-- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** atropellar, el parto, prematuro, la criatura, la epidemia, prevenir, la prevención.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 5; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -331,35 +338,37 @@
 | 9 | W | новое слово: la criatura — малыш, ребёнок | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (prematuro — преждевременный; недонош……) | — |
 | 11 | I~: диктант | на слух «atropellar» → atropellar | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (atropellar — сбить, переехать…) | — |
-| 13 | I: ввод | Его сбила тележка из супермаркета, да ещё с него взяли день… → atropelló | — |
-| 14 | I: ввод | На родах громче кричал отец, а мать держала его за руку. En… → parto | — |
-| 15 | I: ввод | Аплодисменты были преждевременными: пианист пока только поз… → prematuro | — |
-| 16 | C: выбор | La ___ pesó tres kilos; la carpeta con los papeles, cuatro.… → criatura | — |
-| 17 | W | новое слово: la epidemia — эпидемия | — |
-| 18 | W | новое слово: prevenir — предупреждать, предотвращать | — |
-| 19 | W | новое слово: la prevención — профилактика, предупреждение | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (la epidemia — эпидемия…) | — |
-| 21 | I: ввод | ___ duerme.Малыш спит. → la criatura | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (la epidemia — эпидемия…) | — |
-| 23 | I: ввод | На экзамене вспыхнула эпидемия смеха, и первым заболел преп… → epidemia | — |
-| 24 | I: ввод | Чтобы не допустить ссор, они купили два телевизора и потеря… → prevenir | — |
-| 25 | I: ввод | ¿Cómo se dice «эпидемия»? (con el o la) → la epidemia | — |
-| 26 | I: ввод | Для профилактики она спрятала торт от самой себя. Por ___, … → prevención | — |
-| 27 | C: выбор | La niña tenía que nacer en septiembre y ha nacido hoy, 3 de… → El parto fue prematuro. | — |
-| 28 | C: выбор | Media oficina está en la cama con la misma tos. → Hay una epidemia. | — |
-| 29 | C: выбор | Te lavas las manos veinte veces en invierno, y no te pones … → Es prevención. | — |
-| 30 | I: ввод | Más vale ___ que curar. (hacer algo antes) → prevenir | — |
-| 31 | I: ввод | A mi vecino lo ___ una vaca. No fue la vaca: fue la cuesta.… → atropelló | — |
-| 32 | I~: диктант | на слух «Lo atropelló un carrito del supermercad…» → atropelló | — |
-| 33 | I~: диктант | на слух «Hubo una epidemia de risa en el examen,…» → epidemia | — |
-| 34 | B: сборка | Lo atropelló un coche. | — |
-| 35 | B: сборка | Es mejor prevenir que curar. | — |
-| 36 | C~: выбор на слух | на слух «En el parto gritó más el padre; la madr…» → На родах громче кричал отец, а мать дер… | — |
-| 37 | C~: выбор на слух | на слух «El aplauso fue prematuro: el pianista s…» → Аплодисменты были преждевременными: пиа… | — |
-| 38 | F: мастер фраз | Digo lo de usted. | — |
+| 12 | I: ввод | ¿Cómo se dice «роды»? (con el o la) → el parto | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (atropellar — сбить, переехать…) | — |
+| 14 | I: ввод | Его сбила тележка из супермаркета, да ещё с него взяли день… → atropelló | — |
+| 15 | I: ввод | На родах громче кричал отец, а мать держала его за руку. En… → parto | — |
+| 16 | I: ввод | Аплодисменты были преждевременными: пианист пока только поз… → prematuro | — |
+| 17 | C: выбор | La ___ pesó tres kilos; la carpeta con los papeles, cuatro.… → criatura | — |
+| 18 | W | новое слово: la epidemia — эпидемия | — |
+| 19 | W | новое слово: prevenir — предупреждать, предотвращать | — |
+| 20 | W | новое слово: la prevención — профилактика, предупреждение | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (la epidemia — эпидемия…) | — |
+| 22 | I: ввод | ___ duerme.Малыш спит. → la criatura | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (la epidemia — эпидемия…) | — |
+| 24 | I: ввод | На экзамене вспыхнула эпидемия смеха, и первым заболел преп… → epidemia | — |
+| 25 | I: ввод | Чтобы не допустить ссор, они купили два телевизора и потеря… → prevenir | — |
+| 26 | I: ввод | ¿Cómo se dice «эпидемия»? (con el o la) → la epidemia | — |
+| 27 | I: ввод | ¿Cómo se dice «профилактика, предупреждение»? (con el o la) → la prevención | — |
+| 28 | I: ввод | Для профилактики она спрятала торт от самой себя. Por ___, … → prevención | — |
+| 29 | C: выбор | La niña tenía que nacer en septiembre y ha nacido hoy, 3 de… → El parto fue prematuro. | — |
+| 30 | C: выбор | Media oficina está en la cama con la misma tos. → Hay una epidemia. | — |
+| 31 | C: выбор | Te lavas las manos veinte veces en invierno, y no te pones … → Es prevención. | — |
+| 32 | I: ввод | Más vale ___ que curar. (hacer algo antes) → prevenir | — |
+| 33 | I: ввод | A mi vecino lo ___ una vaca. No fue la vaca: fue la cuesta.… → atropelló | — |
+| 34 | I~: диктант | на слух «Lo atropelló un carrito del supermercad…» → atropelló | — |
+| 35 | I~: диктант | на слух «Hubo una epidemia de risa en el examen,…» → epidemia | — |
+| 36 | B: сборка | Lo atropelló un coche. | — |
+| 37 | B: сборка | Es mejor prevenir que curar. | — |
+| 38 | C~: выбор на слух | на слух «En el parto gritó más el padre; la madr…» → На родах громче кричал отец, а мать дер… | — |
+| 39 | C~: выбор на слух | на слух «El aplauso fue prematuro: el pianista s…» → Аплодисменты были преждевременными: пиа… | — |
+| 40 | F: мастер фраз | Digo lo de usted. | — |
 
-Сигнатура: `T(text+table+dialogue) C@sala_85×3 W×2 M W×2 M I~ M I×3 C W×3 M I M I×4 C×3 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@sala_85×3 W×2 M W×2 M I~ I M I×3 C W×3 M I M I×5 C×3 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `desmayo/repaso_dos` — «Вспоминаем · куча · чуточку»
 
@@ -385,8 +394,8 @@
 ## Урок `desmayo/vocab_cabeza` — «Una viga más»
 
 - **Цель:** сказать вслух о бессоннице и о том, что голова тоже болеет.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el insomnio, la salud mental, quitar un peso de encima, abusar de, deprimir, depresivo, el antidepresivo, la resaca.
-- **Интерактив:** выбор 10, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** el insomnio, la salud mental, quitar un peso de encima, abusar de, deprimir, depresivo, el antidepresivo, la resaca.
+- **Интерактив:** выбор 10, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -401,40 +410,42 @@
 | 9 | W | новое слово: abusar de — злоупотреблять | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (quitar un peso de encima — снять камень с души…) | — |
 | 11 | I: ввод | ¿Cómo se dice «бессонница»? (con el o la) → el insomnio | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el insomnio — бессонница…) | — |
-| 13 | I: ввод | Его бессонница и моя познакомились на кухне, перед холодиль… → insomnio | — |
-| 14 | I: ввод | Ради душевного здоровья по воскресеньям она не открывает пи… → salud mental | — |
-| 15 | C: выбор | Confesó que odiaba el gazpacho y se ___. — Он признался, чт… → quitó un peso de encima | — |
-| 16 | C: выбор | ___ la confianza de la gallina: le pidió dos huevos y un co… → Abusó de | — |
-| 17 | W | новое слово: deprimir — угнетать, вгонять в тоску | — |
-| 18 | W | новое слово: depresivo — депрессивный | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (deprimir — угнетать, вгонять в тоску…) | — |
-| 20 | I~: диктант | на слух «abusar de» → abusar de | — |
-| 21 | W | новое слово: el antidepresivo — антидепрессант | — |
-| 22 | W | новое слово: la resaca — похмелье | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el antidepresivo — антидепрессант…) | — |
-| 24 | I: ввод | ¿Cómo se dice «угнетать, вгонять в тоску»? → deprimir | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (deprimir — угнетать, вгонять в тоску…) | — |
-| 26 | I: ввод | Его угнетали понедельники, вторники и люди, которые говорил… → deprimían | — |
-| 27 | I: ввод | Это был депрессивный кот — пока не слышал, как открывают ба… → depresivo | — |
-| 28 | I: ввод | ¿Cómo se dice «похмелье»? (con el o la) → la resaca | — |
-| 29 | I: ввод | Она отменяла антидепрессант, как велела врач: постепенно, а… → antidepresivo | — |
-| 30 | I: ввод | Похмелье длилось два дня, а видео со свадьбы — всю жизнь. L… → resaca | — |
-| 31 | C: выбор | «Son las cuatro y ya conozco cada rincón del techo». → De insomnio. | — |
-| 32 | C: выбор | «Anoche brindamos por todos los santos, y hoy me duele hast… → De resaca. | — |
-| 33 | C: выбор | «Se lo conté todo a mi hermana y dormí diez horas». → Se quitó un peso de encima. | — |
-| 34 | I: ввод | Me (deprimir) ___ esta luz: cambia la bombilla. → deprime | — |
-| 35 | I: ввод | No abuses ___ las pastillas: una es una, no «una y media». → de | — |
-| 36 | I: ввод | ¡Qué ___ de encima me he quitado al decírtelo! → peso | — |
-| 37 | I~: диктант | на слух «Su insomnio y el mío se conocieron en l…» → insomnio | — |
-| 38 | I~: диктант | на слух «Abusó de la confianza de la gallina: le…» → Abusó de | — |
-| 39 | B: сборка | Cuida tu salud mental. | — |
-| 40 | B: сборка | No abuses de la sal. | — |
-| 41 | C~: выбор на слух | на слух «Su insomnio y el mío se conocieron en l…» → Его бессонница и моя познакомились на к… | — |
-| 42 | C~: выбор на слух | на слух «Abusó de la confianza de la gallina: le…» → Он злоупотребил доверием курицы: попрос… | — |
-| 43 | F: мастер фраз | Sería francés. | — |
+| 12 | I: ввод | ¿Cómo se dice «психическое здоровье»? (con el o la) → la salud mental | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el insomnio — бессонница…) | — |
+| 14 | I: ввод | Его бессонница и моя познакомились на кухне, перед холодиль… → insomnio | — |
+| 15 | I: ввод | Ради душевного здоровья по воскресеньям она не открывает пи… → salud mental | — |
+| 16 | C: выбор | Confesó que odiaba el gazpacho y se ___. — Он признался, чт… → quitó un peso de encima | — |
+| 17 | C: выбор | ___ la confianza de la gallina: le pidió dos huevos y un co… → Abusó de | — |
+| 18 | W | новое слово: deprimir — угнетать, вгонять в тоску | — |
+| 19 | W | новое слово: depresivo — депрессивный | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (deprimir — угнетать, вгонять в тоску…) | — |
+| 21 | I~: диктант | на слух «abusar de» → abusar de | — |
+| 22 | W | новое слово: el antidepresivo — антидепрессант | — |
+| 23 | W | новое слово: la resaca — похмелье | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el antidepresivo — антидепрессант…) | — |
+| 25 | I: ввод | ¿Cómo se dice «угнетать, вгонять в тоску»? → deprimir | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (deprimir — угнетать, вгонять в тоску…) | — |
+| 27 | I: ввод | Его угнетали понедельники, вторники и люди, которые говорил… → deprimían | — |
+| 28 | I: ввод | Это был депрессивный кот — пока не слышал, как открывают ба… → depresivo | — |
+| 29 | I: ввод | ¿Cómo se dice «похмелье»? (con el o la) → la resaca | — |
+| 30 | I: ввод | ¿Cómo se dice «антидепрессант»? (con el o la) → el antidepresivo | — |
+| 31 | I: ввод | Она отменяла антидепрессант, как велела врач: постепенно, а… → antidepresivo | — |
+| 32 | I: ввод | Похмелье длилось два дня, а видео со свадьбы — всю жизнь. L… → resaca | — |
+| 33 | C: выбор | «Son las cuatro y ya conozco cada rincón del techo». → De insomnio. | — |
+| 34 | C: выбор | «Anoche brindamos por todos los santos, y hoy me duele hast… → De resaca. | — |
+| 35 | C: выбор | «Se lo conté todo a mi hermana y dormí diez horas». → Se quitó un peso de encima. | — |
+| 36 | I: ввод | Me (deprimir) ___ esta luz: cambia la bombilla. → deprime | — |
+| 37 | I: ввод | No abuses ___ las pastillas: una es una, no «una y media». → de | — |
+| 38 | I: ввод | ¡Qué ___ de encima me he quitado al decírtelo! → peso | — |
+| 39 | I~: диктант | на слух «Su insomnio y el mío se conocieron en l…» → insomnio | — |
+| 40 | I~: диктант | на слух «Abusó de la confianza de la gallina: le…» → Abusó de | — |
+| 41 | B: сборка | Cuida tu salud mental. | — |
+| 42 | B: сборка | No abuses de la sal. | — |
+| 43 | C~: выбор на слух | на слух «Su insomnio y el mío se conocieron en l…» → Его бессонница и моя познакомились на к… | — |
+| 44 | C~: выбор на слух | на слух «Abusó de la confianza de la gallina: le…» → Он злоупотребил доверием курицы: попрос… | — |
+| 45 | F: мастер фраз | Sería francés. | — |
 
-Сигнатура: `T(text+table+dialogue) C@vigas_85×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@vigas_85×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I~ W×2 M I M I×6 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `desmayo/articulo` — «Siete días sin hacer nada»
 

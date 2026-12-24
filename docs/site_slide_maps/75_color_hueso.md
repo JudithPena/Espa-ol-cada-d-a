@@ -9,8 +9,8 @@
 ## Урок `color_hueso/once_blancos` — «Once blancos»
 
 - **Цель:** понять, о чём спорят два человека, которым вместе красить сорок номеров.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el color hueso, el color marfil, tirar a, de eso nada, no es para tanto.
-- **Интерактив:** выбор 10, ввод 3, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el color hueso, el color marfil, tirar a, de eso nada, no es para tanto.
+- **Интерактив:** выбор 10, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,20 +27,22 @@
 | 11 | W | новое слово: no es para tanto — не так всё страшно, не стоит того | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (de eso nada — ничего подобного, ещё че……) | — |
 | 13 | I: ввод | ¿Cómo se dice «отдавать (оттенком), быть ближе к»? → tirar a | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (el color hueso — цвет кости, молочно-белый…) | — |
-| 15 | T: note + more | En la puerta de la 12, Ignacio escribe: «nuevas paredes». Daryna lo cambia: «paredes nuev… | — |
-| 16 | C: выбор | «Paredes nuevas». ¿Cómo son? → Recién hechas. | — |
-| 17 | I: ввод | Tranquilo, ___.Спокойно, не так всё страшно. → no es para tanto | — |
-| 18 | C: выбор | Eligió el ___ porque el blanco le parecía un médico. — Он в… → color hueso | — |
-| 19 | C: выбор | —Ya has fregado, ¿no? —___. — — Ты ведь уже вымыл посуду? —… → De eso nada | — |
-| 20 | C: выбор | Lloró una hora por el corte de pelo, y ___: el pelo crece. … → no era para tanto | — |
-| 21 | I: ввод | Рояль потерял клавишу цвета слоновой кости и приобрёл тишин… → color marfil | — |
-| 22 | B: сборка | —Ya has fregado, ¿no? —De eso nada. | — |
-| 23 | C~: выбор на слух | на слух «Tiene el pelo rubio tirando a ninguno.» → Волосы у него светлые, с переходом в от… | — |
-| 24 | C~: выбор на слух | на слух «Lloró una hora por el corte de pelo, y …» → Она час проплакала из-за стрижки, а зря… | — |
-| 25 | F: мастер фраз | Ese ve los once. | — |
+| 14 | I: ввод | ¿Cómo se dice «цвет кости, молочно-белый»? (con el o la) → el color hueso | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (el color hueso — цвет кости, молочно-белый…) | — |
+| 16 | T: note + more | En la puerta de la 12, Ignacio escribe: «nuevas paredes». Daryna lo cambia: «paredes nuev… | — |
+| 17 | C: выбор | «Paredes nuevas». ¿Cómo son? → Recién hechas. | — |
+| 18 | I: ввод | Tranquilo, ___.Спокойно, не так всё страшно. → no es para tanto | — |
+| 19 | I: ввод | ¿Cómo se dice «цвет слоновой кости»? (con el o la) → el color marfil | — |
+| 20 | C: выбор | Eligió el ___ porque el blanco le parecía un médico. — Он в… → color hueso | — |
+| 21 | C: выбор | —Ya has fregado, ¿no? —___. — — Ты ведь уже вымыл посуду? —… → De eso nada | — |
+| 22 | C: выбор | Lloró una hora por el corte de pelo, y ___: el pelo crece. … → no era para tanto | — |
+| 23 | I: ввод | Рояль потерял клавишу цвета слоновой кости и приобрёл тишин… → color marfil | — |
+| 24 | B: сборка | —Ya has fregado, ¿no? —De eso nada. | — |
+| 25 | C~: выбор на слух | на слух «Tiene el pelo rubio tirando a ninguno.» → Волосы у него светлые, с переходом в от… | — |
+| 26 | C~: выбор на слух | на слух «Lloró una hora por el corte de pelo, y …» → Она час проплакала из-за стрижки, а зря… | — |
+| 27 | F: мастер фраз | Ese ve los once. | — |
 
-Сигнатура: `T(text+table+dialogue) C@blancos_75×4 W×3 M W×2 M I M T(note+more) C I C×3 I B C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@blancos_75×4 W×3 M W×2 M I×2 M T(note+more) C I×2 C×3 I B C~×2 F`
 
 ## Урок `color_hueso/lugar` — «Un coche nuevo, un nuevo coche»
 
@@ -81,8 +83,8 @@
 ## Урок `color_hueso/vocab_tonos` — «Ni gris ni verde: verdoso»
 
 - **Цель:** описать цвет, у которого нет названия.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** verdoso, azulado, rojizo, amarillento, anaranjado, rosado, plateado, dorado.
-- **Интерактив:** выбор 10, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** verdoso, azulado, rojizo, amarillento, anaranjado, rosado, plateado, dorado.
+- **Интерактив:** выбор 10, ввод 15, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -97,40 +99,42 @@
 | 9 | W | новое слово: amarillento — желтоватый, пожелтевший | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (rojizo — красноватый, рыжеватый…) | — |
 | 11 | I~: диктант | на слух «verdoso» → verdoso | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (verdoso — зеленоватый…) | — |
-| 13 | I: ввод | Он вернулся с корабля с зеленоватым лицом и сильно соскучил… → verdosa | — |
-| 14 | I: ввод | Кот рыжеватый, и диван со вчерашнего дня — тоже. El gato es… → rojizo | — |
-| 15 | C: выбор | Con los labios ___, repetía que el agua estaba buenísima. —… → azulados | — |
-| 16 | C: выбор | Las fotos ___ mienten mejor que las nuevas. — Пожелтевшие ф… → amarillentas | — |
-| 17 | W | новое слово: anaranjado — оранжеватый | — |
-| 18 | W | новое слово: rosado — розоватый | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (anaranjado — оранжеватый…) | — |
-| 20 | I: ввод | Encontró un papel ___.Она нашла пожелтевшую бумагу. → amarillento | — |
-| 21 | W | новое слово: plateado — серебристый | — |
-| 22 | W | новое слово: dorado — золотистый | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (plateado — серебристый…) | — |
-| 24 | I: ввод | El cielo está ___.Небо оранжеватое. → anaranjado | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (anaranjado — оранжеватый…) | — |
-| 26 | I: ввод | Волосы у неё серебристые, а мотоцикл моложе внуков. Tiene e… → plateado | — |
-| 27 | C: выбор | Con aquella luz ___, hasta la lata de sardinas parecía un c… → anaranjada | — |
-| 28 | I~: диктант | на слух «dorado» → dorado | — |
-| 29 | C: выбор | Volvió con la cara ___ de quien ha corrido o ha mentido. — … → rosada | — |
-| 30 | C: выбор | Guardó el papel ___ del regalo; el regalo, no. — Золотистую… → dorado | — |
-| 31 | T: note + more | -oso, -ado, -izo, -ento: casi ese color, pero no del todo. Verdoso es «tirando a verde». | — |
-| 32 | I: ввод | una luz casi azul → una luz ___ → azulada | — |
-| 33 | I: ввод | unas manchas tirando a rojas → unas manchas ___ → rojizas | — |
-| 34 | I: ввод | un papel casi amarillo → un papel ___ → amarillento | — |
-| 35 | I: ввод | unos ojos tirando a verdes → unos ojos ___ → verdosos | — |
-| 36 | C~: выбор на слух | на слух «Volvió del barco con la cara verdosa y …» → Он вернулся с корабля с зеленоватым лиц… | — |
-| 37 | C~: выбор на слух | на слух «Tiene el pelo plateado y una moto más j…» → Волосы у неё серебристые, а мотоцикл мо… | — |
-| 38 | I~: диктант | на слух «El gato es rojizo y el sofá, desde ayer…» → rojizo | — |
-| 39 | I~: диктант | на слух «Volvió con la cara rosada de quien ha c…» → rosada | — |
-| 40 | B: сборка | Las fotos amarillentas mienten mejor que las nuevas. | — |
-| 41 | B: сборка | Es una caja dorada. | — |
-| 42 | O: письмо по признакам | Mira por la ventana (o recuerda una) y describe tres colore…; образец: El cielo está rosado por un lado y azul… | — |
-| 43 | F: мастер фраз | Ya hablo como usted. | — |
+| 12 | I: ввод | ¿Cómo se dice «голубоватый, синеватый»? → azulado | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (verdoso — зеленоватый…) | — |
+| 14 | I: ввод | Он вернулся с корабля с зеленоватым лицом и сильно соскучил… → verdosa | — |
+| 15 | I: ввод | Кот рыжеватый, и диван со вчерашнего дня — тоже. El gato es… → rojizo | — |
+| 16 | C: выбор | Con los labios ___, repetía que el agua estaba buenísima. —… → azulados | — |
+| 17 | C: выбор | Las fotos ___ mienten mejor que las nuevas. — Пожелтевшие ф… → amarillentas | — |
+| 18 | W | новое слово: anaranjado — оранжеватый | — |
+| 19 | W | новое слово: rosado — розоватый | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (anaranjado — оранжеватый…) | — |
+| 21 | I: ввод | Encontró un papel ___.Она нашла пожелтевшую бумагу. → amarillento | — |
+| 22 | W | новое слово: plateado — серебристый | — |
+| 23 | W | новое слово: dorado — золотистый | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (plateado — серебристый…) | — |
+| 25 | I: ввод | El cielo está ___.Небо оранжеватое. → anaranjado | — |
+| 26 | I: ввод | ¿Cómo se dice «розоватый»? → rosado | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (anaranjado — оранжеватый…) | — |
+| 28 | I: ввод | Волосы у неё серебристые, а мотоцикл моложе внуков. Tiene e… → plateado | — |
+| 29 | C: выбор | Con aquella luz ___, hasta la lata de sardinas parecía un c… → anaranjada | — |
+| 30 | I~: диктант | на слух «dorado» → dorado | — |
+| 31 | C: выбор | Volvió con la cara ___ de quien ha corrido o ha mentido. — … → rosada | — |
+| 32 | C: выбор | Guardó el papel ___ del regalo; el regalo, no. — Золотистую… → dorado | — |
+| 33 | T: note + more | -oso, -ado, -izo, -ento: casi ese color, pero no del todo. Verdoso es «tirando a verde». | — |
+| 34 | I: ввод | una luz casi azul → una luz ___ → azulada | — |
+| 35 | I: ввод | unas manchas tirando a rojas → unas manchas ___ → rojizas | — |
+| 36 | I: ввод | un papel casi amarillo → un papel ___ → amarillento | — |
+| 37 | I: ввод | unos ojos tirando a verdes → unos ojos ___ → verdosos | — |
+| 38 | C~: выбор на слух | на слух «Volvió del barco con la cara verdosa y …» → Он вернулся с корабля с зеленоватым лиц… | — |
+| 39 | C~: выбор на слух | на слух «Tiene el pelo plateado y una moto más j…» → Волосы у неё серебристые, а мотоцикл мо… | — |
+| 40 | I~: диктант | на слух «El gato es rojizo y el sofá, desde ayer…» → rojizo | — |
+| 41 | I~: диктант | на слух «Volvió con la cara rosada de quien ha c…» → rosada | — |
+| 42 | B: сборка | Las fotos amarillentas mienten mejor que las nuevas. | — |
+| 43 | B: сборка | Es una caja dorada. | — |
+| 44 | O: письмо по признакам | Mira por la ventana (o recuerda una) y describe tres colore…; образец: El cielo está rosado por un lado y azul… | — |
+| 45 | F: мастер фраз | Ya hablo como usted. | — |
 
-Сигнатура: `T(text+table+dialogue) C@tonos_75×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M I W×2 M I M I C I~ C×2 T(note+more) I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@tonos_75×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M I W×2 M I×2 M I C I~ C×2 T(note+more) I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `color_hueso/escucha_uno` — «На слух · Оттенки»
 
@@ -158,8 +162,8 @@
 ## Урок `color_hueso/catalogo` — «Suegra en Agosto»
 
 - **Цель:** понять рекламу, которая называет краски как романы.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** el color crudo, el color melocotón, el color salmón, el color berenjena, el verde pistacho, el fucsia, el burdeos, el color carne.
-- **Интерактив:** выбор 16, ввод 4, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 42 шага, около 20 минут. **Новая лексика:** el color crudo, el color melocotón, el color salmón, el color berenjena, el verde pistacho, el fucsia, el burdeos, el color carne.
+- **Интерактив:** выбор 16, ввод 6, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -175,36 +179,38 @@
 | 10 | W | новое слово: el color berenjena — баклажанный цвет | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el color salmón — лососёвый цвет…) | — |
 | 12 | I: ввод | ¿Cómo se dice «цвет неотбелённого полотна, экрю»? (con el o… → el color crudo | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (el color crudo — цвет неотбелённого полот……) | — |
-| 14 | C: выбор | El ___ es blanco que todavía no se ha lavado la cara. — Экр… → color crudo | — |
-| 15 | C: выбор | Pintó el garaje de ___, y el coche ya no quiere salir. — Он… → color melocotón | — |
-| 16 | C: выбор | Los periódicos de economía son ___ para que las malas notic… → color salmón | — |
-| 17 | C: выбор | Con un ojo ___, dijo que se había caído. — С глазом баклажа… → color berenjena | — |
-| 18 | W | новое слово: el verde pistacho — фисташковый цвет | — |
-| 19 | W | новое слово: el fucsia — фуксия | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (el verde pistacho — фисташковый цвет…) | — |
-| 21 | B: сборка | el color berenjena | — |
-| 22 | W | новое слово: el burdeos — бордо | — |
-| 23 | W | новое слово: el color carne — телесный цвет | — |
-| 24 | M: пары | Relaciona de memoria: 3 пар (el burdeos — бордо…) | — |
-| 25 | I: ввод | ¿Cómo se dice «фисташковый цвет»? (con el o la) → el verde pistacho | — |
-| 26 | M: пары | Relaciona las parejas: 4 пар (el verde pistacho — фисташковый цвет…) | — |
-| 27 | C: выбор | Quería una nevera ___ y ahora también quiere un helado. — О… → verde pistacho | — |
-| 28 | C: выбор | De noche, el ___ sigue gritando con la luz apagada. — Ночью… → fucsia | — |
-| 29 | B: сборка | el color carne | — |
-| 30 | C: выбор | La alfombra ___ conoce todas nuestras cenas. — Ковёр цвета … → burdeos | — |
-| 31 | C: выбор | El ___ tenía un problema: la carne de todos no es igual. — … → color carne | — |
-| 32 | C~: выбор на слух | на слух «Pintó el garaje de color melocotón, y e…» → Он покрасил гараж в персиковый, и машин… | — |
-| 33 | C~: выбор на слух | на слух «La alfombra burdeos conoce todas nuestr…» → Ковёр цвета бордо знает все наши ужины. | — |
-| 34 | C: выбор | Una sala de espera donde la gente tiene miedo. ¿Qué color e… → Suegra en Agosto. | — |
-| 35 | C: выбор | Un cuarto de color salmón con la ventana al este. ¿Cuándo e… → Al amanecer. | — |
-| 36 | I: ввод | El color salmón tira a ___. → rosado | — |
-| 37 | I: ввод | El lino, antes de lavarlo, es de color ___. → crudo | — |
-| 38 | B: сборка | Nadie duerme bien en una habitación color berenjena. | — |
-| 39 | O: письмо по признакам | Inventa una pintura más: nombre, cómo es el color y un cons…; образец: Lunes a las Siete. Un gris azulado que … | — |
-| 40 | F: мастер фраз | ¿Carne de quién? | — |
+| 13 | I: ввод | ¿Cómo se dice «персиковый цвет»? (con el o la) → el color melocotón | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (el color crudo — цвет неотбелённого полот……) | — |
+| 15 | C: выбор | El ___ es blanco que todavía no se ha lavado la cara. — Экр… → color crudo | — |
+| 16 | C: выбор | Pintó el garaje de ___, y el coche ya no quiere salir. — Он… → color melocotón | — |
+| 17 | C: выбор | Los periódicos de economía son ___ para que las malas notic… → color salmón | — |
+| 18 | C: выбор | Con un ojo ___, dijo que se había caído. — С глазом баклажа… → color berenjena | — |
+| 19 | W | новое слово: el verde pistacho — фисташковый цвет | — |
+| 20 | W | новое слово: el fucsia — фуксия | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (el verde pistacho — фисташковый цвет…) | — |
+| 22 | B: сборка | el color berenjena | — |
+| 23 | I: ввод | ¿Cómo se dice «лососёвый цвет»? (con el o la) → el color salmón | — |
+| 24 | W | новое слово: el burdeos — бордо | — |
+| 25 | W | новое слово: el color carne — телесный цвет | — |
+| 26 | M: пары | Relaciona de memoria: 3 пар (el burdeos — бордо…) | — |
+| 27 | I: ввод | ¿Cómo se dice «фисташковый цвет»? (con el o la) → el verde pistacho | — |
+| 28 | M: пары | Relaciona las parejas: 4 пар (el verde pistacho — фисташковый цвет…) | — |
+| 29 | C: выбор | Quería una nevera ___ y ahora también quiere un helado. — О… → verde pistacho | — |
+| 30 | C: выбор | De noche, el ___ sigue gritando con la luz apagada. — Ночью… → fucsia | — |
+| 31 | B: сборка | el color carne | — |
+| 32 | C: выбор | La alfombra ___ conoce todas nuestras cenas. — Ковёр цвета … → burdeos | — |
+| 33 | C: выбор | El ___ tenía un problema: la carne de todos no es igual. — … → color carne | — |
+| 34 | C~: выбор на слух | на слух «Pintó el garaje de color melocotón, y e…» → Он покрасил гараж в персиковый, и машин… | — |
+| 35 | C~: выбор на слух | на слух «La alfombra burdeos conoce todas nuestr…» → Ковёр цвета бордо знает все наши ужины. | — |
+| 36 | C: выбор | Una sala de espera donde la gente tiene miedo. ¿Qué color e… → Suegra en Agosto. | — |
+| 37 | C: выбор | Un cuarto de color salmón con la ventana al este. ¿Cuándo e… → Al amanecer. | — |
+| 38 | I: ввод | El color salmón tira a ___. → rosado | — |
+| 39 | I: ввод | El lino, antes de lavarlo, es de color ___. → crudo | — |
+| 40 | B: сборка | Nadie duerme bien en una habitación color berenjena. | — |
+| 41 | O: письмо по признакам | Inventa una pintura más: nombre, cómo es el color y un cons…; образец: Lunes a las Siete. Un gris azulado que … | — |
+| 42 | F: мастер фраз | ¿Carne de quién? | — |
 
-Сигнатура: `T(text+table+reading) C@catalogo_75×4 W×2 M W×2 M I M C×4 W×2 M B W×2 M I M C×2 B C×2 C~×2 C×2 I×2 B O F`
+Сигнатура: `T(text+table+reading) C@catalogo_75×4 W×2 M W×2 M I×2 M C×4 W×2 M B I W×2 M I M C×2 B C×2 C~×2 C×2 I×2 B O F`
 
 ## Урок `color_hueso/repaso_uno` — «Вспоминаем · смелый · андский»
 
@@ -232,8 +238,8 @@
 ## Урок `color_hueso/vocab_colores` — «Gris perla para la señora de la tres»
 
 - **Цель:** назвать точный цвет ткани, стены и машины.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el gris perla, el azul marino, celeste, granate, beis, lila, turquesa, el verde aceituna.
-- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** el gris perla, el azul marino, celeste, granate, beis, lila, turquesa, el verde aceituna.
+- **Интерактив:** выбор 9, ввод 15, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -248,40 +254,42 @@
 | 9 | W | новое слово: granate — бордовый, гранатовый | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (celeste — небесно-голубой…) | — |
 | 11 | I: ввод | ¿Cómo se dice «жемчужно-серый»? (con el o la) → el gris perla | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el gris perla — жемчужно-серый…) | — |
-| 13 | C: выбор | Tiene dos trajes ___: uno para bodas y otro para la segunda… → gris perla | — |
-| 14 | C: выбор | Se puso roja, luego ___, y al final contestó. — Она покрасн… → granate | — |
-| 15 | I: ввод | Он купил тёмно-синее пальто, хотя до моря триста километров… → azul marino | — |
-| 16 | I: ввод | Бабушка купила голубую шапочку, а родилась девочка с характ… → celeste | — |
-| 17 | W | новое слово: beis — бежевый | — |
-| 18 | W | новое слово: lila — сиреневый, лиловый | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (beis — бежевый…) | — |
-| 20 | I: ввод | ¿Cómo se dice «бордовый, гранатовый»? → granate | — |
-| 21 | W | новое слово: turquesa — бирюзовый | — |
-| 22 | W | новое слово: el verde aceituna — оливковый цвет | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (turquesa — бирюзовый…) | — |
-| 24 | I~: диктант | на слух «beis» → beis | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (beis — бежевый…) | — |
-| 26 | I: ввод | Она живёт в бежевой квартире с бежевым мужем и видит красны… → beis | — |
-| 27 | I: ввод | Небо стало сиреневым, и в кои-то веки никто не достал телеф… → lila | — |
-| 28 | B: сборка | el verde aceituna | — |
-| 29 | C: выбор | El anuncio decía «mar ___»; el mar no había leído el anunci… → turquesa | — |
-| 30 | C: выбор | Compró un sofá ___ y ahora le da hambre al sentarse. — Он к… → verde aceituna | — |
-| 31 | T: note + more | Los colores de dos palabras no cambian: dos puertas azul marino, tres trajes gris perla. … | — |
-| 32 | I: ввод | una puerta azul marino → dos puertas ___ → azul marino | — |
-| 33 | I: ввод | una puerta gris → dos puertas ___ → grises | — |
-| 34 | I: ввод | un sofá beis → dos sofás ___ → beis | — |
-| 35 | I: ввод | un ojo celeste → dos ojos ___ → celestes | — |
-| 36 | C~: выбор на слух | на слух «Se compró un abrigo azul marino, aunque…» → Он купил тёмно-синее пальто, хотя до мо… | — |
-| 37 | C~: выбор на слух | на слух «Vive en un piso beis con un marido beis…» → Она живёт в бежевой квартире с бежевым … | — |
-| 38 | I~: диктант | на слух «Se puso roja, luego granate, y al final…» → granate | — |
-| 39 | I~: диктант | на слух «El cielo se puso lila, y por una vez na…» → lila | — |
-| 40 | B: сборка | Las cortinas del teatro son granates. | — |
-| 41 | B: сборка | Un abrigo verde aceituna. | — |
-| 42 | O: письмо по признакам | Elige el color de tres puertas para tres personas que conoc…; образец: Para mi madre, granate: así sabe que es… | — |
-| 43 | F: мастер фраз | La misma. | — |
+| 12 | I: ввод | ¿Cómo se dice «тёмно-синий»? (con el o la) → el azul marino | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el gris perla — жемчужно-серый…) | — |
+| 14 | C: выбор | Tiene dos trajes ___: uno para bodas y otro para la segunda… → gris perla | — |
+| 15 | C: выбор | Se puso roja, luego ___, y al final contestó. — Она покрасн… → granate | — |
+| 16 | I: ввод | Он купил тёмно-синее пальто, хотя до моря триста километров… → azul marino | — |
+| 17 | I: ввод | Бабушка купила голубую шапочку, а родилась девочка с характ… → celeste | — |
+| 18 | W | новое слово: beis — бежевый | — |
+| 19 | W | новое слово: lila — сиреневый, лиловый | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (beis — бежевый…) | — |
+| 21 | I: ввод | ¿Cómo se dice «бордовый, гранатовый»? → granate | — |
+| 22 | W | новое слово: turquesa — бирюзовый | — |
+| 23 | W | новое слово: el verde aceituna — оливковый цвет | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (turquesa — бирюзовый…) | — |
+| 25 | I~: диктант | на слух «beis» → beis | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (beis — бежевый…) | — |
+| 27 | I: ввод | Она живёт в бежевой квартире с бежевым мужем и видит красны… → beis | — |
+| 28 | I: ввод | Небо стало сиреневым, и в кои-то веки никто не достал телеф… → lila | — |
+| 29 | B: сборка | el verde aceituna | — |
+| 30 | I: ввод | ¿Cómo se dice «бирюзовый»? → turquesa | — |
+| 31 | C: выбор | El anuncio decía «mar ___»; el mar no había leído el anunci… → turquesa | — |
+| 32 | C: выбор | Compró un sofá ___ y ahora le da hambre al sentarse. — Он к… → verde aceituna | — |
+| 33 | T: note + more | Los colores de dos palabras no cambian: dos puertas azul marino, tres trajes gris perla. … | — |
+| 34 | I: ввод | una puerta azul marino → dos puertas ___ → azul marino | — |
+| 35 | I: ввод | una puerta gris → dos puertas ___ → grises | — |
+| 36 | I: ввод | un sofá beis → dos sofás ___ → beis | — |
+| 37 | I: ввод | un ojo celeste → dos ojos ___ → celestes | — |
+| 38 | C~: выбор на слух | на слух «Se compró un abrigo azul marino, aunque…» → Он купил тёмно-синее пальто, хотя до мо… | — |
+| 39 | C~: выбор на слух | на слух «Vive en un piso beis con un marido beis…» → Она живёт в бежевой квартире с бежевым … | — |
+| 40 | I~: диктант | на слух «Se puso roja, luego granate, y al final…» → granate | — |
+| 41 | I~: диктант | на слух «El cielo se puso lila, y por una vez na…» → lila | — |
+| 42 | B: сборка | Las cortinas del teatro son granates. | — |
+| 43 | B: сборка | Un abrigo verde aceituna. | — |
+| 44 | O: письмо по признакам | Elige el color de tres puertas para tres personas que conoc…; образец: Para mi madre, granate: así sabe que es… | — |
+| 45 | F: мастер фраз | La misma. | — |
 
-Сигнатура: `T(text+dialogue) C@puertas_75×3 W×2 M W×2 M I M C×2 I×2 W×2 M I W×2 M I~ M I×2 B C×2 T(note+more) I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+dialogue) C@puertas_75×3 W×2 M W×2 M I×2 M C×2 I×2 W×2 M I W×2 M I~ M I×2 B I C×2 T(note+more) I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `color_hueso/verdadero` — «Un verdadero problema, varias soluciones»
 
@@ -319,8 +327,8 @@
 ## Урок `color_hueso/pelea` — «Un amarillo que grita»
 
 - **Цель:** услышать, как два упрямых человека находят место для плохой идеи.
-- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** el amarillo chillón, hortera, pasable, de mala gana, dar en el blanco.
-- **Интерактив:** выбор 8, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 29 шагов, около 13 минут. **Новая лексика:** el amarillo chillón, hortera, pasable, de mala gana, dar en el blanco.
+- **Интерактив:** выбор 8, ввод 8, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -336,29 +344,31 @@
 | 10 | W | новое слово: dar en el blanco — попасть в точку, в яблочко | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (de mala gana — неохотно, скрепя сердце…) | — |
 | 12 | I~: диктант | на слух «hortera» → hortera | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (el amarillo chillón — кричаще-жёлтый…) | — |
-| 14 | C: выбор | Compró un coche ___ para encontrarlo en el aparcamiento. — … → amarillo chillón | — |
-| 15 | C: выбор | Pidió perdón ___ y en voz baja, por si acaso. — Он извинилс… → de mala gana | — |
-| 16 | B: сборка | dar en el blanco | — |
-| 17 | C: выбор | Tiró diez veces y ___ una: el de la pared de al lado. — Он … → dio en el blanco | — |
-| 18 | I: ввод | Подарок был настолько безвкусным, что бабушка плакала от см… → hortera | — |
-| 19 | I: ввод | Итальянский у него сносный, пока ему не ответят. Su italian… → pasable | — |
-| 20 | B: сборка | Su italiano es pasable hasta que contesta alguien. | — |
-| 21 | C~: выбор на слух | на слух «El regalo era tan hortera que la abuela…» → Подарок был настолько безвкусным, что б… | — |
-| 22 | C~: выбор на слух | на слух «Pidió perdón de mala gana y en voz baja…» → Он извинился неохотно и тихо, на всякий… | — |
-| 23 | I: ввод | Ni bueno ni malo: el hotel era ___. → pasable | — |
-| 24 | I: ввод | Fregó los platos de mala ___, suspirando. → gana | — |
-| 25 | I: ввод | Acertaste a la primera: diste en el ___. → blanco | — |
-| 26 | O: письмо по признакам | Defiende un objeto hortera que te encanta (o que tiene algu…; образец: Mi padre tiene un reloj dorado con form… | — |
-| 27 | F: мастер фраз | Con el amarillo. | — |
+| 13 | I: ввод | ¿Cómo se dice «кричаще-жёлтый»? (con el o la) → el amarillo chillón | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (el amarillo chillón — кричаще-жёлтый…) | — |
+| 15 | C: выбор | Compró un coche ___ para encontrarlo en el aparcamiento. — … → amarillo chillón | — |
+| 16 | C: выбор | Pidió perdón ___ y en voz baja, por si acaso. — Он извинилс… → de mala gana | — |
+| 17 | B: сборка | dar en el blanco | — |
+| 18 | I: ввод | ¿Cómo se dice «неохотно, скрепя сердце»? → de mala gana | — |
+| 19 | C: выбор | Tiró diez veces y ___ una: el de la pared de al lado. — Он … → dio en el blanco | — |
+| 20 | I: ввод | Подарок был настолько безвкусным, что бабушка плакала от см… → hortera | — |
+| 21 | I: ввод | Итальянский у него сносный, пока ему не ответят. Su italian… → pasable | — |
+| 22 | B: сборка | Su italiano es pasable hasta que contesta alguien. | — |
+| 23 | C~: выбор на слух | на слух «El regalo era tan hortera que la abuela…» → Подарок был настолько безвкусным, что б… | — |
+| 24 | C~: выбор на слух | на слух «Pidió perdón de mala gana y en voz baja…» → Он извинился неохотно и тихо, на всякий… | — |
+| 25 | I: ввод | Ni bueno ni malo: el hotel era ___. → pasable | — |
+| 26 | I: ввод | Fregó los platos de mala ___, suspirando. → gana | — |
+| 27 | I: ввод | Acertaste a la primera: diste en el ___. → blanco | — |
+| 28 | O: письмо по признакам | Defiende un objeto hortera que te encanta (o que tiene algu…; образец: Mi padre tiene un reloj dorado con form… | — |
+| 29 | F: мастер фраз | Con el amarillo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@amarillo_75×3 W×3 M W×2 M I~ M C×2 B C I×2 B C~×2 I×3 O F`
+Сигнатура: `T(text+table+dialogue) C@amarillo_75×3 W×3 M W×2 M I~ I M C×2 B I C I×2 B C~×2 I×3 O F`
 
 ## Урок `color_hueso/vocab_obra` — «¿Y yo qué pinto?»
 
 - **Цель:** поработать в команде и никого не обидеть.
-- **Длина:** 36 шагов, около 17 минут. **Новая лексика:** el delantal, la fontanería, cundir, poner perdido, de lo más + adj., no tener nada de + adj..
-- **Интерактив:** выбор 12, ввод 8, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** el delantal, la fontanería, cundir, poner perdido, de lo más + adj., no tener nada de + adj..
+- **Интерактив:** выбор 12, ввод 10, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -379,27 +389,29 @@
 | 15 | W | новое слово: no tener nada de + adj. — вовсе не быть (каким-л.) | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (poner perdido — перепачкать с ног до гол……) | — |
 | 17 | I: ввод | ¿Cómo se dice «хватать надолго; спориться»? → cundir | — |
-| 18 | M: пары | Relaciona las parejas: 3 пар (poner perdido — перепачкать с ног до гол……) | — |
-| 19 | C: выбор | Se comió un helado y ___ a toda la familia. — Он съел морож… → puso perdida | — |
-| 20 | C: выбор | Pasamos una tarde ___ tranquila: se había ido la luz. — Мы … → de lo más | — |
-| 21 | I: ввод | ¿Cómo se dice «перепачкать с ног до головы»? → poner perdido | — |
-| 22 | C: выбор | Su idea ___ tonta, y por eso no la entendimos. — Идея у неё… → no tenía nada de | — |
-| 23 | T: table + more | Mucho y nada | — |
-| 24 | C: выбор | Es un hotel ___ tranquilo: no se oye ni la nevera. → de lo más | — |
-| 25 | C: выбор | Que Pilar conteste sola al teléfono no tiene ___ raro: lo h… → nada de | — |
-| 26 | C: выбор | Fue una cena ___ divertida; todavía me duele la cara. → de lo más | — |
-| 27 | I: ввод | Es un señor muy muy amable. → Es un señor ___ amable. → de lo más | — |
-| 28 | I: ввод | Fue una idea buenísima. → Fue una idea ___ buena. → de lo más | — |
-| 29 | C~: выбор на слух | на слух «Hoy no me ha cundido el día: he buscado…» → День сегодня не задался: я искал очки и… | — |
-| 30 | C~: выбор на слух | на слух «Se comió un helado y puso perdida a tod…» → Он съел мороженое и перепачкал всю семь… | — |
-| 31 | I~: диктант | на слух «Pasamos una tarde de lo más tranquila: …» → de lo más | — |
-| 32 | I~: диктант | на слух «Vio un vídeo de fontanería y ahora tien…» → fontanería | — |
-| 33 | B: сборка | Cocina con delantal de seda y pide pizza. | — |
-| 34 | B: сборка | Eso no tiene nada de raro. | — |
-| 35 | O: письмо по признакам | Cuenta un día de obras, cocina o niños que terminó con manc…; образец: Un domingo cociné sopa de tomate sin de… | — |
-| 36 | F: мастер фраз | Ahora soy color hueso. | — |
+| 18 | I: ввод | ¿Cómo se dice «фартук, передник»? (con el o la) → el delantal | — |
+| 19 | M: пары | Relaciona las parejas: 3 пар (poner perdido — перепачкать с ног до гол……) | — |
+| 20 | C: выбор | Se comió un helado y ___ a toda la familia. — Он съел морож… → puso perdida | — |
+| 21 | C: выбор | Pasamos una tarde ___ tranquila: se había ido la luz. — Мы … → de lo más | — |
+| 22 | I: ввод | ¿Cómo se dice «перепачкать с ног до головы»? → poner perdido | — |
+| 23 | I: ввод | ¿Cómo se dice «трубы, сантехника»? (con el o la) → la fontanería | — |
+| 24 | C: выбор | Su idea ___ tonta, y por eso no la entendimos. — Идея у неё… → no tenía nada de | — |
+| 25 | T: table + more | Mucho y nada | — |
+| 26 | C: выбор | Es un hotel ___ tranquilo: no se oye ni la nevera. → de lo más | — |
+| 27 | C: выбор | Que Pilar conteste sola al teléfono no tiene ___ raro: lo h… → nada de | — |
+| 28 | C: выбор | Fue una cena ___ divertida; todavía me duele la cara. → de lo más | — |
+| 29 | I: ввод | Es un señor muy muy amable. → Es un señor ___ amable. → de lo más | — |
+| 30 | I: ввод | Fue una idea buenísima. → Fue una idea ___ buena. → de lo más | — |
+| 31 | C~: выбор на слух | на слух «Hoy no me ha cundido el día: he buscado…» → День сегодня не задался: я искал очки и… | — |
+| 32 | C~: выбор на слух | на слух «Se comió un helado y puso perdida a tod…» → Он съел мороженое и перепачкал всю семь… | — |
+| 33 | I~: диктант | на слух «Pasamos una tarde de lo más tranquila: …» → de lo más | — |
+| 34 | I~: диктант | на слух «Vio un vídeo de fontanería y ahora tien…» → fontanería | — |
+| 35 | B: сборка | Cocina con delantal de seda y pide pizza. | — |
+| 36 | B: сборка | Eso no tiene nada de raro. | — |
+| 37 | O: письмо по признакам | Cuenta un día de obras, cocina o niños que terminó con manc…; образец: Un domingo cociné sopa de tomate sin de… | — |
+| 38 | F: мастер фраз | Ahora soy color hueso. | — |
 
-Сигнатура: `T(text+table+dialogue) C@sabado_75×3 W×3 M×2 I×2 C W×3 M I M C×2 I C T(table+more) C×3 I×2 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@sabado_75×3 W×3 M×2 I×2 C W×3 M I×2 M C×2 I×2 C T(table+more) C×3 I×2 C~×2 I~×2 B×2 O F`
 
 ## Урок `color_hueso/repaso_dos` — «Вспоминаем · спрос · поровну»
 
@@ -427,8 +439,8 @@
 ## Урок `color_hueso/vocab_parejas` — «Hora punta en Valdeniebla»
 
 - **Цель:** рассказать о городе и о главном, не меняя второе слово.
-- **Длина:** 41 шаг, около 20 минут. **Новая лексика:** la hora punta, la comida basura, el niño prodigio, el asunto clave, la pieza clave, el país satélite, el chico modelo, la familia bien.
-- **Интерактив:** выбор 12, ввод 8, сборка 4, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 43 шага, около 21 минут. **Новая лексика:** la hora punta, la comida basura, el niño prodigio, el asunto clave, la pieza clave, el país satélite, el chico modelo, la familia bien.
+- **Интерактив:** выбор 12, ввод 10, сборка 4, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -452,29 +464,31 @@
 | 18 | W | новое слово: el país satélite — страна-сателлит | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (la pieza clave — ключевой элемент…) | — |
 | 20 | I: ввод | ¿Cómo se dice «вундеркинд»? (con el o la) → el niño prodigio | — |
-| 21 | W | новое слово: el chico modelo — образцовый парень | — |
-| 22 | W | новое слово: la familia bien — состоятельная, «приличная» семья | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el chico modelo — образцовый парень…) | — |
-| 24 | B: сборка | el país satélite | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la pieza clave — ключевой элемент…) | — |
-| 26 | C: выбор | A la moto le falta la ___; el perro no dice nada. — В мотоц… → pieza clave | — |
-| 27 | C: выбор | En los libros de historia, los ___ aparecen siempre con otr… → países satélite | — |
-| 28 | I~: диктант | на слух «el chico modelo» → el chico modelo | — |
-| 29 | C: выбор | Un ___ no llega tarde, y si llega, trae flores. — Образцовы… → chico modelo | — |
-| 30 | C: выбор | Son una ___: discuten en francés. — Это приличная семья: сс… → familia bien | — |
-| 31 | I: ввод | De ocho a nueve de la mañana no cabe nadie más en el autobú… → hora punta | — |
-| 32 | I: ввод | Hamburguesas, patatas de bolsa, refrescos: ___. → comida basura | — |
-| 33 | I: ввод | A los seis años ya daba conciertos: era un niño ___. (una p… → prodigio | — |
-| 34 | C~: выбор на слух | на слух «Dejó la comida basura el lunes; el mart…» → В понедельник он бросил фастфуд; во вто… | — |
-| 35 | C~: выбор на слух | на слух «A la moto le falta la pieza clave; el p…» → В мотоцикле не хватает ключевой детали;… | — |
-| 36 | I~: диктант | на слух «En hora punta, el metro te abraza más q…» → hora punta | — |
-| 37 | I~: диктант | на слух «Quedaron tres asuntos clave: quién habl…» → asuntos clave | — |
-| 38 | B: сборка | Fue un niño prodigio. | — |
-| 39 | B: сборка | Es la pieza clave del equipo. | — |
-| 40 | O: письмо по признакам | ¿Cuál es la hora punta en tu casa o en tu trabajo? ¿Y quién…; образец: En mi casa, la hora punta es a las siet… | — |
-| 41 | F: мастер фраз | Detrás de las ovejas. | — |
+| 21 | I: ввод | ¿Cómo se dice «ключевой вопрос»? (con el o la) → el asunto clave | — |
+| 22 | W | новое слово: el chico modelo — образцовый парень | — |
+| 23 | W | новое слово: la familia bien — состоятельная, «приличная» семья | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el chico modelo — образцовый парень…) | — |
+| 25 | B: сборка | el país satélite | — |
+| 26 | I: ввод | ¿Cómo se dice «ключевой элемент»? (con el o la) → la pieza clave | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la pieza clave — ключевой элемент…) | — |
+| 28 | C: выбор | A la moto le falta la ___; el perro no dice nada. — В мотоц… → pieza clave | — |
+| 29 | C: выбор | En los libros de historia, los ___ aparecen siempre con otr… → países satélite | — |
+| 30 | I~: диктант | на слух «el chico modelo» → el chico modelo | — |
+| 31 | C: выбор | Un ___ no llega tarde, y si llega, trae flores. — Образцовы… → chico modelo | — |
+| 32 | C: выбор | Son una ___: discuten en francés. — Это приличная семья: сс… → familia bien | — |
+| 33 | I: ввод | De ocho a nueve de la mañana no cabe nadie más en el autobú… → hora punta | — |
+| 34 | I: ввод | Hamburguesas, patatas de bolsa, refrescos: ___. → comida basura | — |
+| 35 | I: ввод | A los seis años ya daba conciertos: era un niño ___. (una p… → prodigio | — |
+| 36 | C~: выбор на слух | на слух «Dejó la comida basura el lunes; el mart…» → В понедельник он бросил фастфуд; во вто… | — |
+| 37 | C~: выбор на слух | на слух «A la moto le falta la pieza clave; el p…» → В мотоцикле не хватает ключевой детали;… | — |
+| 38 | I~: диктант | на слух «En hora punta, el metro te abraza más q…» → hora punta | — |
+| 39 | I~: диктант | на слух «Quedaron tres asuntos clave: quién habl…» → asuntos clave | — |
+| 40 | B: сборка | Fue un niño prodigio. | — |
+| 41 | B: сборка | Es la pieza clave del equipo. | — |
+| 42 | O: письмо по признакам | ¿Cuál es la hora punta en tu casa o en tu trabajo? ¿Y quién…; образец: En mi casa, la hora punta es a las siet… | — |
+| 43 | F: мастер фраз | Detrás de las ovejas. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ovejas_75×3 W×2 M W×2 M B M I C×3 W×2 M I W×2 M B M C×2 I~ C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@ovejas_75×3 W×2 M W×2 M B M I C×3 W×2 M I×2 W×2 M B I M C×2 I~ C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `color_hueso/horas_punta` — «Horas punta, faros antiniebla»
 

@@ -9,8 +9,8 @@
 ## Урок `planeta/patio` — «¿Quién ha tirado esto?»
 
 - **Цель:** понять, что задумали соседи.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el contenedor, el vidrio, reciclar, contaminar.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el contenedor, el vidrio, reciclar, contaminar.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,25 +25,27 @@
 | 9 | W | новое слово: contaminar — загрязнять | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (reciclar — перерабатывать, сортиров……) | — |
 | 11 | I~: диктант | на слух «el vidrio» → el vidrio | — |
-| 12 | M: пары | Соедините пары: 4 пар (el contenedor — контейнер…) | — |
-| 13 | T: text | Пакита говорит: Cada vez hay más basura y menos patio — «мусора всё больше, а двора всё м… | — |
-| 14 | C: выбор | Cada vez hay menos árboles. → Деревьев всё меньше. | — |
-| 15 | I: ввод | перерабатывать, сортировать → reciclar | — |
-| 16 | I: ввод | Контейнеры полны. Los ___ están llenos. → contenedores | — |
-| 17 | I: ввод | Стекло — в зелёный. El ___ va en el verde. → vidrio | — |
-| 18 | I: ввод | Это можно переработать? ¿Se puede ___ esto? → reciclar | — |
-| 19 | I: ввод | Река загрязнена. El río está ___. → contaminado | — |
-| 20 | C~: выбор на слух | на слух «El vidrio va en el verde.» → Стекло — в зелёный. | — |
-| 21 | C~: выбор на слух | на слух «El río está contaminado.» → Река загрязнена. | — |
-| 22 | B: сборка | El contenedor amarillo es para el plástico. | — |
+| 12 | I: ввод | контейнер → el contenedor | — |
+| 13 | M: пары | Соедините пары: 4 пар (el contenedor — контейнер…) | — |
+| 14 | T: text | Пакита говорит: Cada vez hay más basura y menos patio — «мусора всё больше, а двора всё м… | — |
+| 15 | C: выбор | Cada vez hay menos árboles. → Деревьев всё меньше. | — |
+| 16 | I: ввод | перерабатывать, сортировать → reciclar | — |
+| 17 | I: ввод | загрязнять → contaminar | — |
+| 18 | I: ввод | Контейнеры полны. Los ___ están llenos. → contenedores | — |
+| 19 | I: ввод | Стекло — в зелёный. El ___ va en el verde. → vidrio | — |
+| 20 | I: ввод | Это можно переработать? ¿Se puede ___ esto? → reciclar | — |
+| 21 | I: ввод | Река загрязнена. El río está ___. → contaminado | — |
+| 22 | C~: выбор на слух | на слух «El vidrio va en el verde.» → Стекло — в зелёный. | — |
+| 23 | C~: выбор на слух | на слух «El río está contaminado.» → Река загрязнена. | — |
+| 24 | B: сборка | El contenedor amarillo es para el plástico. | — |
 
-Сигнатура: `T(text+dialogue) C@patio_d×3 W×2 M W×2 M I~ M T(text) C I×5 C~×2 B`
+Сигнатура: `T(text+dialogue) C@patio_d×3 W×2 M W×2 M I~ I M T(text) C I×6 C~×2 B`
 
 ## Урок `planeta/va_creciendo` — «Va subiendo»
 
 - **Цель:** сказать «постепенно».
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** aumentar, disminuir.
-- **Интерактив:** выбор 4, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** aumentar, disminuir.
+- **Интерактив:** выбор 4, ввод 9, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -62,19 +64,20 @@
 | 13 | I: ввод | Цены растут. ___ los precios. → Aumentan | — |
 | 14 | I: ввод | Боль постепенно утихает. El dolor va ___. → disminuyendo | — |
 | 15 | I: ввод | увеличиваться, увеличивать → aumentar | — |
-| 16 | B: сборка | Vamos aprendiendo de los errores. | — |
-| 17 | B: сборка | Cada vez hay menos agua. | — |
-| 18 | I: ввод | Становится всё холоднее. → Cada vez hace más frío | — |
-| 19 | I: ввод | Я понемногу начинаю понимать. → Voy entendiendo | — |
-| 20 | O: письмо по признакам | Скажите, что вокруг вас меняется постепенно: город, цены, в…; образец: Mi barrio va cambiando: ya no quedan za… | — |
+| 16 | I: ввод | уменьшаться → disminuir | — |
+| 17 | B: сборка | Vamos aprendiendo de los errores. | — |
+| 18 | B: сборка | Cada vez hay menos agua. | — |
+| 19 | I: ввод | Становится всё холоднее. → Cada vez hace más frío | — |
+| 20 | I: ввод | Я понемногу начинаю понимать. → Voy entendiendo | — |
+| 21 | O: письмо по признакам | Скажите, что вокруг вас меняется постепенно: город, цены, в…; образец: Mi barrio va cambiando: ya no quedan za… | — |
 
-Сигнатура: `T(examples+table+note) C×2 I×3 C~×2 W×2 M×2 I×3 B×2 I×2 O`
+Сигнатура: `T(examples+table+note) C×2 I×3 C~×2 W×2 M×2 I×4 B×2 I×2 O`
 
 ## Урок `planeta/vocab_reciclar` — «El amarillo, el azul y el verde»
 
 - **Цель:** рассортировать мусор и мысли.
-- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** el medio ambiente, el reciclaje, reciclable, reutilizar, malgastar, reducir, eliminar, salvar.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 16 минут. **Новая лексика:** el medio ambiente, el reciclaje, reciclable, reutilizar, malgastar, reducir, eliminar, salvar.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,37 +89,39 @@
 | 6 | W | новое слово: reutilizar — использовать повторно | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (reciclable — пригодный для переработки…) | — |
 | 8 | I: ввод | ___ empieza en casa.Переработка начинается дома. → el reciclaje | — |
-| 9 | M: пары | Соедините пары: 4 пар (el medio ambiente — окружающая среда…) | — |
-| 10 | W | новое слово: malgastar — тратить впустую | — |
-| 11 | W | новое слово: reducir — сокращать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (malgastar — тратить впустую…) | — |
-| 13 | I~: диктант | на слух «reciclable» → reciclable | — |
-| 14 | W | новое слово: eliminar — устранять, убирать | — |
-| 15 | W | новое слово: salvar — спасать | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (eliminar — устранять, убирать…) | — |
-| 17 | I: ввод | Hay que ___ la basura.Надо сокращать количество мусора. → reducir | — |
-| 18 | C: выбор | ___ mi juventud. — Я растратил молодость впустую. → Malgasté | — |
-| 19 | C: выбор | ___ el gasto de luz. — Он сократил расход света. → Redujo | — |
-| 20 | C: выбор | Nos ___ en la primera ronda. — Мы вылетели в первом туре. → eliminaron | — |
-| 21 | I: ввод | устранять, убирать → eliminar | — |
-| 22 | C: выбор | Nadie va a ___ el mundo solo. — Никто не спасёт мир в одино… → salvar | — |
-| 23 | T: dialogue | Куда это? | — |
-| 24 | C: выбор | ¿Qué hará Pablo con el sofá? → Seguir durmiendo en él. | `cartel_ana` |
-| 25 | C: выбор | ¿Qué le molesta a la señora del segundo B? → Cómo cantan. | `cartel_ana` |
-| 26 | C: выбор | ¿Qué quiere Ana? → Menos basura. | `cartel_ana` |
-| 27 | I: ввод | Это вредно для окружающей среды. Es malo para el ___. → medio ambiente | — |
-| 28 | I: ввод | Подгузники не перерабатываются. Los pañales no son ___. → reciclables | — |
-| 29 | I: ввод | Я растратил молодость впустую. ___ mi juventud. → Malgasté | — |
-| 30 | I: ввод | Он сократил расход света. ___ el gasto de luz. → Redujo | — |
-| 31 | I: ввод | Никто не спасёт мир в одиночку. Nadie va a ___ el mundo sol… → salvar | — |
-| 32 | I: ввод | Usar otra vez es ___. → reutilizar | — |
-| 33 | I: ввод | Apaga la luz: no la ___. → malgastes | — |
-| 34 | C~: выбор на слух | на слух «Una empresa de reciclaje.» → Компания по переработке отходов. | — |
-| 35 | C~: выбор на слух | на слух «Nos eliminaron en la primera ronda.» → Мы вылетели в первом туре. | — |
-| 36 | B: сборка | El reciclaje empieza en casa. | — |
-| 37 | B: сборка | Reutilizo las bolsas. | — |
+| 9 | I: ввод | окружающая среда → el medio ambiente | — |
+| 10 | M: пары | Соедините пары: 4 пар (el medio ambiente — окружающая среда…) | — |
+| 11 | W | новое слово: malgastar — тратить впустую | — |
+| 12 | W | новое слово: reducir — сокращать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (malgastar — тратить впустую…) | — |
+| 14 | I~: диктант | на слух «reciclable» → reciclable | — |
+| 15 | W | новое слово: eliminar — устранять, убирать | — |
+| 16 | W | новое слово: salvar — спасать | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (eliminar — устранять, убирать…) | — |
+| 18 | I: ввод | Hay que ___ la basura.Надо сокращать количество мусора. → reducir | — |
+| 19 | I: ввод | тратить впустую → malgastar | — |
+| 20 | C: выбор | ___ mi juventud. — Я растратил молодость впустую. → Malgasté | — |
+| 21 | C: выбор | ___ el gasto de luz. — Он сократил расход света. → Redujo | — |
+| 22 | C: выбор | Nos ___ en la primera ronda. — Мы вылетели в первом туре. → eliminaron | — |
+| 23 | I: ввод | устранять, убирать → eliminar | — |
+| 24 | C: выбор | Nadie va a ___ el mundo solo. — Никто не спасёт мир в одино… → salvar | — |
+| 25 | T: dialogue | Куда это? | — |
+| 26 | C: выбор | ¿Qué hará Pablo con el sofá? → Seguir durmiendo en él. | `cartel_ana` |
+| 27 | C: выбор | ¿Qué le molesta a la señora del segundo B? → Cómo cantan. | `cartel_ana` |
+| 28 | C: выбор | ¿Qué quiere Ana? → Menos basura. | `cartel_ana` |
+| 29 | I: ввод | Это вредно для окружающей среды. Es malo para el ___. → medio ambiente | — |
+| 30 | I: ввод | Подгузники не перерабатываются. Los pañales no son ___. → reciclables | — |
+| 31 | I: ввод | Я растратил молодость впустую. ___ mi juventud. → Malgasté | — |
+| 32 | I: ввод | Он сократил расход света. ___ el gasto de luz. → Redujo | — |
+| 33 | I: ввод | Никто не спасёт мир в одиночку. Nadie va a ___ el mundo sol… → salvar | — |
+| 34 | I: ввод | Usar otra vez es ___. → reutilizar | — |
+| 35 | I: ввод | Apaga la luz: no la ___. → malgastes | — |
+| 36 | C~: выбор на слух | на слух «Una empresa de reciclaje.» → Компания по переработке отходов. | — |
+| 37 | C~: выбор на слух | на слух «Nos eliminaron en la primera ronda.» → Мы вылетели в первом туре. | — |
+| 38 | B: сборка | El reciclaje empieza en casa. | — |
+| 39 | B: сборка | Reutilizo las bolsas. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@cartel_ana×3 I×7 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 C×3 I C T(dialogue) C@cartel_ana×3 I×7 C~×2 B×2`
 
 ## Урок `planeta/escucha_reciclar` — «На слух · Мусор и контейнеры»
 
@@ -144,8 +149,8 @@
 ## Урок `planeta/palabras_nuevas` — «Rehacer y deshacer»
 
 - **Цель:** собрать новое слово из старого.
-- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** producir, la producción, proteger, la protección, recuperar.
-- **Интерактив:** выбор 4, ввод 11, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 29 шагов, около 13 минут. **Новая лексика:** producir, la producción, proteger, la protección, recuperar.
+- **Интерактив:** выбор 4, ввод 13, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -166,18 +171,20 @@
 | 15 | W | новое слово: recuperar — возвращать, восстанавливать | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (la protección — защита…) | — |
 | 17 | I: ввод | защищать, охранять → proteger | — |
-| 18 | I: ввод | Он производит много шума. ___ mucho ruido. → Produce | — |
-| 19 | I: ввод | Производство энергии. ___ de energía. → Producción | — |
-| 20 | I: ввод | Деревья защищают нас от жары. Los árboles nos ___ del calor. → protegen | — |
-| 21 | I: ввод | защита → la protección | — |
-| 22 | I: ввод | Медведям нужна защита. Los osos necesitan ___. → protección | — |
-| 23 | I: ввод | Мне нужно восстановить силы. Necesito ___ fuerzas. → recuperar | — |
-| 24 | C~: выбор на слух | на слух «Hay que rehacer el informe.» → Отчёт надо переделать. | — |
-| 25 | B: сборка | Necesito recuperar fuerzas. | — |
-| 26 | I: ввод | Я ещё не разобрал чемодан. → Todavía no he deshecho la maleta | — |
-| 27 | O: письмо по признакам | Что в своей жизни вы бы хотели переделать, а что — разобрат…; образец: Quiero rehacer mi habitación y deshacer… | — |
+| 18 | I: ввод | производить → producir | — |
+| 19 | I: ввод | Он производит много шума. ___ mucho ruido. → Produce | — |
+| 20 | I: ввод | Производство энергии. ___ de energía. → Producción | — |
+| 21 | I: ввод | Деревья защищают нас от жары. Los árboles nos ___ del calor. → protegen | — |
+| 22 | I: ввод | защита → la protección | — |
+| 23 | I: ввод | производство → la producción | — |
+| 24 | I: ввод | Медведям нужна защита. Los osos necesitan ___. → protección | — |
+| 25 | I: ввод | Мне нужно восстановить силы. Necesito ___ fuerzas. → recuperar | — |
+| 26 | C~: выбор на слух | на слух «Hay que rehacer el informe.» → Отчёт надо переделать. | — |
+| 27 | B: сборка | Necesito recuperar fuerzas. | — |
+| 28 | I: ввод | Я ещё не разобрал чемодан. → Todavía no he deshecho la maleta | — |
+| 29 | O: письмо по признакам | Что в своей жизни вы бы хотели переделать, а что — разобрат…; образец: Quiero rehacer mi habitación y deshacer… | — |
 
-Сигнатура: `T(table) T(table+note) C×3 I×3 W×3 M×2 W×2 M I×7 C~ B I O`
+Сигнатура: `T(table) T(table+note) C×3 I×3 W×3 M×2 W×2 M I×9 C~ B I O`
 
 ## Урок `planeta/repaso_1` — «Вспоминаем · акула · ближний»
 
@@ -203,8 +210,8 @@
 ## Урок `planeta/vocab_energia` — «Petróleo, carbón y paciencia»
 
 - **Цель:** обсудить, откуда берётся энергия.
-- **Длина:** 36 шагов, около 15 минут. **Новая лексика:** la energía, el petróleo, el carbón, el hierro, la atmósfera, industrial, artificial, la medida.
-- **Интерактив:** выбор 9, ввод 10, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la energía, el petróleo, el carbón, el hierro, la atmósfera, industrial, artificial, la medida.
+- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -216,42 +223,44 @@
 | 6 | W | новое слово: el hierro — железо | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el carbón — уголь…) | — |
 | 8 | I~: диктант | на слух «el petróleo» → el petróleo | — |
-| 9 | M: пары | Соедините пары: 4 пар (la energía — энергия…) | — |
-| 10 | W | новое слово: la atmósfera — атмосфера | — |
-| 11 | W | новое слово: industrial — промышленный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la atmósfera — атмосфера…) | — |
-| 13 | I: ввод | уголь → el carbón | — |
-| 14 | W | новое слово: artificial — искусственный | — |
-| 15 | W | новое слово: la medida — мера; размер | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (artificial — искусственный…) | — |
-| 17 | I: ввод | Una ciudad ___.Промышленный город. → industrial | — |
-| 18 | C: выбор | En el bar había buena ___. — В баре была хорошая атмосфера. → atmósfera | — |
-| 19 | C: выбор | Vive en un barrio ___. — Он живёт в промышленном районе. → industrial | — |
-| 20 | C: выбор | La luz ___ me cansa. — Искусственный свет меня утомляет. → artificial | — |
-| 21 | I~: диктант | на слух «artificial» → artificial | — |
-| 22 | C: выбор | Un traje a ___. — Костюм, сшитый по мерке. → medida | — |
-| 23 | T: dialogue | Собрание о крыше | — |
-| 24 | C: выбор | ¿Qué ventaja tiene la energía solar, según Ana? → Es limpia. | `tejado` |
-| 25 | C: выбор | ¿Qué hace don Antonio por la noche? → Lee. | `tejado` |
-| 26 | C: выбор | ¿Por qué nadie se quejaba en el pueblo? → Tosían. | `tejado` |
-| 27 | I: ввод | Сегодня у меня нет сил. Hoy no tengo ___. → energía | — |
-| 28 | I: ввод | Волхвы принесли мне уголь. Los Reyes me trajeron ___. → carbón | — |
-| 29 | I: ввод | В баре была хорошая атмосфера. En el bar había buena ___. → atmósfera | — |
-| 30 | I: ввод | Искусственный свет меня утомляет. La luz ___ me cansa. → artificial | — |
-| 31 | I: ввод | No es natural, es ___. → artificial | — |
-| 32 | I: ввод | La gasolina se hace de ___. → petróleo | — |
-| 33 | C~: выбор на слух | на слух «Tiene una salud de hierro.» → У неё железное здоровье. | — |
-| 34 | C~: выбор на слух | на слух «Un traje a medida.» → Костюм, сшитый по мерке. | — |
-| 35 | B: сборка | Han tomado medidas contra el ruido. | — |
-| 36 | B: сборка | El petróleo sube cada mes. | — |
+| 9 | I: ввод | энергия → la energía | — |
+| 10 | M: пары | Соедините пары: 4 пар (la energía — энергия…) | — |
+| 11 | W | новое слово: la atmósfera — атмосфера | — |
+| 12 | W | новое слово: industrial — промышленный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la atmósfera — атмосфера…) | — |
+| 14 | I: ввод | уголь → el carbón | — |
+| 15 | I: ввод | железо → el hierro | — |
+| 16 | W | новое слово: artificial — искусственный | — |
+| 17 | W | новое слово: la medida — мера; размер | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (artificial — искусственный…) | — |
+| 19 | I: ввод | Una ciudad ___.Промышленный город. → industrial | — |
+| 20 | C: выбор | En el bar había buena ___. — В баре была хорошая атмосфера. → atmósfera | — |
+| 21 | C: выбор | Vive en un barrio ___. — Он живёт в промышленном районе. → industrial | — |
+| 22 | C: выбор | La luz ___ me cansa. — Искусственный свет меня утомляет. → artificial | — |
+| 23 | I~: диктант | на слух «artificial» → artificial | — |
+| 24 | C: выбор | Un traje a ___. — Костюм, сшитый по мерке. → medida | — |
+| 25 | T: dialogue | Собрание о крыше | — |
+| 26 | C: выбор | ¿Qué ventaja tiene la energía solar, según Ana? → Es limpia. | `tejado` |
+| 27 | C: выбор | ¿Qué hace don Antonio por la noche? → Lee. | `tejado` |
+| 28 | C: выбор | ¿Por qué nadie se quejaba en el pueblo? → Tosían. | `tejado` |
+| 29 | I: ввод | Сегодня у меня нет сил. Hoy no tengo ___. → energía | — |
+| 30 | I: ввод | Волхвы принесли мне уголь. Los Reyes me trajeron ___. → carbón | — |
+| 31 | I: ввод | В баре была хорошая атмосфера. En el bar había buena ___. → atmósfera | — |
+| 32 | I: ввод | Искусственный свет меня утомляет. La luz ___ me cansa. → artificial | — |
+| 33 | I: ввод | No es natural, es ___. → artificial | — |
+| 34 | I: ввод | La gasolina se hace de ___. → petróleo | — |
+| 35 | C~: выбор на слух | на слух «Tiene una salud de hierro.» → У неё железное здоровье. | — |
+| 36 | C~: выбор на слух | на слух «Un traje a medida.» → Костюм, сшитый по мерке. | — |
+| 37 | B: сборка | Han tomado medidas contra el ruido. | — |
+| 38 | B: сборка | El petróleo sube cada mes. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@tejado×3 I×6 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I C×3 I~ C T(dialogue) C@tejado×3 I×6 C~×2 B×2`
 
 ## Урок `planeta/vocab_experimento` — «El experimento»
 
 - **Цель:** описать школьный опыт.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el experimento, el laboratorio, analizar, la investigación, el experto / la experta, iniciar, obtener, el efecto.
-- **Интерактив:** выбор 10, ввод 10, сборка 2, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** el experimento, el laboratorio, analizar, la investigación, el experto / la experta, iniciar, obtener, el efecto.
+- **Интерактив:** выбор 10, ввод 12, сборка 2, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -263,37 +272,39 @@
 | 6 | W | новое слово: la investigación — исследование; расследование | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (analizar — анализировать…) | — |
 | 8 | I: ввод | ___ salió mal.Опыт не удался. → el experimento | — |
-| 9 | M: пары | Соедините пары: 4 пар (el experimento — эксперимент, опыт…) | — |
-| 10 | W | новое слово: el experto / la experta — эксперт | — |
-| 11 | W | новое слово: iniciar — начинать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el experto / la experta — эксперт…) | — |
-| 13 | I: ввод | исследование; расследование (с артик… → la investigación | — |
-| 14 | W | новое слово: obtener — получать | — |
-| 15 | W | новое слово: el efecto — эффект, действие | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (obtener — получать…) | — |
-| 17 | C: выбор |  → el experto / la experta | — |
-| 18 | C: выбор | Es ___ en tomates. — Она эксперт по помидорам. → experta | — |
-| 19 | C: выбор | ___ el proyecto en mayo. — Мы начали проект в мае. → Iniciamos | — |
-| 20 | C: выбор | Para ___ energía, come. — Чтобы получить энергию, ешь. → obtener | — |
-| 21 | I: ввод | эффект, действие → el efecto | — |
-| 22 | C: выбор | El café me hace ___. — Кофе на меня действует. → efecto | — |
-| 23 | T: dialogue | Помидор и Моцарт | — |
-| 24 | C: выбор | ¿Qué tomate creció menos? → El que oía música. | `tomate_musica` |
-| 25 | C: выбор | ¿Qué pasó con el segundo tomate? → Se lo comieron. | `tomate_musica` |
-| 26 | C: выбор | ¿Qué instrumento se usó? → Una trompeta. | `tomate_musica` |
-| 27 | I: ввод | Это опыт с водой. Es un ___ con agua. → experimento | — |
-| 28 | I: ввод | Он работает в лаборатории. Trabaja en un ___. → laboratorio | — |
-| 29 | I: ввод | Полиция продолжает расследование. La policía sigue con la _… → investigación | — |
-| 30 | I: ввод | Она эксперт по помидорам. Es ___ en tomates. → experta | — |
-| 31 | I: ввод | Кофе на меня действует. El café me hace ___. → efecto | — |
-| 32 | I: ввод | Sabe mucho de esto: es un ___. → experto | — |
-| 33 | I: ввод | Allí hacen experimentos: el ___. → laboratorio | — |
-| 34 | C~: выбор на слух | на слух «No lo analices tanto.» → Не анализируй так много. | — |
-| 35 | C~: выбор на слух | на слух «El café me hace efecto.» → Кофе на меня действует. | — |
-| 36 | B: сборка | Obtuvo un buen resultado. | — |
-| 37 | B: сборка | Iniciamos el proyecto en mayo. | — |
+| 9 | I: ввод | лаборатория → el laboratorio | — |
+| 10 | M: пары | Соедините пары: 4 пар (el experimento — эксперимент, опыт…) | — |
+| 11 | W | новое слово: el experto / la experta — эксперт | — |
+| 12 | W | новое слово: iniciar — начинать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el experto / la experta — эксперт…) | — |
+| 14 | I: ввод | исследование; расследование → la investigación | — |
+| 15 | I: ввод | анализировать → analizar | — |
+| 16 | W | новое слово: obtener — получать | — |
+| 17 | W | новое слово: el efecto — эффект, действие | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (obtener — получать…) | — |
+| 19 | C: выбор |  → el experto / la experta | — |
+| 20 | C: выбор | Es ___ en tomates. — Она эксперт по помидорам. → experta | — |
+| 21 | C: выбор | ___ el proyecto en mayo. — Мы начали проект в мае. → Iniciamos | — |
+| 22 | C: выбор | Para ___ energía, come. — Чтобы получить энергию, ешь. → obtener | — |
+| 23 | I: ввод | эффект, действие → el efecto | — |
+| 24 | C: выбор | El café me hace ___. — Кофе на меня действует. → efecto | — |
+| 25 | T: dialogue | Помидор и Моцарт | — |
+| 26 | C: выбор | ¿Qué tomate creció menos? → El que oía música. | `tomate_musica` |
+| 27 | C: выбор | ¿Qué pasó con el segundo tomate? → Se lo comieron. | `tomate_musica` |
+| 28 | C: выбор | ¿Qué instrumento se usó? → Una trompeta. | `tomate_musica` |
+| 29 | I: ввод | Это опыт с водой. Es un ___ con agua. → experimento | — |
+| 30 | I: ввод | Он работает в лаборатории. Trabaja en un ___. → laboratorio | — |
+| 31 | I: ввод | Полиция продолжает расследование. La policía sigue con la _… → investigación | — |
+| 32 | I: ввод | Она эксперт по помидорам. Es ___ en tomates. → experta | — |
+| 33 | I: ввод | Кофе на меня действует. El café me hace ___. → efecto | — |
+| 34 | I: ввод | Sabe mucho de esto: es un ___. → experto | — |
+| 35 | I: ввод | Allí hacen experimentos: el ___. → laboratorio | — |
+| 36 | C~: выбор на слух | на слух «No lo analices tanto.» → Не анализируй так много. | — |
+| 37 | C~: выбор на слух | на слух «El café me hace efecto.» → Кофе на меня действует. | — |
+| 38 | B: сборка | Obtuvo un buen resultado. | — |
+| 39 | B: сборка | Iniciamos el proyecto en mayo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M V C×3 I C T(dialogue) C@tomate_musica×3 I×7 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M V C×3 I C T(dialogue) C@tomate_musica×3 I×7 C~×2 B×2`
 
 ## Урок `planeta/repaso_2` — «Вспоминаем · холм · усилие»
 
@@ -379,8 +390,8 @@
 ## Урок `planeta/vocab_cambio` — «Una cosa lleva a otra»
 
 - **Цель:** объяснить, что к чему ведёт.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la consecuencia, destruir, afectar a, el riesgo, el aumento, producirse, modificar, el proceso.
-- **Интерактив:** выбор 9, ввод 11, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** la consecuencia, destruir, afectar a, el riesgo, el aumento, producirse, modificar, el proceso.
+- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -392,37 +403,39 @@
 | 6 | W | новое слово: el riesgo — риск | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (afectar a — влиять, затрагивать…) | — |
 | 8 | I: ввод | последствие → la consecuencia | — |
-| 9 | M: пары | Соедините пары: 4 пар (la consecuencia — последствие…) | — |
-| 10 | W | новое слово: el aumento — рост, увеличение | — |
-| 11 | W | новое слово: producirse — происходить, возникать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el aumento — рост, увеличение…) | — |
-| 13 | I~: диктант | на слух «el riesgo» → el riesgo | — |
-| 14 | W | новое слово: modificar — изменять | — |
-| 15 | W | новое слово: el proceso — процесс | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (modificar — изменять…) | — |
-| 17 | I: ввод | рост, увеличение → el aumento | — |
-| 18 | C: выбор | Pedí un ___ de sueldo. — Я попросил прибавку к зарплате. → aumento | — |
-| 19 | C: выбор | ___ cambios. — Происходят перемены. → Se producen | — |
-| 20 | C: выбор | ___ la fecha. — Изменили дату. → Modificaron | — |
-| 21 | I: ввод | процесс → el proceso | — |
-| 22 | C: выбор | El ___ dura meses. — Процесс длится месяцами. → proceso | — |
-| 23 | T: dialogue | Биолог и второй этаж | — |
-| 24 | C: выбор | ¿Qué cambia por dos grados más? → Muchas cosas. | `biologa` |
-| 25 | C: выбор | ¿Qué le preocupa al niño? → La música de su hermana. | `biologa` |
-| 26 | C: выбор | ¿Qué le aconseja la doctora? → Cambiar el instrumento. | `biologa` |
-| 27 | I: ввод | Это последствие недосыпа. Es la ___ de no dormir. → consecuencia | — |
-| 28 | I: ввод | Не уничтожай это письмо. No ___ esa carta. → destruyas | — |
-| 29 | I: ввод | Забастовка затрагивает всех. La huelga ___ a todos. → afecta | — |
-| 30 | I: ввод | Он любит риск. Le gusta el ___. → riesgo | — |
-| 31 | I: ввод | Процесс длится месяцами. El ___ dura meses. → proceso | — |
-| 32 | B: сборка | Se produjo un accidente. | — |
-| 33 | I: ввод | Si no duermes, esto es lo que pasa: es la ___. → consecuencia | — |
-| 34 | I: ввод | Cambiar un poco es ___. → modificar | — |
-| 35 | C~: выбор на слух | на слух «Pedí un aumento de sueldo.» → Я попросил прибавку к зарплате. | — |
-| 36 | C~: выбор на слух | на слух «El fuego destruyó el bosque.» → Огонь уничтожил лес. | — |
-| 37 | B: сборка | Hay que modificar el plan. | — |
+| 9 | I: ввод | разрушать → destruir | — |
+| 10 | M: пары | Соедините пары: 4 пар (la consecuencia — последствие…) | — |
+| 11 | W | новое слово: el aumento — рост, увеличение | — |
+| 12 | W | новое слово: producirse — происходить, возникать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el aumento — рост, увеличение…) | — |
+| 14 | I~: диктант | на слух «el riesgo» → el riesgo | — |
+| 15 | W | новое слово: modificar — изменять | — |
+| 16 | W | новое слово: el proceso — процесс | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (modificar — изменять…) | — |
+| 18 | I: ввод | рост, увеличение → el aumento | — |
+| 19 | I: ввод | происходить, возникать → producirse | — |
+| 20 | C: выбор | Pedí un ___ de sueldo. — Я попросил прибавку к зарплате. → aumento | — |
+| 21 | C: выбор | ___ cambios. — Происходят перемены. → Se producen | — |
+| 22 | C: выбор | ___ la fecha. — Изменили дату. → Modificaron | — |
+| 23 | I: ввод | процесс → el proceso | — |
+| 24 | C: выбор | El ___ dura meses. — Процесс длится месяцами. → proceso | — |
+| 25 | T: dialogue | Биолог и второй этаж | — |
+| 26 | C: выбор | ¿Qué cambia por dos grados más? → Muchas cosas. | `biologa` |
+| 27 | C: выбор | ¿Qué le preocupa al niño? → La música de su hermana. | `biologa` |
+| 28 | C: выбор | ¿Qué le aconseja la doctora? → Cambiar el instrumento. | `biologa` |
+| 29 | I: ввод | Это последствие недосыпа. Es la ___ de no dormir. → consecuencia | — |
+| 30 | I: ввод | Не уничтожай это письмо. No ___ esa carta. → destruyas | — |
+| 31 | I: ввод | Забастовка затрагивает всех. La huelga ___ a todos. → afecta | — |
+| 32 | I: ввод | Он любит риск. Le gusta el ___. → riesgo | — |
+| 33 | I: ввод | Процесс длится месяцами. El ___ dura meses. → proceso | — |
+| 34 | B: сборка | Se produjo un accidente. | — |
+| 35 | I: ввод | Si no duermes, esto es lo que pasa: es la ___. → consecuencia | — |
+| 36 | I: ввод | Cambiar un poco es ___. → modificar | — |
+| 37 | C~: выбор на слух | на слух «Pedí un aumento de sueldo.» → Я попросил прибавку к зарплате. | — |
+| 38 | C~: выбор на слух | на слух «El fuego destruyó el bosque.» → Огонь уничтожил лес. | — |
+| 39 | B: сборка | Hay que modificar el plan. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@biologa×3 I×5 B I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ W×2 M I×2 C×3 I C T(dialogue) C@biologa×3 I×5 B I×2 C~×2 B`
 
 ## Урок `planeta/repaso_3` — «Вспоминаем · лист · джунгли»
 
@@ -448,8 +461,8 @@
 ## Урок `planeta/entrevista_bio` — ««No hay que ser perfecto»»
 
 - **Цель:** прочитать интервью с биологом.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** diverso/a, existir, humano/a, la necesidad.
-- **Интерактив:** выбор 8, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** diverso/a, existir, humano/a, la necesidad.
+- **Интерактив:** выбор 8, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -461,31 +474,32 @@
 | 6 | W | новое слово: la necesidad — необходимость, потребность | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (humano/a — человеческий; человечный…) | — |
 | 8 | C: выбор |  → diverso/a | — |
-| 9 | M: пары | Соедините пары: 4 пар (diverso/a — разнообразный, различный…) | — |
-| 10 | I: ввод | необходимость, потребность (с артикл… → la necesidad | — |
-| 11 | T: reading + table | Entrevista a la doctora Elena Pardo | — |
-| 12 | C: выбор | ¿Qué estudia la doctora? → Unos insectos. | `bio_text` |
-| 13 | C: выбор | ¿Por qué nadie nota el problema? → Porque es lento. | `bio_text` |
-| 14 | C: выбор | ¿Qué pasaría sin abejas? → Habría muy poca fruta. | `bio_text` |
-| 15 | C: выбор | ¿Qué piensa de la gente perfecta? → Prefiere a muchos que lo intentan. | `bio_text` |
-| 16 | C: выбор | ¿Por qué vino al edificio? → Por el piano con tomates. | `bio_text` |
-| 17 | I: ввод | Есть разные варианты. Hay ___ opciones. → diversas | — |
-| 18 | I: ввод | Другого выхода не существует. No ___ otra salida. → existe | — |
-| 19 | I: ввод | Он очень человечный начальник. Es un jefe muy ___. → humano | — |
-| 20 | I: ввод | Он покупает без необходимости. Compra sin ___. → necesidad | — |
-| 21 | I: ввод | Las abejas van (desaparecer) ___. → desapareciendo | — |
-| 22 | I: ввод | Cada ___ hay menos flores. → vez | — |
-| 23 | C~: выбор на слух | на слух «Es un jefe muy humano.» → Он очень человечный начальник. | — |
-| 24 | C~: выбор на слух | на слух «Compra sin necesidad.» → Он покупает без необходимости. | — |
-| 25 | B: сборка | No hay necesidad de gritar. | — |
+| 9 | I: ввод | существовать → existir | — |
+| 10 | M: пары | Соедините пары: 4 пар (diverso/a — разнообразный, различный…) | — |
+| 11 | I: ввод | необходимость, потребность → la necesidad | — |
+| 12 | T: reading + table | Entrevista a la doctora Elena Pardo | — |
+| 13 | C: выбор | ¿Qué estudia la doctora? → Unos insectos. | `bio_text` |
+| 14 | C: выбор | ¿Por qué nadie nota el problema? → Porque es lento. | `bio_text` |
+| 15 | C: выбор | ¿Qué pasaría sin abejas? → Habría muy poca fruta. | `bio_text` |
+| 16 | C: выбор | ¿Qué piensa de la gente perfecta? → Prefiere a muchos que lo intentan. | `bio_text` |
+| 17 | C: выбор | ¿Por qué vino al edificio? → Por el piano con tomates. | `bio_text` |
+| 18 | I: ввод | Есть разные варианты. Hay ___ opciones. → diversas | — |
+| 19 | I: ввод | Другого выхода не существует. No ___ otra salida. → existe | — |
+| 20 | I: ввод | Он очень человечный начальник. Es un jefe muy ___. → humano | — |
+| 21 | I: ввод | Он покупает без необходимости. Compra sin ___. → necesidad | — |
+| 22 | I: ввод | Las abejas van (desaparecer) ___. → desapareciendo | — |
+| 23 | I: ввод | Cada ___ hay menos flores. → vez | — |
+| 24 | C~: выбор на слух | на слух «Es un jefe muy humano.» → Он очень человечный начальник. | — |
+| 25 | C~: выбор на слух | на слух «Compra sin necesidad.» → Он покупает без необходимости. | — |
+| 26 | B: сборка | No hay necesidad de gritar. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M I T(reading+table) C@bio_text×5 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M V I M I T(reading+table) C@bio_text×5 I×6 C~×2 B`
 
 ## Урок `planeta/vocab_futuro` — «Hoy en día»
 
 - **Цель:** рассказать, как живут сейчас и как можно иначе.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** hoy en día, el nivel de vida, el invento, introducir, aplicar, avanzar, la técnica, el sistema.
-- **Интерактив:** выбор 9, ввод 11, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** hoy en día, el nivel de vida, el invento, introducir, aplicar, avanzar, la técnica, el sistema.
+- **Интерактив:** выбор 9, ввод 13, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -502,39 +516,41 @@
 | 11 | W | новое слово: avanzar — продвигаться вперёд | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (aplicar — применять; наносить…) | — |
 | 13 | I~: диктант | на слух «el invento» → el invento | — |
-| 14 | W | новое слово: la técnica — техника, приём | — |
-| 15 | W | новое слово: el sistema — система | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (la técnica — техника, приём…) | — |
-| 17 | I: ввод | продвигаться вперёд → avanzar | — |
-| 18 | C: выбор | ___ la crema dos veces al día. — Наносите крем дважды в ден… → Aplique | — |
-| 19 | C: выбор | Vamos ___. — Мы понемногу продвигаемся. → avanzando | — |
-| 20 | C: выбор | Tiene buena ___. — У него хорошая техника. → técnica | — |
-| 21 | I: ввод | техника, приём → la técnica | — |
-| 22 | C: выбор | Cada uno tiene su ___. — У каждого своя система. → sistema | — |
-| 23 | T: dialogue | Четыре помидора | — |
-| 24 | C: выбор | ¿Quién debe comer primero, según la señora? → La gente mayor. | `cuatro_tomates` |
-| 25 | C: выбор | ¿Cuánto tiempo llevan discutiendo? → Una hora. | `cuatro_tomates` |
-| 26 | C: выбор | ¿Qué ha pasado con los tomates? → Se los ha comido Pablo. | `cuatro_tomates` |
-| 27 | I: ввод | Мой дедушка делал изобретения. Mi abuelo hacía ___. → inventos | — |
-| 28 | I: ввод | Ввели новое правило. ___ una norma nueva. → Introdujeron | — |
-| 29 | I: ввод | Наносите крем дважды в день. ___ la crema dos veces al día. → Aplique | — |
-| 30 | I: ввод | Мы понемногу продвигаемся. Vamos ___. → avanzando | — |
-| 31 | I: ввод | У каждого своя система. Cada uno tiene su ___. → sistema | — |
-| 32 | B: сборка | Hoy en día nadie escribe cartas. | — |
-| 33 | B: сборка | El nivel de vida ha subido. | — |
-| 34 | I: ввод | La bombilla, el avión, el teléfono: un gran ___. → invento | — |
-| 35 | I: ввод | Para entrar, ___ el código. (введите) → introduzca | — |
-| 36 | C~: выбор на слух | на слух «La cola no avanza.» → Очередь не движется. | — |
-| 37 | C~: выбор на слух | на слух «Cada uno tiene su sistema.» → У каждого своя система. | — |
-| 38 | B: сборка | Es una técnica muy antigua. | — |
+| 14 | I: ввод | вводить, вставлять → introducir | — |
+| 15 | W | новое слово: la técnica — техника, приём | — |
+| 16 | W | новое слово: el sistema — система | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (la técnica — техника, приём…) | — |
+| 18 | I: ввод | продвигаться вперёд → avanzar | — |
+| 19 | I: ввод | применять; наносить → aplicar | — |
+| 20 | C: выбор | ___ la crema dos veces al día. — Наносите крем дважды в ден… → Aplique | — |
+| 21 | C: выбор | Vamos ___. — Мы понемногу продвигаемся. → avanzando | — |
+| 22 | C: выбор | Tiene buena ___. — У него хорошая техника. → técnica | — |
+| 23 | I: ввод | техника, приём → la técnica | — |
+| 24 | C: выбор | Cada uno tiene su ___. — У каждого своя система. → sistema | — |
+| 25 | T: dialogue | Четыре помидора | — |
+| 26 | C: выбор | ¿Quién debe comer primero, según la señora? → La gente mayor. | `cuatro_tomates` |
+| 27 | C: выбор | ¿Cuánto tiempo llevan discutiendo? → Una hora. | `cuatro_tomates` |
+| 28 | C: выбор | ¿Qué ha pasado con los tomates? → Se los ha comido Pablo. | `cuatro_tomates` |
+| 29 | I: ввод | Мой дедушка делал изобретения. Mi abuelo hacía ___. → inventos | — |
+| 30 | I: ввод | Ввели новое правило. ___ una norma nueva. → Introdujeron | — |
+| 31 | I: ввод | Наносите крем дважды в день. ___ la crema dos veces al día. → Aplique | — |
+| 32 | I: ввод | Мы понемногу продвигаемся. Vamos ___. → avanzando | — |
+| 33 | I: ввод | У каждого своя система. Cada uno tiene su ___. → sistema | — |
+| 34 | B: сборка | Hoy en día nadie escribe cartas. | — |
+| 35 | B: сборка | El nivel de vida ha subido. | — |
+| 36 | I: ввод | La bombilla, el avión, el teléfono: un gran ___. → invento | — |
+| 37 | I: ввод | Para entrar, ___ el código. (введите) → introduzca | — |
+| 38 | C~: выбор на слух | на слух «La cola no avanza.» → Очередь не движется. | — |
+| 39 | C~: выбор на слух | на слух «Cada uno tiene su sistema.» → У каждого своя система. | — |
+| 40 | B: сборка | Es una técnica muy antigua. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C×3 I C T(dialogue) C@cuatro_tomates×3 I×5 B×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ I W×2 M I×2 C×3 I C T(dialogue) C@cuatro_tomates×3 I×5 B×2 I×2 C~×2 B`
 
 ## Урок `planeta/sin_plastico` — «Una semana sin plástico»
 
 - **Цель:** прочитать дневник опыта и сравнить план с жизнью.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el ciclo, la rutina, el vegetal, la fórmula.
-- **Интерактив:** выбор 7, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el ciclo, la rutina, el vegetal, la fórmula.
+- **Интерактив:** выбор 7, ввод 9, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -546,25 +562,27 @@
 | 6 | W | новое слово: la fórmula — формула; рецепт | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el vegetal — растение; растительный…) | — |
 | 8 | I~: диктант | на слух «el ciclo» → el ciclo | — |
-| 9 | M: пары | Соедините пары: 4 пар (el ciclo — цикл…) | — |
-| 10 | I: ввод | формула; рецепт → la fórmula | — |
-| 11 | T: reading + table | Una semana sin plástico | — |
-| 12 | C: выбор | ¿Qué error cometieron el lunes? → Tirar todo lo que tenían. | `diario_plastico` |
-| 13 | C: выбор | ¿Qué regla inventaron? → Primero, volver a usar. | `diario_plastico` |
-| 14 | C: выбор | ¿Quién es Conchi? → Una bolsa. | `diario_plastico` |
-| 15 | C: выбор | ¿Qué resultado obtuvieron? → Mucha menos basura. | `diario_plastico` |
-| 16 | C: выбор | ¿Qué harán después? → Continuar. | `diario_plastico` |
-| 17 | I: ввод | Круг замкнулся. Se cierra el ___. → ciclo | — |
-| 18 | I: ввод | Это мой утренний распорядок. Es mi ___ de la mañana. → rutina | — |
-| 19 | I: ввод | Он ест только овощи. Solo come ___. → vegetales | — |
-| 20 | I: ввод | Он нашёл формулу. Encontró la ___. → fórmula | — |
-| 21 | I: ввод | Tom va (entender) ___ el sistema. → entendiendo | — |
-| 22 | C~: выбор на слух | на слух «Es mi rutina de la mañana.» → Это мой утренний распорядок. | — |
-| 23 | C~: выбор на слух | на слух «No hay una fórmula mágica.» → Волшебной формулы нет. | — |
-| 24 | B: сборка | No hay una fórmula mágica. | — |
-| 25 | B: сборка | Se cierra el ciclo. | — |
+| 9 | I: ввод | рутина, распорядок → la rutina | — |
+| 10 | M: пары | Соедините пары: 4 пар (el ciclo — цикл…) | — |
+| 11 | I: ввод | формула; рецепт → la fórmula | — |
+| 12 | I: ввод | растение; растительный → el vegetal | — |
+| 13 | T: reading + table | Una semana sin plástico | — |
+| 14 | C: выбор | ¿Qué error cometieron el lunes? → Tirar todo lo que tenían. | `diario_plastico` |
+| 15 | C: выбор | ¿Qué regla inventaron? → Primero, volver a usar. | `diario_plastico` |
+| 16 | C: выбор | ¿Quién es Conchi? → Una bolsa. | `diario_plastico` |
+| 17 | C: выбор | ¿Qué resultado obtuvieron? → Mucha menos basura. | `diario_plastico` |
+| 18 | C: выбор | ¿Qué harán después? → Continuar. | `diario_plastico` |
+| 19 | I: ввод | Круг замкнулся. Se cierra el ___. → ciclo | — |
+| 20 | I: ввод | Это мой утренний распорядок. Es mi ___ de la mañana. → rutina | — |
+| 21 | I: ввод | Он ест только овощи. Solo come ___. → vegetales | — |
+| 22 | I: ввод | Он нашёл формулу. Encontró la ___. → fórmula | — |
+| 23 | I: ввод | Tom va (entender) ___ el sistema. → entendiendo | — |
+| 24 | C~: выбор на слух | на слух «Es mi rutina de la mañana.» → Это мой утренний распорядок. | — |
+| 25 | C~: выбор на слух | на слух «No hay una fórmula mágica.» → Волшебной формулы нет. | — |
+| 26 | B: сборка | No hay una fórmula mágica. | — |
+| 27 | B: сборка | Se cierra el ciclo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M I T(reading+table) C@diario_plastico×5 I×5 C~×2 B×2`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M I×2 T(reading+table) C@diario_plastico×5 I×5 C~×2 B×2`
 
 ## Урок `planeta/escucha_cambio` — «На слух · Перемены»
 
@@ -592,8 +610,8 @@
 ## Урок `planeta/vocab_espacio` — «Medios y espacio»
 
 - **Цель:** договорить то, что ещё не названо.
-- **Длина:** 18 шагов, около 9 минут. **Новая лексика:** el espacio, los medios, la existencia.
-- **Интерактив:** выбор 3, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** el espacio, los medios, la existencia.
+- **Интерактив:** выбор 3, ввод 7, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -603,20 +621,22 @@
 | 4 | W | новое слово: la existencia — существование | — |
 | 5 | M: пары | Найдите пары по памяти: 3 пар (el espacio — пространство, место; кос……) | — |
 | 6 | M: пары | Соедините пары: 3 пар (el espacio — пространство, место; кос……) | — |
-| 7 | I: ввод | пространство, место; космос (с артик… → el espacio | — |
-| 8 | T: dialogue | Письмо в мэрию | — |
-| 9 | C: выбор | ¿Qué falta en el patio, según la carta? → Árboles y dinero. | `carta_ay` |
-| 10 | C: выбор | ¿Cuándo escribió la señora por primera vez? → En 1990. | `carta_ay` |
-| 11 | I: ввод | Полёт в космос. Un viaje al ___. → espacio | — |
-| 12 | I: ввод | Транспортные средства. ___ de transporte. → Medios | — |
-| 13 | I: ввод | Он отравляет мне существование. Me amarga la ___. → existencia | — |
-| 14 | I: ввод | Seguimos ___ recibir respuesta. → sin | — |
-| 15 | C~: выбор на слух | на слух «Un viaje al espacio.» → Полёт в космос. | — |
-| 16 | B: сборка | No hay espacio para otra silla. | — |
-| 17 | B: сборка | Nadie sabía de su existencia. | — |
-| 18 | O: письмо по признакам | Напишите мэру короткое письмо: чего не хватает вашему двору…; образец: Estimado señor alcalde: En nuestro pati… | — |
+| 7 | I: ввод | пространство, место; космос → el espacio | — |
+| 8 | I: ввод | средства → los medios | — |
+| 9 | I: ввод | существование → la existencia | — |
+| 10 | T: dialogue | Письмо в мэрию | — |
+| 11 | C: выбор | ¿Qué falta en el patio, según la carta? → Árboles y dinero. | `carta_ay` |
+| 12 | C: выбор | ¿Cuándo escribió la señora por primera vez? → En 1990. | `carta_ay` |
+| 13 | I: ввод | Полёт в космос. Un viaje al ___. → espacio | — |
+| 14 | I: ввод | Транспортные средства. ___ de transporte. → Medios | — |
+| 15 | I: ввод | Он отравляет мне существование. Me amarga la ___. → existencia | — |
+| 16 | I: ввод | Seguimos ___ recibir respuesta. → sin | — |
+| 17 | C~: выбор на слух | на слух «Un viaje al espacio.» → Полёт в космос. | — |
+| 18 | B: сборка | No hay espacio para otra silla. | — |
+| 19 | B: сборка | Nadie sabía de su existencia. | — |
+| 20 | O: письмо по признакам | Напишите мэру короткое письмо: чего не хватает вашему двору…; образец: Estimado señor alcalde: En nuestro pati… | — |
 
-Сигнатура: `T(text) W×3 M×2 I T(dialogue) C@carta_ay×2 I×4 C~ B×2 O`
+Сигнатура: `T(text) W×3 M×2 I×3 T(dialogue) C@carta_ay×2 I×4 C~ B×2 O`
 
 ## Урок `planeta/escribe` — «Un plan para mi edificio»
 
@@ -640,13 +660,13 @@
 
 - **Цель:** выбрать глагол перед герундием.
 - **Длина:** 13 шагов, около 5 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 5, сборка 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Интерактив:** выбор 5, ввод 7, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «El que no trabaja no come.» → Кто не работает, тот не ест. | — |
-| 2 | B: сборка | No tengo a nadie con quien hablar. | — |
-| 3 | B: сборка | Vimos a un pastor cuyo perro dormía. | — |
+| 1 | C~: выбор на слух | на слух «Es la mesa en la que como.» → За этим столом я ем. | — |
+| 2 | I: ввод | Это друг, с которым я живу. → Es el amigo con el que vivo | — |
+| 3 | I: ввод | Un pueblo ___ calles son de piedra. → cuyas | — |
 | 4 | C: выбор | Poco a poco la gente ___ llegando. → va | — |
 | 5 | C: выбор | ¿Todavía ___ buscando piso? → sigues | — |
 | 6 | C: выбор | La lavadora sigue sin ___. → funcionar | — |

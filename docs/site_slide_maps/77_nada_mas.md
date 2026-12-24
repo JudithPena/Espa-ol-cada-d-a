@@ -9,8 +9,8 @@
 ## Урок `nada_mas/huerta` — «Piedras y debajo más piedras»
 
 - **Цель:** понять, почему юг и север спорят из-за огорода.
-- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** la huerta, cavar, el abono, la hortaliza, primaveral.
-- **Интерактив:** выбор 9, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** la huerta, cavar, el abono, la hortaliza, primaveral.
+- **Интерактив:** выбор 9, ввод 6, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,22 +26,24 @@
 | 10 | W | новое слово: primaveral — весенний | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (la hortaliza — овощ, зелень…) | — |
 | 12 | I~: диктант | на слух «cavar» → cavar | — |
-| 13 | M: пары | Relaciona las parejas: 5 пар (la huerta — огород; сад с овощами и ……) | — |
-| 14 | T: note + more | «Nada más salir el sol, empecé a cavar». Sale el sol y, un segundo después, Martín ya tra… | — |
-| 15 | C: выбор | «Nada más salir el sol, empecé». → En cuanto salió el sol. | — |
-| 16 | I: ввод | Hace un tiempo ___.Погода весенняя. → primaveral | — |
-| 17 | C: выбор | En la ___ de mi tío solo crecen los vecinos: vienen a mirar… → huerta | — |
-| 18 | C: выбор | El mejor ___ es la sombra del dueño, y no huele. — Лучшее у… → abono | — |
-| 19 | C: выбор | Le regalé flores y me regaló ___: vamos en serio. — Я подар… → hortalizas | — |
-| 20 | I: ввод | Собака копала всю ночь и нашла собственную кость. El perro … → cavó | — |
-| 21 | I: ввод | Радость у него была весенняя, аллергия тоже. Tenía una aleg… → primaveral | — |
-| 22 | B: сборка | Esta tierra necesita abono. | — |
-| 23 | B: сборка | Comemos muchas hortalizas. | — |
-| 24 | C~: выбор на слух | на слух «El perro cavó toda la noche y encontró …» → Собака копала всю ночь и нашла собствен… | — |
-| 25 | C~: выбор на слух | на слух «Tenía una alegría primaveral y una aler…» → Радость у него была весенняя, аллергия … | — |
-| 26 | F: мастер фраз | Abono y mal carácter. | — |
+| 13 | I: ввод | ¿Cómo se dice «огород; сад с овощами и фруктами»? (con el o… → la huerta | — |
+| 14 | M: пары | Relaciona las parejas: 5 пар (la huerta — огород; сад с овощами и ……) | — |
+| 15 | T: note + more | «Nada más salir el sol, empecé a cavar». Sale el sol y, un segundo después, Martín ya tra… | — |
+| 16 | C: выбор | «Nada más salir el sol, empecé». → En cuanto salió el sol. | — |
+| 17 | I: ввод | Hace un tiempo ___.Погода весенняя. → primaveral | — |
+| 18 | I: ввод | ¿Cómo se dice «удобрение»? (con el o la) → el abono | — |
+| 19 | C: выбор | En la ___ de mi tío solo crecen los vecinos: vienen a mirar… → huerta | — |
+| 20 | C: выбор | El mejor ___ es la sombra del dueño, y no huele. — Лучшее у… → abono | — |
+| 21 | C: выбор | Le regalé flores y me regaló ___: vamos en serio. — Я подар… → hortalizas | — |
+| 22 | I: ввод | Собака копала всю ночь и нашла собственную кость. El perro … → cavó | — |
+| 23 | I: ввод | Радость у него была весенняя, аллергия тоже. Tenía una aleg… → primaveral | — |
+| 24 | B: сборка | Esta tierra necesita abono. | — |
+| 25 | B: сборка | Comemos muchas hortalizas. | — |
+| 26 | C~: выбор на слух | на слух «El perro cavó toda la noche y encontró …» → Собака копала всю ночь и нашла собствен… | — |
+| 27 | C~: выбор на слух | на слух «Tenía una alegría primaveral y una aler…» → Радость у него была весенняя, аллергия … | — |
+| 28 | F: мастер фраз | Abono y mal carácter. | — |
 
-Сигнатура: `T(text+table+dialogue) C@piedras_77×3 W×3 M W×2 M I~ M T(note+more) C I C×3 I×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@piedras_77×3 W×3 M W×2 M I~ I M T(note+more) C I×2 C×3 I×2 B×2 C~×2 F`
 
 ## Урок `nada_mas/nada_mas` — «Nada más llegar, preguntó por la cena»
 
@@ -78,8 +80,8 @@
 ## Урок `nada_mas/vocab_huerta` — «¿Y esto se come?»
 
 - **Цель:** назвать овощи и травы и понять, где они растут.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el rábano, la remolacha, las habas, la alcachofa, el apio, el cilantro, la hierbabuena, la albahaca.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el rábano, la remolacha, las habas, la alcachofa, el apio, el cilantro, la hierbabuena, la albahaca.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -94,38 +96,40 @@
 | 9 | W | новое слово: la alcachofa — артишок | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (las habas — бобы…) | — |
 | 11 | I: ввод | ¿Cómo se dice «редиска, редька»? (con el o la) → el rábano | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el rábano — редиска, редька…) | — |
-| 13 | I: ввод | Он чистил свёклу в белой рубашке, и теперь у него новая руб… → remolacha | — |
-| 14 | C: выбор | El ___ es una manzana de mal humor. — Редиска — это яблоко … → rábano | — |
-| 15 | C: выбор | Las ___ se cuentan al pelarlas; los favores, nunca. — Бобы … → habas | — |
-| 16 | C: выбор | La ___ se desnuda despacio, como una buena historia. — Арти… → alcachofa | — |
-| 17 | W | новое слово: el apio — сельдерей | — |
-| 18 | W | новое слово: el cilantro — кинза, кориандр | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el apio — сельдерей…) | — |
-| 20 | I~: диктант | на слух «la alcachofa» → la alcachofa | — |
-| 21 | W | новое слово: la hierbabuena — мята | — |
-| 22 | W | новое слово: la albahaca — базилик | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la hierbabuena — мята…) | — |
-| 24 | I: ввод | ¿Cómo se dice «сельдерей»? (con el o la) → el apio | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el apio — сельдерей…) | — |
-| 26 | I: ввод | В понедельник она посадила мяту, а в пятницу та уже метила … → hierbabuena | — |
-| 27 | C: выбор | El ___ hace ruido para que sepas que estás a dieta. — Сельд… → apio | — |
-| 28 | I: ввод | ¿Cómo se dice «базилик»? (con el o la) → la albahaca | — |
-| 29 | C: выбор | Con el ___ no hay término medio: o amor o jabón. — С кинзой… → cilantro | — |
-| 30 | C: выбор | La ___ se muere si la miras mal, y también si la miras dema… → albahaca | — |
-| 31 | I: ввод | Roja por dentro, tiñe las manos y va en la sopa que llaman … → remolacha | — |
-| 32 | I: ввод | Se pone en el té y crece sin pedir permiso: la ___. → hierbabuena | — |
-| 33 | I: ввод | Se le quitan las hojas una a una hasta llegar al corazón: l… → alcachofa | — |
-| 34 | C~: выбор на слух | на слух «Las habas se cuentan al pelarlas; los f…» → Бобы считают, когда чистят, а одолжения… | — |
-| 35 | C~: выбор на слух | на слух «La albahaca se muere si la miras mal, y…» → Базилик вянет, если косо на него посмот… | — |
-| 36 | I~: диктант | на слух «La alcachofa se desnuda despacio, como …» → alcachofa | — |
-| 37 | I~: диктант | на слух «La albahaca se muere si la miras mal, y…» → albahaca | — |
-| 38 | B: сборка | El rábano es una manzana de mal humor. | — |
-| 39 | B: сборка | ¿Le pones cilantro? | — |
-| 40 | O: письмо по признакам | Si tuvieras una sola maceta, ¿qué plantarías? ¿Para qué y p…; образец: Plantaría albahaca, para que mi cocina … | — |
-| 41 | F: мастер фраз | O amor o jabón. | — |
+| 12 | I: ввод | ¿Cómo se dice «свёкла»? (con el o la) → la remolacha | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el rábano — редиска, редька…) | — |
+| 14 | I: ввод | Он чистил свёклу в белой рубашке, и теперь у него новая руб… → remolacha | — |
+| 15 | C: выбор | El ___ es una manzana de mal humor. — Редиска — это яблоко … → rábano | — |
+| 16 | C: выбор | Las ___ se cuentan al pelarlas; los favores, nunca. — Бобы … → habas | — |
+| 17 | C: выбор | La ___ se desnuda despacio, como una buena historia. — Арти… → alcachofa | — |
+| 18 | W | новое слово: el apio — сельдерей | — |
+| 19 | W | новое слово: el cilantro — кинза, кориандр | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el apio — сельдерей…) | — |
+| 21 | I~: диктант | на слух «la alcachofa» → la alcachofa | — |
+| 22 | I: ввод | ¿Cómo se dice «бобы»? (con el o la) → las habas | — |
+| 23 | W | новое слово: la hierbabuena — мята | — |
+| 24 | W | новое слово: la albahaca — базилик | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (la hierbabuena — мята…) | — |
+| 26 | I: ввод | ¿Cómo se dice «сельдерей»? (con el o la) → el apio | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el apio — сельдерей…) | — |
+| 28 | I: ввод | В понедельник она посадила мяту, а в пятницу та уже метила … → hierbabuena | — |
+| 29 | C: выбор | El ___ hace ruido para que sepas que estás a dieta. — Сельд… → apio | — |
+| 30 | I: ввод | ¿Cómo se dice «базилик»? (con el o la) → la albahaca | — |
+| 31 | C: выбор | Con el ___ no hay término medio: o amor o jabón. — С кинзой… → cilantro | — |
+| 32 | C: выбор | La ___ se muere si la miras mal, y también si la miras dema… → albahaca | — |
+| 33 | I: ввод | Roja por dentro, tiñe las manos y va en la sopa que llaman … → remolacha | — |
+| 34 | I: ввод | Se pone en el té y crece sin pedir permiso: la ___. → hierbabuena | — |
+| 35 | I: ввод | Se le quitan las hojas una a una hasta llegar al corazón: l… → alcachofa | — |
+| 36 | C~: выбор на слух | на слух «Las habas se cuentan al pelarlas; los f…» → Бобы считают, когда чистят, а одолжения… | — |
+| 37 | C~: выбор на слух | на слух «La albahaca se muere si la miras mal, y…» → Базилик вянет, если косо на него посмот… | — |
+| 38 | I~: диктант | на слух «La alcachofa se desnuda despacio, como …» → alcachofa | — |
+| 39 | I~: диктант | на слух «La albahaca se muere si la miras mal, y…» → albahaca | — |
+| 40 | B: сборка | El rábano es una manzana de mal humor. | — |
+| 41 | B: сборка | ¿Le pones cilantro? | — |
+| 42 | O: письмо по признакам | Si tuvieras una sola maceta, ¿qué plantarías? ¿Para qué y p…; образец: Plantaría albahaca, para que mi cocina … | — |
+| 43 | F: мастер фраз | O amor o jabón. | — |
 
-Сигнатура: `T(text+table+dialogue) C@caja_77×3 W×2 M W×2 M I M I C×3 W×2 M I~ W×2 M I M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@caja_77×3 W×2 M W×2 M I×2 M I C×3 W×2 M I~ I W×2 M I M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `nada_mas/escucha_uno` — «На слух · Огород»
 
@@ -153,8 +157,8 @@
 ## Урок `nada_mas/consejos` — «Siete consejos y ninguno igual»
 
 - **Цель:** понять советы, которые противоречат друг другу, и выбрать своё.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la cáscara, madurar, el corral, la abundancia, nutritivo.
-- **Интерактив:** выбор 11, ввод 3, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la cáscara, madurar, el corral, la abundancia, nutritivo.
+- **Интерактив:** выбор 11, ввод 5, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -171,21 +175,23 @@
 | 11 | W | новое слово: nutritivo — питательный | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (la abundancia — обилие, изобилие…) | — |
 | 13 | I: ввод | Las gallinas están en ___.Куры в загоне. → el corral | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (la cáscara — скорлупа, кожура…) | — |
-| 15 | C: выбор | Rompió la ___ con cuidado; el huevo, no: ese estaba en el s… → cáscara | — |
-| 16 | C: выбор | El aguacate ___ un martes a las cinco; a las seis ya es tar… → madura | — |
-| 17 | I: ввод | Un desayuno muy ___.Очень питательный завтрак. → nutritivo | — |
-| 18 | C: выбор | Vivió en la ___ tres días: era Navidad en casa de su suegra… → abundancia | — |
-| 19 | I: ввод | В том загоне командует петух, пока не заговорит курица. En … → corral | — |
-| 20 | B: сборка | Un desayuno muy nutritivo. | — |
-| 21 | C~: выбор на слух | на слух «El aguacate madura un martes a las cinc…» → Авокадо созревает во вторник в пять, а … | — |
-| 22 | C~: выбор на слух | на слух ««Es muy nutritivo», dijo la madre. Es l…» → «Это очень питательно», — сказала мама.… | — |
-| 23 | C: выбор | «Nada de echar cosas raras: con el desayuno de ayer basta». → Reme | — |
-| 24 | C: выбор | «Póngales mantel y servilleta». → Pilar | — |
-| 25 | O: письмо по признакам | Escribe tu consejo para Martín, contrario a otro de la list…; образец: No haga caso a Lucas: los caracoles no … | — |
-| 26 | F: мастер фраз | Creo que saben leer. | — |
+| 14 | I: ввод | ¿Cómo se dice «скорлупа, кожура»? (con el o la) → la cáscara | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (la cáscara — скорлупа, кожура…) | — |
+| 16 | C: выбор | Rompió la ___ con cuidado; el huevo, no: ese estaba en el s… → cáscara | — |
+| 17 | C: выбор | El aguacate ___ un martes a las cinco; a las seis ya es tar… → madura | — |
+| 18 | I: ввод | Un desayuno muy ___.Очень питательный завтрак. → nutritivo | — |
+| 19 | I: ввод | ¿Cómo se dice «зреть, созревать; взрослеть»? → madurar | — |
+| 20 | C: выбор | Vivió en la ___ tres días: era Navidad en casa de su suegra… → abundancia | — |
+| 21 | I: ввод | В том загоне командует петух, пока не заговорит курица. En … → corral | — |
+| 22 | B: сборка | Un desayuno muy nutritivo. | — |
+| 23 | C~: выбор на слух | на слух «El aguacate madura un martes a las cinc…» → Авокадо созревает во вторник в пять, а … | — |
+| 24 | C~: выбор на слух | на слух ««Es muy nutritivo», dijo la madre. Es l…» → «Это очень питательно», — сказала мама.… | — |
+| 25 | C: выбор | «Nada de echar cosas raras: con el desayuno de ayer basta». → Reme | — |
+| 26 | C: выбор | «Póngales mantel y servilleta». → Pilar | — |
+| 27 | O: письмо по признакам | Escribe tu consejo para Martín, contrario a otro de la list…; образец: No haga caso a Lucas: los caracoles no … | — |
+| 28 | F: мастер фраз | Creo que saben leer. | — |
 
-Сигнатура: `T(text+table+reading) C@consejos_77×4 W×3 M W×2 M I M C×2 I C I B C~×2 C×2 O F`
+Сигнатура: `T(text+table+reading) C@consejos_77×4 W×3 M W×2 M I×2 M C×2 I×2 C I B C~×2 C×2 O F`
 
 ## Урок `nada_mas/de_tanto` — «De tanto mirarlo, se secó»
 
@@ -246,8 +252,8 @@
 ## Урок `nada_mas/vocab_mercado` — «¿Quién da la vez?»
 
 - **Цель:** покупать на рынке, где все говорят одновременно.
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** las mercancías, el lote de mercancías, el surtido, los embutidos, el salami, la mortadela, la loncha, la bola de queso.
-- **Интерактив:** выбор 11, ввод 10, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** las mercancías, el lote de mercancías, el surtido, los embutidos, el salami, la mortadela, la loncha, la bola de queso.
+- **Интерактив:** выбор 11, ввод 12, сборка 3, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -262,44 +268,46 @@
 | 9 | W | новое слово: los embutidos — колбасные изделия | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el surtido — ассортимент; набор, ассо……) | — |
 | 11 | B: сборка | el lote de mercancías | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (las mercancías — товары…) | — |
-| 13 | I: ввод | Врач отнял у него колбасы, а он отнял у себя врача. Su médi… → embutidos | — |
-| 14 | C: выбор | El tren de ___ pasa a las tres; el sueño, a las tres y diez… → mercancías | — |
-| 15 | C: выбор | El ___ traía mil paraguas; ese año no llovió. — В партии то… → lote de mercancías | — |
-| 16 | C: выбор | En el ___ de galletas siempre sobran las mismas, como en la… → surtido | — |
-| 17 | W | новое слово: el salami — салями | — |
-| 18 | W | новое слово: la mortadela — мортаделла, варёная колбаса | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el salami — салями…) | — |
-| 20 | I: ввод | ¿Cómo se dice «ассортимент; набор, ассорти»? (con el o la) → el surtido | — |
-| 21 | W | новое слово: la loncha — ломтик (сыра, ветчины) | — |
-| 22 | W | новое слово: la bola de queso — головка сыра | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (la loncha — ломтик (сыра, ветчины)…) | — |
-| 24 | I~: диктант | на слух «la mortadela» → la mortadela | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el salami — салями…) | — |
-| 26 | I: ввод | Сыр он режет ломтиками, а правду — мелкими кусочками. Corta… → lonchas | — |
-| 27 | C: выбор | El ___ era tan fino que se leía el periódico a través. — Са… → salami | — |
-| 28 | I: ввод | ¿Cómo se dice «ломтик (сыра, ветчины)»? (con el o la) → la loncha | — |
-| 29 | C: выбор | Todos dicen que odian la ___, pero alguien la compra. — Все… → mortadela | — |
-| 30 | C: выбор | La ___ rodó escaleras abajo, y todo el edificio salió a sal… → bola de queso | — |
-| 31 | I: ввод | Póngame cuatro ___ de jamón, muy finas. → lonchas | — |
-| 32 | I: ввод | Chorizo, salami, mortadela: los ___. → embutidos | — |
-| 33 | I: ввод | En la tienda hay un gran ___ de tés: sesenta clases. → surtido | — |
-| 34 | C~: выбор на слух | на слух «En el surtido de galletas siempre sobra…» → В наборе печенья всегда остаётся одно и… | — |
-| 35 | C~: выбор на слух | на слух «Su médico le quitó los embutidos, y él …» → Врач отнял у него колбасы, а он отнял у… | — |
-| 36 | I~: диктант | на слух «El lote de mercancías traía mil paragua…» → lote de mercancías | — |
-| 37 | I~: диктант | на слух «Todos dicen que odian la mortadela, per…» → mortadela | — |
-| 38 | B: сборка | El barco trae mercancías. | — |
-| 39 | B: сборка | Tienen un gran surtido de quesos. | — |
-| 40 | O: письмо по признакам | Montas un puesto en el mercado. ¿Qué vendes, a cuánto y qué…; образец: Vendo pan de ayer a mitad de precio y p… | — |
-| 41 | F: мастер фраз | Y no lo toque. | — |
+| 12 | I: ввод | ¿Cómo se dice «товары»? (con el o la) → las mercancías | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (las mercancías — товары…) | — |
+| 14 | I: ввод | Врач отнял у него колбасы, а он отнял у себя врача. Su médi… → embutidos | — |
+| 15 | C: выбор | El tren de ___ pasa a las tres; el sueño, a las tres y diez… → mercancías | — |
+| 16 | C: выбор | El ___ traía mil paraguas; ese año no llovió. — В партии то… → lote de mercancías | — |
+| 17 | C: выбор | En el ___ de galletas siempre sobran las mismas, como en la… → surtido | — |
+| 18 | W | новое слово: el salami — салями | — |
+| 19 | W | новое слово: la mortadela — мортаделла, варёная колбаса | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el salami — салями…) | — |
+| 21 | I: ввод | ¿Cómo se dice «ассортимент; набор, ассорти»? (con el o la) → el surtido | — |
+| 22 | I: ввод | ¿Cómo se dice «колбасные изделия»? (con el o la) → los embutidos | — |
+| 23 | W | новое слово: la loncha — ломтик (сыра, ветчины) | — |
+| 24 | W | новое слово: la bola de queso — головка сыра | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (la loncha — ломтик (сыра, ветчины)…) | — |
+| 26 | I~: диктант | на слух «la mortadela» → la mortadela | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el salami — салями…) | — |
+| 28 | I: ввод | Сыр он режет ломтиками, а правду — мелкими кусочками. Corta… → lonchas | — |
+| 29 | C: выбор | El ___ era tan fino que se leía el periódico a través. — Са… → salami | — |
+| 30 | I: ввод | ¿Cómo se dice «ломтик (сыра, ветчины)»? (con el o la) → la loncha | — |
+| 31 | C: выбор | Todos dicen que odian la ___, pero alguien la compra. — Все… → mortadela | — |
+| 32 | C: выбор | La ___ rodó escaleras abajo, y todo el edificio salió a sal… → bola de queso | — |
+| 33 | I: ввод | Póngame cuatro ___ de jamón, muy finas. → lonchas | — |
+| 34 | I: ввод | Chorizo, salami, mortadela: los ___. → embutidos | — |
+| 35 | I: ввод | En la tienda hay un gran ___ de tés: sesenta clases. → surtido | — |
+| 36 | C~: выбор на слух | на слух «En el surtido de galletas siempre sobra…» → В наборе печенья всегда остаётся одно и… | — |
+| 37 | C~: выбор на слух | на слух «Su médico le quitó los embutidos, y él …» → Врач отнял у него колбасы, а он отнял у… | — |
+| 38 | I~: диктант | на слух «El lote de mercancías traía mil paragua…» → lote de mercancías | — |
+| 39 | I~: диктант | на слух «Todos dicen que odian la mortadela, per…» → mortadela | — |
+| 40 | B: сборка | El barco trae mercancías. | — |
+| 41 | B: сборка | Tienen un gran surtido de quesos. | — |
+| 42 | O: письмо по признакам | Montas un puesto en el mercado. ¿Qué vendes, a cuánto y qué…; образец: Vendo pan de ayer a mitad de precio y p… | — |
+| 43 | F: мастер фраз | Y no lo toque. | — |
 
-Сигнатура: `T(text+table+dialogue) C@mercado_77×3 W×2 M W×2 M B M I C×3 W×2 M I W×2 M I~ M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@mercado_77×3 W×2 M W×2 M B I M I C×3 W×2 M I×2 W×2 M I~ M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `nada_mas/cocina` — «Comer como un pajarito»
 
 - **Цель:** заказать, отказаться и всё-таки поужинать вместе.
-- **Длина:** 32 шага, около 15 минут. **Новая лексика:** un hambre de perros, comer como un pajarito, abrir el apetito, el plato precocinado, elaborar, virgen, la estufa con horno.
-- **Интерактив:** выбор 11, ввод 5, сборка 1, пары 5, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 34 шага, около 16 минут. **Новая лексика:** un hambre de perros, comer como un pajarito, abrir el apetito, el plato precocinado, elaborar, virgen, la estufa con horno.
+- **Интерактив:** выбор 11, ввод 7, сборка 1, пары 5, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -314,29 +322,31 @@
 | 9 | W | новое слово: el plato precocinado — полуфабрикат | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (abrir el apetito — возбуждать аппетит…) | — |
 | 11 | I: ввод | Tengo ___.Я голодный как волк. → un hambre de perros | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (un hambre de perros — волчий голод…) | — |
-| 13 | C: выбор | Llegó con ___ y se comió también la decoración. — Он пришёл… → un hambre de perros | — |
-| 14 | C: выбор | ___: cada diez minutos. — Она ест как птичка: каждые десять… → Come como un pajarito | — |
-| 15 | C: выбор | Salió a andar para ___ y lo cerró en la primera pastelería.… → abrir el apetito | — |
-| 16 | C: выбор | En la foto, el ___ tenía perejil y futuro. — На фотографии … → plato precocinado | — |
-| 17 | W | новое слово: elaborar — производить, готовить | — |
-| 18 | W | новое слово: virgen — нерафинированный; девственный, нетронут… | — |
-| 19 | W | новое слово: la estufa con horno — плита с духовкой | — |
-| 20 | M: пары | Relaciona de memoria: 3 пар (elaborar — производить, готовить…) | — |
-| 21 | B: сборка | el plato precocinado | — |
-| 22 | M: пары | Relaciona las parejas: 3 пар (elaborar — производить, готовить…) | — |
-| 23 | I: ввод | Он составил план на пяти страницах, как не застилать постел… → Elaboró | — |
-| 24 | C: выбор | Buscaban una playa ___; tenía tres restaurantes. — Они иска… → virgen | — |
-| 25 | I: ввод | ¿Cómo se dice «плита с духовкой»? (con el o la) → la estufa con horno | — |
-| 26 | C: выбор | Pidió una ___ y en Madrid le trajeron un radiador. — Он поп… → estufa con horno | — |
-| 27 | C~: выбор на слух | на слух «Come como un pajarito: cada diez minuto…» → Она ест как птичка: каждые десять минут. | — |
-| 28 | C~: выбор на слух | на слух «En la foto, el plato precocinado tenía …» → На фотографии у полуфабриката были петр… | — |
-| 29 | I: ввод | No he comido en todo el día: tengo un hambre de ___. → perros | — |
-| 30 | I: ввод | Unas aceitunas antes de cenar abren el ___. → apetito | — |
-| 31 | O: письмо по признакам | ¿Qué cenas cuando estás solo en casa y nadie te ve? Sé sinc…; образец: Digo que como como un pajarito. Es verd… | — |
-| 32 | F: мастер фраз | Vuela el pajarito. | — |
+| 12 | I: ввод | ¿Cómo se dice «клевать как птичка, есть мало»? → comer como un pajarito | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (un hambre de perros — волчий голод…) | — |
+| 14 | C: выбор | Llegó con ___ y se comió también la decoración. — Он пришёл… → un hambre de perros | — |
+| 15 | C: выбор | ___: cada diez minutos. — Она ест как птичка: каждые десять… → Come como un pajarito | — |
+| 16 | C: выбор | Salió a andar para ___ y lo cerró en la primera pastelería.… → abrir el apetito | — |
+| 17 | C: выбор | En la foto, el ___ tenía perejil y futuro. — На фотографии … → plato precocinado | — |
+| 18 | W | новое слово: elaborar — производить, готовить | — |
+| 19 | W | новое слово: virgen — нерафинированный; девственный, нетронут… | — |
+| 20 | W | новое слово: la estufa con horno — плита с духовкой | — |
+| 21 | M: пары | Relaciona de memoria: 3 пар (elaborar — производить, готовить…) | — |
+| 22 | B: сборка | el plato precocinado | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (elaborar — производить, готовить…) | — |
+| 24 | I: ввод | Он составил план на пяти страницах, как не застилать постел… → Elaboró | — |
+| 25 | C: выбор | Buscaban una playa ___; tenía tres restaurantes. — Они иска… → virgen | — |
+| 26 | I: ввод | ¿Cómo se dice «плита с духовкой»? (con el o la) → la estufa con horno | — |
+| 27 | I: ввод | ¿Cómo se dice «производить, готовить»? → elaborar | — |
+| 28 | C: выбор | Pidió una ___ y en Madrid le trajeron un radiador. — Он поп… → estufa con horno | — |
+| 29 | C~: выбор на слух | на слух «Come como un pajarito: cada diez minuto…» → Она ест как птичка: каждые десять минут. | — |
+| 30 | C~: выбор на слух | на слух «En la foto, el plato precocinado tenía …» → На фотографии у полуфабриката были петр… | — |
+| 31 | I: ввод | No he comido en todo el día: tengo un hambre de ___. → perros | — |
+| 32 | I: ввод | Unas aceitunas antes de cenar abren el ___. → apetito | — |
+| 33 | O: письмо по признакам | ¿Qué cenas cuando estás solo en casa y nadie te ve? Sé sinc…; образец: Digo que como como un pajarito. Es verd… | — |
+| 34 | F: мастер фраз | Vuela el pajarito. | — |
 
-Сигнатура: `T(text+table+dialogue) C@cena_77×3 W×2 M W×2 M I M C×4 W×3 M B M I C I C C~×2 I×2 O F`
+Сигнатура: `T(text+table+dialogue) C@cena_77×3 W×2 M W×2 M I×2 M C×4 W×3 M B M I C I×2 C C~×2 I×2 O F`
 
 ## Урок `nada_mas/puestos_a` — «Puestos a elegir, dos postres»
 
@@ -374,8 +384,8 @@
 ## Урок `nada_mas/vocab_despensa` — «El pequeño y el salado»
 
 - **Цель:** отличить свежее от солёного и копчёного.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el boquerón, la anchoa, ahumado, el tocino, la manteca, el hígado, las especias, molido.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el boquerón, la anchoa, ahumado, el tocino, la manteca, el hígado, las especias, molido.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -390,38 +400,40 @@
 | 9 | W | новое слово: el tocino — сало, бекон | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (ahumado — копчёный…) | — |
 | 11 | I: ввод | ¿Cómo se dice «хамса, свежий анчоус»? (con el o la) → el boquerón | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el boquerón — хамса, свежий анчоус…) | — |
-| 13 | I: ввод | Анчоус готовится полгода, а исчезает за шесть секунд. La __… → anchoa | — |
-| 14 | C: выбор | El ___ es pequeño para que puedas decir «solo uno más». — Х… → boquerón | — |
-| 15 | C: выбор | Todo salió ___: el pescado, las cortinas y el cocinero. — В… → ahumado | — |
-| 16 | C: выбор | El ___ no se come: se perdona. — Сало не едят — его прощают. → tocino | — |
-| 17 | W | новое слово: la manteca — смалец, жир | — |
-| 18 | W | новое слово: el hígado — печень | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la manteca — смалец, жир…) | — |
-| 20 | I: ввод | ¿Cómo se dice «сало, бекон»? (con el o la) → el tocino | — |
-| 21 | W | новое слово: las especias — специи | — |
-| 22 | W | новое слово: molido — молотый; разбитый, без сил | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (las especias — специи…) | — |
-| 24 | I~: диктант | на слух «la manteca» → la manteca | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la manteca — смалец, жир…) | — |
-| 26 | I: ввод | Кофе был свежемолотый, а сам он — свежеразбитый. El café es… → molido | — |
-| 27 | C: выбор | En la masa puso ___, y en el diario, «hoy, ensalada». — В т… → manteca | — |
-| 28 | I: ввод | ¿Cómo se dice «молотый; разбитый, без сил»? → molido | — |
-| 29 | C: выбор | Dejó el alcohol y el ___ le mandó flores. — Он бросил пить,… → hígado | — |
-| 30 | C: выбор | Echó tantas ___ que la sopa hablaba idiomas. — Она положила… → especias | — |
-| 31 | I: ввод | Fresco, pequeño, y en Cádiz lo comen frito: el ___. → boquerón | — |
-| 32 | I: ввод | Pimienta, canela, clavo: las ___. → especias | — |
-| 33 | I: ввод | Salmón con olor a fuego: salmón ___. → ahumado | — |
-| 34 | C~: выбор на слух | на слух «Todo salió ahumado: el pescado, las cor…» → Всё вышло копчёным: рыба, шторы и повар. | — |
-| 35 | C~: выбор на слух | на слух «Echó tantas especias que la sopa hablab…» → Она положила столько специй, что суп за… | — |
-| 36 | I~: диктант | на слух «El boquerón es pequeño para que puedas …» → boquerón | — |
-| 37 | I~: диктант | на слух «Dejó el alcohol y el hígado le mandó fl…» → hígado | — |
-| 38 | B: сборка | El tocino no se come: se perdona. | — |
-| 39 | B: сборка | Galletas de manteca. | — |
-| 40 | O: письмо по признакам | Alguien de tu familia te manda un paquete con comida. ¿Qué …; образец: Mi abuela me manda un paquete cada otoñ… | — |
-| 41 | F: мастер фраз | «Come». | — |
+| 12 | I: ввод | ¿Cómo se dice «анчоус (солёный)»? (con el o la) → la anchoa | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el boquerón — хамса, свежий анчоус…) | — |
+| 14 | I: ввод | Анчоус готовится полгода, а исчезает за шесть секунд. La __… → anchoa | — |
+| 15 | C: выбор | El ___ es pequeño para que puedas decir «solo uno más». — Х… → boquerón | — |
+| 16 | C: выбор | Todo salió ___: el pescado, las cortinas y el cocinero. — В… → ahumado | — |
+| 17 | C: выбор | El ___ no se come: se perdona. — Сало не едят — его прощают. → tocino | — |
+| 18 | W | новое слово: la manteca — смалец, жир | — |
+| 19 | W | новое слово: el hígado — печень | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la manteca — смалец, жир…) | — |
+| 21 | I: ввод | ¿Cómo se dice «сало, бекон»? (con el o la) → el tocino | — |
+| 22 | W | новое слово: las especias — специи | — |
+| 23 | W | новое слово: molido — молотый; разбитый, без сил | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (las especias — специи…) | — |
+| 25 | I~: диктант | на слух «la manteca» → la manteca | — |
+| 26 | I: ввод | ¿Cómo se dice «печень»? (con el o la) → el hígado | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la manteca — смалец, жир…) | — |
+| 28 | I: ввод | Кофе был свежемолотый, а сам он — свежеразбитый. El café es… → molido | — |
+| 29 | C: выбор | En la masa puso ___, y en el diario, «hoy, ensalada». — В т… → manteca | — |
+| 30 | I: ввод | ¿Cómo se dice «молотый; разбитый, без сил»? → molido | — |
+| 31 | C: выбор | Dejó el alcohol y el ___ le mandó flores. — Он бросил пить,… → hígado | — |
+| 32 | C: выбор | Echó tantas ___ que la sopa hablaba idiomas. — Она положила… → especias | — |
+| 33 | I: ввод | Fresco, pequeño, y en Cádiz lo comen frito: el ___. → boquerón | — |
+| 34 | I: ввод | Pimienta, canela, clavo: las ___. → especias | — |
+| 35 | I: ввод | Salmón con olor a fuego: salmón ___. → ahumado | — |
+| 36 | C~: выбор на слух | на слух «Todo salió ahumado: el pescado, las cor…» → Всё вышло копчёным: рыба, шторы и повар. | — |
+| 37 | C~: выбор на слух | на слух «Echó tantas especias que la sopa hablab…» → Она положила столько специй, что суп за… | — |
+| 38 | I~: диктант | на слух «El boquerón es pequeño para que puedas …» → boquerón | — |
+| 39 | I~: диктант | на слух «Dejó el alcohol y el hígado le mandó fl…» → hígado | — |
+| 40 | B: сборка | El tocino no se come: se perdona. | — |
+| 41 | B: сборка | Galletas de manteca. | — |
+| 42 | O: письмо по признакам | Alguien de tu familia te manda un paquete con comida. ¿Qué …; образец: Mi abuela me manda un paquete cada otoñ… | — |
+| 43 | F: мастер фраз | «Come». | — |
 
-Сигнатура: `T(text+table+dialogue) C@paquete_77×3 W×2 M W×2 M I M I C×3 W×2 M I W×2 M I~ M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@paquete_77×3 W×2 M W×2 M I×2 M I C×3 W×2 M I W×2 M I~ I M I C I C×2 I×3 C~×2 I~×2 B×2 O F`
 
 ## Урок `nada_mas/repaso_dos` — «Вспоминаем · одежда · баланс»
 
@@ -449,8 +461,8 @@
 ## Урок `nada_mas/vocab_manos` — «Manos, no máquinas»
 
 - **Цель:** объяснить, что делать с продуктами и чем.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** untar, rallar, moler, empanar, dorar, aliñar, el colador, el utensilio.
-- **Интерактив:** выбор 11, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** untar, rallar, moler, empanar, dorar, aliñar, el colador, el utensilio.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -482,22 +494,23 @@
 | 26 | I: ввод | Память у него как дуршлаг, но всё самое неприятное в ней ос… → colador | — |
 | 27 | C: выбор | Dejó ___ el ajo un minuto más, y el ajo se fue a mejor vida… → dorar | — |
 | 28 | I~: диктант | на слух «el utensilio» → el utensilio | — |
-| 29 | C: выбор | ___ la ensalada con tanto amor que flotaba. — Он заправил с… → Aliñó | — |
-| 30 | C: выбор | Tiene cuarenta ___ de cocina y usa el cuchillo. — У неё сор… → utensilios | — |
-| 31 | I: ввод | El queso, para la pasta: lo tienes que ___. → rallar | — |
-| 32 | I: ввод | El café en grano: antes de hacerlo hay que ___lo. → moler | — |
-| 33 | I: ввод | La mantequilla, en el pan: se tiene que ___. → untar | — |
-| 34 | I: ввод | La lechuga, con aceite, sal y vinagre: falta ___la. → aliñar | — |
-| 35 | C~: выбор на слух | на слух «Untó la tostada por los dos lados para …» → Он намазал тост с двух сторон, чтобы не… | — |
-| 36 | C~: выбор на слух | на слух «Muele el café a las seis; los vecinos y…» → Он мелет кофе в шесть; соседям больше н… | — |
-| 37 | I~: диктант | на слух «Aliñó la ensalada con tanto amor que fl…» → Aliñó | — |
-| 38 | I~: диктант | на слух «Tiene cuarenta utensilios de cocina y u…» → utensilios | — |
-| 39 | B: сборка | Ralló zanahoria, queso y una uña: «lleva de todo», dijo. | — |
-| 40 | B: сборка | Empanó el pollo, la mesa y medio gato. | — |
-| 41 | O: письмо по признакам | Explica un plato sencillo en cuatro o cinco frases. Usa al …; образец: Primero cortas el pan. Luego lo untas c… | — |
-| 42 | F: мастер фраз | Hasta que suene como la lluvia. | — |
+| 29 | I: ввод | ¿Cómo se dice «дуршлаг, ситечко»? (con el o la) → el colador | — |
+| 30 | C: выбор | ___ la ensalada con tanto amor que flotaba. — Он заправил с… → Aliñó | — |
+| 31 | C: выбор | Tiene cuarenta ___ de cocina y usa el cuchillo. — У неё сор… → utensilios | — |
+| 32 | I: ввод | El queso, para la pasta: lo tienes que ___. → rallar | — |
+| 33 | I: ввод | El café en grano: antes de hacerlo hay que ___lo. → moler | — |
+| 34 | I: ввод | La mantequilla, en el pan: se tiene que ___. → untar | — |
+| 35 | I: ввод | La lechuga, con aceite, sal y vinagre: falta ___la. → aliñar | — |
+| 36 | C~: выбор на слух | на слух «Untó la tostada por los dos lados para …» → Он намазал тост с двух сторон, чтобы не… | — |
+| 37 | C~: выбор на слух | на слух «Muele el café a las seis; los vecinos y…» → Он мелет кофе в шесть; соседям больше н… | — |
+| 38 | I~: диктант | на слух «Aliñó la ensalada con tanto amor que fl…» → Aliñó | — |
+| 39 | I~: диктант | на слух «Tiene cuarenta utensilios de cocina y u…» → utensilios | — |
+| 40 | B: сборка | Ralló zanahoria, queso y una uña: «lleva de todo», dijo. | — |
+| 41 | B: сборка | Empanó el pollo, la mesa y medio gato. | — |
+| 42 | O: письмо по признакам | Explica un plato sencillo en cuatro o cinco frases. Usa al …; образец: Primero cortas el pan. Luego lo untas c… | — |
+| 43 | F: мастер фраз | Hasta que suene como la lluvia. | — |
 
-Сигнатура: `T(text+table+dialogue) C@clase_77×3 W×2 M W×2 M I~ M I C×3 W×2 M I W×2 M I M I C I~ C×2 I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@clase_77×3 W×2 M W×2 M I~ M I C×3 W×2 M I W×2 M I M I C I~ I C×2 I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `nada_mas/escucha_dos` — «На слух · Кухня»
 
@@ -548,8 +561,8 @@
 ## Урок `nada_mas/vocab_dulce` — «¿Toronja o pomelo?»
 
 - **Цель:** описать десерт и понять, что в Колумбии фрукты зовут иначе.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la avellana, el higo, la pulpa, el dadito, la rodaja, el chorro, el laurel, la toronja.
-- **Интерактив:** выбор 13, ввод 8, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 42 шага, около 20 минут. **Новая лексика:** la avellana, el higo, la pulpa, el dadito, la rodaja, el chorro, el laurel, la toronja.
+- **Интерактив:** выбор 13, ввод 10, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -563,38 +576,40 @@
 | 8 | W | новое слово: el dadito — кубик | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la pulpa — мякоть (плодов)…) | — |
 | 10 | I~: диктант | на слух «el higo» → el higo | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la avellana — лесной орех, фундук…) | — |
-| 12 | I: ввод | Она нарезала лук кубиками и тихо плакала — наконец-то с пов… → daditos | — |
-| 13 | C: выбор | Escondió una ___ para el invierno, como la ardilla, y tampo… → avellana | — |
-| 14 | C: выбор | El ___ no tiene buena cara, pero es dulce: como mi portero.… → higo | — |
-| 15 | C: выбор | Prometía ser duro; por dentro era pura ___. — С виду он был… → pulpa | — |
-| 16 | W | новое слово: la rodaja — кружочек, ломтик | — |
-| 17 | W | новое слово: el chorro — струя; «немного» (жидкости) | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la rodaja — кружочек, ломтик…) | — |
-| 19 | I: ввод | ¿Cómo se dice «мякоть (плодов)»? (con el o la) → la pulpa | — |
-| 20 | W | новое слово: el laurel — лавр; лавровый лист | — |
-| 21 | W | новое слово: la toronja — грейпфрут | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (el laurel — лавр; лавровый лист…) | — |
-| 23 | I: ввод | ¿Cómo se dice «струя; «немного» (жидкости)»? (con el o la) → el chorro | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la rodaja — кружочек, ломтик…) | — |
-| 25 | I: ввод | Он нарезал лимон такими тонкими кружочками, что рыба пожало… → rodajas | — |
-| 26 | C: выбор | «Un ___ de vino», decía la receta. No decía cuándo parar. —… → chorro | — |
-| 27 | I~: диктант | на слух «el laurel» → el laurel | — |
-| 28 | C: выбор | Le dieron una corona de ___ y su madre hizo un caldo con el… → laurel | — |
-| 29 | C: выбор | Pidió zumo de ___ en Sevilla y le dieron tres frutas y un d… → toronja | — |
-| 30 | C: выбор | Un limón cortado en círculos. → rodajas | — |
-| 31 | C: выбор | Jamón muy fino. → lonchas | — |
-| 32 | C: выбор | Una patata en cuadraditos. → daditos | — |
-| 33 | C~: выбор на слух | на слух «Escondió una avellana para el invierno,…» → Он спрятал орех на зиму, как белка, и т… | — |
-| 34 | C~: выбор на слух | на слух «Le dieron una corona de laurel y su mad…» → Ему вручили лавровый венок, и мама свар… | — |
-| 35 | I~: диктант | на слух «El higo no tiene buena cara, pero es du…» → higo | — |
-| 36 | I~: диктант | на слух ««Un chorro de vino», decía la receta. N…» → chorro | — |
-| 37 | B: сборка | Chocolate con avellanas. | — |
-| 38 | B: сборка | Corta la patata en daditos. | — |
-| 39 | O: письмо по признакам | Inventa un postre para alguien que se lo merece. ¿Qué lleva…; образец: Para mi vecino, que sube la compra a to… | — |
-| 40 | F: мастер фраз | Dos nombres y está contenta. | — |
+| 11 | I: ввод | ¿Cómo se dice «лесной орех, фундук»? (con el o la) → la avellana | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la avellana — лесной орех, фундук…) | — |
+| 13 | I: ввод | Она нарезала лук кубиками и тихо плакала — наконец-то с пов… → daditos | — |
+| 14 | C: выбор | Escondió una ___ para el invierno, como la ardilla, y tampo… → avellana | — |
+| 15 | C: выбор | El ___ no tiene buena cara, pero es dulce: como mi portero.… → higo | — |
+| 16 | C: выбор | Prometía ser duro; por dentro era pura ___. — С виду он был… → pulpa | — |
+| 17 | W | новое слово: la rodaja — кружочек, ломтик | — |
+| 18 | W | новое слово: el chorro — струя; «немного» (жидкости) | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la rodaja — кружочек, ломтик…) | — |
+| 20 | I: ввод | ¿Cómo se dice «мякоть (плодов)»? (con el o la) → la pulpa | — |
+| 21 | I: ввод | ¿Cómo se dice «кубик»? (con el o la) → el dadito | — |
+| 22 | W | новое слово: el laurel — лавр; лавровый лист | — |
+| 23 | W | новое слово: la toronja — грейпфрут | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el laurel — лавр; лавровый лист…) | — |
+| 25 | I: ввод | ¿Cómo se dice «струя; «немного» (жидкости)»? (con el o la) → el chorro | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la rodaja — кружочек, ломтик…) | — |
+| 27 | I: ввод | Он нарезал лимон такими тонкими кружочками, что рыба пожало… → rodajas | — |
+| 28 | C: выбор | «Un ___ de vino», decía la receta. No decía cuándo parar. —… → chorro | — |
+| 29 | I~: диктант | на слух «el laurel» → el laurel | — |
+| 30 | C: выбор | Le dieron una corona de ___ y su madre hizo un caldo con el… → laurel | — |
+| 31 | C: выбор | Pidió zumo de ___ en Sevilla y le dieron tres frutas y un d… → toronja | — |
+| 32 | C: выбор | Un limón cortado en círculos. → rodajas | — |
+| 33 | C: выбор | Jamón muy fino. → lonchas | — |
+| 34 | C: выбор | Una patata en cuadraditos. → daditos | — |
+| 35 | C~: выбор на слух | на слух «Escondió una avellana para el invierno,…» → Он спрятал орех на зиму, как белка, и т… | — |
+| 36 | C~: выбор на слух | на слух «Le dieron una corona de laurel y su mad…» → Ему вручили лавровый венок, и мама свар… | — |
+| 37 | I~: диктант | на слух «El higo no tiene buena cara, pero es du…» → higo | — |
+| 38 | I~: диктант | на слух ««Un chorro de vino», decía la receta. N…» → chorro | — |
+| 39 | B: сборка | Chocolate con avellanas. | — |
+| 40 | B: сборка | Corta la patata en daditos. | — |
+| 41 | O: письмо по признакам | Inventa un postre para alguien que se lo merece. ¿Qué lleva…; образец: Para mi vecino, que sube la compra a to… | — |
+| 42 | F: мастер фраз | Dos nombres y está contenta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@postre_77×2 W×2 M W×2 M I~ M I C×3 W×2 M I W×2 M I M I C I~ C×5 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@postre_77×2 W×2 M W×2 M I~ I M I C×3 W×2 M I×2 W×2 M I M I C I~ C×5 C~×2 I~×2 B×2 O F`
 
 ## Урок `nada_mas/plan` — «Póngame medio kilo y una historia»
 

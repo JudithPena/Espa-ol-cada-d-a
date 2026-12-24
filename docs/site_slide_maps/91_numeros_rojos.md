@@ -9,8 +9,8 @@
 ## Урок `numeros_rojos/lleno` — «Tres meses sin una cama libre»
 
 - **Цель:** понять, почему полный отель остался без денег.
-- **Длина:** 21 шаг, около 11 минут. **Новая лексика:** estar en números rojos, y pico, estar sin blanca, no dar una.
-- **Интерактив:** выбор 5, ввод 5, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 23 шага, около 12 минут. **Новая лексика:** estar en números rojos, y pico, estar sin blanca, no dar una.
+- **Интерактив:** выбор 5, ввод 7, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,18 +25,20 @@
 | 9 | W | новое слово: no dar una — всё мимо, сплошные промахи | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (estar sin blanca — сидеть без гроша…) | — |
 | 11 | I~: диктант | на слух «y pico» → y pico | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (estar en números rojos — быть в минусе, в долгах…) | — |
-| 13 | I: ввод | Мой счёт в минусе с тех пор, как дочь открыла для себя лоша… → números rojos | — |
-| 14 | I: ввод | Ей уже двенадцать лет исполняется сорок с хвостиком. Cumple… → y pico | — |
-| 15 | I: ввод | ¿Cómo se dice «сидеть без гроша»? → estar sin blanca | — |
-| 16 | I: ввод | В конце месяца я без гроша, зато сплю отлично: грабить меня… → sin blanca | — |
-| 17 | B: сборка | La empresa está en números rojos este año. | — |
-| 18 | B: сборка | Hoy no doy una y además llueve. | — |
-| 19 | C~: выбор на слух | на слух «Cumple cuarenta y pico desde hace doce …» → Ей уже двенадцать лет исполняется сорок… | — |
-| 20 | C~: выбор на слух | на слух «A fin de mes estoy sin blanca, pero due…» → В конце месяца я без гроша, зато сплю о… | — |
-| 21 | F: мастер фраз | Menos mal que no vinieron más. | — |
+| 12 | I: ввод | ¿Cómo se dice «быть в минусе, в долгах»? → estar en números rojos | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (estar en números rojos — быть в минусе, в долгах…) | — |
+| 14 | I: ввод | Мой счёт в минусе с тех пор, как дочь открыла для себя лоша… → números rojos | — |
+| 15 | I: ввод | Ей уже двенадцать лет исполняется сорок с хвостиком. Cumple… → y pico | — |
+| 16 | I: ввод | ¿Cómo se dice «сидеть без гроша»? → estar sin blanca | — |
+| 17 | I: ввод | ¿Cómo se dice «всё мимо, сплошные промахи»? → no dar una | — |
+| 18 | I: ввод | В конце месяца я без гроша, зато сплю отлично: грабить меня… → sin blanca | — |
+| 19 | B: сборка | La empresa está en números rojos este año. | — |
+| 20 | B: сборка | Hoy no doy una y además llueve. | — |
+| 21 | C~: выбор на слух | на слух «Cumple cuarenta y pico desde hace doce …» → Ей уже двенадцать лет исполняется сорок… | — |
+| 22 | C~: выбор на слух | на слух «A fin de mes estoy sin blanca, pero due…» → В конце месяца я без гроша, зато сплю о… | — |
+| 23 | F: мастер фраз | Menos mal que no vinieron más. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lleno_91×3 W×2 M W×2 M I~ M I×4 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@lleno_91×3 W×2 M W×2 M I~ I M I×5 B×2 C~×2 F`
 
 ## Урок `numeros_rojos/por_uno` — «Por miedo, por noche, por Lavapiés»
 
@@ -70,8 +72,8 @@
 ## Урок `numeros_rojos/vocab_numeros` — «La línea que duerme»
 
 - **Цель:** рассказать, что выросло, что упало и что стоит на месте.
-- **Длина:** 39 шагов, около 20 минут. **Новая лексика:** incrementarse, elevarse, duplicarse, estancarse, redondear, la magnitud, la rentabilidad.
-- **Интерактив:** выбор 7, ввод 15, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
+- **Длина:** 41 шаг, около 20 минут. **Новая лексика:** incrementarse, elevarse, duplicarse, estancarse, redondear, la magnitud, la rentabilidad.
+- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -85,37 +87,39 @@
 | 8 | W | новое слово: estancarse — застопориться | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (duplicarse — удваиваться…) | — |
 | 10 | I: ввод | ¿Cómo se dice «подниматься; составлять (о сумме)»? → elevarse | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (incrementarse — увеличиваться, расти…) | — |
-| 12 | I: ввод | С возрастом моего терпения не прибавляется: я трачу его всё… → se incrementa | — |
-| 13 | I: ввод | Число двоюродных братьев выросло до тридцати, когда дядя вы… → se elevó | — |
-| 14 | I: ввод | Я оставил двух кроликов одних на месяц, и они удвоились три… → se duplicaron | — |
-| 15 | I: ввод | Мой английский застрял на четвёртом уроке: «Где мой зонтик?… → se estancó | — |
-| 16 | W | новое слово: redondear — округлять | — |
-| 17 | W | новое слово: la magnitud — масштаб, величина | — |
-| 18 | W | новое слово: la rentabilidad — рентабельность, доходность | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (redondear — округлять…) | — |
-| 20 | I~: диктант | на слух «duplicarse» → duplicarse | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (redondear — округлять…) | — |
-| 22 | I: ввод | Официант округлил счёт — как всегда, в свою пользу. El cama… → redondeó | — |
-| 23 | I: ввод | Я понял масштаб вечеринки, когда увидел на кухне лошадь. En… → magnitud | — |
-| 24 | I: ввод | ¿Cómo se dice «рентабельность, доходность»? (con el o la) → la rentabilidad | — |
-| 25 | I: ввод | Рентабельность моего огорода: один помидор, и обошёлся он м… → rentabilidad | — |
-| 26 | C: выбор | En enero éramos cinco en la clase de baile. En junio, diez. → El grupo se ha duplicado. | — |
-| 27 | C: выбор | Llevamos seis meses en la página doce del proyecto. → El proyecto se ha estancado. | — |
-| 28 | C: выбор | Son 19,80 €. «Déjelo en veinte». → Ha redondeado. | — |
-| 29 | I: ввод | En agosto los gastos (duplicarse, pasado) ___: del comedor … → se duplicaron | — |
-| 30 | I: ввод | El precio total (elevarse, hoy) ___ a cien euros, sin conta… → se eleva | — |
-| 31 | I: ввод | Desde que hay ascensor, el número de visitas (incrementarse… → se incrementa | — |
-| 32 | I~: диктант | на слух «Mi inglés se estancó en la lección cuat…» → se estancó | — |
-| 33 | I~: диктант | на слух «Entendí la magnitud de la fiesta al ver…» → magnitud | — |
-| 34 | B: сборка | La factura se eleva a mil euros. | — |
-| 35 | B: сборка | Las ventas se duplicaron. | — |
-| 36 | C~: выбор на слух | на слух «Mi inglés se estancó en la lección cuat…» → Мой английский застрял на четвёртом уро… | — |
-| 37 | C~: выбор на слух | на слух «La rentabilidad de mi huerto: un tomate…» → Рентабельность моего огорода: один поми… | — |
-| 38 | O: письмо по признакам | Dibuja con palabras algo de tu vida en los últimos cinco añ…; образец: En cinco años el número de plantas de m… | — |
-| 39 | F: мастер фраз | Duerme. | — |
+| 11 | I: ввод | ¿Cómo se dice «увеличиваться, расти»? → incrementarse | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (incrementarse — увеличиваться, расти…) | — |
+| 13 | I: ввод | С возрастом моего терпения не прибавляется: я трачу его всё… → se incrementa | — |
+| 14 | I: ввод | Число двоюродных братьев выросло до тридцати, когда дядя вы… → se elevó | — |
+| 15 | I: ввод | Я оставил двух кроликов одних на месяц, и они удвоились три… → se duplicaron | — |
+| 16 | I: ввод | Мой английский застрял на четвёртом уроке: «Где мой зонтик?… → se estancó | — |
+| 17 | W | новое слово: redondear — округлять | — |
+| 18 | W | новое слово: la magnitud — масштаб, величина | — |
+| 19 | W | новое слово: la rentabilidad — рентабельность, доходность | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (redondear — округлять…) | — |
+| 21 | I~: диктант | на слух «duplicarse» → duplicarse | — |
+| 22 | I: ввод | ¿Cómo se dice «застопориться»? → estancarse | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (redondear — округлять…) | — |
+| 24 | I: ввод | Официант округлил счёт — как всегда, в свою пользу. El cama… → redondeó | — |
+| 25 | I: ввод | Я понял масштаб вечеринки, когда увидел на кухне лошадь. En… → magnitud | — |
+| 26 | I: ввод | ¿Cómo se dice «рентабельность, доходность»? (con el o la) → la rentabilidad | — |
+| 27 | I: ввод | Рентабельность моего огорода: один помидор, и обошёлся он м… → rentabilidad | — |
+| 28 | C: выбор | En enero éramos cinco en la clase de baile. En junio, diez. → El grupo se ha duplicado. | — |
+| 29 | C: выбор | Llevamos seis meses en la página doce del proyecto. → El proyecto se ha estancado. | — |
+| 30 | C: выбор | Son 19,80 €. «Déjelo en veinte». → Ha redondeado. | — |
+| 31 | I: ввод | En agosto los gastos (duplicarse, pasado) ___: del comedor … → se duplicaron | — |
+| 32 | I: ввод | El precio total (elevarse, hoy) ___ a cien euros, sin conta… → se eleva | — |
+| 33 | I: ввод | Desde que hay ascensor, el número de visitas (incrementarse… → se incrementa | — |
+| 34 | I~: диктант | на слух «Mi inglés se estancó en la lección cuat…» → se estancó | — |
+| 35 | I~: диктант | на слух «Entendí la magnitud de la fiesta al ver…» → magnitud | — |
+| 36 | B: сборка | La factura se eleva a mil euros. | — |
+| 37 | B: сборка | Las ventas se duplicaron. | — |
+| 38 | C~: выбор на слух | на слух «Mi inglés se estancó en la lección cuat…» → Мой английский застрял на четвёртом уро… | — |
+| 39 | C~: выбор на слух | на слух «La rentabilidad de mi huerto: un tomate…» → Рентабельность моего огорода: один поми… | — |
+| 40 | O: письмо по признакам | Dibuja con palabras algo de tu vida en los últimos cinco añ…; образец: En cinco años el número de plantas de m… | — |
+| 41 | F: мастер фраз | Duerme. | — |
 
-Сигнатура: `T(text+table+dialogue) C@linea_91×2 W×2 M W×2 M I M I×4 W×3 M I~ M I×4 C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@linea_91×2 W×2 M W×2 M I×2 M I×4 W×3 M I~ I M I×4 C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `numeros_rojos/informe` — «Lleno y a oscuras»
 
@@ -166,8 +170,8 @@
 ## Урок `numeros_rojos/vocab_dinero` — «Doscientos kilos de coliflor»
 
 - **Цель:** сказать «безумно дорого», «даром» и «пришло три калеки».
-- **Длина:** 34 шага, около 16 минут. **Новая лексика:** costar un ojo de la cara, estar por las nubes, la ganga, a todo trapo, cuatro gatos, no ganar para sustos.
-- **Интерактив:** выбор 8, ввод 12, сборка 2, пары 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 36 шагов, около 18 минут. **Новая лексика:** costar un ojo de la cara, estar por las nubes, la ganga, a todo trapo, cuatro gatos, no ganar para sustos.
+- **Интерактив:** выбор 8, ввод 14, сборка 2, пары 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -187,26 +191,28 @@
 | 14 | W | новое слово: no ganar para sustos — одна напасть за другой | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (a todo trapo — с размахом, на полную ка……) | — |
 | 16 | I: ввод | ¿Cómo se dice «стоить бешеных денег»? → costar un ojo de la cara | — |
-| 17 | M: пары | Relaciona las parejas: 3 пар (a todo trapo — с размахом, на полную ка……) | — |
-| 18 | I: ввод | Они сыграли свадьбу с размахом и вернулись с неё на автобус… → todo trapo | — |
-| 19 | I: ввод | На его концерт пришли раз-два и обчёлся, и двое из нас — ег… → cuatro gatos | — |
-| 20 | I~: диктант | на слух «cuatro gatos» → cuatro gatos | — |
-| 21 | I: ввод | У них трое сыновей и мотоцикл: что ни день, то напасть. Tie… → ganan para | — |
-| 22 | C: выбор | Un café, nueve euros. → Los precios están por las nubes. | — |
-| 23 | C: выбор | Una mesa antigua por cinco euros, y sin arañazos. → Es una ganga. | — |
-| 24 | C: выбор | La sala tiene mil sillas y han venido siete personas. → Han venido cuatro gatos. | — |
-| 25 | C: выбор | El lunes, el techo; el martes, el coche; hoy, mi suegra. → No gano para sustos. | — |
-| 26 | I: ввод | El vestido me costó un ___ de la cara y me lo puse una tard… → ojo | — |
-| 27 | I: ввод | Viven a todo ___ y luego piden sal a los vecinos. → trapo | — |
-| 28 | I~: диктант | на слух «La bici era una ganga. El ladrón fue mu…» → ganga | — |
-| 29 | I~: диктант | на слух «A su concierto fuimos cuatro gatos, y d…» → cuatro gatos | — |
-| 30 | B: сборка | Los alquileres están por las nubes. | — |
-| 31 | B: сборка | Viven a todo trapo. | — |
-| 32 | C~: выбор на слух | на слух «Las gafas me costaron un ojo de la cara…» → Очки обошлись мне в целый глаз, так что… | — |
-| 33 | C~: выбор на слух | на слух «Se casaron a todo trapo y volvieron de …» → Они сыграли свадьбу с размахом и вернул… | — |
-| 34 | F: мастер фраз | Estoy en ello. | — |
+| 17 | I: ввод | ¿Cómo se dice «удачная покупка, почти даром»? (con el o la) → la ganga | — |
+| 18 | M: пары | Relaciona las parejas: 3 пар (a todo trapo — с размахом, на полную ка……) | — |
+| 19 | I: ввод | Они сыграли свадьбу с размахом и вернулись с неё на автобус… → todo trapo | — |
+| 20 | I: ввод | На его концерт пришли раз-два и обчёлся, и двое из нас — ег… → cuatro gatos | — |
+| 21 | I~: диктант | на слух «cuatro gatos» → cuatro gatos | — |
+| 22 | I: ввод | ¿Cómo se dice «быть заоблачным (о ценах)»? → estar por las nubes | — |
+| 23 | I: ввод | У них трое сыновей и мотоцикл: что ни день, то напасть. Tie… → ganan para | — |
+| 24 | C: выбор | Un café, nueve euros. → Los precios están por las nubes. | — |
+| 25 | C: выбор | Una mesa antigua por cinco euros, y sin arañazos. → Es una ganga. | — |
+| 26 | C: выбор | La sala tiene mil sillas y han venido siete personas. → Han venido cuatro gatos. | — |
+| 27 | C: выбор | El lunes, el techo; el martes, el coche; hoy, mi suegra. → No gano para sustos. | — |
+| 28 | I: ввод | El vestido me costó un ___ de la cara y me lo puse una tard… → ojo | — |
+| 29 | I: ввод | Viven a todo ___ y luego piden sal a los vecinos. → trapo | — |
+| 30 | I~: диктант | на слух «La bici era una ganga. El ladrón fue mu…» → ganga | — |
+| 31 | I~: диктант | на слух «A su concierto fuimos cuatro gatos, y d…» → cuatro gatos | — |
+| 32 | B: сборка | Los alquileres están por las nubes. | — |
+| 33 | B: сборка | Viven a todo trapo. | — |
+| 34 | C~: выбор на слух | на слух «Las gafas me costaron un ojo de la cara…» → Очки обошлись мне в целый глаз, так что… | — |
+| 35 | C~: выбор на слух | на слух «Se casaron a todo trapo y volvieron de …» → Они сыграли свадьбу с размахом и вернул… | — |
+| 36 | F: мастер фраз | Estoy en ello. | — |
 
-Сигнатура: `T(text+table+dialogue) C@coliflor_91×2 W×3 M×2 I×3 W×3 M I M I×2 I~ I C×4 I×2 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@coliflor_91×2 W×3 M×2 I×3 W×3 M I×2 M I×2 I~ I×2 C×4 I×2 I~×2 B×2 C~×2 F`
 
 ## Урок `numeros_rojos/por_dos` — «¿Qué entendemos por lujo?»
 
@@ -262,8 +268,8 @@
 ## Урок `numeros_rojos/desayuno` — «Cuánto cuesta un desayuno gratis»
 
 - **Цель:** прочитать, что случилось, когда завтрак стал платным.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** A caballo regalado no le mires el diente, desechar, descartar.
-- **Интерактив:** выбор 6, ввод 3, сборка 3, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** A caballo regalado no le mires el diente, desechar, descartar.
+- **Интерактив:** выбор 6, ввод 5, сборка 3, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -280,15 +286,17 @@
 | 11 | I: ввод | Она отвергла двадцать платьев и вышла замуж в домашних тапо… → Desechó | — |
 | 12 | I: ввод | Врачи исключили всё, кроме чоризо. Los médicos ___ todo men… → descartaron | — |
 | 13 | B: сборка | A caballo regalado no le mires el diente | — |
-| 14 | I: ввод | A caballo ___ no le mires el diente: el coche no frena, per… → regalado | — |
-| 15 | B: сборка | Desecharon la idea. | — |
-| 16 | B: сборка | Descartaron ese hotel. | — |
-| 17 | C~: выбор на слух | на слух «Desechó veinte vestidos y se casó con l…» → Она отвергла двадцать платьев и вышла з… | — |
-| 18 | C~: выбор на слух | на слух «Los médicos descartaron todo menos el c…» → Врачи исключили всё, кроме чоризо. | — |
-| 19 | O: письмо по признакам | Cuenta algo que te dieron gratis: cuánto te costó al final …; образец: Una vecina me regaló un gatito. Era gra… | — |
-| 20 | F: мастер фраз | Quien paga, come solo. | — |
+| 14 | I: ввод | ¿Cómo se dice «отбросить, отвергнуть»? → desechar | — |
+| 15 | I: ввод | ¿Cómo se dice «исключить (вариант)»? → descartar | — |
+| 16 | I: ввод | A caballo ___ no le mires el diente: el coche no frena, per… → regalado | — |
+| 17 | B: сборка | Desecharon la idea. | — |
+| 18 | B: сборка | Descartaron ese hotel. | — |
+| 19 | C~: выбор на слух | на слух «Desechó veinte vestidos y se casó con l…» → Она отвергла двадцать платьев и вышла з… | — |
+| 20 | C~: выбор на слух | на слух «Los médicos descartaron todo menos el c…» → Врачи исключили всё, кроме чоризо. | — |
+| 21 | O: письмо по признакам | Cuenta algo que te dieron gratis: cuánto te costó al final …; образец: Una vecina me regaló un gatito. Era gra… | — |
+| 22 | F: мастер фраз | Quien paga, come solo. | — |
 
-Сигнатура: `T(text+table+reading) C@desayuno_91×4 W×3 M×2 I×2 B I B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@desayuno_91×4 W×3 M×2 I×2 B I×3 B×2 C~×2 O F`
 
 ## Урок `numeros_rojos/articulo` — «En el 97 y en 1997»
 
@@ -347,8 +355,8 @@
 ## Урок `numeros_rojos/vocab_banco` — «Fermina tiene un queso»
 
 - **Цель:** понять, что просит банк, когда у тебя просят поручителя.
-- **Длина:** 32 шага, около 14 минут. **Новая лексика:** el aval, la fianza, pagar la comunidad, el patrocinio, a largo plazo.
-- **Интерактив:** выбор 7, ввод 11, сборка 3, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 34 шага, около 16 минут. **Новая лексика:** el aval, la fianza, pagar la comunidad, el patrocinio, a largo plazo.
+- **Интерактив:** выбор 7, ввод 13, сборка 3, пары 4; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -367,25 +375,27 @@
 | 13 | W | новое слово: a largo plazo — в долгосрочной перспективе | — |
 | 14 | M: пары | Relaciona de memoria: 3 пар (el patrocinio — спонсорство…) | — |
 | 15 | I: ввод | ¿Cómo se dice «поручительство, гарантия»? (con el o la) → el aval | — |
-| 16 | M: пары | Relaciona las parejas: 2 пар (el patrocinio — спонсорство…) | — |
-| 17 | I: ввод | Благодаря спонсорству мясной лавки у команды на спине чориз… → patrocinio | — |
-| 18 | I: ввод | В долгосрочной перспективе все свитера достаются псу. A ___… → largo plazo | — |
-| 19 | B: сборка | a largo plazo | — |
-| 20 | C: выбор | «Se lo devuelvo cuando deje el piso, si no ha roto nada». → De la fianza. | — |
-| 21 | C: выбор | «Si él no paga, pago yo». → De un aval. | — |
-| 22 | C: выбор | «Este mes es por la escalera y el ascensor». → De pagar la comunidad. | — |
-| 23 | I: ввод | Nadie quiso firmar el ___, así que el banco dijo que no. → aval | — |
-| 24 | I: ввод | A corto plazo es un árbol muy feo; a ___ plazo, da sombra a… → largo | — |
-| 25 | I: ввод | El dueño se quedó con la ___ por un agujero en la pared con… → fianza | — |
-| 26 | I~: диктант | на слух «Perdí la fianza por culpa de un gato qu…» → fianza | — |
-| 27 | I~: диктант | на слух «Gracias al patrocinio de la carnicería,…» → patrocinio | — |
-| 28 | B: сборка | El banco pide un aval. | — |
-| 29 | B: сборка | Pagué dos meses de fianza. | — |
-| 30 | C~: выбор на слух | на слух «Perdí la fianza por culpa de un gato qu…» → Я лишился залога из-за кота, которого п… | — |
-| 31 | C~: выбор на слух | на слух «A largo plazo, todos los jerséis acaban…» → В долгосрочной перспективе все свитера … | — |
-| 32 | F: мастер фраз | ¿De qué tamaño? | — |
+| 16 | I: ввод | ¿Cómo se dice «залог (при аренде жилья)»? (con el o la) → la fianza | — |
+| 17 | M: пары | Relaciona las parejas: 2 пар (el patrocinio — спонсорство…) | — |
+| 18 | I: ввод | Благодаря спонсорству мясной лавки у команды на спине чориз… → patrocinio | — |
+| 19 | I: ввод | В долгосрочной перспективе все свитера достаются псу. A ___… → largo plazo | — |
+| 20 | B: сборка | a largo plazo | — |
+| 21 | I: ввод | ¿Cómo se dice «спонсорство»? (con el o la) → el patrocinio | — |
+| 22 | C: выбор | «Se lo devuelvo cuando deje el piso, si no ha roto nada». → De la fianza. | — |
+| 23 | C: выбор | «Si él no paga, pago yo». → De un aval. | — |
+| 24 | C: выбор | «Este mes es por la escalera y el ascensor». → De pagar la comunidad. | — |
+| 25 | I: ввод | Nadie quiso firmar el ___, así que el banco dijo que no. → aval | — |
+| 26 | I: ввод | A corto plazo es un árbol muy feo; a ___ plazo, da sombra a… → largo | — |
+| 27 | I: ввод | El dueño se quedó con la ___ por un agujero en la pared con… → fianza | — |
+| 28 | I~: диктант | на слух «Perdí la fianza por culpa de un gato qu…» → fianza | — |
+| 29 | I~: диктант | на слух «Gracias al patrocinio de la carnicería,…» → patrocinio | — |
+| 30 | B: сборка | El banco pide un aval. | — |
+| 31 | B: сборка | Pagué dos meses de fianza. | — |
+| 32 | C~: выбор на слух | на слух «Perdí la fianza por culpa de un gato qu…» → Я лишился залога из-за кота, которого п… | — |
+| 33 | C~: выбор на слух | на слух «A largo plazo, todos los jerséis acaban…» → В долгосрочной перспективе все свитера … | — |
+| 34 | F: мастер фраз | ¿De qué tamaño? | — |
 
-Сигнатура: `T(text+table+dialogue) C@aval_91×2 W×3 M×2 I×3 W×2 M I M I×2 B C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@aval_91×2 W×3 M×2 I×3 W×2 M I×2 M I×2 B I C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `numeros_rojos/trato` — «A ese caballo, mírale el diente»
 
@@ -418,8 +428,8 @@
 ## Урок `numeros_rojos/vocab_animo` — «Un rebaño entero»
 
 - **Цель:** сказать, кто всё видит в розовом свете, а кто — в чёрном.
-- **Длина:** 34 шага, около 17 минут. **Новая лексика:** verlo todo de color de rosa, verlo muy negro, salir adelante, a toda costa, estar pelado, tener pasta.
-- **Интерактив:** выбор 9, ввод 10, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 36 шагов, около 19 минут. **Новая лексика:** verlo todo de color de rosa, verlo muy negro, salir adelante, a toda costa, estar pelado, tener pasta.
+- **Интерактив:** выбор 9, ввод 12, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -439,26 +449,28 @@
 | 14 | W | новое слово: tener pasta — быть при деньгах | — |
 | 15 | M: пары | Relaciona de memoria: 3 пар (a toda costa — любой ценой…) | — |
 | 16 | I: ввод | ¿Cómo se dice «выкарабкаться, справиться»? → salir adelante | — |
-| 17 | M: пары | Relaciona las parejas: 3 пар (a toda costa — любой ценой…) | — |
-| 18 | I: ввод | Он хотел приехать любой ценой и приехал — на чужую свадьбу.… → toda costa | — |
-| 19 | C: выбор | No voy a la playa: estoy ___, y además me quemo. — На пляж … → pelado | — |
-| 20 | I: ввод | Quiere ganar ___.Он хочет победить любой ценой. → a toda costa | — |
-| 21 | C: выбор | Dice que ___, y es verdad: tres kilos de macarrones. — Он г… → tiene pasta | — |
-| 22 | C: выбор | «Se ha caído el puente, pero así pasearemos más». → Alguien que lo ve todo de color de rosa. | — |
-| 23 | C: выбор | «No va a funcionar, y si funciona, se romperá». → Alguien que lo ve muy negro. | — |
-| 24 | C: выбор | «Venderé la moto, dormiré menos, pero la tienda no se cierr… → Quiere salvar la tienda a toda costa. | — |
-| 25 | I: ввод | Saldremos ___, aunque sea empujando. → adelante | — |
-| 26 | I: ввод | Lo ve todo de color de ___: dice que el lunes es un sábado … → rosa | — |
-| 27 | I~: диктант | на слух «Lo ve muy negro, y eso que lleva las ga…» → muy negro | — |
-| 28 | I~: диктант | на слух «Crio a cinco hijos con una máquina de c…» → salieron adelante | — |
-| 29 | B: сборка | Saldremos adelante. | — |
-| 30 | B: сборка | Quiere ganar a toda costa. | — |
-| 31 | C~: выбор на слух | на слух «Lo ve muy negro, y eso que lleva las ga…» → Он видит всё в чёрном свете — впрочем, … | — |
-| 32 | C~: выбор на слух | на слух «Quería llegar a toda costa, y llegó: a …» → Он хотел приехать любой ценой и приехал… | — |
-| 33 | O: письмо по признакам | El coche no arranca. Uno lo ve todo de color de rosa y el o…; образец: —Lo veo muy negro. El arreglo nos va a … | — |
-| 34 | F: мастер фраз | En primavera se duplica. | — |
+| 17 | I: ввод | ¿Cómo se dice «видеть всё в чёрном свете»? → verlo muy negro | — |
+| 18 | M: пары | Relaciona las parejas: 3 пар (a toda costa — любой ценой…) | — |
+| 19 | I: ввод | Он хотел приехать любой ценой и приехал — на чужую свадьбу.… → toda costa | — |
+| 20 | C: выбор | No voy a la playa: estoy ___, y además me quemo. — На пляж … → pelado | — |
+| 21 | I: ввод | Quiere ganar ___.Он хочет победить любой ценой. → a toda costa | — |
+| 22 | I: ввод | ¿Cómo se dice «быть при деньгах»? → tener pasta | — |
+| 23 | C: выбор | Dice que ___, y es verdad: tres kilos de macarrones. — Он г… → tiene pasta | — |
+| 24 | C: выбор | «Se ha caído el puente, pero así pasearemos más». → Alguien que lo ve todo de color de rosa. | — |
+| 25 | C: выбор | «No va a funcionar, y si funciona, se romperá». → Alguien que lo ve muy negro. | — |
+| 26 | C: выбор | «Venderé la moto, dormiré menos, pero la tienda no se cierr… → Quiere salvar la tienda a toda costa. | — |
+| 27 | I: ввод | Saldremos ___, aunque sea empujando. → adelante | — |
+| 28 | I: ввод | Lo ve todo de color de ___: dice que el lunes es un sábado … → rosa | — |
+| 29 | I~: диктант | на слух «Lo ve muy negro, y eso que lleva las ga…» → muy negro | — |
+| 30 | I~: диктант | на слух «Crio a cinco hijos con una máquina de c…» → salieron adelante | — |
+| 31 | B: сборка | Saldremos adelante. | — |
+| 32 | B: сборка | Quiere ganar a toda costa. | — |
+| 33 | C~: выбор на слух | на слух «Lo ve muy negro, y eso que lleva las ga…» → Он видит всё в чёрном свете — впрочем, … | — |
+| 34 | C~: выбор на слух | на слух «Quería llegar a toda costa, y llegó: a …» → Он хотел приехать любой ценой и приехал… | — |
+| 35 | O: письмо по признакам | El coche no arranca. Uno lo ve todo de color de rosa y el o…; образец: —Lo veo muy negro. El arreglo nos va a … | — |
+| 36 | F: мастер фраз | En primavera se duplica. | — |
 
-Сигнатура: `T(text+table+dialogue) C@rebano_91×2 W×3 M×2 I×3 W×3 M I M I C I C×4 I×2 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@rebano_91×2 W×3 M×2 I×3 W×3 M I×2 M I C I×2 C×4 I×2 I~×2 B×2 C~×2 O F`
 
 ## Урок `numeros_rojos/escucha_dos` — «На слух · Банк и стадо»
 

@@ -9,8 +9,8 @@
 ## Урок `cartas/lazo` — «La letra de mi abuela»
 
 - **Цель:** понять, почему Валерия приехала именно в этот отель.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el desván, legible, intacto, poner al dorso de un sobre.
-- **Интерактив:** выбор 5, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el desván, legible, intacto, poner al dorso de un sobre.
+- **Интерактив:** выбор 5, ввод 9, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,21 +25,22 @@
 | 9 | W | новое слово: poner al dorso de un sobre — написать на обороте конверта | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (intacto — нетронутый…) | — |
 | 11 | I: ввод | Su letra es ___.У неё разборчивый почерк. → legible | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el desván — чердак…) | — |
-| 13 | I: ввод | На чердаке мы храним то, чем не пользуемся, и дядю Пако, ко… → desván | — |
-| 14 | I: ввод | Врач написал одно разборчивое слово — «пиво», и перед ним с… → legible | — |
-| 15 | I: ввод | El sobre está ___.Конверт нетронут. → intacto | — |
-| 16 | I: ввод | После диеты торт остался нетронутым, а вот коробки не стало… → intacta | — |
-| 17 | I: ввод | На обороте конверта он написал: «Не открывать до Рождества»… → Al dorso | — |
-| 18 | B: сборка | Las cartas estaban en el desván. | — |
-| 19 | B: сборка | Tu letra no es muy legible. | — |
-| 20 | C~: выбор на слух | на слух «En el desván guardamos lo que no usamos…» → На чердаке мы храним то, чем не пользуе… | — |
-| 21 | C~: выбор на слух | на слух «Al dorso del sobre puso: «No abrir hast…» → На обороте конверта он написал: «Не отк… | — |
-| 22 | I: ввод | Las veintiuna cartas llevan juntas y (atar) ___ desde 1971. → atadas | — |
-| 23 | I: ввод | Nadie en la mesa dijo ni una ___. (nada de nada) → palabra | — |
-| 24 | F: мастер фраз | Hacemos falta las dos. | — |
+| 12 | I: ввод | ¿Cómo se dice «чердак»? (con el o la) → el desván | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el desván — чердак…) | — |
+| 14 | I: ввод | На чердаке мы храним то, чем не пользуемся, и дядю Пако, ко… → desván | — |
+| 15 | I: ввод | Врач написал одно разборчивое слово — «пиво», и перед ним с… → legible | — |
+| 16 | I: ввод | El sobre está ___.Конверт нетронут. → intacto | — |
+| 17 | I: ввод | После диеты торт остался нетронутым, а вот коробки не стало… → intacta | — |
+| 18 | I: ввод | На обороте конверта он написал: «Не открывать до Рождества»… → Al dorso | — |
+| 19 | B: сборка | Las cartas estaban en el desván. | — |
+| 20 | B: сборка | Tu letra no es muy legible. | — |
+| 21 | C~: выбор на слух | на слух «En el desván guardamos lo que no usamos…» → На чердаке мы храним то, чем не пользуе… | — |
+| 22 | C~: выбор на слух | на слух «Al dorso del sobre puso: «No abrir hast…» → На обороте конверта он написал: «Не отк… | — |
+| 23 | I: ввод | Las veintiuna cartas llevan juntas y (atar) ___ desde 1971. → atadas | — |
+| 24 | I: ввод | Nadie en la mesa dijo ni una ___. (nada de nada) → palabra | — |
+| 25 | F: мастер фраз | Hacemos falta las dos. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lazo_89×3 W×2 M W×2 M I M I×5 B×2 C~×2 I×2 F`
+Сигнатура: `T(text+table+dialogue) C@lazo_89×3 W×2 M W×2 M I×2 M I×5 B×2 C~×2 I×2 F`
 
 ## Урок `cartas/si_hubiera` — «Si hubiera llegado»
 
@@ -72,8 +73,8 @@
 ## Урок `cartas/vocab_papel` — «Tinta y buena letra»
 
 - **Цель:** говорить о письмах: чем, где и с каким чувством они написаны.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** la pluma estilográfica, el año bisiesto, al pie de la carta, un centenar, jurar, el reproche, apegado a, el afecto.
-- **Интерактив:** выбор 7, ввод 16, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 21 минут. **Новая лексика:** la pluma estilográfica, el año bisiesto, al pie de la carta, un centenar, jurar, el reproche, apegado a, el afecto.
+- **Интерактив:** выбор 7, ввод 18, сборка 3, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -87,46 +88,48 @@
 | 8 | W | новое слово: un centenar — сотня | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (al pie de la carta — в конце письма…) | — |
 | 10 | B: сборка | el año bisiesto | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la pluma estilográfica — авторучка…) | — |
-| 12 | I: ввод | Он подписал развод золотой авторучкой. Ручка была её. Firmó… → pluma estilográfica | — |
-| 13 | I: ввод | День рождения у неё только в високосный год: ей семь, а она… → año bisiesto | — |
-| 14 | I: ввод | В конце письма он приписал: «То, что выше, не читай». ___ d… → Al pie | — |
-| 15 | I: ввод | Он позвал сотню друзей и купил двенадцать крокетов. Invitó … → centenar | — |
-| 16 | W | новое слово: jurar — клясться | — |
-| 17 | W | новое слово: el reproche — упрёк | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (jurar — клясться…) | — |
-| 19 | I: ввод | Firmó ___.Он подписался в конце письма. → al pie de la carta | — |
-| 20 | W | новое слово: apegado a — привязанный к | — |
-| 21 | W | новое слово: el afecto — привязанность, нежность | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (apegado a — привязанный к…) | — |
-| 23 | I: ввод | ¿Cómo se dice «упрёк»? (con el o la) → el reproche | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (jurar — клясться…) | — |
-| 25 | I: ввод | Он клялся, что не трогал торт, а рот был набит тортом. ___ … → Juró | — |
-| 26 | I: ввод | Она заправляла кровать так громко, что это был упрёк. Hizo … → reproche | — |
-| 27 | I~: диктант | на слух «apegado a» → apegado a | — |
-| 28 | I: ввод | Он так привязан к своей машине, что купил ей шарф. Está tan… → apegado | — |
-| 29 | I: ввод | Он выражает нежность тем, что чинит у тебя вещи, которые не… → afecto | — |
-| 30 | C: выбор | «Con la ayuda que me diste… Bueno, con la que no me diste». → Es un reproche. | — |
-| 31 | C: выбор | Le pone nombre a todas sus plantas y no puede tirar ni una … → Es muy apegado a sus cosas. | — |
-| 32 | C: выбор | Está al final de la hoja, debajo de «un abrazo». → Está al pie de la carta. | — |
-| 33 | I: ввод | Es muy (apegado) ___ a sus padres: los llama hasta desde el… → apegada | — |
-| 34 | I: ввод | Me (jurar, él) ___ ayer que el pez se había ido solo. → juró | — |
-| 35 | I: ввод | A la manifestación contra el ruido acudió un ___ de vecinos… → centenar | — |
-| 36 | I~: диктант | на слух «Cumple años solo en año bisiesto: tiene…» → año bisiesto | — |
-| 37 | I~: диктант | на слух «Hizo la cama con tanto ruido que era un…» → reproche | — |
-| 38 | B: сборка | Escribe con pluma estilográfica. | — |
-| 39 | B: сборка | Está muy apegado a su abuela. | — |
-| 40 | C~: выбор на слух | на слух «Al pie de la carta añadió: «No leas lo …» → В конце письма он приписал: «То, что вы… | — |
-| 41 | C~: выбор на слух | на слух «Muestra su afecto arreglándote cosas qu…» → Он выражает нежность тем, что чинит у т… | — |
-| 42 | F: мастер фраз | En una carta, no. | — |
+| 11 | I: ввод | ¿Cómo se dice «авторучка»? (con el o la) → la pluma estilográfica | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la pluma estilográfica — авторучка…) | — |
+| 13 | I: ввод | Он подписал развод золотой авторучкой. Ручка была её. Firmó… → pluma estilográfica | — |
+| 14 | I: ввод | День рождения у неё только в високосный год: ей семь, а она… → año bisiesto | — |
+| 15 | I: ввод | В конце письма он приписал: «То, что выше, не читай». ___ d… → Al pie | — |
+| 16 | I: ввод | Он позвал сотню друзей и купил двенадцать крокетов. Invitó … → centenar | — |
+| 17 | W | новое слово: jurar — клясться | — |
+| 18 | W | новое слово: el reproche — упрёк | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (jurar — клясться…) | — |
+| 20 | I: ввод | Firmó ___.Он подписался в конце письма. → al pie de la carta | — |
+| 21 | I: ввод | ¿Cómo se dice «сотня»? → un centenar | — |
+| 22 | W | новое слово: apegado a — привязанный к | — |
+| 23 | W | новое слово: el afecto — привязанность, нежность | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (apegado a — привязанный к…) | — |
+| 25 | I: ввод | ¿Cómo se dice «упрёк»? (con el o la) → el reproche | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (jurar — клясться…) | — |
+| 27 | I: ввод | Он клялся, что не трогал торт, а рот был набит тортом. ___ … → Juró | — |
+| 28 | I: ввод | Она заправляла кровать так громко, что это был упрёк. Hizo … → reproche | — |
+| 29 | I~: диктант | на слух «apegado a» → apegado a | — |
+| 30 | I: ввод | Он так привязан к своей машине, что купил ей шарф. Está tan… → apegado | — |
+| 31 | I: ввод | Он выражает нежность тем, что чинит у тебя вещи, которые не… → afecto | — |
+| 32 | C: выбор | «Con la ayuda que me diste… Bueno, con la que no me diste». → Es un reproche. | — |
+| 33 | C: выбор | Le pone nombre a todas sus plantas y no puede tirar ni una … → Es muy apegado a sus cosas. | — |
+| 34 | C: выбор | Está al final de la hoja, debajo de «un abrazo». → Está al pie de la carta. | — |
+| 35 | I: ввод | Es muy (apegado) ___ a sus padres: los llama hasta desde el… → apegada | — |
+| 36 | I: ввод | Me (jurar, él) ___ ayer que el pez se había ido solo. → juró | — |
+| 37 | I: ввод | A la manifestación contra el ruido acudió un ___ de vecinos… → centenar | — |
+| 38 | I~: диктант | на слух «Cumple años solo en año bisiesto: tiene…» → año bisiesto | — |
+| 39 | I~: диктант | на слух «Hizo la cama con tanto ruido que era un…» → reproche | — |
+| 40 | B: сборка | Escribe con pluma estilográfica. | — |
+| 41 | B: сборка | Está muy apegado a su abuela. | — |
+| 42 | C~: выбор на слух | на слух «Al pie de la carta añadió: «No leas lo …» → В конце письма он приписал: «То, что вы… | — |
+| 43 | C~: выбор на слух | на слух «Muestra su afecto arreglándote cosas qu…» → Он выражает нежность тем, что чинит у т… | — |
+| 44 | F: мастер фраз | En una carta, no. | — |
 
-Сигнатура: `T(text+table+dialogue) C@papel_89×2 W×2 M W×2 M B M I×4 W×2 M I W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@papel_89×2 W×2 M W×2 M B I M I×4 W×2 M I×2 W×2 M I M I×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `cartas/primera_carta` — «Un día que casi no existe»
 
 - **Цель:** прочитать письмо, которое ждало восемьдесят два года.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** el alma, suspirar, rogar.
-- **Интерактив:** выбор 6, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** el alma, suspirar, rogar.
+- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -143,15 +146,17 @@
 | 11 | I: ввод | Он поёт душой; голосом пока не получается. Canta con el ___… → alma | — |
 | 12 | I: ввод | Он вздохнул так сильно, что у соседа погасла свеча. ___ tan… → Suspiró | — |
 | 13 | I: ввод | ¿Cómo se dice «молить, просить»? → rogar | — |
-| 14 | I: ввод | Она умоляла меня не петь. Это была моя родная мать. Me ___ … → rogó | — |
-| 15 | C~: выбор на слух | на слух «Suspiró tan fuerte que se apagó la vela…» → Он вздохнул так сильно, что у соседа по… | — |
-| 16 | C~: выбор на слух | на слух «Me rogó que no cantara. Era mi propia m…» → Она умоляла меня не петь. Это была моя … | — |
-| 17 | B: сборка | Suspira mucho. | — |
-| 18 | B: сборка | Te lo ruego. | — |
-| 19 | O: письмо по признакам | Te vas de una casa muy temprano y no quieres despertar a na…; образец: Me voy sin despertarte: el tren sale a … | — |
-| 20 | F: мастер фраз | Es por si baja alguien más. | — |
+| 14 | I: ввод | ¿Cómo se dice «душа»? (con el o la) → el alma | — |
+| 15 | I: ввод | ¿Cómo se dice «вздыхать»? → suspirar | — |
+| 16 | I: ввод | Она умоляла меня не петь. Это была моя родная мать. Me ___ … → rogó | — |
+| 17 | C~: выбор на слух | на слух «Suspiró tan fuerte que se apagó la vela…» → Он вздохнул так сильно, что у соседа по… | — |
+| 18 | C~: выбор на слух | на слух «Me rogó que no cantara. Era mi propia m…» → Она умоляла меня не петь. Это была моя … | — |
+| 19 | B: сборка | Suspira mucho. | — |
+| 20 | B: сборка | Te lo ruego. | — |
+| 21 | O: письмо по признакам | Te vas de una casa muy temprano y no quieres despertar a na…; образец: Me voy sin despertarte: el tren sale a … | — |
+| 22 | F: мастер фраз | Es por si baja alguien más. | — |
 
-Сигнатура: `T(text+table+reading) C@carta_1944×4 W×3 M×2 I×4 C~×2 B×2 O F`
+Сигнатура: `T(text+table+reading) C@carta_1944×4 W×3 M×2 I×6 C~×2 B×2 O F`
 
 ## Урок `cartas/repaso_uno` — «Вспоминаем · клеить · бешеный»
 
@@ -205,8 +210,8 @@
 ## Урок `cartas/vocab_mar` — «Diecinueve días de barco»
 
 - **Цель:** рассказать о переезде далеко и о том, чего там не хватает.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** el cónsul, la inmigración, la nostalgia, nostálgico, echar en falta, cotidiano, experimentar, transcurrir.
-- **Интерактив:** выбор 7, ввод 17, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el cónsul, la inmigración, la nostalgia, nostálgico, echar en falta, cotidiano, experimentar, transcurrir.
+- **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 21 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -220,40 +225,42 @@
 | 8 | W | новое слово: nostálgico — тоскующий, ностальгический | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la nostalgia — ностальгия, тоска…) | — |
 | 10 | I: ввод | ¿Cómo se dice «иммиграция»? (con el o la) → la inmigración | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el cónsul — консул…) | — |
-| 12 | I: ввод | Консул спросил, зачем я еду. «Чтобы вернуться», — сказал я,… → cónsul | — |
-| 13 | I: ввод | В иммиграционной службе мне задали двадцать вопросов; тёща … → inmigración | — |
-| 14 | I: ввод | Она тосковала даже по пробкам родного города. Tenía ___ has… → nostalgia | — |
-| 15 | I: ввод | Она впадает в ностальгию от любой песни, даже от мелодии му… → nostálgica | — |
-| 16 | W | новое слово: echar en falta — не хватать, скучать по | — |
-| 17 | W | новое слово: cotidiano — будничный, повседневный | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (echar en falta — не хватать, скучать по…) | — |
-| 19 | I: ввод | ¿Cómo se dice «ностальгия, тоска»? (con el o la) → la nostalgia | — |
-| 20 | W | новое слово: experimentar — испытывать, ощущать | — |
-| 21 | W | новое слово: transcurrir — протекать, проходить (о времени) | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (experimentar — испытывать, ощущать…) | — |
-| 23 | I~: диктант | на слух «cotidiano» → cotidiano | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (echar en falta — не хватать, скучать по…) | — |
-| 25 | I: ввод | Мужа ей не хватало только тогда, когда надо было вынести му… → echó | — |
-| 26 | I: ввод | Геройствовать легко; будни — это мыть одну и ту же сковород… → cotidiano | — |
-| 27 | I: ввод | ¿Cómo se dice «испытывать, ощущать»? → experimentar | — |
-| 28 | I: ввод | Она испытала полный покой: все трое детей уснули. ___ una p… → Experimentó | — |
-| 29 | I: ввод | Собрание прошло без проблем: никто не пришёл. La reunión __… → transcurrió | — |
-| 30 | C: выбор | Oye el himno de su equipo y se le llenan los ojos de lágrim… → Está nostálgico. | — |
-| 31 | C: выбор | Lleva un mes fuera y sueña con las lentejas de su padre. → Las echa en falta. | — |
-| 32 | C: выбор | Lava, compra, cocina, lava. → Es la vida cotidiana. | — |
-| 33 | I: ввод | Ya han (transcurrir) ___ seis meses y todavía no sabe cómo … → transcurrido | — |
-| 34 | I: ввод | En Suecia (echar, yo) ___ en falta el ruido. → echo | — |
-| 35 | I: ввод | Los objetos (cotidiano) ___ también cuentan una historia: m… → cotidianos | — |
-| 36 | I~: диктант | на слух «Se pone nostálgica con cualquier canció…» → nostálgica | — |
-| 37 | I~: диктант | на слух «Experimentó una paz total: se habían do…» → Experimentó | — |
-| 38 | B: сборка | Habló con el cónsul. | — |
-| 39 | B: сборка | Siente nostalgia de su pueblo. | — |
-| 40 | C~: выбор на слух | на слух «No echó en falta a su marido hasta que …» → Мужа ей не хватало только тогда, когда … | — |
-| 41 | C~: выбор на слух | на слух «La reunión transcurrió sin problemas: n…» → Собрание прошло без проблем: никто не п… | — |
-| 42 | F: мастер фраз | Con otra zeta. | — |
+| 11 | I: ввод | ¿Cómo se dice «консул»? (con el o la) → el cónsul | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el cónsul — консул…) | — |
+| 13 | I: ввод | Консул спросил, зачем я еду. «Чтобы вернуться», — сказал я,… → cónsul | — |
+| 14 | I: ввод | В иммиграционной службе мне задали двадцать вопросов; тёща … → inmigración | — |
+| 15 | I: ввод | Она тосковала даже по пробкам родного города. Tenía ___ has… → nostalgia | — |
+| 16 | I: ввод | Она впадает в ностальгию от любой песни, даже от мелодии му… → nostálgica | — |
+| 17 | W | новое слово: echar en falta — не хватать, скучать по | — |
+| 18 | W | новое слово: cotidiano — будничный, повседневный | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (echar en falta — не хватать, скучать по…) | — |
+| 20 | I: ввод | ¿Cómo se dice «ностальгия, тоска»? (con el o la) → la nostalgia | — |
+| 21 | W | новое слово: experimentar — испытывать, ощущать | — |
+| 22 | W | новое слово: transcurrir — протекать, проходить (о времени) | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (experimentar — испытывать, ощущать…) | — |
+| 24 | I~: диктант | на слух «cotidiano» → cotidiano | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (echar en falta — не хватать, скучать по…) | — |
+| 26 | I: ввод | Мужа ей не хватало только тогда, когда надо было вынести му… → echó | — |
+| 27 | I: ввод | Геройствовать легко; будни — это мыть одну и ту же сковород… → cotidiano | — |
+| 28 | I: ввод | ¿Cómo se dice «испытывать, ощущать»? → experimentar | — |
+| 29 | I: ввод | ¿Cómo se dice «протекать, проходить (о времени)»? → transcurrir | — |
+| 30 | I: ввод | Она испытала полный покой: все трое детей уснули. ___ una p… → Experimentó | — |
+| 31 | I: ввод | Собрание прошло без проблем: никто не пришёл. La reunión __… → transcurrió | — |
+| 32 | C: выбор | Oye el himno de su equipo y se le llenan los ojos de lágrim… → Está nostálgico. | — |
+| 33 | C: выбор | Lleva un mes fuera y sueña con las lentejas de su padre. → Las echa en falta. | — |
+| 34 | C: выбор | Lava, compra, cocina, lava. → Es la vida cotidiana. | — |
+| 35 | I: ввод | Ya han (transcurrir) ___ seis meses y todavía no sabe cómo … → transcurrido | — |
+| 36 | I: ввод | En Suecia (echar, yo) ___ en falta el ruido. → echo | — |
+| 37 | I: ввод | Los objetos (cotidiano) ___ también cuentan una historia: m… → cotidianos | — |
+| 38 | I~: диктант | на слух «Se pone nostálgica con cualquier canció…» → nostálgica | — |
+| 39 | I~: диктант | на слух «Experimentó una paz total: se habían do…» → Experimentó | — |
+| 40 | B: сборка | Habló con el cónsul. | — |
+| 41 | B: сборка | Siente nostalgia de su pueblo. | — |
+| 42 | C~: выбор на слух | на слух «No echó en falta a su marido hasta que …» → Мужа ей не хватало только тогда, когда … | — |
+| 43 | C~: выбор на слух | на слух «La reunión transcurrió sin problemas: n…» → Собрание прошло без проблем: никто не п… | — |
+| 44 | F: мастер фраз | Con otra zeta. | — |
 
-Сигнатура: `T(text+table+dialogue) C@mar_89×2 W×2 M W×2 M I M I×4 W×2 M I W×2 M I~ M I×5 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@mar_89×2 W×2 M W×2 M I×2 M I×4 W×2 M I W×2 M I~ M I×6 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `cartas/escucha_uno` — «На слух · Письма и море»
 
@@ -332,8 +339,8 @@
 ## Урок `cartas/vocab_silencio` — «La misma camisa»
 
 - **Цель:** назвать то, что мешает спать: молчание, вину, обещание.
-- **Длина:** 43 шага, около 20 минут. **Новая лексика:** el remordimiento, arrepentirse de, guardar silencio, cumplir una promesa, la desilusión, en su día, la eternidad, eterno.
-- **Интерактив:** выбор 7, ввод 18, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 20 заданий.
+- **Длина:** 45 шагов, около 22 минут. **Новая лексика:** el remordimiento, arrepentirse de, guardar silencio, cumplir una promesa, la desilusión, en su día, la eternidad, eterno.
+- **Интерактив:** выбор 7, ввод 20, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 22 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -347,41 +354,43 @@
 | 8 | W | новое слово: cumplir una promesa — сдержать обещание | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (guardar silencio — хранить молчание…) | — |
 | 10 | I: ввод | ¿Cómo se dice «раскаиваться, жалеть»? → arrepentirse de | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (el remordimiento — угрызения совести…) | — |
-| 12 | I: ввод | Он съел мой йогурт и оставил мне цветок. Это и есть угрызен… → remordimiento | — |
-| 13 | I: ввод | Он сам себя постриг и на середине пожалел. Se cortó el pelo… → se arrepintió | — |
-| 14 | I: ввод | Я спросил, кто разбил вазу, и даже попугай промолчал. Pregu… → guardó silencio | — |
-| 15 | I: ввод | Он сдержал обещание не курить: фильм шёл два часа. ___ la p… → Cumplió | — |
-| 16 | W | новое слово: la desilusión — разочарование | — |
-| 17 | W | новое слово: en su día — в своё время | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (la desilusión — разочарование…) | — |
-| 19 | I~: диктант | на слух «guardar silencio» → guardar silencio | — |
-| 20 | W | новое слово: la eternidad — вечность | — |
-| 21 | W | новое слово: eterno — вечный, бесконечный | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (la eternidad — вечность…) | — |
-| 23 | I: ввод | ___ fue famoso.В своё время он был знаменит. → en su día | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (la desilusión — разочарование…) | — |
-| 25 | I: ввод | Коробка была огромная. Внутри лежал пылесос. Какое разочаро… → desilusión | — |
-| 26 | I: ввод | В своё время он обещал починить дверь. Мы входим через окно… → su día | — |
-| 27 | I: ввод | ¿Cómo se dice «вечность»? (con el o la) → la eternidad | — |
-| 28 | I: ввод | «Пять минут, и выхожу», — сказала она из ванной, и началась… → eternidad | — |
-| 29 | I: ввод | Фильм был бесконечный: на выходе у мальчика уже выросла бор… → eterna | — |
-| 30 | C: выбор | Se comió la tarta de su hermana y no puede mirarla a la car… → Tiene remordimientos. | — |
-| 31 | C: выбор | Esperaba un anillo y era una tostadora. → Es una desilusión. | — |
-| 32 | C: выбор | «¿Quién ha sido?». Todos miran al suelo. → Guardan silencio. | — |
-| 33 | I: ввод | No me arrepiento ___ nada, salvo del bigote. → de | — |
-| 34 | I: ввод | Me lo prometió en mayo y ayer (cumplir) ___ su promesa: no … → cumplió | — |
-| 35 | I: ввод | La reunión se nos hizo (eterno) ___: entramos en verano y s… → eterna | — |
-| 36 | I: ввод | En su ___, esto fue un cine. Hoy venden colchones. → día | — |
-| 37 | I~: диктант | на слух «Se cortó el pelo él mismo y se arrepint…» → se arrepintió | — |
-| 38 | I~: диктант | на слух «En su día prometió arreglar la puerta. …» → su día | — |
-| 39 | B: сборка | Cumplió su promesa. | — |
-| 40 | B: сборка | Esperé una eternidad. | — |
-| 41 | C~: выбор на слух | на слух «Se comió mi yogur y me dejó una flor. E…» → Он съел мой йогурт и оставил мне цветок… | — |
-| 42 | C~: выбор на слух | на слух ««Cinco minutos y salgo», dijo desde el …» → «Пять минут, и выхожу», — сказала она и… | — |
-| 43 | F: мастер фраз | Con la misma camisa. | — |
+| 11 | I: ввод | ¿Cómo se dice «угрызения совести»? (con el o la) → el remordimiento | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (el remordimiento — угрызения совести…) | — |
+| 13 | I: ввод | Он съел мой йогурт и оставил мне цветок. Это и есть угрызен… → remordimiento | — |
+| 14 | I: ввод | Он сам себя постриг и на середине пожалел. Se cortó el pelo… → se arrepintió | — |
+| 15 | I: ввод | Я спросил, кто разбил вазу, и даже попугай промолчал. Pregu… → guardó silencio | — |
+| 16 | I: ввод | Он сдержал обещание не курить: фильм шёл два часа. ___ la p… → Cumplió | — |
+| 17 | W | новое слово: la desilusión — разочарование | — |
+| 18 | W | новое слово: en su día — в своё время | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (la desilusión — разочарование…) | — |
+| 20 | I~: диктант | на слух «guardar silencio» → guardar silencio | — |
+| 21 | W | новое слово: la eternidad — вечность | — |
+| 22 | W | новое слово: eterno — вечный, бесконечный | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (la eternidad — вечность…) | — |
+| 24 | I: ввод | ___ fue famoso.В своё время он был знаменит. → en su día | — |
+| 25 | I: ввод | ¿Cómo se dice «разочарование»? (con el o la) → la desilusión | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (la desilusión — разочарование…) | — |
+| 27 | I: ввод | Коробка была огромная. Внутри лежал пылесос. Какое разочаро… → desilusión | — |
+| 28 | I: ввод | В своё время он обещал починить дверь. Мы входим через окно… → su día | — |
+| 29 | I: ввод | ¿Cómo se dice «вечность»? (con el o la) → la eternidad | — |
+| 30 | I: ввод | «Пять минут, и выхожу», — сказала она из ванной, и началась… → eternidad | — |
+| 31 | I: ввод | Фильм был бесконечный: на выходе у мальчика уже выросла бор… → eterna | — |
+| 32 | C: выбор | Se comió la tarta de su hermana y no puede mirarla a la car… → Tiene remordimientos. | — |
+| 33 | C: выбор | Esperaba un anillo y era una tostadora. → Es una desilusión. | — |
+| 34 | C: выбор | «¿Quién ha sido?». Todos miran al suelo. → Guardan silencio. | — |
+| 35 | I: ввод | No me arrepiento ___ nada, salvo del bigote. → de | — |
+| 36 | I: ввод | Me lo prometió en mayo y ayer (cumplir) ___ su promesa: no … → cumplió | — |
+| 37 | I: ввод | La reunión se nos hizo (eterno) ___: entramos en verano y s… → eterna | — |
+| 38 | I: ввод | En su ___, esto fue un cine. Hoy venden colchones. → día | — |
+| 39 | I~: диктант | на слух «Se cortó el pelo él mismo y se arrepint…» → se arrepintió | — |
+| 40 | I~: диктант | на слух «En su día prometió arreglar la puerta. …» → su día | — |
+| 41 | B: сборка | Cumplió su promesa. | — |
+| 42 | B: сборка | Esperé una eternidad. | — |
+| 43 | C~: выбор на слух | на слух «Se comió mi yogur y me dejó una flor. E…» → Он съел мой йогурт и оставил мне цветок… | — |
+| 44 | C~: выбор на слух | на слух ««Cinco minutos y salgo», dijo desde el …» → «Пять минут, и выхожу», — сказала она и… | — |
+| 45 | F: мастер фраз | Con la misma camisa. | — |
 
-Сигнатура: `T(text+table+dialogue) C@camisa_89×2 W×2 M W×2 M I M I×4 W×2 M I~ W×2 M I M I×5 C×3 I×4 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@camisa_89×2 W×2 M W×2 M I×2 M I×4 W×2 M I~ W×2 M I×2 M I×5 C×3 I×4 I~×2 B×2 C~×2 F`
 
 ## Урок `cartas/repaso_dos` — «Вспоминаем · приуныть · ослаблять»
 
@@ -462,8 +471,8 @@
 ## Урок `cartas/vocab_otono` — «El columpio»
 
 - **Цель:** рассказать о человеке, которого уже нет, — и улыбнуться.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** recitar, el columpio, espiritual, otoñal, entre risas y lágrimas, ya sabes dónde tienes tu casa, excitante, excitar.
-- **Интерактив:** выбор 9, ввод 14, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
+- **Длина:** 44 шага, около 18 минут. **Новая лексика:** recitar, el columpio, espiritual, otoñal, entre risas y lágrimas, ya sabes dónde tienes tu casa, excitante, excitar.
+- **Интерактив:** выбор 9, ввод 16, сборка 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -477,40 +486,42 @@
 | 8 | W | новое слово: otoñal — осенний | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (espiritual — духовный…) | — |
 | 10 | I~: диктант | на слух «el columpio» → el columpio | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (recitar — читать наизусть, деклами……) | — |
-| 12 | I: ввод | Она прочла таблицу умножения на семь, как любовные стихи. _… → Recitó | — |
-| 13 | I: ввод | Он сел на качели «на секундочку», и собралась очередь из се… → columpio | — |
-| 14 | I: ввод | Он съездил в духовное путешествие и вернулся с тремя лишним… → espiritual | — |
-| 15 | I: ввод | Был осенний вечер: дождь, листья и сеньор, который гнался з… → otoñal | — |
-| 16 | W | новое слово: entre risas y lágrimas — сквозь смех и слёзы | — |
-| 17 | W | новое слово: ya sabes dónde tienes tu casa — мой дом — твой дом | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (entre risas y lágrimas — сквозь смех и слёзы…) | — |
-| 19 | I: ввод | Busca algo más ___.Он ищет чего-то более духовного. → espiritual | — |
-| 20 | W | новое слово: excitante — возбуждающий, будоражащий | — |
-| 21 | W | новое слово: excitar — возбуждать | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (excitante — возбуждающий, будоражащий…) | — |
-| 23 | B: сборка | ya sabes dónde tienes tu casa | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (entre risas y lágrimas — сквозь смех и слёзы…) | — |
-| 25 | I: ввод | Он рассказывал сквозь смех и слёзы: плакал он, а остальные … → lágrimas | — |
-| 26 | I: ввод | «Мой дом — твой дом», — сказал сосед, и теперь я принимаю д… → dónde tienes | — |
-| 27 | I~: диктант | на слух «excitante» → excitante | — |
-| 28 | C: выбор | Antes de dormir, nada de bebidas ___ ni de llamar a tu ex. … → excitantes | — |
-| 29 | C: выбор | «La noticia me ___», dijo el turista. Quería decir «me emoc… → excita | — |
-| 30 | C: выбор | Has visto una película que te ha gustado muchísimo. → ¡Qué emocionante! | — |
-| 31 | C: выбор | Una amiga se va a vivir lejos y le das un abrazo. → Ya sabes dónde tienes tu casa. | — |
-| 32 | C: выбор | Te cuentan una boda llena de desastres y lloran de risa. → Lo cuentan entre risas y lágrimas. | — |
-| 33 | I: ввод | Cuando se enfada, mi tía (recitar) ___ la lista de sus aler… → recita | — |
-| 34 | I: ввод | Me gustan las tardes (otoño) ___: puedes no hacer nada y pa… → otoñales | — |
-| 35 | I: ввод | Se abrazaron entre ___ y lágrimas. → risas | — |
-| 36 | I~: диктант | на слух «Recitó la tabla del siete como si fuera…» → Recitó | — |
-| 37 | I~: диктант | на слух «Era una tarde otoñal: lluvia, hojas y u…» → otoñal | — |
-| 38 | B: сборка | Hay un columpio en el patio. | — |
-| 39 | B: сборка | Hoy hace un día otoñal. | — |
-| 40 | C~: выбор на слух | на слух «Recitó la tabla del siete como si fuera…» → Она прочла таблицу умножения на семь, к… | — |
-| 41 | C~: выбор на слух | на слух ««Ya sabes dónde tienes tu casa», me dij…» → «Мой дом — твой дом», — сказал сосед, и… | — |
-| 42 | F: мастер фраз | Hoy lo usan dos personas. | — |
+| 11 | I: ввод | ¿Cómo se dice «читать наизусть, декламировать»? → recitar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (recitar — читать наизусть, деклами……) | — |
+| 13 | I: ввод | Она прочла таблицу умножения на семь, как любовные стихи. _… → Recitó | — |
+| 14 | I: ввод | Он сел на качели «на секундочку», и собралась очередь из се… → columpio | — |
+| 15 | I: ввод | Он съездил в духовное путешествие и вернулся с тремя лишним… → espiritual | — |
+| 16 | I: ввод | Был осенний вечер: дождь, листья и сеньор, который гнался з… → otoñal | — |
+| 17 | W | новое слово: entre risas y lágrimas — сквозь смех и слёзы | — |
+| 18 | W | новое слово: ya sabes dónde tienes tu casa — мой дом — твой дом | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (entre risas y lágrimas — сквозь смех и слёзы…) | — |
+| 20 | I: ввод | Busca algo más ___.Он ищет чего-то более духовного. → espiritual | — |
+| 21 | W | новое слово: excitante — возбуждающий, будоражащий | — |
+| 22 | W | новое слово: excitar — возбуждать | — |
+| 23 | M: пары | Relaciona de memoria: 3 пар (excitante — возбуждающий, будоражащий…) | — |
+| 24 | B: сборка | ya sabes dónde tienes tu casa | — |
+| 25 | M: пары | Relaciona las parejas: 4 пар (entre risas y lágrimas — сквозь смех и слёзы…) | — |
+| 26 | I: ввод | Он рассказывал сквозь смех и слёзы: плакал он, а остальные … → lágrimas | — |
+| 27 | I: ввод | «Мой дом — твой дом», — сказал сосед, и теперь я принимаю д… → dónde tienes | — |
+| 28 | I~: диктант | на слух «excitante» → excitante | — |
+| 29 | I: ввод | ¿Cómo se dice «возбуждать»? → excitar | — |
+| 30 | C: выбор | Antes de dormir, nada de bebidas ___ ni de llamar a tu ex. … → excitantes | — |
+| 31 | C: выбор | «La noticia me ___», dijo el turista. Quería decir «me emoc… → excita | — |
+| 32 | C: выбор | Has visto una película que te ha gustado muchísimo. → ¡Qué emocionante! | — |
+| 33 | C: выбор | Una amiga se va a vivir lejos y le das un abrazo. → Ya sabes dónde tienes tu casa. | — |
+| 34 | C: выбор | Te cuentan una boda llena de desastres y lloran de risa. → Lo cuentan entre risas y lágrimas. | — |
+| 35 | I: ввод | Cuando se enfada, mi tía (recitar) ___ la lista de sus aler… → recita | — |
+| 36 | I: ввод | Me gustan las tardes (otoño) ___: puedes no hacer nada y pa… → otoñales | — |
+| 37 | I: ввод | Se abrazaron entre ___ y lágrimas. → risas | — |
+| 38 | I~: диктант | на слух «Recitó la tabla del siete como si fuera…» → Recitó | — |
+| 39 | I~: диктант | на слух «Era una tarde otoñal: lluvia, hojas y u…» → otoñal | — |
+| 40 | B: сборка | Hay un columpio en el patio. | — |
+| 41 | B: сборка | Hoy hace un día otoñal. | — |
+| 42 | C~: выбор на слух | на слух «Recitó la tabla del siete como si fuera…» → Она прочла таблицу умножения на семь, к… | — |
+| 43 | C~: выбор на слух | на слух ««Ya sabes dónde tienes tu casa», me dij…» → «Мой дом — твой дом», — сказал сосед, и… | — |
+| 44 | F: мастер фраз | Hoy lo usan dos personas. | — |
 
-Сигнатура: `T(text+table+dialogue) C@columpio_89×2 W×2 M W×2 M I~ M I×4 W×2 M I W×2 M B M I×2 I~ C×5 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@columpio_89×2 W×2 M W×2 M I~ I M I×4 W×2 M I W×2 M B M I×2 I~ I C×5 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `cartas/escucha_dos` — «На слух · Молчание и осень»
 

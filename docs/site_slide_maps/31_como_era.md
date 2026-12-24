@@ -9,8 +9,8 @@
 ## Урок `como_era/mi_barrio` — «¿Cómo era tu barrio?»
 
 - **Цель:** понять на слух, каким был район раньше и каким стал.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** el edificio, moderno/a, la fábrica, ruidoso/a, el tráfico, el árbol.
-- **Интерактив:** выбор 8, ввод 3, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 28 шагов, около 14 минут. **Новая лексика:** el edificio, moderno/a, la fábrica, ruidoso/a, el tráfico, el árbol.
+- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,27 +27,29 @@
 | 11 | W | новое слово: el árbol — дерево | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (ruidoso/a — шумный…) | — |
 | 13 | I: ввод | здание → el edificio | — |
-| 14 | I~: диктант | на слух «el tráfico» → el tráfico | — |
-| 15 | C: выбор | Что было на месте современных зданий? → Una fábrica vieja. | `antes_aqui` |
-| 16 | C: выбор | Кто работал на фабрике? → Su abuelo. | `antes_aqui` |
-| 17 | C: выбор | Каким стал район сейчас? → Más bonito, pero más ruidoso. | `antes_aqui` |
-| 18 | C: выбор | Когда, по мнению Лусии, было лучше? → Antes. | `antes_aqui` |
-| 19 | T: text + examples | Лусия сравнивает: район был спокойнее, чем сейчас; машин было меньше; раньше было лучше. … | — |
-| 20 | S: группы | Как было и как стало: antes / ahora | `antes_aqui` |
-| 21 | M: пары | Соедините пары: 6 пар (el edificio — здание…) | — |
-| 22 | I~: диктант | на слух «Antes el barrio era más tranquilo.» → Antes el barrio era más tranquilo | — |
-| 23 | C: выбор | Скажите, что она была шумнее, чем сейчас. → Era más ruidosa que ahora. | — |
-| 24 | C~: выбор на слух | на слух «Ahora hay más edificios y menos árboles.» → Теперь здесь больше зданий и меньше дер… | — |
-| 25 | B: сборка | Antes había menos tráfico que ahora. | — |
-| 26 | B: сборка | Ahora el barrio es más ruidoso que antes. | — |
+| 14 | I: ввод | фабрика, завод → la fábrica | — |
+| 15 | I~: диктант | на слух «el tráfico» → el tráfico | — |
+| 16 | I: ввод | дерево → el árbol | — |
+| 17 | C: выбор | Что было на месте современных зданий? → Una fábrica vieja. | `antes_aqui` |
+| 18 | C: выбор | Кто работал на фабрике? → Su abuelo. | `antes_aqui` |
+| 19 | C: выбор | Каким стал район сейчас? → Más bonito, pero más ruidoso. | `antes_aqui` |
+| 20 | C: выбор | Когда, по мнению Лусии, было лучше? → Antes. | `antes_aqui` |
+| 21 | T: text + examples | Лусия сравнивает: район был спокойнее, чем сейчас; машин было меньше; раньше было лучше. … | — |
+| 22 | S: группы | Как было и как стало: antes / ahora | `antes_aqui` |
+| 23 | M: пары | Соедините пары: 6 пар (el edificio — здание…) | — |
+| 24 | I~: диктант | на слух «Antes el barrio era más tranquilo.» → Antes el barrio era más tranquilo | — |
+| 25 | C: выбор | Скажите, что она была шумнее, чем сейчас. → Era más ruidosa que ahora. | — |
+| 26 | C~: выбор на слух | на слух «Ahora hay más edificios y menos árboles.» → Теперь здесь больше зданий и меньше дер… | — |
+| 27 | B: сборка | Antes había menos tráfico que ahora. | — |
+| 28 | B: сборка | Ahora el barrio es más ruidoso que antes. | — |
 
-Сигнатура: `T(text+dialogue) C@antes_aqui×2 W×3 M×2 W×3 M I I~ C@antes_aqui×4 T(text+examples) S M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@antes_aqui×2 W×3 M×2 W×3 M I×2 I~ I C@antes_aqui×4 T(text+examples) S M I~ C C~ B×2`
 
 ## Урок `como_era/mas_menos` — «Más grande que, menos caro que»
 
 - **Цель:** сравнить места, вещи и людей.
-- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** lento/a, malo/a, peor, menor.
-- **Интерактив:** выбор 9, ввод 7, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** lento/a, malo/a, peor, menor.
+- **Интерактив:** выбор 9, ввод 8, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -67,19 +69,20 @@
 | 14 | C: выбор | El tren es más ___ que el avión. → lento | — |
 | 15 | T: table + note | Особые формы | — |
 | 16 | I: ввод | Mi inglés es ___ que mi español.Мой английский хуже, чем мо… → peor | — |
-| 17 | C: выбор | Mi hermano tiene veinte años y yo treinta: él es ___ que yo. → menor | — |
-| 18 | C: выбор | Este restaurante es muy bueno: es ___ que el restaurante de… → mejor | — |
-| 19 | C~: выбор на слух | на слух «Mi hermana es menor que yo.» → Моя сестра младше меня. | — |
-| 20 | C: выбор | El café de este bar es muy ___: no me gusta nada. → malo | — |
-| 21 | I: ввод | Мой испанский хуже, чем мой английский. → Mi español es peor que mi inglés | — |
-| 22 | I: ввод | Мой брат старше меня. → Mi hermano es mayor que yo | — |
-| 23 | B: сборка | El autobús es más lento que el metro. | — |
-| 24 | B: сборка | Ana trabaja más que yo. | — |
-| 25 | O: письмо по признакам | Сравните себя с братом, сестрой или другом: кто старше, кто…; образец: Mi hermana es mayor que yo, pero yo soy… | — |
-| 26 | Q: тест | Mi hermano es más alto ___ yo. → que | — |
-| 27 | Q: тест | Mi español no es muy bueno: es ___ que mi inglés. → peor | — |
+| 17 | I: ввод | младше → menor | — |
+| 18 | C: выбор | Mi hermano tiene veinte años y yo treinta: él es ___ que yo. → menor | — |
+| 19 | C: выбор | Este restaurante es muy bueno: es ___ que el restaurante de… → mejor | — |
+| 20 | C~: выбор на слух | на слух «Mi hermana es menor que yo.» → Моя сестра младше меня. | — |
+| 21 | C: выбор | El café de este bar es muy ___: no me gusta nada. → malo | — |
+| 22 | I: ввод | Мой испанский хуже, чем мой английский. → Mi español es peor que mi inglés | — |
+| 23 | I: ввод | Мой брат старше меня. → Mi hermano es mayor que yo | — |
+| 24 | B: сборка | El autobús es más lento que el metro. | — |
+| 25 | B: сборка | Ana trabaja más que yo. | — |
+| 26 | O: письмо по признакам | Сравните себя с братом, сестрой или другом: кто старше, кто…; образец: Mi hermana es mayor que yo, pero yo soy… | — |
+| 27 | Q: тест | Mi hermano es más alto ___ yo. → que | — |
+| 28 | Q: тест | Mi español no es muy bueno: es ___ que mi inglés. → peor | — |
 
-Сигнатура: `T(text+table+note) I×4 W×2 M W×2 M V C×2 T(table+note) I C×2 C~ C I×2 B×2 O Q×2`
+Сигнатура: `T(text+table+note) I×4 W×2 M W×2 M V C×2 T(table+note) I×2 C×2 C~ C I×2 B×2 O Q×2`
 
 ## Урок `como_era/uso_una_vida_vocab_correo_etapas` — «На почте»
 
@@ -103,8 +106,8 @@
 ## Урок `como_era/tan_como` — «Tan grande como, tanto como»
 
 - **Цель:** сказать, что одинаково, а что нет.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** tan, tanto/a, igual, parecido/a.
-- **Интерактив:** выбор 9, ввод 4, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** tan, tanto/a, igual, parecido/a.
+- **Интерактив:** выбор 9, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -116,30 +119,31 @@
 | 6 | W | новое слово: parecido/a — похожий | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (igual — одинаковый…) | — |
 | 8 | C: выбор |  → tanto/a | — |
-| 9 | T: table + note | Одинаково или нет | — |
-| 10 | C: выбор | Mi piso no es ___ grande como tu piso. → tan | — |
-| 11 | C: выбор | En mi pueblo no hay ___ gente como en Madrid. → tanta | — |
-| 12 | I~: диктант | на слух «igual» → igual | — |
-| 13 | C: выбор | Antes no había ___ coches como ahora. → tantos | — |
-| 14 | C: выбор | Ya no trabajo ___ como antes. → tanto | — |
-| 15 | I: ввод | Моя сестра такого же роста, как я. → Mi hermana es tan alta como yo | — |
-| 16 | I: ввод | Мой район не такой шумный, как центр. → Mi barrio no es tan ruidoso como el cen… | — |
-| 17 | I: ввод | У меня нет столько времени, сколько раньше. → No tengo tanto tiempo como antes | — |
-| 18 | C~: выбор на слух | на слух «Mi pueblo no es tan bonito como tu pueb…» → Моя деревня не такая красивая, как твоя. | — |
-| 19 | C: выбор | Что значит «Las dos ciudades son muy parecidas, pero no son… → Эти два города очень похожи, но не один… | — |
-| 20 | B: сборка | Valencia no es tan grande como Madrid. | — |
-| 21 | B: сборка | Ya no leo tanto como antes. | — |
-| 22 | O: письмо по признакам | Сравните ваш город с другим: что там так же, а что не так. …; образец: Mi ciudad no es tan grande como Madrid,… | — |
-| 23 | Q: тест | En verano no hace ___ calor en Bilbao como en Sevilla. → tanto | — |
-| 24 | Q: тест | Mi hermano es ___ alto como mi padre. → tan | — |
+| 9 | I: ввод | так, такой (tan … como — такой же…, как) → tan | — |
+| 10 | T: table + note | Одинаково или нет | — |
+| 11 | C: выбор | Mi piso no es ___ grande como tu piso. → tan | — |
+| 12 | C: выбор | En mi pueblo no hay ___ gente como en Madrid. → tanta | — |
+| 13 | I~: диктант | на слух «igual» → igual | — |
+| 14 | C: выбор | Antes no había ___ coches como ahora. → tantos | — |
+| 15 | C: выбор | Ya no trabajo ___ como antes. → tanto | — |
+| 16 | I: ввод | Моя сестра такого же роста, как я. → Mi hermana es tan alta como yo | — |
+| 17 | I: ввод | Мой район не такой шумный, как центр. → Mi barrio no es tan ruidoso como el cen… | — |
+| 18 | I: ввод | У меня нет столько времени, сколько раньше. → No tengo tanto tiempo como antes | — |
+| 19 | C~: выбор на слух | на слух «Mi pueblo no es tan bonito como tu pueb…» → Моя деревня не такая красивая, как твоя. | — |
+| 20 | C: выбор | Что значит «Las dos ciudades son muy parecidas, pero no son… → Эти два города очень похожи, но не один… | — |
+| 21 | B: сборка | Valencia no es tan grande como Madrid. | — |
+| 22 | B: сборка | Ya no leo tanto como antes. | — |
+| 23 | O: письмо по признакам | Сравните ваш город с другим: что там так же, а что не так. …; образец: Mi ciudad no es tan grande como Madrid,… | — |
+| 24 | Q: тест | En verano no hace ___ calor en Bilbao como en Sevilla. → tanto | — |
+| 25 | Q: тест | Mi hermano es ___ alto como mi padre. → tan | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V T(table+note) C×2 I~ C×2 I×3 C~ C B×2 O Q×2`
+Сигнатура: `T(text) W×2 M W×2 M V I T(table+note) C×2 I~ C×2 I×3 C~ C B×2 O Q×2`
 
 ## Урок `como_era/personas` — «Era alto y llevaba bigote»
 
 - **Цель:** описать, как выглядел и каким был человек раньше.
-- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** la barba, el bigote, calvo/a, rizado/a, liso/a, de joven.
-- **Интерактив:** выбор 10, ввод 5, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 30 шагов, около 15 минут. **Новая лексика:** la barba, el bigote, calvo/a, rizado/a, liso/a, de joven.
+- **Интерактив:** выбор 10, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -153,27 +157,28 @@
 | 8 | W | новое слово: de joven — в молодости | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (rizado/a — кудрявый…) | — |
 | 10 | I~: диктант | на слух «el bigote» → el bigote | — |
-| 11 | I: ввод | ___ mi abuela era muy guapa.В молодости бабушка была очень … → de joven | — |
-| 12 | T: text + dialogue | Ирина показывает Диего старую фотографию. | — |
-| 13 | C: выбор | ¿Cómo era el abuelo de Irina de joven? → Alto y delgado, con bigote. | `foto` |
-| 14 | C: выбор | ¿Cómo es ahora? → Calvo, con barba blanca. | `foto` |
-| 15 | C: выбор | ¿Quién lleva gafas en la foto? → La abuela. | `foto` |
-| 16 | C: выбор | ¿Cómo tenía el pelo la abuela de joven? → Largo y liso. | `foto` |
-| 17 | T: table + note | Как описать человека в прошлом | — |
-| 18 | C: выбор | Mi abuela ___ los ojos verdes. → tenía | — |
-| 19 | C: выбор | De joven mi padre ___ muy delgado. → era | — |
-| 20 | C: выбор | En la foto Ana ___ un vestido rojo. → llevaba | — |
-| 21 | C~: выбор на слух | на слух «De joven mi padre tenía el pelo largo y…» → В молодости у папы были длинные волосы … | — |
-| 22 | I: ввод | Мой дедушка был высоким и худым. → Mi abuelo era alto y delgado | — |
-| 23 | I: ввод | У неё были кудрявые волосы. → Ella tenía el pelo rizado | — |
-| 24 | I: ввод | В молодости бабушка носила очки. → De joven mi abuela llevaba gafas | — |
-| 25 | B: сборка | Mi abuelo era alto y llevaba bigote. | — |
-| 26 | B: сборка | De joven tenía el pelo negro y rizado. | — |
-| 27 | O: письмо по признакам | Опишите человека из вашего детства — учителя, соседа, бабуш…; образец: Mi profesora de inglés era joven y muy … | — |
-| 28 | Q: тест | De joven mi tío ___ el pelo muy largo. → tenía | — |
-| 29 | Q: тест | Что значит «Ahora está calvo»? → Теперь он лысый. | — |
+| 11 | I: ввод | борода → la barba | — |
+| 12 | I: ввод | ___ mi abuela era muy guapa.В молодости бабушка была очень … → de joven | — |
+| 13 | T: text + dialogue | Ирина показывает Диего старую фотографию. | — |
+| 14 | C: выбор | ¿Cómo era el abuelo de Irina de joven? → Alto y delgado, con bigote. | `foto` |
+| 15 | C: выбор | ¿Cómo es ahora? → Calvo, con barba blanca. | `foto` |
+| 16 | C: выбор | ¿Quién lleva gafas en la foto? → La abuela. | `foto` |
+| 17 | C: выбор | ¿Cómo tenía el pelo la abuela de joven? → Largo y liso. | `foto` |
+| 18 | T: table + note | Как описать человека в прошлом | — |
+| 19 | C: выбор | Mi abuela ___ los ojos verdes. → tenía | — |
+| 20 | C: выбор | De joven mi padre ___ muy delgado. → era | — |
+| 21 | C: выбор | En la foto Ana ___ un vestido rojo. → llevaba | — |
+| 22 | C~: выбор на слух | на слух «De joven mi padre tenía el pelo largo y…» → В молодости у папы были длинные волосы … | — |
+| 23 | I: ввод | Мой дедушка был высоким и худым. → Mi abuelo era alto y delgado | — |
+| 24 | I: ввод | У неё были кудрявые волосы. → Ella tenía el pelo rizado | — |
+| 25 | I: ввод | В молодости бабушка носила очки. → De joven mi abuela llevaba gafas | — |
+| 26 | B: сборка | Mi abuelo era alto y llevaba bigote. | — |
+| 27 | B: сборка | De joven tenía el pelo negro y rizado. | — |
+| 28 | O: письмо по признакам | Опишите человека из вашего детства — учителя, соседа, бабуш…; образец: Mi profesora de inglés era joven y muy … | — |
+| 29 | Q: тест | De joven mi tío ___ el pelo muy largo. → tenía | — |
+| 30 | Q: тест | Что значит «Ahora está calvo»? → Теперь он лысый. | — |
 
-Сигнатура: `W×3 M×2 W×3 M I~ I T(text+dialogue) C@foto×4 T(table+note) C×3 C~ I×3 B×2 O Q×2`
+Сигнатура: `W×3 M×2 W×3 M I~ I×2 T(text+dialogue) C@foto×4 T(table+note) C×3 C~ I×3 B×2 O Q×2`
 
 ## Урок `como_era/repaso_mercado_2` — «Вспоминаем · положите мне… · пачка»
 
@@ -213,8 +218,8 @@
 ## Урок `como_era/tecnologia` — «Los móviles de antes»
 
 - **Цель:** сравнить вещи раньше и сейчас.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** pesado/a, ligero/a, la pantalla, la cámara, la batería, durar.
-- **Интерактив:** выбор 9, ввод 3, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** pesado/a, ligero/a, la pantalla, la cámara, la batería, durar.
+- **Интерактив:** выбор 9, ввод 5, сборка 1, пары 3, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -228,23 +233,25 @@
 | 8 | W | новое слово: durar — длиться, держаться | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (la cámara — камера, фотоаппарат…) | — |
 | 10 | C: выбор |  → ligero/a | — |
-| 11 | I: ввод | длиться, держаться → durar | — |
-| 12 | T: text + dialogue | Пабло нашёл в шкафу свой первый мобильный и показывает его Тому. | — |
-| 13 | C: выбор | ¿De qué año es el primer móvil de Pablo? → De 2003. | `movil` |
-| 14 | C: выбор | ¿Cómo era el móvil? → Pequeño y pesado. | `movil` |
-| 15 | C: выбор | ¿Tenía cámara? → No, no tenía. | `movil` |
-| 16 | C: выбор | ¿Qué hacía Pablo con el móvil? → Llamaba y escribía mensajes. | `movil` |
-| 17 | C: выбор | ¿Qué era mejor en los móviles de antes? → La batería. | `movil` |
-| 18 | T: note | Чтобы не повторять слово, говорят los de ahora — «нынешние», los de antes — «прежние»: Lo… | — |
-| 19 | C: выбор | Los móviles de antes eran más ___ que los de ahora. → pesados | `movil` |
-| 20 | C: выбор | Las pantallas de ahora son más grandes que ___ de antes. → las | `movil` |
-| 21 | I: ввод | Нынешние мобильные легче, чем прежние. → Los móviles de ahora son más ligeros qu… | — |
-| 22 | I: ввод | Фильм длится два часа. → La película dura dos horas | — |
-| 23 | C~: выбор на слух | на слух «Mi primer ordenador era más lento, pero…» → Мой первый компьютер был медленнее, но … | — |
-| 24 | B: сборка | La pantalla era más pequeña que la de ahora. | — |
-| 25 | O: письмо по признакам | Вспомните ваш первый телефон, компьютер или телевизор: каки…; образец: Mi primer móvil era pequeño y no tenía … | — |
+| 11 | I: ввод | экран → la pantalla | — |
+| 12 | I: ввод | длиться, держаться → durar | — |
+| 13 | I: ввод | камера, фотоаппарат → la cámara | — |
+| 14 | T: text + dialogue | Пабло нашёл в шкафу свой первый мобильный и показывает его Тому. | — |
+| 15 | C: выбор | ¿De qué año es el primer móvil de Pablo? → De 2003. | `movil` |
+| 16 | C: выбор | ¿Cómo era el móvil? → Pequeño y pesado. | `movil` |
+| 17 | C: выбор | ¿Tenía cámara? → No, no tenía. | `movil` |
+| 18 | C: выбор | ¿Qué hacía Pablo con el móvil? → Llamaba y escribía mensajes. | `movil` |
+| 19 | C: выбор | ¿Qué era mejor en los móviles de antes? → La batería. | `movil` |
+| 20 | T: note | Чтобы не повторять слово, говорят los de ahora — «нынешние», los de antes — «прежние»: Lo… | — |
+| 21 | C: выбор | Los móviles de antes eran más ___ que los de ahora. → pesados | `movil` |
+| 22 | C: выбор | Las pantallas de ahora son más grandes que ___ de antes. → las | `movil` |
+| 23 | I: ввод | Нынешние мобильные легче, чем прежние. → Los móviles de ahora son más ligeros qu… | — |
+| 24 | I: ввод | Фильм длится два часа. → La película dura dos horas | — |
+| 25 | C~: выбор на слух | на слух «Mi primer ordenador era más lento, pero…» → Мой первый компьютер был медленнее, но … | — |
+| 26 | B: сборка | La pantalla era más pequeña que la de ahora. | — |
+| 27 | O: письмо по признакам | Вспомните ваш первый телефон, компьютер или телевизор: каки…; образец: Mi primer móvil era pequeño y no tenía … | — |
 
-Сигнатура: `W×3 M×2 W×3 M V I T(text+dialogue) C@movil×5 T(note) C@movil×2 I×2 C~ B O`
+Сигнатура: `W×3 M×2 W×3 M V I×3 T(text+dialogue) C@movil×5 T(note) C@movil×2 I×2 C~ B O`
 
 ## Урок `como_era/uso_de_viaje_vocab_mundo_a2` — «В походе»
 
@@ -284,8 +291,8 @@
 ## Урок `como_era/lectura` — «Mi ciudad, antes y ahora»
 
 - **Цель:** понять рассказ о том, как изменился город, и ответить автору.
-- **Длина:** 20 шагов, около 11 минут. **Новая лексика:** enorme, el rascacielos, el centro comercial, la contaminación, el aire.
-- **Интерактив:** выбор 5, ввод 4, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 22 шага, около 13 минут. **Новая лексика:** enorme, el rascacielos, el centro comercial, la contaminación, el aire.
+- **Интерактив:** выбор 5, ввод 6, пары 3, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -297,31 +304,33 @@
 | 6 | W | новое слово: el aire — воздух | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la contaminación — загрязнение…) | — |
 | 8 | I~: диктант | на слух «el rascacielos» → el rascacielos | — |
-| 9 | M: пары | Соедините пары: 5 пар (enorme — огромный…) | — |
-| 10 | I: ввод | ___ no está tan limpio como antes.Воздух не такой чистый, к… → el aire | — |
-| 11 | T: text + reading | Повар Ли пишет в блоге о городе, где вырос. | — |
-| 12 | C: выбор | ¿Cómo iba la gente antes? → Casi todos en bici. | `ciudad` |
-| 13 | C: выбор | ¿Dónde estaba antes el restaurante de sus padres? → En el mercado de su calle. | `ciudad` |
-| 14 | C: выбор | ¿Cómo es la vida ahora? → Más cómoda, pero más cara. | `ciudad` |
-| 15 | C: выбор | Para Li, ¿su ciudad ahora es mejor o peor? → No lo sabe: es diferente. | `ciudad` |
-| 16 | S: группы | Antes или ahora?: antes / ahora | `ciudad` |
-| 17 | I: ввод | ¿Cómo está el aire ahora? → No está tan limpio como antes | `ciudad` |
-| 18 | I: ввод | Как в тексте сказано «гораздо меньше и спокойнее, чем сейча… → mucho más pequeña y tranquila que ahora | `ciudad` |
-| 19 | C~: выбор на слух | на слух «En el centro hay mucho tráfico y mucha …» → В центре много машин и сильно загрязнён… | — |
-| 20 | O: письмо по признакам | Напишите Ли комментарий: где вам нравится жить больше — в б…; образец: Hola, Li: a mí me gustan más las ciudad… | — |
+| 9 | I: ввод | торговый центр → el centro comercial | — |
+| 10 | M: пары | Соедините пары: 5 пар (enorme — огромный…) | — |
+| 11 | I: ввод | ___ no está tan limpio como antes.Воздух не такой чистый, к… → el aire | — |
+| 12 | I: ввод | загрязнение → la contaminación | — |
+| 13 | T: text + reading | Повар Ли пишет в блоге о городе, где вырос. | — |
+| 14 | C: выбор | ¿Cómo iba la gente antes? → Casi todos en bici. | `ciudad` |
+| 15 | C: выбор | ¿Dónde estaba antes el restaurante de sus padres? → En el mercado de su calle. | `ciudad` |
+| 16 | C: выбор | ¿Cómo es la vida ahora? → Más cómoda, pero más cara. | `ciudad` |
+| 17 | C: выбор | Para Li, ¿su ciudad ahora es mejor o peor? → No lo sabe: es diferente. | `ciudad` |
+| 18 | S: группы | Antes или ahora?: antes / ahora | `ciudad` |
+| 19 | I: ввод | ¿Cómo está el aire ahora? → No está tan limpio como antes | `ciudad` |
+| 20 | I: ввод | Как в тексте сказано «гораздо меньше и спокойнее, чем сейча… → mucho más pequeña y tranquila que ahora | `ciudad` |
+| 21 | C~: выбор на слух | на слух «En el centro hay mucho tráfico y mucha …» → В центре много машин и сильно загрязнён… | — |
+| 22 | O: письмо по признакам | Напишите Ли комментарий: где вам нравится жить больше — в б…; образец: Hola, Li: a mí me gustan más las ciudad… | — |
 
-Сигнатура: `W×3 M W×2 M I~ M I T(text+reading) C@ciudad×4 S I@ciudad×2 C~ O`
+Сигнатура: `W×3 M W×2 M I~ I M I×2 T(text+reading) C@ciudad×4 S I@ciudad×2 C~ O`
 
 ## Урок `como_era/mision` — «Мой город раньше и теперь»
 
 - **Цель:** рассказать, как изменился ваш город, и сравнить его с другим.
-- **Длина:** 14 шагов, около 12 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 1, сборка 1, письмо 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 14 шагов, около 13 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 4, ввод 3, письмо 4; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | En mi barrio había un parque muy grande. | — |
-| 2 | C: выбор | De niño no hacía deporte; ahora ___ al gimnasio tres veces … → voy | — |
+| 1 | I: ввод | Я был очень застенчивым ребёнком. (говорит мужчина) → Era un niño muy tímido | — |
+| 2 | I: ввод | Я больше не курю. → Ya no fumo | — |
 | 3 | T: dialogue | Сообщение от Диего | — |
 | 4 | C: выбор | ¿Dónde está Diego? → En casa de sus padres, en México. | `audio_diego` |
 | 5 | C: выбор | ¿Qué había antes en su pueblo? → Solo una calle y una tienda. | `audio_diego` |
@@ -376,8 +385,8 @@
 ## Урок `como_era/vocab_materiales` — «Материалы и описание вещей»
 
 - **Цель:** выучить 8 слов про материалы (дерево, стекло, металл, золото, серебро, кожа) и жильё.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la madera, el cristal, el metal, el oro, la plata, la piel, el chalé, la descripción.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** la madera, el cristal, el metal, el oro, la plata, la piel, el chalé, la descripción.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -389,25 +398,27 @@
 | 6 | W | новое слово: el oro — золото | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el metal — металл…) | — |
 | 8 | I: ввод | древесина, дерево → la madera | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la madera — древесина, дерево…) | — |
-| 10 | W | новое слово: la plata — серебро | — |
-| 11 | W | новое слово: la piel — кожа | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la plata — серебро…) | — |
-| 13 | I: ввод | золото → el oro | — |
-| 14 | W | новое слово: el chalé — коттедж (то же, что el chalet) | — |
-| 15 | W | новое слово: la descripción — описание | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el chalé — коттедж (то же, что el c……) | — |
-| 17 | I~: диктант | на слух «la plata» → la plata | — |
-| 18 | M: пары | Соедините пары: 6 пар (la madera — древесина, дерево…) | — |
-| 19 | C~: выбор на слух | на слух «Antes vivíamos en un chalé de madera ce…» → Раньше мы жили в деревянном коттедже ря… | — |
-| 20 | C~: выбор на слух | на слух «La descripción de tu barrio es muy buen…» → Описание твоего района очень хорошее. | — |
-| 21 | I: ввод | описание → la descripción | — |
-| 22 | C: выбор | Estos zapatos son ___: son muy cómodos. → de piel | — |
-| 23 | I: ввод | коттедж, загородный дом → el chalé | — |
-| 24 | I: ввод | описание → la descripción | — |
-| 25 | I: ввод | кожаный (из кожи) → de piel | — |
+| 9 | I: ввод | стекло → el cristal | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la madera — древесина, дерево…) | — |
+| 11 | W | новое слово: la plata — серебро | — |
+| 12 | W | новое слово: la piel — кожа | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la plata — серебро…) | — |
+| 14 | I: ввод | золото → el oro | — |
+| 15 | I: ввод | металл → el metal | — |
+| 16 | W | новое слово: el chalé — коттедж (то же, что el chalet) | — |
+| 17 | W | новое слово: la descripción — описание | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el chalé — коттедж (то же, что el c……) | — |
+| 19 | I~: диктант | на слух «la plata» → la plata | — |
+| 20 | M: пары | Соедините пары: 6 пар (la madera — древесина, дерево…) | — |
+| 21 | C~: выбор на слух | на слух «Antes vivíamos en un chalé de madera ce…» → Раньше мы жили в деревянном коттедже ря… | — |
+| 22 | C~: выбор на слух | на слух «La descripción de tu barrio es muy buen…» → Описание твоего района очень хорошее. | — |
+| 23 | I: ввод | описание → la descripción | — |
+| 24 | C: выбор | Estos zapatos son ___: son muy cómodos. → de piel | — |
+| 25 | I: ввод | коттедж, загородный дом → el chalé | — |
+| 26 | I: ввод | описание → la descripción | — |
+| 27 | I: ввод | кожаный (из кожи) → de piel | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ M C~×2 I C I×3`
 
 ## Урок `como_era/escucha_vocab_materiales` — «На слух · Выбираем подарок»
 
@@ -468,8 +479,8 @@
 ## Урок `como_era/vocab_formas_colores` — «Формы, размеры и оттенки»
 
 - **Цель:** выучить 8 прилагательных и слов для точного описания формы, размера и цвета.
-- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** redondo/a, cuadrado/a, el círculo, mediano/a, grueso/a, fino/a, morado/a, oscuro/a.
-- **Интерактив:** выбор 11, ввод 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+- **Длина:** 30 шагов, около 12 минут. **Новая лексика:** redondo/a, cuadrado/a, el círculo, mediano/a, grueso/a, fino/a, morado/a, oscuro/a.
+- **Интерактив:** выбор 11, ввод 4, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -486,30 +497,31 @@
 | 11 | W | новое слово: fino/a — тонкий, изящный | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (grueso/a — толстый, плотный…) | — |
 | 13 | C: выбор |  → mediano/a | — |
-| 14 | W | новое слово: morado/a — фиолетовый | — |
-| 15 | W | новое слово: oscuro/a — тёмный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (morado/a — фиолетовый…) | — |
-| 17 | C: выбор |  → grueso/a | — |
-| 18 | M: пары | Соедините пары: 6 пар (redondo/a — круглый…) | — |
-| 19 | C~: выбор на слух | на слух «Llevaba una falda morada y una chaqueta…» → На ней была фиолетовая юбка и тёмная ку… | — |
-| 20 | C~: выбор на слух | на слух «Mi casa nueva es menos oscura que la vi…» → Мой новый дом менее тёмный, чем старый. | — |
-| 21 | C: выбор |  → oscuro/a | — |
-| 22 | C: выбор | Este libro tiene muchas páginas, es muy ___. → grueso | — |
-| 23 | I: ввод | фиолетовый (м. р.) → morado | — |
-| 24 | I: ввод | тёмный (м. р.) → oscuro | — |
-| 25 | I: ввод | круглый стол → una mesa redonda | — |
-| 26 | C~: выбор на слух | на слух «fino, fina» → fino/a | — |
-| 27 | C~: выбор на слух | на слух «cuadrado, cuadrada» → cuadrado/a | — |
-| 28 | C~: выбор на слух | на слух «mediano, mediana» → средний | — |
-| 29 | C~: выбор на слух | на слух «redondo, redonda» → круглый | — |
+| 14 | I: ввод | круг → el círculo | — |
+| 15 | W | новое слово: morado/a — фиолетовый | — |
+| 16 | W | новое слово: oscuro/a — тёмный | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (morado/a — фиолетовый…) | — |
+| 18 | C: выбор |  → grueso/a | — |
+| 19 | M: пары | Соедините пары: 6 пар (redondo/a — круглый…) | — |
+| 20 | C~: выбор на слух | на слух «Llevaba una falda morada y una chaqueta…» → На ней была фиолетовая юбка и тёмная ку… | — |
+| 21 | C~: выбор на слух | на слух «Mi casa nueva es menos oscura que la vi…» → Мой новый дом менее тёмный, чем старый. | — |
+| 22 | C: выбор |  → oscuro/a | — |
+| 23 | C: выбор | Este libro tiene muchas páginas, es muy ___. → grueso | — |
+| 24 | I: ввод | фиолетовый (м. р.) → morado | — |
+| 25 | I: ввод | тёмный (м. р.) → oscuro | — |
+| 26 | I: ввод | круглый стол → una mesa redonda | — |
+| 27 | C~: выбор на слух | на слух «redondo, redonda» → круглый | — |
+| 28 | C~: выбор на слух | на слух «fino, fina» → fino/a | — |
+| 29 | C~: выбор на слух | на слух «cuadrado, cuadrada» → cuadrado/a | — |
+| 30 | C~: выбор на слух | на слух «mediano, mediana» → средний | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M V W×2 M V M C~×2 V C I×3 V~×4`
+Сигнатура: `T(text) W×2 M W×2 M V M W×2 M V I W×2 M V M C~×2 V C I×3 V~×4`
 
 ## Урок `como_era/vocab_texturas_cualidades` — «Фактуры, тишина и отличия»
 
 - **Цель:** выучить 8 прилагательных для сравнения мест, вещей и ощущений.
-- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** suave, seco/a, silencioso/a, quieto/a, incómodo/a, distinto/a, justo/a, peligroso/a.
-- **Интерактив:** выбор 11, ввод 3, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
+- **Длина:** 30 шагов, около 12 минут. **Новая лексика:** suave, seco/a, silencioso/a, quieto/a, incómodo/a, distinto/a, justo/a, peligroso/a.
+- **Интерактив:** выбор 11, ввод 4, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -521,29 +533,30 @@
 | 6 | W | новое слово: quieto/a — спокойный, неподвижный | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (silencioso/a — тихий, бесшумный…) | — |
 | 8 | C: выбор |  → seco/a | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (suave — мягкий, нежный…) | — |
-| 10 | W | новое слово: incómodo/a — неудобный | — |
-| 11 | W | новое слово: distinto/a — другой, отличный | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (incómodo/a — неудобный…) | — |
-| 13 | C: выбор |  → silencioso/a | — |
-| 14 | W | новое слово: justo/a — точный, впритык | — |
-| 15 | W | новое слово: peligroso/a — опасный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (justo/a — точный, впритык…) | — |
-| 17 | C: выбор |  → distinto/a | — |
-| 18 | M: пары | Соедините пары: 6 пар (suave — мягкий, нежный…) | — |
-| 19 | C~: выбор на слух | на слух «Antes esa calle era más peligrosa por l…» → Раньше та улица была опаснее по ночам. | — |
-| 20 | C~: выбор на слух | на слух «Los zapatos me quedan justos, necesito …» → Ботинки мне впритык, нужен на размер бо… | — |
-| 21 | C: выбор |  → justo/a | — |
-| 22 | C: выбор | Este sofá viejo es mucho más ___ que el nuevo. → incómodo | — |
-| 23 | I: ввод | опасный (м. р.) → peligroso | — |
-| 24 | I: ввод | впритык, точный (м. р.) → justo | — |
-| 25 | I: ввод | тихая улица → una calle silenciosa | — |
-| 26 | C~: выбор на слух | на слух «distinto, distinta» → distinto/a | — |
-| 27 | C~: выбор на слух | на слух «silencioso, silenciosa» → silencioso/a | — |
-| 28 | C~: выбор на слух | на слух «quieto, quieta» → спокойный, неподвижный | — |
+| 9 | I: ввод | мягкий, нежный → suave | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (suave — мягкий, нежный…) | — |
+| 11 | W | новое слово: incómodo/a — неудобный | — |
+| 12 | W | новое слово: distinto/a — другой, отличный | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (incómodo/a — неудобный…) | — |
+| 14 | C: выбор |  → silencioso/a | — |
+| 15 | W | новое слово: justo/a — точный, впритык | — |
+| 16 | W | новое слово: peligroso/a — опасный | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (justo/a — точный, впритык…) | — |
+| 18 | C: выбор |  → distinto/a | — |
+| 19 | M: пары | Соедините пары: 6 пар (suave — мягкий, нежный…) | — |
+| 20 | C~: выбор на слух | на слух «Antes esa calle era más peligrosa por l…» → Раньше та улица была опаснее по ночам. | — |
+| 21 | C~: выбор на слух | на слух «Los zapatos me quedan justos, necesito …» → Ботинки мне впритык, нужен на размер бо… | — |
+| 22 | C: выбор |  → justo/a | — |
+| 23 | C: выбор | Este sofá viejo es mucho más ___ que el nuevo. → incómodo | — |
+| 24 | I: ввод | опасный (м. р.) → peligroso | — |
+| 25 | I: ввод | впритык, точный (м. р.) → justo | — |
+| 26 | I: ввод | тихая улица → una calle silenciosa | — |
+| 27 | C~: выбор на слух | на слух «distinto, distinta» → distinto/a | — |
+| 28 | C~: выбор на слух | на слух «silencioso, silenciosa» → silencioso/a | — |
 | 29 | C~: выбор на слух | на слух «seco, seca» → сухой | — |
+| 30 | C~: выбор на слух | на слух «quieto, quieta» → спокойный, неподвижный | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M V W×2 M V M C~×2 V C I×3 V~×4`
+Сигнатура: `T(text) W×2 M W×2 M V I M W×2 M V W×2 M V M C~×2 V C I×3 V~×4`
 
 ## Урок `como_era/escucha_vocab_formas_colores` — «На слух · Описываем находку»
 

@@ -9,8 +9,8 @@
 ## Урок `quedamos/llamada` — «¿Te apetece venir?»
 
 - **Цель:** понять на слух приглашение, отказ и договорённость.
-- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** apetecer, es que…, ¡qué pena!, ¿por qué no…?, de acuerdo, la llamada.
-- **Интерактив:** выбор 10, ввод 2, сборка 2, пары 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** apetecer, es que…, ¡qué pena!, ¿por qué no…?, de acuerdo, la llamada.
+- **Интерактив:** выбор 10, ввод 4, сборка 2, пары 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,27 +27,29 @@
 | 11 | W | новое слово: la llamada — звонок (по телефону) | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (¿por qué no…? — почему бы не…?, может…?…) | — |
 | 13 | C: выбор |  → es que… | — |
-| 14 | I: ввод | Gracias por ___.Спасибо за звонок. → la llamada | — |
-| 15 | C: выбор | ¿Quién hace la llamada? → Lucía. | `cine` |
-| 16 | C: выбор | Почему Том не может пойти? → Porque mañana tiene un examen important… | `cine` |
-| 17 | C: выбор | Что Лусия предлагает на субботу? → Ir a la exposición de Picasso. | `cine` |
-| 18 | C: выбор | Где и когда они встретятся? → A las once, en la puerta del museo. | `cine` |
-| 19 | T: text | Лусия предлагает: ¿Te apetece venir?, ¿Por qué no vamos…? Том отказывается и объясняет пр… | — |
-| 20 | S: группы | Предложить, отказаться, согла…: предложить / отказаться / согласиться | `cine` |
-| 21 | I~: диктант | на слух «¿Te apetece venir al cine esta noche?» → ¿Te apetece venir al cine esta noche? | — |
-| 22 | C: выбор | Скажите, что вам жаль. → ¡Qué pena! | — |
-| 23 | C: выбор | Откажитесь и объясните: у вас много работы. → Lo siento, es que tengo mucho trabajo. | — |
-| 24 | C~: выбор на слух | на слух «Me apetece mucho, pero no puedo.» → Очень хочется, но не могу. | — |
-| 25 | B: сборка | ¿Por qué no vamos a la exposición? | — |
-| 26 | B: сборка | No puedo: es que mañana tengo un examen. | — |
+| 14 | I: ввод | хотеться (как gustar: me apetece) → apetecer | — |
+| 15 | I: ввод | Gracias por ___.Спасибо за звонок. → la llamada | — |
+| 16 | I: ввод | как жаль! → ¡qué pena! | — |
+| 17 | C: выбор | ¿Quién hace la llamada? → Lucía. | `cine` |
+| 18 | C: выбор | Почему Том не может пойти? → Porque mañana tiene un examen important… | `cine` |
+| 19 | C: выбор | Что Лусия предлагает на субботу? → Ir a la exposición de Picasso. | `cine` |
+| 20 | C: выбор | Где и когда они встретятся? → A las once, en la puerta del museo. | `cine` |
+| 21 | T: text | Лусия предлагает: ¿Te apetece venir?, ¿Por qué no vamos…? Том отказывается и объясняет пр… | — |
+| 22 | S: группы | Предложить, отказаться, согла…: предложить / отказаться / согласиться | `cine` |
+| 23 | I~: диктант | на слух «¿Te apetece venir al cine esta noche?» → ¿Te apetece venir al cine esta noche? | — |
+| 24 | C: выбор | Скажите, что вам жаль. → ¡Qué pena! | — |
+| 25 | C: выбор | Откажитесь и объясните: у вас много работы. → Lo siento, es que tengo mucho trabajo. | — |
+| 26 | C~: выбор на слух | на слух «Me apetece mucho, pero no puedo.» → Очень хочется, но не могу. | — |
+| 27 | B: сборка | ¿Por qué no vamos a la exposición? | — |
+| 28 | B: сборка | No puedo: es que mañana tengo un examen. | — |
 
-Сигнатура: `T(text+dialogue) C@cine×2 W×3 M×2 W×3 M V I C@cine×4 T(text) S I~ C×2 C~ B×2`
+Сигнатура: `T(text+dialogue) C@cine×2 W×3 M×2 W×3 M V I×3 C@cine×4 T(text) S I~ C×2 C~ B×2`
 
 ## Урок `quedamos/proponer` — «¿Qué tal si…? ¿Por qué no…?»
 
 - **Цель:** предложить план разными способами и ответить «да», «может быть» или «нет».
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** ¿qué tal si…?, a lo mejor, depende.
-- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** ¿qué tal si…?, a lo mejor, depende.
+- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -60,20 +62,21 @@
 | 7 | C: выбор | Как спросить друга, хочет ли он пойти в кино? → ¿Te apetece ir al cine? | — |
 | 8 | C: выбор | ¿Por qué no ___ a la playa mañana? → vamos | — |
 | 9 | I: ввод | смотря как; это зависит → depende | — |
-| 10 | C: выбор | ¿Qué tal si ___ en casa esta noche? → cenamos | — |
-| 11 | T: table | Как ответить | — |
-| 12 | S: группы | Да, может быть или нет?: да / может быть / нет | — |
-| 13 | I: ввод | Предложите другу пойти в кино — с ¿Te apetece…? → ¿Te apetece ir al cine? | — |
-| 14 | I: ввод | Предложите пойти на пляж — с ¿Por qué no…? → ¿Por qué no vamos a la playa? | — |
-| 15 | I: ввод | Предложите поужинать дома — с ¿Qué tal si…? → ¿Qué tal si cenamos en casa? | — |
-| 16 | I: ввод | Откажитесь и объясните с es que…: у вас завтра экзамен. → Lo siento, no puedo, es que mañana teng… | — |
-| 17 | C~: выбор на слух | на слух «A lo mejor voy, pero depende del trabaj…» → Может, приду, но это зависит от работы. | — |
-| 18 | B: сборка | ¿Qué tal si vamos a la playa el domingo? | — |
-| 19 | O: письмо по признакам | Напишите другу сообщение: предложите план на субботу — что …; образец: ¡Hola, Ana! ¿Te apetece ir a la playa e… | — |
-| 20 | Q: тест | — ¿Vienes a la fiesta? — ___: si termino temprano el trabaj… → Depende | — |
-| 21 | Q: тест | ¿___ si cenamos juntos el viernes? → Qué tal | — |
+| 10 | I: ввод | может быть → a lo mejor | — |
+| 11 | C: выбор | ¿Qué tal si ___ en casa esta noche? → cenamos | — |
+| 12 | T: table | Как ответить | — |
+| 13 | S: группы | Да, может быть или нет?: да / может быть / нет | — |
+| 14 | I: ввод | Предложите другу пойти в кино — с ¿Te apetece…? → ¿Te apetece ir al cine? | — |
+| 15 | I: ввод | Предложите пойти на пляж — с ¿Por qué no…? → ¿Por qué no vamos a la playa? | — |
+| 16 | I: ввод | Предложите поужинать дома — с ¿Qué tal si…? → ¿Qué tal si cenamos en casa? | — |
+| 17 | I: ввод | Откажитесь и объясните с es que…: у вас завтра экзамен. → Lo siento, no puedo, es que mañana teng… | — |
+| 18 | C~: выбор на слух | на слух «A lo mejor voy, pero depende del trabaj…» → Может, приду, но это зависит от работы. | — |
+| 19 | B: сборка | ¿Qué tal si vamos a la playa el domingo? | — |
+| 20 | O: письмо по признакам | Напишите другу сообщение: предложите план на субботу — что …; образец: ¡Hola, Ana! ¿Te apetece ir a la playa e… | — |
+| 21 | Q: тест | — ¿Vienes a la fiesta? — ___: si termino temprano el trabaj… → Depende | — |
+| 22 | Q: тест | ¿___ si cenamos juntos el viernes? → Qué tal | — |
 
-Сигнатура: `T(text) W×3 M T(table+note) C×2 I C T(table) S I×4 C~ B O Q×2`
+Сигнатура: `T(text) W×3 M T(table+note) C×2 I×2 C T(table) S I×4 C~ B O Q×2`
 
 ## Урок `quedamos/uso_de_viaje_drill_viaje` — «Советы путешественнику»
 
@@ -97,8 +100,8 @@
 ## Урок `quedamos/quedar` — «¿Dónde y a qué hora quedamos?»
 
 - **Цель:** договориться о времени и месте встречи и перенести встречу.
-- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** ¿te viene bien…?, nos vemos, la cita, puntual, cancelar, quedar con.
-- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 29 шагов, около 14 минут. **Новая лексика:** ¿te viene bien…?, nos vemos, la cita, puntual, cancelar, quedar con.
+- **Интерактив:** выбор 7, ввод 8, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -112,25 +115,27 @@
 | 8 | W | новое слово: quedar con — договориться встретиться (с кем-то) | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (puntual — пунктуальный…) | — |
 | 10 | I~: диктант | на слух «nos vemos» → nos vemos | — |
-| 11 | T: table | Quedar: когда, где и с кем | — |
-| 12 | C: выбор | ¿Quedamos ___ las siete? → a | — |
-| 13 | C: выбор | Quedamos ___ la puerta del cine. → en | — |
-| 14 | I: ввод | договориться встретиться (с кем-то) → quedar con | — |
-| 15 | C: выбор | Hoy he quedado ___ mis compañeros de trabajo. → con | — |
-| 16 | T: note | ¿Te viene bien…? — «тебе удобно…?». Venir здесь работает как gustar: ¿Te viene bien el lu… | — |
-| 17 | C: выбор | Скажите, что вам удобнее во вторник. → No, me viene mejor el martes. | — |
-| 18 | C~: выбор на слух | на слух «He quedado con Pablo a las siete en la …» → Я договорился встретиться с Пабло в сем… | — |
-| 19 | I: ввод | Встречаемся в восемь на площади? → ¿Quedamos a las ocho en la plaza? | — |
-| 20 | I: ввод | Я хочу встретиться с Аной в субботу. → Quiero quedar con Ana el sábado | — |
-| 21 | I: ввод | Тебе удобно в субботу? → ¿Te viene bien el sábado? | — |
-| 22 | I: ввод | Мне нужно отменить встречу. → Tengo que cancelar la cita | — |
-| 23 | B: сборка | Hoy he quedado con mis amigos en el centro. | — |
-| 24 | B: сборка | Lo siento, llego tarde. ¡Nos vemos en diez minutos! | — |
-| 25 | O: письмо по признакам | Вы договорились встретиться с подругой в пятницу, но не мож…; образец: ¡Hola, Marta! Lo siento, el viernes no … | — |
-| 26 | Q: тест | Mañana tengo una ___ con el médico a las diez. → cita | — |
-| 27 | Q: тест | Pablo siempre llega a la hora: es muy ___. → puntual | — |
+| 11 | I: ввод | встреча (по договорённости); приём (у врача) → la cita | — |
+| 12 | T: table | Quedar: когда, где и с кем | — |
+| 13 | C: выбор | ¿Quedamos ___ las siete? → a | — |
+| 14 | C: выбор | Quedamos ___ la puerta del cine. → en | — |
+| 15 | I: ввод | договориться встретиться (с кем-то) → quedar con | — |
+| 16 | I: ввод | отменить → cancelar | — |
+| 17 | C: выбор | Hoy he quedado ___ mis compañeros de trabajo. → con | — |
+| 18 | T: note | ¿Te viene bien…? — «тебе удобно…?». Venir здесь работает как gustar: ¿Te viene bien el lu… | — |
+| 19 | C: выбор | Скажите, что вам удобнее во вторник. → No, me viene mejor el martes. | — |
+| 20 | C~: выбор на слух | на слух «He quedado con Pablo a las siete en la …» → Я договорился встретиться с Пабло в сем… | — |
+| 21 | I: ввод | Встречаемся в восемь на площади? → ¿Quedamos a las ocho en la plaza? | — |
+| 22 | I: ввод | Я хочу встретиться с Аной в субботу. → Quiero quedar con Ana el sábado | — |
+| 23 | I: ввод | Тебе удобно в субботу? → ¿Te viene bien el sábado? | — |
+| 24 | I: ввод | Мне нужно отменить встречу. → Tengo que cancelar la cita | — |
+| 25 | B: сборка | Hoy he quedado con mis amigos en el centro. | — |
+| 26 | B: сборка | Lo siento, llego tarde. ¡Nos vemos en diez minutos! | — |
+| 27 | O: письмо по признакам | Вы договорились встретиться с подругой в пятницу, но не мож…; образец: ¡Hola, Marta! Lo siento, el viernes no … | — |
+| 28 | Q: тест | Mañana tengo una ___ con el médico a las diez. → cita | — |
+| 29 | Q: тест | Pablo siempre llega a la hora: es muy ___. → puntual | — |
 
-Сигнатура: `W×3 M×2 W×3 M I~ T(table) C×2 I C T(note) C C~ I×4 B×2 O Q×2`
+Сигнатура: `W×3 M×2 W×3 M I~ I T(table) C×2 I×2 C T(note) C C~ I×4 B×2 O Q×2`
 
 ## Урок `quedamos/repaso_como_era_2` — «Вспоминаем · движение машин · плохой»
 
@@ -150,8 +155,8 @@
 ## Урок `quedamos/ahora_mismo` — «¿Qué estás haciendo?»
 
 - **Цель:** сказать по телефону, что вы делаете прямо сейчас.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** oír, la cobertura, colgar.
-- **Интерактив:** выбор 6, ввод 6, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** oír, la cobertura, colgar.
+- **Интерактив:** выбор 6, ввод 8, сборка 2, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -164,20 +169,22 @@
 | 7 | I: ввод | — ¿Qué estás haciendo? — (Yo, cocinar) ___. → Estoy cocinando | — |
 | 8 | I: ввод | Ahora mismo mis hijos (dormir) ___. → están durmiendo | — |
 | 9 | I: ввод | слышать → oír | — |
-| 10 | I: ввод | ¿Qué (tú, decir) ___? No te oigo bien. → estás diciendo | — |
-| 11 | I: ввод | En este momento (nosotros, comer) ___. → estamos comiendo | — |
-| 12 | C: выбор | — ¿Puedes hablar? — No, ahora mismo ___ en el trabajo. → estoy | — |
-| 13 | C: выбор | Lo siento, tengo que ___: estoy en el trabajo. → colgar | — |
-| 14 | C: выбор | Mi hermano ___ en un banco: es su trabajo. → trabaja | — |
-| 15 | C~: выбор на слух | на слух «Te llamo luego: es que en este momento …» → Перезвоню позже: я сейчас за рулём. | — |
-| 16 | B: сборка | No te oigo bien: aquí no hay cobertura. | — |
-| 17 | B: сборка | Ahora mismo me estoy duchando. | — |
-| 18 | I: ввод | Сейчас я не могу говорить: я работаю. → Ahora no puedo hablar: estoy trabajando | — |
-| 19 | O: письмо по признакам | Вам звонит друг: «¿Qué estás haciendo?» Ответьте одной-двум…; образец: Ahora mismo estoy cocinando y escuchand… | — |
-| 20 | Q: тест | — ¿Diga? — Hola, ¿qué ___ haciendo? → estás | — |
-| 21 | Q: тест | Habla más alto, por favor: no te ___ bien. → oigo | — |
+| 10 | I: ввод | связь, сигнал (мобильной сети) → la cobertura | — |
+| 11 | I: ввод | положить трубку → colgar | — |
+| 12 | I: ввод | ¿Qué (tú, decir) ___? No te oigo bien. → estás diciendo | — |
+| 13 | I: ввод | En este momento (nosotros, comer) ___. → estamos comiendo | — |
+| 14 | C: выбор | — ¿Puedes hablar? — No, ahora mismo ___ en el trabajo. → estoy | — |
+| 15 | C: выбор | Lo siento, tengo que ___: estoy en el trabajo. → colgar | — |
+| 16 | C: выбор | Mi hermano ___ en un banco: es su trabajo. → trabaja | — |
+| 17 | C~: выбор на слух | на слух «Te llamo luego: es que en este momento …» → Перезвоню позже: я сейчас за рулём. | — |
+| 18 | B: сборка | No te oigo bien: aquí no hay cobertura. | — |
+| 19 | B: сборка | Ahora mismo me estoy duchando. | — |
+| 20 | I: ввод | Сейчас я не могу говорить: я работаю. → Ahora no puedo hablar: estoy trabajando | — |
+| 21 | O: письмо по признакам | Вам звонит друг: «¿Qué estás haciendo?» Ответьте одной-двум…; образец: Ahora mismo estoy cocinando y escuchand… | — |
+| 22 | Q: тест | — ¿Diga? — Hola, ¿qué ___ haciendo? → estás | — |
+| 23 | Q: тест | Habla más alto, por favor: no te ___ bien. → oigo | — |
 
-Сигнатура: `T(text) W×3 M T(table+note) I×5 C×3 C~ B×2 I O Q×2`
+Сигнатура: `T(text) W×3 M T(table+note) I×7 C×3 C~ B×2 I O Q×2`
 
 ## Урок `quedamos/uso_mercado_vocab_marisco_carne` — «Заказываем ужин»
 
@@ -218,8 +225,8 @@
 ## Урок `quedamos/lectura` — «Mensajes del grupo»
 
 - **Цель:** понять переписку о планах и ответить в общий чат.
-- **Длина:** 15 шагов, около 8 минут. **Новая лексика:** el grupo, gratis, proponer.
-- **Интерактив:** выбор 6, ввод 3, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 17 шагов, около 9 минут. **Новая лексика:** el grupo, gratis, proponer.
+- **Интерактив:** выбор 6, ввод 5, пары 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -228,18 +235,20 @@
 | 3 | W | новое слово: proponer — предлагать | — |
 | 4 | M: пары | Найдите пары по памяти: 3 пар (el grupo — группа…) | — |
 | 5 | I: ввод | Escribo en ___ de clase.Я пишу в чат группы. → el grupo | — |
-| 6 | T: text + reading | Друзья договариваются в общем чате, что делать в субботу. | — |
-| 7 | C: выбор | ¿Quién escribe primero en el grupo? → Lucía. | `grupo` |
-| 8 | C: выбор | ¿Por qué no puede Irina por la mañana? → Porque trabaja hasta las dos. | `grupo` |
-| 9 | C: выбор | ¿Qué propone Diego? → Ir a un concierto en el parque. | `grupo` |
-| 10 | C: выбор | ¿Cuánto cuesta el concierto? → Nada: es gratis. | `grupo` |
-| 11 | C: выбор | ¿Por qué no le viene bien a Tom quedar a las siete y media? → Tiene clase hasta esa hora. | `grupo` |
-| 12 | I: ввод | ¿A qué hora quedan al final? → A las ocho menos cuarto | `grupo` |
-| 13 | I: ввод | Как Диего спрашивает всех «Хотите?» → ¿Os apetece? | `grupo` |
-| 14 | C~: выбор на слух | на слух «Lo siento, a esa hora no llego: tengo c…» → Извини, к этому времени не успею: у мен… | — |
-| 15 | O: письмо по признакам | Ответьте в чат группы: можете ли вы прийти в субботу на кон…; образец: ¡Hola a todos! El sábado por la tarde n… | — |
+| 6 | I: ввод | предлагать → proponer | — |
+| 7 | I: ввод | бесплатно → gratis | — |
+| 8 | T: text + reading | Друзья договариваются в общем чате, что делать в субботу. | — |
+| 9 | C: выбор | ¿Quién escribe primero en el grupo? → Lucía. | `grupo` |
+| 10 | C: выбор | ¿Por qué no puede Irina por la mañana? → Porque trabaja hasta las dos. | `grupo` |
+| 11 | C: выбор | ¿Qué propone Diego? → Ir a un concierto en el parque. | `grupo` |
+| 12 | C: выбор | ¿Cuánto cuesta el concierto? → Nada: es gratis. | `grupo` |
+| 13 | C: выбор | ¿Por qué no le viene bien a Tom quedar a las siete y media? → Tiene clase hasta esa hora. | `grupo` |
+| 14 | I: ввод | ¿A qué hora quedan al final? → A las ocho menos cuarto | `grupo` |
+| 15 | I: ввод | Как Диего спрашивает всех «Хотите?» → ¿Os apetece? | `grupo` |
+| 16 | C~: выбор на слух | на слух «Lo siento, a esa hora no llego: tengo c…» → Извини, к этому времени не успею: у мен… | — |
+| 17 | O: письмо по признакам | Ответьте в чат группы: можете ли вы прийти в субботу на кон…; образец: ¡Hola a todos! El sábado por la tarde n… | — |
 
-Сигнатура: `W×3 M I T(text+reading) C@grupo×5 I@grupo×2 C~ O`
+Сигнатура: `W×3 M I×3 T(text+reading) C@grupo×5 I@grupo×2 C~ O`
 
 ## Урок `quedamos/uso_mercado_vocab_dulces_bebidas` — «Празднуем день рождения»
 
@@ -279,13 +288,13 @@
 ## Урок `quedamos/mision` — «Договориться по телефону»
 
 - **Цель:** понять отмену встречи и по телефону договориться о новой.
-- **Длина:** 14 шагов, около 10 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 4, сборка 1, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 14 шагов, около 9 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 4, письмо 2; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | B: сборка | Había un olor muy bueno cuando entré en la cocina. | — |
-| 2 | I: ввод | ¿Qué (tú, hacer) ___ ayer a las ocho? → estabas haciendo | — |
+| 1 | I: ввод | Cuando llegué a casa, mi hermano (dormir) ___. → dormía | — |
+| 2 | C: выбор | Estaba en la ducha cuando ___ el timbre. → sonó | — |
 | 3 | T: dialogue | Сообщение от Диего | — |
 | 4 | C: выбор | ¿Qué día no puede Diego? → El viernes. | `audio_diego` |
 | 5 | C: выбор | ¿Por qué no puede? → Tiene que trabajar hasta tarde. | `audio_diego` |
@@ -304,8 +313,8 @@
 ## Урок `quedamos/vocab_reunion_llamada` — «Встречи, приглашения и общение»
 
 - **Цель:** выучить 8 слов про собрания, приглашения и живое общение с друзьями.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la reunión, reunirse, la invitación, aceptar, ofrecer, charlar, despedirse, compartir.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** la reunión, reunirse, la invitación, aceptar, ofrecer, charlar, despedirse, compartir.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -317,25 +326,27 @@
 | 6 | W | новое слово: aceptar — принимать (приглашение, предложение) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la invitación — приглашение…) | — |
 | 8 | I~: диктант | на слух «reunirse» → reunirse | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (la reunión — собрание, встреча…) | — |
-| 10 | W | новое слово: ofrecer — предлагать | — |
-| 11 | W | новое слово: charlar — болтать, непринуждённо беседовать | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (ofrecer — предлагать…) | — |
-| 13 | I: ввод | Gracias por ___ a la fiesta.Спасибо за приглашение на празд… → la invitación | — |
-| 14 | W | новое слово: despedirse — прощаться | — |
-| 15 | W | новое слово: compartir — делиться, разделять | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (despedirse — прощаться…) | — |
-| 17 | I: ввод | Quedamos para tomar un café y ___ un rato.Мы договорились в… → charlar | — |
-| 18 | M: пары | Соедините пары: 6 пар (la reunión — собрание, встреча…) | — |
-| 19 | C~: выбор на слух | на слух «Ayer nos reunimos para cenar y comparti…» → Вчера мы собрались поужинать и поделить… | — |
-| 20 | C~: выбор на слух | на слух «Se hizo tarde y tuvimos que despedirnos…» → Стало поздно, и нам пришлось попрощатьс… | — |
-| 21 | I~: диктант | на слух «despedirse» → despedirse | — |
-| 22 | C: выбор | Me gustó mucho tu ___ y claro que la acepto. → invitación | — |
-| 23 | I: ввод | делиться (инфинитив) → compartir | — |
-| 24 | I: ввод | прощаться (инфинитив) → despedirse | — |
-| 25 | I: ввод | Спасибо за приглашение. → Gracias por la invitación | — |
+| 9 | I: ввод | собрание, встреча → la reunión | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (la reunión — собрание, встреча…) | — |
+| 11 | W | новое слово: ofrecer — предлагать | — |
+| 12 | W | новое слово: charlar — болтать, непринуждённо беседовать | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (ofrecer — предлагать…) | — |
+| 14 | I: ввод | Gracias por ___ a la fiesta.Спасибо за приглашение на празд… → la invitación | — |
+| 15 | I: ввод | принимать (приглашение, предложение) → aceptar | — |
+| 16 | W | новое слово: despedirse — прощаться | — |
+| 17 | W | новое слово: compartir — делиться, разделять | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (despedirse — прощаться…) | — |
+| 19 | I: ввод | Quedamos para tomar un café y ___ un rato.Мы договорились в… → charlar | — |
+| 20 | M: пары | Соедините пары: 6 пар (la reunión — собрание, встреча…) | — |
+| 21 | C~: выбор на слух | на слух «Ayer nos reunimos para cenar y comparti…» → Вчера мы собрались поужинать и поделить… | — |
+| 22 | C~: выбор на слух | на слух «Se hizo tarde y tuvimos que despedirnos…» → Стало поздно, и нам пришлось попрощатьс… | — |
+| 23 | I~: диктант | на слух «despedirse» → despedirse | — |
+| 24 | C: выбор | Me gustó mucho tu ___ y claro que la acepto. → invitación | — |
+| 25 | I: ввод | делиться (инфинитив) → compartir | — |
+| 26 | I: ввод | прощаться (инфинитив) → despedirse | — |
+| 27 | I: ввод | Спасибо за приглашение. → Gracias por la invitación | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `quedamos/repaso_que_paso_1` — «Вспоминаем · украсть · тогда»
 
@@ -412,8 +423,8 @@
 ## Урок `quedamos/vocab_telefono_red` — «Телефон, интернет и прощание»
 
 - **Цель:** выучить 8 слов и фраз для звонков, работы за компьютером и договорённостей.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** marcar, la guía telefónica, la red, la contraseña, el teclado, imprimir, venir a buscarme, ya nos veremos.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** marcar, la guía telefónica, la red, la contraseña, el teclado, imprimir, venir a buscarme, ya nos veremos.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -425,25 +436,27 @@
 | 6 | W | новое слово: la contraseña — пароль | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la red — сеть (в т. ч. интернет)…) | — |
 | 8 | I: ввод | Voy a ___ un número nuevo en el móvil.Я сейчас наберу новый… → marcar | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (marcar — набирать номер…) | — |
-| 10 | W | новое слово: el teclado — клавиатура | — |
-| 11 | W | новое слово: imprimir — печатать (на принтере) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el teclado — клавиатура…) | — |
-| 13 | I~: диктант | на слух «la contraseña» → la contraseña | — |
-| 14 | W | новое слово: venir a buscarme — заходить / заезжать за мной | — |
-| 15 | W | новое слово: ya nos veremos — ещё увидимся | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (venir a buscarme — заходить / заезжать за м……) | — |
-| 17 | I: ввод | Estoy escribiendo un mensaje en ___ nuevo.Я пишу сообщение … → el teclado | — |
-| 18 | M: пары | Соедините пары: 6 пар (marcar — набирать номер…) | — |
-| 19 | C~: выбор на слух | на слух «Mi hermano va a venir a buscarme al aer…» → Мой брат заедет за мной в аэропорт. | — |
-| 20 | C~: выбор на слух | на слух «Ahora tengo prisa, pero ya nos veremos …» → Сейчас я спешу, но мы ещё увидимся на с… | — |
-| 21 | I: ввод | ¡Hasta pronto, amigo, ___!До скорого, друг, ещё увидимся! → ya nos veremos | — |
-| 22 | C: выбор | Para entrar en la ___ necesitas escribir tu ___. → red … contraseña | — |
-| 23 | I: ввод | ещё увидимся → ya nos veremos | — |
-| 24 | I: ввод | заехать за мной (инфинитив) → venir a buscarme | — |
-| 25 | I: ввод | Я забыл пароль. → Olvidé la contraseña | — |
+| 9 | I: ввод | телефонный справочник → la guía telefónica | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (marcar — набирать номер…) | — |
+| 11 | W | новое слово: el teclado — клавиатура | — |
+| 12 | W | новое слово: imprimir — печатать (на принтере) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el teclado — клавиатура…) | — |
+| 14 | I~: диктант | на слух «la contraseña» → la contraseña | — |
+| 15 | I: ввод | сеть (в т. ч. интернет) → la red | — |
+| 16 | W | новое слово: venir a buscarme — заходить / заезжать за мной | — |
+| 17 | W | новое слово: ya nos veremos — ещё увидимся | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (venir a buscarme — заходить / заезжать за м……) | — |
+| 19 | I: ввод | Estoy escribiendo un mensaje en ___ nuevo.Я пишу сообщение … → el teclado | — |
+| 20 | M: пары | Соедините пары: 6 пар (marcar — набирать номер…) | — |
+| 21 | C~: выбор на слух | на слух «Mi hermano va a venir a buscarme al aer…» → Мой брат заедет за мной в аэропорт. | — |
+| 22 | C~: выбор на слух | на слух «Ahora tengo prisa, pero ya nos veremos …» → Сейчас я спешу, но мы ещё увидимся на с… | — |
+| 23 | I: ввод | ¡Hasta pronto, amigo, ___!До скорого, друг, ещё увидимся! → ya nos veremos | — |
+| 24 | C: выбор | Para entrar en la ___ necesitas escribir tu ___. → red … contraseña | — |
+| 25 | I: ввод | ещё увидимся → ya nos veremos | — |
+| 26 | I: ввод | заехать за мной (инфинитив) → venir a buscarme | — |
+| 27 | I: ввод | Я забыл пароль. → Olvidé la contraseña | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 I C I×3`
 
 ## Урок `quedamos/escucha_vocab_telefono_red` — «На слух · Разговор по телефону»
 

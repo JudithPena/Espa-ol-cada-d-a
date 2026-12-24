@@ -9,8 +9,8 @@
 ## Урок `espanol_y_yo/intercambio` — «Языковой обмен»
 
 - **Цель:** понять на слух разговор о том, кто как давно и зачем учит язык.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** desde, desde hace, ¿Cuánto tiempo hace que...?, el idioma, la pronunciación, rápido.
-- **Интерактив:** выбор 8, ввод 4, пары 3, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** desde, desde hace, ¿Cuánto tiempo hace que...?, el idioma, la pronunciación, rápido.
+- **Интерактив:** выбор 8, ввод 6, пары 3, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -24,22 +24,24 @@
 | 8 | W | новое слово: el idioma — язык (на котором говорят) | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (¿Cuánto tiempo hace que.… — как давно...?…) | — |
 | 10 | I: ввод | Vivo en Madrid ___ enero.Я живу в Мадриде с января. → desde | — |
-| 11 | T: text + examples | В разговоре прозвучали два способа сказать, как давно что-то продолжается. Сравните их. | — |
-| 12 | C: выбор | ¿Desde cuándo vive Irina en Madrid? → Desde enero. | `intercambio` |
-| 13 | C: выбор | ¿Cuánto tiempo hace que Diego estudia inglés? → Dos años. | `intercambio` |
-| 14 | C~: выбор на слух | на слух «Estudio inglés desde hace dos años.» → Я учу английский уже два года. | — |
-| 15 | W | новое слово: la pronunciación — произношение | — |
-| 16 | W | новое слово: rápido — быстро | — |
-| 17 | M: пары | Найдите пары по памяти: 3 пар (la pronunciación — произношение…) | — |
-| 18 | I~: диктант | на слух «el idioma» → el idioma | — |
-| 19 | I: ввод | ___ es difícil.Произношение трудное. → la pronunciación | — |
-| 20 | C: выбор | ¿Para qué necesita Diego el inglés? → Para su trabajo. | `intercambio` |
-| 21 | C: выбор | ¿Qué es difícil para Irina? → Entender a la gente cuando habla rápido. | `intercambio` |
-| 22 | I~: диктант | на слух «Hace un año que estudio español.» → Hace un año que estudio español | — |
-| 23 | S: группы | Кто это сказал?: Irina / Diego | `intercambio` |
-| 24 | C: выбор | Вы согласны. → ¡Vale! ¡Perfecto! | — |
+| 11 | I: ввод | уже (столько-то времени) → desde hace | — |
+| 12 | T: text + examples | В разговоре прозвучали два способа сказать, как давно что-то продолжается. Сравните их. | — |
+| 13 | C: выбор | ¿Desde cuándo vive Irina en Madrid? → Desde enero. | `intercambio` |
+| 14 | C: выбор | ¿Cuánto tiempo hace que Diego estudia inglés? → Dos años. | `intercambio` |
+| 15 | C~: выбор на слух | на слух «Estudio inglés desde hace dos años.» → Я учу английский уже два года. | — |
+| 16 | W | новое слово: la pronunciación — произношение | — |
+| 17 | W | новое слово: rápido — быстро | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (la pronunciación — произношение…) | — |
+| 19 | I~: диктант | на слух «el idioma» → el idioma | — |
+| 20 | I: ввод | ___ es difícil.Произношение трудное. → la pronunciación | — |
+| 21 | I: ввод | быстро → rápido | — |
+| 22 | C: выбор | ¿Para qué necesita Diego el inglés? → Para su trabajo. | `intercambio` |
+| 23 | C: выбор | ¿Qué es difícil para Irina? → Entender a la gente cuando habla rápido. | `intercambio` |
+| 24 | I~: диктант | на слух «Hace un año que estudio español.» → Hace un año que estudio español | — |
+| 25 | S: группы | Кто это сказал?: Irina / Diego | `intercambio` |
+| 26 | C: выбор | Вы согласны. → ¡Vale! ¡Perfecto! | — |
 
-Сигнатура: `T(text+dialogue) C@intercambio×2 W×2 M W×2 M I T(text+examples) C@intercambio×2 C~ W×2 M I~ I C@intercambio×2 I~ S C`
+Сигнатура: `T(text+dialogue) C@intercambio×2 W×2 M W×2 M I×2 T(text+examples) C@intercambio×2 C~ W×2 M I~ I×2 C@intercambio×2 I~ S C`
 
 ## Урок `espanol_y_yo/desde_hace` — «Desde, desde hace, hace… que»
 
@@ -76,8 +78,8 @@
 ## Урок `espanol_y_yo/para_que` — «¿Por qué? ¿Para qué?»
 
 - **Цель:** объяснить, почему и для чего вы учите испанский.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** ¿Para qué?, la cultura, el futuro, mejorar.
-- **Интерактив:** выбор 4, ввод 7, сборка 2, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** ¿Para qué?, la cultura, el futuro, mejorar.
+- **Интерактив:** выбор 4, ввод 9, сборка 2, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -89,28 +91,30 @@
 | 6 | W | новое слово: mejorar — улучшать; становиться лучше | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el futuro — будущее…) | — |
 | 8 | I: ввод | для чего? зачем? → ¿Para qué? | — |
-| 9 | S: группы | Причина или цель?: porque… / para… | — |
-| 10 | I: ввод | Estudio español ___ quiero vivir en Sevilla. → porque | — |
-| 11 | I: ввод | Estudio español ___ entender a mis amigos. → para | — |
-| 12 | I: ввод | Quiero ___ mi español.Я хочу улучшить свой испанский. → mejorar | — |
-| 13 | I: ввод | Estudio español ___ me encanta el idioma. → porque | — |
-| 14 | I: ввод | Estudio español ___ mejorar mi futuro. → para | — |
-| 15 | I: ввод | Estudio español para viajo por España. → Estudio español para viajar por España | — |
-| 16 | C~: выбор на слух | на слух «Estudio español para trabajar en México.» → Чтобы работать в Мексике. | — |
-| 17 | C~: выбор на слух | на слух «Estudio inglés porque lo necesito en el…» → Потому что он нужен мне на работе. | — |
-| 18 | B: сборка | ¿Para qué estudias español? | — |
-| 19 | B: сборка | Estudio español porque me encanta la cultura. | — |
-| 20 | O: письмо по признакам | ¿Por qué o para qué estudias español? Напишите одну-две фра…; образец: Estudio español para viajar por España … | — |
-| 21 | Q: тест | Estudio español ___ hablar con mi familia. → para | — |
-| 22 | Q: тест | — ¿Por qué estudias inglés? — ___ lo necesito en el trabajo. → Porque | — |
+| 9 | I: ввод | культура → la cultura | — |
+| 10 | S: группы | Причина или цель?: porque… / para… | — |
+| 11 | I: ввод | Estudio español ___ quiero vivir en Sevilla. → porque | — |
+| 12 | I: ввод | Estudio español ___ entender a mis amigos. → para | — |
+| 13 | I: ввод | Quiero ___ mi español.Я хочу улучшить свой испанский. → mejorar | — |
+| 14 | I: ввод | будущее → el futuro | — |
+| 15 | I: ввод | Estudio español ___ me encanta el idioma. → porque | — |
+| 16 | I: ввод | Estudio español ___ mejorar mi futuro. → para | — |
+| 17 | I: ввод | Estudio español para viajo por España. → Estudio español para viajar por España | — |
+| 18 | C~: выбор на слух | на слух «Estudio español para trabajar en México.» → Чтобы работать в Мексике. | — |
+| 19 | C~: выбор на слух | на слух «Estudio inglés porque lo necesito en el…» → Потому что он нужен мне на работе. | — |
+| 20 | B: сборка | ¿Para qué estudias español? | — |
+| 21 | B: сборка | Estudio español porque me encanta la cultura. | — |
+| 22 | O: письмо по признакам | ¿Por qué o para qué estudias español? Напишите одну-две фра…; образец: Estudio español para viajar por España … | — |
+| 23 | Q: тест | Estudio español ___ hablar con mi familia. → para | — |
+| 24 | Q: тест | — ¿Por qué estudias inglés? — ___ lo necesito en el trabajo. → Porque | — |
 
-Сигнатура: `T(text+examples+compare) W×2 M W×2 M I S I×6 C~×2 B×2 O Q×2`
+Сигнатура: `T(text+examples+compare) W×2 M W×2 M I×2 S I×7 C~×2 B×2 O Q×2`
 
 ## Урок `espanol_y_yo/saber_conocer` — «Saber y conocer: два «знать»»
 
 - **Цель:** сказать, что вы умеете, что знаете и с чем знакомы.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** saber, tocar, conducir.
-- **Интерактив:** выбор 7, ввод 6, сборка 3, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** saber, tocar, conducir.
+- **Интерактив:** выбор 7, ввод 8, сборка 3, пары 1, группы 1, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -120,33 +124,35 @@
 | 4 | W | новое слово: conducir — водить машину | — |
 | 5 | M: пары | Найдите пары по памяти: 3 пар (saber — знать; уметь…) | — |
 | 6 | I: ввод | знать; уметь → saber | — |
-| 7 | C: выбор | ¿Irina sabe dónde está el mercado? → No, no sabe. | `mercado` |
-| 8 | C: выбор | ¿Qué sabe hacer Irina? → Cocinar comida ucraniana. | `mercado` |
-| 9 | T: compare + conjugation + more | Saber или conocer? | — |
-| 10 | S: группы | Saber или conocer?: saber / conocer | — |
-| 11 | I: ввод | (yo) No ___ dónde están mis llaves. → sé | — |
-| 12 | I: ввод | ¿(tú) ___ a mi amigo Carlos? → conoces | — |
-| 13 | I: ввод | (yo) ___ Barcelona muy bien. → conozco | — |
-| 14 | I: ввод | Mis padres no ___ hablar inglés. → saben | — |
-| 15 | I: ввод | ¿(vosotros) ___ cocinar? → sabéis | — |
-| 16 | T: compare | Не умею или не могу? | — |
-| 17 | C: выбор | Вы умеете плавать, но сегодня болит нога. → Sé nadar, pero hoy no puedo. | — |
-| 18 | C: выбор | Вы не знаете. → No, no sé. Lo siento. | — |
-| 19 | C~: выбор на слух | на слух «¿Conoces a mi hermana?» → Ты знаком с моей сестрой? | — |
-| 20 | B: сборка | ¿Sabes tocar la guitarra? | — |
-| 21 | B: сборка | No conozco a tu hermana. | — |
-| 22 | B: сборка | No sé conducir. | — |
-| 23 | O: письмо по признакам | ¿Qué sabes hacer? Напишите, что вы умеете и чего не умеете.; образец: Sé cocinar y nadar, pero no sé tocar la… | — |
-| 24 | Q: тест | — ¿___ a Lucía? — Sí, es mi amiga. → Conoces | — |
-| 25 | Q: тест | No ___ conducir. → sé | — |
+| 7 | I: ввод | играть (на инструменте); трогать → tocar | — |
+| 8 | I: ввод | водить машину → conducir | — |
+| 9 | C: выбор | ¿Irina sabe dónde está el mercado? → No, no sabe. | `mercado` |
+| 10 | C: выбор | ¿Qué sabe hacer Irina? → Cocinar comida ucraniana. | `mercado` |
+| 11 | T: compare + conjugation + more | Saber или conocer? | — |
+| 12 | S: группы | Saber или conocer?: saber / conocer | — |
+| 13 | I: ввод | (yo) No ___ dónde están mis llaves. → sé | — |
+| 14 | I: ввод | ¿(tú) ___ a mi amigo Carlos? → conoces | — |
+| 15 | I: ввод | (yo) ___ Barcelona muy bien. → conozco | — |
+| 16 | I: ввод | Mis padres no ___ hablar inglés. → saben | — |
+| 17 | I: ввод | ¿(vosotros) ___ cocinar? → sabéis | — |
+| 18 | T: compare | Не умею или не могу? | — |
+| 19 | C: выбор | Вы умеете плавать, но сегодня болит нога. → Sé nadar, pero hoy no puedo. | — |
+| 20 | C: выбор | Вы не знаете. → No, no sé. Lo siento. | — |
+| 21 | C~: выбор на слух | на слух «¿Conoces a mi hermana?» → Ты знаком с моей сестрой? | — |
+| 22 | B: сборка | ¿Sabes tocar la guitarra? | — |
+| 23 | B: сборка | No conozco a tu hermana. | — |
+| 24 | B: сборка | No sé conducir. | — |
+| 25 | O: письмо по признакам | ¿Qué sabes hacer? Напишите, что вы умеете и чего не умеете.; образец: Sé cocinar y nadar, pero no sé tocar la… | — |
+| 26 | Q: тест | — ¿___ a Lucía? — Sí, es mi amiga. → Conoces | — |
+| 27 | Q: тест | No ___ conducir. → sé | — |
 
-Сигнатура: `T(text+dialogue) W×3 M I C@mercado×2 T(compare+conjugation+more) S I×5 T(compare) C×2 C~ B×3 O Q×2`
+Сигнатура: `T(text+dialogue) W×3 M I×3 C@mercado×2 T(compare+conjugation+more) S I×5 T(compare) C×2 C~ B×3 O Q×2`
 
 ## Урок `espanol_y_yo/me_cuesta` — «Me cuesta… Трудности и советы»
 
 - **Цель:** сказать, что вам трудно, и дать простой совет.
-- **Длина:** 33 шага, около 15 минут. **Новая лексика:** me cuesta, el error, recordar, olvidar, el consejo, lo mejor es..., útil, fácil.
-- **Интерактив:** выбор 4, ввод 10, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** me cuesta, el error, recordar, olvidar, el consejo, lo mejor es..., útil, fácil.
+- **Интерактив:** выбор 4, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -158,39 +164,41 @@
 | 6 | W | новое слово: olvidar — забывать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (recordar — помнить, запоминать…) | — |
 | 8 | I~: диктант | на слух «me cuesta» → me cuesta | — |
-| 9 | I: ввод | Me ___ la gramática. → cuesta | — |
-| 10 | I: ввод | Me ___ las palabras largas. → cuestan | — |
-| 11 | I: ввод | ¿Te ___ hablar por teléfono? → cuesta | — |
-| 12 | I: ввод | A Tom le ___ los verbos. → cuestan | — |
-| 13 | C~: выбор на слух | на слух «Me cuesta recordar las palabras nuevas.» → Мне трудно запоминать новые слова. | — |
-| 14 | C~: выбор на слух | на слух «Siempre olvido los verbos.» → Я всегда забываю глаголы. | — |
-| 15 | W | новое слово: el consejo — совет | — |
-| 16 | W | новое слово: lo mejor es... — лучше всего… | — |
-| 17 | M: пары | Найдите пары по памяти: 3 пар (el consejo — совет…) | — |
-| 18 | I: ввод | забывать → olvidar | — |
-| 19 | W | новое слово: útil — полезный | — |
-| 20 | W | новое слово: fácil — лёгкий, простой | — |
-| 21 | M: пары | Найдите пары по памяти: 3 пар (útil — полезный…) | — |
-| 22 | I: ввод | совет → el consejo | — |
-| 23 | T: compare | Как дать совет | — |
-| 24 | M: пары | Проблема — совет: 4 пар (Me cuesta la pronunciaci… — Puedes escuchar música y……) | — |
-| 25 | M: пары | Соедините пары: 5 пар (útil — полезный…) | — |
-| 26 | I~: диктант | на слух «fácil» → fácil | — |
-| 27 | B: сборка | Lo mejor es hablar mucho y no tener miedo. | — |
-| 28 | B: сборка | Tienes que escuchar más español. | — |
-| 29 | I: ввод | Мне трудно понимать фильмы. → Me cuesta entender las películas | — |
-| 30 | I: ввод | Тебе нужно больше читать. → Tienes que leer más | — |
-| 31 | O: письмо по признакам | ¿Qué te cuesta más en español? Напишите одну фразу о себе.; образец: Me cuesta entender a la gente cuando ha… | — |
-| 32 | Q: тест | Me ___ los verbos. → cuestan | — |
-| 33 | Q: тест | Другу трудно говорить по-испански. Какой совет вы дадите? → Lo mejor es practicar con amigos. | — |
+| 9 | I: ввод | ошибка → el error | — |
+| 10 | I: ввод | Me ___ la gramática. → cuesta | — |
+| 11 | I: ввод | Me ___ las palabras largas. → cuestan | — |
+| 12 | I: ввод | ¿Te ___ hablar por teléfono? → cuesta | — |
+| 13 | I: ввод | A Tom le ___ los verbos. → cuestan | — |
+| 14 | C~: выбор на слух | на слух «Me cuesta recordar las palabras nuevas.» → Мне трудно запоминать новые слова. | — |
+| 15 | C~: выбор на слух | на слух «Siempre olvido los verbos.» → Я всегда забываю глаголы. | — |
+| 16 | W | новое слово: el consejo — совет | — |
+| 17 | W | новое слово: lo mejor es... — лучше всего… | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el consejo — совет…) | — |
+| 19 | I: ввод | забывать → olvidar | — |
+| 20 | I: ввод | помнить, запоминать → recordar | — |
+| 21 | W | новое слово: útil — полезный | — |
+| 22 | W | новое слово: fácil — лёгкий, простой | — |
+| 23 | M: пары | Найдите пары по памяти: 3 пар (útil — полезный…) | — |
+| 24 | I: ввод | совет → el consejo | — |
+| 25 | T: compare | Как дать совет | — |
+| 26 | M: пары | Проблема — совет: 4 пар (Me cuesta la pronunciaci… — Puedes escuchar música y……) | — |
+| 27 | M: пары | Соедините пары: 5 пар (útil — полезный…) | — |
+| 28 | I~: диктант | на слух «fácil» → fácil | — |
+| 29 | B: сборка | Lo mejor es hablar mucho y no tener miedo. | — |
+| 30 | B: сборка | Tienes que escuchar más español. | — |
+| 31 | I: ввод | Мне трудно понимать фильмы. → Me cuesta entender las películas | — |
+| 32 | I: ввод | Тебе нужно больше читать. → Tienes que leer más | — |
+| 33 | O: письмо по признакам | ¿Qué te cuesta más en español? Напишите одну фразу о себе.; образец: Me cuesta entender a la gente cuando ha… | — |
+| 34 | Q: тест | Me ___ los verbos. → cuestan | — |
+| 35 | Q: тест | Другу трудно говорить по-испански. Какой совет вы дадите? → Lo mejor es practicar con amigos. | — |
 
-Сигнатура: `T(rule) W×2 M W×2 M I~ I×4 C~×2 W×2 M I W×2 M I T(compare) M×2 I~ B×2 I×2 O Q×2`
+Сигнатура: `T(rule) W×2 M W×2 M I~ I×5 C~×2 W×2 M I×2 W×2 M I T(compare) M×2 I~ B×2 I×2 O Q×2`
 
 ## Урок `espanol_y_yo/datos` — «Анкета и алфавит»
 
 - **Цель:** заполнить анкету и продиктовать фамилию по буквам.
-- **Длина:** 23 шага, около 11 минут. **Новая лексика:** deletrear, la letra.
-- **Интерактив:** выбор 10, ввод 5, пары 2, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** deletrear, la letra.
+- **Интерактив:** выбор 10, ввод 6, пары 2, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -210,21 +218,22 @@
 | 14 | T: text | В адресе почты точка — punto, знак @ — arroba: ana punto lopez arroba correo punto es — э… | — |
 | 15 | I~: диктант | на слух «ka, o, uve, a, ele» → Koval | — |
 | 16 | I: ввод | ___ hache no se lee.Буква h не читается. → la letra | — |
-| 17 | I~: диктант | на слух «erre, u, i, zeta» → Ruiz | — |
-| 18 | I: ввод | ¿Cómo se escribe «Torres»? Deletrea la palabra. → te, o, erre, erre, e, ese | — |
-| 19 | I: ввод | Вас зовут Олег Коваль. Secretaria: ¿Puede deletrear su apel… → ka, o, uve, a, ele | — |
-| 20 | C~: выбор на слух | на слух «ana punto lopez arroba correo punto es» → ana.lopez@correo.es | — |
-| 21 | O: письмо по признакам | Напишите о себе три фразы: имя и фамилия, возраст, откуда в…; образец: Me llamo Oleg Koval. Tengo treinta años… | — |
-| 22 | Q: тест | Что такое «el apellido»? → фамилия | — |
-| 23 | Q: тест | Какую фамилию диктуют: «ele, o, pe, e, zeta»? → López | — |
+| 17 | I: ввод | произносить по буквам → deletrear | — |
+| 18 | I~: диктант | на слух «erre, u, i, zeta» → Ruiz | — |
+| 19 | I: ввод | ¿Cómo se escribe «Torres»? Deletrea la palabra. → te, o, erre, erre, e, ese | — |
+| 20 | I: ввод | Вас зовут Олег Коваль. Secretaria: ¿Puede deletrear su apel… → ka, o, uve, a, ele | — |
+| 21 | C~: выбор на слух | на слух «ana punto lopez arroba correo punto es» → ana.lopez@correo.es | — |
+| 22 | O: письмо по признакам | Напишите о себе три фразы: имя и фамилия, возраст, откуда в…; образец: Me llamo Oleg Koval. Tengo treinta años… | — |
+| 23 | Q: тест | Что такое «el apellido»? → фамилия | — |
+| 24 | Q: тест | Какую фамилию диктуют: «ele, o, pe, e, zeta»? → López | — |
 
-Сигнатура: `T(text+table) M C×2 T(text+compare+compare+compare) C~×4 W×2 M C T(text) I~ I I~ I×2 C~ O Q×2`
+Сигнатура: `T(text+table) M C×2 T(text+compare+compare+compare) C~×4 W×2 M C T(text) I~ I×2 I~ I×2 C~ O Q×2`
 
 ## Урок `espanol_y_yo/lectura` — «Tres estudiantes, tres historias»
 
 - **Цель:** понять три истории учеников и написать свою.
-- **Длина:** 20 шагов, около 14 минут. **Новая лексика:** la canción, el compañero / la compañera, a menudo, la historia.
-- **Интерактив:** выбор 7, ввод 4, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 21 шаг, около 14 минут. **Новая лексика:** la canción, el compañero / la compañera, a menudo, la historia.
+- **Интерактив:** выбор 7, ввод 5, пары 2, группы 1, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -236,20 +245,21 @@
 | 6 | M: пары | Найдите пары по памяти: 3 пар (a menudo — часто…) | — |
 | 7 | I: ввод | песня → la canción | — |
 | 8 | I~: диктант | на слух «la historia» → la historia | — |
-| 9 | T: text + reading | Три ученика рассказывают, зачем им испанский и что им трудно. | — |
-| 10 | S: группы | ¿Quién?: Olga / Tom / Li | `historias` |
-| 11 | C: выбор | ¿Cuánto tiempo hace que Tom estudia español? → Seis meses. | `historias` |
-| 12 | C: выбор | ¿Para qué estudia español Li? → Para trabajar en un restaurante. | `historias` |
-| 13 | C: выбор | ¿Qué le cuesta a Olga? → La gramática. | `historias` |
-| 14 | C: выбор | ¿Quién practica español en el trabajo? → Olga. | `historias` |
-| 15 | I: ввод | ¿Desde cuándo vive Li en Madrid? → Desde septiembre | `historias` |
-| 16 | I: ввод | Как в тексте сказано «не бояться ошибок»? → no tener miedo de los errores | `historias` |
-| 17 | C~: выбор на слух | на слух «Escucho canciones a menudo.» → Я часто слушаю песни. | — |
-| 18 | C: выбор | Mis ___ de clase son de China y de Italia. → compañeros | — |
-| 19 | C: выбор | La ___ de Olga es muy bonita: vive en Valencia y trabaja en… → historia | — |
-| 20 | O: письмо по признакам | Напишите свою историю, 4–5 фраз: кто вы и откуда · давно ли…; образец: Me llamo Irina y soy de Leópolis. Hace … | — |
+| 9 | I: ввод | часто → a menudo | — |
+| 10 | T: text + reading | Три ученика рассказывают, зачем им испанский и что им трудно. | — |
+| 11 | S: группы | ¿Quién?: Olga / Tom / Li | `historias` |
+| 12 | C: выбор | ¿Cuánto tiempo hace que Tom estudia español? → Seis meses. | `historias` |
+| 13 | C: выбор | ¿Para qué estudia español Li? → Para trabajar en un restaurante. | `historias` |
+| 14 | C: выбор | ¿Qué le cuesta a Olga? → La gramática. | `historias` |
+| 15 | C: выбор | ¿Quién practica español en el trabajo? → Olga. | `historias` |
+| 16 | I: ввод | ¿Desde cuándo vive Li en Madrid? → Desde septiembre | `historias` |
+| 17 | I: ввод | Как в тексте сказано «не бояться ошибок»? → no tener miedo de los errores | `historias` |
+| 18 | C~: выбор на слух | на слух «Escucho canciones a menudo.» → Я часто слушаю песни. | — |
+| 19 | C: выбор | Mis ___ de clase son de China y de Italia. → compañeros | — |
+| 20 | C: выбор | La ___ de Olga es muy bonita: vive en Valencia y trabaja en… → historia | — |
+| 21 | O: письмо по признакам | Напишите свою историю, 4–5 фраз: кто вы и откуда · давно ли…; образец: Me llamo Irina y soy de Leópolis. Hace … | — |
 
-Сигнатура: `W×2 M W×2 M I I~ T(text+reading) S C@historias×4 I@historias×2 C~ C×2 O`
+Сигнатура: `W×2 M W×2 M I I~ I T(text+reading) S C@historias×4 I@historias×2 C~ C×2 O`
 
 ## Урок `espanol_y_yo/mision` — «Запись в школу и языковой обмен»
 
@@ -298,8 +308,8 @@
 ## Урок `espanol_y_yo/vocab_estudios_a2` — «Университет, перевод и чтение (facultad, traducir, lectura)»
 
 - **Цель:** говорить об учёбе на факультете, переводе, диктантах, оценках и литературе.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la facultad, el traductor / la traductora, traducir, la nota, el dictado, la lectura, el artículo, la literatura.
-- **Интерактив:** выбор 4, ввод 6, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la facultad, el traductor / la traductora, traducir, la nota, el dictado, la lectura, el artículo, la literatura.
+- **Интерактив:** выбор 4, ввод 8, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -315,26 +325,28 @@
 | 10 | W | новое слово: la lectura — чтение | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (el dictado — диктант…) | — |
 | 12 | I~: диктант | на слух «traducir» → traducir | — |
-| 13 | W | новое слово: el artículo — статья; артикль | — |
-| 14 | W | новое слово: la literatura — литература | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (el artículo — статья; артикль…) | — |
-| 16 | I: ввод | чтение → la lectura | — |
-| 17 | C~: выбор на слух | на слух «Traduzco un artículo de literatura espa…» → переводит статью по испанской литературе | — |
-| 18 | C~: выбор на слух | на слух «Mi amiga estudia en la facultad y saca …» → о подруге, которая учится на факультете… | — |
-| 19 | C: выбор | Какая форма «я» у глагола «traducir»? → traduzco | — |
-| 20 | I: ввод | статья; артикль → el artículo | — |
-| 21 | M: пары | Соедините пары: 6 пар (la facultad — факультет…) | — |
-| 22 | I: ввод | Я перевожу статью. → Traduzco un artículo | — |
-| 23 | I: ввод | чтение → la lectura | — |
-| 24 | I: ввод | факультет → la facultad | — |
+| 13 | I: ввод | оценка; заметка, записка → la nota | — |
+| 14 | W | новое слово: el artículo — статья; артикль | — |
+| 15 | W | новое слово: la literatura — литература | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (el artículo — статья; артикль…) | — |
+| 17 | I: ввод | чтение → la lectura | — |
+| 18 | I: ввод | диктант → el dictado | — |
+| 19 | C~: выбор на слух | на слух «Traduzco un artículo de literatura espa…» → переводит статью по испанской литературе | — |
+| 20 | C~: выбор на слух | на слух «Mi amiga estudia en la facultad y saca …» → о подруге, которая учится на факультете… | — |
+| 21 | C: выбор | Какая форма «я» у глагола «traducir»? → traduzco | — |
+| 22 | I: ввод | статья; артикль → el artículo | — |
+| 23 | M: пары | Соедините пары: 6 пар (la facultad — факультет…) | — |
+| 24 | I: ввод | Я перевожу статью. → Traduzco un artículo | — |
+| 25 | I: ввод | чтение → la lectura | — |
+| 26 | I: ввод | факультет → la facultad | — |
 
-Сигнатура: `W×2 M W×2 M V T(tip+more) W×2 M I~ W×2 M I C~×2 C I M I×3`
+Сигнатура: `W×2 M W×2 M V T(tip+more) W×2 M I~ I W×2 M I×2 C~×2 C I M I×3`
 
 ## Урок `espanol_y_yo/vocab_gramatica_a2` — «Язык грамматики (sustantivo, adjetivo, pronombre, gerundio)»
 
 - **Цель:** понимать грамматические термины на испанском (sustantivo, adjetivo, pronombre, preposición, infinitivo, gerundio, masculino, femenino).
-- **Длина:** 23 шага, около 10 минут. **Новая лексика:** el sustantivo, el adjetivo, el pronombre, la preposición, el infinitivo, el gerundio, masculino/a, femenino/a.
-- **Интерактив:** выбор 4, ввод 6, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el sustantivo, el adjetivo, el pronombre, la preposición, el infinitivo, el gerundio, masculino/a, femenino/a.
+- **Интерактив:** выбор 4, ввод 8, пары 4, группы 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -347,22 +359,24 @@
 | 7 | W | новое слово: el gerundio — герундий | — |
 | 8 | M: пары | Найдите пары по памяти: 3 пар (la preposición — предлог…) | — |
 | 9 | I~: диктант | на слух «el adjetivo» → el adjetivo | — |
-| 10 | W | новое слово: masculino/a — мужской (род) | — |
-| 11 | W | новое слово: femenino/a — женский (род) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (masculino/a — мужской (род)…) | — |
-| 13 | I: ввод | герундий → el gerundio | — |
-| 14 | S: группы | Распределите по категориям: Sustantivo / Adjetivo / Pronombre / Preposición | — |
-| 15 | C~: выбор на слух | на слух «Después de la preposición «para» usamos…» → после предлога para ставится инфинитив | — |
-| 16 | C~: выбор на слух | на слух «El sustantivo «mesa» es femenino.» → женского рода | — |
-| 17 | C: выбор |  → masculino/a | — |
-| 18 | C: выбор | К какой части речи относится слово «estudiando»? → el gerundio | — |
-| 19 | M: пары | Соедините пары: 6 пар (el sustantivo — существительное…) | — |
-| 20 | I: ввод | существительное → el sustantivo | — |
-| 21 | I: ввод | прилагательное → el adjetivo | — |
-| 22 | I: ввод | мужской (род) → masculino | — |
-| 23 | I: ввод | женский (род) → femenino | — |
+| 10 | I: ввод | местоимение → el pronombre | — |
+| 11 | W | новое слово: masculino/a — мужской (род) | — |
+| 12 | W | новое слово: femenino/a — женский (род) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (masculino/a — мужской (род)…) | — |
+| 14 | I: ввод | герундий → el gerundio | — |
+| 15 | I: ввод | предлог → la preposición | — |
+| 16 | S: группы | Распределите по категориям: Sustantivo / Adjetivo / Pronombre / Preposición | — |
+| 17 | C~: выбор на слух | на слух «Después de la preposición «para» usamos…» → после предлога para ставится инфинитив | — |
+| 18 | C~: выбор на слух | на слух «El sustantivo «mesa» es femenino.» → женского рода | — |
+| 19 | C: выбор |  → masculino/a | — |
+| 20 | C: выбор | К какой части речи относится слово «estudiando»? → el gerundio | — |
+| 21 | M: пары | Соедините пары: 6 пар (el sustantivo — существительное…) | — |
+| 22 | I: ввод | существительное → el sustantivo | — |
+| 23 | I: ввод | прилагательное → el adjetivo | — |
+| 24 | I: ввод | мужской (род) → masculino | — |
+| 25 | I: ввод | женский (род) → femenino | — |
 
-Сигнатура: `W×3 M W×3 M I~ W×2 M I S C~×2 V C M I×4`
+Сигнатура: `W×3 M W×3 M I~ I W×2 M I×2 S C~×2 V C M I×4`
 
 ## Урок `espanol_y_yo/escucha_vocab_estudios_a2` — «На слух · В университете»
 
@@ -400,8 +414,8 @@
 ## Урок `espanol_y_yo/vocab_aula_a2` — «Школа, канцтовары и способы учёбы (método, boli, carpeta, primaria)»
 
 - **Цель:** назвать школьные принадлежности, начальную школу, частные уроки и способ обучения.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el método, el tipo, el boli, la goma, la carpeta, la regla, el cole, la primaria.
-- **Интерактив:** выбор 3, ввод 7, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 12 минут. **Новая лексика:** el método, el tipo, el boli, la goma, la carpeta, la regla, el cole, la primaria.
+- **Интерактив:** выбор 3, ввод 9, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -414,21 +428,23 @@
 | 7 | W | новое слово: la regla — правило; линейка | — |
 | 8 | M: пары | Найдите пары по памяти: 3 пар (la goma — ластик, резинка…) | — |
 | 9 | I~: диктант | на слух «el tipo» → el tipo | — |
-| 10 | W | новое слово: el cole — школа (разг. от colegio) | — |
-| 11 | W | новое слово: la primaria — начальная школа | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (el cole — школа (разг. от colegio)…) | — |
-| 13 | I: ввод | правило; линейка → la regla | — |
-| 14 | C~: выбор на слух | на слух «En mi carpeta llevo un boli, una goma y…» → ручка, ластик и линейка | — |
-| 15 | C~: выбор на слух | на слух «Este método es muy bueno para las clase…» → для частных уроков | — |
-| 16 | C: выбор | Разговорное сокращение от «el colegio»: → el cole | — |
-| 17 | I: ввод | En ___ aprendemos a leer y escribir.В начальной школе мы уч… → la primaria | — |
-| 18 | M: пары | Соедините пары: 6 пар (el método — метод, способ…) | — |
-| 19 | I: ввод | папка → la carpeta | — |
-| 20 | I: ввод | ластик → la goma | — |
-| 21 | I: ввод | начальная школа → la primaria | — |
-| 22 | I: ввод | метод → el método | — |
+| 10 | I: ввод | ручка (разг. от bolígrafo) → el boli | — |
+| 11 | W | новое слово: el cole — школа (разг. от colegio) | — |
+| 12 | W | новое слово: la primaria — начальная школа | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (el cole — школа (разг. от colegio)…) | — |
+| 14 | I: ввод | правило; линейка → la regla | — |
+| 15 | C~: выбор на слух | на слух «En mi carpeta llevo un boli, una goma y…» → ручка, ластик и линейка | — |
+| 16 | C~: выбор на слух | на слух «Este método es muy bueno para las clase…» → для частных уроков | — |
+| 17 | C: выбор | Разговорное сокращение от «el colegio»: → el cole | — |
+| 18 | I: ввод | En ___ aprendemos a leer y escribir.В начальной школе мы уч… → la primaria | — |
+| 19 | I: ввод | школа (разг. от colegio) → el cole | — |
+| 20 | M: пары | Соедините пары: 6 пар (el método — метод, способ…) | — |
+| 21 | I: ввод | папка → la carpeta | — |
+| 22 | I: ввод | ластик → la goma | — |
+| 23 | I: ввод | начальная школа → la primaria | — |
+| 24 | I: ввод | метод → el método | — |
 
-Сигнатура: `W×3 M W×3 M I~ W×2 M I C~×2 C I M I×4`
+Сигнатура: `W×3 M W×3 M I~ I W×2 M I C~×2 C I×2 M I×4`
 
 ## Урок `espanol_y_yo/escucha_vocab_gramatica_a2` — «На слух · Разбираем предложение»
 
@@ -453,8 +469,8 @@
 ## Урок `espanol_y_yo/vocab_acciones_estudio` — «Действия на уроке (apuntar, repasar, corregir, borrar, faltar)»
 
 - **Цель:** использовать учебные глаголы (apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar).
-- **Длина:** 26 шагов, около 10 минут. **Новая лексика:** apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar.
-- **Интерактив:** выбор 4, ввод 8, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 28 шагов, около 11 минут. **Новая лексика:** apuntar, repasar, corregir, borrar, copiar, indicar, mostrar, faltar.
+- **Интерактив:** выбор 4, ввод 10, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -465,27 +481,29 @@
 | 5 | W | новое слово: borrar — стирать, удалять | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (corregir — исправлять…) | — |
 | 7 | I: ввод | повторять, проверять → repasar | — |
-| 8 | T: tip | «Пропустить занятие / отсутствовать на» — faltar a: Hoy Ana falta a clase. Второе значени… | — |
-| 9 | W | новое слово: copiar — копировать, списывать | — |
-| 10 | W | новое слово: indicar — указывать, показывать | — |
-| 11 | M: пары | Найдите пары по памяти: 3 пар (copiar — копировать, списывать…) | — |
-| 12 | I~: диктант | на слух «corregir» → corregir | — |
-| 13 | W | новое слово: mostrar — показывать | — |
-| 14 | W | новое слово: faltar — отсутствовать (faltar a); не хватать | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (mostrar — показывать…) | — |
-| 16 | I: ввод | указывать, показывать → indicar | — |
-| 17 | C~: выбор на слух | на слух «Apunto las palabras nuevas y las repaso…» → записывает новые слова и повторяет их к… | — |
-| 18 | C~: выбор на слух | на слух «Nunca falto a clase porque me encanta a…» → потому что обожает учиться | — |
-| 19 | C: выбор | Какой глагол значит «исправлять»? → corregir | — |
-| 20 | I: ввод | показывать → mostrar | — |
-| 21 | C: выбор | Какой глагол значит «указывать»? → indicar | — |
-| 22 | M: пары | Соедините пары: 6 пар (apuntar — записывать…) | — |
-| 23 | I: ввод | повторять → repasar | — |
-| 24 | I: ввод | копировать → copiar | — |
-| 25 | I: ввод | указывать → indicar | — |
-| 26 | I: ввод | стирать → borrar | — |
+| 8 | I: ввод | записывать, помечать → apuntar | — |
+| 9 | T: tip | «Пропустить занятие / отсутствовать на» — faltar a: Hoy Ana falta a clase. Второе значени… | — |
+| 10 | W | новое слово: copiar — копировать, списывать | — |
+| 11 | W | новое слово: indicar — указывать, показывать | — |
+| 12 | M: пары | Найдите пары по памяти: 3 пар (copiar — копировать, списывать…) | — |
+| 13 | I~: диктант | на слух «corregir» → corregir | — |
+| 14 | W | новое слово: mostrar — показывать | — |
+| 15 | W | новое слово: faltar — отсутствовать (faltar a); не хватать | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (mostrar — показывать…) | — |
+| 17 | I: ввод | указывать, показывать → indicar | — |
+| 18 | C~: выбор на слух | на слух «Apunto las palabras nuevas y las repaso…» → записывает новые слова и повторяет их к… | — |
+| 19 | C~: выбор на слух | на слух «Nunca falto a clase porque me encanta a…» → потому что обожает учиться | — |
+| 20 | C: выбор | Какой глагол значит «исправлять»? → corregir | — |
+| 21 | I: ввод | показывать → mostrar | — |
+| 22 | I: ввод | отсутствовать (faltar a); не хватать → faltar | — |
+| 23 | C: выбор | Какой глагол значит «указывать»? → indicar | — |
+| 24 | M: пары | Соедините пары: 6 пар (apuntar — записывать…) | — |
+| 25 | I: ввод | повторять → repasar | — |
+| 26 | I: ввод | копировать → copiar | — |
+| 27 | I: ввод | указывать → indicar | — |
+| 28 | I: ввод | стирать → borrar | — |
 
-Сигнатура: `W×2 M W×2 M I T(tip) W×2 M I~ W×2 M I C~×2 C I C M I×4`
+Сигнатура: `W×2 M W×2 M I×2 T(tip) W×2 M I~ W×2 M I C~×2 C I×2 C M I×4`
 
 ## Урок `espanol_y_yo/escucha_vocab_aula_a2` — «На слух · Что взять на занятия?»
 
@@ -510,8 +528,8 @@
 ## Урок `espanol_y_yo/vocab_progreso_a2` — «Прогресс в языке (castellano, poco a poco, comenzar, acabar)»
 
 - **Цель:** говорить о прогрессе (poco a poco, comenzar, acabar de, continuar, resultado, voz, carnet, clases particulares).
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** el castellano, el resultado, la voz, el carnet, comenzar, acabar, continuar, poco a poco.
-- **Интерактив:** выбор 4, ввод 7, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** el castellano, el resultado, la voz, el carnet, comenzar, acabar, continuar, poco a poco.
+- **Интерактив:** выбор 4, ввод 9, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -522,26 +540,28 @@
 | 5 | W | новое слово: el carnet — удостоверение (carnet de estudiante / d… | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (la voz — голос (en voz alta — всл……) | — |
 | 7 | I: ввод | Estoy muy contento con ___.Я очень доволен результатом. → el resultado | — |
-| 8 | T: tip | acabar de + инфинитив — одна из самых частых перифраз в Испании: означает «только что сде… | — |
-| 9 | W | новое слово: comenzar — начинать | — |
-| 10 | W | новое слово: acabar — заканчивать (acabar de + инф. — только … | — |
-| 11 | M: пары | Найдите пары по памяти: 3 пар (comenzar — начинать…) | — |
-| 12 | I: ввод | голос (en voz alta — вслух) (с артик… → la voz | — |
-| 13 | W | новое слово: continuar — продолжать | — |
-| 14 | W | новое слово: poco a poco — понемногу, постепенно | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (continuar — продолжать…) | — |
-| 16 | I~: диктант | на слух «acabar» → acabar | — |
-| 17 | C~: выбор на слух | на слух «Acabo de leer el artículo en voz alta.» → только что прочитал статью вслух | — |
-| 18 | C~: выбор на слух | на слух «Poco a poco tengo mejores resultados en…» → понемногу результаты становятся лучше | — |
-| 19 | C: выбор | Как сказать «студенческий билет»? → el carnet de estudiante | — |
-| 20 | I: ввод | продолжать → continuar | — |
-| 21 | C: выбор | Синоним глагола «empezar» (начинать): → comenzar | — |
-| 22 | M: пары | Соедините пары: 6 пар (el castellano — кастильский (испанский)…) | — |
-| 23 | I: ввод | удостоверение → el carnet | — |
-| 24 | I: ввод | продолжать → continuar | — |
-| 25 | I: ввод | Я только что закончил. → Acabo de terminar | — |
+| 8 | I: ввод | испанский (кастильский) язык → el castellano | — |
+| 9 | T: tip | acabar de + инфинитив — одна из самых частых перифраз в Испании: означает «только что сде… | — |
+| 10 | W | новое слово: comenzar — начинать | — |
+| 11 | W | новое слово: acabar — заканчивать (acabar de + инф. — только … | — |
+| 12 | M: пары | Найдите пары по памяти: 3 пар (comenzar — начинать…) | — |
+| 13 | I: ввод | голос (en voz alta — вслух) → la voz | — |
+| 14 | W | новое слово: continuar — продолжать | — |
+| 15 | W | новое слово: poco a poco — понемногу, постепенно | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (continuar — продолжать…) | — |
+| 17 | I~: диктант | на слух «acabar» → acabar | — |
+| 18 | I: ввод | начинать → comenzar | — |
+| 19 | C~: выбор на слух | на слух «Acabo de leer el artículo en voz alta.» → только что прочитал статью вслух | — |
+| 20 | C~: выбор на слух | на слух «Poco a poco tengo mejores resultados en…» → понемногу результаты становятся лучше | — |
+| 21 | C: выбор | Как сказать «студенческий билет»? → el carnet de estudiante | — |
+| 22 | I: ввод | продолжать → continuar | — |
+| 23 | C: выбор | Синоним глагола «empezar» (начинать): → comenzar | — |
+| 24 | M: пары | Соедините пары: 6 пар (el castellano — кастильский (испанский)…) | — |
+| 25 | I: ввод | удостоверение → el carnet | — |
+| 26 | I: ввод | продолжать → continuar | — |
+| 27 | I: ввод | Я только что закончил. → Acabo de terminar | — |
 
-Сигнатура: `W×2 M W×2 M I T(tip) W×2 M I W×2 M I~ C~×2 C I C M I×3`
+Сигнатура: `W×2 M W×2 M I×2 T(tip) W×2 M I W×2 M I~ I C~×2 C I C M I×3`
 
 ## Урок `espanol_y_yo/escucha_vocab_acciones_estudio` — «На слух · Проверяем тетрадь»
 
@@ -566,8 +586,8 @@
 ## Урок `espanol_y_yo/drill_espanol` — «Тренажёр: оценки сложности, наречия на -mente и частные уроки»
 
 - **Цель:** использовать прилагательные оценки (exacto, falso, simple, sencillo, complicado, común, singular), наречие exactamente и las clases particulares.
-- **Длина:** 26 шагов, около 11 минут. **Новая лексика:** exacto/a, falso/a, sencillo/a, simple, complicado/a, común, singular, las clases particulares.
-- **Интерактив:** выбор 6, ввод 5, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** exacto/a, falso/a, sencillo/a, simple, complicado/a, común, singular, las clases particulares.
+- **Интерактив:** выбор 6, ввод 7, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -583,22 +603,24 @@
 | 10 | W | новое слово: común — общий, распространённый | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (complicado/a — сложный, запутанный…) | — |
 | 12 | C: выбор |  → sencillo/a | — |
-| 13 | W | новое слово: singular — единственное число (грам.) | — |
-| 14 | W | новое слово: las clases particulares — частные уроки | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (singular — единственное число (грам……) | — |
-| 16 | I: ввод | Es un error muy ___.Это очень частая ошибка. → común | — |
-| 17 | C~: выбор на слух | на слух «Es un error muy común, pero la regla es…» → о частой ошибке и простом правиле | — |
-| 18 | C~: выбор на слух | на слух «Tomo clases particulares desde hace exa…» → ровно два месяца | — |
-| 19 | C: выбор | Антоним слова «sencillo» (простой): → complicado | — |
-| 20 | I~: диктант | на слух «singular» → singular | — |
-| 21 | C: выбор | В каком числе стоит слово «libro»? → en singular | — |
-| 22 | M: пары | Соедините пары: 6 пар (exacto — точный…) | — |
-| 23 | I: ввод | точно, ровно → exactamente | — |
-| 24 | I: ввод | Это очень частая ошибка. → Es un error muy común | — |
-| 25 | I: ввод | Эта тема сложная. → Este tema es complicado | — |
-| 26 | B: сборка | Tomo clases particulares desde hace seis meses. | — |
+| 13 | I: ввод | простой → simple | — |
+| 14 | W | новое слово: singular — единственное число (грам.) | — |
+| 15 | W | новое слово: las clases particulares — частные уроки | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (singular — единственное число (грам……) | — |
+| 17 | I: ввод | Es un error muy ___.Это очень частая ошибка. → común | — |
+| 18 | C~: выбор на слух | на слух «Es un error muy común, pero la regla es…» → о частой ошибке и простом правиле | — |
+| 19 | C~: выбор на слух | на слух «Tomo clases particulares desde hace exa…» → ровно два месяца | — |
+| 20 | C: выбор | Антоним слова «sencillo» (простой): → complicado | — |
+| 21 | I~: диктант | на слух «singular» → singular | — |
+| 22 | I: ввод | частные уроки → las clases particulares | — |
+| 23 | C: выбор | В каком числе стоит слово «libro»? → en singular | — |
+| 24 | M: пары | Соедините пары: 6 пар (exacto — точный…) | — |
+| 25 | I: ввод | точно, ровно → exactamente | — |
+| 26 | I: ввод | Это очень частая ошибка. → Es un error muy común | — |
+| 27 | I: ввод | Эта тема сложная. → Este tema es complicado | — |
+| 28 | B: сборка | Tomo clases particulares desde hace seis meses. | — |
 
-Сигнатура: `W×2 M W×2 M V T(tip) W×2 M V W×2 M I C~×2 C I~ C M I×3 B`
+Сигнатура: `W×2 M W×2 M V T(tip) W×2 M V I W×2 M I C~×2 C I~ I C M I×3 B`
 
 ## Урок `espanol_y_yo/escucha_vocab_progreso_a2` — «На слух · После экзамена»
 

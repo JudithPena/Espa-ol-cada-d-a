@@ -9,8 +9,8 @@
 ## Урок `aprender/noche_antes` — «La noche antes»
 
 - **Цель:** понять, что забыла Ирина.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** los apuntes, el nivel, memorizar, el manual.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** los apuntes, el nivel, memorizar, el manual.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -25,19 +25,21 @@
 | 9 | W | новое слово: el manual — учебник, руководство | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (memorizar — запоминать, заучивать…) | — |
 | 11 | I: ввод | уровень → el nivel | — |
-| 12 | M: пары | Соедините пары: 4 пар (los apuntes — конспекты…) | — |
-| 13 | T: text | Знаков «¿?» нет, а ударение на dónde осталось. | — |
-| 14 | C: выбор | No sé dónde están. → Вопрос внутри фразы. | — |
-| 15 | I~: диктант | на слух «memorizar» → memorizar | — |
-| 16 | I: ввод | Дашь мне свои конспекты? ¿Me dejas tus ___? → apuntes | — |
-| 17 | I: ввод | Уровень воды в реке поднялся. El ___ del río ha subido. → nivel | — |
-| 18 | I: ввод | Он выучил это наизусть за час. Lo ___ en una hora. → memorizó | — |
-| 19 | I: ввод | Прочти инструкцию, прежде чем включать. Lee el ___ antes de… → manual | — |
-| 20 | C~: выбор на слух | на слух «El nivel del río ha subido.» → Уровень воды в реке поднялся. | — |
-| 21 | C~: выбор на слух | на слух «Lee el manual antes de encenderlo.» → Прочти инструкцию, прежде чем включать. | — |
-| 22 | B: сборка | ¿Me dejas tus apuntes? | — |
+| 12 | I: ввод | конспекты → los apuntes | — |
+| 13 | M: пары | Соедините пары: 4 пар (los apuntes — конспекты…) | — |
+| 14 | T: text | Знаков «¿?» нет, а ударение на dónde осталось. | — |
+| 15 | C: выбор | No sé dónde están. → Вопрос внутри фразы. | — |
+| 16 | I~: диктант | на слух «memorizar» → memorizar | — |
+| 17 | I: ввод | учебник, руководство → el manual | — |
+| 18 | I: ввод | Дашь мне свои конспекты? ¿Me dejas tus ___? → apuntes | — |
+| 19 | I: ввод | Уровень воды в реке поднялся. El ___ del río ha subido. → nivel | — |
+| 20 | I: ввод | Он выучил это наизусть за час. Lo ___ en una hora. → memorizó | — |
+| 21 | I: ввод | Прочти инструкцию, прежде чем включать. Lee el ___ antes de… → manual | — |
+| 22 | C~: выбор на слух | на слух «El nivel del río ha subido.» → Уровень воды в реке поднялся. | — |
+| 23 | C~: выбор на слух | на слух «Lee el manual antes de encenderlo.» → Прочти инструкцию, прежде чем включать. | — |
+| 24 | B: сборка | ¿Me dejas tus apuntes? | — |
 
-Сигнатура: `T(text+dialogue) C@cocina_noche×3 W×2 M W×2 M I M T(text) C I~ I×4 C~×2 B`
+Сигнатура: `T(text+dialogue) C@cocina_noche×3 W×2 M W×2 M I×2 M T(text) C I~ I×5 C~×2 B`
 
 ## Урок `aprender/no_se_si` — «No sé si, no sé cuándo»
 
@@ -75,8 +77,8 @@
 ## Урок `aprender/vocab_materias` — «¿Qué estudiaste?»
 
 - **Цель:** назвать учебные предметы.
-- **Длина:** 38 шагов, около 16 минут. **Новая лексика:** la materia, la física, la química, la biología, la filosofía, la psicología, el cálculo, sumar.
-- **Интерактив:** выбор 12, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la materia, la física, la química, la biología, la filosofía, la psicología, el cálculo, sumar.
+- **Интерактив:** выбор 12, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -88,38 +90,40 @@
 | 6 | W | новое слово: la biología — биология | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la química — химия…) | — |
 | 8 | I: ввод | ___ lo explica casi todo.Физика объясняет почти всё. → la física | — |
-| 9 | M: пары | Соедините пары: 4 пар (la materia — учебный предмет…) | — |
-| 10 | W | новое слово: la filosofía — философия | — |
-| 11 | W | новое слово: la psicología — психология | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la filosofía — философия…) | — |
-| 13 | I: ввод | химия → la química | — |
-| 14 | W | новое слово: el cálculo — расчёт, вычисление | — |
-| 15 | W | новое слово: sumar — складывать, прибавлять | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el cálculo — расчёт, вычисление…) | — |
-| 17 | I~: диктант | на слух «la psicología» → la psicología | — |
-| 18 | C: выбор | Se lo tomó con ___. — Он отнёсся к этому философски. → filosofía | — |
-| 19 | C: выбор | Usó la ___ con el niño. — С ребёнком он применил психологию. → psicología | — |
-| 20 | C: выбор | Se me da mal el ___. — Мне плохо даётся счёт. → cálculo | — |
-| 21 | I: ввод | расчёт, вычисление → el cálculo | — |
-| 22 | C: выбор | Sabe ___, pero no restar. — Он умеет складывать, но не вычи… → sumar | — |
-| 23 | T: dialogue | Школьные истории | — |
-| 24 | C: выбор | ¿Por qué tuvieron clase en el patio? → Ana estropeó el aula. | `recuerdos` |
-| 25 | C: выбор | ¿Qué materia le gustaba a Irina? → Historia. | `recuerdos` |
-| 26 | C: выбор | ¿Cómo aprobó Pablo Filosofía? → Con una respuesta corta. | `recuerdos` |
-| 27 | I: ввод | Это трудный предмет. Es una ___ difícil. → materia | — |
-| 28 | I: ввод | Между ними химия. Entre ellos hay ___. → química | — |
-| 29 | I: ввод | Он отнёсся к этому философски. Se lo tomó con ___. → filosofía | — |
-| 30 | I: ввод | Мне плохо даётся счёт. Se me da mal el ___. → cálculo | — |
-| 31 | C: выбор | el álgebra → алгебра | — |
-| 32 | C: выбор | la geometría → геометрия | — |
-| 33 | C: выбор | las económicas → экономика (как предмет) | — |
-| 34 | I: ввод | Dos y dos son cuatro: eso es ___. → sumar | — |
-| 35 | I: ввод | La ciencia de los animales y las plantas: la ___. → biología | — |
-| 36 | C~: выбор на слух | на слух «Suspendí Física.» → Я провалил физику. | — |
-| 37 | C~: выбор на слух | на слух «Se lo tomó con filosofía.» → Он отнёсся к этому философски. | — |
-| 38 | B: сборка | Sabe sumar, pero no restar. | — |
+| 9 | I: ввод | учебный предмет → la materia | — |
+| 10 | M: пары | Соедините пары: 4 пар (la materia — учебный предмет…) | — |
+| 11 | W | новое слово: la filosofía — философия | — |
+| 12 | W | новое слово: la psicología — психология | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la filosofía — философия…) | — |
+| 14 | I: ввод | химия → la química | — |
+| 15 | I: ввод | биология → la biología | — |
+| 16 | W | новое слово: el cálculo — расчёт, вычисление | — |
+| 17 | W | новое слово: sumar — складывать, прибавлять | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (el cálculo — расчёт, вычисление…) | — |
+| 19 | I~: диктант | на слух «la psicología» → la psicología | — |
+| 20 | C: выбор | Se lo tomó con ___. — Он отнёсся к этому философски. → filosofía | — |
+| 21 | C: выбор | Usó la ___ con el niño. — С ребёнком он применил психологию. → psicología | — |
+| 22 | C: выбор | Se me da mal el ___. — Мне плохо даётся счёт. → cálculo | — |
+| 23 | I: ввод | расчёт, вычисление → el cálculo | — |
+| 24 | C: выбор | Sabe ___, pero no restar. — Он умеет складывать, но не вычи… → sumar | — |
+| 25 | T: dialogue | Школьные истории | — |
+| 26 | C: выбор | ¿Por qué tuvieron clase en el patio? → Ana estropeó el aula. | `recuerdos` |
+| 27 | C: выбор | ¿Qué materia le gustaba a Irina? → Historia. | `recuerdos` |
+| 28 | C: выбор | ¿Cómo aprobó Pablo Filosofía? → Con una respuesta corta. | `recuerdos` |
+| 29 | I: ввод | Это трудный предмет. Es una ___ difícil. → materia | — |
+| 30 | I: ввод | Между ними химия. Entre ellos hay ___. → química | — |
+| 31 | I: ввод | Он отнёсся к этому философски. Se lo tomó con ___. → filosofía | — |
+| 32 | I: ввод | Мне плохо даётся счёт. Se me da mal el ___. → cálculo | — |
+| 33 | C: выбор | el álgebra → алгебра | — |
+| 34 | C: выбор | la geometría → геометрия | — |
+| 35 | C: выбор | las económicas → экономика (как предмет) | — |
+| 36 | I: ввод | Dos y dos son cuatro: eso es ___. → sumar | — |
+| 37 | I: ввод | La ciencia de los animales y las plantas: la ___. → biología | — |
+| 38 | C~: выбор на слух | на слух «Suspendí Física.» → Я провалил физику. | — |
+| 39 | C~: выбор на слух | на слух «Se lo tomó con filosofía.» → Он отнёсся к этому философски. | — |
+| 40 | B: сборка | Sabe sumar, pero no restar. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I W×2 M I~ C×3 I C T(dialogue) C@recuerdos×3 I×4 C×3 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I×2 W×2 M I~ C×3 I C T(dialogue) C@recuerdos×3 I×4 C×3 I×2 C~×2 B`
 
 ## Урок `aprender/escucha_materias` — «На слух · Предметы и конспекты»
 
@@ -182,8 +186,8 @@
 ## Урок `aprender/vocab_escuela` — «De Primaria a Bachillerato»
 
 - **Цель:** назвать ступени образования.
-- **Длина:** 35 шагов, около 15 минут. **Новая лексика:** la educación, primario/a, la Secundaria, secundario/a, el Bachillerato, el trimestre, el semestre, inicial.
-- **Интерактив:** выбор 10, ввод 9, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la educación, primario/a, la Secundaria, secundario/a, el Bachillerato, el trimestre, el semestre, inicial.
+- **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -200,30 +204,32 @@
 | 11 | W | новое слово: el trimestre — четверть, триместр | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (el Bachillerato — старшие классы (16–18 ле……) | — |
 | 13 | C: выбор |  → secundario/a | — |
-| 14 | W | новое слово: el semestre — семестр | — |
-| 15 | W | новое слово: inicial — начальный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el semestre — семестр…) | — |
-| 17 | I~: диктант | на слух «el Bachillerato» → el Bachillerato | — |
-| 18 | C: выбор | Hizo el ___ en Cádiz. — Он окончил старшие классы в Кадисе. → Bachillerato | — |
-| 19 | C: выбор | Aprobé el segundo ___. — Я сдал второй триместр. → trimestre | — |
-| 20 | C: выбор | El ___ acaba en junio. — Семестр заканчивается в июне. → semestre | — |
-| 21 | I: ввод | El nivel ___ es A1.Начальный уровень — A1. → inicial | — |
-| 22 | C: выбор | La letra ___ va en rojo. — Начальная буква выделена красным. → inicial | — |
-| 23 | T: dialogue | Две школы | — |
-| 24 | C: выбор | ¿Cuántos años hay entre el principio y el final de la escue… → Doce. | `tabla` |
-| 25 | C: выбор | ¿Cómo se divide el año en la universidad? → En dos partes. | `tabla` |
-| 26 | C: выбор | ¿Qué hay que pagar? → Los libros. | `tabla` |
-| 27 | I: ввод | Он работает в сфере образования. Trabaja en ___. → educación | — |
-| 28 | I: ввод | В средней школе я завалил три предмета. En ___ suspendí tre… → Secundaria | — |
-| 29 | I: ввод | Он окончил старшие классы в Кадисе. Hizo el ___ en Cádiz. → Bachillerato | — |
-| 30 | I: ввод | Начальная буква выделена красным. La letra ___ va en rojo. → inicial | — |
-| 31 | I: ввод | Tres meses de clase: un ___. → trimestre | — |
-| 32 | I: ввод | No es lo más importante, es ___. → secundario | — |
-| 33 | C~: выбор на слух | на слух «Es un color primario.» → Это основной цвет. | — |
-| 34 | C~: выбор на слух | на слух «El semestre acaba en junio.» → Семестр заканчивается в июне. | — |
-| 35 | B: сборка | El Bachillerato dura dos años. | — |
+| 14 | I: ввод | средняя школа (12–16 лет) → la Secundaria | — |
+| 15 | W | новое слово: el semestre — семестр | — |
+| 16 | W | новое слово: inicial — начальный | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (el semestre — семестр…) | — |
+| 18 | I~: диктант | на слух «el Bachillerato» → el Bachillerato | — |
+| 19 | I: ввод | четверть, триместр → el trimestre | — |
+| 20 | C: выбор | Hizo el ___ en Cádiz. — Он окончил старшие классы в Кадисе. → Bachillerato | — |
+| 21 | C: выбор | Aprobé el segundo ___. — Я сдал второй триместр. → trimestre | — |
+| 22 | C: выбор | El ___ acaba en junio. — Семестр заканчивается в июне. → semestre | — |
+| 23 | I: ввод | El nivel ___ es A1.Начальный уровень — A1. → inicial | — |
+| 24 | C: выбор | La letra ___ va en rojo. — Начальная буква выделена красным. → inicial | — |
+| 25 | T: dialogue | Две школы | — |
+| 26 | C: выбор | ¿Cuántos años hay entre el principio y el final de la escue… → Doce. | `tabla` |
+| 27 | C: выбор | ¿Cómo se divide el año en la universidad? → En dos partes. | `tabla` |
+| 28 | C: выбор | ¿Qué hay que pagar? → Los libros. | `tabla` |
+| 29 | I: ввод | Он работает в сфере образования. Trabaja en ___. → educación | — |
+| 30 | I: ввод | В средней школе я завалил три предмета. En ___ suspendí tre… → Secundaria | — |
+| 31 | I: ввод | Он окончил старшие классы в Кадисе. Hizo el ___ en Cádiz. → Bachillerato | — |
+| 32 | I: ввод | Начальная буква выделена красным. La letra ___ va en rojo. → inicial | — |
+| 33 | I: ввод | Tres meses de clase: un ___. → trimestre | — |
+| 34 | I: ввод | No es lo más importante, es ___. → secundario | — |
+| 35 | C~: выбор на слух | на слух «Es un color primario.» → Это основной цвет. | — |
+| 36 | C~: выбор на слух | на слух «El semestre acaba en junio.» → Семестр заканчивается в июне. | — |
+| 37 | B: сборка | El Bachillerato dura dos años. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V W×2 M I~ C×3 I C T(dialogue) C@tabla×3 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M V I W×2 M I~ I C×3 I C T(dialogue) C@tabla×3 I×6 C~×2 B`
 
 ## Урок `aprender/repaso_1` — «Вспоминаем · вести · заявка»
 
@@ -249,8 +255,8 @@
 ## Урок `aprender/sistema` — «De cero a diez»
 
 - **Цель:** понять, как устроены испанская школа и оценки.
-- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** el notable, el aprobado, el suspenso, la nota final.
-- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 27 шагов, около 13 минут. **Новая лексика:** el notable, el aprobado, el suspenso, la nota final.
+- **Интерактив:** выбор 7, ввод 10, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -262,31 +268,33 @@
 | 6 | W | новое слово: la nota final — итоговая оценка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el suspenso — «неудовлетворительно», д……) | — |
 | 8 | I~: диктант | на слух «el notable» → el notable | — |
-| 9 | M: пары | Соедините пары: 4 пар (el notable — «хорошо» (7–8 из 10)…) | — |
-| 10 | I: ввод | ___ es un siete.Итоговая оценка — семь. → la nota final | — |
-| 11 | T: reading + table | La escuela española, explicada a una madre rusa | — |
-| 12 | C: выбор | ¿Qué parte de la escuela no es obligatoria? → El Bachillerato. | `notas_es` |
-| 13 | C: выбор | ¿Qué nota es un siete? → Un notable. | `notas_es` |
-| 14 | C: выбор | ¿Por qué no hay que alegrarse de un cinco? → En España es una nota baja. | `notas_es` |
-| 15 | C: выбор | ¿Cuándo se saben las notas finales? → En julio. | `notas_es` |
-| 16 | C: выбор | ¿Qué le parece a Irina un ocho? → Poco. | `notas_es` |
-| 17 | I: ввод | Три «хорошо» и девятка. Tres ___ y un nueve. → notables | — |
-| 18 | I: ввод | По химии у меня «удовлетворительно». Tengo un ___ en Químic… → aprobado | — |
-| 19 | I: ввод | Две двойки — не конец света. Dos ___ no son el fin del mund… → suspensos | — |
-| 20 | I: ввод | Как считается итоговая оценка? ¿Cómo se calcula la ___? → nota final | — |
-| 21 | I: ввод | Un ocho en España es un ___. → notable | — |
-| 22 | I: ввод | Un tres en España es un ___. → suspenso | — |
-| 23 | C~: выбор на слух | на слух «Con un aprobado me basta.» → Мне хватит и тройки. | — |
-| 24 | C~: выбор на слух | на слух «¿Cómo se calcula la nota final?» → Как считается итоговая оценка? | — |
-| 25 | B: сборка | Dos suspensos no son el fin del mundo. | — |
+| 9 | I: ввод | «зачтено», «удовлетворительно» → el aprobado | — |
+| 10 | M: пары | Соедините пары: 4 пар (el notable — «хорошо» (7–8 из 10)…) | — |
+| 11 | I: ввод | ___ es un siete.Итоговая оценка — семь. → la nota final | — |
+| 12 | I: ввод | «неудовлетворительно», двойка → el suspenso | — |
+| 13 | T: reading + table | La escuela española, explicada a una madre rusa | — |
+| 14 | C: выбор | ¿Qué parte de la escuela no es obligatoria? → El Bachillerato. | `notas_es` |
+| 15 | C: выбор | ¿Qué nota es un siete? → Un notable. | `notas_es` |
+| 16 | C: выбор | ¿Por qué no hay que alegrarse de un cinco? → En España es una nota baja. | `notas_es` |
+| 17 | C: выбор | ¿Cuándo se saben las notas finales? → En julio. | `notas_es` |
+| 18 | C: выбор | ¿Qué le parece a Irina un ocho? → Poco. | `notas_es` |
+| 19 | I: ввод | Три «хорошо» и девятка. Tres ___ y un nueve. → notables | — |
+| 20 | I: ввод | По химии у меня «удовлетворительно». Tengo un ___ en Químic… → aprobado | — |
+| 21 | I: ввод | Две двойки — не конец света. Dos ___ no son el fin del mund… → suspensos | — |
+| 22 | I: ввод | Как считается итоговая оценка? ¿Cómo se calcula la ___? → nota final | — |
+| 23 | I: ввод | Un ocho en España es un ___. → notable | — |
+| 24 | I: ввод | Un tres en España es un ___. → suspenso | — |
+| 25 | C~: выбор на слух | на слух «Con un aprobado me basta.» → Мне хватит и тройки. | — |
+| 26 | C~: выбор на слух | на слух «¿Cómo se calcula la nota final?» → Как считается итоговая оценка? | — |
+| 27 | B: сборка | Dos suspensos no son el fin del mundo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M I T(reading+table) C@notas_es×5 I×6 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M I×2 T(reading+table) C@notas_es×5 I×6 C~×2 B`
 
 ## Урок `aprender/recordar` — «Recuerdo, me acuerdo de»
 
 - **Цель:** вспомнить — двумя способами.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** la mente, el sentido.
-- **Интерактив:** выбор 5, ввод 8, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** la mente, el sentido.
+- **Интерактив:** выбор 5, ввод 9, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -304,20 +312,21 @@
 | 12 | I: ввод | Мне пришла в голову мысль. Me vino a la ___ una idea. → mente | — |
 | 13 | I: ввод | У него есть чувство юмора. Tiene ___ del humor. → sentido | — |
 | 14 | I: ввод | смысл; чувство → el sentido | — |
-| 15 | C~: выбор на слух | на слух «Recuérdame que llame a Tom.» → Напомни мне позвонить Тому. | — |
-| 16 | C~: выбор на слух | на слух «Me recuerdas a tu padre.» → Ты напоминаешь мне своего отца. | — |
-| 17 | B: сборка | No me acuerdo de dónde aparqué. | — |
-| 18 | I: ввод | Ты меня помнишь? → ¿Te acuerdas de mí? | — |
-| 19 | I: ввод | Я этого не помню. → No me acuerdo de eso | — |
-| 20 | O: письмо по признакам | Что вы помните о первом дне в школе и чего не помните? Испо…; образец: Me acuerdo de la mochila: era más grand… | — |
+| 15 | I: ввод | ум, сознание → la mente | — |
+| 16 | C~: выбор на слух | на слух «Recuérdame que llame a Tom.» → Напомни мне позвонить Тому. | — |
+| 17 | C~: выбор на слух | на слух «Me recuerdas a tu padre.» → Ты напоминаешь мне своего отца. | — |
+| 18 | B: сборка | No me acuerdo de dónde aparqué. | — |
+| 19 | I: ввод | Ты меня помнишь? → ¿Te acuerdas de mí? | — |
+| 20 | I: ввод | Я этого не помню. → No me acuerdo de eso | — |
+| 21 | O: письмо по признакам | Что вы помните о первом дне в школе и чего не помните? Испо…; образец: Me acuerdo de la mochila: era más grand… | — |
 
-Сигнатура: `T(compare+note) C×3 I×3 W×2 M×2 I×3 C~×2 B I×2 O`
+Сигнатура: `T(compare+note) C×3 I×3 W×2 M×2 I×4 C~×2 B I×2 O`
 
 ## Урок `aprender/vocab_apuntarse` — «Quería apuntarme»
 
 - **Цель:** записаться на курс.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** apuntarse a, la matrícula, matricularse en, inscribir, ingresar en, la beca, el certificado, el diploma.
-- **Интерактив:** выбор 9, ввод 10, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 39 шагов, около 17 минут. **Новая лексика:** apuntarse a, la matrícula, matricularse en, inscribir, ingresar en, la beca, el certificado, el diploma.
+- **Интерактив:** выбор 9, ввод 12, сборка 3, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -329,37 +338,39 @@
 | 6 | W | новое слово: inscribir — записать, зачислить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (matricularse en — записаться, поступить на…) | — |
 | 8 | I: ввод | записаться на → apuntarse a | — |
-| 9 | C: выбор | ¿___ la cena? — Пойдёшь с нами на ужин? → Te apuntas a | — |
-| 10 | C: выбор | Se abre la ___ en julio. — Запись открывается в июле. → matrícula | — |
-| 11 | C: выбор | Quiero ___ un curso. — Хочу записаться на курс. → matricularme en | — |
-| 12 | C: выбор | ¿Puedo ___ a dos personas? — Можно записать двоих? → inscribir | — |
-| 13 | W | новое слово: ingresar en — поступать в | — |
-| 14 | W | новое слово: la beca — стипендия | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (ingresar en — поступать в…) | — |
-| 16 | I~: диктант | на слух «inscribir» → inscribir | — |
-| 17 | W | новое слово: el certificado — справка, свидетельство | — |
-| 18 | W | новое слово: el diploma — диплом, грамота | — |
-| 19 | M: пары | Найдите пары по памяти: 3 пар (el certificado — справка, свидетельство…) | — |
-| 20 | I: ввод | поступать в → ingresar en | — |
-| 21 | M: пары | Соедините пары: 4 пар (ingresar en — поступать в…) | — |
-| 22 | I: ввод | Colgó ___ en la cocina.Он повесил диплом на кухне. → el diploma | — |
-| 23 | T: dialogue | В секретариате | — |
-| 24 | C: выбор | ¿Por qué no sabe Irina a qué nivel apuntarse? → Todavía no ha hecho el examen. | `secretaria_esc` |
-| 25 | C: выбор | ¿Cuándo sabrá el resultado? → En tres semanas. | `secretaria_esc` |
-| 26 | C: выбор | ¿Qué recibe el alumno al final del curso? → Un papel oficial. | `secretaria_esc` |
-| 27 | I: ввод | Запись открывается в июле. Se abre la ___ en julio. → matrícula | — |
-| 28 | I: ввод | Можно записать двоих? ¿Puedo ___ a dos personas? → inscribir | — |
-| 29 | I: ввод | Он живёт на стипендию. Vive de la ___. → beca | — |
-| 30 | I: ввод | Ему дали грамоту за пунктуальность. Le dieron un ___ por ll… → diploma | — |
-| 31 | B: сборка | Me apunto a un curso de baile. | — |
-| 32 | B: сборка | Se matriculó en Biología. | — |
-| 33 | B: сборка | Ingresó en la universidad a los veinte. | — |
-| 34 | I: ввод | Es el dinero que dan para estudiar: la ___. → beca | — |
-| 35 | I: ввод | Quiero hacer un curso: me ___ mañana. → apunto | — |
-| 36 | C~: выбор на слух | на слух «Se abre la matrícula en julio.» → Запись открывается в июле. | — |
-| 37 | C~: выбор на слух | на слух «Necesito un certificado de nivel.» → Мне нужен сертификат об уровне. | — |
+| 9 | I: ввод | запись, плата за обучение → la matrícula | — |
+| 10 | C: выбор | ¿___ la cena? — Пойдёшь с нами на ужин? → Te apuntas a | — |
+| 11 | C: выбор | Se abre la ___ en julio. — Запись открывается в июле. → matrícula | — |
+| 12 | C: выбор | Quiero ___ un curso. — Хочу записаться на курс. → matricularme en | — |
+| 13 | C: выбор | ¿Puedo ___ a dos personas? — Можно записать двоих? → inscribir | — |
+| 14 | W | новое слово: ingresar en — поступать в | — |
+| 15 | W | новое слово: la beca — стипендия | — |
+| 16 | M: пары | Найдите пары по памяти: 3 пар (ingresar en — поступать в…) | — |
+| 17 | I~: диктант | на слух «inscribir» → inscribir | — |
+| 18 | W | новое слово: el certificado — справка, свидетельство | — |
+| 19 | W | новое слово: el diploma — диплом, грамота | — |
+| 20 | M: пары | Найдите пары по памяти: 3 пар (el certificado — справка, свидетельство…) | — |
+| 21 | I: ввод | поступать в → ingresar en | — |
+| 22 | I: ввод | стипендия → la beca | — |
+| 23 | M: пары | Соедините пары: 4 пар (ingresar en — поступать в…) | — |
+| 24 | I: ввод | Colgó ___ en la cocina.Он повесил диплом на кухне. → el diploma | — |
+| 25 | T: dialogue | В секретариате | — |
+| 26 | C: выбор | ¿Por qué no sabe Irina a qué nivel apuntarse? → Todavía no ha hecho el examen. | `secretaria_esc` |
+| 27 | C: выбор | ¿Cuándo sabrá el resultado? → En tres semanas. | `secretaria_esc` |
+| 28 | C: выбор | ¿Qué recibe el alumno al final del curso? → Un papel oficial. | `secretaria_esc` |
+| 29 | I: ввод | Запись открывается в июле. Se abre la ___ en julio. → matrícula | — |
+| 30 | I: ввод | Можно записать двоих? ¿Puedo ___ a dos personas? → inscribir | — |
+| 31 | I: ввод | Он живёт на стипендию. Vive de la ___. → beca | — |
+| 32 | I: ввод | Ему дали грамоту за пунктуальность. Le dieron un ___ por ll… → diploma | — |
+| 33 | B: сборка | Me apunto a un curso de baile. | — |
+| 34 | B: сборка | Se matriculó en Biología. | — |
+| 35 | B: сборка | Ingresó en la universidad a los veinte. | — |
+| 36 | I: ввод | Es el dinero que dan para estudiar: la ___. → beca | — |
+| 37 | I: ввод | Quiero hacer un curso: me ___ mañana. → apunto | — |
+| 38 | C~: выбор на слух | на слух «Se abre la matrícula en julio.» → Запись открывается в июле. | — |
+| 39 | C~: выбор на слух | на слух «Necesito un certificado de nivel.» → Мне нужен сертификат об уровне. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I C×4 W×2 M I~ W×2 M I M I T(dialogue) C@secretaria_esc×3 I×4 B×3 I×2 C~×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 C×4 W×2 M I~ W×2 M I×2 M I T(dialogue) C@secretaria_esc×3 I×4 B×3 I×2 C~×2`
 
 ## Урок `aprender/repaso_2` — «Вспоминаем · путь · тема»
 
@@ -385,8 +396,8 @@
 ## Урок `aprender/terminos` — «El idioma del manual»
 
 - **Цель:** понять испанский учебник испанского.
-- **Длина:** 24 шага, около 9 минут. **Новая лексика:** el género, el signo, inferior.
-- **Интерактив:** выбор 11, ввод 6, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 26 шагов, около 10 минут. **Новая лексика:** el género, el signo, inferior.
+- **Интерактив:** выбор 11, ввод 8, сборка 1, пары 2; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -407,21 +418,23 @@
 | 15 | I: ввод | Какой жанр кино тебе нравится? ¿Qué ___ de películas te gus… → género | — |
 | 16 | I: ввод | Это хороший знак. Es un buen ___. → signo | — |
 | 17 | I: ввод | Está en la parte ___ de la página.Это внизу страницы. → inferior | — |
-| 18 | I: ввод | Его уровень ниже моего. Tiene un nivel ___ al mío. → inferior | — |
-| 19 | C~: выбор на слух | на слух «¿De qué género es «mano»?» → Какого рода слово mano? | — |
-| 20 | B: сборка | Está en la parte inferior de la página. | — |
-| 21 | I: ввод | «Problema» es de género ___. (masculino / femenino) → masculino | — |
-| 22 | I: ввод | El participio de «escribir» es ___. → escrito | — |
-| 23 | C~: выбор на слух | на слух «Es un buen signo.» → Это хороший знак. | — |
-| 24 | C~: выбор на слух | на слух «Tiene un nivel inferior al mío.» → Его уровень ниже моего. | — |
+| 18 | I: ввод | род; жанр → el género | — |
+| 19 | I: ввод | знак → el signo | — |
+| 20 | I: ввод | Его уровень ниже моего. Tiene un nivel ___ al mío. → inferior | — |
+| 21 | C~: выбор на слух | на слух «¿De qué género es «mano»?» → Какого рода слово mano? | — |
+| 22 | B: сборка | Está en la parte inferior de la página. | — |
+| 23 | I: ввод | «Problema» es de género ___. (masculino / femenino) → masculino | — |
+| 24 | I: ввод | El participio de «escribir» es ___. → escrito | — |
+| 25 | C~: выбор на слух | на слух «Es un buen signo.» → Это хороший знак. | — |
+| 26 | C~: выбор на слух | на слух «Tiene un nivel inferior al mío.» → Его уровень ниже моего. | — |
 
-Сигнатура: `T(text+table) C×8 W×3 M×2 I×4 C~ B I×2 C~×2`
+Сигнатура: `T(text+table) C×8 W×3 M×2 I×6 C~ B I×2 C~×2`
 
 ## Урок `aprender/vocab_clase` — «En el aula y fuera de ella»
 
 - **Цель:** говорить о том, как и где учатся.
-- **Длина:** 32 шага, около 13 минут. **Новая лексика:** la sala de lectura, la tiza, la conferencia, el control, oralmente, la enseñanza a distancia, ausente.
-- **Интерактив:** выбор 8, ввод 9, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Длина:** 34 шага, около 15 минут. **Новая лексика:** la sala de lectura, la tiza, la conferencia, el control, oralmente, la enseñanza a distancia, ausente.
+- **Интерактив:** выбор 8, ввод 11, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -433,32 +446,34 @@
 | 6 | W | новое слово: el control — контрольная; контроль | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la conferencia — лекция, доклад…) | — |
 | 8 | I: ввод | мел → la tiza | — |
-| 9 | M: пары | Соедините пары: 4 пар (la sala de lectura — читальный зал…) | — |
-| 10 | W | новое слово: oralmente — устно | — |
-| 11 | W | новое слово: la enseñanza a distancia — дистанционное обучение | — |
-| 12 | W | новое слово: ausente — отсутствующий | — |
-| 13 | M: пары | Найдите пары по памяти: 3 пар (oralmente — устно…) | — |
-| 14 | I~: диктант | на слух «la conferencia» → la conferencia | — |
-| 15 | C: выбор | Se puede hacer ___ o por escrito. — Можно сделать устно или… → oralmente | — |
-| 16 | C: выбор | La ___ no es para todos. — Дистанционное обучение подходит … → enseñanza a distancia | — |
-| 17 | C: выбор | Estaba ___, mirando la ventana. — Он отсутствующе смотрел в… → ausente | — |
-| 18 | I: ввод | отсутствующий → ausente | — |
-| 19 | T: dialogue | Перед дверью | — |
-| 20 | C: выбор | ¿Qué parte va primero? → La escrita. | `pasillo_ex` |
-| 21 | C: выбор | ¿Con quién estudió Irina en casa? → Con un amigo. | `pasillo_ex` |
-| 22 | C: выбор | ¿Cuánto tiempo lleva enseñando la profesora? → Treinta años. | `pasillo_ex` |
-| 23 | I: ввод | У него мел на пиджаке. Tenía ___ en la chaqueta. → tiza | — |
-| 24 | I: ввод | Он прочёл лекцию о медведях. Dio una ___ sobre los osos. → conferencia | — |
-| 25 | I: ввод | Я не подготовился к контрольной. No preparé el ___. → control | — |
-| 26 | I: ввод | Он отсутствующе смотрел в окно. Estaba ___, mirando la vent… → ausente | — |
-| 27 | B: сборка | En la sala de lectura no se habla. | — |
-| 28 | B: сборка | Prefiero la enseñanza a distancia. | — |
-| 29 | I: ввод | No por escrito, sino hablando: ___. → oralmente | — |
-| 30 | I: ввод | Lo que usa el profesor para escribir en la pizarra: la ___. → tiza | — |
-| 31 | C~: выбор на слух | на слух «Dio una conferencia sobre los osos.» → Он прочёл лекцию о медведях. | — |
-| 32 | C~: выбор на слух | на слух «Hoy hay tres ausentes.» → Сегодня трое отсутствуют. | — |
+| 9 | I: ввод | читальный зал → la sala de lectura | — |
+| 10 | M: пары | Соедините пары: 4 пар (la sala de lectura — читальный зал…) | — |
+| 11 | W | новое слово: oralmente — устно | — |
+| 12 | W | новое слово: la enseñanza a distancia — дистанционное обучение | — |
+| 13 | W | новое слово: ausente — отсутствующий | — |
+| 14 | M: пары | Найдите пары по памяти: 3 пар (oralmente — устно…) | — |
+| 15 | I~: диктант | на слух «la conferencia» → la conferencia | — |
+| 16 | I: ввод | контрольная; контроль → el control | — |
+| 17 | C: выбор | Se puede hacer ___ o por escrito. — Можно сделать устно или… → oralmente | — |
+| 18 | C: выбор | La ___ no es para todos. — Дистанционное обучение подходит … → enseñanza a distancia | — |
+| 19 | C: выбор | Estaba ___, mirando la ventana. — Он отсутствующе смотрел в… → ausente | — |
+| 20 | I: ввод | отсутствующий → ausente | — |
+| 21 | T: dialogue | Перед дверью | — |
+| 22 | C: выбор | ¿Qué parte va primero? → La escrita. | `pasillo_ex` |
+| 23 | C: выбор | ¿Con quién estudió Irina en casa? → Con un amigo. | `pasillo_ex` |
+| 24 | C: выбор | ¿Cuánto tiempo lleva enseñando la profesora? → Treinta años. | `pasillo_ex` |
+| 25 | I: ввод | У него мел на пиджаке. Tenía ___ en la chaqueta. → tiza | — |
+| 26 | I: ввод | Он прочёл лекцию о медведях. Dio una ___ sobre los osos. → conferencia | — |
+| 27 | I: ввод | Я не подготовился к контрольной. No preparé el ___. → control | — |
+| 28 | I: ввод | Он отсутствующе смотрел в окно. Estaba ___, mirando la vent… → ausente | — |
+| 29 | B: сборка | En la sala de lectura no se habla. | — |
+| 30 | B: сборка | Prefiero la enseñanza a distancia. | — |
+| 31 | I: ввод | No por escrito, sino hablando: ___. → oralmente | — |
+| 32 | I: ввод | Lo que usa el profesor para escribir en la pizarra: la ___. → tiza | — |
+| 33 | C~: выбор на слух | на слух «Dio una conferencia sobre los osos.» → Он прочёл лекцию о медведях. | — |
+| 34 | C~: выбор на слух | на слух «Hoy hay tres ausentes.» → Сегодня трое отсутствуют. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×3 M I~ C×3 I T(dialogue) C@pasillo_ex×3 I×4 B×2 I×2 C~×2`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×3 M I~ I C×3 I T(dialogue) C@pasillo_ex×3 I×4 B×2 I×2 C~×2`
 
 ## Урок `aprender/repaso_3` — «Вспоминаем · отдел · неудача»
 
@@ -507,8 +522,8 @@
 ## Урок `aprender/vocab_notas` — «Cometí tres errores»
 
 - **Цель:** рассказать об успехах и ошибках.
-- **Длина:** 39 шагов, около 16 минут. **Новая лексика:** cometer, atrasarse, progresar, superar una asignatura, la calificación, los conocimientos, avanzado/a, específico/a.
-- **Интерактив:** выбор 12, ввод 8, сборка 4, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
+- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** cometer, atrasarse, progresar, superar una asignatura, la calificación, los conocimientos, avanzado/a, específico/a.
+- **Интерактив:** выбор 12, ввод 10, сборка 4, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -520,45 +535,47 @@
 | 6 | W | новое слово: superar una asignatura — сдать предмет | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (progresar — делать успехи…) | — |
 | 8 | I: ввод | совершать (ошибку) → cometer | — |
-| 9 | M: пары | Соедините пары: 4 пар (cometer — совершать (ошибку)…) | — |
-| 10 | W | новое слово: la calificación — оценка, балл | — |
-| 11 | W | новое слово: los conocimientos — знания | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (la calificación — оценка, балл…) | — |
-| 13 | B: сборка | superar una asignatura | — |
-| 14 | W | новое слово: avanzado/a — продвинутый | — |
-| 15 | W | новое слово: específico/a — конкретный, специальный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (avanzado/a — продвинутый…) | — |
-| 17 | I: ввод | ___ máxima es diez.Высший балл — десять. → la calificación | — |
-| 18 | C: выбор | Mejoró sus ___. — Он улучшил оценки. → calificaciones | — |
-| 19 | C: выбор | Los ___ no ocupan lugar. — Знания места не занимают. → conocimientos | — |
-| 20 | C: выбор | Estás más ___ que yo. — Ты продвинулась дальше меня. → avanzada | — |
-| 21 | C: выбор |  → específico/a | — |
-| 22 | C: выбор | Es una pregunta muy ___. — Это очень конкретный вопрос. → específica | — |
-| 23 | T: dialogue | Подсчёт ошибок | — |
-| 24 | C: выбор | ¿Cuándo recordó Irina las respuestas? → Después del examen. | `cuentas` |
-| 25 | C: выбор | ¿Cómo hablaba Irina hace un año? → Con muchos errores. | `cuentas` |
-| 26 | C: выбор | ¿Por qué pidió Ana más papel? → Tenía mucho que escribir. | `cuentas` |
-| 27 | I: ввод | Все мы совершаем ошибки. Todos ___ errores. → cometemos | — |
-| 28 | I: ввод | Без разговора прогресса не будет. No ___ si no hablas. → progresas | — |
-| 29 | I: ввод | Он улучшил оценки. Mejoró sus ___. → calificaciones | — |
-| 30 | I: ввод | Ты продвинулась дальше меня. Estás más ___ que yo. → avanzada | — |
-| 31 | B: сборка | Me he atrasado con los deberes. | — |
-| 32 | B: сборка | He superado la asignatura. | — |
-| 33 | C: выбор | В Мексике: «Fallé el examen». → Suspendí el examen. | — |
-| 34 | C: выбор | В Мексике: «Falló a las clases». → Faltó a clase. | — |
-| 35 | I: ввод | Hice dos errores → ___ dos errores. → Cometí | — |
-| 36 | I: ввод | Hablas mucho mejor que antes: has ___. → progresado | — |
-| 37 | C~: выбор на слух | на слух «Mi reloj se atrasa.» → Мои часы отстают. | — |
-| 38 | C~: выбор на слух | на слух «Los conocimientos no ocupan lugar.» → Знания места не занимают. | — |
-| 39 | B: сборка | Dame un ejemplo específico. | — |
+| 9 | I: ввод | отставать → atrasarse | — |
+| 10 | M: пары | Соедините пары: 4 пар (cometer — совершать (ошибку)…) | — |
+| 11 | W | новое слово: la calificación — оценка, балл | — |
+| 12 | W | новое слово: los conocimientos — знания | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (la calificación — оценка, балл…) | — |
+| 14 | B: сборка | superar una asignatura | — |
+| 15 | I: ввод | делать успехи → progresar | — |
+| 16 | W | новое слово: avanzado/a — продвинутый | — |
+| 17 | W | новое слово: específico/a — конкретный, специальный | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (avanzado/a — продвинутый…) | — |
+| 19 | I: ввод | ___ máxima es diez.Высший балл — десять. → la calificación | — |
+| 20 | C: выбор | Mejoró sus ___. — Он улучшил оценки. → calificaciones | — |
+| 21 | C: выбор | Los ___ no ocupan lugar. — Знания места не занимают. → conocimientos | — |
+| 22 | C: выбор | Estás más ___ que yo. — Ты продвинулась дальше меня. → avanzada | — |
+| 23 | C: выбор |  → específico/a | — |
+| 24 | C: выбор | Es una pregunta muy ___. — Это очень конкретный вопрос. → específica | — |
+| 25 | T: dialogue | Подсчёт ошибок | — |
+| 26 | C: выбор | ¿Cuándo recordó Irina las respuestas? → Después del examen. | `cuentas` |
+| 27 | C: выбор | ¿Cómo hablaba Irina hace un año? → Con muchos errores. | `cuentas` |
+| 28 | C: выбор | ¿Por qué pidió Ana más papel? → Tenía mucho que escribir. | `cuentas` |
+| 29 | I: ввод | Все мы совершаем ошибки. Todos ___ errores. → cometemos | — |
+| 30 | I: ввод | Без разговора прогресса не будет. No ___ si no hablas. → progresas | — |
+| 31 | I: ввод | Он улучшил оценки. Mejoró sus ___. → calificaciones | — |
+| 32 | I: ввод | Ты продвинулась дальше меня. Estás más ___ que yo. → avanzada | — |
+| 33 | B: сборка | Me he atrasado con los deberes. | — |
+| 34 | B: сборка | He superado la asignatura. | — |
+| 35 | C: выбор | В Мексике: «Fallé el examen». → Suspendí el examen. | — |
+| 36 | C: выбор | В Мексике: «Falló a las clases». → Faltó a clase. | — |
+| 37 | I: ввод | Hice dos errores → ___ dos errores. → Cometí | — |
+| 38 | I: ввод | Hablas mucho mejor que antes: has ___. → progresado | — |
+| 39 | C~: выбор на слух | на слух «Mi reloj se atrasa.» → Мои часы отстают. | — |
+| 40 | C~: выбор на слух | на слух «Los conocimientos no ocupan lugar.» → Знания места не занимают. | — |
+| 41 | B: сборка | Dame un ejemplo específico. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M B W×2 M I C×3 V C T(dialogue) C@cuentas×3 I×4 B×2 C×2 I×2 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M B I W×2 M I C×3 V C T(dialogue) C@cuentas×3 I×4 B×2 C×2 I×2 C~×2 B`
 
 ## Урок `aprender/examen_peor` — «Mi peor examen»
 
 - **Цель:** прочитать историю Ирины и посмеяться.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** la excepción, acabar la carrera, graduarse, el examen de ingreso.
-- **Интерактив:** выбор 7, ввод 4, сборка 4, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 26 шагов, около 12 минут. **Новая лексика:** la excepción, acabar la carrera, graduarse, el examen de ingreso.
+- **Интерактив:** выбор 7, ввод 6, сборка 4, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -570,24 +587,26 @@
 | 6 | W | новое слово: el examen de ingreso — вступительный экзамен | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (graduarse — окончить, получить диплом…) | — |
 | 8 | B: сборка | acabar la carrera | — |
-| 9 | M: пары | Соедините пары: 4 пар (la excepción — исключение…) | — |
-| 10 | I: ввод | окончить, получить диплом → graduarse | — |
-| 11 | T: reading + table | «Estoy muy casada» | — |
-| 12 | C: выбор | ¿Qué quería decir Irina con «casada»? → Que tenía sueño. | `casada` |
-| 13 | C: выбор | ¿Por qué dejó la profesora el bolígrafo? → No creía lo que oía. | `casada` |
-| 14 | C: выбор | ¿Qué no sabía Irina? → Por qué lloraba la profesora. | `casada` |
-| 15 | C: выбор | ¿Qué le gustó a la profesora? → Que hablaba sin miedo. | `casada` |
-| 16 | C: выбор | ¿Cómo terminó la historia? → Consiguió lo que quería. | `casada` |
-| 17 | I: ввод | Все без исключения. Todos, sin ___. → excepción | — |
-| 18 | B: сборка | Acabó la carrera en junio. | — |
-| 19 | B: сборка | Se graduó el año pasado. | — |
-| 20 | B: сборка | El examen de ingreso es oral. | — |
-| 21 | I: ввод | «¿Con quién?» → Le preguntó ___ quién estaba casada. → con | — |
-| 22 | I: ввод | «¿Tiene hambre?» → Quiso saber ___ tenía hambre. → si | — |
-| 23 | C~: выбор на слух | на слух «Todos, sin excepción.» → Все без исключения. | — |
-| 24 | C~: выбор на слух | на слух «Se graduó el año pasado.» → Он окончил учёбу в прошлом году. | — |
+| 9 | I: ввод | исключение → la excepción | — |
+| 10 | M: пары | Соедините пары: 4 пар (la excepción — исключение…) | — |
+| 11 | I: ввод | окончить, получить диплом → graduarse | — |
+| 12 | I: ввод | вступительный экзамен → el examen de ingreso | — |
+| 13 | T: reading + table | «Estoy muy casada» | — |
+| 14 | C: выбор | ¿Qué quería decir Irina con «casada»? → Que tenía sueño. | `casada` |
+| 15 | C: выбор | ¿Por qué dejó la profesora el bolígrafo? → No creía lo que oía. | `casada` |
+| 16 | C: выбор | ¿Qué no sabía Irina? → Por qué lloraba la profesora. | `casada` |
+| 17 | C: выбор | ¿Qué le gustó a la profesora? → Que hablaba sin miedo. | `casada` |
+| 18 | C: выбор | ¿Cómo terminó la historia? → Consiguió lo que quería. | `casada` |
+| 19 | I: ввод | Все без исключения. Todos, sin ___. → excepción | — |
+| 20 | B: сборка | Acabó la carrera en junio. | — |
+| 21 | B: сборка | Se graduó el año pasado. | — |
+| 22 | B: сборка | El examen de ingreso es oral. | — |
+| 23 | I: ввод | «¿Con quién?» → Le preguntó ___ quién estaba casada. → con | — |
+| 24 | I: ввод | «¿Tiene hambre?» → Quiso saber ___ tenía hambre. → si | — |
+| 25 | C~: выбор на слух | на слух «Todos, sin excepción.» → Все без исключения. | — |
+| 26 | C~: выбор на слух | на слух «Se graduó el año pasado.» → Он окончил учёбу в прошлом году. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M B M I T(reading+table) C@casada×5 I B×3 I×2 C~×2`
+Сигнатура: `T(text) W×2 M W×2 M B I M I×2 T(reading+table) C@casada×5 I B×3 I×2 C~×2`
 
 ## Урок `aprender/escucha_notas` — «На слух · Оценки и дипломы»
 
@@ -634,13 +653,13 @@
 
 - **Цель:** закрепить косвенный вопрос и предлоги.
 - **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 7, ввод 6, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 5, ввод 7, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | Ahorro para que mis hijos ___. → estudien | — |
-| 2 | I: ввод | No comemos carne desde hace un año. → Llevamos un año sin _… → comer | — |
-| 3 | C: выбор | Cambié el coche ___ una moto. → por | — |
+| 1 | I: ввод | Baja la música para que los niños (dormir) ___. → duerman | — |
+| 2 | I: ввод | Я уже год учу испанский. → Llevo un año estudiando español | — |
+| 3 | B: сборка | Gracias por llamarme para la entrevista. | — |
 | 4 | C: выбор | No recuerdo ___ lo puse. → dónde | — |
 | 5 | C: выбор | Pregunta ___ queda pan. → si | — |
 | 6 | C: выбор | No sé qué ___. → hacer | — |

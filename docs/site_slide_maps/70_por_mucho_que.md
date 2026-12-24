@@ -9,8 +9,8 @@
 ## Урок `por_mucho_que/avalancha` — «Pensé que era sal»
 
 - **Цель:** понять, кто и почему застрял в отеле.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** la avalancha, el alud, quedarse incomunicado/a, un frío que pela.
-- **Интерактив:** выбор 11, ввод 3, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** la avalancha, el alud, quedarse incomunicado/a, un frío que pela.
+- **Интерактив:** выбор 11, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,21 +26,23 @@
 | 10 | W | новое слово: un frío que pela — собачий холод | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (quedarse incomunicado/a — остаться без связи и дор……) | — |
 | 12 | I: ввод | ___ bajó en un minuto.Лавина сошла за минуту. → el alud | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (la avalancha — лавина; наплыв, поток…) | — |
-| 14 | T: note + more | En esta casa hay una frase nueva: Por mucho que nieve, hay sardinas. La nieve no cambia n… | — |
-| 15 | C: выбор | «Por mucho que nieve, vamos a cenar». ¿Qué significa? → La cena no depende de la nieve. | — |
-| 16 | C: выбор |  → quedarse incomunicado/a | — |
-| 17 | C: выбор | Después del anuncio llegó una ___ de cartas. — После объявл… → avalancha | — |
-| 18 | C: выбор | Cada invierno baja un ___ por el otro lado de la montaña. —… → alud | — |
-| 19 | I: ввод | После объявления пришла лавина писем. Después del anuncio l… → avalancha | — |
-| 20 | I: ввод | Каждую зиму с той стороны горы сходит лавина. Cada invierno… → alud | — |
-| 21 | B: сборка | Por mucho que nieve, no me voy sin mis sardinas. | — |
-| 22 | C~: выбор на слух | на слух «Nos quedamos incomunicados tres días.» → Мы три дня были отрезаны от мира. | — |
-| 23 | C~: выбор на слух | на слух «Ponte el gorro, que hace un frío que pe…» → Надень шапку, холод собачий. | — |
-| 24 | C~: выбор на слух | на слух «quedarse incomunicado, incomunicada» → остаться без связи и дороги | — |
-| 25 | F: мастер фраз | Pensé que era sal. | — |
+| 13 | I: ввод | ¿Cómo se dice «лавина; наплыв, поток»? (con el o la) → la avalancha | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (la avalancha — лавина; наплыв, поток…) | — |
+| 15 | T: note + more | En esta casa hay una frase nueva: Por mucho que nieve, hay sardinas. La nieve no cambia n… | — |
+| 16 | C: выбор | «Por mucho que nieve, vamos a cenar». ¿Qué significa? → La cena no depende de la nieve. | — |
+| 17 | C: выбор |  → quedarse incomunicado/a | — |
+| 18 | I: ввод | ¿Cómo se dice «собачий холод»? → un frío que pela | — |
+| 19 | C: выбор | Después del anuncio llegó una ___ de cartas. — После объявл… → avalancha | — |
+| 20 | C: выбор | Cada invierno baja un ___ por el otro lado de la montaña. —… → alud | — |
+| 21 | I: ввод | После объявления пришла лавина писем. Después del anuncio l… → avalancha | — |
+| 22 | I: ввод | Каждую зиму с той стороны горы сходит лавина. Cada invierno… → alud | — |
+| 23 | B: сборка | Por mucho que nieve, no me voy sin mis sardinas. | — |
+| 24 | C~: выбор на слух | на слух «Nos quedamos incomunicados tres días.» → Мы три дня были отрезаны от мира. | — |
+| 25 | C~: выбор на слух | на слух «Ponte el gorro, que hace un frío que pe…» → Надень шапку, холод собачий. | — |
+| 26 | C~: выбор на слух | на слух «quedarse incomunicado, incomunicada» → остаться без связи и дороги | — |
+| 27 | F: мастер фраз | Pensé que era sal. | — |
 
-Сигнатура: `T(text+table+dialogue) C@avalancha_70×4 W×2 M W×2 M I M T(note+more) C V C×2 I×2 B C~×2 V~ F`
+Сигнатура: `T(text+table+dialogue) C@avalancha_70×4 W×2 M W×2 M I×2 M T(note+more) C V I C×2 I×2 B C~×2 V~ F`
 
 ## Урок `por_mucho_que/aunque` — «Aunque nieva, aunque nieve»
 
@@ -77,8 +79,8 @@
 ## Урок `por_mucho_que/vocab_tiempo` — «Un copo de verdad»
 
 - **Цель:** описать снег, мороз и оттепель.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el copo, derretirse, helador/a, invernal, la helada, el deshielo, espeso/a, repentino/a.
-- **Интерактив:** выбор 12, ввод 10, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** el copo, derretirse, helador/a, invernal, la helada, el deshielo, espeso/a, repentino/a.
+- **Интерактив:** выбор 12, ввод 12, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -93,38 +95,40 @@
 | 9 | W | новое слово: invernal — зимний | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (helador/a — леденящий, ледяной…) | — |
 | 11 | I~: диктант | на слух «derretirse» → derretirse | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el copo — снежинка; хлопья…) | — |
-| 13 | I: ввод | С понедельника валят огромные хлопья. Desde el lunes caen _… → copos | — |
-| 14 | I: ввод | Она посмотрела на меня с ледяной улыбкой. Me miró con una s… → heladora | — |
-| 15 | C: выбор | El helado ___. — Мороженое у меня растаяло. → se me ha derretido | — |
-| 16 | C: выбор | Hoy hace un tiempo ___, y estamos en mayo. — Погода сегодня… → invernal | — |
-| 17 | W | новое слово: la helada — мороз, заморозки | — |
-| 18 | W | новое слово: el deshielo — оттепель, таяние снега | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la helada — мороз, заморозки…) | — |
-| 20 | C: выбор |  → helador/a | — |
-| 21 | W | новое слово: espeso/a — густой | — |
-| 22 | W | новое слово: repentino/a — внезапный, неожиданный | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (espeso/a — густой…) | — |
-| 24 | I: ввод | En abril llega ___.В апреле приходит оттепель. → el deshielo | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la helada — мороз, заморозки…) | — |
-| 26 | C: выбор | Con el ___, el río baja lleno. — Когда тает снег, река полн… → deshielo | — |
-| 27 | C: выбор | Su ___ simpatía me preocupa. — Его внезапная любезность мен… → repentina | — |
-| 28 | C: выбор |  → espeso/a | — |
-| 29 | I: ввод | Sale el sol y la nieve se convierte en agua: la nieve se __… → derrite | — |
-| 30 | I: ввод | En abril la nieve desaparece y los ríos se llenan. Es el __… → deshielo | — |
-| 31 | I: ввод | No se ve nada: la niebla es muy ___. → espesa | — |
-| 32 | I: ввод | Nadie lo esperaba: fue un cambio ___. → repentino | — |
-| 33 | C~: выбор на слух | на слух «Desde el lunes caen copos enormes.» → С понедельника валят огромные хлопья. | — |
-| 34 | C~: выбор на слух | на слух «La helada mató todas las flores.» → Мороз убил все цветы. | — |
-| 35 | I~: диктант | на слух «La helada mató todas las flores.» → helada | — |
-| 36 | I~: диктант | на слух «La salsa ha quedado demasiado espesa.» → espesa | — |
-| 37 | B: сборка | Sopla un viento helador. | — |
-| 38 | B: сборка | Con el deshielo, el río baja lleno. | — |
-| 39 | O: письмо по признакам | Cuenta en dos o tres frases el día más frío que recuerdas: …; образец: Fue en casa de mi abuelo, en enero. Hac… | — |
-| 40 | C~: выбор на слух | на слух «espeso, espesa» → густой | — |
-| 41 | F: мастер фраз | El verano fue un martes. | — |
+| 12 | I: ввод | ¿Cómo se dice «снежинка; хлопья»? (con el o la) → el copo | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el copo — снежинка; хлопья…) | — |
+| 14 | I: ввод | С понедельника валят огромные хлопья. Desde el lunes caen _… → copos | — |
+| 15 | I: ввод | Она посмотрела на меня с ледяной улыбкой. Me miró con una s… → heladora | — |
+| 16 | C: выбор | El helado ___. — Мороженое у меня растаяло. → se me ha derretido | — |
+| 17 | C: выбор | Hoy hace un tiempo ___, y estamos en mayo. — Погода сегодня… → invernal | — |
+| 18 | W | новое слово: la helada — мороз, заморозки | — |
+| 19 | W | новое слово: el deshielo — оттепель, таяние снега | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la helada — мороз, заморозки…) | — |
+| 21 | C: выбор |  → helador/a | — |
+| 22 | W | новое слово: espeso/a — густой | — |
+| 23 | W | новое слово: repentino/a — внезапный, неожиданный | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (espeso/a — густой…) | — |
+| 25 | I: ввод | En abril llega ___.В апреле приходит оттепель. → el deshielo | — |
+| 26 | I: ввод | ¿Cómo se dice «мороз, заморозки»? (con el o la) → la helada | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la helada — мороз, заморозки…) | — |
+| 28 | C: выбор | Con el ___, el río baja lleno. — Когда тает снег, река полн… → deshielo | — |
+| 29 | C: выбор | Su ___ simpatía me preocupa. — Его внезапная любезность мен… → repentina | — |
+| 30 | C: выбор |  → espeso/a | — |
+| 31 | I: ввод | Sale el sol y la nieve se convierte en agua: la nieve se __… → derrite | — |
+| 32 | I: ввод | En abril la nieve desaparece y los ríos se llenan. Es el __… → deshielo | — |
+| 33 | I: ввод | No se ve nada: la niebla es muy ___. → espesa | — |
+| 34 | I: ввод | Nadie lo esperaba: fue un cambio ___. → repentino | — |
+| 35 | C~: выбор на слух | на слух «Desde el lunes caen copos enormes.» → С понедельника валят огромные хлопья. | — |
+| 36 | C~: выбор на слух | на слух «La helada mató todas las flores.» → Мороз убил все цветы. | — |
+| 37 | I~: диктант | на слух «La helada mató todas las flores.» → helada | — |
+| 38 | I~: диктант | на слух «La salsa ha quedado demasiado espesa.» → espesa | — |
+| 39 | B: сборка | Sopla un viento helador. | — |
+| 40 | B: сборка | Con el deshielo, el río baja lleno. | — |
+| 41 | O: письмо по признакам | Cuenta en dos o tres frases el día más frío que recuerdas: …; образец: Fue en casa de mi abuelo, en enero. Hac… | — |
+| 42 | C~: выбор на слух | на слух «espeso, espesa» → густой | — |
+| 43 | F: мастер фраз | El verano fue un martes. | — |
 
-Сигнатура: `T(text+dialogue) C@tiempo_70×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M V W×2 M I M C×2 V I×4 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+dialogue) C@tiempo_70×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M V W×2 M I×2 M C×2 V I×4 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `por_mucho_que/escucha_tiempo` — «На слух · Снег и мороз»
 
@@ -184,8 +188,8 @@
 ## Урок `por_mucho_que/vocab_pronostico` — «La rodilla izquierda»
 
 - **Цель:** сравнить прогноз из приложения и прогноз бабушки.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la predicción, pronosticar, la meteorología, meteorológico/a, las precipitaciones, oscilar, brusco/a, extremadamente.
-- **Интерактив:** выбор 10, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** la predicción, pronosticar, la meteorología, meteorológico/a, las precipitaciones, oscilar, brusco/a, extremadamente.
+- **Интерактив:** выбор 10, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -200,37 +204,39 @@
 | 9 | W | новое слово: meteorológico/a — метеорологический, погодный | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la meteorología — метеорология…) | — |
 | 11 | I~: диктант | на слух «la predicción» → la predicción | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (la predicción — прогноз, предсказание…) | — |
-| 13 | I: ввод | Я не верю этому прогнозу: вчера он тоже ошибся. No me fío d… → predicción | — |
-| 14 | I: ввод | Никто не прогнозировал такого снегопада. Nadie ___ una neva… → pronosticó | — |
-| 15 | C: выбор | En los pueblos, la ___ es una conversación. — В деревнях ме… → meteorología | — |
-| 16 | C: выбор | Escucha el parte ___ antes de salir. — Послушай сводку пого… → meteorológico | — |
-| 17 | W | новое слово: las precipitaciones — осадки | — |
-| 18 | W | новое слово: oscilar — колебаться | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (las precipitaciones — осадки…) | — |
-| 20 | C: выбор |  → meteorológico/a | — |
-| 21 | W | новое слово: brusco/a — резкий | — |
-| 22 | W | новое слово: extremadamente — чрезвычайно, крайне | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (brusco/a — резкий…) | — |
-| 24 | I: ввод | ¿Cómo se dice «осадки»? (con el o la) → las precipitaciones | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (las precipitaciones — осадки…) | — |
-| 26 | C: выбор | La temperatura ___ entre dos y ocho grados. — Температура к… → oscila | — |
-| 27 | C: выбор | Perdona, he sido demasiado ___ contigo. — Прости, я был с т… → brusco | — |
-| 28 | I~: диктант | на слух «extremadamente» → extremadamente | — |
-| 29 | I: ввод | Lluvia y nieve en toda la montaña: habrá ___ todo el día. → precipitaciones | — |
-| 30 | I: ввод | La temperatura ___ entre cero y cinco grados: sube y baja. → oscila | — |
-| 31 | I: ввод | Primero sol y, un minuto después, nieve: un cambio ___. → brusco | — |
-| 32 | I: ввод | Los expertos (pronosticar, ahora) ___ un verano seco. → pronostican | — |
-| 33 | C~: выбор на слух | на слух «No me fío de esa predicción: ayer tambi…» → Я не верю этому прогнозу: вчера он тоже… | — |
-| 34 | C~: выбор на слух | на слух «Teresa es una mujer extremadamente tran…» → Тереса чрезвычайно спокойная женщина. | — |
-| 35 | I~: диктант | на слух «No me fío de esa predicción: ayer tambi…» → predicción | — |
-| 36 | I~: диктант | на слух «Habrá precipitaciones débiles en la cos…» → precipitaciones | — |
-| 37 | B: сборка | Perdona, he sido demasiado brusco contigo. | — |
-| 38 | B: сборка | No se esperan precipitaciones. | — |
-| 39 | O: письмо по признакам | Escribe el pronóstico para mañana en tu ciudad en tres fras…; образец: Mañana las temperaturas oscilarán entre… | — |
-| 40 | F: мастер фраз | Aquí no oscilan. Aquí bajan. | — |
+| 12 | I: ввод | ¿Cómo se dice «прогнозировать»? → pronosticar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (la predicción — прогноз, предсказание…) | — |
+| 14 | I: ввод | Я не верю этому прогнозу: вчера он тоже ошибся. No me fío d… → predicción | — |
+| 15 | I: ввод | Никто не прогнозировал такого снегопада. Nadie ___ una neva… → pronosticó | — |
+| 16 | C: выбор | En los pueblos, la ___ es una conversación. — В деревнях ме… → meteorología | — |
+| 17 | C: выбор | Escucha el parte ___ antes de salir. — Послушай сводку пого… → meteorológico | — |
+| 18 | W | новое слово: las precipitaciones — осадки | — |
+| 19 | W | новое слово: oscilar — колебаться | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (las precipitaciones — осадки…) | — |
+| 21 | C: выбор |  → meteorológico/a | — |
+| 22 | I: ввод | ¿Cómo se dice «метеорология»? (con el o la) → la meteorología | — |
+| 23 | W | новое слово: brusco/a — резкий | — |
+| 24 | W | новое слово: extremadamente — чрезвычайно, крайне | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (brusco/a — резкий…) | — |
+| 26 | I: ввод | ¿Cómo se dice «осадки»? (con el o la) → las precipitaciones | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (las precipitaciones — осадки…) | — |
+| 28 | C: выбор | La temperatura ___ entre dos y ocho grados. — Температура к… → oscila | — |
+| 29 | C: выбор | Perdona, he sido demasiado ___ contigo. — Прости, я был с т… → brusco | — |
+| 30 | I~: диктант | на слух «extremadamente» → extremadamente | — |
+| 31 | I: ввод | Lluvia y nieve en toda la montaña: habrá ___ todo el día. → precipitaciones | — |
+| 32 | I: ввод | La temperatura ___ entre cero y cinco grados: sube y baja. → oscila | — |
+| 33 | I: ввод | Primero sol y, un minuto después, nieve: un cambio ___. → brusco | — |
+| 34 | I: ввод | Los expertos (pronosticar, ahora) ___ un verano seco. → pronostican | — |
+| 35 | C~: выбор на слух | на слух «No me fío de esa predicción: ayer tambi…» → Я не верю этому прогнозу: вчера он тоже… | — |
+| 36 | C~: выбор на слух | на слух «Teresa es una mujer extremadamente tran…» → Тереса чрезвычайно спокойная женщина. | — |
+| 37 | I~: диктант | на слух «No me fío de esa predicción: ayer tambi…» → predicción | — |
+| 38 | I~: диктант | на слух «Habrá precipitaciones débiles en la cos…» → precipitaciones | — |
+| 39 | B: сборка | Perdona, he sido demasiado brusco contigo. | — |
+| 40 | B: сборка | No se esperan precipitaciones. | — |
+| 41 | O: письмо по признакам | Escribe el pronóstico para mañana en tu ciudad en tres fras…; образец: Mañana las temperaturas oscilarán entre… | — |
+| 42 | F: мастер фраз | Aquí no oscilan. Aquí bajan. | — |
 
-Сигнатура: `T(text+table+dialogue) C@pronostico_70×3 W×2 M W×2 M I~ M I×2 C×2 W×2 M V W×2 M I M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
+Сигнатура: `T(text+table+dialogue) C@pronostico_70×3 W×2 M W×2 M I~ I M I×2 C×2 W×2 M V I W×2 M I M C×2 I~ I×4 C~×2 I~×2 B×2 O F`
 
 ## Урок `por_mucho_que/repaso_uno` — «Вспоминаем · фонарик · конкурс»
 
@@ -258,8 +264,8 @@
 ## Урок `por_mucho_que/vocab_carretera` — «¿Dónde está la quitanieves?»
 
 - **Цель:** узнать по телефону, когда откроют дорогу.
-- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el tramo, desprenderse, la quitanieves, aislar, el aislamiento, alerta, preventivo/a, escaso/a.
-- **Интерактив:** выбор 12, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** el tramo, desprenderse, la quitanieves, aislar, el aislamiento, alerta, preventivo/a, escaso/a.
+- **Интерактив:** выбор 12, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -274,39 +280,41 @@
 | 9 | W | новое слово: aislar — отрезать, изолировать | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la quitanieves — снегоуборочная машина…) | — |
 | 11 | I: ввод | ___ está cerrado.Участок закрыт. → el tramo | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (el tramo — участок (дороги), пролёт…) | — |
-| 13 | I: ввод | Перед мостом остался очень плохой участок. Queda un ___ muy… → tramo | — |
-| 14 | I: ввод | Каждое утро снегоуборочная машина чистит дорогу. La ___ lim… → quitanieves | — |
-| 15 | C: выбор | ___ un trozo del techo. — Отвалился кусок потолка. → Se ha desprendido | — |
-| 16 | C: выбор | El hotel está ___ desde el viernes. — Отель отрезан с пятни… → aislado | — |
-| 17 | W | новое слово: el aislamiento — изоляция | — |
-| 18 | W | новое слово: alerta — начеку, настороже | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (el aislamiento — изоляция…) | — |
-| 20 | I~: диктант | на слух «aislar» → aislar | — |
-| 21 | W | новое слово: preventivo/a — предупредительный, профилактический | — |
-| 22 | W | новое слово: escaso/a — скудный, недостаточный | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (preventivo/a — предупредительный, профи……) | — |
-| 24 | I: ввод | ___ duró cuatro días.Изоляция длилась четыре дня. → el aislamiento | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (el aislamiento — изоляция…) | — |
-| 26 | C: выбор | La casa es fría porque tiene mal ___. — В доме холодно, пот… → aislamiento | — |
-| 27 | C: выбор | Llegó con ___ ganas de hablar. — Он пришёл без особого жела… → escasas | — |
-| 28 | C: выбор |  → escaso/a | — |
-| 29 | I: ввод | La carretera está bien, salvo un ___ de dos kilómetros. → tramo | — |
-| 30 | I: ввод | Para limpiar la carretera necesitamos la ___. → quitanieves | — |
-| 31 | I: ввод | Estén ___: puede haber otra avalancha. → alerta | — |
-| 32 | I: ввод | La comida es ___: solo hay sardinas. → escasa | — |
-| 33 | C~: выбор на слух | на слух «Se ha desprendido un trozo del techo.» → Отвалился кусок потолка. | — |
-| 34 | C~: выбор на слух | на слух «Cortaron la luz de forma preventiva.» → Свет отключили из предосторожности. | — |
-| 35 | I~: диктант | на слух «Se ha desprendido un trozo del techo.» → Se ha desprendido | — |
-| 36 | I~: диктант | на слух «El perro duerme, pero sigue alerta.» → alerta | — |
-| 37 | B: сборка | El hotel está aislado desde el viernes. | — |
-| 38 | B: сборка | La casa es fría porque tiene mal aislamiento. | — |
-| 39 | O: письмо по признакам | Escribe qué dirías por teléfono, en dos o tres frases: quié…; образец: Buenos días, soy Marta Ruiz y llamo del… | — |
-| 40 | C~: выбор на слух | на слух «preventivo, preventiva» → предупредительный, профилактический | — |
-| 41 | C~: выбор на слух | на слух «escaso, escasa» → escaso/a | — |
-| 42 | F: мастер фраз | Cada vez menos frescas. | — |
+| 12 | I: ввод | ¿Cómo se dice «отделяться, сходить, отваливаться»? → desprenderse | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (el tramo — участок (дороги), пролёт…) | — |
+| 14 | I: ввод | Перед мостом остался очень плохой участок. Queda un ___ muy… → tramo | — |
+| 15 | I: ввод | Каждое утро снегоуборочная машина чистит дорогу. La ___ lim… → quitanieves | — |
+| 16 | C: выбор | ___ un trozo del techo. — Отвалился кусок потолка. → Se ha desprendido | — |
+| 17 | C: выбор | El hotel está ___ desde el viernes. — Отель отрезан с пятни… → aislado | — |
+| 18 | W | новое слово: el aislamiento — изоляция | — |
+| 19 | W | новое слово: alerta — начеку, настороже | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (el aislamiento — изоляция…) | — |
+| 21 | I~: диктант | на слух «aislar» → aislar | — |
+| 22 | I: ввод | ¿Cómo se dice «снегоуборочная машина»? (con el o la) → la quitanieves | — |
+| 23 | W | новое слово: preventivo/a — предупредительный, профилактический | — |
+| 24 | W | новое слово: escaso/a — скудный, недостаточный | — |
+| 25 | M: пары | Relaciona de memoria: 3 пар (preventivo/a — предупредительный, профи……) | — |
+| 26 | I: ввод | ___ duró cuatro días.Изоляция длилась четыре дня. → el aislamiento | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (el aislamiento — изоляция…) | — |
+| 28 | C: выбор | La casa es fría porque tiene mal ___. — В доме холодно, пот… → aislamiento | — |
+| 29 | C: выбор | Llegó con ___ ganas de hablar. — Он пришёл без особого жела… → escasas | — |
+| 30 | C: выбор |  → escaso/a | — |
+| 31 | I: ввод | La carretera está bien, salvo un ___ de dos kilómetros. → tramo | — |
+| 32 | I: ввод | Para limpiar la carretera necesitamos la ___. → quitanieves | — |
+| 33 | I: ввод | Estén ___: puede haber otra avalancha. → alerta | — |
+| 34 | I: ввод | La comida es ___: solo hay sardinas. → escasa | — |
+| 35 | C~: выбор на слух | на слух «Se ha desprendido un trozo del techo.» → Отвалился кусок потолка. | — |
+| 36 | C~: выбор на слух | на слух «Cortaron la luz de forma preventiva.» → Свет отключили из предосторожности. | — |
+| 37 | I~: диктант | на слух «Se ha desprendido un trozo del techo.» → Se ha desprendido | — |
+| 38 | I~: диктант | на слух «El perro duerme, pero sigue alerta.» → alerta | — |
+| 39 | B: сборка | El hotel está aislado desde el viernes. | — |
+| 40 | B: сборка | La casa es fría porque tiene mal aislamiento. | — |
+| 41 | O: письмо по признакам | Escribe qué dirías por teléfono, en dos o tres frases: quié…; образец: Buenos días, soy Marta Ruiz y llamo del… | — |
+| 42 | C~: выбор на слух | на слух «preventivo, preventiva» → предупредительный, профилактический | — |
+| 43 | C~: выбор на слух | на слух «escaso, escasa» → escaso/a | — |
+| 44 | F: мастер фраз | Cada vez menos frescas. | — |
 
-Сигнатура: `T(text+table+dialogue) C@carretera_70×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M I M C×2 V I×4 C~×2 I~×2 B×2 O V~×2 F`
+Сигнатура: `T(text+table+dialogue) C@carretera_70×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I~ I W×2 M I M C×2 V I×4 C~×2 I~×2 B×2 O V~×2 F`
 
 ## Урок `por_mucho_que/avisos` — «Avisos en la puerta»
 
@@ -367,8 +375,8 @@
 ## Урок `por_mucho_que/vocab_provisiones` — «Sardinas de pie»
 
 - **Цель:** обсудить запасы и меню на осадном положении.
-- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** suministrar, el suministro, abastecerse de, salvo, la monotonía, continuo/a, el dicho, echar un cable.
-- **Интерактив:** выбор 11, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 43 шага, около 19 минут. **Новая лексика:** suministrar, el suministro, abastecerse de, salvo, la monotonía, continuo/a, el dicho, echar un cable.
+- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -383,38 +391,40 @@
 | 9 | W | новое слово: salvo — кроме, за исключением | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (abastecerse de — запасаться (чем-либо)…) | — |
 | 11 | I: ввод | Han cortado ___ de agua.Отключили подачу воды. → el suministro | — |
-| 12 | M: пары | Relaciona las parejas: 4 пар (suministrar — поставлять, снабжать…) | — |
-| 13 | I: ввод | Деревня снабжает нас водой и сплетнями. El pueblo nos ___ a… → suministra | — |
-| 14 | I: ввод | Пришли все, кроме Игнасио. Han venido todos, ___ Ignacio. → salvo | — |
-| 15 | C: выбор | El ___ de pan llega los lunes. — Хлеб привозят по понедельн… → suministro | — |
-| 16 | C: выбор | Antes del invierno hay que ___ comida. — Перед зимой нужно … → abastecerse de | — |
-| 17 | W | новое слово: la monotonía — однообразие | — |
-| 18 | W | новое слово: continuo/a — непрерывный, постоянный | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (la monotonía — однообразие…) | — |
-| 20 | I~: диктант | на слух «abastecerse de» → abastecerse de | — |
-| 21 | W | новое слово: el dicho — поговорка, присловье | — |
-| 22 | W | новое слово: echar un cable — выручить, протянуть руку помощи | — |
-| 23 | M: пары | Relaciona de memoria: 3 пар (el dicho — поговорка, присловье…) | — |
-| 24 | C: выбор |  → continuo/a | — |
-| 25 | M: пары | Relaciona las parejas: 4 пар (la monotonía — однообразие…) | — |
-| 26 | C: выбор | Sus ___ preguntas me cansan. — Его постоянные вопросы меня … → continuas | — |
-| 27 | C: выбор | Como dice el ___, al mal tiempo, buena cara. — Как говорит … → dicho | — |
-| 28 | I: ввод | ¿Cómo se dice «поговорка, присловье»? (con el o la) → el dicho | — |
-| 29 | I: ввод | Todos los días lo mismo: ¡qué ___! → monotonía | — |
-| 30 | I: ввод | Todos han comido sardinas, ___ el perro, que tiene buen gus… → salvo | — |
-| 31 | I: ввод | ¿No puedes solo? Espera, que te echo un ___. → cable | — |
-| 32 | I: ввод | «Al mal tiempo, buena cara» es un ___. → dicho | — |
-| 33 | C~: выбор на слух | на слух «El pueblo nos suministra agua y chismes.» → Деревня снабжает нас водой и сплетнями. | — |
-| 34 | C~: выбор на слух | на слух «Nos abastecimos de agua.» → Мы запаслись водой. | — |
-| 35 | I~: диктант | на слух «El suministro de pan llega los lunes.» → suministro | — |
-| 36 | I~: диктант | на слух «Un perro rompe la monotonía de cualquie…» → monotonía | — |
-| 37 | B: сборка | Sus continuas preguntas me cansan. | — |
-| 38 | B: сборка | Antes del invierno hay que abastecerse de comida. | — |
-| 39 | O: письмо по признакам | Las tiendas estarán cerradas tres días. Escribe en dos o tr…; образец: Me abastezco de pasta, café y chocolate… | — |
-| 40 | C~: выбор на слух | на слух «continuo, continua» → непрерывный, постоянный | — |
-| 41 | F: мастер фраз | El domingo las pongo de pie. | — |
+| 12 | I: ввод | ¿Cómo se dice «поставлять, снабжать»? → suministrar | — |
+| 13 | M: пары | Relaciona las parejas: 4 пар (suministrar — поставлять, снабжать…) | — |
+| 14 | I: ввод | Деревня снабжает нас водой и сплетнями. El pueblo nos ___ a… → suministra | — |
+| 15 | I: ввод | Пришли все, кроме Игнасио. Han venido todos, ___ Ignacio. → salvo | — |
+| 16 | C: выбор | El ___ de pan llega los lunes. — Хлеб привозят по понедельн… → suministro | — |
+| 17 | C: выбор | Antes del invierno hay que ___ comida. — Перед зимой нужно … → abastecerse de | — |
+| 18 | W | новое слово: la monotonía — однообразие | — |
+| 19 | W | новое слово: continuo/a — непрерывный, постоянный | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (la monotonía — однообразие…) | — |
+| 21 | I~: диктант | на слух «abastecerse de» → abastecerse de | — |
+| 22 | W | новое слово: el dicho — поговорка, присловье | — |
+| 23 | W | новое слово: echar un cable — выручить, протянуть руку помощи | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (el dicho — поговорка, присловье…) | — |
+| 25 | C: выбор |  → continuo/a | — |
+| 26 | I: ввод | ¿Cómo se dice «однообразие»? (con el o la) → la monotonía | — |
+| 27 | M: пары | Relaciona las parejas: 4 пар (la monotonía — однообразие…) | — |
+| 28 | C: выбор | Sus ___ preguntas me cansan. — Его постоянные вопросы меня … → continuas | — |
+| 29 | C: выбор | Como dice el ___, al mal tiempo, buena cara. — Как говорит … → dicho | — |
+| 30 | I: ввод | ¿Cómo se dice «поговорка, присловье»? (con el o la) → el dicho | — |
+| 31 | I: ввод | Todos los días lo mismo: ¡qué ___! → monotonía | — |
+| 32 | I: ввод | Todos han comido sardinas, ___ el perro, que tiene buen gus… → salvo | — |
+| 33 | I: ввод | ¿No puedes solo? Espera, que te echo un ___. → cable | — |
+| 34 | I: ввод | «Al mal tiempo, buena cara» es un ___. → dicho | — |
+| 35 | C~: выбор на слух | на слух «El pueblo nos suministra agua y chismes.» → Деревня снабжает нас водой и сплетнями. | — |
+| 36 | C~: выбор на слух | на слух «Nos abastecimos de agua.» → Мы запаслись водой. | — |
+| 37 | I~: диктант | на слух «El suministro de pan llega los lunes.» → suministro | — |
+| 38 | I~: диктант | на слух «Un perro rompe la monotonía de cualquie…» → monotonía | — |
+| 39 | B: сборка | Sus continuas preguntas me cansan. | — |
+| 40 | B: сборка | Antes del invierno hay que abastecerse de comida. | — |
+| 41 | O: письмо по признакам | Las tiendas estarán cerradas tres días. Escribe en dos o tr…; образец: Me abastezco de pasta, café y chocolate… | — |
+| 42 | C~: выбор на слух | на слух «continuo, continua» → непрерывный, постоянный | — |
+| 43 | F: мастер фраз | El domingo las pongo de pie. | — |
 
-Сигнатура: `T(text+table+dialogue) C@provisiones_70×3 W×2 M W×2 M I M I×2 C×2 W×2 M I~ W×2 M V M C×2 I×5 C~×2 I~×2 B×2 O V~ F`
+Сигнатура: `T(text+table+dialogue) C@provisiones_70×3 W×2 M W×2 M I×2 M I×2 C×2 W×2 M I~ W×2 M V I M C×2 I×5 C~×2 I~×2 B×2 O V~ F`
 
 ## Урок `por_mucho_que/repaso_dos` — «Вспоминаем · мумия · коньки»
 
@@ -442,8 +452,8 @@
 ## Урок `por_mucho_que/ir_o_esperar` — «Ni los renos»
 
 - **Цель:** отговорить упрямого и не поссориться.
-- **Длина:** 27 шагов, около 14 минут. **Новая лексика:** no se te ocurra + infinitivo, disuadir de, prevenir contra, el reno, la noche polar.
-- **Интерактив:** выбор 8, ввод 3, сборка 1, пары 3, группы 1, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 29 шагов, около 15 минут. **Новая лексика:** no se te ocurra + infinitivo, disuadir de, prevenir contra, el reno, la noche polar.
+- **Интерактив:** выбор 8, ввод 5, сборка 1, пары 3, группы 1, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -460,22 +470,24 @@
 | 11 | W | новое слово: la noche polar — полярная ночь | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (el reno — северный олень…) | — |
 | 13 | I: ввод | ¿Cómo se dice «предостерегать от»? → prevenir contra | — |
-| 14 | M: пары | Relaciona las parejas: 5 пар (no se te ocurra + infini… — даже не вздумай…) | — |
-| 15 | I: ввод | В Рождество северный олень работает больше меня. En Navidad… → reno | — |
-| 16 | C: выбор | ___ llamarlo a estas horas. — Даже не вздумай звонить ему в… → No se te ocurra | — |
-| 17 | I: ввод | ___ vive en el norte.Северный олень живёт на севере. → el reno | — |
-| 18 | C: выбор | Nadie pudo ___ salir. — Никто не смог отговорить его выходи… → disuadirlo de | — |
-| 19 | C~: выбор на слух | на слух «Nadie pudo disuadirlo de salir.» → Никто не смог отговорить его выходить. | — |
-| 20 | C~: выбор на слух | на слух «Mi madre me previno contra los hombres …» → Мама предостерегла меня от мужчин, кото… | — |
-| 21 | S: группы | ¿Qué hace la frase?: prohibir / dar la razón / proponer | — |
-| 22 | H: ход разговора (письмо) | Ferrer: Yo bajo al pueblo ahora mismo. Son solo dos kilóm… → ответить от себя; образец: No se le ocurra salir, señor Ferrer. Ha… | — |
-| 23 | H: ход разговора (письмо) | Ferrer: ¡Pero mi contrato es muy importante! Son dos mill… → ответить от себя; образец: Por muy importante que sea su contrato,… | — |
-| 24 | H: ход разговора (сборка) | Ferrer: ¿Por teléfono? Hay cola en la escalera. → собрать: Aunque haya cola, es más corta que el c… | — |
-| 25 | H: ход разговора (письмо) | Ferrer: Bueno, espero hasta mañana. ¿Qué hay de cena? → ответить от себя; образец: Pescado del sur, muy fresco, con sal, l… | — |
-| 26 | HL: лента разговора | весь разговор «Ferrer con el abrigo puesto»; Ferrer: Sardinas, ¿verdad? | — |
-| 27 | F: мастер фраз | Ellos ya lo han entendido. | — |
+| 14 | I: ввод | ¿Cómo se dice «отговаривать от»? → disuadir de | — |
+| 15 | M: пары | Relaciona las parejas: 5 пар (no se te ocurra + infini… — даже не вздумай…) | — |
+| 16 | I: ввод | В Рождество северный олень работает больше меня. En Navidad… → reno | — |
+| 17 | C: выбор | ___ llamarlo a estas horas. — Даже не вздумай звонить ему в… → No se te ocurra | — |
+| 18 | I: ввод | ___ vive en el norte.Северный олень живёт на севере. → el reno | — |
+| 19 | I: ввод | ¿Cómo se dice «полярная ночь»? (con el o la) → la noche polar | — |
+| 20 | C: выбор | Nadie pudo ___ salir. — Никто не смог отговорить его выходи… → disuadirlo de | — |
+| 21 | C~: выбор на слух | на слух «Nadie pudo disuadirlo de salir.» → Никто не смог отговорить его выходить. | — |
+| 22 | C~: выбор на слух | на слух «Mi madre me previno contra los hombres …» → Мама предостерегла меня от мужчин, кото… | — |
+| 23 | S: группы | ¿Qué hace la frase?: prohibir / dar la razón / proponer | — |
+| 24 | H: ход разговора (письмо) | Ferrer: Yo bajo al pueblo ahora mismo. Son solo dos kilóm… → ответить от себя; образец: No se le ocurra salir, señor Ferrer. Ha… | — |
+| 25 | H: ход разговора (письмо) | Ferrer: ¡Pero mi contrato es muy importante! Son dos mill… → ответить от себя; образец: Por muy importante que sea su contrato,… | — |
+| 26 | H: ход разговора (сборка) | Ferrer: ¿Por teléfono? Hay cola en la escalera. → собрать: Aunque haya cola, es más corta que el c… | — |
+| 27 | H: ход разговора (письмо) | Ferrer: Bueno, espero hasta mañana. ¿Qué hay de cena? → ответить от себя; образец: Pescado del sur, muy fresco, con sal, l… | — |
+| 28 | HL: лента разговора | весь разговор «Ferrer con el abrigo puesto»; Ferrer: Sardinas, ¿verdad? | — |
+| 29 | F: мастер фраз | Ellos ya lo han entendido. | — |
 
-Сигнатура: `T(text+dialogue) C@renos_70×4 W×3 M W×2 M I M I C I C C~×2 S HO×2 HB HO HL F`
+Сигнатура: `T(text+dialogue) C@renos_70×4 W×3 M W×2 M I×2 M I C I×2 C C~×2 S HO×2 HB HO HL F`
 
 ## Урок `por_mucho_que/prefijos` — «Pre, sub, sobre»
 

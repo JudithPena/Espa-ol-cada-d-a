@@ -9,8 +9,8 @@
 ## Урок `la_gente/amiga` — «Nos llevamos muy bien»
 
 - **Цель:** понять на слух рассказ о друге.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** llevarse bien, parecerse, generoso/a, paciente, alegre, el carácter.
-- **Интерактив:** выбор 8, ввод 3, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** llevarse bien, parecerse, generoso/a, paciente, alegre, el carácter.
+- **Интерактив:** выбор 8, ввод 5, сборка 2, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -27,20 +27,22 @@
 | 11 | W | новое слово: el carácter — характер | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (paciente — терпеливый…) | — |
 | 13 | I~: диктант | на слух «parecerse» → parecerse | — |
-| 14 | I: ввод | характер → el carácter | — |
-| 15 | C: выбор | ¿Cómo es Natalia? → Alegre, generosa y paciente. | `natalia` |
-| 16 | C: выбор | ¿Se parecen? → No mucho: Natalia es rubia y alta. | `natalia` |
-| 17 | C: выбор | ¿Por qué se llevan tan bien? → Porque tienen el mismo carácter. | `natalia` |
-| 18 | C: выбор | ¿Cómo está Natalia ahora? → Un poco triste. | `natalia` |
-| 19 | T: text + examples | Ирина говорит о характере с ser: es alegre, es paciente. А о настроении сейчас — с estar:… | — |
-| 20 | M: пары | Соедините пары: 6 пар (generoso — щедрый…) | — |
-| 21 | I~: диктант | на слух «Nos llevamos muy bien porque tenemos el…» → Nos llevamos muy bien porque tenemos el… | — |
-| 22 | C: выбор | Скажите: да, очень. → Sí, me parezco mucho a él. | — |
-| 23 | C~: выбор на слух | на слух «Mi hermano es muy paciente, pero hoy es…» → Мой брат очень терпеливый, но сегодня о… | — |
-| 24 | B: сборка | Me llevo muy bien con mi hermana. | — |
-| 25 | B: сборка | Es una chica alegre y generosa. | — |
+| 14 | I: ввод | ладить → llevarse bien | — |
+| 15 | I: ввод | характер → el carácter | — |
+| 16 | I: ввод | терпеливый → paciente | — |
+| 17 | C: выбор | ¿Cómo es Natalia? → Alegre, generosa y paciente. | `natalia` |
+| 18 | C: выбор | ¿Se parecen? → No mucho: Natalia es rubia y alta. | `natalia` |
+| 19 | C: выбор | ¿Por qué se llevan tan bien? → Porque tienen el mismo carácter. | `natalia` |
+| 20 | C: выбор | ¿Cómo está Natalia ahora? → Un poco triste. | `natalia` |
+| 21 | T: text + examples | Ирина говорит о характере с ser: es alegre, es paciente. А о настроении сейчас — с estar:… | — |
+| 22 | M: пары | Соедините пары: 6 пар (generoso — щедрый…) | — |
+| 23 | I~: диктант | на слух «Nos llevamos muy bien porque tenemos el…» → Nos llevamos muy bien porque tenemos el… | — |
+| 24 | C: выбор | Скажите: да, очень. → Sí, me parezco mucho a él. | — |
+| 25 | C~: выбор на слух | на слух «Mi hermano es muy paciente, pero hoy es…» → Мой брат очень терпеливый, но сегодня о… | — |
+| 26 | B: сборка | Me llevo muy bien con mi hermana. | — |
+| 27 | B: сборка | Es una chica alegre y generosa. | — |
 
-Сигнатура: `T(text+dialogue) C@natalia×2 W×3 M×2 W×3 M I~ I C@natalia×4 T(text+examples) M I~ C C~ B×2`
+Сигнатура: `T(text+dialogue) C@natalia×2 W×3 M×2 W×3 M I~ I×3 C@natalia×4 T(text+examples) M I~ C C~ B×2`
 
 ## Урок `la_gente/ser_estar` — «¿Es aburrido o está aburrido?»
 
@@ -131,8 +133,8 @@
 ## Урок `la_gente/pareja` — «¿Cómo os conocisteis?»
 
 - **Цель:** рассказать об отношениях: знакомство, ссоры, свадьба.
-- **Длина:** 20 шагов, около 10 минут. **Новая лексика:** la pareja, enamorarse, discutir, separarse, la confianza.
-- **Интерактив:** выбор 5, ввод 4, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 22 шага, около 11 минут. **Новая лексика:** la pareja, enamorarse, discutir, separarse, la confianza.
+- **Интерактив:** выбор 5, ввод 6, сборка 1, пары 2, письмо 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -144,20 +146,22 @@
 | 6 | W | новое слово: la confianza — доверие | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (separarse — расстаться, развестись…) | — |
 | 8 | I: ввод | спорить, ссориться → discutir | — |
-| 9 | I: ввод | расстаться, развестись → separarse | — |
-| 10 | T: text + dialogue | Ольга спрашивает Лусию о её женихе Пабло. | — |
-| 11 | C: выбор | ¿Dónde se conocieron Lucía y Pablo? → En un viaje a Granada. | `lucia_pablo` |
-| 12 | C: выбор | ¿Qué le parecía Pablo al principio? → Un poco serio. | `lucia_pablo` |
-| 13 | C: выбор | ¿Discuten a veces? → Sí, a veces, pero hablan de todo. | `lucia_pablo` |
-| 14 | C: выбор | ¿Cuándo es la boda? → En junio. | `lucia_pablo` |
-| 15 | T: note | «Друг друга» по-испански — возвратное местоимение во множественном числе: nos conocimos —… | — |
-| 16 | I: ввод | Мы познакомились в Мадриде. → Nos conocimos en Madrid | — |
-| 17 | I: ввод | Они расстались в прошлом году. → Se separaron el año pasado | — |
-| 18 | C~: выбор на слух | на слух «Nos conocimos en un viaje y nos enamora…» → Мы познакомились в поездке и влюбились … | — |
-| 19 | B: сборка | En una pareja, la confianza es muy importante. | — |
-| 20 | O: письмо по признакам | Расскажите, как познакомились вы с другом или подругой (или…; образец: Mi mejor amigo y yo nos conocimos en el… | — |
+| 9 | I: ввод | пара; партнёр → la pareja | — |
+| 10 | I: ввод | расстаться, развестись → separarse | — |
+| 11 | I: ввод | влюбиться → enamorarse | — |
+| 12 | T: text + dialogue | Ольга спрашивает Лусию о её женихе Пабло. | — |
+| 13 | C: выбор | ¿Dónde se conocieron Lucía y Pablo? → En un viaje a Granada. | `lucia_pablo` |
+| 14 | C: выбор | ¿Qué le parecía Pablo al principio? → Un poco serio. | `lucia_pablo` |
+| 15 | C: выбор | ¿Discuten a veces? → Sí, a veces, pero hablan de todo. | `lucia_pablo` |
+| 16 | C: выбор | ¿Cuándo es la boda? → En junio. | `lucia_pablo` |
+| 17 | T: note | «Друг друга» по-испански — возвратное местоимение во множественном числе: nos conocimos —… | — |
+| 18 | I: ввод | Мы познакомились в Мадриде. → Nos conocimos en Madrid | — |
+| 19 | I: ввод | Они расстались в прошлом году. → Se separaron el año pasado | — |
+| 20 | C~: выбор на слух | на слух «Nos conocimos en un viaje y nos enamora…» → Мы познакомились в поездке и влюбились … | — |
+| 21 | B: сборка | En una pareja, la confianza es muy importante. | — |
+| 22 | O: письмо по признакам | Расскажите, как познакомились вы с другом или подругой (или…; образец: Mi mejor amigo y yo nos conocimos en el… | — |
 
-Сигнатура: `W×3 M W×2 M I×2 T(text+dialogue) C@lucia_pablo×4 T(note) I×2 C~ B O`
+Сигнатура: `W×3 M W×2 M I×4 T(text+dialogue) C@lucia_pablo×4 T(note) I×2 C~ B O`
 
 ## Урок `la_gente/repaso_de_compras_2` — «Вспоминаем · продавец · в полоску»
 
@@ -231,8 +235,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Durante tres años trabajé en el turno d…» → Три года я работал в ночную смену. | — |
-| 2 | C: выбор | Sigo ___ para el examen de arquitectura. → preparándome | — |
+| 1 | C~: выбор на слух | на слух «Me cansé de ese puesto porque me aburrí…» → Я устал от той должности, потому что он… | — |
+| 2 | C: выбор | Mi padre dejó ___ fumar el año pasado. → de | — |
 | 3 | T: dialogue | Сообщение от Диего | — |
 | 4 | C: выбор | ¿Quién es Andrés? → El nuevo jefe de Diego. | `audio_jefe` |
 | 5 | C: выбор | ¿Qué le parecía Andrés al principio? → Un poco serio. | `audio_jefe` |
@@ -251,8 +255,8 @@
 ## Урок `la_gente/vocab_caracter_a2` — «Внешность, характер и обаяние»
 
 - **Цель:** выучить 8 прилагательных для яркого описания людей и характера.
-- **Длина:** 28 шагов, около 11 минут. **Новая лексика:** agradable, desagradable, hermoso/a, pelirrojo/a, mono/a, sociable, valiente, raro/a.
-- **Интерактив:** выбор 9, ввод 4, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** agradable, desagradable, hermoso/a, pelirrojo/a, mono/a, sociable, valiente, raro/a.
+- **Интерактив:** выбор 9, ввод 5, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -273,19 +277,20 @@
 | 15 | W | новое слово: raro/a — странный, редкий | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (valiente — смелый…) | — |
 | 17 | C: выбор |  → mono/a | — |
-| 18 | M: пары | Соедините пары: 6 пар (agradable — приятный…) | — |
-| 19 | C~: выбор на слух | на слух «Mi abuela fue una mujer muy valiente.» → Моя бабушка была очень смелой женщиной. | — |
-| 20 | C~: выбор на слух | на слух «Me parece un poco raro que no haya llam…» → Мне кажется немного странным, что он ещ… | — |
-| 21 | C: выбор |  → raro/a | — |
-| 22 | C: выбор | Tu compañero me cae muy bien: es muy ___ y siempre sonríe. → agradable | — |
-| 23 | I: ввод | смелый → valiente | — |
-| 24 | I: ввод | странный, редкий (м. р.) → raro | — |
-| 25 | I: ввод | очень общительный человек → una persona muy sociable | — |
-| 26 | C~: выбор на слух | на слух «mono, mona» → милый, симпатичный | — |
-| 27 | C~: выбор на слух | на слух «hermoso, hermosa» → красивый, прекрасный | — |
-| 28 | C~: выбор на слух | на слух «pelirrojo, pelirroja» → pelirrojo/a | — |
+| 18 | I: ввод | общительный → sociable | — |
+| 19 | M: пары | Соедините пары: 6 пар (agradable — приятный…) | — |
+| 20 | C~: выбор на слух | на слух «Mi abuela fue una mujer muy valiente.» → Моя бабушка была очень смелой женщиной. | — |
+| 21 | C~: выбор на слух | на слух «Me parece un poco raro que no haya llam…» → Мне кажется немного странным, что он ещ… | — |
+| 22 | C: выбор |  → raro/a | — |
+| 23 | C: выбор | Tu compañero me cae muy bien: es muy ___ y siempre sonríe. → agradable | — |
+| 24 | I: ввод | смелый → valiente | — |
+| 25 | I: ввод | странный, редкий (м. р.) → raro | — |
+| 26 | I: ввод | очень общительный человек → una persona muy sociable | — |
+| 27 | C~: выбор на слух | на слух «mono, mona» → милый, симпатичный | — |
+| 28 | C~: выбор на слух | на слух «hermoso, hermosa» → красивый, прекрасный | — |
+| 29 | C~: выбор на слух | на слух «pelirrojo, pelirroja» → pelirrojo/a | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M V M C~×2 V C I×3 V~×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M V W×2 M V I M C~×2 V C I×3 V~×3`
 
 ## Урок `la_gente/repaso_de_compras_4` — «Вспоминаем · зарядка · звезда»
 
@@ -348,8 +353,8 @@
 ## Урок `la_gente/vocab_caracter_negativo` — «Сложный характер, семья и настроение»
 
 - **Цель:** выучить 8 слов про трудные черты характера, личное и чувство юмора.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** tonto/a, loco/a, egoísta, maleducado/a, divorciado/a, personal, familiar, el humor.
-- **Интерактив:** выбор 9, ввод 4, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 30 шагов, около 13 минут. **Новая лексика:** tonto/a, loco/a, egoísta, maleducado/a, divorciado/a, personal, familiar, el humor.
+- **Интерактив:** выбор 9, ввод 6, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -366,23 +371,25 @@
 | 11 | W | новое слово: personal — личный | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (divorciado/a — разведённый…) | — |
 | 13 | C: выбор |  → maleducado/a | — |
-| 14 | W | новое слово: familiar — семейный | — |
-| 15 | W | новое слово: el humor — юмор, настроение | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (familiar — семейный…) | — |
-| 17 | C: выбор |  → divorciado/a | — |
-| 18 | M: пары | Соедините пары: 6 пар (tonto/a — глупый…) | — |
-| 19 | C~: выбор на слух | на слух «Vamos a un restaurante familiar cerca d…» → Мы идём в семейный ресторан рядом с пар… | — |
-| 20 | C~: выбор на слух | на слух «Me encanta el humor de los amigos de Di…» → Мне очень нравится юмор друзей Диего. | — |
-| 21 | I: ввод | юмор, настроение → el humor | — |
-| 22 | C: выбор | Solo habla de sí mismo: es una persona muy ___. → egoísta | — |
-| 23 | I: ввод | семейный → familiar | — |
-| 24 | I: ввод | юмор → el humor | — |
-| 25 | I: ввод | Он разведён. → Está divorciado | — |
-| 26 | C~: выбор на слух | на слух «loco, loca» → loco/a | — |
-| 27 | C~: выбор на слух | на слух «maleducado, maleducada» → невоспитанный | — |
+| 14 | I: ввод | эгоистичный → egoísta | — |
+| 15 | W | новое слово: familiar — семейный | — |
+| 16 | W | новое слово: el humor — юмор, настроение | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (familiar — семейный…) | — |
+| 18 | C: выбор |  → divorciado/a | — |
+| 19 | I: ввод | личный → personal | — |
+| 20 | M: пары | Соедините пары: 6 пар (tonto/a — глупый…) | — |
+| 21 | C~: выбор на слух | на слух «Vamos a un restaurante familiar cerca d…» → Мы идём в семейный ресторан рядом с пар… | — |
+| 22 | C~: выбор на слух | на слух «Me encanta el humor de los amigos de Di…» → Мне очень нравится юмор друзей Диего. | — |
+| 23 | I: ввод | юмор, настроение → el humor | — |
+| 24 | C: выбор | Solo habla de sí mismo: es una persona muy ___. → egoísta | — |
+| 25 | I: ввод | семейный → familiar | — |
+| 26 | I: ввод | юмор → el humor | — |
+| 27 | I: ввод | Он разведён. → Está divorciado | — |
 | 28 | C~: выбор на слух | на слух «tonto, tonta» → глупый | — |
+| 29 | C~: выбор на слух | на слух «maleducado, maleducada» → невоспитанный | — |
+| 30 | C~: выбор на слух | на слух «loco, loca» → loco/a | — |
 
-Сигнатура: `T(text) W×2 M W×2 M V M W×2 M V W×2 M V M C~×2 I C I×3 V~×3`
+Сигнатура: `T(text) W×2 M W×2 M V M W×2 M V I W×2 M V I M C~×2 I C I×3 V~×3`
 
 ## Урок `la_gente/repaso_mi_trabajo_1` — «Вспоминаем · собеседование · учёба»
 
@@ -404,8 +411,8 @@
 ## Урок `la_gente/vocab_emociones_a2` — «Чувства, эмоции и настроение»
 
 - **Цель:** выучить 8 глаголов и выражений про радость, злость, волнение и любовь.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** de mal humor, preocupar, preocuparse, alegrarse, enfadarse con, molestar, odiar, amar.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** de mal humor, preocupar, preocuparse, alegrarse, enfadarse con, molestar, odiar, amar.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -417,25 +424,27 @@
 | 6 | W | новое слово: alegrarse — радоваться | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (preocuparse — беспокоиться…) | — |
 | 8 | I~: диктант | на слух «de mal humor» → de mal humor | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (de mal humor — в плохом настроении…) | — |
-| 10 | W | новое слово: enfadarse con — сердиться, обижаться (на) | — |
-| 11 | W | новое слово: molestar — мешать, беспокоить | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (enfadarse con — сердиться, обижаться (на)…) | — |
-| 13 | I: ввод | радоваться → alegrarse | — |
-| 14 | W | новое слово: odiar — ненавидеть | — |
-| 15 | W | новое слово: amar — любить | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (odiar — ненавидеть…) | — |
-| 17 | I: ввод | сердиться, обижаться (на) → enfadarse con | — |
-| 18 | M: пары | Соедините пары: 6 пар (de mal humor — в плохом настроении…) | — |
-| 19 | C~: выбор на слух | на слух «Odio levantarme temprano los lunes, sie…» → Я ненавижу рано вставать по понедельник… | — |
-| 20 | C~: выбор на слух | на слух «Amo la música clásica y me alegro de ir…» → Я люблю классическую музыку и рад пойти… | — |
-| 21 | I~: диктант | на слух «amar» → amar | — |
-| 22 | C: выбор | Perdona, ¿te ___ si abro un poco la ventana? → molesta | — |
-| 23 | I: ввод | ненавидеть (инфинитив) → odiar | — |
-| 24 | I: ввод | любить (инфинитив на a-) → amar | — |
-| 25 | I: ввод | Сегодня он в плохом настроении. → Hoy está de mal humor | — |
+| 9 | I: ввод | беспокоить → preocupar | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (de mal humor — в плохом настроении…) | — |
+| 11 | W | новое слово: enfadarse con — сердиться, обижаться (на) | — |
+| 12 | W | новое слово: molestar — мешать, беспокоить | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (enfadarse con — сердиться, обижаться (на)…) | — |
+| 14 | I: ввод | радоваться → alegrarse | — |
+| 15 | I: ввод | беспокоиться → preocuparse | — |
+| 16 | W | новое слово: odiar — ненавидеть | — |
+| 17 | W | новое слово: amar — любить | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (odiar — ненавидеть…) | — |
+| 19 | I: ввод | сердиться, обижаться (на) → enfadarse con | — |
+| 20 | M: пары | Соедините пары: 6 пар (de mal humor — в плохом настроении…) | — |
+| 21 | C~: выбор на слух | на слух «Odio levantarme temprano los lunes, sie…» → Я ненавижу рано вставать по понедельник… | — |
+| 22 | C~: выбор на слух | на слух «Amo la música clásica y me alegro de ir…» → Я люблю классическую музыку и рад пойти… | — |
+| 23 | I~: диктант | на слух «amar» → amar | — |
+| 24 | C: выбор | Perdona, ¿te ___ si abro un poco la ventana? → molesta | — |
+| 25 | I: ввод | ненавидеть (инфинитив) → odiar | — |
+| 26 | I: ввод | любить (инфинитив на a-) → amar | — |
+| 27 | I: ввод | Сегодня он в плохом настроении. → Hoy está de mal humor | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I M C~×2 I~ C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I~ I M W×2 M I×2 W×2 M I M C~×2 I~ C I×3`
 
 ## Урок `la_gente/escucha_vocab_caracter_negativo` — «На слух · Как прошла встреча?»
 
@@ -515,8 +524,8 @@
 ## Урок `la_gente/vocab_afecto_trato` — «Тепло, уважение и искренность»
 
 - **Цель:** выучить 8 слов про нежность, уважение, честность и тёплое общение.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** besar, abrazar, respetar, mentir, imaginar, cariño, muchos besos, bienvenido/a.
-- **Интерактив:** выбор 3, ввод 7, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 27 шагов, около 12 минут. **Новая лексика:** besar, abrazar, respetar, mentir, imaginar, cariño, muchos besos, bienvenido/a.
+- **Интерактив:** выбор 3, ввод 9, пары 6; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -528,25 +537,27 @@
 | 6 | W | новое слово: mentir — врать, говорить неправду | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (respetar — уважать…) | — |
 | 8 | I: ввод | обнимать → abrazar | — |
-| 9 | M: пары | Проверьте первую группу слов: 4 пар (besar — целовать…) | — |
-| 10 | W | новое слово: imaginar — представлять себе, воображать | — |
-| 11 | W | новое слово: cariño — дорогой, дорогая (обращение) | — |
-| 12 | M: пары | Найдите пары по памяти: 3 пар (imaginar — представлять себе, вообр……) | — |
-| 13 | I~: диктант | на слух «respetar» → respetar | — |
-| 14 | W | новое слово: muchos besos — целую (в конце письма) | — |
-| 15 | W | новое слово: bienvenido/a — добро пожаловать, желанный | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (muchos besos — целую (в конце письма)…) | — |
-| 17 | I: ввод | Hola, ___, ¿cómo fue tu día?Привет, дорогой/дорогая, как пр… → cariño | — |
-| 18 | M: пары | Соедините пары: 6 пар (besar — целовать…) | — |
-| 19 | C~: выбор на слух | на слух «Te escribo desde Valencia. ¡Muchos beso…» → Пишу тебе из Валенсии. Целую! | — |
-| 20 | C~: выбор на слух | на слух «¡Bienvenida a Madrid, Ana! Me alegro mu…» → Добро пожаловать в Мадрид, Ана! Я ужасн… | — |
-| 21 | I: ввод | Nos vemos el domingo. ¡___!Увидимся в воскресенье. Целую! → muchos besos | — |
-| 22 | C: выбор | Es una persona muy sincera: nunca ___. → miente | — |
-| 23 | I: ввод | целую (в конце сообщения) → muchos besos | — |
-| 24 | I: ввод | Добро пожаловать! (мужчине) → ¡Bienvenido! | — |
-| 25 | I: ввод | Я уважаю своих родителей. → Respeto a mis padres | — |
+| 9 | I: ввод | целовать → besar | — |
+| 10 | M: пары | Проверьте первую группу слов: 4 пар (besar — целовать…) | — |
+| 11 | W | новое слово: imaginar — представлять себе, воображать | — |
+| 12 | W | новое слово: cariño — дорогой, дорогая (обращение) | — |
+| 13 | M: пары | Найдите пары по памяти: 3 пар (imaginar — представлять себе, вообр……) | — |
+| 14 | I~: диктант | на слух «respetar» → respetar | — |
+| 15 | I: ввод | врать, говорить неправду → mentir | — |
+| 16 | W | новое слово: muchos besos — целую (в конце письма) | — |
+| 17 | W | новое слово: bienvenido/a — добро пожаловать, желанный | — |
+| 18 | M: пары | Найдите пары по памяти: 3 пар (muchos besos — целую (в конце письма)…) | — |
+| 19 | I: ввод | Hola, ___, ¿cómo fue tu día?Привет, дорогой/дорогая, как пр… → cariño | — |
+| 20 | M: пары | Соедините пары: 6 пар (besar — целовать…) | — |
+| 21 | C~: выбор на слух | на слух «Te escribo desde Valencia. ¡Muchos beso…» → Пишу тебе из Валенсии. Целую! | — |
+| 22 | C~: выбор на слух | на слух «¡Bienvenida a Madrid, Ana! Me alegro mu…» → Добро пожаловать в Мадрид, Ана! Я ужасн… | — |
+| 23 | I: ввод | Nos vemos el domingo. ¡___!Увидимся в воскресенье. Целую! → muchos besos | — |
+| 24 | C: выбор | Es una persona muy sincera: nunca ___. → miente | — |
+| 25 | I: ввод | целую (в конце сообщения) → muchos besos | — |
+| 26 | I: ввод | Добро пожаловать! (мужчине) → ¡Bienvenido! | — |
+| 27 | I: ввод | Я уважаю своих родителей. → Respeto a mis padres | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I M C~×2 I C I×3`
+Сигнатура: `T(text) W×2 M W×2 M I×2 M W×2 M I~ I W×2 M I M C~×2 I C I×3`
 
 ## Урок `la_gente/drill_la_gente` — «Практика: характер, ser / estar и эмоции»
 

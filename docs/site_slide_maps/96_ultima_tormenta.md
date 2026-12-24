@@ -9,8 +9,8 @@
 ## Урок `ultima_tormenta/ovejas` — «Han venido solas»
 
 - **Цель:** понять, кто предсказал бурю раньше радио.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el chubasco, revuelto, el temporal, el relámpago.
-- **Интерактив:** выбор 8, ввод 3, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** el chubasco, revuelto, el temporal, el relámpago.
+- **Интерактив:** выбор 8, ввод 4, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -29,15 +29,16 @@
 | 13 | C: выбор | La boda duró tanto que hubo tres ___ y un divorcio. — Свадь… → chubascos | — |
 | 14 | C: выбор | Con el ___ volaron cuatro sillas, y volvió una. — В непогод… → temporal | — |
 | 15 | I: ввод | ¿Cómo se dice «молния (вспышка)»? (con el o la) → el relámpago | — |
-| 16 | C: выбор | Con cada ___, mi suegra sonríe: cree que es una foto. — При… → relámpago | — |
-| 17 | I: ввод | При такой переменчивой погоде дядя вышел в плавках и шарфе.… → revuelto | — |
-| 18 | B: сборка | El tiempo está muy revuelto. | — |
-| 19 | B: сборка | El temporal duró tres días. | — |
-| 20 | C~: выбор на слух | на слух «Con el tiempo tan revuelto, mi tío sali…» → При такой переменчивой погоде дядя выше… | — |
-| 21 | C~: выбор на слух | на слух «Con cada relámpago, mi suegra sonríe: c…» → При каждой молнии тёща улыбается: думае… | — |
-| 22 | F: мастер фраз | La radio no tiene lana. | — |
+| 16 | I: ввод | ¿Cómo se dice «непогода, буря (на несколько дней)»? (con el… → el temporal | — |
+| 17 | C: выбор | Con cada ___, mi suegra sonríe: cree que es una foto. — При… → relámpago | — |
+| 18 | I: ввод | При такой переменчивой погоде дядя вышел в плавках и шарфе.… → revuelto | — |
+| 19 | B: сборка | El tiempo está muy revuelto. | — |
+| 20 | B: сборка | El temporal duró tres días. | — |
+| 21 | C~: выбор на слух | на слух «Con el tiempo tan revuelto, mi tío sali…» → При такой переменчивой погоде дядя выше… | — |
+| 22 | C~: выбор на слух | на слух «Con cada relámpago, mi suegra sonríe: c…» → При каждой молнии тёща улыбается: думае… | — |
+| 23 | F: мастер фраз | La radio no tiene lana. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ovejas_96×3 W×2 M W×2 M I M C×2 I C I B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@ovejas_96×3 W×2 M W×2 M I M C×2 I×2 C I B×2 C~×2 F`
 
 ## Урок `ultima_tormenta/como_si` — «Como si alguien las hubiera llamado»
 
@@ -71,8 +72,8 @@
 ## Урок `ultima_tormenta/vocab_lluvia` — «Una palabra para cada zapato»
 
 - **Цель:** назвать всё, что падает с неба.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** la llovizna, lloviznar, el aguacero, el charco, el granizo, granizar, tronar, empapado.
-- **Интерактив:** выбор 11, ввод 13, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** la llovizna, lloviznar, el aguacero, el charco, el granizo, granizar, tronar, empapado.
+- **Интерактив:** выбор 11, ввод 15, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -86,46 +87,48 @@
 | 8 | W | новое слово: el charco — лужа | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el aguacero — ливень (сильный и коротк……) | — |
 | 10 | I~: диктант | на слух «la llovizna» → la llovizna | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la llovizna — морось…) | — |
-| 12 | C: выбор | Esta ___ no moja, dice mi padre, y estornuda. — Эта морось … → llovizna | — |
-| 13 | C: выбор | Con aquel ___, el paraguas nos sirvió de barco. — В тот лив… → aguacero | — |
-| 14 | I: ввод | На торт моросило, но переносить свадьбу никто не захотел. _… → Lloviznaba | — |
-| 15 | I: ввод | Я перешёл лужу как чемпион и потерял ботинок. Crucé el ___ … → charco | — |
-| 16 | W | новое слово: el granizo — град | — |
-| 17 | W | новое слово: granizar — идти (о граде) | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (el granizo — град…) | — |
-| 19 | I: ввод | ¿Cómo se dice «лужа»? (con el o la) → el charco | — |
-| 20 | W | новое слово: tronar — греметь (о громе) | — |
-| 21 | W | новое слово: empapado — промокший до нитки | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (tronar — греметь (о громе)…) | — |
-| 23 | I: ввод | ___ rompió los cristales.Град побил стёкла. → el granizo | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (el granizo — град…) | — |
-| 25 | C: выбор | Caía un ___ como huevos, y mi abuela sacó la sartén. — Пада… → granizo | — |
-| 26 | C: выбор | Volvieron ___ y orgullosos: habían encontrado el mar. — Они… → empapados | — |
-| 27 | I~: диктант | на слух «empapado» → empapado | — |
-| 28 | I: ввод | Пошёл град, а невеста продолжала танцевать в каске. Empezó … → granizar | — |
-| 29 | I: ввод | Когда гремит гром, мой пёс вспоминает, что он маленький. Cu… → truena | — |
-| 30 | C: выбор | No sabes si abrir el paraguas. Al final, no. → Está lloviznando. | — |
-| 31 | C: выбор | Has cruzado la plaza sin paraguas y se te oyen los zapatos. → Estoy empapado. | — |
-| 32 | C: выбор | El coche parece un queso, y hasta hace un rato era liso. → Ha granizado. | — |
-| 33 | I: ввод | Anoche (tronar) ___ tanto que el bebé pensó que había venid… → tronó | — |
-| 34 | I: ввод | De camino a la escuela, mi hijo salta en todos los ___ y ll… → charcos | — |
-| 35 | I: ввод | Las novias han llegado (empapar) ___ y felices: ninguna lle… → empapadas | — |
-| 36 | I~: диктант | на слух «Esta llovizna no moja, dice mi padre, y…» → llovizna | — |
-| 37 | I~: диктант | на слух «Caía un granizo como huevos, y mi abuel…» → granizo | — |
-| 38 | B: сборка | Cae una llovizna fina. | — |
-| 39 | B: сборка | Ha granizado una hora entera. | — |
-| 40 | C~: выбор на слух | на слух «Lloviznaba sobre la tarta, y nadie quis…» → На торт моросило, но переносить свадьбу… | — |
-| 41 | C~: выбор на слух | на слух «Cuando truena, mi perro recuerda que es…» → Когда гремит гром, мой пёс вспоминает, … | — |
-| 42 | F: мастер фраз | Una para cada zapato. | — |
+| 11 | I: ввод | ¿Cómo se dice «моросить»? → lloviznar | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la llovizna — морось…) | — |
+| 13 | C: выбор | Esta ___ no moja, dice mi padre, y estornuda. — Эта морось … → llovizna | — |
+| 14 | C: выбор | Con aquel ___, el paraguas nos sirvió de barco. — В тот лив… → aguacero | — |
+| 15 | I: ввод | На торт моросило, но переносить свадьбу никто не захотел. _… → Lloviznaba | — |
+| 16 | I: ввод | Я перешёл лужу как чемпион и потерял ботинок. Crucé el ___ … → charco | — |
+| 17 | W | новое слово: el granizo — град | — |
+| 18 | W | новое слово: granizar — идти (о граде) | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (el granizo — град…) | — |
+| 20 | I: ввод | ¿Cómo se dice «лужа»? (con el o la) → el charco | — |
+| 21 | I: ввод | ¿Cómo se dice «ливень (сильный и короткий)»? (con el o la) → el aguacero | — |
+| 22 | W | новое слово: tronar — греметь (о громе) | — |
+| 23 | W | новое слово: empapado — промокший до нитки | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (tronar — греметь (о громе)…) | — |
+| 25 | I: ввод | ___ rompió los cristales.Град побил стёкла. → el granizo | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (el granizo — град…) | — |
+| 27 | C: выбор | Caía un ___ como huevos, y mi abuela sacó la sartén. — Пада… → granizo | — |
+| 28 | C: выбор | Volvieron ___ y orgullosos: habían encontrado el mar. — Они… → empapados | — |
+| 29 | I~: диктант | на слух «empapado» → empapado | — |
+| 30 | I: ввод | Пошёл град, а невеста продолжала танцевать в каске. Empezó … → granizar | — |
+| 31 | I: ввод | Когда гремит гром, мой пёс вспоминает, что он маленький. Cu… → truena | — |
+| 32 | C: выбор | No sabes si abrir el paraguas. Al final, no. → Está lloviznando. | — |
+| 33 | C: выбор | Has cruzado la plaza sin paraguas y se te oyen los zapatos. → Estoy empapado. | — |
+| 34 | C: выбор | El coche parece un queso, y hasta hace un rato era liso. → Ha granizado. | — |
+| 35 | I: ввод | Anoche (tronar) ___ tanto que el bebé pensó que había venid… → tronó | — |
+| 36 | I: ввод | De camino a la escuela, mi hijo salta en todos los ___ y ll… → charcos | — |
+| 37 | I: ввод | Las novias han llegado (empapar) ___ y felices: ninguna lle… → empapadas | — |
+| 38 | I~: диктант | на слух «Esta llovizna no moja, dice mi padre, y…» → llovizna | — |
+| 39 | I~: диктант | на слух «Caía un granizo como huevos, y mi abuel…» → granizo | — |
+| 40 | B: сборка | Cae una llovizna fina. | — |
+| 41 | B: сборка | Ha granizado una hora entera. | — |
+| 42 | C~: выбор на слух | на слух «Lloviznaba sobre la tarta, y nadie quis…» → На торт моросило, но переносить свадьбу… | — |
+| 43 | C~: выбор на слух | на слух «Cuando truena, mi perro recuerda que es…» → Когда гремит гром, мой пёс вспоминает, … | — |
+| 44 | F: мастер фраз | Una para cada zapato. | — |
 
-Сигнатура: `T(text+table+dialogue) C@lluvia_96×2 W×2 M W×2 M I~ M C×2 I×2 W×2 M I W×2 M I M C×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@lluvia_96×2 W×2 M W×2 M I~ I M C×2 I×2 W×2 M I×2 W×2 M I M C×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `ultima_tormenta/parte` — «La radio, la rodilla y el palo»
 
 - **Цель:** сравнить четыре прогноза и найти самый честный.
-- **Длина:** 24 шага, около 15 минут. **Новая лексика:** variable, inestable, estallar, desbordarse.
-- **Интерактив:** выбор 8, ввод 4, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 26 шагов, около 15 минут. **Новая лексика:** variable, inestable, estallar, desbordarse.
+- **Интерактив:** выбор 8, ввод 6, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -141,20 +144,22 @@
 | 10 | W | новое слово: desbordarse — выйти из берегов, переполниться | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (estallar — разразиться (о грозе); в……) | — |
 | 12 | I: ввод | La situación es muy ___.Ситуация очень нестабильная. → inestable | — |
-| 13 | M: пары | Relaciona las parejas: 4 пар (variable — переменчивый, непостоянн……) | — |
-| 14 | C: выбор | Mi jefe tiene un humor ___: hasta las once, tormenta. — У н… → variable | — |
-| 15 | C: выбор | Esa silla es tan ___ como la pareja que la compró. — Этот с… → inestable | — |
-| 16 | I: ввод | ¿Cómo se dice «разразиться (о грозе); взорваться»? → estallar | — |
-| 17 | I: ввод | На кухне разразилась война: крокета была одна, а кузенов пя… → Estalló | — |
-| 18 | I: ввод | Ванна перелилась через край, пока я искал уточку. ___ la ba… → Se desbordó | — |
-| 19 | B: сборка | La situación es muy inestable. | — |
-| 20 | B: сборка | El río se ha desbordado. | — |
-| 21 | C~: выбор на слух | на слух «Mi jefe tiene un humor variable: hasta …» → У начальника переменчивое настроение: д… | — |
-| 22 | C~: выбор на слух | на слух «Se desbordó la bañera mientras yo busca…» → Ванна перелилась через край, пока я иск… | — |
-| 23 | O: письмо по признакам | En tu casa también hay quien lo sabe antes que la radio: un…; образец: La radio, 8:00. Cielo despejado. El gat… | — |
-| 24 | F: мастер фраз | Ahora me duelen las dos. | — |
+| 13 | I: ввод | ¿Cómo se dice «переменчивый, непостоянный»? → variable | — |
+| 14 | M: пары | Relaciona las parejas: 4 пар (variable — переменчивый, непостоянн……) | — |
+| 15 | C: выбор | Mi jefe tiene un humor ___: hasta las once, tormenta. — У н… → variable | — |
+| 16 | C: выбор | Esa silla es tan ___ como la pareja que la compró. — Этот с… → inestable | — |
+| 17 | I: ввод | ¿Cómo se dice «разразиться (о грозе); взорваться»? → estallar | — |
+| 18 | I: ввод | ¿Cómo se dice «выйти из берегов, переполниться»? → desbordarse | — |
+| 19 | I: ввод | На кухне разразилась война: крокета была одна, а кузенов пя… → Estalló | — |
+| 20 | I: ввод | Ванна перелилась через край, пока я искал уточку. ___ la ba… → Se desbordó | — |
+| 21 | B: сборка | La situación es muy inestable. | — |
+| 22 | B: сборка | El río se ha desbordado. | — |
+| 23 | C~: выбор на слух | на слух «Mi jefe tiene un humor variable: hasta …» → У начальника переменчивое настроение: д… | — |
+| 24 | C~: выбор на слух | на слух «Se desbordó la bañera mientras yo busca…» → Ванна перелилась через край, пока я иск… | — |
+| 25 | O: письмо по признакам | En tu casa también hay quien lo sabe antes que la radio: un…; образец: La radio, 8:00. Cielo despejado. El gat… | — |
+| 26 | F: мастер фраз | Ahora me duelen las dos. | — |
 
-Сигнатура: `T(text+table+reading) C@parte_96×4 W×2 M W×2 M I M C×2 I×3 B×2 C~×2 O F`
+Сигнатура: `T(text+table+reading) C@parte_96×4 W×2 M W×2 M I×2 M C×2 I×4 B×2 C~×2 O F`
 
 ## Урок `ultima_tormenta/repaso_uno` — «Вспоминаем · ядро · сверять»
 
@@ -182,8 +187,8 @@
 ## Урок `ultima_tormenta/vocab_furia` — «Una palabra más fuerte»
 
 - **Цель:** описать стихию и не раздуть её.
-- **Длина:** 43 шага, около 18 минут. **Новая лексика:** la tempestad, tormentoso, el ciclón, el maremoto, arrasar, inundar, monstruoso, derrumbarse.
-- **Интерактив:** выбор 13, ввод 11, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** la tempestad, tormentoso, el ciclón, el maremoto, arrasar, inundar, monstruoso, derrumbarse.
+- **Интерактив:** выбор 13, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -197,41 +202,43 @@
 | 8 | W | новое слово: el maremoto — подводное землетрясение, цунами | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el ciclón — циклон, ураган…) | — |
 | 10 | I~: диктант | на слух «tormentoso» → tormentoso | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (la tempestad — буря, шторм…) | — |
-| 12 | C: выбор | Entre mis tías hubo una ___ por una ensaladera. — Между мои… → tempestad | — |
-| 13 | C: выбор | Mi sobrino entra en casa como un ___ con mochila. — Племянн… → ciclón | — |
-| 14 | C: выбор | Cuando mi tío entra en la piscina, los niños avisan de un _… → maremoto | — |
-| 15 | I: ввод | У них была бурная любовь и два спокойных развода. Tuvieron … → tormentoso | — |
-| 16 | W | новое слово: arrasar — сносить, уничтожать | — |
-| 17 | W | новое слово: inundar — затопить | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (arrasar — сносить, уничтожать…) | — |
-| 19 | I: ввод | ___ se acerca a la costa.Циклон приближается к побережью. → el ciclón | — |
-| 20 | W | новое слово: monstruoso — чудовищный | — |
-| 21 | W | новое слово: derrumbarse — обрушиться, рухнуть | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (monstruoso — чудовищный…) | — |
-| 23 | I: ввод | ¿Cómo se dice «затопить»? → inundar | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (arrasar — сносить, уничтожать…) | — |
-| 25 | C: выбор | Los invitados ___ la mesa antes del discurso. — Гости смели… → arrasaron | — |
-| 26 | C: выбор | Pidió una tarta ___ y una cuchara pequeña, por la dieta. — … → monstruosa | — |
-| 27 | I~: диктант | на слух «monstruoso» → monstruoso | — |
-| 28 | C: выбор | Anoche ___ la tienda de campaña, y nadie dejó de roncar. — … → se derrumbó | — |
-| 29 | I: ввод | Вчера я запелся и затопил ванную, а сосед попросил ещё одну… → inundé | — |
-| 30 | C: выбор | «Se ha roto una taza». Tu cuñado lo cuenta así: → Se ha derrumbado la cocina. | — |
-| 31 | C: выбор | «Hay agua en el suelo del baño». Tu cuñado lo cuenta así: → Se ha inundado el edificio. | — |
-| 32 | C: выбор | «Los niños se han comido las galletas». Tu cuñado lo cuenta… → Han arrasado la despensa. | — |
-| 33 | I: ввод | Tuvieron una relación (tormenta → adjetivo) ___: rompían lo… → tormentosa | — |
-| 34 | I: ввод | Las rebajas (arrasar) ___ ayer con mi sueldo en veinte minu… → arrasaron | — |
-| 35 | I: ввод | Dejé el grifo abierto e (inundar, yo) ___ la casa de abajo.… → inundé | — |
-| 36 | I~: диктант | на слух «Entre mis tías hubo una tempestad por u…» → tempestad | — |
-| 37 | I~: диктант | на слух «Pidió una tarta monstruosa y una cuchar…» → monstruosa | — |
-| 38 | B: сборка | El fuego arrasó medio monte. | — |
-| 39 | B: сборка | El río inundó la plaza. | — |
-| 40 | C~: выбор на слух | на слух «Mi sobrino entra en casa como un ciclón…» → Племянник врывается в дом, как ураган с… | — |
-| 41 | C~: выбор на слух | на слух «Anoche se derrumbó la tienda de campaña…» → Ночью палатка рухнула, но храпеть никто… | — |
-| 42 | O: письмо по признакам | La periodista ha publicado: «Un ciclón arrasa el valle». Es…; образец: Señora: aquí no hay ningún ciclón. Es v… | — |
-| 43 | F: мастер фраз | Diría que llueve. | — |
+| 11 | I: ввод | ¿Cómo se dice «буря, шторм»? (con el o la) → la tempestad | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (la tempestad — буря, шторм…) | — |
+| 13 | C: выбор | Entre mis tías hubo una ___ por una ensaladera. — Между мои… → tempestad | — |
+| 14 | C: выбор | Mi sobrino entra en casa como un ___ con mochila. — Племянн… → ciclón | — |
+| 15 | C: выбор | Cuando mi tío entra en la piscina, los niños avisan de un _… → maremoto | — |
+| 16 | I: ввод | У них была бурная любовь и два спокойных развода. Tuvieron … → tormentoso | — |
+| 17 | W | новое слово: arrasar — сносить, уничтожать | — |
+| 18 | W | новое слово: inundar — затопить | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (arrasar — сносить, уничтожать…) | — |
+| 20 | I: ввод | ___ se acerca a la costa.Циклон приближается к побережью. → el ciclón | — |
+| 21 | I: ввод | ¿Cómo se dice «подводное землетрясение, цунами»? (con el o … → el maremoto | — |
+| 22 | W | новое слово: monstruoso — чудовищный | — |
+| 23 | W | новое слово: derrumbarse — обрушиться, рухнуть | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (monstruoso — чудовищный…) | — |
+| 25 | I: ввод | ¿Cómo se dice «затопить»? → inundar | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (arrasar — сносить, уничтожать…) | — |
+| 27 | C: выбор | Los invitados ___ la mesa antes del discurso. — Гости смели… → arrasaron | — |
+| 28 | C: выбор | Pidió una tarta ___ y una cuchara pequeña, por la dieta. — … → monstruosa | — |
+| 29 | I~: диктант | на слух «monstruoso» → monstruoso | — |
+| 30 | C: выбор | Anoche ___ la tienda de campaña, y nadie dejó de roncar. — … → se derrumbó | — |
+| 31 | I: ввод | Вчера я запелся и затопил ванную, а сосед попросил ещё одну… → inundé | — |
+| 32 | C: выбор | «Se ha roto una taza». Tu cuñado lo cuenta así: → Se ha derrumbado la cocina. | — |
+| 33 | C: выбор | «Hay agua en el suelo del baño». Tu cuñado lo cuenta así: → Se ha inundado el edificio. | — |
+| 34 | C: выбор | «Los niños se han comido las galletas». Tu cuñado lo cuenta… → Han arrasado la despensa. | — |
+| 35 | I: ввод | Tuvieron una relación (tormenta → adjetivo) ___: rompían lo… → tormentosa | — |
+| 36 | I: ввод | Las rebajas (arrasar) ___ ayer con mi sueldo en veinte minu… → arrasaron | — |
+| 37 | I: ввод | Dejé el grifo abierto e (inundar, yo) ___ la casa de abajo.… → inundé | — |
+| 38 | I~: диктант | на слух «Entre mis tías hubo una tempestad por u…» → tempestad | — |
+| 39 | I~: диктант | на слух «Pidió una tarta monstruosa y una cuchar…» → monstruosa | — |
+| 40 | B: сборка | El fuego arrasó medio monte. | — |
+| 41 | B: сборка | El río inundó la plaza. | — |
+| 42 | C~: выбор на слух | на слух «Mi sobrino entra en casa como un ciclón…» → Племянник врывается в дом, как ураган с… | — |
+| 43 | C~: выбор на слух | на слух «Anoche se derrumbó la tienda de campaña…» → Ночью палатка рухнула, но храпеть никто… | — |
+| 44 | O: письмо по признакам | La periodista ha publicado: «Un ciclón arrasa el valle». Es…; образец: Señora: aquí no hay ningún ciclón. Es v… | — |
+| 45 | F: мастер фраз | Diría que llueve. | — |
 
-Сигнатура: `T(text+table+dialogue) C@furia_96×2 W×2 M W×2 M I~ M C×3 I W×2 M I W×2 M I M C×2 I~ C I C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@furia_96×2 W×2 M W×2 M I~ I M C×3 I W×2 M I×2 W×2 M I M C×2 I~ C I C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `ultima_tormenta/ecer` — «Anochece a las cinco»
 
@@ -289,8 +296,8 @@
 ## Урок `ultima_tormenta/vocab_salvo` — «¿Qué puente?»
 
 - **Цель:** сообщить о беде и сказать, кто что делает.
-- **Длина:** 42 шага, около 18 минут. **Новая лексика:** evacuar, el equipo de rescate, ponerse a salvo, el voluntario / la voluntaria, apresurarse, quedarse de brazos cruzados, enfrentarse a, dispersar.
-- **Интерактив:** выбор 12, ввод 12, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** evacuar, el equipo de rescate, ponerse a salvo, el voluntario / la voluntaria, apresurarse, quedarse de brazos cruzados, enfrentarse a, dispersar.
+- **Интерактив:** выбор 12, ввод 14, сборка 2, пары 6; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -304,40 +311,42 @@
 | 8 | W | новое слово: el voluntario / la voluntaria — доброволец | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (ponerse a salvo — укрыться, спастись…) | — |
 | 10 | I~: диктант | на слух «evacuar» → evacuar | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (evacuar — эвакуировать…) | — |
-| 12 | C: выбор | Ayer ___ el cine por el humo: eran mis palomitas. — Вчера к… → evacuaron | — |
-| 13 | C: выбор | Al ver la cuenta, mis amigos se pusieron ___ en el baño. — … → a salvo | — |
-| 14 | I: ввод | Спасатели сняли с дерева сначала кота, а потом хозяина. El … → de rescate | — |
-| 15 | I: ввод | Попросили добровольца помыть посуду — и погас свет. Pidiero… → voluntario | — |
-| 16 | W | новое слово: apresurarse — торопиться, поспешить | — |
-| 17 | W | новое слово: quedarse de brazos cruzados — сидеть сложа руки | — |
-| 18 | M: пары | Relaciona de memoria: 3 пар (apresurarse — торопиться, поспешить…) | — |
-| 19 | C: выбор |  → el voluntario / la voluntaria | — |
-| 20 | W | новое слово: enfrentarse a — столкнуться лицом к лицу, дать отпор | — |
-| 21 | W | новое слово: dispersar — разбросать, рассеять | — |
-| 22 | M: пары | Relaciona de memoria: 3 пар (enfrentarse a — столкнуться лицом к лицу……) | — |
-| 23 | I: ввод | ¿Cómo se dice «торопиться, поспешить»? → apresurarse | — |
-| 24 | M: пары | Relaciona las parejas: 4 пар (apresurarse — торопиться, поспешить…) | — |
-| 25 | C: выбор | Mi tío ___ a pagar cuando ya no había camarero. — Дядя посп… → se apresuró | — |
-| 26 | C: выбор | Hoy ___ a la nevera: huele desde el martes. — Сегодня я вых… → me enfrento | — |
-| 27 | I~: диктант | на слух «dispersar» → dispersar | — |
-| 28 | I: ввод | Начальник сидел сложа руки, пока не принесли торт. Mi jefe … → brazos cruzados | — |
-| 29 | I: ввод | Когда запел жених, полиция разогнала гостей. La policía ___… → dispersó | — |
-| 30 | C: выбор | Suena una alarma y todos salen del teatro, fila por fila. → Están evacuando el teatro. | — |
-| 31 | C: выбор | Tu primo mira cómo subes tú solo el piano al cuarto. → Se queda de brazos cruzados. | — |
-| 32 | C: выбор | Hay tormenta en la playa, y la familia se mete en el coche. → Se ponen a salvo. | — |
-| 33 | I: ввод | No os (apresurar) ___ tanto: el tren sale mañana. → apresuréis | — |
-| 34 | I: ввод | El viento (dispersar) ___ ayer las invitaciones, y a la bod… → dispersó | — |
-| 35 | I: ввод | Se necesitan (voluntario) ___ para probar once tartas. Ya s… → voluntarios | — |
-| 36 | I~: диктант | на слух «El equipo de rescate bajó primero al ga…» → de rescate | — |
-| 37 | I~: диктант | на слух «Hoy me enfrento a la nevera: huele desd…» → me enfrento | — |
-| 38 | B: сборка | Han evacuado tres pueblos. | — |
-| 39 | B: сборка | El viento dispersó los papeles. | — |
-| 40 | C~: выбор на слух | на слух «Al ver la cuenta, mis amigos se pusiero…» → Увидев счёт, друзья укрылись в туалете. | — |
-| 41 | C~: выбор на слух | на слух «Mi tío se apresuró a pagar cuando ya no…» → Дядя поспешил заплатить, когда официант… | — |
-| 42 | F: мастер фраз | ¿Qué puente? | — |
+| 11 | I: ввод | ¿Cómo se dice «спасатели, спасательный отряд»? (con el o la) → el equipo de rescate | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (evacuar — эвакуировать…) | — |
+| 13 | C: выбор | Ayer ___ el cine por el humo: eran mis palomitas. — Вчера к… → evacuaron | — |
+| 14 | C: выбор | Al ver la cuenta, mis amigos se pusieron ___ en el baño. — … → a salvo | — |
+| 15 | I: ввод | Спасатели сняли с дерева сначала кота, а потом хозяина. El … → de rescate | — |
+| 16 | I: ввод | Попросили добровольца помыть посуду — и погас свет. Pidiero… → voluntario | — |
+| 17 | W | новое слово: apresurarse — торопиться, поспешить | — |
+| 18 | W | новое слово: quedarse de brazos cruzados — сидеть сложа руки | — |
+| 19 | M: пары | Relaciona de memoria: 3 пар (apresurarse — торопиться, поспешить…) | — |
+| 20 | C: выбор |  → el voluntario / la voluntaria | — |
+| 21 | I: ввод | ¿Cómo se dice «укрыться, спастись»? → ponerse a salvo | — |
+| 22 | W | новое слово: enfrentarse a — столкнуться лицом к лицу, дать отпор | — |
+| 23 | W | новое слово: dispersar — разбросать, рассеять | — |
+| 24 | M: пары | Relaciona de memoria: 3 пар (enfrentarse a — столкнуться лицом к лицу……) | — |
+| 25 | I: ввод | ¿Cómo se dice «торопиться, поспешить»? → apresurarse | — |
+| 26 | M: пары | Relaciona las parejas: 4 пар (apresurarse — торопиться, поспешить…) | — |
+| 27 | C: выбор | Mi tío ___ a pagar cuando ya no había camarero. — Дядя посп… → se apresuró | — |
+| 28 | C: выбор | Hoy ___ a la nevera: huele desde el martes. — Сегодня я вых… → me enfrento | — |
+| 29 | I~: диктант | на слух «dispersar» → dispersar | — |
+| 30 | I: ввод | Начальник сидел сложа руки, пока не принесли торт. Mi jefe … → brazos cruzados | — |
+| 31 | I: ввод | Когда запел жених, полиция разогнала гостей. La policía ___… → dispersó | — |
+| 32 | C: выбор | Suena una alarma y todos salen del teatro, fila por fila. → Están evacuando el teatro. | — |
+| 33 | C: выбор | Tu primo mira cómo subes tú solo el piano al cuarto. → Se queda de brazos cruzados. | — |
+| 34 | C: выбор | Hay tormenta en la playa, y la familia se mete en el coche. → Se ponen a salvo. | — |
+| 35 | I: ввод | No os (apresurar) ___ tanto: el tren sale mañana. → apresuréis | — |
+| 36 | I: ввод | El viento (dispersar) ___ ayer las invitaciones, y a la bod… → dispersó | — |
+| 37 | I: ввод | Se necesitan (voluntario) ___ para probar once tartas. Ya s… → voluntarios | — |
+| 38 | I~: диктант | на слух «El equipo de rescate bajó primero al ga…» → de rescate | — |
+| 39 | I~: диктант | на слух «Hoy me enfrento a la nevera: huele desd…» → me enfrento | — |
+| 40 | B: сборка | Han evacuado tres pueblos. | — |
+| 41 | B: сборка | El viento dispersó los papeles. | — |
+| 42 | C~: выбор на слух | на слух «Al ver la cuenta, mis amigos se pusiero…» → Увидев счёт, друзья укрылись в туалете. | — |
+| 43 | C~: выбор на слух | на слух «Mi tío se apresuró a pagar cuando ya no…» → Дядя поспешил заплатить, когда официант… | — |
+| 44 | F: мастер фраз | ¿Qué puente? | — |
 
-Сигнатура: `T(text+table+dialogue) C@salvo_96×2 W×2 M W×2 M I~ M C×2 I×2 W×2 M V W×2 M I M C×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
+Сигнатура: `T(text+table+dialogue) C@salvo_96×2 W×2 M W×2 M I~ I M C×2 I×2 W×2 M V I W×2 M I M C×2 I~ I×2 C×3 I×3 I~×2 B×2 C~×2 F`
 
 ## Урок `ultima_tormenta/noche` — «Diez y un perro»
 
@@ -421,8 +430,8 @@
 ## Урок `ultima_tormenta/ferrer` — «La respuesta definitiva»
 
 - **Цель:** понять, почему Феррер передумал.
-- **Длина:** 21 шаг, около 13 минут. **Новая лексика:** definitivo, pleno.
-- **Интерактив:** выбор 7, ввод 5, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 22 шага, около 13 минут. **Новая лексика:** definitivo, pleno.
+- **Интерактив:** выбор 7, ввод 6, сборка 2, пары 2, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -437,24 +446,25 @@
 | 9 | I: ввод | Он уснул прямо посреди собеседования, и его взяли испытыват… → plena | — |
 | 10 | I~: диктант | на слух «Guardé la versión definitiva diecinueve…» → definitiva | — |
 | 11 | I: ввод | Firmaron el acuerdo ___.Они подписали окончательное соглаше… → definitivo | — |
-| 12 | B: сборка | Firmaron el acuerdo definitivo. | — |
-| 13 | B: сборка | Llegaron en pleno invierno. | — |
-| 14 | C~: выбор на слух | на слух «Guardé la versión definitiva diecinueve…» → Окончательную версию я сохранил девятна… | — |
-| 15 | C~: выбор на слух | на слух «Se durmió en plena entrevista, y lo con…» → Он уснул прямо посреди собеседования, и… | — |
-| 16 | I: ввод | Si Ferrer no hubiera visto la luz, ahora mismo (seguir) ___… → seguiría | — |
-| 17 | I: ввод | Si el papel no se hubiera mojado, hoy el valle (tener) ___ … → tendría | — |
-| 18 | C: выбор | «Si no me hubiera perdido, el papel seguiría diciendo que n… → Que perderse le vino bien. | — |
-| 19 | C: выбор | «Se puso la bata como si se la hubieran hecho a medida». → Le quedaba bien. | — |
-| 20 | O: письмо по признакам | Cuenta una decisión que cambiaste por casualidad: un tren p…; образец: Iba a mudarme a Berlín. Tenía el billet… | — |
-| 21 | F: мастер фраз | Bajé yo. | — |
+| 12 | I: ввод | ¿Cómo se dice «полный; самый разгар»? → pleno | — |
+| 13 | B: сборка | Firmaron el acuerdo definitivo. | — |
+| 14 | B: сборка | Llegaron en pleno invierno. | — |
+| 15 | C~: выбор на слух | на слух «Guardé la versión definitiva diecinueve…» → Окончательную версию я сохранил девятна… | — |
+| 16 | C~: выбор на слух | на слух «Se durmió en plena entrevista, y lo con…» → Он уснул прямо посреди собеседования, и… | — |
+| 17 | I: ввод | Si Ferrer no hubiera visto la luz, ahora mismo (seguir) ___… → seguiría | — |
+| 18 | I: ввод | Si el papel no se hubiera mojado, hoy el valle (tener) ___ … → tendría | — |
+| 19 | C: выбор | «Si no me hubiera perdido, el papel seguiría diciendo que n… → Que perderse le vino bien. | — |
+| 20 | C: выбор | «Se puso la bata como si se la hubieran hecho a medida». → Le quedaba bien. | — |
+| 21 | O: письмо по признакам | Cuenta una decisión que cambiaste por casualidad: un tren p…; образец: Iba a mudarme a Berlín. Tenía el billet… | — |
+| 22 | F: мастер фраз | Bajé yo. | — |
 
-Сигнатура: `T(text+table+dialogue) C@ferrer_96×3 W×2 M×2 I I~ I B×2 C~×2 I×2 C×2 O F`
+Сигнатура: `T(text+table+dialogue) C@ferrer_96×3 W×2 M×2 I I~ I×2 B×2 C~×2 I×2 C×2 O F`
 
 ## Урок `ultima_tormenta/vocab_balance` — «Cuarenta palas»
 
 - **Цель:** подвести итоги, поблагодарить и начать сначала.
-- **Длина:** 39 шагов, около 20 минут. **Новая лексика:** los daños, la solidaridad, reconstruir, hacer balance, próspero, agitado, el turrón.
-- **Интерактив:** выбор 9, ввод 13, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
+- **Длина:** 41 шаг, около 21 минут. **Новая лексика:** los daños, la solidaridad, reconstruir, hacer balance, próspero, agitado, el turrón.
+- **Интерактив:** выбор 9, ввод 15, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -468,37 +478,39 @@
 | 8 | W | новое слово: hacer balance — подводить итоги | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (reconstruir — восстанавливать, отстраи……) | — |
 | 10 | I: ввод | ¿Cómo se dice «солидарность»? (con el o la) → la solidaridad | — |
-| 11 | M: пары | Relaciona las parejas: 4 пар (los daños — ущерб, разрушения…) | — |
-| 12 | I: ввод | Вечеринка нанесла ущерб дивану и двум бракам. La fiesta cau… → daños | — |
-| 13 | I: ввод | Из солидарности с моей диетой муж ест тайком. Por ___ con m… → solidaridad | — |
-| 14 | I: ввод | Мы вчетвером восстановили ход той ночи, но одного часа всё … → Reconstruimos | — |
-| 15 | I: ввод | Я подвёл итоги года: три книги начаты, одна промокла. Hice … → balance | — |
-| 16 | W | новое слово: próspero — благополучный, процветающий | — |
-| 17 | W | новое слово: agitado — бурный, беспокойный | — |
-| 18 | W | новое слово: el turrón — туррон (миндальная рождественская сладо… | — |
-| 19 | M: пары | Relaciona de memoria: 3 пар (próspero — благополучный, процветаю……) | — |
-| 20 | I~: диктант | на слух «reconstruir» → reconstruir | — |
-| 21 | M: пары | Relaciona las parejas: 3 пар (próspero — благополучный, процветаю……) | — |
-| 22 | C: выбор | Tiene un negocio ___: vende paraguas delante de mi casa. — … → próspero | — |
-| 23 | C: выбор | Mi gato lleva una vida ___: hoy ha cambiado dos veces de so… → agitada | — |
-| 24 | I: ввод | ¿Cómo se dice «туррон (миндальная рождественская сладость)»… → el turrón | — |
-| 25 | I: ввод | Твёрдый туррон — для гостей, а мягкий — для тех, кто хочет … → turrón | — |
-| 26 | C: выбор | Se ha roto media ciudad, y al día siguiente todos salen con… → Están reconstruyéndola. | — |
-| 27 | C: выбор | Un pueblo entero manda mantas a otro que no conoce. → Es solidaridad. | — |
-| 28 | C: выбор | Es 31 de diciembre y escribes lo bueno a un lado y lo malo … → Haces balance. | — |
-| 29 | I: ввод | ¿Quién paga los ___? El seguro dice que el agua, y el agua … → daños | — |
-| 30 | I: ввод | En tres días (reconstruir, ellos) ___ el castillo de arena,… → reconstruyeron | — |
-| 31 | I: ввод | Os deseo un año (prosperidad → adjetivo) ___ y un vecino so… → próspero | — |
-| 32 | I~: диктант | на слух «La fiesta causó daños en el sofá y en d…» → daños | — |
-| 33 | I~: диктант | на слух «Mi gato lleva una vida agitada: hoy ha …» → agitada | — |
-| 34 | B: сборка | El seguro paga los daños. | — |
-| 35 | B: сборка | Van a reconstruir el puente. | — |
-| 36 | C~: выбор на слух | на слух «Reconstruimos la noche entre cuatro, y …» → Мы вчетвером восстановили ход той ночи,… | — |
-| 37 | C~: выбор на слух | на слух «Hice balance del año: tres libros empez…» → Я подвёл итоги года: три книги начаты, … | — |
-| 38 | O: письмо по признакам | Los voluntarios se van mañana. Escríbeles una nota de agrad…; образец: Queridos cuarenta: gracias por venir si… | — |
-| 39 | F: мастер фраз | Esos no tenían pala. | — |
+| 11 | I: ввод | ¿Cómo se dice «ущерб, разрушения»? (con el o la) → los daños | — |
+| 12 | M: пары | Relaciona las parejas: 4 пар (los daños — ущерб, разрушения…) | — |
+| 13 | I: ввод | Вечеринка нанесла ущерб дивану и двум бракам. La fiesta cau… → daños | — |
+| 14 | I: ввод | Из солидарности с моей диетой муж ест тайком. Por ___ con m… → solidaridad | — |
+| 15 | I: ввод | Мы вчетвером восстановили ход той ночи, но одного часа всё … → Reconstruimos | — |
+| 16 | I: ввод | Я подвёл итоги года: три книги начаты, одна промокла. Hice … → balance | — |
+| 17 | W | новое слово: próspero — благополучный, процветающий | — |
+| 18 | W | новое слово: agitado — бурный, беспокойный | — |
+| 19 | W | новое слово: el turrón — туррон (миндальная рождественская сладо… | — |
+| 20 | M: пары | Relaciona de memoria: 3 пар (próspero — благополучный, процветаю……) | — |
+| 21 | I~: диктант | на слух «reconstruir» → reconstruir | — |
+| 22 | I: ввод | ¿Cómo se dice «подводить итоги»? → hacer balance | — |
+| 23 | M: пары | Relaciona las parejas: 3 пар (próspero — благополучный, процветаю……) | — |
+| 24 | C: выбор | Tiene un negocio ___: vende paraguas delante de mi casa. — … → próspero | — |
+| 25 | C: выбор | Mi gato lleva una vida ___: hoy ha cambiado dos veces de so… → agitada | — |
+| 26 | I: ввод | ¿Cómo se dice «туррон (миндальная рождественская сладость)»… → el turrón | — |
+| 27 | I: ввод | Твёрдый туррон — для гостей, а мягкий — для тех, кто хочет … → turrón | — |
+| 28 | C: выбор | Se ha roto media ciudad, y al día siguiente todos salen con… → Están reconstruyéndola. | — |
+| 29 | C: выбор | Un pueblo entero manda mantas a otro que no conoce. → Es solidaridad. | — |
+| 30 | C: выбор | Es 31 de diciembre y escribes lo bueno a un lado y lo malo … → Haces balance. | — |
+| 31 | I: ввод | ¿Quién paga los ___? El seguro dice que el agua, y el agua … → daños | — |
+| 32 | I: ввод | En tres días (reconstruir, ellos) ___ el castillo de arena,… → reconstruyeron | — |
+| 33 | I: ввод | Os deseo un año (prosperidad → adjetivo) ___ y un vecino so… → próspero | — |
+| 34 | I~: диктант | на слух «La fiesta causó daños en el sofá y en d…» → daños | — |
+| 35 | I~: диктант | на слух «Mi gato lleva una vida agitada: hoy ha …» → agitada | — |
+| 36 | B: сборка | El seguro paga los daños. | — |
+| 37 | B: сборка | Van a reconstruir el puente. | — |
+| 38 | C~: выбор на слух | на слух «Reconstruimos la noche entre cuatro, y …» → Мы вчетвером восстановили ход той ночи,… | — |
+| 39 | C~: выбор на слух | на слух «Hice balance del año: tres libros empez…» → Я подвёл итоги года: три книги начаты, … | — |
+| 40 | O: письмо по признакам | Los voluntarios se van mañana. Escríbeles una nota de agrad…; образец: Queridos cuarenta: gracias por venir si… | — |
+| 41 | F: мастер фраз | Esos no tenían pala. | — |
 
-Сигнатура: `T(text+table+dialogue) C@balance_96×2 W×2 M W×2 M I M I×4 W×3 M I~ M C×2 I×2 C×3 I×3 I~×2 B×2 C~×2 O F`
+Сигнатура: `T(text+table+dialogue) C@balance_96×2 W×2 M W×2 M I×2 M I×4 W×3 M I~ I M C×2 I×2 C×3 I×3 I~×2 B×2 C~×2 O F`
 
 ## Урок `ultima_tormenta/escucha_dos` — «На слух · Спасатели и добровольцы»
 

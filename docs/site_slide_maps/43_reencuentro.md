@@ -9,8 +9,8 @@
 ## Урок `reencuentro/fiesta` — «¿Qué ha sido de ti?»
 
 - **Цель:** понять на слух разговор двух старых знакомых.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** el encuentro, reunir, coincidir, por casualidad.
-- **Интерактив:** выбор 6, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el encuentro, reunir, coincidir, por casualidad.
+- **Интерактив:** выбор 6, ввод 8, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -26,18 +26,20 @@
 | 10 | W | новое слово: por casualidad — случайно | — |
 | 11 | M: пары | Найдите пары по памяти: 3 пар (coincidir — оказаться в одном месте,……) | — |
 | 12 | I~: диктант | на слух «el encuentro» → el encuentro | — |
-| 13 | M: пары | Соедините пары: 4 пар (el encuentro — встреча…) | — |
-| 14 | T: text + examples | В разговоре два «этажа» прошлого. Llegué — «пришёл». А что случилось ещё раньше, до этого… | — |
-| 15 | C: выбор | Cuando llegué, Marco ya se había ido. → Марко ушёл. | — |
-| 16 | I: ввод | Nos encontramos ___ en el metro.Мы случайно встретились в м… → por casualidad | — |
-| 17 | C~: выбор на слух | на слух «Cuando empezó la fiesta, Irina ya había…» → Ирина поужинала до начала праздника. | — |
-| 18 | I: ввод | Это была очень весёлая встреча. Fue un ___ muy alegre. → encuentro | — |
-| 19 | I: ввод | Праздник собрал тридцать человек. La fiesta ___ a treinta p… → reunió | — |
-| 20 | I: ввод | Я всегда оказываюсь с ней в одном автобусе. Siempre ___ con… → coincido | — |
-| 21 | I: ввод | Я нашёл эту квартиру случайно. Encontré este piso ___. → por casualidad | — |
-| 22 | B: сборка | Nos encontramos por casualidad en el metro. | — |
+| 13 | I: ввод | собирать вместе → reunir | — |
+| 14 | M: пары | Соедините пары: 4 пар (el encuentro — встреча…) | — |
+| 15 | T: text + examples | В разговоре два «этажа» прошлого. Llegué — «пришёл». А что случилось ещё раньше, до этого… | — |
+| 16 | C: выбор | Cuando llegué, Marco ya se había ido. → Марко ушёл. | — |
+| 17 | I: ввод | Nos encontramos ___ en el metro.Мы случайно встретились в м… → por casualidad | — |
+| 18 | I: ввод | оказаться в одном месте, совпасть → coincidir | — |
+| 19 | C~: выбор на слух | на слух «Cuando empezó la fiesta, Irina ya había…» → Ирина поужинала до начала праздника. | — |
+| 20 | I: ввод | Это была очень весёлая встреча. Fue un ___ muy alegre. → encuentro | — |
+| 21 | I: ввод | Праздник собрал тридцать человек. La fiesta ___ a treinta p… → reunió | — |
+| 22 | I: ввод | Я всегда оказываюсь с ней в одном автобусе. Siempre ___ con… → coincido | — |
+| 23 | I: ввод | Я нашёл эту квартиру случайно. Encontré este piso ___. → por casualidad | — |
+| 24 | B: сборка | Nos encontramos por casualidad en el metro. | — |
 
-Сигнатура: `T(text+dialogue) C@saludo×4 W×2 M W×2 M I~ M T(text+examples) C I C~ I×4 B`
+Сигнатура: `T(text+dialogue) C@saludo×4 W×2 M W×2 M I~ I M T(text+examples) C I×2 C~ I×4 B`
 
 ## Урок `reencuentro/ya_se_habia_ido` — «Cuando llegué, ya se había ido»
 
@@ -163,8 +165,8 @@
 ## Урок `reencuentro/vocab_cambios` — «Перемены в жизни»
 
 - **Цель:** рассказать о разводе, переезде и выходе на пенсию.
-- **Длина:** 33 шага, около 15 минут. **Новая лексика:** divorciarse, el divorcio, la jubilación, independizarse, emigrar, mantener, creer en el destino, la infancia.
-- **Интерактив:** выбор 9, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** divorciarse, el divorcio, la jubilación, independizarse, emigrar, mantener, creer en el destino, la infancia.
+- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -181,28 +183,30 @@
 | 11 | W | новое слово: mantener — содержать (семью); поддерживать | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (emigrar — эмигрировать…) | — |
 | 13 | I~: диктант | на слух «la jubilación» → la jubilación | — |
-| 14 | W | новое слово: creer en el destino — верить в судьбу | — |
-| 15 | W | новое слово: la infancia — детство | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (creer en el destino — верить в судьбу…) | — |
-| 17 | I: ввод | Trabaja mucho para ___ a su familia.Он много работает, чтоб… → mantener | — |
-| 18 | C~: выбор на слух | на слух «Mis bisabuelos emigraron a Argentina.» → Мои прадедушка с прабабушкой эмигрирова… | — |
-| 19 | C~: выбор на слух | на слух «Trabaja mucho para mantener a su famili…» → Он много работает, чтобы содержать семь… | — |
-| 20 | I: ввод | верить в судьбу → creer en el destino | — |
-| 21 | T: reading | ¿Qué ha sido de…? | — |
-| 22 | C: выбор | ¿Dónde vivió Carlos después de separarse? → En casa de sus padres. | `cambios` |
-| 23 | C: выбор | ¿A cuántas personas mantenía el señor García? → A seis. | `cambios` |
-| 24 | C: выбор | ¿Por qué el pueblo es especial para él? → Porque allí conoció a su mujer. | `cambios` |
-| 25 | I: ввод | Мои соседи хотят развестись. Mis vecinos quieren ___. → divorciarse | — |
-| 26 | I: ввод | Выйдя на пенсию, мой тесть научился рисовать. Después de la… → jubilación | — |
-| 27 | I: ввод | Сестра съехала от родителей в двадцать лет. Mi hermana ___ … → se independizó | — |
-| 28 | I: ввод | В шестидесятые многие уехали из страны. Mucha gente ___ en … → emigró | — |
-| 29 | C: выбор | Después del ___, Carlos cambió de ciudad. — После развода К… → divorcio | — |
-| 30 | C: выбор | El señor García ___ a cuatro hijos. — Сеньор Гарсия содержи… → mantiene | — |
-| 31 | C: выбор | Mi abuela ___. — Моя бабушка верит в судьбу. → cree en el destino | — |
-| 32 | C: выбор | Tengo buenos recuerdos de mi ___. — У меня хорошие воспомин… → infancia | — |
-| 33 | B: сборка | Pasé la infancia en un pueblo. | — |
+| 14 | I: ввод | съехать от родителей, стать самостоятельным → independizarse | — |
+| 15 | W | новое слово: creer en el destino — верить в судьбу | — |
+| 16 | W | новое слово: la infancia — детство | — |
+| 17 | M: пары | Найдите пары по памяти: 3 пар (creer en el destino — верить в судьбу…) | — |
+| 18 | I: ввод | Trabaja mucho para ___ a su familia.Он много работает, чтоб… → mantener | — |
+| 19 | I: ввод | эмигрировать → emigrar | — |
+| 20 | C~: выбор на слух | на слух «Mis bisabuelos emigraron a Argentina.» → Мои прадедушка с прабабушкой эмигрирова… | — |
+| 21 | C~: выбор на слух | на слух «Trabaja mucho para mantener a su famili…» → Он много работает, чтобы содержать семь… | — |
+| 22 | I: ввод | верить в судьбу → creer en el destino | — |
+| 23 | T: reading | ¿Qué ha sido de…? | — |
+| 24 | C: выбор | ¿Dónde vivió Carlos después de separarse? → En casa de sus padres. | `cambios` |
+| 25 | C: выбор | ¿A cuántas personas mantenía el señor García? → A seis. | `cambios` |
+| 26 | C: выбор | ¿Por qué el pueblo es especial para él? → Porque allí conoció a su mujer. | `cambios` |
+| 27 | I: ввод | Мои соседи хотят развестись. Mis vecinos quieren ___. → divorciarse | — |
+| 28 | I: ввод | Выйдя на пенсию, мой тесть научился рисовать. Después de la… → jubilación | — |
+| 29 | I: ввод | Сестра съехала от родителей в двадцать лет. Mi hermana ___ … → se independizó | — |
+| 30 | I: ввод | В шестидесятые многие уехали из страны. Mucha gente ___ en … → emigró | — |
+| 31 | C: выбор | Después del ___, Carlos cambió de ciudad. — После развода К… → divorcio | — |
+| 32 | C: выбор | El señor García ___ a cuatro hijos. — Сеньор Гарсия содержи… → mantiene | — |
+| 33 | C: выбор | Mi abuela ___. — Моя бабушка верит в судьбу. → cree en el destino | — |
+| 34 | C: выбор | Tengo buenos recuerdos de mi ___. — У меня хорошие воспомин… → infancia | — |
+| 35 | B: сборка | Pasé la infancia en un pueblo. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ W×2 M I C~×2 I T(reading) C@cambios×3 I×4 C×4 B`
+Сигнатура: `T(text) W×2 M W×2 M I M W×2 M I~ I W×2 M I×2 C~×2 I T(reading) C@cambios×3 I×4 C×4 B`
 
 ## Урок `reencuentro/acabo_de` — «Acabo de llegar»
 
@@ -256,8 +260,8 @@
 ## Урок `reencuentro/carta` — «Una carta para Olga»
 
 - **Цель:** понять письмо подруги и ответить на него.
-- **Длина:** 16 шагов, около 12 минут. **Новая лексика:** recién casados, echar de menos, dale recuerdos de mi parte.
-- **Интерактив:** выбор 5, ввод 4, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 5 заданий.
+- **Длина:** 17 шагов, около 13 минут. **Новая лексика:** recién casados, echar de menos, dale recuerdos de mi parte.
+- **Интерактив:** выбор 5, ввод 5, пары 2, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -267,24 +271,25 @@
 | 4 | M: пары | Найдите пары по памяти: 3 пар (recién casados — молодожёны, только что п……) | — |
 | 5 | M: пары | Соедините пары: 3 пар (recién casados — молодожёны, только что п……) | — |
 | 6 | I: ввод | Somos ___.Мы молодожёны. → recién casados | — |
-| 7 | T: text + reading | Ольга получила письмо от Натальи, школьной подруги. | — |
-| 8 | C: выбор | ¿Por qué está Natalia sin un zapato en la foto? → Lo había perdido. | `natalia` |
-| 9 | C: выбор | ¿Desde cuándo están casados Natalia y Andrés? → Desde mayo. | `natalia` |
-| 10 | C: выбор | ¿Qué hacía Natalia cuando Andrés encontró el trabajo? → Buscaba piso en Kiev. | `natalia` |
-| 11 | C: выбор | ¿Qué quiere Natalia? → Ver a Olga el fin de semana. | `natalia` |
-| 12 | C: выбор | ¿Cómo es la vida de la suegra de Natalia? → Perdió a su marido cuando era joven. | `natalia` |
-| 13 | I~: диктант | на слух «El hotel tiene una habitación para reci…» → recién casados | — |
-| 14 | I~: диктант | на слух «¿Echas de menos tu ciudad?» → Echas de menos | — |
-| 15 | I: ввод | Если увидишь Лусию, передай ей от меня привет. Si ves a Luc… → dale recuerdos de mi parte | — |
-| 16 | O: письмо по признакам | Ответьте Наталье от имени Ольги, 4–5 фраз: вы рады · вспомн…; образец: ¡Hola, Natalia! ¡Qué sorpresa! No sabía… | — |
+| 7 | I: ввод | скучать по → echar de menos | — |
+| 8 | T: text + reading | Ольга получила письмо от Натальи, школьной подруги. | — |
+| 9 | C: выбор | ¿Por qué está Natalia sin un zapato en la foto? → Lo había perdido. | `natalia` |
+| 10 | C: выбор | ¿Desde cuándo están casados Natalia y Andrés? → Desde mayo. | `natalia` |
+| 11 | C: выбор | ¿Qué hacía Natalia cuando Andrés encontró el trabajo? → Buscaba piso en Kiev. | `natalia` |
+| 12 | C: выбор | ¿Qué quiere Natalia? → Ver a Olga el fin de semana. | `natalia` |
+| 13 | C: выбор | ¿Cómo es la vida de la suegra de Natalia? → Perdió a su marido cuando era joven. | `natalia` |
+| 14 | I~: диктант | на слух «El hotel tiene una habitación para reci…» → recién casados | — |
+| 15 | I~: диктант | на слух «¿Echas de menos tu ciudad?» → Echas de menos | — |
+| 16 | I: ввод | Если увидишь Лусию, передай ей от меня привет. Si ves a Luc… → dale recuerdos de mi parte | — |
+| 17 | O: письмо по признакам | Ответьте Наталье от имени Ольги, 4–5 фраз: вы рады · вспомн…; образец: ¡Hola, Natalia! ¡Qué sorpresa! No sabía… | — |
 
-Сигнатура: `W×3 M×2 I T(text+reading) C@natalia×5 I~×2 I O`
+Сигнатура: `W×3 M×2 I×2 T(text+reading) C@natalia×5 I~×2 I O`
 
 ## Урок `reencuentro/vocab_epocas` — «В моё время»
 
 - **Цель:** сравнить своё поколение с другим.
-- **Длина:** 33 шага, около 15 минут. **Новая лексика:** en mi época, la generación, la juventud, de entonces, anterior, jamás, juntar, la relación.
-- **Интерактив:** выбор 9, ввод 8, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Длина:** 35 шагов, около 16 минут. **Новая лексика:** en mi época, la generación, la juventud, de entonces, anterior, jamás, juntar, la relación.
+- **Интерактив:** выбор 9, ввод 10, сборка 1, пары 5; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -305,30 +310,32 @@
 | 15 | W | новое слово: la relación — отношения, связь | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (juntar — собирать, складывать вме……) | — |
 | 17 | I: ввод | ___ he fumado.Я никогда в жизни не курил. → jamás | — |
-| 18 | C: выбор | La semana ___ había nevado. — За неделю до этого шёл снег. → anterior | — |
-| 19 | C: выбор | No voy a olvidarlo ___. — Я никогда этого не забуду. → jamás | — |
-| 20 | C: выбор | Tardó un año en ___ el dinero para el viaje. — Он целый год… → juntar | — |
-| 21 | I~: диктант | на слух «juntar» → juntar | — |
-| 22 | C: выбор | Su ___ terminó hace un año. — Их отношения закончились год … → relación | — |
-| 23 | T: dialogue | Дедушка и внучка | — |
-| 24 | C: выбор | ¿Dónde vio Antonio a su mujer por primera vez? → En el mercado. | `abuelo` |
-| 25 | C: выбор | ¿Para qué juntaba dinero? → Para invitarla al cine. | `abuelo` |
-| 26 | C: выбор | ¿Qué dice Lucía de su generación? → Que queda por el móvil. | `abuelo` |
-| 27 | I: ввод | В моё время поезда были очень медленными. ___ los trenes er… → En mi época | — |
-| 28 | I: ввод | Это первое поколение с интернетом дома. Es la primera ___ c… → generación | — |
-| 29 | I: ввод | Фотографии того времени чёрно-белые. Las fotos ___ son en b… → de entonces | — |
-| 30 | I: ввод | Я никогда этого не забуду. No voy a olvidarlo ___. → jamás | — |
-| 31 | C~: выбор на слух | на слух «La juventud de hoy viaja más.» → Нынешняя молодёжь больше путешествует. | — |
-| 32 | C~: выбор на слух | на слух «Tengo muy buena relación con mis suegro…» → У меня очень хорошие отношения с родите… | — |
-| 33 | B: сборка | Tardó un año en juntar el dinero para el viaje. | — |
+| 18 | I: ввод | предыдущий → anterior | — |
+| 19 | C: выбор | La semana ___ había nevado. — За неделю до этого шёл снег. → anterior | — |
+| 20 | C: выбор | No voy a olvidarlo ___. — Я никогда этого не забуду. → jamás | — |
+| 21 | C: выбор | Tardó un año en ___ el dinero para el viaje. — Он целый год… → juntar | — |
+| 22 | I~: диктант | на слух «juntar» → juntar | — |
+| 23 | I: ввод | отношения, связь → la relación | — |
+| 24 | C: выбор | Su ___ terminó hace un año. — Их отношения закончились год … → relación | — |
+| 25 | T: dialogue | Дедушка и внучка | — |
+| 26 | C: выбор | ¿Dónde vio Antonio a su mujer por primera vez? → En el mercado. | `abuelo` |
+| 27 | C: выбор | ¿Para qué juntaba dinero? → Para invitarla al cine. | `abuelo` |
+| 28 | C: выбор | ¿Qué dice Lucía de su generación? → Que queda por el móvil. | `abuelo` |
+| 29 | I: ввод | В моё время поезда были очень медленными. ___ los trenes er… → En mi época | — |
+| 30 | I: ввод | Это первое поколение с интернетом дома. Es la primera ___ c… → generación | — |
+| 31 | I: ввод | Фотографии того времени чёрно-белые. Las fotos ___ son en b… → de entonces | — |
+| 32 | I: ввод | Я никогда этого не забуду. No voy a olvidarlo ___. → jamás | — |
+| 33 | C~: выбор на слух | на слух «La juventud de hoy viaja más.» → Нынешняя молодёжь больше путешествует. | — |
+| 34 | C~: выбор на слух | на слух «Tengo muy buena relación con mis suegro…» → У меня очень хорошие отношения с родите… | — |
+| 35 | B: сборка | Tardó un año en juntar el dinero para el viaje. | — |
 
-Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I C×3 I~ C T(dialogue) C@abuelo×3 I×4 C~×2 B`
+Сигнатура: `T(text) W×2 M W×2 M I~ M W×2 M I W×2 M I×2 C×3 I~ I C T(dialogue) C@abuelo×3 I×4 C~×2 B`
 
 ## Урок `reencuentro/por_cierto` — «Por cierto…»
 
 - **Цель:** перейти к новой теме и не закончить разговор раньше времени.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** por cierto, a propósito, excepto, unos cuantos / unas cuantas, ambos/as, el resto.
-- **Интерактив:** выбор 11, ввод 5, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 29 шагов, около 12 минут. **Новая лексика:** por cierto, a propósito, excepto, unos cuantos / unas cuantas, ambos/as, el resto.
+- **Интерактив:** выбор 11, ввод 6, сборка 1, пары 3; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -347,21 +354,22 @@
 | 13 | C: выбор | Tengo dos hermanas y ___ viven en Madrid. — У меня две сест… → ambas | — |
 | 14 | C: выбор | He leído diez páginas; el ___, mañana. — Я прочёл десять ст… → resto | — |
 | 15 | C: выбор |  → unos cuantos / unas cuantas | — |
-| 16 | T: dialogue | У двери | — |
-| 17 | C: выбор | ¿Qué pasa con Iván? → Ha vuelto a Kiev. | `puerta` |
-| 18 | C: выбор | ¿Quién no está en la foto? → Marco. | `puerta` |
-| 19 | C: выбор | ¿Cómo termina la noche? → Van a tomar un café. | `puerta` |
-| 20 | C: выбор | Вы вспомнили, что там живёт Наталья. → Por cierto, Natalia vive allí. | — |
-| 21 | C: выбор | Скажите: да, кроме Пабло. → Sí, todos excepto Pablo. | — |
-| 22 | C: выбор | Скажите: оба высокие. → Ambos son altos. | — |
-| 23 | I: ввод | Кстати, ты видел Марко? ___, ¿has visto a Marco? → Por cierto | — |
-| 24 | I: ввод | Я работаю каждый день, кроме воскресенья. Trabajo todos los… → excepto | — |
-| 25 | I: ввод | У меня есть несколько фотографий с того праздника. Tengo __… → unas cuantas | — |
-| 26 | I: ввод | У меня две сестры, и обе живут в Мадриде. Tengo dos hermana… → ambas | — |
-| 27 | C~: выбор на слух | на слух «El resto de la clase se quedó hasta las…» → Остальные из группы остались до трёх. | — |
-| 28 | B: сборка | Vinieron todos excepto Marco. | — |
+| 16 | I: ввод | остальное, остальные → el resto | — |
+| 17 | T: dialogue | У двери | — |
+| 18 | C: выбор | ¿Qué pasa con Iván? → Ha vuelto a Kiev. | `puerta` |
+| 19 | C: выбор | ¿Quién no está en la foto? → Marco. | `puerta` |
+| 20 | C: выбор | ¿Cómo termina la noche? → Van a tomar un café. | `puerta` |
+| 21 | C: выбор | Вы вспомнили, что там живёт Наталья. → Por cierto, Natalia vive allí. | — |
+| 22 | C: выбор | Скажите: да, кроме Пабло. → Sí, todos excepto Pablo. | — |
+| 23 | C: выбор | Скажите: оба высокие. → Ambos son altos. | — |
+| 24 | I: ввод | Кстати, ты видел Марко? ___, ¿has visto a Marco? → Por cierto | — |
+| 25 | I: ввод | Я работаю каждый день, кроме воскресенья. Trabajo todos los… → excepto | — |
+| 26 | I: ввод | У меня есть несколько фотографий с того праздника. Tengo __… → unas cuantas | — |
+| 27 | I: ввод | У меня две сестры, и обе живут в Мадриде. Tengo dos hermana… → ambas | — |
+| 28 | C~: выбор на слух | на слух «El resto de la clase se quedó hasta las…» → Остальные из группы остались до трёх. | — |
+| 29 | B: сборка | Vinieron todos excepto Marco. | — |
 
-Сигнатура: `T(text) W×3 M×2 W×3 M I C×3 V T(dialogue) C@puerta×3 C×3 I×4 C~ B`
+Сигнатура: `T(text) W×3 M×2 W×3 M I C×3 V I T(dialogue) C@puerta×3 C×3 I×4 C~ B`
 
 ## Урок `reencuentro/repaso_2` — «Вспоминаем · сосед · милый»
 
@@ -478,13 +486,13 @@
 ## Урок `reencuentro/drill` — «Все прошедшие вместе»
 
 - **Цель:** выбрать нужное прошедшее время в рассказе.
-- **Длина:** 16 шагов, около 8 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 9, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 6, ввод 8, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Это лучший ноутбук в магазине. → Es el mejor portátil de la tienda | — |
-| 2 | I: ввод | Hoy (nosotros, comer) ___ en un restaurante mexicano. → hemos comido | — |
+| 1 | B: сборка | Es la tienda más barata del barrio. | — |
+| 2 | I: ввод | De niña (yo, vivir) ___ cerca del mar. → vivía | — |
 | 3 | C: выбор | Cuando ___ a casa, mi madre ya se había acostado. → volví | — |
 | 4 | C: выбор | De pequeña, Ana ___ cerca del mar. → vivía | — |
 | 5 | C: выбор | Nunca ___ a tanta gente en esta plaza antes de aquel día. → había visto | — |
