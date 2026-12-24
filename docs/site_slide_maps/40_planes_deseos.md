@@ -149,7 +149,7 @@
 | 7 | W | новое слово: el puente — мост; длинные выходные | — |
 | 8 | W | новое слово: las uvas — виноград | — |
 | 9 | M: пары | Найдите пары по памяти: 3 пар (celebrar — праздновать…) | — |
-| 10 | I: ввод | Вспомните по карточке: Рождество (с артиклем) → la Navidad | — |
+| 10 | I: ввод | Рождество → la Navidad | — |
 | 11 | I~: диктант | на слух «el puente» → el puente | — |
 | 12 | T: text + dialogue | Том спрашивает Лусию об испанских праздниках. | — |
 | 13 | C: выбор | ¿Qué hace la familia de Lucía el veinticuatro de diciembre? → Cenan todos juntos. | `navidad` |
@@ -196,7 +196,7 @@
 | 2 | W | новое слово: la medianoche — полночь | — |
 | 3 | W | новое слово: la tradición — традиция | — |
 | 4 | M: пары | Найдите пары по памяти: 3 пар (la campanada — удар колокола, часов…) | — |
-| 5 | I: ввод | Вспомните по карточке: традиция (с артиклем) → la tradición | — |
+| 5 | I: ввод | традиция → la tradición | — |
 | 6 | T: text + reading | Текст из учебного журнала об одной новогодней традиции. | — |
 | 7 | C: выбор | ¿Dónde pasa mucha gente la Nochevieja? → En casa, con la familia. | `uvas` |
 | 8 | C: выбор | ¿Qué pasa si comes las doce uvas a tiempo? → Vas a tener suerte todo el año. | `uvas` |
@@ -286,7 +286,7 @@
 | 5 | W | новое слово: caluroso/a — жаркий | — |
 | 6 | W | новое слово: lluvioso/a — дождливый | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (caluroso/a — жаркий…) | — |
-| 8 | I: ввод | Вспомните по карточке: туман (с артиклем) → la niebla | — |
+| 8 | I: ввод | туман → la niebla | — |
 | 9 | M: пары | Проверьте первую группу слов: 4 пар (la niebla — туман…) | — |
 | 10 | W | новое слово: soleado/a — солнечный | — |
 | 11 | W | новое слово: el festivo — праздничный день | — |

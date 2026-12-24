@@ -59,7 +59,7 @@
 | 6 | T: table + note | Как предложить | — |
 | 7 | C: выбор | Как спросить друга, хочет ли он пойти в кино? → ¿Te apetece ir al cine? | — |
 | 8 | C: выбор | ¿Por qué no ___ a la playa mañana? → vamos | — |
-| 9 | I: ввод | Вспомните по карточке: смотря как; это зависит → depende | — |
+| 9 | I: ввод | смотря как; это зависит → depende | — |
 | 10 | C: выбор | ¿Qué tal si ___ en casa esta noche? → cenamos | — |
 | 11 | T: table | Как ответить | — |
 | 12 | S: группы | Да, может быть или нет?: да / может быть / нет | — |
@@ -115,7 +115,7 @@
 | 11 | T: table | Quedar: когда, где и с кем | — |
 | 12 | C: выбор | ¿Quedamos ___ las siete? → a | — |
 | 13 | C: выбор | Quedamos ___ la puerta del cine. → en | — |
-| 14 | I: ввод | Вспомните по карточке: договориться встретиться (с кем-то) → quedar con | — |
+| 14 | I: ввод | договориться встретиться (с кем-то) → quedar con | — |
 | 15 | C: выбор | Hoy he quedado ___ mis compañeros de trabajo. → con | — |
 | 16 | T: note | ¿Te viene bien…? — «тебе удобно…?». Venir здесь работает как gustar: ¿Te viene bien el lu… | — |
 | 17 | C: выбор | Скажите, что вам удобнее во вторник. → No, me viene mejor el martes. | — |
@@ -163,7 +163,7 @@
 | 6 | T: table + note | Estar + герундий — что происходит сейчас | — |
 | 7 | I: ввод | — ¿Qué estás haciendo? — (Yo, cocinar) ___. → Estoy cocinando | — |
 | 8 | I: ввод | Ahora mismo mis hijos (dormir) ___. → están durmiendo | — |
-| 9 | I: ввод | Вспомните по карточке: слышать → oír | — |
+| 9 | I: ввод | слышать → oír | — |
 | 10 | I: ввод | ¿Qué (tú, decir) ___? No te oigo bien. → estás diciendo | — |
 | 11 | I: ввод | En este momento (nosotros, comer) ___. → estamos comiendo | — |
 | 12 | C: выбор | — ¿Puedes hablar? — No, ahora mismo ___ en el trabajo. → estoy | — |

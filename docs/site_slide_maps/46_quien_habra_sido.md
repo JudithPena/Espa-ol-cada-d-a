@@ -175,7 +175,7 @@
 | 5 | W | новое слово: probable — вероятный | — |
 | 6 | W | новое слово: adivinar — угадать | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (probable — вероятный…) | — |
-| 8 | I: ввод | Вспомните по карточке: возможность (с артиклем) → la posibilidad | — |
+| 8 | I: ввод | возможность → la posibilidad | — |
 | 9 | C: выбор | ___ que tienes razón. — Думаю, ты прав. → Supongo | — |
 | 10 | C: выбор | No veo otra ___. — Я не вижу другой возможности. → posibilidad | — |
 | 11 | C: выбор | Una respuesta ___ es «no». — Вероятный ответ — «нет». → probable | — |
@@ -189,7 +189,7 @@
 | 19 | M: пары | Найдите пары по памяти: 3 пар (reconocer — узнать; признать…) | — |
 | 20 | C: выбор |  → desconocido/a | — |
 | 21 | M: пары | Соедините пары: 4 пар (acertar — попасть в точку, угадать…) | — |
-| 22 | I: ввод | Вспомните по карточке: узнать; признать → reconocer | — |
+| 22 | I: ввод | узнать; признать → reconocer | — |
 | 23 | T: reading | Las ideas de los vecinos | — |
 | 24 | C: выбор | ¿A quién vieron ayer en el portal? → A una persona que nadie conoce. | `hoja` |
 | 25 | C: выбор | ¿Qué piensa el tercero C del viento? → Que no puede ser. | `hoja` |
@@ -262,7 +262,7 @@
 | 5 | W | новое слово: perseguir — преследовать | — |
 | 6 | W | новое слово: vigilar — следить, караулить | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (perseguir — преследовать…) | — |
-| 8 | I: ввод | Вспомните по карточке: бежать, скрываться → huir | — |
+| 8 | I: ввод | бежать, скрываться → huir | — |
 | 9 | M: пары | Соедините пары: 4 пар (huir — бежать, скрываться…) | — |
 | 10 | W | новое слово: registrar — обыскивать | — |
 | 11 | W | новое слово: la alarma — сигнализация; тревога | — |
@@ -271,11 +271,11 @@
 | 14 | W | новое слово: la oscuridad — темнота | — |
 | 15 | W | новое слово: la explosión — взрыв | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (la oscuridad — темнота…) | — |
-| 17 | I: ввод | Вспомните по карточке: обыскивать → registrar | — |
+| 17 | I: ввод | обыскивать → registrar | — |
 | 18 | C: выбор | La policía ___ toda la casa. — Полиция обыскала весь дом. → registró | — |
 | 19 | C: выбор | Se me olvidó apagar la ___. — Я забыл отключить сигнализаци… → alarma | — |
 | 20 | C: выбор | Mi hijo tiene miedo a la ___. — Мой сын боится темноты. → oscuridad | — |
-| 21 | I: ввод | Вспомните по карточке: взрыв (с артиклем) → la explosión | — |
+| 21 | I: ввод | взрыв → la explosión | — |
 | 22 | C: выбор | La ___ rompió todos los cristales. — Взрывом выбило все стё… → explosión | — |
 | 23 | T: dialogue | Роса пересказывает серию | — |
 | 24 | C: выбор | ¿Cómo escaparon los ladrones? → Por el mar. | `serie` |
@@ -329,7 +329,7 @@
 | 5 | W | новое слово: juzgar — судить | — |
 | 6 | W | новое слово: identificar — опознать, установить личность | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (juzgar — судить…) | — |
-| 8 | I: ввод | Вспомните по карточке: признаться, сознаться → confesar | — |
+| 8 | I: ввод | признаться, сознаться → confesar | — |
 | 9 | C: выбор | Al final el ladrón ___. — В конце концов вор сознался. → confesó | — |
 | 10 | C: выбор | No ___ perros en este hotel. — В этот отель не пускают с со… → admiten | — |
 | 11 | C: выбор | Lo ___ en mayo. — Его будут судить в мае. → juzgarán | — |
@@ -343,7 +343,7 @@
 | 19 | M: пары | Найдите пары по памяти: 3 пар (contra la ley — противозаконно…) | — |
 | 20 | I~: диктант | на слух «legal» → legal | — |
 | 21 | M: пары | Соедините пары: 4 пар (legal — законный…) | — |
-| 22 | I: ввод | Вспомните по карточке: запирать → encerrar | — |
+| 22 | I: ввод | запирать → encerrar | — |
 | 23 | T: dialogue | Разговор за кофе | — |
 | 24 | C: выбор | ¿En qué mintió Joaquín? → En lo del ascensor. | `cafe` |
 | 25 | C: выбор | ¿De quién es el retrato? → De doña Carmen. | `cafe` |
@@ -405,7 +405,7 @@
 | 12 | C: выбор | La ___ conocía al ladrón. — Жертва знала вора. → víctima | — |
 | 13 | C: выбор | La lluvia ___ la ventana. — Дождь бьёт в окно. → golpea | — |
 | 14 | C: выбор | Vio el ___ de la guerra. — Он видел ужас войны. → horror | — |
-| 15 | I: ввод | Вспомните по карточке: ужас (с артиклем) → el horror | — |
+| 15 | I: ввод | ужас → el horror | — |
 | 16 | T: reading + table | Té para dos | — |
 | 17 | C: выбор | ¿Por qué sospecha el inspector del segundo sobrino? → Nadie juega al tenis de noche. | `novela` |
 | 18 | C: выбор | ¿Qué le pasó a la tía? → Nada: no tomó el té. | `novela` |

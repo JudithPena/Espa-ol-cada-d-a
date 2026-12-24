@@ -1215,6 +1215,26 @@ test('Э5: A0 and A1 exams match the spec on every attempt and change on retake'
   }
 });
 
+test('word recall: a plain instruction, the translation and the picture (or a grey placeholder) in one row', () => {
+  const run = context(site);
+  const w = '{es: "el café", ru: "кофе; кафе", say: "el café", emoji: "", ex: []}';
+  const at = level => run(`LESSONS.findIndex((L, i) => levelOf(i) === "${level}")`);
+  const step = (word, level, variant = 0) => J(run, `practicePrompt(${word}, ${variant}, ${at(level)})`);
+  assert.equal(step(w, 'A0').title, 'Напишите по-испански с артиклем');
+  assert.equal(step(w, 'A0').q, 'кофе; кафе');
+  assert.equal(step(w.replaceAll('el café', 'juntar'), 'B1').title, 'Напишите по-испански');
+  assert.equal(step(w, 'B2').q, '¿Cómo se dice «кофе; кафе»? (con el o la)');
+  // Диктант без звука превращается в то же задание.
+  const silent = J(run, `altStep(practicePrompt({...${w}, img: "i/x.webp"}, 1, ${at('A0')}))`);
+  assert.equal(silent.title, 'Напишите по-испански с артиклем');
+  assert.equal(silent.img, 'el café');
+  const view = (extra, level) => run(`(() => { const i = ${at(level)}, w = {...${w}, ...${extra}}; WORDS.set(w.es, w);
+    startLesson(i); S.steps = [practicePrompt(w, 0, i)]; S.at = 0; S.state = null; render(); return playerView(); })()`);
+  assert.match(view('{img: "i/x.webp"}', 'A0'), /class="qrow"><button[^>]*folio-art-qpic.*<\/button><div class="q qtext">кофе; кафе/s);
+  assert.match(view('{ph: "b1_43_x"}', 'B1'), /class="qrow"><span class="qpic qph" data-ph="b1_43_x"/);
+  assert.doesNotMatch(view('{}', 'B1'), /qrow/);
+});
+
 // Приёмка 13: у каждого перестроенного урока есть карта слайдов (docs/site_slide_maps), и её сигнатура совпадает
 // с шагами, которые строит движок (node tools/site_steps.cjs <урок> --done).
 test('приёмка 13: slide maps match what the engine builds', () => {

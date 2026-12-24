@@ -28,7 +28,7 @@
 | 12 | M: пары | Соедините пары: 3 пар (el sentimiento — чувство…) | — |
 | 13 | T: text | Антонио говорит: Me encanta que toque — «я обожаю, что она играет». Она действительно игр… | — |
 | 14 | C: выбор | Mi vecina toca el violín. → Факт. | — |
-| 15 | I: ввод | Вспомните по карточке: жалость (с артиклем) → la lástima | — |
+| 15 | I: ввод | жалость → la lástima | — |
 | 16 | C: выбор | Me encanta que toque el violín. → Чувство. | — |
 | 17 | I: ввод | Он не умеет скрывать свои чувства. No sabe esconder sus ___. → sentimientos | — |
 | 18 | I: ввод | Как волнительно! ¡Qué ___! → emoción | — |
@@ -59,7 +59,7 @@
 | 9 | I: ввод | Me da pena que no (venir, tú) ___ con nosotros. → vengas | — |
 | 10 | I: ввод | Siento que (tener, usted) ___ que esperar. → tenga | — |
 | 11 | W | новое слово: alegrar — радовать | — |
-| 12 | I: ввод | Вспомните по карточке: радовать → alegrar | — |
+| 12 | I: ввод | радовать → alegrar | — |
 | 13 | I: ввод | Мы рады, что вы остаётесь. Nos ___ que os quedéis. → alegra | — |
 | 14 | C~: выбор на слух | на слух «Siento no poder ayudarte.» → Мне жаль, что я не могу тебе помочь. | — |
 | 15 | C~: выбор на слух | на слух «Me alegra que te quedes.» → Я рад, что ты остаёшься. | — |
@@ -86,7 +86,7 @@
 | 5 | W | новое слово: el pánico — паника | — |
 | 6 | W | новое слово: los nervios — нервы | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el pánico — паника…) | — |
-| 8 | I: ввод | Вспомните по карточке: пугать → asustar | — |
+| 8 | I: ввод | пугать → asustar | — |
 | 9 | M: пары | Соедините пары: 4 пар (asustar — пугать…) | — |
 | 10 | W | новое слово: la calma — спокойствие | — |
 | 11 | W | новое слово: calmarse — успокоиться | — |
@@ -99,7 +99,7 @@
 | 18 | C: выбор | Vamos a hablarlo con ___. — Давай спокойно это обсудим. → calma | — |
 | 19 | C: выбор | Cuando ___, empezó a hablar. — Успокоившись, он заговорил. → se calmó | — |
 | 20 | C: выбор | El médico ___ a la madre. — Врач успокоил маму. → tranquilizó | — |
-| 21 | I: ввод | Вспомните по карточке: успокоиться, не волноваться → quedarse tranquilo | — |
+| 21 | I: ввод | успокоиться, не волноваться → quedarse tranquilo | — |
 | 22 | C: выбор | ___, yo me ocupo. — Не волнуйся, я этим займусь. → Quédate tranquilo | — |
 | 23 | T: dialogue | Шаги наверху | — |
 | 24 | C: выбор | ¿De dónde vienen los ruidos? → De arriba. | `desvan` |
@@ -156,7 +156,7 @@
 | 6 | M: пары | Соедините пары: 3 пар (la rabia — злость, досада…) | — |
 | 7 | T: table + note | Модели чувства | — |
 | 8 | C: выбор | Me ___ nervioso los exámenes. → ponen | — |
-| 9 | I: ввод | Вспомните по карточке: меня нервирует, печалит → me pone nervioso, triste | — |
+| 9 | I: ввод | меня нервирует, печалит → me pone nervioso, triste | — |
 | 10 | C: выбор | Me ___ rabia que llegues tarde. → da | — |
 | 11 | C: выбор | Me molesta que ___ con la boca abierta. (он) → coma | — |
 | 12 | I: ввод | Me da miedo que (conducir, tú) ___ tan deprisa. → conduzcas | — |
@@ -202,7 +202,7 @@
 | 19 | M: пары | Найдите пары по памяти: 3 пар (sufrir — страдать…) | — |
 | 20 | I: ввод | ___, ya no hay billetes.К сожалению, билетов уже нет. → por desgracia | — |
 | 21 | M: пары | Соедините пары: 4 пар (la desgracia — несчастье, беда…) | — |
-| 22 | I: ввод | Вспомните по карточке: страдать → sufrir | — |
+| 22 | I: ввод | страдать → sufrir | — |
 | 23 | T: dialogue | Звонок из Леона | — |
 | 24 | C: выбор | ¿Por qué estaba decepcionada Natalia? → Pensaba que su amiga se había olvidado … | `natalia` |
 | 25 | C: выбор | ¿Por qué no habló con su amiga? → No le gusta discutir. | `natalia` |
@@ -326,11 +326,11 @@
 | 10 | W | новое слово: atreverse a — осмелиться | — |
 | 11 | W | новое слово: la confusión — путаница; смущение | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (atreverse a — осмелиться…) | — |
-| 13 | I: ввод | Вспомните по карточке: смелость; ценность (с артиклем) → el valor | — |
+| 13 | I: ввод | смелость; ценность → el valor | — |
 | 14 | W | новое слово: afortunado/a — удачливый, счастливый | — |
 | 15 | W | новое слово: el gesto — жест | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (afortunado/a — удачливый, счастливый…) | — |
-| 17 | I: ввод | Вспомните по карточке: путаница; смущение (с артиклем) → la confusión | — |
+| 17 | I: ввод | путаница; смущение → la confusión | — |
 | 18 | C: выбор | Nadie se ___ a contestar. — Никто не осмелился ответить. → atrevió | — |
 | 19 | C: выбор | Hubo mucha ___ en la estación. — На вокзале была большая не… → confusión | — |
 | 20 | C: выбор | Los ___ ganaron un viaje. — Счастливчики выиграли поездку. → afortunados | — |
@@ -419,7 +419,7 @@
 | 13 | W | новое слово: la esperanza — надежда | — |
 | 14 | W | новое слово: el apoyo — поддержка | — |
 | 15 | M: пары | Найдите пары по памяти: 3 пар (la esperanza — надежда…) | — |
-| 16 | I: ввод | Вспомните по карточке: радостное ожидание, мечта (с артикле… → la ilusión | — |
+| 16 | I: ввод | радостное ожидание, мечта (с артикле… → la ilusión | — |
 | 17 | W | новое слово: la lágrima — слеза | — |
 | 18 | W | новое слово: expresar — выражать | — |
 | 19 | M: пары | Найдите пары по памяти: 3 пар (la lágrima — слеза…) | — |
@@ -505,7 +505,7 @@
 | 7 | M: пары | Найдите пары по памяти: 3 пар (notar — замечать…) | — |
 | 8 | I~: диктант | на слух «la sensación» → la sensación | — |
 | 9 | M: пары | Соедините пары: 4 пар (la impresión — впечатление…) | — |
-| 10 | I: ввод | Вспомните по карточке: замечать → notar | — |
+| 10 | I: ввод | замечать → notar | — |
 | 11 | T: reading + table | Una carta a «Nadie duerme» | — |
 | 12 | C: выбор | ¿Por qué escucha Irina el programa? → Le gusta oír una voz de noche. | `irina` |
 | 13 | C: выбор | ¿Qué quería contar? → Que echa de menos su casa. | `irina` |

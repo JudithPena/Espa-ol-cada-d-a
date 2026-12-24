@@ -116,6 +116,15 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .qpic { max-width:100%; border-radius:22px; }
 [data-lesson-view] .folio-art { position:relative; display:block; min-width:0; max-width:100%; padding:0; border:0; border-radius:22px; background:transparent; cursor:zoom-in; }
 [data-lesson-view] .folio-art-qpic { justify-self:center; }
+/* слово из карточки: картинка слева, перевод справа */
+[data-lesson-view] .qrow { --qrow-pic:96px; display:flex; align-items:center; gap:16px; min-width:0; }
+[data-lesson-view] .qrow .folio-art { flex:none; }
+[data-lesson-view] .qrow .qpic { flex:none; display:block; width:var(--qrow-pic); height:var(--qrow-pic); }
+[data-lesson-view] .qrow .q { flex:1; min-width:0; overflow-wrap:anywhere; }
+[data-lesson-view] .qph { background:#c9ced8; }
+@media (min-width:600px) { [data-lesson-view] .qrow { --qrow-pic:140px; gap:24px; } }
+@media (min-width:1000px) { [data-lesson-view] .qrow { --qrow-pic:160px; } }
+@media (min-width:600px) and (max-height:700px) { [data-lesson-view] .qrow { --qrow-pic:96px; } }
 [data-lesson-view] .folio-art-rowpic { display:inline-block; vertical-align:middle; }
 [data-lesson-view] .folio-art > span { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; color:#2346c4; font-size:20px; line-height:1; }
 [data-lesson-view] .folio-art-rowpic > span { right:0; bottom:4px; width:20px; height:20px; font-size:14px; }

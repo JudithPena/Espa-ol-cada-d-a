@@ -472,9 +472,9 @@ function newSession(props) {
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
 // С B2 задания по-испански (решение автора), перевод слова остаётся.
 const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
-  recall:"Напишите по памяти", ask:"Вспомните по карточке: {}", article:" (с артиклем)", format:"По-испански"};
+  recall:"Напишите по-испански", recallArticle:"Напишите по-испански с артиклем", ask:"{}", article:"", format:"По-испански"};
 const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
-  recall:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+  recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
 const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 function practicePrompt(w, variant, li) {
   const T = practiceTexts(li);
@@ -496,10 +496,13 @@ function practicePrompt(w, variant, li) {
   if (simple && w.es.split(" ").length >= 3 && variant % 2)
     return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
   if (simple) {
-    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (/^(el|la|los|las) /i.test(w.es) ? T.article : "");
+    // Перевод уже в условии, поэтому картинка слова (или заглушка) не выдаёт ответ.
+    const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
+    const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
+    const img = w.img || w.ph ? w.es : "";
     if (variant%3===1 && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es}});
-    return input(prompt,w.es,T.recall);
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img}});
+    return input(prompt,w.es,title,{img});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -882,7 +885,7 @@ function altStep(st) {
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
              correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
-  return { ...st, say: "", title: "", q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
+  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
 }
 function useNoAudio() {
@@ -929,7 +932,8 @@ function chatHTML(st) {
 }
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
-const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : ""; };
+// ph — картинки ещё нет: серый квадрат, имя файла — в data-ph (content/art/zaglushki.json).
+const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : w?.ph ? `<span class="qpic qph" data-ph="${esc(w.ph)}" aria-hidden="true"></span>` : ""; };
 
 let S = null;   // текущее занятие
 let view = { tab: "home", level: null };

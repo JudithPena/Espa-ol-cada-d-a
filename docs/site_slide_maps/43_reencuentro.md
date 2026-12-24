@@ -80,7 +80,7 @@
 | 5 | W | новое слово: el suegro / la suegra — свёкор, тесть / свекровь, тёща | — |
 | 6 | W | новое слово: el matrimonio — супружеская пара; брак | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el suegro / la suegra — свёкор, тесть / свекровь……) | — |
-| 8 | I: ввод | Вспомните по карточке: зять (муж дочери) (с артиклем) → el yerno | — |
+| 8 | I: ввод | зять (муж дочери) → el yerno | — |
 | 9 | C: выбор | El ___ de Elena es italiano. — Зять Елены итальянец. → yerno | — |
 | 10 | C: выбор | Su ___ habla tres idiomas. — Её невестка говорит на трёх яз… → nuera | — |
 | 11 | C: выбор | Hoy comemos en casa de mis ___. — Сегодня мы обедаем у роди… → suegros | — |
@@ -187,7 +187,7 @@
 | 17 | I: ввод | Trabaja mucho para ___ a su familia.Он много работает, чтоб… → mantener | — |
 | 18 | C~: выбор на слух | на слух «Mis bisabuelos emigraron a Argentina.» → Мои прадедушка с прабабушкой эмигрирова… | — |
 | 19 | C~: выбор на слух | на слух «Trabaja mucho para mantener a su famili…» → Он много работает, чтобы содержать семь… | — |
-| 20 | I: ввод | Вспомните по карточке: верить в судьбу → creer en el destino | — |
+| 20 | I: ввод | верить в судьбу → creer en el destino | — |
 | 21 | T: reading | ¿Qué ha sido de…? | — |
 | 22 | C: выбор | ¿Dónde vivió Carlos después de separarse? → En casa de sus padres. | `cambios` |
 | 23 | C: выбор | ¿A cuántas personas mantenía el señor García? → A seis. | `cambios` |

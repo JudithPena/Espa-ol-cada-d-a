@@ -28,7 +28,7 @@
 | 12 | M: пары | Соедините пары: 4 пар (tener un compromiso — быть занятым, иметь дого……) | — |
 | 13 | T: text | Лусия говорит: La jefa me pidió que buscara un equipo. Просьба уже в прошлом — и после qu… | — |
 | 14 | C: выбор | Me pidió que buscara un equipo. → Раньше, в прошлом. | — |
-| 15 | I: ввод | Вспомните по карточке: да ну, вовсе нет → ¡qué va! | — |
+| 15 | I: ввод | да ну, вовсе нет → ¡qué va! | — |
 | 16 | I: ввод | О деньгах и речи быть не может. De dinero, ___. → ni hablar | — |
 | 17 | I: ввод | Дорого? Вовсе нет! Это бесплатно. ¿Caro? ___ Es gratis. → ¡Qué va! | — |
 | 18 | I: ввод | Мы упустили случай. Perdimos la ___. → ocasión | — |
@@ -61,7 +61,7 @@
 | 12 | M: пары | Соедините пары: 2 пар (entretener — развлекать; задерживать…) | — |
 | 13 | I: ввод | Больше тебя не задерживаю. No te ___ más. → entretengo | — |
 | 14 | I: ввод | Я не дотягиваюсь до верхней тарелки. No ___ el plato de arr… → alcanzo | — |
-| 15 | I: ввод | Вспомните по карточке: развлекать; задерживать → entretener | — |
+| 15 | I: ввод | развлекать; задерживать → entretener | — |
 | 16 | C~: выбор на слух | на слух «Me dijo que no la esperara.» → Она сказала, чтобы я её не ждал. | — |
 | 17 | C~: выбор на слух | на слух «Nos pide que corramos.» → Он просит нас бежать. | — |
 | 18 | B: сборка | Me pidieron que hiciera la cena. | — |
@@ -99,7 +99,7 @@
 | 18 | C: выбор | ¿Vas a ___ parte? — Ты будешь участвовать? → tomar | — |
 | 19 | C: выбор | Una estrella ___. — Мировая звезда. → mundial | — |
 | 20 | C: выбор | Lleva la ___ de su abuela. — Она носит бабушкин медальон. → medalla | — |
-| 21 | I: ввод | Вспомните по карточке: медаль (с артиклем) → la medalla | — |
+| 21 | I: ввод | медаль → la medalla | — |
 | 22 | C: выбор | Hoy juega la ___. — Сегодня играет сборная. → selección | — |
 | 23 | T: dialogue | Первая тренировка | — |
 | 24 | C: выбор | ¿Qué deporte hace Tom? → Ninguno, solo lo mira. | `entreno` |
@@ -172,7 +172,7 @@
 | 18 | C: выбор | ¿Dónde están mis ___? — Где мои коньки? → patines | — |
 | 19 | C: выбор | Fuimos de ___. — Мы ездили на рыбалку. → pesca | — |
 | 20 | C: выбор | Es un ___ de la tele. — Это телевикторина. → concurso | — |
-| 21 | I: ввод | Вспомните по карточке: конкурс (с артиклем) → el concurso | — |
+| 21 | I: ввод | конкурс → el concurso | — |
 | 22 | C: выбор | ___ suerte en Madrid. — Он попытал счастья в Мадриде. → Probó | — |
 | 23 | T: dialogue | Анкета | — |
 | 24 | C: выбор | ¿Dónde hace «buceo» Tom? → En el baño. | `anketa_sport` |
@@ -263,7 +263,7 @@
 | 5 | W | новое слово: la felicitación — поздравление, открытка | — |
 | 6 | W | новое слово: la máscara — маска | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la felicitación — поздравление, открытка…) | — |
-| 8 | I: ввод | Вспомните по карточке: проходить, отмечаться → celebrarse | — |
+| 8 | I: ввод | проходить, отмечаться → celebrarse | — |
 | 9 | M: пары | Соедините пары: 4 пар (celebrarse — проходить, отмечаться…) | — |
 | 10 | W | новое слово: la feria — ярмарка | — |
 | 11 | W | новое слово: el santo / la santa — святой / святая; именины | — |
@@ -311,7 +311,7 @@
 | 3 | W | новое слово: el interés — интерес | — |
 | 4 | M: пары | Найдите пары по памяти: 2 пар (aparte de — помимо, кроме…) | — |
 | 5 | M: пары | Соедините пары: 2 пар (aparte de — помимо, кроме…) | — |
-| 6 | I: ввод | Вспомните по карточке: интерес (с артиклем) → el interés | — |
+| 6 | I: ввод | интерес → el interés | — |
 | 7 | T: reading + table | Los del portal | — |
 | 8 | C: выбор | ¿Por qué no viene Li? → Tiene que trabajar. | `chat_66` |
 | 9 | C: выбор | ¿Qué hará Carlos? → Esperar al final con mantas. | `chat_66` |
@@ -419,7 +419,7 @@
 | 9 | M: пары | Найдите пары по памяти: 3 пар (el tablero — доска (игровая)…) | — |
 | 10 | I~: диктант | на слух «el rompecabezas» → el rompecabezas | — |
 | 11 | M: пары | Соедините пары: 3 пар (el tablero — доска (игровая)…) | — |
-| 12 | I: ввод | Вспомните по карточке: коррида (с артиклем) → la corrida de toros | — |
+| 12 | I: ввод | коррида → la corrida de toros | — |
 | 13 | T: dialogue | Последняя деталь | — |
 | 14 | C: выбор | ¿Por qué no estaba terminado el rompecabezas? → Faltaba una pieza. | `piezas` |
 | 15 | C: выбор | ¿Dónde estaba la pieza? → En un libro prestado. | `piezas` |

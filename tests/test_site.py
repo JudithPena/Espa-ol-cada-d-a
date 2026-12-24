@@ -349,3 +349,27 @@ def test_site_audio_provider_manifest(tmp_path):
     assert [p["id"] for p in pending] == [ids["adiós"]]
 
 
+
+
+def test_word_art_placeholders_turn_into_pictures_when_replaced(tmp_path, monkeypatch):
+    """Серая заглушка — это ещё не картинка слова; заменённый файл с тем же именем подхватывается сам."""
+    from espanol import site as module
+
+    names = list(module.PLACEHOLDERS.values())
+    folder = CONTENT / "art" / "zaglushki"
+    assert len(names) == len(set(names))
+    assert {f"{n}.webp" for n in names} == {f.name for f in folder.glob("*.webp")}
+    (tmp_path / "zaglushki").mkdir()
+    (tmp_path / "zaglushka.webp").write_bytes(b"blank")
+    (tmp_path / "zaglushki" / "b1_1_x.webp").write_bytes(b"blank")
+    monkeypatch.setattr(module, "ART", tmp_path)
+    monkeypatch.setattr(module, "PLACEHOLDERS", {"x": "b1_1_x"})
+    module._blank_art.cache_clear()
+    module._art_file.cache_clear()
+    try:
+        assert module.placeholder("x") == "b1_1_x" and module.art_uri("x") is None
+        (tmp_path / "zaglushki" / "b1_1_x.webp").write_bytes(b"picture")
+        assert module.placeholder("x") is None and module.art_uri("x").startswith("data:image/webp;base64,")
+    finally:
+        module._blank_art.cache_clear()
+        module._art_file.cache_clear()
