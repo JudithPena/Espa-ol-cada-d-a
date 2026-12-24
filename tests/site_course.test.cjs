@@ -929,7 +929,8 @@ test('тема 01: ответы на предложение, благодарн�
   for (const id of ['morning', 'lift']) {
     const qs = d.filter(s => s.type === 'mc' && s.src != null && L.blocks[s.src].id === id);
     assert.equal(qs.length, id === 'morning' ? 2 : 1, id);
-    for (const q of qs) assert.ok(flat(spoken(id)).includes(flat(q.plain[q.correct])), `${id}: «${q.plain[q.correct]}» звучит в сцене`);
+    // У лифта всего две реплики на экране: вопрос на смысл, чтобы ответ нельзя было списать.
+    for (const q of qs) assert.equal(flat(spoken(id)).includes(flat(q.plain[q.correct])), id === 'morning', `${id}: «${q.plain[q.correct]}»`);
   }
   assert.ok(!d.some(s => /Почему Пабло говорит/.test(plainQ(s))));
   const lift = src('lift');
@@ -937,14 +938,14 @@ test('тема 01: ответы на предложение, благодарн�
   assert.deepEqual(lift.lines.map(l => [l[0], l[1]]), [['Pablo', '¡Perdón, señora López!'], ['Señora López', 'No pasa nada.']]);
   assert.notEqual(lift.cast['Señora López'].v, lift.cast.Pablo.v);
   const wNo = d.findIndex(s => s.type === 'word' && s.word.es === 'no pasa nada');
-  const qLift = d.findIndex(s => s.type === 'mc' && /сеньора Лопес отвечает на извинение/.test(plainQ(s)));
+  const qLift = d.findIndex(s => s.type === 'mc' && /Почему сеньора Лопес говорит «No pasa nada»/.test(plainQ(s)));
   assert.ok(wNo >= 0 && wNo < qLift, 'карточка no pasa nada до первой проверки');
   assert.equal(d[qLift - 1].type, 'theory', 'вопрос сразу после сцены у лифта');
-  assert.deepEqual([...d[qLift].plain].sort(), ['De nada.', 'No pasa nada.', 'Por favor.']);
+  assert.equal(d[qLift].plain[d[qLift].correct], 'Пабло извинился, а не поблагодарил.');
   // Ошибка в вопросе к lift — повтор рядом, с открытой сценой «У лифта».
   run(`S.at = ${qLift}; S.state = null; playerView()`);
   assert.match(run('stepBody(S.steps[S.at])'), /Показать диалог «У лифта»/);
-  run('S.state.pick = S.steps[S.at].plain.indexOf("De nada."); answer(false, S.steps[S.at])');
+  run('S.state.pick = S.steps[S.at].plain.indexOf("Она прощается с Пабло."); answer(false, S.steps[S.at])');
   assert.equal(run(`S.steps[${qLift + 1}].srcOpen && LESSONS[S.li].blocks[S.steps[${qLift + 1}].src].id`), 'lift');
 
   // Финальный ответ на ¡Perdón, Pablo!: De nada — пояснение ошибки, No pasa nada — верно.
