@@ -62,8 +62,9 @@ function hereLesson() {
   const last = lastLevel(), chosen = last && nextLesson(last);
   return chosen != null && isOpen(chosen) && !isDone(chosen) ? chosen : currentIndex();
 }
-/* Картина главной меняется по местному времени ученика. */
-const homePhoto = hour => `home-${hour < 5 || hour >= 22 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening"}`;
+/* Картина главной и оттенок фона меняются по местному времени ученика. */
+const homeTime = hour => hour < 5 || hour >= 22 ? "night" : hour < 11 ? "morning" : hour < 17 ? "day" : "evening";
+const homePhoto = hour => `home-${homeTime(hour)}`;
 /* Картина раздела с заголовком на карточке, как на главной. */
 const sectionCover = (art, card) => `<div class="scover"><img src="academy/${art}.webp" alt="" fetchpriority="high"><div class="scover-card">${card}</div></div>`;
 /* Продолжение урока — одна строка под уровнями: сами уровни на главной важнее. */
@@ -83,7 +84,8 @@ function homeView() {
   const soonLevel = ({lv}) => `<li><div class="home-next"><span class="home-next-art" aria-hidden="true"><img src="academy/${lv}-card.webp" alt=""><i>${uiIcon("lock")}</i></span><span class="home-level"><b>${lv}</b><small>Скоро</small></span></div></li>`;
   const door = (tab, title, text, art) => `<li><button class="home-door" data-tab="${tab}"><span><b>${title}</b><small>${text}</small></span>${art}</button></li>`;
   const grammar = COURSE.grammar || [], videos = COURSE.videos;
-  return `<div class="home"><img class="home-photo" src="academy/${homePhoto(new Date().getHours())}.webp" alt="" fetchpriority="high">
+  const time = homeTime(new Date().getHours());
+  return `<div class="home" data-time="${time}"><img class="home-photo" src="academy/home-${time}.webp" alt="" fetchpriority="high">
     <section class="home-course"><div class="home-head"><h1>Курс по уровням</h1></div><ul class="home-levels">${ready.map(level).join("")}${soon.map(soonLevel).join("")}</ul></section>
     ${homeResume()}
     <section><h2>Больше испанского</h2><ul class="home-doors">
