@@ -4,7 +4,7 @@
   python tools/voice_site.py
 
 Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока и примеры к ним читает диктор
-(слово без записи диктора берёт готовую реплику персонажа). Записи автора из других папок
+(без записи диктора — готовая реплика персонажа). Записи автора из других папок
 content/audio главнее: их ключи пропускаем. Запускать после новых записей и после правки реплик или голосов CAST.
 """
 from __future__ import annotations
@@ -63,16 +63,14 @@ def main() -> int:
         for b in L["blocks"]:
             if b["t"] == "reading" and (clip := texts.get(clean(b.get("say")))):
                 keys[clean(b["say"])] = clip
-        for w in L["words"]:    # слово при изучении читает диктор
-            say = sound(spoken(clean(w.get("say"))))
-            # диктор не читал — берём реплику персонажа: сначала из этого же урока
-            here = next((c for k, c in keys.items() if sound(spoken(k.split("|")[-1])) == say), None)
-            if clip := clips.get(("d1", say)) or clips.get(("d2", say)) or here or anyone.get(say):
-                keys.setdefault(clean(w["say"]), clip)
-            for example, *_ in w.get("ex") or []:
-                say = sound(spoken(clean(example)))
-                if clip := clips.get(("d1", say)) or clips.get(("d2", say)):
-                    keys.setdefault(clean(example), clip)
+        for w in L["words"]:    # слово и примеры при изучении читает диктор
+            for text in [w.get("say")] + [e[0] for e in w.get("ex") or []]:
+                text = clean(text)
+                say = sound(spoken(text))
+                # диктор не читал — берём реплику персонажа: сначала из этого же урока
+                here = next((c for k, c in keys.items() if sound(spoken(k.split("|")[-1])) == say), None)
+                if clip := clips.get(("d1", say)) or clips.get(("d2", say)) or here or anyone.get(say):
+                    keys.setdefault(text, clip)
         for key, (level, file) in keys.items():
             if key not in own.get(L["id"], ()):
                 out[level].setdefault(L["id"], {})[key] = file
