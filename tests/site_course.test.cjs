@@ -1699,3 +1699,16 @@ test('a gap from a card shows only the sentence and its translation, without a h
   assert.match(html, /Спокойной ночи, Ана\./);
   assert.doesNotMatch(html, /Вставьте выражение|class="kicker"/);
 });
+
+test('sort speaks the card on the screen: the first one on entry, then each next one', () => {
+  const run = context(mini([{id: 'a', kind: 'vocab', version: 2, goal: 'g', blocks: [{choose: {free: true, items: [{q: '?', options: 'sí | no'}]}}]}]));
+  run(`startLesson(1); globalThis.said = []; say = t => { if (t) said.push(t); }; S.noAudio = false;
+    S.steps = [{type: 'sort', groups: [['el', [['libro', 'libro'], ['gato', 'gato']]], ['la', [['mesa', 'mesa']]]]}]; S.at = 0; S.state = null; render(); S.state.order = [[['libro', 'libro'], 0], [['mesa', 'mesa'], 1], [['gato', 'gato'], 0]]; enterStep()`);
+  assert.deepEqual(J(run, 'said'), ['libro']);
+  run('sortPick(0)');
+  assert.deepEqual(J(run, 'said'), ['libro', 'mesa']);
+  run('sortPick(0)');
+  assert.deepEqual(J(run, 'said'), ['libro', 'mesa'], 'после ошибки карточка та же, звук не повторяется');
+  run('sortPick(1); sortPick(0)');
+  assert.deepEqual(J(run, 'said'), ['libro', 'mesa', 'gato'], 'после последней карточки лишнего звука нет');
+});

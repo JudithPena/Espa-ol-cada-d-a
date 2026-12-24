@@ -4604,15 +4604,20 @@ function matchPick(side, k) {
   render(); sfx(false);
 }
 // Группы: одна карточка за раз; нажатие на группу кладёт её туда. После двух ошибок подсвечивается верная группа.
+// Звучит карточка, которая сейчас на экране (решение автора), а не та, которую только что разложили.
+function saySortItem() {
+  const next = S.state?.order?.[S.state.k];
+  if (!S.noAudio && next?.[0][1]) say(next[0][1]);
+}
 function sortPick(g) {
   const st = S.steps[S.at], s = S.state;
   if (s.result) return;
   const [item, want] = s.order[s.k];
   if (g === want) {
     s.placed[g].push(item[0]); s.k++; s.here = 0; s.flash = null; s.hint = null;
-    if (item[1]) say(item[1]);
     if (s.k >= s.order.length) return answer(s.err === 0, st, { requeue: false, solved: true, helped: s.helps > 0 });
-    return render();
+    render();
+    return saySortItem();
   }
   s.err++; s.miss++; s.here++; s.flash = g;
   if (s.here >= 2 && s.hint == null) { s.hint = want; s.helps++; }   // после двух промахов группа подсвечена — это подсказка
@@ -4897,6 +4902,7 @@ function enterStep() {
   if (st.type === "mc" && st.mode === "choose" && st.say) sayStep(st.say);
   if (st.type === "write" && st.say) sayStep(st.say);
   if (st.type === "mf") sayStep(st.es);
+  if (st.type === "sort") saySortItem();
 }
 // Итог занятия. Ноль оценённых заданий — не 100 %, а «не засчитано» (например, урок только на слух без звука).
 // Контроль (check: control — итоги A0 и A1; soft — тесты тем): балл 1 / 0,5 / 0,25 / 0 за первую попытку
