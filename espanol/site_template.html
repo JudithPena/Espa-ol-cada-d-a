@@ -7027,7 +7027,7 @@ function courseView() {
         <div><small>${lv} · ${LEVEL_NAMES[lv] || ""}</small>
           <h2>${esc(briefTitle(active))}</h2>
           <p>${where}</p>
-          <p>${esc(active.goal || active.title)}${stepCount(active)}</p>
+          <p>${active.goal ? esc(active.goal) + stepCount(active) : stepsAbout(active)}</p>
           ${entry(next,stats.done===stats.n?"Повторить":stats.done?"Продолжить":"Начать урок")}
         </div>
       </section>
@@ -7059,7 +7059,7 @@ function courseView() {
         : gate ? `Откроется после итога «${esc(prevL.title)}»: нужно ${PASS * 100} %`
         : L.check === "control" && !d && P.ctl[L.id] ? `Лучший результат ${P.ctl[L.id].best} %, нужно ${PASS * 100} %` : "";
       return `<li><button class="step ${cls}" data-lesson="${i}"${recommended && open ? ' aria-current="step"' : ""}><span class="node">${d ? uiIcon("check") : k + 1}</span>
-          <span class="t"><b>${esc(briefTitle(L))}</b><small class="goal-line">${rowNote(L)}</small><small class="meta-line">${d ? `<span class="phone-mark">${right}</span>` : ""}<span>${[L.supplemental ? "Тренировка" : "", stepsAbout(L)].filter(Boolean).join(", ").replace(", О", ", о")}</span></small>${note ? `<small class="upd">${note}</small>` : ""}</span>${right}</button></li>`;
+          <span class="t"><b>${esc(briefTitle(L))}</b>${L.supplemental && !L.goal ? "" : `<small class="goal-line">${rowNote(L)}</small>`}<small class="meta-line">${d ? `<span class="phone-mark">${right}</span>` : ""}<span>${[L.supplemental ? "Тренировка" : "", stepsAbout(L)].filter(Boolean).join(", ").replace(", О", ", о")}</span></small>${note ? `<small class="upd">${note}</small>` : ""}</span>${right}</button></li>`;
     };
     const wide = matchMedia?.("(min-width: 640px)").matches;
     html += `<section class="ac-topic" id="unit-${U.number}">
@@ -7095,9 +7095,9 @@ function reportsPanel() {
     <button class="btn ghost" data-reports-clear>Очистить список</button></section>`;
 }
 function practicePanel() {
-  const items = LESSONS.filter((L,i)=>isCurrent(i) && !mastered(i) && L.goal);
+  const items = LESSONS.filter((L,i)=>isCurrent(i) && !mastered(i) && (L.goal || L.supplemental));
   if (!items.length) return "";
-  const row = L => `<li><button data-lesson="${LESSONS.indexOf(L)}"><span><span class="st-goal">${esc(L.goal)}</span>${P.ver[L.id]?.noaudio ? "<small>Задания на слух не проверены</small>" : ""}</span>${uiIcon("next")}</button></li>`;
+  const row = L => `<li><button data-lesson="${LESSONS.indexOf(L)}"><span><span class="st-goal">${esc(L.goal || briefTitle(L))}</span>${P.ver[L.id]?.noaudio ? "<small>Задания на слух не проверены</small>" : ""}</span>${uiIcon("next")}</button></li>`;
   return `<section class="panel"><h2>Стоит потренировать</h2><p class="muted">Пройдите эти уроки ещё раз</p><ul class="st-train">${items.slice(0, 4).map(row).join("")}</ul>
     ${items.length > 4 ? `<details class="st-more"><summary>Ещё ${items.length - 4}</summary><ul class="st-train">${items.slice(4).map(row).join("")}</ul></details>` : ""}</section>`;
 }
@@ -7522,7 +7522,7 @@ function resultView() {
     <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
-    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : "Для подтверждения цели нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
+    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
       ${r.extra?.length ? `<button class="btn wide" data-extra-practice>Потренироваться · ${r.extra.length === 2 ? "2 задания" : "1 задание"}</button>` : ""}${again}</div>` : ""}
     ${L?.goal && lesson && r.passed && !failed && confirmed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}

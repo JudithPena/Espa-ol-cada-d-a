@@ -933,7 +933,6 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         short = [re.split(r"[;,(]", w["ru"])[0].strip() for w in words]
         short = sorted(short, key=len)[:2]
         L.title = L.title or f"Вспоминаем · {short[0]} · {short[1]}"
-        L.goal = L.goal or "вспомнить слова прошлых тем и вписать их без подсказки"
     if left > 0:
         print(f"  слов прошлых тем вне «Вспоминаем»: {left} из {left + len(pool)} — нужно уроков: {-(-(left + len(pool)) // size)}")
     for L in d.lessons:
@@ -966,7 +965,7 @@ def compile_draft(d: Draft, drafts: dict[int, Draft]) -> str:
         head = {"id": L.id, "kind": KIND.get(L.kind, L.kind)}
         if L.supplemental:
             head["supplemental"] = True
-        head.update({"title": L.title, "goal": L.goal, "version": 2})
+        head.update({"title": L.title, **({"goal": L.goal} if L.goal else {}), "version": 2})
         if L.kind in ("quiz", "final"):
             head["check"] = L.extra.get("check", ["soft"])[0]
         for k, v in L.extra.items():

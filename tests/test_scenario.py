@@ -240,7 +240,7 @@ def test_rebuilt_course_standard(site):
         types = {b.type for b in lesson.blocks}
         assert not types & {"exercise", "task"}, f"{lesson.id}: старые блоки exercise/task"
         if lesson.scripted:
-            assert lesson.goal, f"{lesson.id}: нет goal"
+            assert lesson.goal or lesson.supplemental, f"{lesson.id}: нет goal"
             assert all(len(b.data) <= 6 for b in lesson.blocks if b.type == "learn"), lesson.id
         elif lesson.kind not in ("intro", "quiz", "final"):
             raise AssertionError(f"{lesson.id}: урок не переписан сценарием")

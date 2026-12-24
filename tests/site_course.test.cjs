@@ -1675,3 +1675,17 @@ test('Listening series use independent alternatives with equivalent sound-off ta
   assert.ok(series>=116&&count>=803);
 });
 
+
+test('a drill without a goal shows no goal line and stays in the practice list', () => {
+  const data = mini([
+    {id: 'a', kind: 'vocab', version: 2, goal: 'здороваться', blocks: [{choose: {free: true, items: [{q: '?', options: 'sí | no'}]}}]},
+    {id: 'b', kind: 'practice', version: 2, supplemental: true, title: 'На слух · Первые вывески', blocks: [{choose: {free: true, items: [{q: '?', options: 'sí | no'}]}}]}]);
+  const run = context(data);
+  assert.equal(run('LESSONS[2].goal || ""'), '');
+  run('startLesson(2)');
+  const head = run('playerView()');
+  assert.doesNotMatch(head, /Цель:/);
+  assert.doesNotMatch(head, /data-ctx/);
+  run('P.done[LESSONS[2].id] = {stars: 1, acc: 40}; P.ver[LESSONS[2].id] = {v: 2, acc: 40}');
+  assert.match(run('practicePanel()'), /На слух · Первые вывески/);
+});
