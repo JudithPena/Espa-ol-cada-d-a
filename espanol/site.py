@@ -1302,6 +1302,8 @@ def build_site(course: Course, cards: dict[str, WordCard], out: str | Path, unit
         if recordings is not None:
             from .site_audio import copy_recordings
             copy_recordings(site["lessons"], out.parent, recordings)
+        from .site_audio import apply_learner_voices
+        apply_learner_voices(site["lessons"], site.get("audio") or {})
         from .site_assets import split_site
         video_lessons = Path(__file__).resolve().parent.parent / "content" / "video_lessons"
         site = split_site(site, out.parent, video_lessons=video_lessons)

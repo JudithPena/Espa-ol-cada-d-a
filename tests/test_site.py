@@ -373,3 +373,22 @@ def test_word_art_placeholders_turn_into_pictures_when_replaced(tmp_path, monkey
     finally:
         module._blank_art.cache_clear()
         module._art_file.cache_clear()
+
+
+def test_learner_voice_matches_the_name():
+    """Собеседник обращается к ученику «Pablo» или «señor» — ответ звучит мужским голосом, «Lucía» — женским."""
+    from espanol.site_audio import F1, LEARNER_VOICES, apply_learner_voices, audio_texts
+
+    data = site_data(load_course(CONTENT / "site"), load_cards(CONTENT))
+    lessons = {L["id"]: L for L in data["lessons"]}
+    texts = audio_texts(data)
+    for lesson_id, (voice, lines) in LEARNER_VOICES.items():
+        content = json.dumps(lessons[lesson_id], ensure_ascii=False)
+        for line in lines:
+            assert line in content, f"{lesson_id}: ответа «{line}» в уроке больше нет"
+            assert texts[f"@{voice}|{line}"] == (line, voice)
+    lesson = {"id": "ser_estar/practica", "recordedAudio": {"Estoy en Barcelona.": "male"}}
+    apply_learner_voices([lesson], {})          # нет записи — прежний звук остаётся
+    assert lesson["recordedAudio"]["Estoy en Barcelona."] == "male"
+    apply_learner_voices([lesson], {f"@{F1}|Estoy en Barcelona.": "female"})
+    assert lesson["recordedAudio"]["Estoy en Barcelona."] == "female"

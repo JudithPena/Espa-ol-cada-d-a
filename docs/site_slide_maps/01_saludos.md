@@ -149,7 +149,7 @@
 | 9 | W | новое слово: ¿Y usted? — а вы? | — |
 | 10 | T: compare + compare | Один вопрос — две формы | — |
 | 11 | S: группы | Другу или сеньору Гарсии?: 🧑 другу (tú) / 🎩 сеньору (usted) | — |
-| 12 | C: выбор | Buenos días, Lucía. ¿Cómo está usted? → Muy bien, gracias. ¿Y usted? | — |
+| 12 | C: выбор | Buenos días, Lucía. ¿Cómo está usted? → Muy bien, ¿y usted? | — |
 | 13 | C: выбор | ¡Hola! ¿Cómo estás? → Bien, gracias. ¿Y tú? | — |
 | 14 | C: выбор | Вы здороваетесь с пожилым соседом. Его фамилия — Гарсия. → Buenos días, señor García. | — |
 | 15 | C: выбор | Вы здороваетесь с пожилой соседкой, её фамилия — Лопес. → Buenas tardes, señora López. | — |

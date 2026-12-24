@@ -198,6 +198,31 @@ def copy_recordings(lessons: list[dict], out_dir: Path, recordings: Path) -> Non
                 (target / f"{name}.mp3").write_bytes(data)
 
 
+# За кого отвечает ученик, если собеседник обращается к нему по имени или «señor»: ответ звучит голосом того же пола.
+# Урок → (голос, ответы). Здесь только ответы, которые иначе звучали бы голосом другого пола.
+LEARNER_VOICES: dict[str, tuple[str, tuple[str, ...]]] = {
+    "saludos/dialogue": (M, ("No pasa nada.",)),          # Пабло
+    "presentarse/chat_fiesta": (M, ("Me llamo Pablo", "Hola, soy Pablo", "Igualmente, Ana.", "Muy bien, gracias",
+                                    "Muy bien", "Bien, gracias")),   # Пабло
+    "presentarse/chat_hotel": (M, ("Bien, gracias. ¿Y usted?", "Me llamo Carlos López", "Carlos López")),
+    "ser_estar/practica": (F1, ("Estoy en Barcelona.",)),  # Лусия
+}
+
+
+def learner_lines(lesson: dict) -> dict[str, str]:
+    """Ответ ученика → голос для урока из LEARNER_VOICES."""
+    voice, texts = LEARNER_VOICES.get(lesson.get("id"), ("", ()))
+    return dict.fromkeys(texts, voice)
+
+
+def apply_learner_voices(lessons: list[dict], audio: dict[str, str]) -> None:
+    """Подставляет эти записи в урок. Нет записи — остаётся прежний звук."""
+    for lesson in lessons:
+        for text, voice in learner_lines(lesson).items():
+            if name := audio.get(f"@{voice}|{text}"):
+                lesson.setdefault("recordedAudio", {})[text] = name
+
+
 def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
     """Ключ для страницы → (текст, голос). Ключ — сам текст; реплика диалога — «@голос|текст»."""
     out: dict[str, tuple[str, str]] = {}
@@ -216,6 +241,8 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
                 add(pair[1])
 
     for lesson in data.get("lessons", []):
+        for text, voice in learner_lines(lesson).items():
+            add(text, voice, key=f"@{voice}|{text}")
         for w in lesson.get("words", []):
             add(w.get("say"))
             for ex in w.get("ex") or []:
