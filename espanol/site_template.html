@@ -1652,6 +1652,15 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .tbl :is(td,th) { padding:12px 14px; }
 [data-lesson-view] .tbl caption { padding:14px; background:var(--accent-soft); }
 [data-lesson-view] .tbl:has(.ac-form) td { vertical-align:middle; }
+/* правила чтения: буквы и слоги — в одну строку, на телефоне — над правилом */
+[data-lesson-view] .tbl-letters td:first-child { white-space:nowrap; font-size:20px; }
+[data-lesson-view] .tbl-letters .folio-art-rowpic { margin-right:12px; }
+@media (max-width:599px) {
+  [data-lesson-view] .tbl-letters tr { display:block; padding:14px 16px; border-bottom:1px solid var(--line); }
+  [data-lesson-view] .tbl-letters tr:last-child { border-bottom:0; }
+  [data-lesson-view] .tbl-letters td { display:block; padding:0; border:0; }
+  [data-lesson-view] .tbl-letters td:first-child { margin-bottom:8px; }
+}
 [data-lesson-view] .theory .exl { padding:0; }
 [data-lesson-view] .cmp-card:is(.blue,.sun,.mint,.rose) .exw, [data-lesson-view] .cardsbox.tip .exw { background:var(--l-surface); }
 [data-lesson-view] .more-box { position:relative; padding:4px 16px; }
@@ -7156,7 +7165,7 @@ function blockHTML(b) {
     case "list": return b.steps ? stepsHTML(b.steps) : `<ul>${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`;
     case "cando": return box("cando-box", "Теперь вы умеете", `<ul class="cando">${b.items.map(x => `<li>${x}</li>`).join("")}</ul>`);
     case "examples": return `<div class="box">${b.title ? `<span class="lbl">${b.title}</span>` : ""}<ul class="exl">${b.items.map(([es, ru, sp]) => `<li>${playBtn(sp)}<span><span class="es">${es}</span><small>${ru}</small></span></li>`).join("")}</ul></div>`;
-    case "table": return `<div class="tbl"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? folioArtwork(b.rowpics[ri], "rowpic") : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    case "table": return `<div class="tbl${b.rows.every(r => /^<code>/.test(r[0])) ? " tbl-letters" : ""}"><table>${b.title ? `<caption>${b.title}</caption>` : ""}${b.rows.map((r, ri) => `<tr>${r.map((c, ci) => `<td>${ci === 0 && b.rowpics?.[ri] ? folioArtwork(b.rowpics[ri], "rowpic") : ""}${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
     case "conjugation": {
       const who = ["yo", "tú", "él / ella / usted", "nosotros", "vosotros", "ellos / ustedes"];
       const practice = S?.kind === "lesson";

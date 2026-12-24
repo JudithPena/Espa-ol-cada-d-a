@@ -1240,6 +1240,15 @@ test('word recall: a plain instruction, the translation and the picture (or a gr
   assert.doesNotMatch(run('lookup.toString() + stepBody.toString() + wordArt.toString()'), /\.emoji/);
 });
 
+test('reading rules show ready syllables in one line, not a formula falling apart in a narrow column', () => {
+  const run = context(site);
+  const tables = id => J(run, `LESSONS.find(L => L.id === "${id}").blocks.filter(b => b.t === "table")`);
+  const heads = id => tables(id).map(b => b.rows.map(r => r[0].replace(/<[^>]*>/g, '')));
+  assert.deepEqual(heads('start/consonants1'), [['h', 'j', 'ge gi'], ['gue gui', 'que qui'], ['ll', 'ñ']]);
+  assert.deepEqual(heads('start/consonants2'), [['ce ci z', 'ca co cu', 'ch'], ['r и rr', 'v и b']]);
+  assert.match(run(`blockHTML(LESSONS.find(L => L.id === "start/consonants2").blocks.find(b => b.t === "table"))`), /class="tbl tbl-letters"/);
+});
+
 // Приёмка 13: у каждого перестроенного урока есть карта слайдов (docs/site_slide_maps), и её сигнатура совпадает
 // с шагами, которые строит движок (node tools/site_steps.cjs <урок> --done).
 test('приёмка 13: slide maps match what the engine builds', () => {
