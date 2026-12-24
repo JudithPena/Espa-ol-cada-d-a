@@ -3,7 +3,8 @@
 
   python tools/voice_site.py
 
-Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока и примеры к ним читает диктор. Записи автора из других папок
+Запись звучит только там, где её говорит тот же персонаж (или тот же чтец текста); слова урока и примеры к ним читает диктор
+(слово без записи диктора берёт готовую реплику персонажа). Записи автора из других папок
 content/audio главнее: их ключи пропускаем. Запускать после новых записей и после правки реплик или голосов CAST.
 """
 from __future__ import annotations
@@ -43,11 +44,12 @@ def main() -> int:
         if index.parent.parent != NEW:
             for lesson_id, keys in json.loads(index.read_text(encoding="utf-8")).items():
                 own.setdefault(lesson_id, set()).update(keys)
-    clips, texts, used = {}, {}, set()
+    clips, anyone, texts, used = {}, {}, {}, set()
     for index in sorted(NEW.glob("*/clips.json")):
         for c in json.loads(index.read_text(encoding="utf-8")):
             where = index.parent.name, "clips/" + c["file"]
             clips.setdefault((c["voice"], sound(c["text"])), where)
+            anyone.setdefault(sound(c["text"]), where)
             for text in c["site"]:
                 texts.setdefault(clean(text), where)
     out: dict[str, dict] = {d.name: {} for d in sorted(NEW.iterdir()) if d.is_dir()}
@@ -63,7 +65,9 @@ def main() -> int:
                 keys[clean(b["say"])] = clip
         for w in L["words"]:    # слово при изучении читает диктор
             say = sound(spoken(clean(w.get("say"))))
-            if clip := clips.get(("d1", say)) or clips.get(("d2", say)):
+            # диктор не читал — берём реплику персонажа: сначала из этого же урока
+            here = next((c for k, c in keys.items() if sound(spoken(k.split("|")[-1])) == say), None)
+            if clip := clips.get(("d1", say)) or clips.get(("d2", say)) or here or anyone.get(say):
                 keys.setdefault(clean(w["say"]), clip)
             for example, *_ in w.get("ex") or []:
                 say = sound(spoken(clean(example)))

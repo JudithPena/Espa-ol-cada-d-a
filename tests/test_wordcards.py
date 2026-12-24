@@ -3,7 +3,7 @@ import json
 from espanol import __main__ as cli
 from espanol.botdata import bot_words, export
 from espanol.markup import check_html, strip_tags
-from espanol.wordcards import FOLDER, card_problems, load_cards, render_card
+from espanol.wordcards import _pair, FOLDER, card_problems, load_cards, render_card
 
 
 def write(tmp_path, text):
@@ -59,3 +59,10 @@ def test_carta_command(capsys):
     assert "С разбором:" in capsys.readouterr().out
     assert cli.main(["carta", "la casa"]) == 0
     assert "дом" in capsys.readouterr().out
+
+
+def test_dash_inside_translation_stays_in_translation():
+    assert _pair("Mi amigo es ingeniero. — Мой друг — инженер.") == ("Mi amigo es ingeniero.", "Мой друг — инженер.")
+    assert _pair("¿Quién es? — Es Ana. — Кто это? — Это Ана.") == ("¿Quién es? — Es Ana.", "Кто это? — Это Ана.")
+    assert _pair("¿Cómo se dice «собака»? — Как сказать «собака»?") == ("¿Cómo se dice «собака»?", "Как сказать «собака»?")
+    assert _pair("diez euros — 10 €") == ("diez euros", "10 €")

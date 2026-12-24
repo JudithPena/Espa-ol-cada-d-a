@@ -18,6 +18,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -29,6 +30,7 @@ from .markup import check_html, escape, plain, to_html, visible_len
 
 FOLDER = "repaso"
 CARD_LIMIT = 4000
+TRANSLATION = re.compile(r" — (?=[«„\"(]*[А-Яа-яЁё])")
 
 
 @dataclass
@@ -46,7 +48,9 @@ class WordCard:
 def _pair(text: str) -> tuple[str, str] | None:
     if " — " not in text:
         return None
-    left, right = text.rsplit(" — ", 1)
+    # Перевод начинается после первого тире, за которым идёт русский текст: в самом переводе тоже бывает тире («Мой друг — инженер»).
+    cut = TRANSLATION.search(text)
+    left, right = (text[:cut.start()], text[cut.end():]) if cut else text.rsplit(" — ", 1)
     return left.strip(), right.strip()
 
 
