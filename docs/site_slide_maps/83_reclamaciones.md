@@ -25,7 +25,7 @@
 | 9 | W | новое слово: el ruego — просьба, мольба | — |
 | 10 | W | новое слово: ¿Tendría la bondad de…? — Не будете ли вы добры…? | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el ruego — просьба, мольба…) | — |
-| 12 | I: ввод | Quiero ___.Дайте жалобную книгу. → el libro de reclamaciones | — |
+| 12 | I: ввод | Quiero el ___.Дайте жалобную книгу. → libro de reclamaciones | — |
 | 13 | I: ввод | ¿Cómo se dice «остановиться (в гостинице)»? → hospedarse | — |
 | 14 | M: пары | Relaciona las parejas: 5 пар (el libro de reclamaciones — жалобная книга…) | — |
 | 15 | I: ввод | Он остановился на одну ночь и оставил тут зонт, кота и брат… → hospedó | — |
@@ -287,7 +287,7 @@
 | 17 | W | новое слово: gesticular — жестикулировать | — |
 | 18 | W | новое слово: escupir — плевать, выплюнуть | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (gesticular — жестикулировать…) | — |
-| 20 | I: ввод | Jugamos en ___ del colegio.Мы играем на школьной площадке. → la cancha | — |
+| 20 | I: ввод | Jugamos en la ___ del colegio.Мы играем на школьной площадк… → cancha | — |
 | 21 | W | новое слово: la colilla — окурок | — |
 | 22 | W | новое слово: consentir — позволять, допускать | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (la colilla — окурок…) | — |
@@ -575,7 +575,7 @@
 | 8 | W | новое слово: con antelación — заранее, заблаговременно | — |
 | 9 | W | новое слово: pierda cuidado — не беспокойтесь | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (con antelación — заранее, заблаговременно…) | — |
-| 11 | I: ввод | Pedí ___ del billete.Я потребовал вернуть деньги за билет. → el reembolso | — |
+| 11 | I: ввод | Pedí el ___ del billete.Я потребовал вернуть деньги за биле… → reembolso | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (el reembolso — возврат денег…) | — |
 | 13 | I: ввод | Он потребовал вернуть деньги за курс терпения: слишком долг… → reembolso | — |
 | 14 | I: ввод | У кота было привилегированное место, а у нас — то, что оста… → preferente | — |

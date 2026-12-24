@@ -174,7 +174,7 @@
 | 10 | W | новое слово: la abundancia — обилие, изобилие | — |
 | 11 | W | новое слово: nutritivo — питательный | — |
 | 12 | M: пары | Relaciona de memoria: 3 пар (la abundancia — обилие, изобилие…) | — |
-| 13 | I: ввод | Las gallinas están en ___.Куры в загоне. → el corral | — |
+| 13 | I: ввод | Las gallinas están en el ___.Куры в загоне. → corral | — |
 | 14 | I: ввод | ¿Cómo se dice «скорлупа, кожура»? (con el o la) → la cáscara | — |
 | 15 | M: пары | Relaciona las parejas: 5 пар (la cáscara — скорлупа, кожура…) | — |
 | 16 | C: выбор | Rompió la ___ con cuidado; el huevo, no: ese estaba en el s… → cáscara | — |
@@ -321,7 +321,7 @@
 | 8 | W | новое слово: abrir el apetito — возбуждать аппетит | — |
 | 9 | W | новое слово: el plato precocinado — полуфабрикат | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (abrir el apetito — возбуждать аппетит…) | — |
-| 11 | I: ввод | Tengo ___.Я голодный как волк. → un hambre de perros | — |
+| 11 | I: ввод | Tengo un ___.Я голодный как волк. → hambre de perros | — |
 | 12 | I: ввод | ¿Cómo se dice «клевать как птичка, есть мало»? → comer como un pajarito | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (un hambre de perros — волчий голод…) | — |
 | 14 | C: выбор | Llegó con ___ y se comió también la decoración. — Он пришёл… → un hambre de perros | — |

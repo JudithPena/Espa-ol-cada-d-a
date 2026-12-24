@@ -92,7 +92,7 @@
 | 8 | W | новое слово: los labios gruesos — полные губы | — |
 | 9 | W | новое слово: las facciones regulares — правильные черты лица | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (los labios gruesos — полные губы…) | — |
-| 11 | I: ввод | El niño tiene ___.У мальчика длинные ресницы. → las pestañas largas | — |
+| 11 | I: ввод | El niño tiene las ___.У мальчика длинные ресницы. → pestañas largas | — |
 | 12 | I: ввод | ¿Cómo se dice «густые брови»? (con el o la) → las cejas espesas | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (las cejas espesas — густые брови…) | — |
 | 14 | I: ввод | Он поднял густые брови и ничего не сказал. Levantó sus ___ … → cejas espesas | — |
@@ -102,7 +102,7 @@
 | 18 | W | новое слово: los rasgos marcados — резкие черты лица | — |
 | 19 | W | новое слово: los rasgos menudos — мелкие черты лица | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (los rasgos marcados — резкие черты лица…) | — |
-| 21 | I: ввод | Tiene ___.У него полные губы. → los labios gruesos | — |
+| 21 | I: ввод | Tiene los ___.У него полные губы. → labios gruesos | — |
 | 22 | I: ввод | ¿Cómo se dice «правильные черты лица»? (con el o la) → las facciones regulares | — |
 | 23 | W | новое слово: el rostro pecoso — веснушчатое лицо | — |
 | 24 | W | новое слово: la arruga — морщина; складка | — |
@@ -397,7 +397,7 @@
 | 17 | W | новое слово: el atuendo — наряд, одеяние | — |
 | 18 | W | новое слово: el apodo — прозвище | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (el atuendo — наряд, одеяние…) | — |
-| 20 | I: ввод | Ya es ___.Он уже взрослый мужчина. → un hombre hecho y derecho | — |
+| 20 | I: ввод | Ya es un ___.Он уже взрослый мужчина. → hombre hecho y derecho | — |
 | 21 | I: ввод | ¿Cómo se dice «трость, палка»? (con el o la) → el bastón | — |
 | 22 | W | новое слово: la pinta — вид, внешность | — |
 | 23 | W | новое слово: la modestia — скромность | — |

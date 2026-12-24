@@ -101,7 +101,7 @@
 | 22 | W | новое слово: tronar — греметь (о громе) | — |
 | 23 | W | новое слово: empapado — промокший до нитки | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (tronar — греметь (о громе)…) | — |
-| 25 | I: ввод | ___ rompió los cristales.Град побил стёкла. → el granizo | — |
+| 25 | I: ввод | El ___ rompió los cristales.Град побил стёкла. → granizo | — |
 | 26 | M: пары | Relaciona las parejas: 4 пар (el granizo — град…) | — |
 | 27 | C: выбор | Caía un ___ como huevos, y mi abuela sacó la sartén. — Пада… → granizo | — |
 | 28 | C: выбор | Volvieron ___ y orgullosos: habían encontrado el mar. — Они… → empapados | — |
@@ -187,7 +187,7 @@
 ## Урок `ultima_tormenta/vocab_furia` — «Una palabra más fuerte»
 
 - **Цель:** описать стихию и не раздуть её.
-- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** la tempestad, tormentoso, el ciclón, el maremoto, arrasar, inundar, monstruoso, derrumbarse.
+- **Длина:** 45 шагов, около 19 минут. **Новая лексика:** la tempestad, tormentoso, el ciclón, el maremoto, arrasar, inundar, monstruoso, derrumbarse.
 - **Интерактив:** выбор 13, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -211,7 +211,7 @@
 | 17 | W | новое слово: arrasar — сносить, уничтожать | — |
 | 18 | W | новое слово: inundar — затопить | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (arrasar — сносить, уничтожать…) | — |
-| 20 | I: ввод | ___ se acerca a la costa.Циклон приближается к побережью. → el ciclón | — |
+| 20 | I: ввод | El ___ se acerca a la costa.Циклон приближается к побережью. → ciclón | — |
 | 21 | I: ввод | ¿Cómo se dice «подводное землетрясение, цунами»? (con el o … → el maremoto | — |
 | 22 | W | новое слово: monstruoso — чудовищный | — |
 | 23 | W | новое слово: derrumbarse — обрушиться, рухнуть | — |

@@ -77,7 +77,7 @@
 ## Урок `aprender/vocab_materias` — «¿Qué estudiaste?»
 
 - **Цель:** назвать учебные предметы.
-- **Длина:** 40 шагов, около 18 минут. **Новая лексика:** la materia, la física, la química, la biología, la filosofía, la psicología, el cálculo, sumar.
+- **Длина:** 40 шагов, около 17 минут. **Новая лексика:** la materia, la física, la química, la biología, la filosofía, la psicología, el cálculo, sumar.
 - **Интерактив:** выбор 12, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -89,7 +89,7 @@
 | 5 | W | новое слово: la química — химия | — |
 | 6 | W | новое слово: la biología — биология | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la química — химия…) | — |
-| 8 | I: ввод | ___ lo explica casi todo.Физика объясняет почти всё. → la física | — |
+| 8 | I: ввод | La ___ lo explica casi todo.Физика объясняет почти всё. → física | — |
 | 9 | I: ввод | учебный предмет → la materia | — |
 | 10 | M: пары | Соедините пары: 4 пар (la materia — учебный предмет…) | — |
 | 11 | W | новое слово: la filosofía — философия | — |
@@ -198,7 +198,7 @@
 | 5 | W | новое слово: la Secundaria — средняя школа (12–16 лет) | — |
 | 6 | W | новое слово: secundario/a — второстепенный; средний | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la Secundaria — средняя школа (12–16 лет)…) | — |
-| 8 | I: ввод | ___ es gratuita.Образование бесплатное. → la educación | — |
+| 8 | I: ввод | La ___ es gratuita.Образование бесплатное. → educación | — |
 | 9 | M: пары | Соедините пары: 4 пар (la educación — образование; воспитание…) | — |
 | 10 | W | новое слово: el Bachillerato — старшие классы (16–18 лет) | — |
 | 11 | W | новое слово: el trimestre — четверть, триместр | — |
@@ -270,7 +270,7 @@
 | 8 | I~: диктант | на слух «el notable» → el notable | — |
 | 9 | I: ввод | «зачтено», «удовлетворительно» → el aprobado | — |
 | 10 | M: пары | Соедините пары: 4 пар (el notable — «хорошо» (7–8 из 10)…) | — |
-| 11 | I: ввод | ___ es un siete.Итоговая оценка — семь. → la nota final | — |
+| 11 | I: ввод | La ___ es un siete.Итоговая оценка — семь. → nota final | — |
 | 12 | I: ввод | «неудовлетворительно», двойка → el suspenso | — |
 | 13 | T: reading + table | La escuela española, explicada a una madre rusa | — |
 | 14 | C: выбор | ¿Qué parte de la escuela no es obligatoria? → El Bachillerato. | `notas_es` |
@@ -353,7 +353,7 @@
 | 21 | I: ввод | поступать в → ingresar en | — |
 | 22 | I: ввод | стипендия → la beca | — |
 | 23 | M: пары | Соедините пары: 4 пар (ingresar en — поступать в…) | — |
-| 24 | I: ввод | Colgó ___ en la cocina.Он повесил диплом на кухне. → el diploma | — |
+| 24 | I: ввод | Colgó el ___ en la cocina.Он повесил диплом на кухне. → diploma | — |
 | 25 | T: dialogue | В секретариате | — |
 | 26 | C: выбор | ¿Por qué no sabe Irina a qué nivel apuntarse? → Todavía no ha hecho el examen. | `secretaria_esc` |
 | 27 | C: выбор | ¿Cuándo sabrá el resultado? → En tres semanas. | `secretaria_esc` |
@@ -522,7 +522,7 @@
 ## Урок `aprender/vocab_notas` — «Cometí tres errores»
 
 - **Цель:** рассказать об успехах и ошибках.
-- **Длина:** 41 шаг, около 17 минут. **Новая лексика:** cometer, atrasarse, progresar, superar una asignatura, la calificación, los conocimientos, avanzado/a, específico/a.
+- **Длина:** 41 шаг, около 16 минут. **Новая лексика:** cometer, atrasarse, progresar, superar una asignatura, la calificación, los conocimientos, avanzado/a, específico/a.
 - **Интерактив:** выбор 12, ввод 10, сборка 4, пары 5; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -545,7 +545,7 @@
 | 16 | W | новое слово: avanzado/a — продвинутый | — |
 | 17 | W | новое слово: específico/a — конкретный, специальный | — |
 | 18 | M: пары | Найдите пары по памяти: 3 пар (avanzado/a — продвинутый…) | — |
-| 19 | I: ввод | ___ máxima es diez.Высший балл — десять. → la calificación | — |
+| 19 | I: ввод | La ___ máxima es diez.Высший балл — десять. → calificación | — |
 | 20 | C: выбор | Mejoró sus ___. — Он улучшил оценки. → calificaciones | — |
 | 21 | C: выбор | Los ___ no ocupan lugar. — Знания места не занимают. → conocimientos | — |
 | 22 | C: выбор | Estás más ___ que yo. — Ты продвинулась дальше меня. → avanzada | — |
@@ -653,13 +653,13 @@
 
 - **Цель:** закрепить косвенный вопрос и предлоги.
 - **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 7, сборка 2; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
+- **Интерактив:** выбор 6, ввод 7, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Baja la música para que los niños (dormir) ___. → duerman | — |
-| 2 | I: ввод | Я уже год учу испанский. → Llevo un año estudiando español | — |
-| 3 | B: сборка | Gracias por llamarme para la entrevista. | — |
+| 1 | I: ввод | Habla despacio para que te (entender, yo) ___. → entienda | — |
+| 2 | I: ввод | Llevo tres horas (escribir) ___. → escribiendo | — |
+| 3 | C: выбор | Este regalo es ___ Ana. → para | — |
 | 4 | C: выбор | No recuerdo ___ lo puse. → dónde | — |
 | 5 | C: выбор | Pregunta ___ queda pan. → si | — |
 | 6 | C: выбор | No sé qué ___. → hacer | — |

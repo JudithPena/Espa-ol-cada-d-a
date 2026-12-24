@@ -24,12 +24,12 @@
 | 8 | W | новое слово: el testimonio — свидетельство, показания | — |
 | 9 | W | новое слово: la autoridad — власть, авторитет | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el testimonio — свидетельство, показания…) | — |
-| 11 | I: ввод | Irina abrió ___.Ирина открыла личное дело. → el expediente | — |
+| 11 | I: ввод | Irina abrió el ___.Ирина открыла личное дело. → expediente | — |
 | 12 | I: ввод | ¿Cómo se dice «рассказывать, излагать»? → relatar | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (el expediente — личное дело, досье…) | — |
 | 14 | I: ввод | В моём школьном личном деле стоит одно слово: «Болтает». En… → expediente | — |
 | 15 | I: ввод | Он рассказывает об отпуске так подробно, что это длится дол… → Relata | — |
-| 16 | I: ввод | Respeta ___.Он уважает власть. → la autoridad | — |
+| 16 | I: ввод | Respeta la ___.Он уважает власть. → autoridad | — |
 | 17 | I: ввод | ¿Cómo se dice «свидетельство, показания»? (con el o la) → el testimonio | — |
 | 18 | I: ввод | О торте есть два свидетельства: моего брата и его рубашки. … → testimonios | — |
 | 19 | I: ввод | В моём доме власть — это бабушка. Затем идёт пёс. En mi cas… → autoridad | — |
@@ -95,7 +95,7 @@
 | 17 | W | новое слово: republicano — республиканец, республиканский | — |
 | 18 | W | новое слово: bombardear — бомбить, засыпать | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (republicano — республиканец, республик……) | — |
-| 20 | I: ввод | ___ duró un día.Восстание длилось один день. → la rebelión | — |
+| 20 | I: ввод | La ___ duró un día.Восстание длилось один день. → rebelión | — |
 | 21 | I: ввод | ¿Cómo se dice «мятежник, бунтарь»? (con el o la) → el rebelde | — |
 | 22 | W | новое слово: disparar — стрелять | — |
 | 23 | W | новое слово: la invasión — вторжение | — |
@@ -126,7 +126,7 @@
 ## Урок `invierno/libro` — «Página 214»
 
 - **Цель:** прочитать страницу учебника и увидеть, чего в ней нет.
-- **Длина:** 25 шагов, около 13 минут. **Новая лексика:** civil, la dictadura, la posguerra, el exilio.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** civil, la dictadura, la posguerra, el exilio.
 - **Интерактив:** выбор 6, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -142,11 +142,11 @@
 | 9 | W | новое слово: la posguerra — послевоенные годы | — |
 | 10 | W | новое слово: el exilio — изгнание, эмиграция | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (la posguerra — послевоенные годы…) | — |
-| 12 | I: ввод | Creció durante ___.Она выросла при диктатуре. → la dictadura | — |
+| 12 | I: ввод | Creció durante la ___.Она выросла при диктатуре. → dictadura | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (civil — гражданский…) | — |
 | 14 | I: ввод | Гражданская война не кончается в тот день, когда кончается.… → civil | — |
 | 15 | I: ввод | Диктатура длилась почти сорок лет, и бабушка до сих пор гов… → dictadura | — |
-| 16 | I: ввод | Nació en ___.Он родился в послевоенные годы. → la posguerra | — |
+| 16 | I: ввод | Nació en la ___.Он родился в послевоенные годы. → posguerra | — |
 | 17 | I: ввод | ¿Cómo se dice «изгнание, эмиграция»? (con el o la) → el exilio | — |
 | 18 | I: ввод | Моя бабушка из послевоенных лет: если роняет хлеб, целует е… → posguerra | — |
 | 19 | I: ввод | Он вернулся из изгнания с одним чемоданом и двумя акцентами… → exilio | — |
@@ -580,7 +580,7 @@
 ## Урок `invierno/vocab_duras` — «La letra de la mano izquierda»
 
 - **Цель:** решить, хотим ли мы знать имя.
-- **Длина:** 43 шага, около 19 минут. **Новая лексика:** la dominación, la unificación, policial, sangriento, la tortura, torturar, ejecutar, la pena de muerte.
+- **Длина:** 43 шага, около 18 минут. **Новая лексика:** la dominación, la unificación, policial, sangriento, la tortura, torturar, ejecutar, la pena de muerte.
 - **Интерактив:** выбор 12, ввод 13, сборка 2, пары 6; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -594,7 +594,7 @@
 | 7 | W | новое слово: policial — полицейский | — |
 | 8 | W | новое слово: sangriento — кровавый | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (policial — полицейский…) | — |
-| 10 | I: ввод | ___ duró siglos.Господство длилось веками. → la dominación | — |
+| 10 | I: ввод | La ___ duró siglos.Господство длилось веками. → dominación | — |
 | 11 | I: ввод | ¿Cómo se dice «объединение»? (con el o la) → la unificación | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (la dominación — господство…) | — |
 | 13 | I: ввод | Римское господство оставило мосты, вино и споры о лучшей до… → dominación | — |
@@ -608,12 +608,12 @@
 | 21 | W | новое слово: ejecutar — казнить; исполнять | — |
 | 22 | W | новое слово: la pena de muerte — смертная казнь | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (ejecutar — казнить; исполнять…) | — |
-| 24 | I: ввод | ___ está prohibida.Пытки запрещены. → la tortura | — |
+| 24 | I: ввод | La ___ está prohibida.Пытки запрещены. → tortura | — |
 | 25 | I: ввод | ¿Cómo se dice «пытать, мучить»? → torturar | — |
 | 26 | M: пары | Relaciona las parejas: 4 пар (la tortura — пытка, мучение…) | — |
 | 27 | C: выбор | Estos zapatos son una ___, pero me hacen más alta. — Эти ту… → tortura | — |
 | 28 | C: выбор | No me ___ más: dime ya quién ganó. — Не мучай меня: говори … → tortures | — |
-| 29 | I: ввод | Allí no existe ___.Там нет смертной казни. → la pena de muerte | — |
+| 29 | I: ввод | Allí no existe la ___.Там нет смертной казни. → pena de muerte | — |
 | 30 | C: выбор | ___ la pieza sin un solo error y sin un solo espectador. — … → Ejecutó | — |
 | 31 | C: выбор | En mi clase discutimos sobre la ___ de muerte, y por una ve… → pena | — |
 | 32 | C: выбор | «Esta silla es una tortura». → Es muy incómoda. | — |

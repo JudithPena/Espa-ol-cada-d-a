@@ -318,7 +318,7 @@
 | 2 | C~: выбор на слух | на слух «Coincidimos en el mismo curso.» → Мы оказались на одном курсе. | — |
 | 3 | I: ввод | Моя свекровь живёт рядом с нами. Mi ___ vive cerca de nosot… → suegra | — |
 | 4 | I: ввод | В чём разница? ¿Cuál es la ___? → diferencia | — |
-| 5 | I: ввод | Пришло несколько друзей. Vinieron ___ amigos. → unos cuantos | — |
+| 5 | I: ввод | Пришло несколько друзей. Vinieron unos ___ amigos. → cuantos | — |
 | 6 | B: сборка | Mi bisabuelo tenía una granja. | — |
 | 7 | I: ввод | В моей группе испанского есть студент из США. En mi clase d… → norteamericano | — |
 | 8 | I: ввод | Мы молодожёны. Somos ___. → recién casados | — |
@@ -456,12 +456,12 @@
 
 - **Цель:** соединить обороты темы с прошедшими временами.
 - **Длина:** 13 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 6, ввод 5, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Интерактив:** выбор 6, ввод 6, сборка 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C: выбор | Nosotros no ___ nada, pero ella estaba enfadada. → habíamos dicho | — |
-| 2 | B: сборка | Cuando la conocí, acababa de llegar a España. | — |
+| 1 | I: ввод | Cuando llegué, todos (estar) ___ en la terraza. → estaban | — |
+| 2 | C~: выбор на слух | на слух «Acaban de tener gemelos y están muy can…» → У них только что родились близнецы, и о… | — |
 | 3 | C: выбор | Vi a mi ex en la calle y ___ de esconderme. → estuve a punto | — |
 | 4 | C: выбор | Se perdieron en el bosque y ___ durmiendo en el coche. → acabaron | — |
 | 5 | C: выбор | Cuando ___ a llover, estábamos en la playa. → se puso | — |

@@ -9,7 +9,7 @@
 ## Урок `de_mesa_en_mesa/apertura` — «La primera noche»
 
 - **Цель:** понять, кого ждут в ресторане Ли.
-- **Длина:** 21 шаг, около 10 минут. **Новая лексика:** el ambiente, auténtico/a, el cubierto, la bandeja.
+- **Длина:** 21 шаг, около 9 минут. **Новая лексика:** el ambiente, auténtico/a, el cubierto, la bandeja.
 - **Интерактив:** выбор 5, ввод 7, сборка 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -28,7 +28,7 @@
 | 12 | M: пары | Соедините пары: 4 пар (el ambiente — атмосфера, обстановка…) | — |
 | 13 | I: ввод | Мне нравится обстановка в этом баре. Me gusta el ___ de est… → ambiente | — |
 | 14 | I: ввод | Настоящий повар обходится без часов. Un ___ cocinero no usa… → auténtico | — |
-| 15 | I: ввод | Lleva ___ con una mano.Он несёт поднос одной рукой. → la bandeja | — |
+| 15 | I: ввод | Lleva la ___ con una mano.Он несёт поднос одной рукой. → bandeja | — |
 | 16 | I: ввод | столовый прибор → el cubierto | — |
 | 17 | I: ввод | Приборы в ящике. Los ___ están en el cajón. → cubiertos | — |
 | 18 | I: ввод | Я уронил поднос. Se me cayó la ___. → bandeja | — |
@@ -149,7 +149,7 @@
 | 5 | W | новое слово: las albóndigas — фрикадельки | — |
 | 6 | W | новое слово: la pechuga — грудка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (las albóndigas — фрикадельки…) | — |
-| 8 | I: ввод | ___ se hace despacio.Баранину готовят медленно. → el cordero | — |
+| 8 | I: ввод | El ___ se hace despacio.Баранину готовят медленно. → cordero | — |
 | 9 | I: ввод | отбивная → la chuleta | — |
 | 10 | C: выбор | Hoy hay ___ al horno. — Сегодня запечённый ягнёнок. → cordero | — |
 | 11 | C: выбор | Estas ___ son enormes. — Эти отбивные огромные. → chuletas | — |
@@ -163,7 +163,7 @@
 | 19 | W | новое слово: la parrilla — решётка, гриль | — |
 | 20 | W | новое слово: tierno/a — нежный, мягкий | — |
 | 21 | M: пары | Найдите пары по памяти: 3 пар (la parrilla — решётка, гриль…) | — |
-| 22 | I: ввод | ¿Cómo quiere ___?Как вам прожарить бифштекс? → el bistec | — |
+| 22 | I: ввод | ¿Cómo quiere el ___?Как вам прожарить бифштекс? → bistec | — |
 | 23 | M: пары | Соедините пары: 4 пар (el bistec — бифштекс…) | — |
 | 24 | C: выбор |  → tierno/a | — |
 | 25 | T: dialogue | На кухне | — |
@@ -248,7 +248,7 @@
 | 5 | W | новое слово: la marisquería — рыбный ресторан, ресторан морепродуктов | — |
 | 6 | W | новое слово: el cocido — косидо (густой суп с нутом и мясом) | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la marisquería — рыбный ресторан, рестора……) | — |
-| 8 | I: ввод | ___ se deja en agua un día.Треску вымачивают сутки. → el bacalao | — |
+| 8 | I: ввод | El ___ se deja en agua un día.Треску вымачивают сутки. → bacalao | — |
 | 9 | I: ввод | хек → la merluza | — |
 | 10 | M: пары | Соедините пары: 4 пар (la merluza — хек…) | — |
 | 11 | W | новое слово: relleno/a — фаршированный | — |
@@ -506,7 +506,7 @@
 | 11 | W | новое слово: emborracharse — напиться | — |
 | 12 | W | новое слово: borracho/a — пьяный | — |
 | 13 | M: пары | Найдите пары по памяти: 3 пар (emborracharse — напиться…) | — |
-| 14 | I: ввод | Bebió ___.Он выпил лишнего. → unas copas de más | — |
+| 14 | I: ввод | Bebió unas ___.Он выпил лишнего. → copas de más | — |
 | 15 | I: ввод | тоник → el agua tónica | — |
 | 16 | W | новое слово: quedarse charlando — засидеться за разговором | — |
 | 17 | W | новое слово: la churrería — чуррерия (где продают чуррос) | — |
@@ -602,7 +602,7 @@
 | 7 | C~: выбор на слух | на слух «Nos gusta quedarnos charlando.» → Мы любим засиживаться за разговором. | — |
 | 8 | C~: выбор на слух | на слух «Acabamos la noche en una churrería.» → Мы закончили ночь в чуррерии. | — |
 | 9 | I~: диктант | на слух «Cóbrese, por favor, y quédese con la vu…» → Cóbrese | — |
-| 10 | I~: диктант | на слух «Con unas copas de más, canta ópera.» → unas copas de más | — |
+| 10 | I~: диктант | на слух «Con unas copas de más, canta ópera.» → copas de más | — |
 | 11 | I~: диктант | на слух «¡Qué apetito!» → ¡Qué apetito! | — |
 | 12 | I~: диктант | на слух «La sidra se bebe fría.» → La sidra se bebe fría | — |
 
@@ -635,8 +635,8 @@
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | C: выбор | Me alegro de que ___ aquí. (вы, vosotros) → estéis | — |
-| 2 | C~: выбор на слух | на слух «Prefiero ir sola.» → Я лучше пойду одна. | — |
-| 3 | C: выбор | ¿Cómo se ___ esta fruta en español? → llama | — |
+| 2 | C: выбор | Помой посуду! → ¿Te importa lavar los platos? | — |
+| 3 | C~: выбор на слух | на слух «Corta los tomates.» → Другу. | — |
 | 4 | C: выбор | ___ más rico es la salsa. → Lo | — |
 | 5 | C: выбор | Es ___ salsa más rica del mundo. → la | — |
 | 6 | C: выбор | ___ bueno de vivir aquí es el mercado. → Lo | — |

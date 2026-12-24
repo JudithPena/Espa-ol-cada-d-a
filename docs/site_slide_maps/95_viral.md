@@ -87,7 +87,7 @@
 | 7 | W | новое слово: la captura de pantalla — скриншот | — |
 | 8 | W | новое слово: bloquear — блокировать | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la captura de pantalla — скриншот…) | — |
-| 10 | I: ввод | Se borró de ___.Он удалился из соцсети. → la red social | — |
+| 10 | I: ввод | Se borró de la ___.Он удалился из соцсети. → red social | — |
 | 11 | I: ввод | ¿Cómo se dice «ссылка»? (con el o la) → el enlace | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (la red social — социальная сеть…) | — |
 | 13 | I: ввод | В соцсети моей деревни три пользователя и осёл. En la ___ d… → red social | — |
@@ -102,7 +102,7 @@
 | 22 | W | новое слово: la suscripción — подписка (платная) | — |
 | 23 | W | новое слово: enganchar — зацепить, подсадить | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (la suscripción — подписка (платная)…) | — |
-| 25 | I: ввод | ___ elige los vídeos.Видео подбирает алгоритм. → el algoritmo | — |
+| 25 | I: ввод | El ___ elige los vídeos.Видео подбирает алгоритм. → algoritmo | — |
 | 26 | M: пары | Relaciona las parejas: 4 пар (el algoritmo — алгоритм…) | — |
 | 27 | I: ввод | Алгоритм узнаёт, что мне грустно, раньше моего мужа. El ___… → algoritmo | — |
 | 28 | I: ввод | У нас дома одиннадцать устройств, и ни одно не умеет открыв… → dispositivos | — |
@@ -328,7 +328,7 @@
 ## Урок `viral/entrevista` — «Nueve segundos»
 
 - **Цель:** взять интервью у автора ролика.
-- **Длина:** 30 шагов, около 15 минут. **Новая лексика:** enfocar, el extra, la bobada, el becario, nos llega a hacer creer.
+- **Длина:** 30 шагов, около 14 минут. **Новая лексика:** enfocar, el extra, la bobada, el becario, nos llega a hacer creer.
 - **Интерактив:** выбор 6, ввод 11, сборка 1, пары 4, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -353,7 +353,7 @@
 | 18 | M: пары | Relaciona las parejas: 2 пар (el becario — стажёр; стипендиат…) | — |
 | 19 | I: ввод | Стажёр знает пароль, правду и где лежит кофе. El ___ sabe l… → becario | — |
 | 20 | C: выбор | Mi hijo nos llegó a ___ que la escuela había cerrado. — Сын… → hacer creer | — |
-| 21 | I: ввод | ___ lleva dos meses aquí.Стажёр здесь уже два месяца. → el becario | — |
+| 21 | I: ввод | El ___ lleva dos meses aquí.Стажёр здесь уже два месяца. → becario | — |
 | 22 | I: ввод | ¿Cómo se dice «ерунда, глупость»? (con el o la) → la bobada | — |
 | 23 | I: ввод | «Los gritos son de una película.» → Nico reconoció que los … → eran | — |
 | 24 | I: ввод | «Le pagué una pizza.» → Contó que le ___ una pizza a su pri… → había pagado | — |

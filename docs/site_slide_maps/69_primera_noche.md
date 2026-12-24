@@ -24,7 +24,7 @@
 | 8 | W | новое слово: en plena noche — посреди ночи | — |
 | 9 | W | новое слово: maldito/a — проклятый | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (en plena noche — посреди ночи…) | — |
-| 11 | I: ввод | ___ ya no funciona.Фонарик больше не работает. → la linterna | — |
+| 11 | I: ввод | La ___ ya no funciona.Фонарик больше не работает. → linterna | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (la linterna — фонарик…) | — |
 | 13 | T: note + more | Nuria no quería tirar la linterna. Por eso no dice «he tirado la linterna», sino se me ha… | — |
 | 14 | C: выбор | «Se me ha caído el vaso». ¿Lo has hecho a propósito? → No, ha sido sin querer. | — |
@@ -76,7 +76,7 @@
 ## Урок `primera_noche/vocab_muebles` — «Un diván con historia»
 
 - **Цель:** описать старую мебель и выбрать, на чём спать.
-- **Длина:** 42 шага, около 20 минут. **Новая лексика:** el diván, la mecedora, el taburete, el aparador, el mobiliario, plegable, oval, el bufete.
+- **Длина:** 42 шага, около 19 минут. **Новая лексика:** el diván, la mecedora, el taburete, el aparador, el mobiliario, plegable, oval, el bufete.
 - **Интерактив:** выбор 9, ввод 14, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 17 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -101,12 +101,12 @@
 | 18 | W | новое слово: el mobiliario — мебель, обстановка | — |
 | 19 | W | новое слово: plegable — складной | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (el mobiliario — мебель, обстановка…) | — |
-| 21 | I: ввод | Los platos están en ___.Тарелки в буфете. → el aparador | — |
+| 21 | I: ввод | Los platos están en el ___.Тарелки в буфете. → aparador | — |
 | 22 | I: ввод | ¿Cómo se dice «табурет»? (con el o la) → el taburete | — |
 | 23 | W | новое слово: oval — овальный | — |
 | 24 | W | новое слово: el bufete — адвокатская контора; (редко) буфет | — |
 | 25 | M: пары | Relaciona de memoria: 3 пар (oval — овальный…) | — |
-| 26 | I: ввод | Todo ___ es de madera.Вся мебель деревянная. → el mobiliario | — |
+| 26 | I: ввод | Todo el ___ es de madera.Вся мебель деревянная. → mobiliario | — |
 | 27 | M: пары | Relaciona las parejas: 4 пар (el mobiliario — мебель, обстановка…) | — |
 | 28 | C: выбор | El ___ de la oficina es de 1970. — Обстановка в офисе — 197… → mobiliario | — |
 | 29 | C: выбор | Trae la silla ___, que no hay sitio. — Принеси складной сту… → plegable | — |

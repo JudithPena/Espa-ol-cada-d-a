@@ -308,7 +308,7 @@
 ## Урок `centralita/normas` — «Si escuchan, no entienden»
 
 - **Цель:** разобраться в правилах старого отеля и узнать слова, которых больше нет.
-- **Длина:** 31 шаг, около 16 минут. **Новая лексика:** la conferencia telefónica, Conferencias, la Central, el locutorio, el distrito postal, enviar como impreso, el Palacio de Comunicaciones, el buró de información.
+- **Длина:** 31 шаг, около 15 минут. **Новая лексика:** la conferencia telefónica, Conferencias, la Central, el locutorio, el distrito postal, enviar como impreso, el Palacio de Comunicaciones, el buró de información.
 - **Интерактив:** выбор 8, ввод 5, сборка 1, пары 6, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -329,7 +329,7 @@
 | 14 | W | новое слово: el distrito postal — почтовый округ | — |
 | 15 | W | новое слово: enviar como impreso — посылать бандеролью | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (el distrito postal — почтовый округ…) | — |
-| 17 | I: ввод | Llamó a ___.Она позвонила на станцию. → la Central | — |
+| 17 | I: ввод | Llamó a la ___.Она позвонила на станцию. → Central | — |
 | 18 | I: ввод | ¿Cómo se dice «переговорный пункт, телефонная кабина»? (con… → el locutorio | — |
 | 19 | W | новое слово: el Palacio de Comunicaciones — бывший Главпочтамт Мадрида | — |
 | 20 | W | новое слово: el buró de información — справочное бюро | — |
@@ -338,7 +338,7 @@
 | 23 | M: пары | Relaciona las parejas: 4 пар (el distrito postal — почтовый округ…) | — |
 | 24 | C~: выбор на слух | на слух «En el locutorio se lloraba en seis idio…» → В переговорном пункте плакали на шести … | — |
 | 25 | C~: выбор на слух | на слух «Sabía el distrito postal de su novia, p…» → Он знал почтовый округ своей девушки, н… | — |
-| 26 | I: ввод | Nos vemos en ___.Встретимся у Главпочтамта. → el Palacio de Comunicaciones | — |
+| 26 | I: ввод | Nos vemos en el ___.Встретимся у Главпочтамта. → Palacio de Comunicaciones | — |
 | 27 | C: выбор | «Quiero pedir una conferencia con Vigo». → Quiero llamar a Vigo. | — |
 | 28 | C: выбор | «Madrid, distrito postal 14». → El código postal. | — |
 | 29 | C: выбор | «Lo mandé como impreso». → Mandó un libro, barato. | — |
@@ -389,7 +389,7 @@
 ## Урок `centralita/vocab_detective` — «Nuria deduce»
 
 - **Цель:** делать выводы по мелочам и признавать, что они неверны.
-- **Длина:** 34 шага, около 16 минут. **Новая лексика:** deducir, la suposición, la obsesión, el individuo, el abonado, el telefonillo.
+- **Длина:** 34 шага, около 15 минут. **Новая лексика:** deducir, la suposición, la obsesión, el individuo, el abonado, el telefonillo.
 - **Интерактив:** выбор 8, ввод 11, сборка 2, пары 4, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 14 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -414,7 +414,7 @@
 | 18 | M: пары | Relaciona las parejas: 3 пар (el individuo — индивид, лицо; субъект…) | — |
 | 19 | C: выбор | «Un ___ sospechoso», escribió el vecino. Era el cartero nue… → individuo | — |
 | 20 | C: выбор | Por el ___ todos somos «yo». — В домофоне все мы — «я». → telefonillo | — |
-| 21 | I: ввод | Suena ___.Звонит домофон. → el telefonillo | — |
+| 21 | I: ввод | Suena el ___.Звонит домофон. → telefonillo | — |
 | 22 | I: ввод | ¿Cómo se dice «навязчивая идея, мания»? (con el o la) → la obsesión | — |
 | 23 | I: ввод | Он был самым давним абонентом театра и всегда аплодировал в… → abonado | — |
 | 24 | I: ввод | No tengo pruebas; es solo una ___. → suposición | — |

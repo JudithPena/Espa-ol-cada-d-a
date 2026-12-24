@@ -402,7 +402,7 @@
 | 8 | W | новое слово: el traje de calle — повседневный костюм | — |
 | 9 | W | новое слово: el traje pantalón — брючный костюм | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el traje de calle — повседневный костюм…) | — |
-| 11 | I: ввод | Prefiero ___.Я предпочитаю однобортный пиджак. → la americana de una fila | — |
+| 11 | I: ввод | Prefiero la ___.Я предпочитаю однобортный пиджак. → americana de una fila | — |
 | 12 | I: ввод | ¿Cómo se dice «двубортный пиджак»? (con el o la) → la americana cruzada | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (la americana cruzada — двубортный пиджак…) | — |
 | 14 | I: ввод | У двубортного пиджака шесть пуговиц; он умеет пользоваться … → americana cruzada | — |
@@ -417,7 +417,7 @@
 | 23 | W | новое слово: voluminoso — объёмный, громоздкий | — |
 | 24 | W | новое слово: la vestimenta — одежда, облачение | — |
 | 25 | M: пары | Relaciona de memoria: 3 пар (voluminoso — объёмный, громоздкий…) | — |
-| 26 | I: ввод | Ya no se pone ___.Шубу она больше не носит. → el abrigo de pieles | — |
+| 26 | I: ввод | Ya no se pone el ___.Шубу она больше не носит. → abrigo de pieles | — |
 | 27 | M: пары | Relaciona las parejas: 4 пар (la parka — парка…) | — |
 | 28 | I: ввод | Подарок был объёмный, а дом — нет. Теперь они все втроём жи… → voluminoso | — |
 | 29 | I: ввод | В приглашении стояло «парадная одежда»; собака пришла в гал… → vestimenta | — |
@@ -490,7 +490,7 @@
 | 19 | M: пары | Relaciona las parejas: 3 пар (el textil — текстиль, текстильное пр……) | — |
 | 20 | I: ввод | Текстиль кормил весь городок, а потом остались одни разгово… → textil | — |
 | 21 | C: выбор | Me llamó sol, cielo y cosas ___, y luego me pidió dinero. —… → por el estilo | — |
-| 22 | I: ввод | Trabaja en ___.Он работает в текстильной отрасли. → el textil | — |
+| 22 | I: ввод | Trabaja en el ___.Он работает в текстильной отрасли. → textil | — |
 | 23 | I: ввод | ¿Cómo se dice «остатки по сниженным ценам»? (con el o la) → los saldos | — |
 | 24 | C: выбор | En ___ solo quedaban un esquí y mi vecina. — В отделе уценк… → oportunidades | — |
 | 25 | C: выбор | «TODO AL 70 %. CERRAMOS EL SÁBADO». → En una liquidación. | — |

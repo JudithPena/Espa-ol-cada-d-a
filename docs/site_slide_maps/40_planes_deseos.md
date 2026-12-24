@@ -226,7 +226,7 @@
 | 1 | C~: выбор на слух | на слух «Escribo una carta de presentación.» → Я пишу сопроводительное письмо. | — |
 | 2 | C~: выбор на слух | на слух «Trabajo en un hospital infantil.» → Я работаю в детской больнице. | — |
 | 3 | I: ввод | Я завалил математику. ___ matemáticas. → Suspendí | — |
-| 4 | I: ввод | В старших классах я много учился. En ___ estudiaba mucho. → el instituto | — |
+| 4 | I: ввод | В старших классах я много учился. En el ___ estudiaba mucho. → instituto | — |
 | 5 | I: ввод | Я хожу на курс испанского. Hago un ___ de español. → curso | — |
 | 6 | I: ввод | Я пишу сопроводительное письмо. Escribo una ___. → carta de presentación | — |
 | 7 | I: ввод | Я работаю в детской больнице. Trabajo en un ___. → hospital infantil | — |
@@ -241,8 +241,8 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Al principio no nos llevábamos bien, pe…» → Сначала мы не ладили, но теперь мы очен… | — |
-| 2 | I: ввод | Mi madre (estar) ___ muy orgullosa de mí. → está | — |
+| 1 | C~: выбор на слух | на слух «Me parezco mucho a mi madre, pero no no…» → Я очень похож на маму, но мы не очень л… | — |
+| 2 | I: ввод | Mi profesor (ser) ___ muy paciente. → es | — |
 | 3 | T: dialogue | Сообщение от Ольги | — |
 | 4 | C: выбор | ¿Cuánto cuesta el hotel? → Cincuenta euros la noche. | `audio_olga` |
 | 5 | C: выбор | ¿Qué días prefiere Olga? → Del diez al diecisiete de julio. | `audio_olga` |
@@ -362,7 +362,7 @@
 | 20 | M: пары | Соедините пары: 6 пар (quizás — возможно…) | — |
 | 21 | C~: выбор на слух | на слух «Puedes llamarme a cualquier hora el dom…» → Можешь позвонить мне в любое время в во… | — |
 | 22 | C~: выбор на слух | на слух «Ana ya llegó; los demás vienen en metro.» → Ана уже пришла, а остальные едут на мет… | — |
-| 23 | I: ввод | Yo voy en tren y ___ vienen en coche.Я еду на поезде, а ост… → los demás | — |
+| 23 | I: ввод | Yo voy en tren y los ___ vienen en coche.Я еду на поезде, а… → demás | — |
 | 24 | C: выбор | El hotel era muy bonito; ___, estaba lejos del centro. → sin embargo | — |
 | 25 | I: ввод | любой (перед существительным) → cualquier | — |
 | 26 | I: ввод | остальные → los demás | — |

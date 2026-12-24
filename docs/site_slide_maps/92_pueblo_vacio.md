@@ -25,7 +25,7 @@
 | 9 | M: пары | Relaciona las parejas: 3 пар (la despoblación — обезлюдение, отток жител……) | — |
 | 10 | I: ввод | Обезлюдение моего холодильника начинается в пятницу, когда … → despoblación | — |
 | 11 | I: ввод | После оттока жителей в моей деревне осталось больше колокол… → éxodo rural | — |
-| 12 | I: ввод | ___ preocupa al valle.Отток жителей беспокоит долину. → la despoblación | — |
+| 12 | I: ввод | La ___ preocupa al valle.Отток жителей беспокоит долину. → despoblación | — |
 | 13 | I: ввод | ¿Cómo se dice «отток сельских жителей в города»? (con el o … → el éxodo rural | — |
 | 14 | I: ввод | ¿Cómo se dice «школьное обучение, охват обучением»? (con el… → la escolarización | — |
 | 15 | I: ввод | Моё обучение было недолгим: через три дня меня выгнали за т… → escolarización | — |
@@ -424,7 +424,7 @@
 | 8 | M: пары | Relaciona las parejas: 3 пар (el machismo — мачизм, мужской шовинизм…) | — |
 | 9 | I: ввод | Дедушкин мачизм продержался до тех пор, пока бабушка не уех… → machismo | — |
 | 10 | I: ввод | Реклама была до того сексистской, что даже стиральная машин… → machista | — |
-| 11 | I: ввод | Luchan contra ___.Они борются с мачизмом. → el machismo | — |
+| 11 | I: ввод | Luchan contra el ___.Они борются с мачизмом. → machismo | — |
 | 12 | I: ввод | ¿Cómo se dice «женщина как объект»? (con el o la) → la mujer objeto | — |
 | 13 | C: выбор | Le ofrecieron un papel de ___ y pidió uno con frases. — Ей … → mujer objeto | — |
 | 14 | C: выбор | «La mesa la quita ella, que para eso es mujer». → Es un comentario machista. | — |

@@ -98,7 +98,7 @@
 | 20 | W | новое слово: la natalidad — рождаемость | — |
 | 21 | W | новое слово: el núcleo — ядро, центр, суть | — |
 | 22 | M: пары | Relaciona de memoria: 3 пар (la natalidad — рождаемость…) | — |
-| 23 | I: ввод | ___ de población es muy baja.Плотность населения очень низк… → la densidad | — |
+| 23 | I: ввод | La ___ de población es muy baja.Плотность населения очень н… → densidad | — |
 | 24 | I: ввод | ¿Cómo se dice «дом в ряду одинаковых, таунхаус»? (con el o … → el adosado | — |
 | 25 | M: пары | Relaciona las parejas: 4 пар (el adosado — дом в ряду одинаковых, т……) | — |
 | 26 | I: ввод | На моей улице тридцать одинаковых домиков: я уже дважды поу… → adosados | — |
@@ -337,7 +337,7 @@
 | 17 | W | новое слово: restringir — ограничивать | — |
 | 18 | W | новое слово: la alternativa — альтернатива, другой вариант | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (restringir — ограничивать…) | — |
-| 20 | I: ввод | Pagan por ___ de residuos.Они платят за уничтожение отходов. → la eliminación | — |
+| 20 | I: ввод | Pagan por la ___ de residuos.Они платят за уничтожение отхо… → eliminación | — |
 | 21 | I: ввод | ¿Cómo se dice «повторное использование»? (con el o la) → la reutilización | — |
 | 22 | W | новое слово: tender a — иметь склонность, тяготеть к | — |
 | 23 | W | новое слово: moderar — умерять, смягчать | — |
@@ -420,7 +420,7 @@
 ## Урок `debate/vocab_sociedad` — «Con las tijeras en la mano»
 
 - **Цель:** говорить о неравенстве, росте и благосостоянии.
-- **Длина:** 45 шагов, около 21 минут. **Новая лексика:** el bienestar, el crecimiento, el índice, masivo, la desigualdad, la globalización, la corrupción, la delincuencia.
+- **Длина:** 45 шагов, около 20 минут. **Новая лексика:** el bienestar, el crecimiento, el índice, masivo, la desigualdad, la globalización, la corrupción, la delincuencia.
 - **Интерактив:** выбор 7, ввод 19, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 22 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -434,7 +434,7 @@
 | 7 | W | новое слово: el índice — показатель, уровень | — |
 | 8 | W | новое слово: masivo — массовый | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el índice — показатель, уровень…) | — |
-| 10 | I: ввод | ___ es lento.Рост медленный. → el crecimiento | — |
+| 10 | I: ввод | El ___ es lento.Рост медленный. → crecimiento | — |
 | 11 | I: ввод | ¿Cómo se dice «благосостояние, благополучие»? (con el o la) → el bienestar | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (el bienestar — благосостояние, благопол……) | — |
 | 13 | I: ввод | Благополучие начинается, когда снимаешь ботинки. El ___ emp… → bienestar | — |
@@ -444,7 +444,7 @@
 | 17 | W | новое слово: la desigualdad — неравенство | — |
 | 18 | W | новое слово: la globalización — глобализация | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (la desigualdad — неравенство…) | — |
-| 20 | I: ввод | ___ de paro ha bajado.Уровень безработицы снизился. → el índice | — |
+| 20 | I: ввод | El ___ de paro ha bajado.Уровень безработицы снизился. → índice | — |
 | 21 | W | новое слово: la corrupción — коррупция | — |
 | 22 | W | новое слово: la delincuencia — преступность | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (la corrupción — коррупция…) | — |
@@ -476,7 +476,7 @@
 ## Урок `debate/columnas` — «Dos columnas»
 
 - **Цель:** прочитать двух авторов, которые оба правы наполовину.
-- **Длина:** 25 шагов, около 13 минут. **Новая лексика:** la hipocresía, agrícola, el suburbio, en lo que toca a.
+- **Длина:** 25 шагов, около 12 минут. **Новая лексика:** la hipocresía, agrícola, el suburbio, en lo que toca a.
 - **Интерактив:** выбор 6, ввод 7, сборка 2, пары 3, письмо 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -491,7 +491,7 @@
 | 8 | W | новое слово: el suburbio — бедная окраина, пригород | — |
 | 9 | W | новое слово: en lo que toca a — что касается | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (el suburbio — бедная окраина, пригород…) | — |
-| 11 | I: ввод | No soporto ___.Не выношу лицемерия. → la hipocresía | — |
+| 11 | I: ввод | No soporto la ___.Не выношу лицемерия. → hipocresía | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (la hipocresía — лицемерие…) | — |
 | 13 | I: ввод | Чистое лицемерие: написал в профиле «здоровый образ жизни» … → hipocresía | — |
 | 14 | I: ввод | Мой сельскохозяйственный опыт: один горшок и большое чувств… → agrícola | — |
@@ -536,7 +536,7 @@
 | 17 | W | новое слово: comprometido — неравнодушный; щекотливый (о теме) | — |
 | 18 | W | новое слово: coherente — последовательный, связный | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (comprometido — неравнодушный; щекотливы……) | — |
-| 20 | I: ввод | Critican ___ del gobierno.Правительство критикуют за пассив… → la pasividad | — |
+| 20 | I: ввод | Critican la ___ del gobierno.Правительство критикуют за пас… → pasividad | — |
 | 21 | W | новое слово: radicalmente — радикально, коренным образом | — |
 | 22 | W | новое слово: implicar — предполагать, влечь за собой | — |
 | 23 | M: пары | Relaciona de memoria: 3 пар (radicalmente — радикально, коренным обр……) | — |

@@ -96,11 +96,11 @@
 | 16 | W | новое слово: las bragas — трусы (женские) | — |
 | 17 | W | новое слово: los pantis — колготки | — |
 | 18 | M: пары | Найдите пары по памяти: 3 пар (las bragas — трусы (женские)…) | — |
-| 19 | I: ввод | ___ me arregló las botas.Сапожник починил мне сапоги. → el zapatero | — |
+| 19 | I: ввод | El ___ me arregló las botas.Сапожник починил мне сапоги. → zapatero | — |
 | 20 | C: выбор | En casa del ___, cuchillo de palo. — Сапожник без сапог (бу… → zapatero | — |
 | 21 | C: выбор | Salió a la calle en ___. — Он вышел на улицу в трусах. → calzoncillos | — |
 | 22 | C: выбор | Las ___ están en el cajón. — Трусы в ящике. → bragas | — |
-| 23 | I: ввод | Se me han roto ___.У меня порвались колготки. → los pantis | — |
+| 23 | I: ввод | Se me han roto los ___.У меня порвались колготки. → pantis | — |
 | 24 | C: выбор | Los ___ son negros. — Колготки чёрные. → pantis | — |
 | 25 | T: dialogue | Всё по три евро | — |
 | 26 | C: выбор | ¿Por qué no compra Tom el chaleco? → Está roto. | `tres_euros` |
@@ -174,7 +174,7 @@
 | 21 | M: пары | Найдите пары по памяти: 3 пар (rayado/a — в полоску…) | — |
 | 22 | I~: диктант | на слух «el cuero» → el cuero | — |
 | 23 | M: пары | Соедините пары: 4 пар (el cuero — кожа (материал)…) | — |
-| 24 | I: ввод | Mira ___ en la etiqueta.Посмотри состав на этикетке. → la composición | — |
+| 24 | I: ввод | Mira la ___ en la etiqueta.Посмотри состав на этикетке. → composición | — |
 | 25 | T: dialogue | Что на этикетке | — |
 | 26 | C: выбор | ¿Por qué duda Tom de la seda? → Es demasiado barata. | `etiqueta` |
 | 27 | C: выбор | ¿Cómo es el bolso? → Se ve todo lo que hay dentro. | `etiqueta` |
@@ -434,7 +434,7 @@
 | 11 | W | новое слово: el comprador / la compradora — покупатель | — |
 | 12 | W | новое слово: estar a la venta — быть в продаже | — |
 | 13 | M: пары | Найдите пары по памяти: 3 пар (el comprador / la compra… — покупатель…) | — |
-| 14 | I: ввод | ___ va solo a la izquierda.Тележка сама едет влево. → el carrito | — |
+| 14 | I: ввод | El ___ va solo a la izquierda.Тележка сама едет влево. → carrito | — |
 | 15 | I: ввод | отдел косметики и парфюмерии → la perfumería | — |
 | 16 | W | новое слово: agotado/a — распроданный; измотанный | — |
 | 17 | W | новое слово: envolver — заворачивать | — |
@@ -477,7 +477,7 @@
 | 5 | W | новое слово: el suelto — мелочь | — |
 | 6 | W | новое слово: a precio fijo — по твёрдой цене | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el suelto — мелочь…) | — |
-| 8 | I: ввод | ___ es con tarjeta.Оплата картой. → el pago | — |
+| 8 | I: ввод | El ___ es con tarjeta.Оплата картой. → pago | — |
 | 9 | M: пары | Соедините пары: 4 пар (al contado — сразу всю сумму; наличны……) | — |
 | 10 | W | новое слово: el gasto — расход, трата | — |
 | 11 | W | новое слово: el ahorro — сбережение, экономия | — |
@@ -675,14 +675,14 @@
 ## Урок `busco_algo/drill` — «¿Lo tienes o lo buscas?»
 
 - **Цель:** выбрать между известным и искомым.
-- **Длина:** 14 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 4, ввод 9, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 14 шагов, около 7 минут. **Новая лексика:** нет.
+- **Интерактив:** выбор 5, ввод 8, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | No te vayas hasta que (hablar, nosotros) ___. → hablemos | — |
-| 2 | I: ввод | Lávate las manos antes de (comer) ___. → comer | — |
-| 3 | I: ввод | Creo que lo saben. → No creo que lo ___. → sepan | — |
+| 1 | I: ввод | Как только узнаю, скажу тебе. → En cuanto lo sepa, te lo digo | — |
+| 2 | C~: выбор на слух | на слух «No salgas hasta que te avise.» → Не выходи, пока я не сообщу. | — |
+| 3 | I: ввод | Думаю, что он не придёт. → Creo que no viene | — |
 | 4 | C: выбор | Vivo en una calle que ___ mucho ruido. → tiene | — |
 | 5 | C: выбор | Quiero vivir en una calle que no ___ ruido. → tenga | — |
 | 6 | C: выбор | ¿Conoces a alguien que ___ coser? → sepa | — |

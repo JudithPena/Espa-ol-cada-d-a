@@ -76,7 +76,7 @@
 ## Урок `herencia/vocab_herencia` — «El testamento de don Anselmo»
 
 - **Цель:** рассказать, кому что досталось.
-- **Длина:** 38 шагов, около 18 минут. **Новая лексика:** la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario/a.
+- **Длина:** 38 шагов, около 17 минут. **Новая лексика:** la herencia, heredar, el heredero / la heredera, el testamento, poseer, la finca, inmobiliario/a.
 - **Интерактив:** выбор 8, ввод 13, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -92,7 +92,7 @@
 | 9 | W | новое слово: el heredero / la heredera — наследник, наследница | — |
 | 10 | W | новое слово: el testamento — завещание | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (el heredero / la heredera — наследник, наследница…) | — |
-| 12 | I: ввод | Se enfadaron por ___.Они поссорились из-за наследства. → la herencia | — |
+| 12 | I: ввод | Se enfadaron por la ___.Они поссорились из-за наследства. → herencia | — |
 | 13 | I: ввод | ¿Cómo se dice «получить в наследство, унаследовать»? → heredar | — |
 | 14 | M: пары | Relaciona las parejas: 4 пар (la herencia — наследство…) | — |
 | 15 | I: ввод | От наследства остался только рояль. De la ___ solo quedaba … → herencia | — |
@@ -201,7 +201,7 @@
 | 18 | W | новое слово: ser de buen genio — быть добродушным, иметь лёгкий характер | — |
 | 19 | W | новое слово: noble — благородный; знатный | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (ser de buen genio — быть добродушным, иметь ……) | — |
-| 21 | I: ввод | Nos vimos en ___ de Nuria.Мы виделись на крестинах Нурии. → el bautizo | — |
+| 21 | I: ввод | Nos vimos en el ___ de Nuria.Мы виделись на крестинах Нурии. → bautizo | — |
 | 22 | I: ввод | ¿Cómo se dice «старость»? (con el o la) → la vejez | — |
 | 23 | W | новое слово: enterrar — хоронить; закапывать | — |
 | 24 | W | новое слово: vamos tirando — потихоньку, живём помаленьку | — |
@@ -301,7 +301,7 @@
 | 8 | W | новое слово: entrar en vigor — вступать в силу | — |
 | 9 | W | новое слово: un sinfín de — бесконечное множество | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (entrar en vigor — вступать в силу…) | — |
-| 11 | I: ввод | ___ no tiene prisa.Бюрократия не торопится. → la burocracia | — |
+| 11 | I: ввод | La ___ no tiene prisa.Бюрократия не торопится. → burocracia | — |
 | 12 | I: ввод | ¿Cómo se dice «путаница; неприятности»? (con el o la) → el lío | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (la burocracia — бюрократия…) | — |
 | 14 | I: ввод | Из-за бюрократии ремонт начался только осенью. Con tanta __… → burocracia | — |
@@ -311,7 +311,7 @@
 | 18 | W | новое слово: declarar — заявлять; декларировать | — |
 | 19 | W | новое слово: establecer — устанавливать | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (declarar — заявлять; декларировать…) | — |
-| 21 | I: ввод | Hay ___ papeles.Бумаг бесконечное множество. → un sinfín de | — |
+| 21 | I: ввод | Hay un ___ papeles.Бумаг бесконечное множество. → sinfín de | — |
 | 22 | W | новое слово: de antemano — заранее | — |
 | 23 | W | новое слово: hacerse cargo de — брать на себя, отвечать за | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (de antemano — заранее…) | — |
@@ -392,7 +392,7 @@
 ## Урок `herencia/despacho` — «¿Vender o quedarse?»
 
 - **Цель:** выслушать обе стороны и ответить на возражения.
-- **Длина:** 19 шагов, около 11 минут. **Новая лексика:** el inventario.
+- **Длина:** 19 шагов, около 10 минут. **Новая лексика:** el inventario.
 - **Интерактив:** выбор 6, ввод 3, группы 1, письмо 3; на слух и с голосом собеседника — 6. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -404,7 +404,7 @@
 | 5 | C: выбор | ¿Qué ventaja tiene la idea de Teresa? → Nuria no paga con su dinero. | `despacho_68` |
 | 6 | C: выбор | ¿Qué nos esconde Pilar? → Sabe por qué Anselmo no vendió. | `despacho_68` |
 | 7 | W | новое слово: el inventario — опись имущества | — |
-| 8 | I: ввод | Hicimos ___ en dos días.Мы сделали опись за два дня. → el inventario | — |
+| 8 | I: ввод | Hicimos el ___ en dos días.Мы сделали опись за два дня. → inventario | — |
 | 9 | I: ввод | В описи не хватало рояля. En el ___ faltaba un piano. → inventario | — |
 | 10 | C~: выбор на слух | на слух «Hicimos el inventario en dos días.» → Мы сделали опись за два дня. | — |
 | 11 | C~: выбор на слух | на слух «Alguien se hace cargo de las llaves.» → Кто-то отвечает за ключи. | — |
@@ -454,7 +454,7 @@
 | 1 | C~: выбор на слух | на слух «Con tanta burocracia, la obra empezó en…» → Из-за бюрократии ремонт начался только … | — |
 | 2 | C~: выбор на слух | на слух «El alcalde declaró que no sabía nada.» → Мэр заявил, что ничего не знал. | — |
 | 3 | I~: диктант | на слух «Visto que no hay luz, cenamos a las cin…» → Visto que | — |
-| 4 | I~: диктант | на слух «Me hizo un sinfín de preguntas.» → un sinfín de | — |
+| 4 | I~: диктант | на слух «Me hizo un sinfín de preguntas.» → sinfín de | — |
 | 5 | C~: выбор на слух | на слух «Se metió en un lío por no leer la carta.» → lío | — |
 | 6 | C~: выбор на слух | на слух «Yo lo sabía de antemano.» → de antemano | — |
 | 7 | C~: выбор на слух | на слух «Vamos a establecer un horario.» → Давайте установим расписание. | — |

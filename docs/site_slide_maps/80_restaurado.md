@@ -30,7 +30,7 @@
 | 14 | M: пары | Relaciona las parejas: 5 пар (estar hecho polvo — быть без сил, смертельно……) | — |
 | 15 | C: выбор | Perdió el tren, el paraguas y, ___, la discusión. — Она опо… → para colmo | — |
 | 16 | C: выбор | Tardó tres años en ___ el piso perfecto y tres días en odia… → dar con | — |
-| 17 | I: ввод | Quedan dos fotos en ___.На плёнке осталось два кадра. → el carrete | — |
+| 17 | I: ввод | Quedan dos fotos en el ___.На плёнке осталось два кадра. → carrete | — |
 | 18 | I: ввод | ¿Cómo se dice «вырывать, отрывать»? → arrancar | — |
 | 19 | C: выбор | En aquel ___ había treinta y seis fotos y veinte dedos. — Н… → carrete | — |
 | 20 | I: ввод | Он сорвал табличку «Не трогать», чтобы получше её рассмотре… → Arrancó | — |
@@ -437,7 +437,7 @@
 | 20 | M: пары | Relaciona las parejas: 5 пар (el patrimonio — наследие, достояние…) | — |
 | 21 | C: выбор | Tiró una moneda al ___ y pidió un deseo. El pozo contestó: … → pozo | — |
 | 22 | I: ввод | Он поднялся на колокольню ради вида и спустился глухим в дв… → campanario | — |
-| 23 | I: ввод | ___ se ve desde lejos.Колокольню видно издалека. → el campanario | — |
+| 23 | I: ввод | El ___ se ve desde lejos.Колокольню видно издалека. → campanario | — |
 | 24 | I: ввод | ¿Cómo se dice «реставрировать»? → restaurar | — |
 | 25 | B: сборка | Es patrimonio de todos. | — |
 | 26 | B: сборка | La fundación ayuda a los museos. | — |

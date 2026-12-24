@@ -9,7 +9,7 @@
 ## Урок `apertura/cien_sillas` — «Cien sillas y un valle»
 
 - **Цель:** понять, кто поднимается к отелю и что он несёт.
-- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** la hoguera, repleto, concurrido, triunfal, veraniego.
+- **Длина:** 28 шагов, около 11 минут. **Новая лексика:** la hoguera, repleto, concurrido, triunfal, veraniego.
 - **Интерактив:** выбор 8, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -25,7 +25,7 @@
 | 9 | W | новое слово: triunfal — триумфальный, торжествующий | — |
 | 10 | W | новое слово: veraniego — летний | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (triunfal — триумфальный, торжествую……) | — |
-| 12 | I: ввод | Los niños saltan ___.Дети прыгают через костёр. → la hoguera | — |
+| 12 | I: ввод | Los niños saltan la ___.Дети прыгают через костёр. → hoguera | — |
 | 13 | I: ввод | ¿Cómo se dice «многолюдный»? → concurrido | — |
 | 14 | M: пары | Relaciona las parejas: 5 пар (la hoguera — костёр…) | — |
 | 15 | C: выбор | Quemó las cartas en la ___ y luego preguntó si alguien tení… → hoguera | — |
@@ -95,7 +95,7 @@
 | 7 | W | новое слово: el vino añejo — выдержанное, марочное вино | — |
 | 8 | W | новое слово: el champán semiseco — полусухое шампанское | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (el vino añejo — выдержанное, марочное ви……) | — |
-| 10 | I: ввод | El vino está en ___.Вино в погребе. → la bodega | — |
+| 10 | I: ввод | El vino está en la ___.Вино в погребе. → bodega | — |
 | 11 | I: ввод | ¿Cómo se dice «штопор»? (con el o la) → el sacacorchos | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (la bodega — винный погреб…) | — |
 | 13 | C: выбор | Bajó a la ___ a por una botella y subió a los dos días, muy… → bodega | — |
@@ -150,7 +150,7 @@
 | 7 | W | новое слово: la porcelana — фарфор | — |
 | 8 | W | новое слово: soso — пресный, несолёный; скучный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (la porcelana — фарфор…) | — |
-| 10 | I: ввод | ___ está vacío.Перечница пуста. → el pimentero | — |
+| 10 | I: ввод | El ___ está vacío.Перечница пуста. → pimentero | — |
 | 11 | I: ввод | ¿Cómo se dice «солонка»? (con el o la) → el salero | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (el salero — солонка…) | — |
 | 13 | C: выбор | Se llevó el ___ de recuerdo y dejó el marido en la mesa. — … → salero | — |
@@ -324,7 +324,7 @@
 ## Урок `apertura/li_cocina` — «La langosta se queda»
 
 - **Цель:** понять, что привезли из моря в горы и кого пожалели.
-- **Длина:** 28 шагов, около 13 минут. **Новая лексика:** la sepia, los cangrejos, la langosta, la ostra, el caviar.
+- **Длина:** 28 шагов, около 12 минут. **Новая лексика:** la sepia, los cangrejos, la langosta, la ostra, el caviar.
 - **Интерактив:** выбор 8, ввод 8, сборка 2, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -340,12 +340,12 @@
 | 9 | W | новое слово: la ostra — устрица | — |
 | 10 | W | новое слово: el caviar — чёрная икра | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (la ostra — устрица…) | — |
-| 12 | I: ввод | ___ es cara.Лангуст стоит дорого. → la langosta | — |
+| 12 | I: ввод | La ___ es cara.Лангуст стоит дорого. → langosta | — |
 | 13 | I: ввод | ¿Cómo se dice «каракатица»? (con el o la) → la sepia | — |
 | 14 | M: пары | Relaciona las parejas: 5 пар (la sepia — каракатица…) | — |
 | 15 | C: выбор | La ___ tiene tres corazones y se enamora igual de mal que n… → sepia | — |
 | 16 | C: выбор | Eligió la ___ más grande y luego le pidió perdón. — Он выбр… → langosta | — |
-| 17 | I: ввод | No me gusta ___.Я не люблю чёрную икру. → el caviar | — |
+| 17 | I: ввод | No me gusta el ___.Я не люблю чёрную икру. → caviar | — |
 | 18 | I: ввод | ¿Cómo se dice «раки, крабы»? (con el o la) → los cangrejos | — |
 | 19 | C: выбор | Comía ___ con cuchara y lentejas con guantes. — Икру она ел… → caviar | — |
 | 20 | I: ввод | Раки вылезли из кастрюли и ушли, пятясь. Los ___ salieron d… → cangrejos | — |
@@ -517,7 +517,7 @@
 ## Урок `apertura/vocab_baile` — «Un bolero con retraso»
 
 - **Цель:** пригласить на танец и похвалить вечер без «muy bueno».
-- **Длина:** 41 шаг, около 19 минут. **Новая лексика:** el bolero, la cumbia, el compás, la tentación, excepcional, la excelencia, culinario.
+- **Длина:** 41 шаг, около 18 минут. **Новая лексика:** el bolero, la cumbia, el compás, la tentación, excepcional, la excelencia, culinario.
 - **Интерактив:** выбор 12, ввод 12, сборка 2, пары 5, письмо 1; на слух и с голосом собеседника — 5. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 15 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -543,7 +543,7 @@
 | 19 | W | новое слово: la excelencia — совершенство, высокий уровень | — |
 | 20 | W | новое слово: culinario — кулинарный | — |
 | 21 | M: пары | Relaciona de memoria: 3 пар (excepcional — исключительный, выдающий……) | — |
-| 22 | I: ввод | Sigue ___.Держи ритм. → el compás | — |
+| 22 | I: ввод | Sigue el ___.Держи ритм. → compás | — |
 | 23 | I: ввод | ¿Cómo se dice «искушение, соблазн»? (con el o la) → la tentación | — |
 | 24 | M: пары | Relaciona las parejas: 3 пар (excepcional — исключительный, выдающий……) | — |
 | 25 | C: выбор | Tenía una memoria ___: recordaba hasta lo que no había pasa… → excepcional | — |

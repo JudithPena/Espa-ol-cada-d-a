@@ -93,7 +93,7 @@
 | 11 | I: ввод | ¿Cómo se dice «положить глаз на»? → echarle el ojo a | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (tener buena química — подходить друг другу, ла……) | — |
 | 13 | I: ввод | Между ними была химия, пока не зашла речь о тортилье с луко… → química | — |
-| 14 | I: ввод | Она положила глаз на официанта и в итоге заказала семь кофе… → el ojo | — |
+| 14 | I: ввод | Она положила глаз на официанта и в итоге заказала семь кофе… → ojo | — |
 | 15 | I: ввод | Он попытался склеить её по-французски; она преподавала фран… → ligar con | — |
 | 16 | I: ввод | Он флиртовал с девушкой из булочной и завтракал три раза. _… → Tonteaba con | — |
 | 17 | W | новое слово: el alma gemela — родственная душа | — |
@@ -109,7 +109,7 @@
 | 27 | I: ввод | Она десять лет искала родственную душу, а это был её стомат… → alma gemela | — |
 | 28 | I: ввод | В любовном романе никто не моет посуду: посмотрят друг на д… → novela rosa | — |
 | 29 | I: ввод | ¿Cómo se dice «смущать, вызывать неловкость»? → dar corte | — |
-| 30 | I: ввод | Прежде чем сделать предложение, он прощупал почву: «Тебе нр… → el terreno | — |
+| 30 | I: ввод | Прежде чем сделать предложение, он прощупал почву: «Тебе нр… → terreno | — |
 | 31 | I: ввод | Ему было неловко танцевать одному, и он пригласил тёщу. Le … → daba corte | — |
 | 32 | C: выбор | Antes de proponer un viaje, pregunta: «¿Te gusta la nieve? … → Tantea el terreno. | — |
 | 33 | C: выбор | Sonríe al cartero, al médico y al que vende melones. → Tontea con todos. | — |
@@ -182,7 +182,7 @@
 ## Урок `flechazo/vocab_colores` — «Verde de envidia»
 
 - **Цель:** назвать неловкость, зависть и ложь по их цветам.
-- **Длина:** 44 шага, около 21 минут. **Новая лексика:** ponerse colorado, ponerse verde de envidia, poner verde a alguien, un chiste verde, una mentira blanca, meter la pata, llevarse un chasco, dar palo.
+- **Длина:** 44 шага, около 20 минут. **Новая лексика:** ponerse colorado, ponerse verde de envidia, poner verde a alguien, un chiste verde, una mentira blanca, meter la pata, llevarse un chasco, dar palo.
 - **Интерактив:** выбор 9, ввод 15, сборка 4, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 19 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -214,9 +214,9 @@
 | 25 | I: ввод | ¿Cómo se dice «ложь во спасение»? → una mentira blanca | — |
 | 26 | M: пары | Relaciona las parejas: 4 пар (una mentira blanca — ложь во спасение…) | — |
 | 27 | I: ввод | «Очень вкусно» — самая древняя ложь во спасение на кухне. «… → mentira blanca | — |
-| 28 | I: ввод | Он ляпнул: поздравил с беременностью сеньору, которая прост… → la pata | — |
+| 28 | I: ввод | Он ляпнул: поздравил с беременностью сеньору, которая прост… → pata | — |
 | 29 | I: ввод | ¿Cómo se dice «обмануться в ожиданиях»? → llevarse un chasco | — |
-| 30 | I: ввод | Его ждало разочарование: «ужин-сюрприз» оказался салатом. S… → un chasco | — |
+| 30 | I: ввод | Его ждало разочарование: «ужин-сюрприз» оказался салатом. S… → chasco | — |
 | 31 | C: выбор | Le ___ devolver el jersey y lleva siete años con una talla … → daba palo | — |
 | 32 | C: выбор | Tu vecino mira tu coche nuevo y no puede ni hablar. → Está verde de envidia. | — |
 | 33 | C: выбор | Junto a la cafetera, dos compañeros hablan mal del tercero. → Lo ponen verde. | — |
@@ -343,7 +343,7 @@
 | 9 | W | новое слово: qué se le va a hacer — что уж тут поделаешь | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (sentar la cabeza — остепениться…) | — |
 | 11 | M: пары | Relaciona las parejas: 3 пар (sentar la cabeza — остепениться…) | — |
-| 12 | I: ввод | Он остепенился в шестьдесят, а в шестьдесят один купил мото… → la cabeza | — |
+| 12 | I: ввод | Он остепенился в шестьдесят, а в шестьдесят один купил мото… → cabeza | — |
 | 13 | I: ввод | Он простил пса: в конце концов, диван тоже был не красавец.… → al cabo | — |
 | 14 | B: сборка | sentar la cabeza | — |
 | 15 | C: выбор | Hemos perdido el tren y el paraguas. ___: el bocadillo está… → Qué se le va a hacer | — |
@@ -382,7 +382,7 @@
 ## Урок `flechazo/vocab_lio` — «La serie de Reme»
 
 - **Цель:** понять пересказ сериала, где все всем изменяют.
-- **Длина:** 43 шага, около 21 минут. **Новая лексика:** ponerle los cuernos a alguien, tener un desliz, cortar con alguien, salir del armario, liarse con alguien, enrollarse con alguien, estar bueno, estás pa' comerte.
+- **Длина:** 43 шага, около 20 минут. **Новая лексика:** ponerle los cuernos a alguien, tener un desliz, cortar con alguien, salir del armario, liarse con alguien, enrollarse con alguien, estar bueno, estás pa' comerte.
 - **Интерактив:** выбор 11, ввод 12, сборка 4, пары 6; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -398,8 +398,8 @@
 | 9 | M: пары | Relaciona de memoria: 3 пар (cortar con alguien — порвать, расстаться с…) | — |
 | 10 | B: сборка | tener un desliz | — |
 | 11 | M: пары | Relaciona las parejas: 4 пар (ponerle los cuernos a al… — изменять, наставлять рога…) | — |
-| 12 | I: ввод | Она ему изменила, а он только спросил, кому достанется пёс.… → los cuernos | — |
-| 13 | I: ввод | У него случилась интрижка с тортом в три часа ночи; диета п… → un desliz | — |
+| 12 | I: ввод | Она ему изменила, а он только спросил, кому достанется пёс.… → cuernos | — |
+| 13 | I: ввод | У него случилась интрижка с тортом в три часа ночи; диета п… → desliz | — |
 | 14 | I: ввод | Она бросила его сообщением, а он исправил в нём ошибки. ___… → Cortó con | — |
 | 15 | I: ввод | Он признался в сочельник, а бабушка сказала: «Ну наконец-то… → del armario | — |
 | 16 | W | новое слово: liarse con alguien — закрутить роман с | — |
@@ -423,7 +423,7 @@
 | 34 | C: выбор | «Tuvo un desliz». → Fue infiel una vez. | — |
 | 35 | I: ввод | Le puso los ___ con su propio abogado. → cuernos | — |
 | 36 | I: ввод | Anoche mi hermana (cortar) ___ con su novio y con su dieta. → cortó | — |
-| 37 | I~: диктант | на слух «Tuvo un desliz con una tarta a las tres…» → un desliz | — |
+| 37 | I~: диктант | на слух «Tuvo un desliz con una tarta a las tres…» → desliz | — |
 | 38 | I~: диктант | на слух «Salió del armario en Nochebuena, y su a…» → del armario | — |
 | 39 | B: сборка | Le puso los cuernos. | — |
 | 40 | B: сборка | Cortó con su novio. | — |
@@ -458,7 +458,7 @@
 ## Урок `flechazo/escucha_dos` — «На слух · Сериал и суп»
 
 - **Цель:** узнать на слух слова романа, ссоры и смущения.
-- **Длина:** 12 шагов, около 6 минут. **Новая лексика:** нет.
+- **Длина:** 12 шагов, около 5 минут. **Новая лексика:** нет.
 - **Интерактив:** выбор 6, ввод 6; на слух и с голосом собеседника — 12. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -466,7 +466,7 @@
 | 1 | C~: выбор на слух | на слух ««Estás pa' comerte», le dijo la tía al …» → «Так бы и съела тебя», — сказала тётя м… | — |
 | 2 | C~: выбор на слух | на слух «Le daba palo devolver el jersey y lleva…» → Ему было неловко вернуть свитер, и он с… | — |
 | 3 | I~: диктант | на слух «Buscó su alma gemela diez años y era su…» → alma gemela | — |
-| 4 | I~: диктант | на слух «Se llevó un chasco: la «cena sorpresa» …» → un chasco | — |
+| 4 | I~: диктант | на слух «Se llevó un chasco: la «cena sorpresa» …» → chasco | — |
 | 5 | C~: выбор на слух | на слух «Intentó ligar con ella en francés; ella…» → ligar con | — |
 | 6 | C~: выбор на слух | на слух «Pusieron verde a la suegra una hora; el…» → Pusieron verde | — |
 | 7 | C~: выбор на слух | на слух «Se enrollaron en la boda, y en la foto …» → Они целовались на свадьбе, и на фото вм… | — |

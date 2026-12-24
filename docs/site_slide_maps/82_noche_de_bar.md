@@ -285,7 +285,7 @@
 | 9 | M: пары | Relaciona las parejas: 2 пар (el chiringuito — пляжный бар…) | — |
 | 10 | I: ввод | Он открыл пляжный бар и обнаружил, что зима тоже существует… → chiringuito | — |
 | 11 | C: выбор | Estoy ___ ocupado: se me está quemando la casa. — Я капельк… → un pelín | — |
-| 12 | I: ввод | Es ___ caro.Это чуточку дорого. → un pelín | — |
+| 12 | I: ввод | Es un ___ caro.Это чуточку дорого. → pelín | — |
 | 13 | I: ввод | ¿Cómo se dice «пляжный бар»? (con el o la) → el chiringuito | — |
 | 14 | B: сборка | Comimos en un chiringuito. | — |
 | 15 | B: сборка | Es un pelín caro. | — |

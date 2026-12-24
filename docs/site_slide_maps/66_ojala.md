@@ -89,7 +89,7 @@
 | 5 | W | новое слово: el campeonato — чемпионат | — |
 | 6 | W | новое слово: la pista — площадка, трек, дорожка | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (el campeonato — чемпионат…) | — |
-| 8 | I: ввод | ___ empieza a las cinco.Соревнование начинается в пять. → la competición | — |
+| 8 | I: ввод | La ___ empieza a las cinco.Соревнование начинается в пять. → competición | — |
 | 9 | M: пары | Соедините пары: 4 пар (ser aficionado/a a — увлекаться, быть любител……) | — |
 | 10 | W | новое слово: tomar parte en — принимать участие в | — |
 | 11 | W | новое слово: mundial — мировой | — |
@@ -276,7 +276,7 @@
 | 10 | W | новое слово: la feria — ярмарка | — |
 | 11 | W | новое слово: el santo / la santa — святой / святая; именины | — |
 | 12 | M: пары | Найдите пары по памяти: 3 пар (la feria — ярмарка…) | — |
-| 13 | I: ввод | Se quitó ___.Он снял маску. → la máscara | — |
+| 13 | I: ввод | Se quitó la ___.Он снял маску. → máscara | — |
 | 14 | I: ввод | поздравление, открытка → la felicitación | — |
 | 15 | W | новое слово: en compañía de — в компании, вместе с | — |
 | 16 | W | новое слово: toda clase de — всевозможные, всякого рода | — |
@@ -541,9 +541,9 @@
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Я слышу, как поют соседи. → Oigo cantar a los vecinos | — |
-| 2 | C: выбор | Parece que está cansada. → Parece ___ cansada. → estar | — |
-| 3 | I: ввод | Я не слышал, как он вышел. → No lo oí salir | — |
+| 1 | I: ввод | Ella salió. Yo la vi. → La vi ___. → salir | — |
+| 2 | C: выбор | Creo que tengo razón. → Creo ___ razón. → tener | — |
+| 3 | I: ввод | Los novios ___ besaron. → se | — |
 | 4 | C: выбор | Nos dijo que no ___ ruido. → hiciéramos | — |
 | 5 | C: выбор | Te pido que no ___ tarde. → llegues | — |
 | 6 | I: ввод | Me pidió que (venir) ___ solo. (yo) → viniera | — |

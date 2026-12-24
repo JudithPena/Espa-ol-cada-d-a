@@ -33,7 +33,7 @@
 | 17 | W | новое слово: rápido — быстро | — |
 | 18 | M: пары | Найдите пары по памяти: 3 пар (la pronunciación — произношение…) | — |
 | 19 | I~: диктант | на слух «el idioma» → el idioma | — |
-| 20 | I: ввод | ___ es difícil.Произношение трудное. → la pronunciación | — |
+| 20 | I: ввод | La ___ es difícil.Произношение трудное. → pronunciación | — |
 | 21 | I: ввод | быстро → rápido | — |
 | 22 | C: выбор | ¿Para qué necesita Diego el inglés? → Para su trabajo. | `intercambio` |
 | 23 | C: выбор | ¿Qué es difícil para Irina? → Entender a la gente cuando habla rápido. | `intercambio` |
@@ -217,7 +217,7 @@
 | 13 | C: выбор | ¿Cuántas letras tiene la palabra «hola»? → Cuatro. | — |
 | 14 | T: text | В адресе почты точка — punto, знак @ — arroba: ana punto lopez arroba correo punto es — э… | — |
 | 15 | I~: диктант | на слух «ka, o, uve, a, ele» → Koval | — |
-| 16 | I: ввод | ___ hache no se lee.Буква h не читается. → la letra | — |
+| 16 | I: ввод | La ___ hache no se lee.Буква h не читается. → letra | — |
 | 17 | I: ввод | произносить по буквам → deletrear | — |
 | 18 | I~: диктант | на слух «erre, u, i, zeta» → Ruiz | — |
 | 19 | I: ввод | ¿Cómo se escribe «Torres»? Deletrea la palabra. → te, o, erre, erre, e, ese | — |
@@ -414,7 +414,7 @@
 ## Урок `espanol_y_yo/vocab_aula_a2` — «Школа, канцтовары и способы учёбы (método, boli, carpeta, primaria)»
 
 - **Цель:** назвать школьные принадлежности, начальную школу, частные уроки и способ обучения.
-- **Длина:** 24 шага, около 12 минут. **Новая лексика:** el método, el tipo, el boli, la goma, la carpeta, la regla, el cole, la primaria.
+- **Длина:** 24 шага, около 11 минут. **Новая лексика:** el método, el tipo, el boli, la goma, la carpeta, la regla, el cole, la primaria.
 - **Интерактив:** выбор 3, ввод 9, пары 4; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -436,7 +436,7 @@
 | 15 | C~: выбор на слух | на слух «En mi carpeta llevo un boli, una goma y…» → ручка, ластик и линейка | — |
 | 16 | C~: выбор на слух | на слух «Este método es muy bueno para las clase…» → для частных уроков | — |
 | 17 | C: выбор | Разговорное сокращение от «el colegio»: → el cole | — |
-| 18 | I: ввод | En ___ aprendemos a leer y escribir.В начальной школе мы уч… → la primaria | — |
+| 18 | I: ввод | En la ___ aprendemos a leer y escribir.В начальной школе мы… → primaria | — |
 | 19 | I: ввод | школа (разг. от colegio) → el cole | — |
 | 20 | M: пары | Соедините пары: 6 пар (el método — метод, способ…) | — |
 | 21 | I: ввод | папка → la carpeta | — |
@@ -539,7 +539,7 @@
 | 4 | W | новое слово: la voz — голос (en voz alta — вслух) | — |
 | 5 | W | новое слово: el carnet — удостоверение (carnet de estudiante / d… | — |
 | 6 | M: пары | Найдите пары по памяти: 3 пар (la voz — голос (en voz alta — всл……) | — |
-| 7 | I: ввод | Estoy muy contento con ___.Я очень доволен результатом. → el resultado | — |
+| 7 | I: ввод | Estoy muy contento con el ___.Я очень доволен результатом. → resultado | — |
 | 8 | I: ввод | испанский (кастильский) язык → el castellano | — |
 | 9 | T: tip | acabar de + инфинитив — одна из самых частых перифраз в Испании: означает «только что сде… | — |
 | 10 | W | новое слово: comenzar — начинать | — |

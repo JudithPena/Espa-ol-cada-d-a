@@ -24,12 +24,12 @@
 | 8 | W | новое слово: votar — голосовать | — |
 | 9 | W | новое слово: la votación — голосование | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (votar — голосовать…) | — |
-| 11 | I: ввод | ___ de vecinos se reúne hoy.Объединение жителей собирается … → la asociación | — |
+| 11 | I: ввод | La ___ de vecinos se reúne hoy.Объединение жителей собирает… → asociación | — |
 | 12 | I: ввод | член (группы) → el miembro | — |
 | 13 | M: пары | Соедините пары: 4 пар (la asociación — ассоциация, объединение…) | — |
 | 14 | T: text | Сосед говорит: No creo que sea una buena idea. Мы знаем: creo que es. Стоило появиться no… | — |
 | 15 | C: выбор | Creo que es una buena idea. → Он «за». | — |
-| 16 | I: ввод | ___ es a las ocho.Голосование в восемь. → la votación | — |
+| 16 | I: ввод | La ___ es a las ocho.Голосование в восемь. → votación | — |
 | 17 | I: ввод | голосовать → votar | — |
 | 18 | C: выбор | No creo que sea una buena idea. → Он сомневается. | — |
 | 19 | I: ввод | Пабло состоит в объединении. Pablo es de la ___. → asociación | — |
@@ -556,8 +556,8 @@
 ## Урок `no_creo/acta` — «Acta de la reunión»
 
 - **Цель:** прочитать протокол и узнать результат.
-- **Длина:** 22 шага, около 10 минут. **Новая лексика:** adoptar, la mayoría de, el primer ministro.
-- **Интерактив:** выбор 7, ввод 7, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 8 заданий.
+- **Длина:** 23 шага, около 11 минут. **Новая лексика:** adoptar, la mayoría de, el primer ministro.
+- **Интерактив:** выбор 7, ввод 8, сборка 1, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -568,23 +568,24 @@
 | 5 | M: пары | Найдите пары по памяти: 3 пар (adoptar — принимать (решение); усы……) | — |
 | 6 | M: пары | Соедините пары: 3 пар (adoptar — принимать (решение); усы……) | — |
 | 7 | I: ввод | принимать (решение); усыновлять → adoptar | — |
-| 8 | I: ввод | премьер-министр → el primer ministro | — |
-| 9 | T: reading + table | Acta. Jueves, 24 de abril | — |
-| 10 | C: выбор | ¿Cuál fue el resultado de la votación? → Un empate. | `acta_olmo` |
-| 11 | C: выбор | ¿Qué hizo mal Pablo? → Votó dos veces. | `acta_olmo` |
-| 12 | C: выбор | ¿Cuándo no podrán pasar los coches? → Los sábados y los domingos. | `acta_olmo` |
-| 13 | C: выбор | ¿Quién estaba allí por error? → El señor del yoga. | `acta_olmo` |
-| 14 | C: выбор | ¿Qué pasará en julio? → Habrá otra votación. | `acta_olmo` |
-| 15 | I: ввод | Мы взяли кота из приюта. Hemos ___ un gato. → adoptado | — |
-| 16 | I: ввод | Большинство моих друзей работает. ___ mis amigos trabaja. → La mayoría de | — |
-| 17 | I: ввод | Он возомнил себя премьер-министром. Se cree el ___. → primer ministro | — |
-| 18 | I: ввод | El taxista duda que la medida (ser) ___ legal. → sea | — |
-| 19 | I: ввод | La directora no cree que los árboles no (respirar) ___. → respiren | — |
-| 20 | C~: выбор на слух | на слух «Hemos adoptado un gato.» → Мы взяли кота из приюта. | — |
-| 21 | C~: выбор на слух | на слух «La mayoría de los vecinos votó.» → Большинство соседей проголосовало. | — |
-| 22 | B: сборка | La mayoría de mis amigos trabaja. | — |
+| 8 | I: ввод | большинство → la mayoría de | — |
+| 9 | I: ввод | премьер-министр → el primer ministro | — |
+| 10 | T: reading + table | Acta. Jueves, 24 de abril | — |
+| 11 | C: выбор | ¿Cuál fue el resultado de la votación? → Un empate. | `acta_olmo` |
+| 12 | C: выбор | ¿Qué hizo mal Pablo? → Votó dos veces. | `acta_olmo` |
+| 13 | C: выбор | ¿Cuándo no podrán pasar los coches? → Los sábados y los domingos. | `acta_olmo` |
+| 14 | C: выбор | ¿Quién estaba allí por error? → El señor del yoga. | `acta_olmo` |
+| 15 | C: выбор | ¿Qué pasará en julio? → Habrá otra votación. | `acta_olmo` |
+| 16 | I: ввод | Мы взяли кота из приюта. Hemos ___ un gato. → adoptado | — |
+| 17 | I: ввод | Большинство моих друзей работает. La ___ mis amigos trabaja. → mayoría de | — |
+| 18 | I: ввод | Он возомнил себя премьер-министром. Se cree el ___. → primer ministro | — |
+| 19 | I: ввод | El taxista duda que la medida (ser) ___ legal. → sea | — |
+| 20 | I: ввод | La directora no cree que los árboles no (respirar) ___. → respiren | — |
+| 21 | C~: выбор на слух | на слух «Hemos adoptado un gato.» → Мы взяли кота из приюта. | — |
+| 22 | C~: выбор на слух | на слух «La mayoría de los vecinos votó.» → Большинство соседей проголосовало. | — |
+| 23 | B: сборка | La mayoría de mis amigos trabaja. | — |
 
-Сигнатура: `T(text) W×3 M×2 I×2 T(reading+table) C@acta_olmo×5 I×5 C~×2 B`
+Сигнатура: `T(text) W×3 M×2 I×3 T(reading+table) C@acta_olmo×5 I×5 C~×2 B`
 
 ## Урок `no_creo/cartas` — «Dos cartas al periódico»
 
@@ -669,13 +670,13 @@
 
 - **Цель:** выбрать между фактом и сомнением.
 - **Длина:** 15 шагов, около 6 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 8, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Интерактив:** выбор 6, ввод 7, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 9 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | C~: выбор на слух | на слух «Da gusto oírte.» → Приятно тебя слышать. | — |
-| 2 | B: сборка | Es normal que te hayas asustado. | — |
-| 3 | I: ввод | Lo ___ es la salud. (главное) → principal | — |
+| 1 | C: выбор | Es verdad que ___ la verdad. (ты) → dices | — |
+| 2 | C~: выбор на слух | на слух «Siento que estés enfermo.» → Он болен сейчас. | — |
+| 3 | B: сборка | Lo peor fue que se quemó la carne. | — |
 | 4 | C: выбор | Creo que ___ razón. (она) → tiene | — |
 | 5 | C: выбор | No creo que ___ razón. (она) → tenga | — |
 | 6 | C: выбор | Quizás ___ mañana. (они) → vengan | — |

@@ -24,7 +24,7 @@
 | 8 | W | новое слово: empaquetar — упаковывать | — |
 | 9 | W | новое слово: cargar — грузить; таскать | — |
 | 10 | M: пары | Найдите пары по памяти: 3 пар (empaquetar — упаковывать…) | — |
-| 11 | I: ввод | ___ es el sábado.Переезд в субботу. → la mudanza | — |
+| 11 | I: ввод | La ___ es el sábado.Переезд в субботу. → mudanza | — |
 | 12 | I: ввод | помочь, подсобить → echar una mano | — |
 | 13 | M: пары | Соедините пары: 4 пар (la mudanza — переезд…) | — |
 | 14 | T: text | Послушайте, как говорит Пабло: La lámpara la llevo yo. Он ставит лампу первой — о ней реч… | — |
@@ -171,7 +171,7 @@
 ## Урок `mudanza/vocab_muebles` — «¿Cabe o no cabe?»
 
 - **Цель:** расставить мебель и вещи.
-- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** caber, colocar, el estante, el cajón, la percha, la mesilla, la chimenea, el rincón.
+- **Длина:** 37 шагов, около 15 минут. **Новая лексика:** caber, colocar, el estante, el cajón, la percha, la mesilla, la chimenea, el rincón.
 - **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -192,14 +192,14 @@
 | 14 | W | новое слово: la percha — вешалка | — |
 | 15 | W | новое слово: la mesilla — прикроватный столик | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (la percha — вешалка…) | — |
-| 17 | I: ввод | Los libros están en ___.Книги на полке. → el estante | — |
+| 17 | I: ввод | Los libros están en el ___.Книги на полке. → estante | — |
 | 18 | I: ввод | ящик (выдвижной) → el cajón | — |
 | 19 | W | новое слово: la chimenea — камин | — |
 | 20 | W | новое слово: el rincón — угол (внутри комнаты) | — |
 | 21 | M: пары | Найдите пары по памяти: 3 пар (la chimenea — камин…) | — |
 | 22 | I~: диктант | на слух «la mesilla» → la mesilla | — |
 | 23 | M: пары | Соедините пары: 4 пар (la percha — вешалка…) | — |
-| 24 | I: ввод | En invierno encendemos ___.Зимой мы топим камин. → la chimenea | — |
+| 24 | I: ввод | En invierno encendemos la ___.Зимой мы топим камин. → chimenea | — |
 | 25 | T: dialogue | Шкаф на лестнице | — |
 | 26 | C: выбор | ¿Por qué se queda el armario en el pasillo? → Es demasiado grande. | `armario` |
 | 27 | C: выбор | ¿Qué había hecho ya Tom? → Había sacado los cajones. | `armario` |
@@ -274,7 +274,7 @@
 ## Урок `mudanza/vocab_cama` — «Sábanas y platos»
 
 - **Цель:** назвать постельное бельё и посуду.
-- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** el colchón, la sábana, la funda, la ropa de cama, el cojín, la vajilla, el fregadero, el florero.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** el colchón, la sábana, la funda, la ropa de cama, el cojín, la vajilla, el fregadero, el florero.
 - **Интерактив:** выбор 9, ввод 12, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -286,13 +286,13 @@
 | 5 | W | новое слово: la funda — наволочка; чехол | — |
 | 6 | W | новое слово: la ropa de cama — постельное бельё | — |
 | 7 | M: пары | Найдите пары по памяти: 3 пар (la funda — наволочка; чехол…) | — |
-| 8 | I: ввод | ___ es demasiado duro.Матрас слишком жёсткий. → el colchón | — |
+| 8 | I: ввод | El ___ es demasiado duro.Матрас слишком жёсткий. → colchón | — |
 | 9 | I: ввод | простыня → la sábana | — |
 | 10 | M: пары | Соедините пары: 4 пар (el colchón — матрас…) | — |
 | 11 | W | новое слово: el cojín — диванная подушка | — |
 | 12 | W | новое слово: la vajilla — посуда, сервиз | — |
 | 13 | M: пары | Найдите пары по памяти: 3 пар (el cojín — диванная подушка…) | — |
-| 14 | I: ввод | ___ está en el armario.Постельное бельё в шкафу. → la ropa de cama | — |
+| 14 | I: ввод | La ___ está en el armario.Постельное бельё в шкафу. → ropa de cama | — |
 | 15 | I: ввод | наволочка; чехол → la funda | — |
 | 16 | W | новое слово: el fregadero — раковина для посуды | — |
 | 17 | W | новое слово: el florero — ваза для цветов | — |
@@ -301,7 +301,7 @@
 | 20 | C: выбор | Quiero dos ___ para el sofá. — Хочу две подушки для дивана. → cojines | — |
 | 21 | C: выбор | Hemos roto media ___. — Мы разбили половину посуды. → vajilla | — |
 | 22 | C: выбор | Deja los vasos en el ___. — Оставь стаканы в раковине. → fregadero | — |
-| 23 | I: ввод | Pon las flores en ___.Поставь цветы в вазу. → el florero | — |
+| 23 | I: ввод | Pon las flores en el ___.Поставь цветы в вазу. → florero | — |
 | 24 | C: выбор | El gato ha tirado el ___. — Кот опрокинул вазу. → florero | — |
 | 25 | T: reading | La lista de mamá | — |
 | 26 | C: выбор | ¿Qué pasó una vez con las sábanas? → Se pusieron de color rosa. | `lista` |
@@ -367,7 +367,7 @@
 ## Урок `mudanza/vocab_venta` — «Se vende casa»
 
 - **Цель:** понять разговор о покупке и продаже жилья.
-- **Длина:** 37 шагов, около 17 минут. **Новая лексика:** la vivienda, el dueño / la dueña, la venta, poner en venta, la propiedad, el terreno, la construcción, el portero / la portera.
+- **Длина:** 37 шагов, около 16 минут. **Новая лексика:** la vivienda, el dueño / la dueña, la venta, poner en venta, la propiedad, el terreno, la construcción, el portero / la portera.
 - **Интерактив:** выбор 10, ввод 11, сборка 1, пары 5; на слух и с голосом собеседника — 3. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 12 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -388,14 +388,14 @@
 | 14 | W | новое слово: la propiedad — собственность | — |
 | 15 | W | новое слово: el terreno — участок земли | — |
 | 16 | M: пары | Найдите пары по памяти: 3 пар (la propiedad — собственность…) | — |
-| 17 | I: ввод | ___ fue muy rápida.Продажа прошла очень быстро. → la venta | — |
+| 17 | I: ввод | La ___ fue muy rápida.Продажа прошла очень быстро. → venta | — |
 | 18 | W | новое слово: la construcción — строительство; здание | — |
 | 19 | W | новое слово: el portero / la portera — вахтёр, консьерж | — |
 | 20 | M: пары | Найдите пары по памяти: 3 пар (la construcción — строительство; здание…) | — |
 | 21 | I~: диктант | на слух «el terreno» → el terreno | — |
 | 22 | I: ввод | собственность → la propiedad | — |
 | 23 | M: пары | Соедините пары: 4 пар (la propiedad — собственность…) | — |
-| 24 | I: ввод | ___ duró dos años.Строительство длилось два года. → la construcción | — |
+| 24 | I: ввод | La ___ duró dos años.Строительство длилось два года. → construcción | — |
 | 25 | T: reading + table | La historia de este edificio | — |
 | 26 | C: выбор | ¿Por qué se construyó el edificio? → El dueño perdió el terreno en un juego. | `edificio` |
 | 27 | C: выбор | ¿Quién fue el primer portero? → El hijo del antiguo dueño. | `edificio` |
@@ -460,7 +460,7 @@
 | 15 | W | новое слово: la tranquilidad — спокойствие, покой | — |
 | 16 | W | новое слово: la ubicación — расположение | — |
 | 17 | M: пары | Найдите пары по памяти: 3 пар (la tranquilidad — спокойствие, покой…) | — |
-| 18 | I: ввод | Prefiero ___ a la moda.Удобство для меня важнее моды. → la comodidad | — |
+| 18 | I: ввод | Prefiero la ___ a la moda.Удобство для меня важнее моды. → comodidad | — |
 | 19 | C: выбор | Los niños ___ en su casa nueva. — Детям хорошо в новом доме. → están a gusto | — |
 | 20 | C: выбор | El piso tiene todas las ___. — В квартире есть все удобства. → comodidades | — |
 | 21 | C: выбор | Lo mejor del pueblo es la ___. — Лучшее в деревне — покой. → tranquilidad | — |
@@ -624,13 +624,13 @@
 
 - **Цель:** повторить порядок слов, восклицания и догадки.
 - **Длина:** 16 шагов, около 8 минут. **Новая лексика:** нет.
-- **Интерактив:** выбор 5, ввод 9, сборка 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
+- **Интерактив:** выбор 5, ввод 10, сборка 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
-| 1 | I: ввод | Pablo no ha venido. (perder) ___ el autobús. → Habrá perdido | — |
-| 2 | C~: выбор на слух | на слух «El juez estará en su despacho.» → Догадка о том, где он сейчас. | — |
-| 3 | B: сборка | Si tienes tiempo, te enseñaré la ciudad. | — |
+| 1 | C: выбор | No encuentro las llaves. Las ___ en el coche. → habré dejado | — |
+| 2 | I: ввод | No contesta: (estar) ___ en la ducha. → estará | — |
+| 3 | I: ввод | Mañana (salir) ___ el sol a las siete. → saldrá | — |
 | 4 | C: выбор | A mis padres ___ gusta mi piso nuevo. → les | — |
 | 5 | C: выбор | El colchón ___ hemos comprado hoy. → lo | — |
 | 6 | C: выбор | Las persianas ___ bajo por la noche. → las | — |

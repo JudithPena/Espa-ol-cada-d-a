@@ -96,7 +96,7 @@
 | 16 | W | новое слово: el sobresaliente — «отлично» (оценка) | — |
 | 17 | W | новое слово: la Matrícula de Honor — высшая оценка с отличием | — |
 | 18 | M: пары | Relaciona de memoria: 3 пар (el sobresaliente — «отлично» (оценка)…) | — |
-| 19 | I: ввод | ___ ha subido.Проходной балл вырос. → la nota de corte | — |
+| 19 | I: ввод | La ___ ha subido.Проходной балл вырос. → nota de corte | — |
 | 20 | I: ввод | ¿Cómo se dice «свободные места»? (con el o la) → las plazas disponibles | — |
 | 21 | W | новое слово: el expediente académico — табель, академическая успеваемость | — |
 | 22 | W | новое слово: el rendimiento — успеваемость; отдача | — |
@@ -207,7 +207,7 @@
 | 17 | W | новое слово: la pedagogía — педагогика | — |
 | 18 | W | новое слово: el ciclo formativo — программа профобразования | — |
 | 19 | M: пары | Relaciona de memoria: 3 пар (la pedagogía — педагогика…) | — |
-| 20 | I: ввод | ___ tienen muchas salidas.С техническим образованием легко … → las enseñanzas técnicas | — |
+| 20 | I: ввод | Las ___ tienen muchas salidas.С техническим образованием ле… → enseñanzas técnicas | — |
 | 21 | I: ввод | ¿Cómo se dice «экспериментальные науки»? (con el o la) → las ciencias experimentales | — |
 | 22 | W | новое слово: el área de conocimiento — область знаний | — |
 | 23 | W | новое слово: optar por — выбрать, остановиться на | — |
@@ -345,7 +345,7 @@
 ## Урок `selectividad/requisitos` — «El punto siete»
 
 - **Цель:** прочитать условия стипендии до конца.
-- **Длина:** 35 шагов, около 18 минут. **Новая лексика:** acceder a, el ingreso, la convocatoria, costearse los gastos, la obtención, el preuniversitario.
+- **Длина:** 35 шагов, около 17 минут. **Новая лексика:** acceder a, el ingreso, la convocatoria, costearse los gastos, la obtención, el preuniversitario.
 - **Интерактив:** выбор 5, ввод 14, сборка 3, пары 4, письмо 1; на слух и с голосом собеседника — 4. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 18 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -366,7 +366,7 @@
 | 14 | W | новое слово: la obtención — получение | — |
 | 15 | W | новое слово: el preuniversitario — поступающий в университет, абитуриент | — |
 | 16 | M: пары | Relaciona de memoria: 3 пар (costearse los gastos — самому оплачивать расходы…) | — |
-| 17 | I: ввод | Ha salido ___.Объявлен конкурс. → la convocatoria | — |
+| 17 | I: ввод | Ha salido la ___.Объявлен конкурс. → convocatoria | — |
 | 18 | I: ввод | ¿Cómo se dice «поступление»? (con el o la) → el ingreso | — |
 | 19 | M: пары | Relaciona las parejas: 3 пар (costearse los gastos — самому оплачивать расходы…) | — |
 | 20 | I: ввод | Племянник сам оплачивает расходы: выгуливает собак, а собак… → se costea | — |
@@ -457,7 +457,7 @@
 | 7 | W | новое слово: impartir — вести (занятия), преподавать | — |
 | 8 | W | новое слово: prestigioso — престижный | — |
 | 9 | M: пары | Relaciona de memoria: 3 пар (impartir — вести (занятия), препода……) | — |
-| 10 | I: ввод | Habló con ___ de la facultad.Он поговорил с деканом факульт… → el decano | — |
+| 10 | I: ввод | Habló con el ___ de la facultad.Он поговорил с деканом факу… → decano | — |
 | 11 | I: ввод | ¿Cómo se dice «ректор»? (con el o la) → el rector | — |
 | 12 | M: пары | Relaciona las parejas: 4 пар (el rector — ректор…) | — |
 | 13 | I: ввод | Ректор два часа говорил о пользе краткости. El ___ habló do… → rector | — |
@@ -623,7 +623,7 @@
 | 22 | W | новое слово: las enseñanzas — уроки, наставления; обучение | — |
 | 23 | W | новое слово: el fonolaboratorio — лингафонный кабинет | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (las enseñanzas — уроки, наставления; обуч……) | — |
-| 25 | I: ввод | Trabaja en ___ de la salud.Он работает в сфере здравоохране… → el ámbito | — |
+| 25 | I: ввод | Trabaja en el ___ de la salud.Он работает в сфере здравоохр… → ámbito | — |
 | 26 | M: пары | Relaciona las parejas: 4 пар (al término de — по окончании…) | — |
 | 27 | I: ввод | По окончании свадьбы невеста попросила счёт и развод. Al __… → término de | — |
 | 28 | I: ввод | В семейной среде царь тот, у кого пульт. En el ___ familiar… → ámbito | — |

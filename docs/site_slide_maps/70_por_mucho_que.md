@@ -25,7 +25,7 @@
 | 9 | W | новое слово: quedarse incomunicado/a — остаться без связи и дороги | — |
 | 10 | W | новое слово: un frío que pela — собачий холод | — |
 | 11 | M: пары | Relaciona de memoria: 3 пар (quedarse incomunicado/a — остаться без связи и дор……) | — |
-| 12 | I: ввод | ___ bajó en un minuto.Лавина сошла за минуту. → el alud | — |
+| 12 | I: ввод | El ___ bajó en un minuto.Лавина сошла за минуту. → alud | — |
 | 13 | I: ввод | ¿Cómo se dice «лавина; наплыв, поток»? (con el o la) → la avalancha | — |
 | 14 | M: пары | Relaciona las parejas: 4 пар (la avalancha — лавина; наплыв, поток…) | — |
 | 15 | T: note + more | En esta casa hay una frase nueva: Por mucho que nieve, hay sardinas. La nieve no cambia n… | — |
@@ -108,7 +108,7 @@
 | 22 | W | новое слово: espeso/a — густой | — |
 | 23 | W | новое слово: repentino/a — внезапный, неожиданный | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (espeso/a — густой…) | — |
-| 25 | I: ввод | En abril llega ___.В апреле приходит оттепель. → el deshielo | — |
+| 25 | I: ввод | En abril llega el ___.В апреле приходит оттепель. → deshielo | — |
 | 26 | I: ввод | ¿Cómo se dice «мороз, заморозки»? (con el o la) → la helada | — |
 | 27 | M: пары | Relaciona las parejas: 4 пар (la helada — мороз, заморозки…) | — |
 | 28 | C: выбор | Con el ___, el río baja lleno. — Когда тает снег, река полн… → deshielo | — |
@@ -264,7 +264,7 @@
 ## Урок `por_mucho_que/vocab_carretera` — «¿Dónde está la quitanieves?»
 
 - **Цель:** узнать по телефону, когда откроют дорогу.
-- **Длина:** 44 шага, около 20 минут. **Новая лексика:** el tramo, desprenderse, la quitanieves, aislar, el aislamiento, alerta, preventivo/a, escaso/a.
+- **Длина:** 44 шага, около 19 минут. **Новая лексика:** el tramo, desprenderse, la quitanieves, aislar, el aislamiento, alerta, preventivo/a, escaso/a.
 - **Интерактив:** выбор 12, ввод 13, сборка 2, пары 6, письмо 1; на слух и с голосом собеседника — 7. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 16 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
@@ -279,7 +279,7 @@
 | 8 | W | новое слово: la quitanieves — снегоуборочная машина | — |
 | 9 | W | новое слово: aislar — отрезать, изолировать | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (la quitanieves — снегоуборочная машина…) | — |
-| 11 | I: ввод | ___ está cerrado.Участок закрыт. → el tramo | — |
+| 11 | I: ввод | El ___ está cerrado.Участок закрыт. → tramo | — |
 | 12 | I: ввод | ¿Cómo se dice «отделяться, сходить, отваливаться»? → desprenderse | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (el tramo — участок (дороги), пролёт…) | — |
 | 14 | I: ввод | Перед мостом остался очень плохой участок. Queda un ___ muy… → tramo | — |
@@ -294,7 +294,7 @@
 | 23 | W | новое слово: preventivo/a — предупредительный, профилактический | — |
 | 24 | W | новое слово: escaso/a — скудный, недостаточный | — |
 | 25 | M: пары | Relaciona de memoria: 3 пар (preventivo/a — предупредительный, профи……) | — |
-| 26 | I: ввод | ___ duró cuatro días.Изоляция длилась четыре дня. → el aislamiento | — |
+| 26 | I: ввод | El ___ duró cuatro días.Изоляция длилась четыре дня. → aislamiento | — |
 | 27 | M: пары | Relaciona las parejas: 4 пар (el aislamiento — изоляция…) | — |
 | 28 | C: выбор | La casa es fría porque tiene mal ___. — В доме холодно, пот… → aislamiento | — |
 | 29 | C: выбор | Llegó con ___ ganas de hablar. — Он пришёл без особого жела… → escasas | — |
@@ -390,7 +390,7 @@
 | 8 | W | новое слово: abastecerse de — запасаться (чем-либо) | — |
 | 9 | W | новое слово: salvo — кроме, за исключением | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (abastecerse de — запасаться (чем-либо)…) | — |
-| 11 | I: ввод | Han cortado ___ de agua.Отключили подачу воды. → el suministro | — |
+| 11 | I: ввод | Han cortado el ___ de agua.Отключили подачу воды. → suministro | — |
 | 12 | I: ввод | ¿Cómo se dice «поставлять, снабжать»? → suministrar | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (suministrar — поставлять, снабжать…) | — |
 | 14 | I: ввод | Деревня снабжает нас водой и сплетнями. El pueblo nos ___ a… → suministra | — |
@@ -443,7 +443,7 @@
 | 7 | B: сборка | Se me pusieron los pelos de punta. | — |
 | 8 | B: сборка | El gato se hizo el muerto. | — |
 | 9 | I: ввод | Ночью пол скрипит. El suelo ___ por la noche. → cruje | — |
-| 10 | I: ввод | Старые коньки. ___ viejos. → Unos patines | — |
+| 10 | I: ввод | Старые коньки. Unos ___ viejos. → patines | — |
 | 11 | I: ввод | В музее есть мумия. En el museo hay una ___. → momia | — |
 | 12 | I: ввод | Она завоевала серебряную медаль. Ganó una ___ de plata. → medalla | — |
 
@@ -474,7 +474,7 @@
 | 15 | M: пары | Relaciona las parejas: 5 пар (no se te ocurra + infini… — даже не вздумай…) | — |
 | 16 | I: ввод | В Рождество северный олень работает больше меня. En Navidad… → reno | — |
 | 17 | C: выбор | ___ llamarlo a estas horas. — Даже не вздумай звонить ему в… → No se te ocurra | — |
-| 18 | I: ввод | ___ vive en el norte.Северный олень живёт на севере. → el reno | — |
+| 18 | I: ввод | El ___ vive en el norte.Северный олень живёт на севере. → reno | — |
 | 19 | I: ввод | ¿Cómo se dice «полярная ночь»? (con el o la) → la noche polar | — |
 | 20 | C: выбор | Nadie pudo ___ salir. — Никто не смог отговорить его выходи… → disuadirlo de | — |
 | 21 | C~: выбор на слух | на слух «Nadie pudo disuadirlo de salir.» → Никто не смог отговорить его выходить. | — |

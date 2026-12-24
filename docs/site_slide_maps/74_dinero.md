@@ -102,7 +102,7 @@
 | 8 | W | новое слово: rentable — прибыльный, выгодный | — |
 | 9 | W | новое слово: el beneficio — прибыль; польза | — |
 | 10 | M: пары | Relaciona de memoria: 3 пар (rentable — прибыльный, выгодный…) | — |
-| 11 | I: ввод | Pagan ___ el día uno.Ипотеку они платят первого числа. → la hipoteca | — |
+| 11 | I: ввод | Pagan la ___ el día uno.Ипотеку они платят первого числа. → hipoteca | — |
 | 12 | I: ввод | ¿Cómo se dice «кредит, заём»? (con el o la) → el préstamo | — |
 | 13 | M: пары | Relaciona las parejas: 4 пар (el préstamo — кредит, заём…) | — |
 | 14 | I: ввод | Он взял кредит на машину и ещё один — на бензин. Pidió un _… → préstamo | — |
@@ -312,7 +312,7 @@
 | 18 | W | новое слово: favorable — благоприятный | — |
 | 19 | W | новое слово: arriesgar — рисковать | — |
 | 20 | M: пары | Relaciona de memoria: 3 пар (favorable — благоприятный…) | — |
-| 21 | I: ввод | En agosto sube ___.В августе спрос растёт. → la demanda | — |
+| 21 | I: ввод | En agosto sube la ___.В августе спрос растёт. → demanda | — |
 | 22 | W | новое слово: garantizar — гарантировать | — |
 | 23 | W | новое слово: el establecimiento — заведение, магазин | — |
 | 24 | M: пары | Relaciona de memoria: 3 пар (garantizar — гарантировать…) | — |
