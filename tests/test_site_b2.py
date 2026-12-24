@@ -131,6 +131,7 @@ def test_reference_entries_of_ready_topics_are_introduced(b2):
         assert set(got.values()) <= {lesson.id.split("/")[-1] for lesson in unit.lessons}
 
 
-def test_b2_is_closed_on_the_main_site_until_the_author_opens_it(site, b2):
+def test_b2_is_open_on_the_main_site(site, b2):
+    # Уровень открыт по слову автора 24 декабря 2026.
     opened = site.settings["site_open_units"]
-    assert opened is None or not {u.number for u in b2} & set(opened)
+    assert opened is None or {u.number for u in b2} <= set(opened)
