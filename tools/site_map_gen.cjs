@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Карта экранов темы (docs/site_slide_maps/NN_тема.md), собранная из сценария уроков так, как их строит движок.
 //   node tools/site_map_gen.cjs --unit 24            — напечатать карту
-//   node tools/site_map_gen.cjs --all --write        — все темы разом (без вводной 00; A0–A1 — с --allow-a0-a1)
+//   node tools/site_map_gen.cjs --all --write        — все темы разом (кроме написанных вручную A0–A1)
 //   node tools/site_map_gen.cjs --unit 24 --write    — записать docs/site_slide_maps/24_<id>.md
 // Для уровня A2 порядок шагов проектируется в docs/a2_c2_curriculum_map.md и docs/a2_pilot_blueprint.md, а карта
 // фиксирует то, что получилось: шаги, длину, новую лексику и «Сигнатуру» (её сверяет tests/site_course.test.cjs).

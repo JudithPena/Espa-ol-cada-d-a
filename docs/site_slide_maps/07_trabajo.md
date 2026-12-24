@@ -9,79 +9,68 @@
 ## Урок `trabajo/vocab1` — «¿A qué te dedicas?»
 
 - **Цель:** спросить, кем человек работает, и назвать профессию.
-- **Длина:** 25 шагов, около 11 минут. **Новая лексика:** ¿A qué te dedicas?, el profesor / la profesora, el médico / la médica, el/la estudiante, el camarero / la camarera, el ingeniero / la ingeniera, el programador / la programadora.
-- **Интерактив:** выбор 7, ввод 4, пары 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
+- **Длина:** 18 шагов, около 7 минут. **Новая лексика:** ¿A qué te dedicas?, el profesor / la profesora, el médico / la médica, el/la estudiante, el camarero / la camarera, el ingeniero / la ingeniera, el programador / la programadora.
+- **Интерактив:** выбор 4, ввод 3, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 3 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | T: text + examples | Посмотрите на примеры: чего в них не хватает по сравнению с фразой «Es un libro»? | — |
 | 2 | W | новое слово: ¿A qué te dedicas? — чем ты занимаешься? кем работаешь? | — |
 | 3 | W | новое слово: el profesor / la profesora — преподаватель, учитель(ница) | — |
-| 4 | M: пары | Найдите пары по памяти: 2 пар (¿A qué te dedicas? — чем ты занимаешься? кем ……) | — |
-| 5 | W | новое слово: el médico / la médica — врач | — |
-| 6 | W | новое слово: el/la estudiante — студент, студентка | — |
-| 7 | M: пары | Найдите пары по памяти: 3 пар (el médico / la médica — врач…) | — |
-| 8 | C: выбор |  → el profesor / la profesora | — |
-| 9 | I: ввод | чем ты занимаешься? кем работаешь? → ¿A qué te dedicas? | — |
-| 10 | T: rule | Если профессию называют после глагола ser, то артикль не ставится: Soy profesora. Pablo e… | — |
-| 11 | C: выбор | Я учительница. → Soy profesora. | — |
-| 12 | C: выбор | Вы студент. → Soy estudiante. | — |
-| 13 | W | новое слово: el camarero / la camarera — официант, официантка | — |
-| 14 | W | новое слово: el ingeniero / la ingeniera — инженер | — |
-| 15 | W | новое слово: el programador / la programadora — программист(ка) | — |
-| 16 | M: пары | Найдите пары по памяти: 3 пар (el camarero / la camarera — официант, официантка…) | — |
-| 17 | C: выбор |  → el médico / la médica | — |
-| 18 | T: tip | Женский род профессий образуется знакомым способом.1. -o меняется на -a: médica, camarera… | — |
-| 19 | S: группы | Кто это — Пабло или Ана?: 👨 Pablo es… / 👩 Ana es… / 👫 и Пабло, и Ана | — |
-| 20 | I: ввод | Я программист. → Soy programador | — |
-| 21 | C: выбор |  → el ingeniero / la ingeniera | — |
-| 22 | I: ввод | Она врач. → Es médica | — |
-| 23 | I: ввод | Карлос официант. → Carlos es camarero | — |
-| 24 | C~: выбор на слух | на слух «Ella es médica.» → Она врач. | — |
-| 25 | C~: выбор на слух | на слух «Soy camarero.» → Я официант. | — |
+| 4 | W | новое слово: el médico / la médica — врач | — |
+| 5 | W | новое слово: el/la estudiante — студент, студентка | — |
+| 6 | T: rule | Если профессию называют после глагола ser, то артикль не ставится: Soy profesora. Pablo e… | — |
+| 7 | C: выбор | Я учительница. → Soy profesora. | — |
+| 8 | C: выбор | Вы студент. → Soy estudiante. | — |
+| 9 | W | новое слово: el camarero / la camarera — официант, официантка | — |
+| 10 | W | новое слово: el ingeniero / la ingeniera — инженер | — |
+| 11 | W | новое слово: el programador / la programadora — программист(ка) | — |
+| 12 | T: tip | Женский род профессий образуется знакомым способом.1. -o меняется на -a: médica, camarera… | — |
+| 13 | S: группы | Кто это — Пабло или Ана?: 👨 Pablo es… / 👩 Ana es… / 👫 и Пабло, и Ана | — |
+| 14 | I: ввод | Я программист. → Soy programador | — |
+| 15 | I: ввод | Она врач. → Es médica | — |
+| 16 | I: ввод | Карлос официант. → Carlos es camarero | — |
+| 17 | C~: выбор на слух | на слух «Ella es médica.» → Она врач. | — |
+| 18 | C~: выбор на слух | на слух «Soy camarero.» → Я официант. | — |
+
+**Действующий маршрут · 25 шагов.** Практика карточек по шагам — 4 · Найдите пары по памяти; 7 · Найдите пары по памяти; 8 · undefined; 9 · Напишите по-испански; 16 · Найдите пары по памяти; 17 · undefined; 21 · undefined. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `T(text+examples) W×2 M W×2 M V I T(rule) C×2 W×3 M V T(tip) S I V I×2 C~×2`
 
 ## Урок `trabajo/vocab2` — «¿Dónde trabajas?»
 
 - **Цель:** сказать, где вы работаете или учитесь.
-- **Длина:** 24 шага, около 11 минут. **Новая лексика:** trabajar, estudiar, el hospital, la escuela, la oficina, el restaurante, la universidad.
-- **Интерактив:** выбор 4, ввод 7, пары 4; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
+- **Длина:** 16 шагов, около 6 минут. **Новая лексика:** trabajar, estudiar, el hospital, la escuela, la oficina, el restaurante, la universidad.
+- **Интерактив:** выбор 4, ввод 2, пары 1; на слух и с голосом собеседника — 1. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 2 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | T: text | Чтобы сказать, где вы работаете или учитесь, поставьте перед местом en: Trabajo en una of… | — |
 | 2 | W | новое слово: trabajar — работать | — |
 | 3 | W | новое слово: estudiar — учиться; изучать | — |
-| 4 | M: пары | Найдите пары по памяти: 2 пар (trabajar — работать…) | — |
-| 5 | T: tip | Estudiar — и «учиться», и «изучать». Estudio en la universidad — «я учусь в университете»… | — |
-| 6 | C: выбор | Estudio español. → Я изучаю испанский. | — |
-| 7 | W | новое слово: el hospital — больница | — |
-| 8 | W | новое слово: la escuela — школа | — |
-| 9 | W | новое слово: la oficina — офис | — |
-| 10 | M: пары | Найдите пары по памяти: 3 пар (el hospital — больница…) | — |
-| 11 | I: ввод | работать → trabajar | — |
-| 12 | I: ввод | учиться; изучать → estudiar | — |
-| 13 | W | новое слово: el restaurante — ресторан | — |
-| 14 | W | новое слово: la universidad — университет | — |
-| 15 | M: пары | Найдите пары по памяти: 3 пар (el restaurante — ресторан…) | — |
-| 16 | I~: диктант | на слух «la escuela» → la escuela | — |
-| 17 | I: ввод | больница → el hospital | — |
-| 18 | M: пары | Соедините пары: 5 пар (el hospital — больница…) | — |
-| 19 | C: выбор | Marta es profesora. ¿Dónde trabaja? → Trabaja en una escuela. | — |
-| 20 | C: выбор | Javier es médico. ¿Dónde trabaja? → Trabaja en un hospital. | — |
-| 21 | I: ввод | ресторан → el restaurante | — |
-| 22 | C~: выбор на слух | на слух «Pablo es camarero. Trabaja en un restau…» → Пабло официант в ресторане. | — |
-| 23 | I: ввод | Я работаю в офисе. → Trabajo en una oficina | — |
-| 24 | I: ввод | Ана учится в университете. → Ana estudia en la universidad | — |
+| 4 | T: tip | Estudiar — и «учиться», и «изучать». Estudio en la universidad — «я учусь в университете»… | — |
+| 5 | C: выбор | Estudio español. → Я изучаю испанский. | — |
+| 6 | W | новое слово: el hospital — больница | — |
+| 7 | W | новое слово: la escuela — школа | — |
+| 8 | W | новое слово: la oficina — офис | — |
+| 9 | W | новое слово: el restaurante — ресторан | — |
+| 10 | W | новое слово: la universidad — университет | — |
+| 11 | M: пары | Соедините пары: 5 пар (el hospital — больница…) | — |
+| 12 | C: выбор | Marta es profesora. ¿Dónde trabaja? → Trabaja en una escuela. | — |
+| 13 | C: выбор | Javier es médico. ¿Dónde trabaja? → Trabaja en un hospital. | — |
+| 14 | C~: выбор на слух | на слух «Pablo es camarero. Trabaja en un restau…» → Пабло официант в ресторане. | — |
+| 15 | I: ввод | Я работаю в офисе. → Trabajo en una oficina | — |
+| 16 | I: ввод | Ана учится в университете. → Ana estudia en la universidad | — |
+
+**Действующий маршрут · 24 шагов.** Практика карточек по шагам — 4 · Найдите пары по памяти; 10 · Найдите пары по памяти; 11 · Напишите по-испански; 12 · Напишите по-испански; 15 · Найдите пары по памяти; 16 · Запишите на слух; 17 · Напишите по-испански с артиклем; 21 · Напишите по-испански с артиклем. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `T(text) W×2 M T(tip) C W×3 M I×2 W×2 M I~ I M C×2 I C~ I×2`
 
 ## Урок `trabajo/presente` — «Мы, вы, они: глаголы на -ar»
 
 - **Цель:** сказать «мы работаем», «вы говорите», «они учатся».
-- **Длина:** 30 шагов, около 11 минут. **Новая лексика:** nosotros / nosotras, vosotros / vosotras, ellos, ellas, ustedes.
-- **Интерактив:** выбор 9, ввод 10, пары 2; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 10 заданий.
+- **Длина:** 24 шага, около 8 минут. **Новая лексика:** nosotros / nosotras, vosotros / vosotras, ellos, ellas, ustedes.
+- **Интерактив:** выбор 8, ввод 7; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 7 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -89,63 +78,57 @@
 | 2 | W | новое слово: nosotros / nosotras — мы | — |
 | 3 | W | новое слово: vosotros / vosotras — вы (группе, неформально) | — |
 | 4 | W | новое слово: ellos — они (мужчины или смешанная группа) | — |
-| 5 | M: пары | Найдите пары по памяти: 3 пар (nosotros / nosotras — мы…) | — |
-| 6 | W | новое слово: ellas — они (только женщины) | — |
-| 7 | W | новое слово: ustedes — вы (вежливо, группе) | — |
-| 8 | M: пары | Найдите пары по памяти: 3 пар (ellas — они (только женщины)…) | — |
-| 9 | C: выбор |  → vosotros / vosotras | — |
-| 10 | I: ввод | они (мужчины или смешанная группа) → ellos | — |
-| 11 | T: compare + compare | Мы и вы | — |
-| 12 | C: выбор | Лусия и Ольга говорят о себе: «мы». → nosotras | — |
-| 13 | C: выбор | Вы говорите о Диего и Ане: «они». → ellos | — |
-| 14 | I: ввод | ___ estudian español.Они изучают испанский. → ellas | — |
-| 15 | I: ввод | вы (вежливо, группе) → ustedes | — |
-| 16 | C: выбор | Вы вежливо обращаетесь к двум сеньорам. → ustedes | — |
-| 17 | T: header + rule + conjugation + more | Окончания -ar | — |
-| 18 | I: ввод | Nosotros ___ (hablar) español. → hablamos | — |
-| 19 | I: ввод | ¿Vosotros ___ (estudiar) inglés? → estudiáis | — |
-| 20 | I: ввод | Ellas ___ (trabajar) en una oficina. → trabajan | — |
-| 21 | I: ввод | Ustedes ___ (hablar) muy bien. → hablan | — |
-| 22 | T: header + conjugation + text | Глагол ser полностью | — |
-| 23 | C: выбор | Nosotras ___ estudiantes. → somos | — |
-| 24 | C: выбор | ¿Vosotros ___ de Madrid? → sois | — |
-| 25 | C: выбор | Ellas ___ médicas. → son | — |
-| 26 | I: ввод | Nosotros ___ de Ucrania. → somos | — |
-| 27 | I: ввод | ¿Vosotras ___ profesoras? → sois | — |
-| 28 | I: ввод | Ellos ___ ingenieros. → son | — |
-| 29 | C~: выбор на слух | на слух «Nosotros trabajamos en una oficina.» → Мы работаем в офисе. | — |
-| 30 | C~: выбор на слух | на слух «¿Vosotros habláis inglés?» → Вы (друзья) говорите по-английски? | — |
+| 5 | W | новое слово: ellas — они (только женщины) | — |
+| 6 | W | новое слово: ustedes — вы (вежливо, группе) | — |
+| 7 | T: compare + compare | Мы и вы | — |
+| 8 | C: выбор | Лусия и Ольга говорят о себе: «мы». → nosotras | — |
+| 9 | C: выбор | Вы говорите о Диего и Ане: «они». → ellos | — |
+| 10 | C: выбор | Вы вежливо обращаетесь к двум сеньорам. → ustedes | — |
+| 11 | T: header + rule + conjugation + more | Окончания -ar | — |
+| 12 | I: ввод | Nosotros ___ (hablar) español. → hablamos | — |
+| 13 | I: ввод | ¿Vosotros ___ (estudiar) inglés? → estudiáis | — |
+| 14 | I: ввод | Ellas ___ (trabajar) en una oficina. → trabajan | — |
+| 15 | I: ввод | Ustedes ___ (hablar) muy bien. → hablan | — |
+| 16 | T: header + conjugation + text | Глагол ser полностью | — |
+| 17 | C: выбор | Nosotras ___ estudiantes. → somos | — |
+| 18 | C: выбор | ¿Vosotros ___ de Madrid? → sois | — |
+| 19 | C: выбор | Ellas ___ médicas. → son | — |
+| 20 | I: ввод | Nosotros ___ de Ucrania. → somos | — |
+| 21 | I: ввод | ¿Vosotras ___ profesoras? → sois | — |
+| 22 | I: ввод | Ellos ___ ingenieros. → son | — |
+| 23 | C~: выбор на слух | на слух «Nosotros trabajamos en una oficina.» → Мы работаем в офисе. | — |
+| 24 | C~: выбор на слух | на слух «¿Vosotros habláis inglés?» → Вы (друзья) говорите по-английски? | — |
+
+**Действующий маршрут · 30 шагов.** Практика карточек по шагам — 5 · Найдите пары по памяти; 8 · Найдите пары по памяти; 9 · undefined; 10 · Напишите по-испански; 14 · Вставьте выражение из карточки · они (только женщины); 15 · Напишите по-испански. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `T(text+examples) W×3 M W×2 M V I T(compare+compare) C×2 I×2 C T(header+rule+conjugation+more) I×4 T(header+conjugation+text) C×3 I×3 C~×2`
 
 ## Урок `trabajo/lectura` — «Mis amigos y su trabajo»
 
 - **Цель:** понять текст о том, кто где работает.
-- **Длина:** 20 шагов, около 9 минут. **Новая лексика:** el/la periodista, el abogado / la abogada, el enfermero / la enfermera, el cocinero / la cocinera, mucho.
-- **Интерактив:** выбор 10, ввод 1, пары 3; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 1 заданий.
+- **Длина:** 16 шагов, около 7 минут. **Новая лексика:** el/la periodista, el abogado / la abogada, el enfermero / la enfermera, el cocinero / la cocinera, mucho.
+- **Интерактив:** выбор 9, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 0 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | W | новое слово: el/la periodista — журналист(ка) | — |
 | 2 | W | новое слово: el abogado / la abogada — юрист, адвокат | — |
 | 3 | W | новое слово: el enfermero / la enfermera — медбрат, медсестра | — |
-| 4 | M: пары | Найдите пары по памяти: 3 пар (el/la periodista — журналист(ка)…) | — |
-| 5 | W | новое слово: el cocinero / la cocinera — повар | — |
-| 6 | W | новое слово: mucho — много | — |
-| 7 | M: пары | Найдите пары по памяти: 3 пар (el cocinero / la cocinera — повар…) | — |
-| 8 | C: выбор |  → el enfermero / la enfermera | — |
-| 9 | M: пары | Соедините пары: 4 пар (el periodista — журналист…) | — |
-| 10 | I: ввод | Trabajo ___.Я много работаю. → mucho | — |
-| 11 | T: reading + more | Mis amigos y su trabajo | — |
-| 12 | C: выбор | ¿Dónde trabaja Javier? → En un hospital. | `marta` |
-| 13 | C: выбор | ¿Qué es Rosa? → Es enfermera. | `marta` |
-| 14 | C: выбор | ¿Dónde viven Laura y Carmen? → En Toledo. | `marta` |
-| 15 | C: выбор | Марта говорит: «Yo trabajo ___, pero también estudio». → mucho | `marta` |
-| 16 | C: выбор | ¿Diego trabaja o estudia? → Estudia y también trabaja. | `marta` |
-| 17 | C~: выбор на слух | на слух «Rosa es enfermera y trabaja en un hospi…» → Роса медсестра и работает в больнице. | — |
-| 18 | C~: выбор на слух | на слух «Trabajo mucho.» → Я много работаю. | — |
-| 19 | Q: тест | ¿Dónde trabajan Laura y Carmen? → En Madrid. | `marta` |
-| 20 | Q: тест | ¿Qué estudia Marta? → inglés | `marta` |
+| 4 | W | новое слово: el cocinero / la cocinera — повар | — |
+| 5 | W | новое слово: mucho — много | — |
+| 6 | M: пары | Соедините пары: 4 пар (el periodista — журналист…) | — |
+| 7 | T: reading + more | Mis amigos y su trabajo | — |
+| 8 | C: выбор | ¿Dónde trabaja Javier? → En un hospital. | `marta` |
+| 9 | C: выбор | ¿Qué es Rosa? → Es enfermera. | `marta` |
+| 10 | C: выбор | ¿Dónde viven Laura y Carmen? → En Toledo. | `marta` |
+| 11 | C: выбор | Марта говорит: «Yo trabajo ___, pero también estudio». → mucho | `marta` |
+| 12 | C: выбор | ¿Diego trabaja o estudia? → Estudia y también trabaja. | `marta` |
+| 13 | C~: выбор на слух | на слух «Rosa es enfermera y trabaja en un hospi…» → Роса медсестра и работает в больнице. | — |
+| 14 | C~: выбор на слух | на слух «Trabajo mucho.» → Я много работаю. | — |
+| 15 | Q: тест | ¿Dónde trabajan Laura y Carmen? → En Madrid. | `marta` |
+| 16 | Q: тест | ¿Qué estudia Marta? → inglés | `marta` |
+
+**Действующий маршрут · 20 шагов.** Практика карточек по шагам — 4 · Найдите пары по памяти; 7 · Найдите пары по памяти; 8 · undefined; 10 · Вставьте выражение из карточки · много. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `W×3 M W×2 M V M I T(reading+more) C@marta×5 C~×2 Q@marta×2`
 
@@ -186,8 +169,8 @@
 ## Урок `trabajo/practica` — «Глаголы на -ar»
 
 - **Цель:** рассказать, кто чем занимается, — работаем, учимся, готовим.
-- **Длина:** 22 шага, около 9 минут. **Новая лексика:** escuchar, cocinar.
-- **Интерактив:** выбор 4, ввод 12, сборка 1, пары 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 13 заданий.
+- **Длина:** 19 шагов, около 8 минут. **Новая лексика:** escuchar, cocinar.
+- **Интерактив:** выбор 4, ввод 10, сборка 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 11 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
@@ -197,48 +180,46 @@
 | 4 | T: text | Два новых глагола спрягаются точно так же, как trabajar: escucho, escuchamos, escuchan; c… | — |
 | 5 | W | новое слово: escuchar — слушать | — |
 | 6 | W | новое слово: cocinar — готовить (еду) | — |
-| 7 | M: пары | Найдите пары по памяти: 2 пар (escuchar — слушать…) | — |
-| 8 | I: ввод | yo / escuchar → escucho | — |
-| 9 | I: ввод | tú / cocinar → cocinas | — |
-| 10 | I: ввод | nosotros / estudiar → estudiamos | — |
-| 11 | I: ввод | готовить (еду) → cocinar | — |
-| 12 | I: ввод | слушать → escuchar | — |
-| 13 | I: ввод | ellos / hablar → hablan | — |
-| 14 | I: ввод | vosotras / escuchar → escucháis | — |
-| 15 | I: ввод | usted / trabajar → trabaja | — |
-| 16 | C~: выбор на слух | на слух «Ellos escuchan música.» → Они слушают музыку. | — |
-| 17 | C~: выбор на слух | на слух «Cocino en casa.» → Я готовлю дома. | — |
-| 18 | T: mission | Знакомство в общежитии | — |
-| 19 | C: выбор | ¿A qué te dedicas? → Soy estudiante y trabajo en un restaura… | `dorm` |
-| 20 | I: ввод | Pablo: ¿Dónde estudias? → Estudio en la universidad | `dorm` |
-| 21 | C: выбор | Вы отвечаете за себя и Лусию. → Nosotras también estudiamos. | `dorm` |
-| 22 | B: сборка | Lucía y yo escuchamos música y cocinamos. | — |
+| 7 | I: ввод | yo / escuchar → escucho | — |
+| 8 | I: ввод | tú / cocinar → cocinas | — |
+| 9 | I: ввод | nosotros / estudiar → estudiamos | — |
+| 10 | I: ввод | ellos / hablar → hablan | — |
+| 11 | I: ввод | vosotras / escuchar → escucháis | — |
+| 12 | I: ввод | usted / trabajar → trabaja | — |
+| 13 | C~: выбор на слух | на слух «Ellos escuchan música.» → Они слушают музыку. | — |
+| 14 | C~: выбор на слух | на слух «Cocino en casa.» → Я готовлю дома. | — |
+| 15 | T: mission | Знакомство в общежитии | — |
+| 16 | C: выбор | ¿A qué te dedicas? → Soy estudiante y trabajo en un restaura… | `dorm` |
+| 17 | I: ввод | Pablo: ¿Dónde estudias? → Estudio en la universidad | `dorm` |
+| 18 | C: выбор | Вы отвечаете за себя и Лусию. → Nosotras también estudiamos. | `dorm` |
+| 19 | B: сборка | Lucía y yo escuchamos música y cocinamos. | — |
+
+**Действующий маршрут · 22 шагов.** Практика карточек по шагам — 7 · Найдите пары по памяти; 11 · Напишите по-испански; 12 · Напишите по-испански. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `I×3 T(text) W×2 M I×8 C~×2 T(mission) C@dorm I@dorm C@dorm B`
 
 ## Урок `trabajo/drill_profesiones` — «Тренажёр: профессии, люди и работа»
 
 - **Цель:** безошибочно называть профессии без артикля, различать мужской и женский род и знать слова el hombre и la persona.
-- **Длина:** 15 шагов, около 7 минут. **Новая лексика:** el hombre, la persona.
-- **Интерактив:** выбор 4, ввод 4, сборка 2, пары 1, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 6 заданий.
+- **Длина:** 12 шагов, около 5 минут. **Новая лексика:** el hombre, la persona.
+- **Интерактив:** выбор 4, ввод 2, сборка 2, группы 1; на слух и с голосом собеседника — 2. **Самостоятельное воспроизведение:** ввод, сборка и письмо — 4 заданий.
 
 | Шаг | Экран / тип блока | Что видит или делает ученик | Источник |
 |---|---|---|---|
 | 1 | W | новое слово: el hombre — мужчина; человек | — |
 | 2 | W | новое слово: la persona — человек (всегда женского рода) | — |
-| 3 | M: пары | Найдите пары по памяти: 2 пар (el hombre — мужчина; человек…) | — |
-| 4 | T: tip + more | После глагола ser профессии называются без артикля: Soy médico, Ella es profesora. Слово … | — |
-| 5 | C~: выбор на слух | на слух «El hombre es médico.» → врачом | — |
-| 6 | C~: выбор на слух | на слух «En la oficina hay tres personas.» → три человека | — |
-| 7 | I: ввод | ___ es médico.Этот мужчина — врач. → el hombre | — |
-| 8 | I: ввод | человек (всегда женского рода) → la persona | — |
-| 9 | C: выбор | Как сказать «Она инженер»? → Es ingeniera. | — |
-| 10 | C: выбор | Как сказать «Они журналисты»? → Son periodistas. | — |
-| 11 | S: группы | Мужской род, женский род или …: 👨 Мужской род / 👩 Женский род / 🧑 Оба рода | — |
-| 12 | I: ввод | Я врач и работаю в больнице. → Soy médico y trabajo en un hospital | — |
-| 13 | I: ввод | В офисе есть пять человек. → En la oficina hay cinco personas | — |
-| 14 | B: сборка | El hombre es ingeniero y trabaja en una oficina. | — |
-| 15 | B: сборка | En el restaurante hay dos personas. | — |
+| 3 | T: tip + more | После глагола ser профессии называются без артикля: Soy médico, Ella es profesora. Слово … | — |
+| 4 | C~: выбор на слух | на слух «El hombre es médico.» → врачом | — |
+| 5 | C~: выбор на слух | на слух «En la oficina hay tres personas.» → три человека | — |
+| 6 | C: выбор | Как сказать «Она инженер»? → Es ingeniera. | — |
+| 7 | C: выбор | Как сказать «Они журналисты»? → Son periodistas. | — |
+| 8 | S: группы | Мужской род, женский род или …: 👨 Мужской род / 👩 Женский род / 🧑 Оба рода | — |
+| 9 | I: ввод | Я врач и работаю в больнице. → Soy médico y trabajo en un hospital | — |
+| 10 | I: ввод | В офисе есть пять человек. → En la oficina hay cinco personas | — |
+| 11 | B: сборка | El hombre es ingeniero y trabaja en una oficina. | — |
+| 12 | B: сборка | En el restaurante hay dos personas. | — |
+
+**Действующий маршрут · 15 шагов.** Практика карточек по шагам — 3 · Найдите пары по памяти; 7 · Вставьте выражение из карточки · мужчина; человек; 8 · Напишите по-испански с артиклем. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `W×2 M T(tip+more) C~×2 I×2 C×2 S I×2 B×2`
 
@@ -252,6 +233,8 @@
 |---|---|---|---|
 | 1 | C~: выбор на слух | на слух «El hombre es médico.» → Этот мужчина — врач. | — |
 | 2 | C~: выбор на слух | на слух «En la oficina hay una persona.» → В офисе есть один человек. | — |
+
+**Действующий маршрут · 2 шагов.** Переработанные задания на слух доступны также без звука. Число шагов и порядок определяет сигнатура ниже. Исходная методическая карта выше сохранена для сравнения.
 
 Сигнатура: `C~×2`
 
