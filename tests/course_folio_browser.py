@@ -110,7 +110,7 @@ START = '''i=>{
   let seed=71+i; Math.random=()=>((seed=(seed*16807)%2147483647)/2147483647);
   startLesson(i); clearTimeout(autoTimer); stopSpeech();
   return S.steps.map(st=>({type:st.type,mode:st.mode||'',listen:!!st.say||st.type==='mf',source:st.src!=null,art:!!st.word?.img||!!st.img,
-    artKind:st.type==='word'?(!st.word.img?'emo':!st.word.imgBig&&['noun','adj','word','num'].includes(st.word.pos)&&st.word.es.length<=20?'compact':'big'):'',
+    artKind:st.type==='word'?(!st.word.img?'blank':!st.word.imgBig&&['noun','adj','word','num'].includes(st.word.pos)&&st.word.es.length<=20?'compact':'big'):'',
     tableArt:(st.blocks||st.lead||[]).some(b=>b.t==='table'&&b.rowpics&&Object.keys(b.rowpics).length),
     details:!!st.word?.noteMore?.length,blocks:(st.blocks||st.lead||[]).map(b=>b.t),chat:!!st.chat,review:!!st.review}));
 }'''

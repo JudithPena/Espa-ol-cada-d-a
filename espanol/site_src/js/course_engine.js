@@ -499,10 +499,9 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     // Перевод уже в условии, поэтому картинка слова (или заглушка) не выдаёт ответ.
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
     const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
-    const img = w.img || w.ph ? w.es : "";
     if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img}});
-    return input(prompt,w.es,title,{img});
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img:w.es}});
+    return input(prompt,w.es,title,{img:w.es});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -957,8 +956,9 @@ function chatHTML(st) {
 }
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
-// ph — картинки ещё нет: серый квадрат, имя файла — в data-ph (content/art/zaglushki.json).
-const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : w?.ph ? `<span class="qpic qph" data-ph="${esc(w.ph)}" aria-hidden="true"></span>` : ""; };
+// Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
+const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
+const wordPic = es => { const w = WORDS.get(es); return !w ? "" : w.img ? `<img class="qpic" src="${w.img}" alt="">` : blankPic(w, "qpic"); };
 
 let S = null;   // текущее занятие
 let view = { tab: "home", level: null };

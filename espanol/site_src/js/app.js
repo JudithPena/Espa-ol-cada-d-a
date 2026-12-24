@@ -362,8 +362,8 @@ function lookup(es) {
   const ex = w.ex?.[0];
   const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(w.es)}"><div class="wrap">
-    ${w.img ? `<img class="pic" src="${w.img}" alt="">` : ""}
-    <div class="head${w.img ? " noemo" : ""}">${w.img ? "" : `<span class="emo">${esc(w.emoji)}</span>`}<span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
+    ${w.img ? `<img class="pic" src="${w.img}" alt="">` : blankPic(w, "pic")}
+    <div class="head noemo"><span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
     <div class="tr">${esc(w.ru)}</div>
     ${ex ? `<ul class="exl"><li>${playBtn(ex[0])}<span><span class="es">${esc(ex[0])}</span><small>${esc(ex[1])}</small></span></li></ul>` : ""}
     <button class="btn ghost wide" data-close-sheet>Закрыть</button>

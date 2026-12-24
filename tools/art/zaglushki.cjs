@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Заглушки картинок для слов B1–B2, которые урок просит вписать по переводу («Напишите по-испански»).
+// Заглушки картинок для всех слов курса, у которых ещё нет картинки (B1 и выше).
 //   node tools/art/zaglushki.cjs          — сколько заглушек ещё не заменено
 //   node tools/art/zaglushki.cjs --write  — завести недостающие: content/art/zaglushki/<уровень>_<тема>_<слово>.webp
 // Соответствие слов и файлов — content/art/zaglushki.json, список для автора — content/art/zaglushki/README.md.
@@ -18,14 +18,15 @@ const slug = s => s.toLowerCase().replace(/ñ/g, 'ny').normalize('NFD').replace(
 const run = context(siteData());
 const palabras = JSON.parse(fs.readFileSync(path.join(ART, 'palabras.json'), 'utf8')).cards;
 const words = JSON.parse(run(`(() => {
-  const out = new Map();
+  const out = new Map();   // first — слово просят вписать, рисуем в первую очередь
   LESSONS.forEach((L, i) => {
-    if (!['B1', 'B2'].includes(levelOf(i))) return;
+    if (['A0', 'A1', 'A2'].includes(levelOf(i))) return;
+    for (const w of L.words) out.set(w.es, {es: w.es, ru: w.ru, level: levelOf(i), unit: L.unit});
     const T = practiceTexts(i);
     startLesson(i);
     for (const st of S.steps) if (st.practice && st.type === 'write' && [T.recall, T.recallArticle].includes(st.title)) {
-      const w = WORDS.get(st.targets[0]);
-      if (!out.has(w.es)) out.set(w.es, {es: w.es, ru: w.ru, level: levelOf(i), unit: L.unit});
+      const w = out.get(st.targets[0]);
+      if (w) w.first = true;
     }
   });
   return JSON.stringify([...out.values()]);
@@ -51,7 +52,10 @@ if (process.argv.includes('--write')) {
   const left = keys.filter(pending);
   fs.writeFileSync(path.join(DIR, 'README.md'), '# Картинки, которые ещё нужно нарисовать\n\n' +
     `Осталось: ${left.length}. Замените файл картинкой webp 360×360 с тем же именем — сайт подхватит её сам.\n` +
-    'Список собирает `node tools/art/zaglushki.cjs --write`.\n\n| Файл | Слово | Перевод |\n|---|---|---|\n' +
-    left.map(k => `| \`${map[k]}.webp\` | ${k} | ${(info.get(k)?.ru || '—').replace(/\|/g, '/')} |`).join('\n') + '\n');
+    'Список собирает `node tools/art/zaglushki.cjs --write`.\n\n' +
+    [['Сначала: слово дают на карточке и просят вписать', left.filter(k => info.get(k)?.first)],
+     ['Потом: слово только на карточке', left.filter(k => !info.get(k)?.first)]]
+      .map(([title, list]) => `## ${title} (${list.length})\n\n| Файл | Слово | Перевод |\n|---|---|---|\n` +
+        list.map(k => `| \`${map[k]}.webp\` | ${k} | ${(info.get(k)?.ru || '—').replace(/\|/g, '/')} |`).join('\n') + '\n').join('\n'));
 }
 console.log(`Слов: ${Object.keys(map).length}, новых: ${added}, заглушек осталось: ${Object.keys(map).filter(pending).length}`);

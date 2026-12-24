@@ -257,7 +257,7 @@ function questionPic(es) {
   return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
-const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>`;
+const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : blankPic(w, "pic");
 function wordCard(w) {
   const more = w.noteMore || [];
   const pilot = courseFolio();
@@ -315,7 +315,7 @@ function stepBody(st) {
       let prompt;
       if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q qtext">${esc(st.q)}</div>`;
       else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q qtext">${st.q}</div>`;
-      else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
+      else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
         ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}

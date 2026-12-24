@@ -1179,7 +1179,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 /* Композиция по типу слова (ТЗ автора 5 ноября): предмет или человек с картинкой — картинка 96 px рядом со словом;
    действие и выражение с картинкой — картинка крупнее, над словом; без картинки — значок слева. */
 .wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
-.wcard .emo { font-size: 42px; line-height: 1; width: 56px; text-align: center; }
 .wbody { display: grid; gap: 2px; min-width: 0; }
 .wcard .word.long { font-size: 21px; }
 .aud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -2px; }
@@ -1194,6 +1193,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .wcard .more p b { color: var(--muted); font-weight: 800; }
 .pic { display: block; width: 100%; max-width: 220px; aspect-ratio: 1; margin: 0 auto; border-radius: 18px; background: #f9f4ea; }
 .sheet .pic { max-width: 150px; }
+.pic.qph, .qpic.qph { background: #c9ced8; }
 .wcard .word { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
 .wcard .pron { color: var(--muted); font-size: 15px; font-weight: 600; }
 .wcard .reg { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sun-soft); font-size: 14px; font-weight: 700; }
@@ -1414,7 +1414,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .sheet .wrap { padding-block: 20px; display: grid; gap: 14px; }
 .sheet .head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .head.noemo { grid-template-columns: 1fr auto !important; }
-.sheet .emo { font-size: 38px; line-height: 1; }
 .sheet .word { font-family: var(--display); font-size: 22px; font-weight: 600; }
 .sheet .pron { color: var(--muted); font-weight: 600; }
 .sheet .tr { font-size: 18px; font-weight: 700; }
@@ -1617,7 +1616,6 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .wcard .trap { background:var(--sun-soft); }
 [data-lesson-view] .wcard .more summary { min-height:44px; font-size:15px; }
 [data-lesson-view=word] .prompt { justify-items:center; }
-[data-lesson-view=word] .emo { font-size:96px; line-height:1.1; }
 [data-lesson-view] .pic { width:auto; max-width:100%; margin:0; aspect-ratio:1; object-fit:contain; border-radius:22px; }
 [data-lesson-view] .qpic { max-width:100%; border-radius:22px; }
 [data-lesson-view] .folio-art { position:relative; display:block; min-width:0; max-width:100%; padding:0; border:0; border-radius:22px; background:transparent; cursor:zoom-in; }
@@ -1627,7 +1625,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .qrow .folio-art { flex:none; }
 [data-lesson-view] .qrow .qpic { flex:none; display:block; width:var(--qrow-pic); height:var(--qrow-pic); }
 [data-lesson-view] .qrow .q { flex:1; min-width:0; overflow-wrap:anywhere; }
-[data-lesson-view] .qph { background:#c9ced8; }
+[data-lesson-view] .pic.qph { width:min(34dvh,340px,100%); }
 @media (min-width:600px) { [data-lesson-view] .qrow { --qrow-pic:140px; gap:24px; } }
 @media (min-width:1000px) { [data-lesson-view] .qrow { --qrow-pic:160px; } }
 @media (min-width:600px) and (max-height:700px) { [data-lesson-view] .qrow { --qrow-pic:96px; } }
@@ -1850,7 +1848,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   [data-lesson-view] .msg.gap .bubble { background:transparent; }
   [data-lesson-view=word] .pbody .wrap { grid-template-columns:280px minmax(0,1fr); gap:36px; align-items:center; }
   [data-lesson-view=word] .pic { width:280px; }
-  [data-lesson-view=word] .emo { font-size:128px; }
+  [data-lesson-view=word] .pic.qph { width:280px; }
   /* источник рядом с вопросом */
   [data-lesson-view] .pbody .wrap:has(> .prompt > .srcbox) { max-width:1080px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:repeat(9,auto) 1fr; gap:0 36px; }
   [data-lesson-view]:has(.prompt > .srcbox) .pfoot .wrap { max-width:1080px; }
@@ -4271,10 +4269,9 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     // Перевод уже в условии, поэтому картинка слова (или заглушка) не выдаёт ответ.
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
     const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
-    const img = w.img || w.ph ? w.es : "";
     if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img}});
-    return input(prompt,w.es,title,{img});
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img:w.es}});
+    return input(prompt,w.es,title,{img:w.es});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -4729,8 +4726,9 @@ function chatHTML(st) {
 }
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
-// ph — картинки ещё нет: серый квадрат, имя файла — в data-ph (content/art/zaglushki.json).
-const wordPic = es => { const w = WORDS.get(es); return w?.img ? `<img class="qpic" src="${w.img}" alt="">` : w?.ph ? `<span class="qpic qph" data-ph="${esc(w.ph)}" aria-hidden="true"></span>` : ""; };
+// Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
+const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
+const wordPic = es => { const w = WORDS.get(es); return !w ? "" : w.img ? `<img class="qpic" src="${w.img}" alt="">` : blankPic(w, "qpic"); };
 
 let S = null;   // текущее занятие
 let view = { tab: "home", level: null };
@@ -7194,7 +7192,7 @@ function questionPic(es) {
   return courseFolio() && w?.img ? folioArtwork(w.img, "qpic") : wordPic(es);
 }
 
-const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : `<span class="emo" aria-hidden="true">${esc(w.emoji)}</span>`;
+const wordArt = w => w.img ? folioArtwork(w.img, "pic", w.es) : blankPic(w, "pic");
 function wordCard(w) {
   const more = w.noteMore || [];
   const pilot = courseFolio();
@@ -7252,7 +7250,7 @@ function stepBody(st) {
       let prompt;
       if (st.mode === "quiz") prompt = `${srcPanel(st)}<span class="kicker">Тест</span><div class="q qtext">${esc(st.q)}</div>`;
       else if (st.mode === "ex") prompt = `<span class="kicker">${st.title || "Упражнение"}</span><div class="q qtext">${st.q}</div>`;
-      else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.emoji)} ${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
+      else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
         ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
@@ -7889,8 +7887,8 @@ function lookup(es) {
   const ex = w.ex?.[0];
   const el = document.createElement("div"); el.className = "sheet-wrap"; el.dataset.closeSheet = "";
   el.innerHTML = `<div class="sheet" role="dialog" aria-label="${esc(w.es)}"><div class="wrap">
-    ${w.img ? `<img class="pic" src="${w.img}" alt="">` : ""}
-    <div class="head${w.img ? " noemo" : ""}">${w.img ? "" : `<span class="emo">${esc(w.emoji)}</span>`}<span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
+    ${w.img ? `<img class="pic" src="${w.img}" alt="">` : blankPic(w, "pic")}
+    <div class="head noemo"><span><span class="word">${esc(w.es)}</span>${w.pron ? `<br><span class="pron">[${esc(w.pron)}]</span>` : ""}</span>${playBtn(w.say)}</div>
     <div class="tr">${esc(w.ru)}</div>
     ${ex ? `<ul class="exl"><li>${playBtn(ex[0])}<span><span class="es">${esc(ex[0])}</span><small>${esc(ex[1])}</small></span></li></ul>` : ""}
     <button class="btn ghost wide" data-close-sheet>Закрыть</button>

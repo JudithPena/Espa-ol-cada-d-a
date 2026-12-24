@@ -33,7 +33,6 @@
 /* Композиция по типу слова (ТЗ автора 5 ноября): предмет или человек с картинкой — картинка 96 px рядом со словом;
    действие и выражение с картинкой — картинка крупнее, над словом; без картинки — значок слева. */
 .wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; gap: 12px; box-shadow: var(--shadow); }
-.wcard .emo { font-size: 42px; line-height: 1; width: 56px; text-align: center; }
 .wbody { display: grid; gap: 2px; min-width: 0; }
 .wcard .word.long { font-size: 21px; }
 .aud { display: flex; gap: 6px; flex-wrap: wrap; margin-top: -2px; }
@@ -48,6 +47,7 @@
 .wcard .more p b { color: var(--muted); font-weight: 800; }
 .pic { display: block; width: 100%; max-width: 220px; aspect-ratio: 1; margin: 0 auto; border-radius: 18px; background: #f9f4ea; }
 .sheet .pic { max-width: 150px; }
+.pic.qph, .qpic.qph { background: #c9ced8; }
 .wcard .word { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; overflow-wrap: break-word; text-wrap: balance; }
 .wcard .pron { color: var(--muted); font-size: 15px; font-weight: 600; }
 .wcard .reg { justify-self: start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: var(--sun-soft); font-size: 14px; font-weight: 700; }
@@ -268,7 +268,6 @@
 .sheet .wrap { padding-block: 20px; display: grid; gap: 14px; }
 .sheet .head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
 .head.noemo { grid-template-columns: 1fr auto !important; }
-.sheet .emo { font-size: 38px; line-height: 1; }
 .sheet .word { font-family: var(--display); font-size: 22px; font-weight: 600; }
 .sheet .pron { color: var(--muted); font-weight: 600; }
 .sheet .tr { font-size: 18px; font-weight: 700; }

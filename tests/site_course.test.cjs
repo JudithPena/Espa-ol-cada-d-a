@@ -1232,7 +1232,12 @@ test('word recall: a plain instruction, the translation and the picture (or a gr
     startLesson(i); S.steps = [practicePrompt(w, 0, i)]; S.at = 0; S.state = null; render(); return playerView(); })()`);
   assert.match(view('{img: "i/x.webp"}', 'A0'), /class="qrow"><button[^>]*folio-art-qpic.*<\/button><div class="q qtext">кофе; кафе/s);
   assert.match(view('{ph: "b1_43_x"}', 'B1'), /class="qrow"><span class="qpic qph" data-ph="b1_43_x"/);
-  assert.doesNotMatch(view('{}', 'B1'), /qrow/);
+  // Эмодзи у слов не показываем нигде: ни на карточке, ни в задании, ни во всплывашке.
+  const bare = `{...${w.replace('emoji: ""', 'emoji: "☕"')}, ph: "b1_43_x"}`;
+  const card = run(`(() => { const w = ${bare}; startLesson(${at('B1')}); S.steps = [{type: "word", word: w}]; S.at = 0; S.state = null; return playerView(); })()`);
+  assert.match(card, /<span class="pic qph" data-ph="b1_43_x"/);
+  assert.doesNotMatch(card, /☕/);
+  assert.doesNotMatch(run('lookup.toString() + stepBody.toString() + wordArt.toString()'), /\.emoji/);
 });
 
 // Приёмка 13: у каждого перестроенного урока есть карта слайдов (docs/site_slide_maps), и её сигнатура совпадает

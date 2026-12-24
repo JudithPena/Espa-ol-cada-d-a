@@ -1,7 +1,9 @@
 # Картинки, которые ещё нужно нарисовать
 
-Осталось: 1148. Замените файл картинкой webp 360×360 с тем же именем — сайт подхватит её сам.
+Осталось: 2534. Замените файл картинкой webp 360×360 с тем же именем — сайт подхватит её сам.
 Список собирает `node tools/art/zaglushki.cjs --write`.
+
+## Сначала: слово дают на карточке и просят вписать (1148)
 
 | Файл | Слово | Перевод |
 |---|---|---|
@@ -1153,3 +1155,1394 @@
 | `b2_96_pleno.webp` | pleno | полный; самый разгар |
 | `b2_96_ponerse_a_salvo.webp` | ponerse a salvo | укрыться, спастись |
 | `b2_96_variable.webp` | variable | переменчивый, непостоянный |
+
+## Потом: слово только на карточке (1386)
+
+| Файл | Слово | Перевод |
+|---|---|---|
+| `b1_43_a_proposito.webp` | a propósito | кстати; а раз уж речь зашла |
+| `b1_43_ambos_as.webp` | ambos/as | оба, обе |
+| `b1_43_dale_recuerdos_de_mi_parte.webp` | dale recuerdos de mi parte | передай ему (ей) от меня привет |
+| `b1_43_de_entonces.webp` | de entonces | тогдашний, того времени |
+| `b1_43_divorciarse.webp` | divorciarse | разводиться |
+| `b1_43_don_donya.webp` | don / doña | дон / донья (уважительно, перед именем) |
+| `b1_43_el_bisabuelo_la_bisabuela.webp` | el bisabuelo / la bisabuela | прадедушка / прабабушка |
+| `b1_43_el_divorcio.webp` | el divorcio | развод |
+| `b1_43_el_encuentro.webp` | el encuentro | встреча |
+| `b1_43_el_gemelo_la_gemela.webp` | el gemelo / la gemela | близнец |
+| `b1_43_el_matrimonio.webp` | el matrimonio | супружеская пара; брак |
+| `b1_43_el_suegro_la_suegra.webp` | el suegro / la suegra | свёкор, тесть / свекровь, тёща |
+| `b1_43_embarazada.webp` | embarazada | беременная |
+| `b1_43_en_mi_epoca.webp` | en mi época | в моё время |
+| `b1_43_excepto.webp` | excepto | кроме |
+| `b1_43_jamas.webp` | jamás | никогда (сильнее nunca) |
+| `b1_43_juntar.webp` | juntar | собирать, складывать вместе |
+| `b1_43_la_generacion.webp` | la generación | поколение |
+| `b1_43_la_infancia.webp` | la infancia | детство |
+| `b1_43_la_jubilacion.webp` | la jubilación | выход на пенсию; пенсия |
+| `b1_43_la_juventud.webp` | la juventud | молодёжь; молодость |
+| `b1_43_la_nuera.webp` | la nuera | невестка (жена сына) |
+| `b1_43_mantener.webp` | mantener | содержать (семью); поддерживать |
+| `b1_43_por_casualidad.webp` | por casualidad | случайно |
+| `b1_43_por_cierto.webp` | por cierto | кстати |
+| `b1_43_recien_casados.webp` | recién casados | молодожёны, только что поженившиеся |
+| `b1_43_unos_cuantos_unas_cuantas.webp` | unos cuantos / unas cuantas | несколько |
+| `b1_43_viudo_a.webp` | viudo/a | вдовец, вдова; овдовевший |
+| `b1_44_a_toda_prisa.webp` | a toda prisa | в спешке, со всех ног |
+| `b1_44_abandonar.webp` | abandonar | покинуть, бросить |
+| `b1_44_al_cabo_de.webp` | al cabo de | спустя, по прошествии |
+| `b1_44_anda_venga.webp` | anda / venga | да ну!; ну же, давай |
+| `b1_44_el_instante.webp` | el instante | мгновение |
+| `b1_44_en_broma.webp` | en broma | в шутку |
+| `b1_44_hacer_el_ridiculo.webp` | hacer el ridículo | выставить себя на посмешище |
+| `b1_44_hacer_locuras.webp` | hacer locuras | сумасбродничать, чудить |
+| `b1_44_mientras_tanto.webp` | mientras tanto | тем временем |
+| `b1_44_ni_siquiera.webp` | ni siquiera | даже не |
+| `b1_44_no_me_digas.webp` | ¡No me digas! | Не может быть! Да ты что! |
+| `b1_44_nunca_mas.webp` | nunca más | никогда больше |
+| `b1_44_pero_si.webp` | pero si | но ведь, да ведь |
+| `b1_44_sin_pensarlo_dos_veces.webp` | sin pensarlo dos veces | не раздумывая |
+| `b1_44_suceder.webp` | suceder | случаться, происходить |
+| `b1_44_vaya_hombre.webp` | vaya, hombre | вот досада; ну надо же |
+| `b1_44_y_encima.webp` | y encima | и вдобавок, да ещё и |
+| `b1_45_aclararse.webp` | aclararse | проясняться |
+| `b1_45_amanecer.webp` | amanecer | светать; рассвет |
+| `b1_45_calido_a.webp` | cálido/a | тёплый, жаркий |
+| `b1_45_cubierto_a.webp` | cubierto/a | затянутый тучами; покрытый |
+| `b1_45_cubierto_a_de.webp` | cubierto/a de | покрытый чем-то |
+| `b1_45_cubrir.webp` | cubrir | накрывать, покрывать |
+| `b1_45_despejado_a.webp` | despejado/a | ясный, безоблачный |
+| `b1_45_el_arco_iris.webp` | el arco iris | радуга |
+| `b1_45_el_terremoto.webp` | el terremoto | землетрясение |
+| `b1_45_estable.webp` | estable | устойчивый, стабильный |
+| `b1_45_estrellado_a.webp` | estrellado/a | звёздный |
+| `b1_45_helar.webp` | helar | морозить; подмораживать |
+| `b1_45_humedo_a.webp` | húmedo/a | влажный, сырой |
+| `b1_45_intenso_a.webp` | intenso/a | сильный, интенсивный |
+| `b1_45_la_bola_de_nieve.webp` | la bola de nieve | снежок |
+| `b1_45_la_madrugada.webp` | la madrugada | предрассветные часы |
+| `b1_45_la_presion.webp` | la presión | давление |
+| `b1_45_la_sombra.webp` | la sombra | тень |
+| `b1_45_moderado_a.webp` | moderado/a | умеренный |
+| `b1_45_resistir.webp` | resistir | выдерживать |
+| `b1_45_temblar.webp` | temblar | дрожать |
+| `b1_45_tremendo_a.webp` | tremendo/a | ужасный, огромный |
+| `b1_45_vaya_tiempo_tan_bueno.webp` | ¡Vaya tiempo tan bueno! | Какая чудесная погода! |
+| `b1_45_ventoso_a.webp` | ventoso/a | ветреный |
+| `b1_46_acertar.webp` | acertar | попасть в точку, угадать |
+| `b1_46_asesinar.webp` | asesinar | убивать |
+| `b1_46_contra_la_ley.webp` | contra la ley | противозаконно |
+| `b1_46_culpable.webp` | culpable | виновный |
+| `b1_46_desconocido_a.webp` | desconocido/a | незнакомый; незнакомец |
+| `b1_46_detener.webp` | detener | задержать, арестовать |
+| `b1_46_el_asesino_la_asesina.webp` | el asesino / la asesina | убийца |
+| `b1_46_el_crimen.webp` | el crimen | преступление |
+| `b1_46_el_criminal_la_criminal.webp` | el criminal / la criminal | преступник, преступница |
+| `b1_46_el_juez_la_jueza.webp` | el juez / la jueza | судья |
+| `b1_46_el_ladron_la_ladrona.webp` | el ladrón / la ladrona | вор / воровка |
+| `b1_46_el_retrato.webp` | el retrato | портрет |
+| `b1_46_el_robo.webp` | el robo | кража |
+| `b1_46_escapar.webp` | escapar | сбежать |
+| `b1_46_golpear.webp` | golpear | ударить, бить |
+| `b1_46_identificar.webp` | identificar | опознать, установить личность |
+| `b1_46_ilegal.webp` | ilegal | незаконный |
+| `b1_46_inocente.webp` | inocente | невиновный; наивный |
+| `b1_46_la_ley.webp` | la ley | закон |
+| `b1_46_la_oscuridad.webp` | la oscuridad | темнота |
+| `b1_46_legal.webp` | legal | законный |
+| `b1_46_por_lo_que_veo.webp` | por lo que veo | как я вижу, судя по всему |
+| `b1_46_por_lo_visto.webp` | por lo visto | по всей видимости, похоже |
+| `b1_46_probable.webp` | probable | вероятный |
+| `b1_46_vigilar.webp` | vigilar | следить, караулить |
+| `b1_47_acogedor_a.webp` | acogedor/a | уютный |
+| `b1_47_amplio_a.webp` | amplio/a | просторный, широкий |
+| `b1_47_amueblar.webp` | amueblar | обставлять мебелью |
+| `b1_47_cargar.webp` | cargar | грузить; таскать |
+| `b1_47_colgado_a.webp` | colgado/a | висящий, повешенный |
+| `b1_47_confortable.webp` | confortable | комфортный, удобный |
+| `b1_47_el_cojin.webp` | el cojín | диванная подушка |
+| `b1_47_el_colchon.webp` | el colchón | матрас |
+| `b1_47_el_corredor.webp` | el corredor | коридор |
+| `b1_47_el_duenyo_la_duenya.webp` | el dueño / la dueña | хозяин / хозяйка |
+| `b1_47_el_estante.webp` | el estante | полка |
+| `b1_47_el_florero.webp` | el florero | ваза для цветов |
+| `b1_47_el_fregadero.webp` | el fregadero | раковина для посуды |
+| `b1_47_el_portero_la_portera.webp` | el portero / la portera | вахтёр, консьерж |
+| `b1_47_el_rincon.webp` | el rincón | угол (внутри комнаты) |
+| `b1_47_el_sotano.webp` | el sótano | подвал |
+| `b1_47_el_terreno.webp` | el terreno | участок земли |
+| `b1_47_espacioso_a.webp` | espacioso/a | просторный |
+| `b1_47_estar_a_gusto.webp` | estar a gusto | чувствовать себя хорошо, уютно |
+| `b1_47_iluminado_a.webp` | iluminado/a | освещённый, светлый |
+| `b1_47_la_chimenea.webp` | la chimenea | камин |
+| `b1_47_la_comodidad.webp` | la comodidad | удобство |
+| `b1_47_la_construccion.webp` | la construcción | строительство; здание |
+| `b1_47_la_estufa.webp` | la estufa | печка, обогреватель |
+| `b1_47_la_mesilla.webp` | la mesilla | прикроватный столик |
+| `b1_47_la_mudanza.webp` | la mudanza | переезд |
+| `b1_47_la_percha.webp` | la percha | вешалка |
+| `b1_47_la_ropa_de_cama.webp` | la ropa de cama | постельное бельё |
+| `b1_47_la_sala_de_visitas.webp` | la sala de visitas | гостиная для гостей |
+| `b1_47_la_tranquilidad.webp` | la tranquilidad | спокойствие, покой |
+| `b1_47_la_vajilla.webp` | la vajilla | посуда, сервиз |
+| `b1_47_la_venta.webp` | la venta | продажа |
+| `b1_47_poner_en_venta.webp` | poner en venta | выставить на продажу |
+| `b1_47_privado_a.webp` | privado/a | частный, личный |
+| `b1_47_propio_a.webp` | propio/a | собственный |
+| `b1_47_solido_a.webp` | sólido/a | прочный, крепкий |
+| `b1_47_trasladarse_a.webp` | trasladarse a | переезжать в |
+| `b1_47_vaciar.webp` | vaciar | опустошать, освобождать |
+| `b1_47_vaya_piso.webp` | ¡vaya piso! | ну и квартира! |
+| `b1_48_danyar.webp` | dañar | повредить |
+| `b1_48_desconectar.webp` | desconectar | отключить; отвлечься |
+| `b1_48_el_albanyil_la_albanyil.webp` | el albañil / la albañil | каменщик, строитель |
+| `b1_48_el_carpintero_la_carpintera.webp` | el carpintero / la carpintera | столяр, плотник |
+| `b1_48_el_cubo.webp` | el cubo | ведро |
+| `b1_48_el_fallo.webp` | el fallo | сбой, ошибка |
+| `b1_48_el_fontanero_la_fontanera.webp` | el fontanero / la fontanera | сантехник |
+| `b1_48_el_humo.webp` | el humo | дым |
+| `b1_48_el_recibo.webp` | el recibo | квитанция |
+| `b1_48_el_secador.webp` | el secador | фен; сушилка |
+| `b1_48_el_tecnico_la_tecnica.webp` | el técnico / la técnica | мастер, техник |
+| `b1_48_electrico_a.webp` | eléctrico/a | электрический |
+| `b1_48_enchufar.webp` | enchufar | включить в розетку |
+| `b1_48_entender_de.webp` | entender de | разбираться в |
+| `b1_48_instalar.webp` | instalar | установить |
+| `b1_48_inutil.webp` | inútil | бесполезный |
+| `b1_48_la_bombilla.webp` | la bombilla | лампочка |
+| `b1_48_la_cafetera.webp` | la cafetera | кофеварка |
+| `b1_48_la_instalacion.webp` | la instalación | установка; оборудование, проводка |
+| `b1_48_la_pieza.webp` | la pieza | деталь |
+| `b1_48_la_tostadora.webp` | la tostadora | тостер |
+| `b1_48_la_vela.webp` | la vela | свеча |
+| `b1_48_lo_que_pasa_es_que.webp` | lo que pasa es que | дело в том, что |
+| `b1_48_practico_a.webp` | práctico/a | практичный, удобный |
+| `b1_48_programar.webp` | programar | программировать, настраивать |
+| `b1_48_resolver.webp` | resolver | решать |
+| `b1_48_salir_caro.webp` | salir caro | обойтись дорого |
+| `b1_48_se_utiliza_para.webp` | se utiliza para | используется для |
+| `b1_48_solucionar.webp` | solucionar | решить, уладить |
+| `b1_48_una_especie_de.webp` | una especie de | что-то вроде |
+| `b1_49_alergico_a_a.webp` | alérgico/a a | с аллергией на |
+| `b1_49_alimentarse.webp` | alimentarse | питаться |
+| `b1_49_boca_abajo.webp` | boca abajo | лицом вниз; вверх дном |
+| `b1_49_ciego_a.webp` | ciego/a | слепой |
+| `b1_49_el_cansancio.webp` | el cansancio | усталость |
+| `b1_49_el_danyo.webp` | el daño | вред, ущерб |
+| `b1_49_el_especialista_la_especialista.webp` | el especialista / la especialista | специалист |
+| `b1_49_el_oido.webp` | el oído | ухо (внутри); слух |
+| `b1_49_el_pulgar.webp` | el pulgar | большой палец |
+| `b1_49_el_sida.webp` | el sida | СПИД |
+| `b1_49_empeorar.webp` | empeorar | ухудшаться |
+| `b1_49_estirar.webp` | estirar | вытягивать, тянуть |
+| `b1_49_fuera_de_peligro.webp` | fuera de peligro | вне опасности |
+| `b1_49_grave.webp` | grave | тяжёлый, серьёзный |
+| `b1_49_guardar_cama.webp` | guardar cama | соблюдать постельный режим |
+| `b1_49_hacer_una_radiografia.webp` | hacer una radiografía | сделать рентген |
+| `b1_49_inmediatamente.webp` | inmediatamente | немедленно |
+| `b1_49_inmediato_a.webp` | inmediato/a | немедленный, мгновенный |
+| `b1_49_la_digestion.webp` | la digestión | пищеварение |
+| `b1_49_la_grasa.webp` | la grasa | жир |
+| `b1_49_la_tension.webp` | la tensión | давление |
+| `b1_49_mantenerse_en_forma.webp` | mantenerse en forma | поддерживать форму |
+| `b1_49_mudo_a.webp` | mudo/a | немой |
+| `b1_49_ojala.webp` | ojalá | хоть бы, дай бог |
+| `b1_49_operar.webp` | operar | оперировать |
+| `b1_49_palido_a.webp` | pálido/a | бледный |
+| `b1_49_picar.webp` | picar | щипать, чесаться; мелко резать |
+| `b1_49_poco_saludable.webp` | poco saludable | нездоровый, вредный |
+| `b1_49_recetar.webp` | recetar | выписать (лекарство) |
+| `b1_49_sordo_a.webp` | sordo/a | глухой |
+| `b1_49_tener_mala_cara.webp` | tener mala cara | плохо выглядеть |
+| `b1_49_tragar.webp` | tragar | глотать |
+| `b1_49_vomitar.webp` | vomitar | рвать, тошнить |
+| `b1_50_a_mitad_de_camino.webp` | a mitad de camino | на полпути |
+| `b1_50_acercarse_a.webp` | acercarse a | приближаться, подходить к |
+| `b1_50_apartarse.webp` | apartarse | отойти, посторониться |
+| `b1_50_camino_de.webp` | camino de | по дороге в, на пути к |
+| `b1_50_detenerse.webp` | detenerse | остановиться |
+| `b1_50_directamente.webp` | directamente | прямо, напрямую |
+| `b1_50_el_barrendero_la_barrendera.webp` | el barrendero / la barrendera | дворник |
+| `b1_50_el_ciudadano_la_ciudadana.webp` | el ciudadano / la ciudadana | гражданин, горожанин |
+| `b1_50_el_letrero.webp` | el letrero | вывеска, табличка |
+| `b1_50_el_taller.webp` | el taller | мастерская |
+| `b1_50_en_ninguna_parte.webp` | en ninguna parte | нигде |
+| `b1_50_fijarse_en.webp` | fijarse en | обратить внимание на |
+| `b1_50_frenar.webp` | frenar | тормозить |
+| `b1_50_impedir.webp` | impedir | мешать, препятствовать |
+| `b1_50_la_autoescuela.webp` | la autoescuela | автошкола |
+| `b1_50_la_bajada.webp` | la bajada | спуск |
+| `b1_50_la_zona_residencial.webp` | la zona residencial | спальный район |
+| `b1_50_manejar.webp` | manejar | управлять, обращаться с |
+| `b1_50_no_tiene_perdida.webp` | no tiene pérdida | не заблудишься |
+| `b1_50_obligatorio_a.webp` | obligatorio/a | обязательный |
+| `b1_50_por_todas_partes.webp` | por todas partes | повсюду |
+| `b1_50_prudente.webp` | prudente | осторожный, благоразумный |
+| `b1_50_senyalar.webp` | señalar | показывать, указывать |
+| `b1_51_a_continuacion.webp` | a continuación | затем, далее |
+| `b1_51_al_gusto.webp` | al gusto | по вкусу |
+| `b1_51_congelar.webp` | congelar | замораживать |
+| `b1_51_contener.webp` | contener | содержать |
+| `b1_51_crudo_a.webp` | crudo/a | сырой |
+| `b1_51_dividir.webp` | dividir | делить |
+| `b1_51_el_grano.webp` | el grano | зерно |
+| `b1_51_el_pavo.webp` | el pavo | индейка |
+| `b1_51_el_pedazo.webp` | el pedazo | кусок |
+| `b1_51_el_perejil.webp` | el perejil | петрушка |
+| `b1_51_el_salchichon.webp` | el salchichón | сухая колбаса |
+| `b1_51_en_lugar_de.webp` | en lugar de | вместо |
+| `b1_51_hervir.webp` | hervir | кипеть; кипятить |
+| `b1_51_la_almendra.webp` | la almendra | миндаль |
+| `b1_51_la_cabeza_de_ajo.webp` | la cabeza de ajo | головка чеснока |
+| `b1_51_la_col.webp` | la col | капуста |
+| `b1_51_la_cucharilla.webp` | la cucharilla | чайная ложка |
+| `b1_51_la_frambuesa.webp` | la frambuesa | малина |
+| `b1_51_la_masa.webp` | la masa | тесто; масса |
+| `b1_51_la_olla.webp` | la olla | кастрюля |
+| `b1_51_las_frutas_secas.webp` | las frutas secas | сухофрукты |
+| `b1_51_las_judias.webp` | las judías | фасоль |
+| `b1_51_las_pasas.webp` | las pasas | изюм |
+| `b1_51_los_fideos.webp` | los fideos | вермишель |
+| `b1_51_los_mariscos.webp` | los mariscos | морепродукты |
+| `b1_51_maduro_a.webp` | maduro/a | спелый; зрелый |
+| `b1_51_quemarse.webp` | quemarse | подгореть; обжечься |
+| `b1_52_apropiado_a.webp` | apropiado/a | подходящий, уместный |
+| `b1_52_de_una_vez.webp` | de una vez | наконец, уже |
+| `b1_52_dejalo.webp` | ¡déjalo! | брось!, оставь! |
+| `b1_52_disculpar.webp` | disculpar | извинить |
+| `b1_52_domestico_a.webp` | doméstico/a | домашний, бытовой |
+| `b1_52_el_ama_de_casa.webp` | el ama de casa | домохозяйка |
+| `b1_52_el_insulto.webp` | el insulto | оскорбление |
+| `b1_52_el_orden.webp` | el orden | порядок |
+| `b1_52_ensuciar.webp` | ensuciar | пачкать |
+| `b1_52_exigir.webp` | exigir | требовать |
+| `b1_52_hacer_caso.webp` | hacer caso | слушаться, обращать внимание |
+| `b1_52_hoy_no_paras.webp` | ¡hoy no paras! | у тебя сегодня ни минуты покоя! |
+| `b1_52_la_culpa.webp` | la culpa | вина |
+| `b1_52_la_guarderia.webp` | la guardería | ясли, детский сад |
+| `b1_52_la_molestia.webp` | la molestia | беспокойство, неудобство |
+| `b1_52_la_ninyera_el_ninyero.webp` | la niñera / el niñero | няня |
+| `b1_52_la_pereza.webp` | la pereza | лень |
+| `b1_52_manchar.webp` | manchar | посадить пятно |
+| `b1_52_obligar_a.webp` | obligar a | заставлять, обязывать |
+| `b1_52_ofender.webp` | ofender | обидеть |
+| `b1_52_quitar_el_polvo.webp` | quitar el polvo | вытереть пыль |
+| `b1_52_tender_la_ropa.webp` | tender la ropa | развесить бельё |
+| `b1_52_tratar_de.webp` | tratar de | пытаться |
+| `b1_52_tratar_de_tu_de_usted.webp` | tratar de tú, de usted | обращаться на «ты», на «вы» |
+| `b1_53_afortunado_a.webp` | afortunado/a | удачливый, счастливый |
+| `b1_53_atreverse_a.webp` | atreverse a | осмелиться |
+| `b1_53_calmarse.webp` | calmarse | успокоиться |
+| `b1_53_celoso_a.webp` | celoso/a | ревнивый |
+| `b1_53_da_gusto.webp` | da gusto | приятно, одно удовольствие |
+| `b1_53_de_buen_humor.webp` | de buen humor | в хорошем настроении |
+| `b1_53_decepcionado_a.webp` | decepcionado/a | разочарованный |
+| `b1_53_decepcionar.webp` | decepcionar | разочаровывать |
+| `b1_53_el_apoyo.webp` | el apoyo | поддержка |
+| `b1_53_el_sentimiento.webp` | el sentimiento | чувство |
+| `b1_53_emocionar.webp` | emocionar | трогать, волновать |
+| `b1_53_expresar.webp` | expresar | выражать |
+| `b1_53_insoportable.webp` | insoportable | невыносимый |
+| `b1_53_la_calma.webp` | la calma | спокойствие |
+| `b1_53_la_esperanza.webp` | la esperanza | надежда |
+| `b1_53_la_lagrima.webp` | la lágrima | слеза |
+| `b1_53_la_sensacion.webp` | la sensación | ощущение |
+| `b1_53_la_verguenza.webp` | la vergüenza | стыд, стеснение |
+| `b1_53_llevarse_un_disgusto.webp` | llevarse un disgusto | огорчиться |
+| `b1_53_los_nervios.webp` | los nervios | нервы |
+| `b1_53_me_resulta.webp` | me resulta | для меня это, мне кажется |
+| `b1_53_por_desgracia.webp` | por desgracia | к сожалению |
+| `b1_53_soportar.webp` | soportar | выносить, терпеть |
+| `b1_53_tener_el_valor_de.webp` | tener el valor de | решиться на, осмелиться |
+| `b1_53_tranquilizar.webp` | tranquilizar | успокаивать |
+| `b1_54_a_la_romana.webp` | a la romana | в кляре |
+| `b1_54_agrio_a.webp` | agrio/a | кислый |
+| `b1_54_asqueroso_a.webp` | asqueroso/a | отвратительный |
+| `b1_54_autentico_a.webp` | auténtico/a | настоящий, подлинный |
+| `b1_54_borracho_a.webp` | borracho/a | пьяный |
+| `b1_54_brindar_por.webp` | brindar por | поднять тост за |
+| `b1_54_cobrese_por_favor.webp` | cóbrese, por favor | возьмите, пожалуйста (оплату) |
+| `b1_54_el_asado.webp` | el asado | жаркое; асадо |
+| `b1_54_el_bacalao.webp` | el bacalao | треска |
+| `b1_54_el_bistec.webp` | el bistec | бифштекс |
+| `b1_54_el_caldo.webp` | el caldo | бульон |
+| `b1_54_el_cordero.webp` | el cordero | ягнёнок, баранина |
+| `b1_54_el_trato.webp` | el trato | обслуживание, обращение |
+| `b1_54_extraordinario_a.webp` | extraordinario/a | необыкновенный |
+| `b1_54_gallego_a.webp` | gallego/a | галисийский |
+| `b1_54_igual_de.webp` | igual de | такой же, одинаково |
+| `b1_54_la_bandeja.webp` | la bandeja | поднос |
+| `b1_54_la_churreria.webp` | la churrería | чуррерия (где продают чуррос) |
+| `b1_54_la_guarnicion.webp` | la guarnición | гарнир |
+| `b1_54_la_marisqueria.webp` | la marisquería | рыбный ресторан, ресторан морепродуктов |
+| `b1_54_la_parrilla.webp` | la parrilla | решётка, гриль |
+| `b1_54_la_pechuga.webp` | la pechuga | грудка |
+| `b1_54_la_sugerencia.webp` | la sugerencia | рекомендация, предложение |
+| `b1_54_los_entremeses.webp` | los entremeses | закуски |
+| `b1_54_magnifico_a.webp` | magnífico/a | великолепный |
+| `b1_54_quedarse_charlando.webp` | quedarse charlando | засидеться за разговором |
+| `b1_54_relleno_a.webp` | relleno/a | фаршированный |
+| `b1_54_saber_a.webp` | saber a | иметь вкус (чего-то) |
+| `b1_54_sabroso_a.webp` | sabroso/a | вкусный |
+| `b1_54_tierno_a.webp` | tierno/a | нежный, мягкий |
+| `b1_54_tomar_nota.webp` | tomar nota | записать, принять заказ |
+| `b1_54_unas_copas_de_mas.webp` | unas copas de más | лишняя рюмка-другая |
+| `b1_54_valenciano_a.webp` | valenciano/a | валенсийский |
+| `b1_54_variado_a.webp` | variado/a | разнообразный |
+| `b1_54_variar.webp` | variar | менять, разнообразить |
+| `b1_54_vasco_a.webp` | vasco/a | баскский |
+| `b1_55_a_pesar_de.webp` | a pesar de | несмотря на |
+| `b1_55_afirmar.webp` | afirmar | утверждать |
+| `b1_55_al_menos.webp` | al menos | по крайней мере, хотя бы |
+| `b1_55_cierto_a.webp` | cierto/a | верный; правда |
+| `b1_55_convencer.webp` | convencer | убедить |
+| `b1_55_de_hecho.webp` | de hecho | на самом деле, собственно |
+| `b1_55_de_todas_formas.webp` | de todas formas | в любом случае, всё равно |
+| `b1_55_defender.webp` | defender | защищать |
+| `b1_55_el_desacuerdo.webp` | el desacuerdo | несогласие |
+| `b1_55_el_la_representante.webp` | el / la representante | представитель |
+| `b1_55_el_ministro_la_ministra.webp` | el ministro / la ministra | министр |
+| `b1_55_el_voto.webp` | el voto | голос (на выборах) |
+| `b1_55_en_cambio.webp` | en cambio | зато, а вот |
+| `b1_55_en_contra_de.webp` | en contra de | против |
+| `b1_55_en_cualquier_caso.webp` | en cualquier caso | в любом случае |
+| `b1_55_en_primer_lugar.webp` | en primer lugar | во-первых, прежде всего |
+| `b1_55_es_decir.webp` | es decir | то есть |
+| `b1_55_eso_si.webp` | eso sí | что есть, то есть; но при этом |
+| `b1_55_estar_de_acuerdo_con.webp` | estar de acuerdo con | быть согласным с |
+| `b1_55_incluso.webp` | incluso | даже |
+| `b1_55_influir_en.webp` | influir en | влиять на |
+| `b1_55_la_asociacion.webp` | la asociación | ассоциация, объединение |
+| `b1_55_la_duda.webp` | la duda | сомнение |
+| `b1_55_la_economia.webp` | la economía | экономика; экономия |
+| `b1_55_la_eleccion.webp` | la elección | выбор |
+| `b1_55_la_mayoria_de.webp` | la mayoría de | большинство |
+| `b1_55_la_oposicion.webp` | la oposición | оппозиция; сопротивление |
+| `b1_55_la_votacion.webp` | la votación | голосование |
+| `b1_55_lo_contrario.webp` | lo contrario | противоположное, обратное |
+| `b1_55_logico_a.webp` | lógico/a | логичный, естественный |
+| `b1_55_me_temo_que.webp` | me temo que | боюсь, что (вежливо о плохом) |
+| `b1_55_o_sea.webp` | o sea | то есть, короче (разг.) |
+| `b1_55_objetivo_a.webp` | objetivo/a | объективный |
+| `b1_55_obvio_a.webp` | obvio/a | очевидный |
+| `b1_55_opuesto_a.webp` | opuesto/a | противоположный |
+| `b1_55_politico_a.webp` | político/a | политический |
+| `b1_55_por_lo_tanto.webp` | por lo tanto | следовательно, поэтому |
+| `b1_55_practicamente.webp` | prácticamente | практически, почти |
+| `b1_55_preferible.webp` | preferible | предпочтительный, лучше |
+| `b1_55_social.webp` | social | общественный, социальный |
+| `b1_56_alojarse_en.webp` | alojarse en | остановиться (на ночлег) в |
+| `b1_56_aterrizar.webp` | aterrizar | приземляться |
+| `b1_56_de_paso.webp` | de paso | проездом, по пути |
+| `b1_56_de_un_momento_a_otro.webp` | de un momento a otro | с минуты на минуту |
+| `b1_56_dirigirse_a.webp` | dirigirse a | направляться в; обращаться к |
+| `b1_56_en_regla.webp` | en regla | в порядке (о документах) |
+| `b1_56_estar_de_vuelta.webp` | estar de vuelta | вернуться |
+| `b1_56_interminable.webp` | interminable | бесконечный |
+| `b1_56_la_aduana.webp` | la aduana | таможня |
+| `b1_56_la_escala.webp` | la escala | пересадка (самолёт), остановка |
+| `b1_56_la_huelga.webp` | la huelga | забастовка |
+| `b1_56_tardar_en.webp` | tardar en | тратить время на, долго не… |
+| `b1_56_viajar_en_litera.webp` | viajar en litera | ехать в купе, на спальном месте |
+| `b1_57_agotado_a.webp` | agotado/a | распроданный; измотанный |
+| `b1_57_ajustar.webp` | ajustar | подгонять, ушивать |
+| `b1_57_al_contado.webp` | al contado | сразу всю сумму; наличными |
+| `b1_57_anticuado_a.webp` | anticuado/a | устаревший, старомодный |
+| `b1_57_corriente.webp` | corriente | обычный |
+| `b1_57_disenyar.webp` | diseñar | создавать дизайн, проектировать |
+| `b1_57_el_ahorro.webp` | el ahorro | сбережение, экономия |
+| `b1_57_el_calzado.webp` | el calzado | обувь |
+| `b1_57_el_carrito.webp` | el carrito | тележка |
+| `b1_57_el_comprador_la_compradora.webp` | el comprador / la compradora | покупатель |
+| `b1_57_el_cuero.webp` | el cuero | кожа (материал) |
+| `b1_57_el_pago.webp` | el pago | оплата, платёж |
+| `b1_57_el_pedido.webp` | el pedido | заказ |
+| `b1_57_el_tacon.webp` | el tacón | каблук |
+| `b1_57_el_zapatero.webp` | el zapatero | сапожник |
+| `b1_57_envolver.webp` | envolver | заворачивать |
+| `b1_57_estar_a_la_venta.webp` | estar a la venta | быть в продаже |
+| `b1_57_estropeado_a.webp` | estropeado/a | испорченный, изношенный |
+| `b1_57_hecho_a_mano.webp` | hecho a mano | ручной работы |
+| `b1_57_la_cintura.webp` | la cintura | талия |
+| `b1_57_la_composicion.webp` | la composición | состав |
+| `b1_57_la_cremallera_el_cierre.webp` | la cremallera / el cierre | молния (застёжка) |
+| `b1_57_la_prenda.webp` | la prenda | предмет одежды, вещь |
+| `b1_57_la_punta.webp` | la punta | носок (обуви), кончик |
+| `b1_57_la_seccion.webp` | la sección | отдел |
+| `b1_57_las_bragas.webp` | las bragas | трусы (женские) |
+| `b1_57_llamar_la_atencion.webp` | llamar la atención | привлекать внимание |
+| `b1_57_los_calzoncillos.webp` | los calzoncillos | трусы (мужские) |
+| `b1_57_los_pantis.webp` | los pantis | колготки |
+| `b1_57_normal_y_corriente.webp` | normal y corriente | самый обычный |
+| `b1_57_permitirse_un_lujo.webp` | permitirse un lujo | позволить себе роскошь |
+| `b1_57_que_se_le_ofrece.webp` | ¿qué se le ofrece? | что вы желаете? |
+| `b1_57_rayado_a.webp` | rayado/a | в полоску |
+| `b1_57_razonable.webp` | razonable | разумный |
+| `b1_57_ridiculo_a.webp` | ridículo/a | смешной, нелепый |
+| `b1_57_salir_por.webp` | salir por | обойтись в (сумму) |
+| `b1_57_seguir_la_moda.webp` | seguir la moda | следить за модой |
+| `b1_57_transparente.webp` | transparente | прозрачный |
+| `b1_58_capaz_de.webp` | capaz de | способный |
+| `b1_58_disponer_de.webp` | disponer de | располагать, иметь в распоряжении |
+| `b1_58_dispuesto_a_a.webp` | dispuesto/a a | готовый (на что-то) |
+| `b1_58_duramente.webp` | duramente | упорно; сурово |
+| `b1_58_el_asunto.webp` | el asunto | тема (письма); дело |
+| `b1_58_el_campo_profesional.webp` | el campo profesional | профессиональная сфера |
+| `b1_58_el_coste.webp` | el coste | стоимость, затраты |
+| `b1_58_el_departamento.webp` | el departamento | отдел |
+| `b1_58_el_desempleo.webp` | el desempleo | безработица |
+| `b1_58_el_encargo.webp` | el encargo | поручение, заказ |
+| `b1_58_el_informe.webp` | el informe | доклад, отчёт |
+| `b1_58_el_la_colega.webp` | el / la colega | коллега |
+| `b1_58_el_obrero_la_obrera.webp` | el obrero / la obrera | рабочий |
+| `b1_58_el_oficio.webp` | el oficio | ремесло, профессия |
+| `b1_58_el_salario.webp` | el salario | зарплата |
+| `b1_58_encargarse_de.webp` | encargarse de | заниматься, отвечать за |
+| `b1_58_fijo_a.webp` | fijo/a | постоянный, неизменный |
+| `b1_58_la_capacidad.webp` | la capacidad | способность; вместимость |
+| `b1_58_la_companyia.webp` | la compañía | компания, фирма |
+| `b1_58_la_decision.webp` | la decisión | решение |
+| `b1_58_la_deuda.webp` | la deuda | долг |
+| `b1_58_la_formacion.webp` | la formación | образование, подготовка |
+| `b1_58_la_intencion.webp` | la intención | намерение |
+| `b1_58_la_jornada.webp` | la jornada | рабочий день |
+| `b1_58_la_solicitud.webp` | la solicitud | заявка, заявление |
+| `b1_58_laboral.webp` | laboral | трудовой |
+| `b1_58_madrugar.webp` | madrugar | вставать рано |
+| `b1_58_renunciar_a.webp` | renunciar a | отказаться от |
+| `b1_58_reunido_a.webp` | reunido/a | на совещании, собравшийся |
+| `b1_58_se_me_da_bien_mal.webp` | se me da bien, mal | мне хорошо, плохо даётся |
+| `b1_58_superar.webp` | superar | превосходить; преодолевать |
+| `b1_59_acabar_la_carrera.webp` | acabar la carrera | окончить вуз, получить диплом |
+| `b1_59_avanzado_a.webp` | avanzado/a | продвинутый |
+| `b1_59_distinguir.webp` | distinguir | различать |
+| `b1_59_dominar.webp` | dominar | владеть в совершенстве |
+| `b1_59_el_bachillerato.webp` | el Bachillerato | старшие классы (16–18 лет) |
+| `b1_59_el_certificado.webp` | el certificado | справка, свидетельство |
+| `b1_59_el_diploma.webp` | el diploma | диплом, грамота |
+| `b1_59_el_notable.webp` | el notable | «хорошо» (7–8 из 10) |
+| `b1_59_el_semestre.webp` | el semestre | семестр |
+| `b1_59_especifico_a.webp` | específico/a | конкретный, специальный |
+| `b1_59_inferior.webp` | inferior | нижний; низший |
+| `b1_59_inicial.webp` | inicial | начальный |
+| `b1_59_inscribir.webp` | inscribir | записать, зачислить |
+| `b1_59_la_calificacion.webp` | la calificación | оценка, балл |
+| `b1_59_la_conferencia.webp` | la conferencia | лекция, доклад |
+| `b1_59_la_educacion.webp` | la educación | образование; воспитание |
+| `b1_59_la_ensenyanza_a_distancia.webp` | la enseñanza a distancia | дистанционное обучение |
+| `b1_59_la_filosofia.webp` | la filosofía | философия |
+| `b1_59_la_fisica.webp` | la física | физика |
+| `b1_59_la_nota_final.webp` | la nota final | итоговая оценка |
+| `b1_59_la_psicologia.webp` | la psicología | психология |
+| `b1_59_los_conocimientos.webp` | los conocimientos | знания |
+| `b1_59_matricularse_en.webp` | matricularse en | записаться, поступить на |
+| `b1_59_me_cuesta_trabajo.webp` | me cuesta (trabajo) | мне трудно |
+| `b1_59_memorizar.webp` | memorizar | запоминать, заучивать |
+| `b1_59_oralmente.webp` | oralmente | устно |
+| `b1_59_primario_a.webp` | primario/a | начальный; основной |
+| `b1_59_relacionar_con.webp` | relacionar con | связывать с |
+| `b1_59_secundario_a.webp` | secundario/a | второстепенный; средний |
+| `b1_59_sumar.webp` | sumar | складывать, прибавлять |
+| `b1_59_superar_una_asignatura.webp` | superar una asignatura | сдать предмет |
+| `b1_60_a_lo_lejos.webp` | a lo lejos | вдали |
+| `b1_60_alimentar.webp` | alimentar | кормить |
+| `b1_60_bello_a.webp` | bello/a | прекрасный |
+| `b1_60_cercano_a.webp` | cercano/a | ближний, близкий |
+| `b1_60_el_ala_f.webp` | el ala (f) | крыло |
+| `b1_60_el_arbusto.webp` | el arbusto | куст |
+| `b1_60_el_bicho.webp` | el bicho | насекомое, букашка; тварь |
+| `b1_60_el_dinosaurio.webp` | el dinosaurio | динозавр |
+| `b1_60_el_fondo.webp` | el fondo | дно; глубина |
+| `b1_60_el_loro.webp` | el loro | попугай |
+| `b1_60_el_noroeste.webp` | el noroeste | северо-запад |
+| `b1_60_el_pico.webp` | el pico | вершина, пик |
+| `b1_60_el_veterinario_la_veterinaria.webp` | el veterinario / la veterinaria | ветеринар |
+| `b1_60_espectacular.webp` | espectacular | впечатляющий |
+| `b1_60_hondo_a.webp` | hondo/a | глубокий |
+| `b1_60_inmenso_a.webp` | inmenso/a | огромный |
+| `b1_60_la_bahia.webp` | la bahía | бухта, залив |
+| `b1_60_la_cueva.webp` | la cueva | пещера |
+| `b1_60_la_foca.webp` | la foca | тюлень |
+| `b1_60_la_frontera.webp` | la frontera | граница |
+| `b1_60_la_llama.webp` | la llama | лама; пламя |
+| `b1_60_la_poblacion.webp` | la población | население; населённый пункт |
+| `b1_60_la_rama.webp` | la rama | ветка |
+| `b1_60_la_rata.webp` | la rata | крыса |
+| `b1_60_la_selva.webp` | la selva | джунгли, сельва |
+| `b1_60_la_sierra.webp` | la sierra | горный хребет; пила |
+| `b1_60_lejano_a.webp` | lejano/a | далёкий |
+| `b1_60_mediterraneo_a.webp` | mediterráneo/a | средиземноморский |
+| `b1_60_montanyoso_a.webp` | montañoso/a | гористый |
+| `b1_60_plano_a.webp` | plano/a | плоский, ровный |
+| `b1_60_por_debajo_de.webp` | por debajo de | под, ниже |
+| `b1_60_por_encima_de.webp` | por encima de | над, выше; поверх |
+| `b1_60_salvaje.webp` | salvaje | дикий |
+| `b1_60_situar.webp` | situar | располагать, помещать |
+| `b1_60_solitario_a.webp` | solitario/a | одинокий, безлюдный |
+| `b1_60_visible_invisible.webp` | visible, invisible | видимый, невидимый |
+| `b1_61_afectar_a.webp` | afectar a | влиять, затрагивать |
+| `b1_61_artificial.webp` | artificial | искусственный |
+| `b1_61_constante.webp` | constante | постоянный, непрерывный |
+| `b1_61_diverso_a.webp` | diverso/a | разнообразный, различный |
+| `b1_61_el_ciclo.webp` | el ciclo | цикл |
+| `b1_61_el_experimento.webp` | el experimento | эксперимент, опыт |
+| `b1_61_el_experto_la_experta.webp` | el experto / la experta | эксперт |
+| `b1_61_el_invento.webp` | el invento | изобретение |
+| `b1_61_el_nivel_de_vida.webp` | el nivel de vida | уровень жизни |
+| `b1_61_el_petroleo.webp` | el petróleo | нефть |
+| `b1_61_el_reciclaje.webp` | el reciclaje | переработка отходов |
+| `b1_61_el_riesgo.webp` | el riesgo | риск |
+| `b1_61_el_sistema.webp` | el sistema | система |
+| `b1_61_el_vidrio.webp` | el vidrio | стекло |
+| `b1_61_frecuente.webp` | frecuente | частый |
+| `b1_61_habitual.webp` | habitual | обычный, привычный |
+| `b1_61_hoy_en_dia.webp` | hoy en día | в наши дни, сегодня |
+| `b1_61_humano_a.webp` | humano/a | человеческий; человечный |
+| `b1_61_industrial.webp` | industrial | промышленный |
+| `b1_61_iniciar.webp` | iniciar | начинать |
+| `b1_61_la_atmosfera.webp` | la atmósfera | атмосфера |
+| `b1_61_la_medida.webp` | la medida | мера; размер |
+| `b1_61_modificar.webp` | modificar | изменять |
+| `b1_61_obtener.webp` | obtener | получать |
+| `b1_61_reciclable.webp` | reciclable | пригодный для переработки |
+| `b1_61_recuperar.webp` | recuperar | возвращать, восстанавливать |
+| `b1_61_reducir.webp` | reducir | сокращать |
+| `b1_61_reutilizar.webp` | reutilizar | использовать повторно |
+| `b1_61_salvar.webp` | salvar | спасать |
+| `b1_62_a_traves_de.webp` | a través de | через, посредством |
+| `b1_62_actual.webp` | actual | нынешний, современный |
+| `b1_62_atentamente.webp` | atentamente | внимательно; с уважением (в письме) |
+| `b1_62_breve.webp` | breve | краткий |
+| `b1_62_confirmar.webp` | confirmar | подтверждать |
+| `b1_62_confuso_a.webp` | confuso/a | запутанный; растерянный |
+| `b1_62_dejar_un_recado.webp` | dejar un recado | передать, оставить сообщение |
+| `b1_62_el_auricular.webp` | el auricular | трубка; наушник |
+| `b1_62_el_paquete_postal.webp` | el paquete postal | посылка |
+| `b1_62_el_tono.webp` | el tono | тон; гудок |
+| `b1_62_en_blanco.webp` | en blanco | пустой, незаполненный |
+| `b1_62_entregar.webp` | entregar | вручать, сдавать |
+| `b1_62_estar_comunicando.webp` | estar comunicando | быть занятым (о линии) |
+| `b1_62_interrumpir.webp` | interrumpir | перебивать, прерывать |
+| `b1_62_la_coma.webp` | la coma | запятая |
+| `b1_62_la_comunicacion.webp` | la comunicación | связь; общение |
+| `b1_62_la_mayuscula.webp` | la mayúscula | заглавная буква |
+| `b1_62_la_tarifa.webp` | la tarifa | тариф |
+| `b1_62_la_ventanilla.webp` | la ventanilla | окошко (кассы); окно (машины) |
+| `b1_62_localizar.webp` | localizar | найти, застать |
+| `b1_62_mencionar.webp` | mencionar | упоминать |
+| `b1_62_reciente.webp` | reciente | недавний |
+| `b1_62_referirse_a.webp` | referirse a | иметь в виду |
+| `b1_62_rellenar_un_impreso.webp` | rellenar un impreso | заполнить бланк |
+| `b1_62_urgente.webp` | urgente | срочный |
+| `b1_63_acostumbrado_a_a.webp` | acostumbrado/a a | привыкший к |
+| `b1_63_amistoso_a.webp` | amistoso/a | дружеский |
+| `b1_63_atractivo_a.webp` | atractivo/a | привлекательный |
+| `b1_63_callado_a.webp` | callado/a | молчаливый, притихший |
+| `b1_63_comunicativo_a.webp` | comunicativo/a | общительный |
+| `b1_63_con_el_tiempo.webp` | con el tiempo | со временем |
+| `b1_63_de_costumbre.webp` | de costumbre | обычно; как обычно |
+| `b1_63_despistado_a.webp` | despistado/a | рассеянный |
+| `b1_63_el_pintalabios.webp` | el pintalabios | губная помада |
+| `b1_63_estupido_a.webp` | estúpido/a | глупый, дурацкий |
+| `b1_63_flaco_a.webp` | flaco/a | худой, тощий |
+| `b1_63_hablador_a.webp` | hablador/a | разговорчивый, болтливый |
+| `b1_63_indeciso_a.webp` | indeciso/a | нерешительный |
+| `b1_63_independiente.webp` | independiente | независимый, самостоятельный |
+| `b1_63_injusto_a.webp` | injusto/a | несправедливый |
+| `b1_63_inseguro_a.webp` | inseguro/a | неуверенный; небезопасный |
+| `b1_63_irresponsable.webp` | irresponsable | безответственный |
+| `b1_63_la_manicura.webp` | la manicura | маникюр |
+| `b1_63_la_personalidad.webp` | la personalidad | личность, индивидуальность |
+| `b1_63_majo_a.webp` | majo/a | славный, приятный (о людях) |
+| `b1_63_modesto_a.webp` | modesto/a | скромный |
+| `b1_63_parecer_mas_joven_de_lo_que_es.webp` | parecer más joven de lo que es | выглядеть моложе своих лет |
+| `b1_63_sensible.webp` | sensible | чувствительный |
+| `b1_63_tolerante.webp` | tolerante | терпимый |
+| `b1_63_torpe.webp` | torpe | неуклюжий |
+| `b1_63_transformarse.webp` | transformarse | преображаться, превращаться |
+| `b1_63_vago_a.webp` | vago/a | ленивый |
+| `b1_63_verdadero_a.webp` | verdadero/a | настоящий, истинный |
+| `b1_64_a_partir_de.webp` | a partir de | начиная с |
+| `b1_64_actualmente.webp` | actualmente | в настоящее время, сейчас |
+| `b1_64_antes_de_cristo.webp` | antes de Cristo | до нашей эры |
+| `b1_64_aproximado_a.webp` | aproximado/a | примерный |
+| `b1_64_cruel.webp` | cruel | жестокий |
+| `b1_64_el_acontecimiento.webp` | el acontecimiento | событие |
+| `b1_64_el_campesino_la_campesina.webp` | el campesino / la campesina | крестьянин / крестьянка |
+| `b1_64_el_capitan.webp` | el capitán | капитан |
+| `b1_64_el_cura.webp` | el cura | священник |
+| `b1_64_el_esclavo_la_esclava.webp` | el esclavo / la esclava | раб / рабыня |
+| `b1_64_el_frente.webp` | el frente | фронт; перед |
+| `b1_64_el_judio_la_judia.webp` | el judío / la judía | еврей / еврейка; еврейский |
+| `b1_64_el_la_militar.webp` | el / la militar | военный |
+| `b1_64_el_origen.webp` | el origen | происхождение, начало |
+| `b1_64_fundar.webp` | fundar | основывать |
+| `b1_64_gobernar.webp` | gobernar | править, управлять |
+| `b1_64_la_batalla.webp` | la batalla | сражение, битва |
+| `b1_64_la_bomba.webp` | la bomba | бомба; насос |
+| `b1_64_la_conquista.webp` | la conquista | завоевание |
+| `b1_64_la_nacion.webp` | la nación | нация, государство |
+| `b1_64_la_torre.webp` | la torre | башня |
+| `b1_64_latinoamericano_a.webp` | latinoamericano/a | латиноамериканский |
+| `b1_64_luchar.webp` | luchar | бороться, сражаться |
+| `b1_64_medieval.webp` | medieval | средневековый |
+| `b1_64_navegar.webp` | navegar | плавать на корабле; сидеть в интернете |
+| `b1_64_poderoso_a.webp` | poderoso/a | могущественный, мощный |
+| `b1_64_retirarse.webp` | retirarse | отступать, уходить |
+| `b1_64_romano_a.webp` | romano/a | римский; римлянин |
+| `b1_64_unirse.webp` | unirse | объединяться, присоединяться |
+| `b1_65_creativo_a.webp` | creativo/a | творческий |
+| `b1_65_el_arpa_f.webp` | el arpa (f) | арфа |
+| `b1_65_el_comienzo.webp` | el comienzo | начало |
+| `b1_65_el_diablo.webp` | el diablo | дьявол, чёрт |
+| `b1_65_el_ensayo.webp` | el ensayo | эссе; репетиция |
+| `b1_65_el_estilo.webp` | el estilo | стиль |
+| `b1_65_el_extraterrestre.webp` | el extraterrestre | инопланетянин |
+| `b1_65_el_la_amante.webp` | el / la amante | любовник, любовница; любитель |
+| `b1_65_el_pensamiento.webp` | el pensamiento | мысль |
+| `b1_65_el_poeta_la_poeta.webp` | el poeta / la poeta | поэт / поэтесса |
+| `b1_65_el_taquillero_la_taquillera.webp` | el taquillero / la taquillera | кассир / кассирша |
+| `b1_65_el_terror.webp` | el terror | ужас |
+| `b1_65_el_uno_al_otro.webp` | el uno al otro | друг друга |
+| `b1_65_el_verso.webp` | el verso | стих, стихотворная строка |
+| `b1_65_en_directo.webp` | en directo | в прямом эфире, вживую |
+| `b1_65_grabar.webp` | grabar | записывать |
+| `b1_65_gratuito_a.webp` | gratuito/a | бесплатный |
+| `b1_65_imaginario_a.webp` | imaginario/a | воображаемый |
+| `b1_65_la_fama.webp` | la fama | слава, известность |
+| `b1_65_la_grabacion.webp` | la grabación | запись |
+| `b1_65_la_imagen.webp` | la imagen | изображение, образ |
+| `b1_65_la_localidad.webp` | la localidad | место, билет (в театр); населённый пункт |
+| `b1_65_la_tragedia.webp` | la tragedia | трагедия |
+| `b1_65_magico_a.webp` | mágico/a | волшебный |
+| `b1_65_original.webp` | original | оригинальный |
+| `b1_65_publicar.webp` | publicar | опубликовать |
+| `b1_65_releer.webp` | releer | перечитывать |
+| `b1_65_sentimental.webp` | sentimental | сентиментальный |
+| `b1_66_a_mi_gusto.webp` | a mi gusto | на мой вкус, по своему вкусу |
+| `b1_66_adornado_a.webp` | adornado/a | украшенный |
+| `b1_66_al_aire_libre.webp` | al aire libre | на свежем воздухе |
+| `b1_66_coleccionar.webp` | coleccionar | коллекционировать |
+| `b1_66_el_campeonato.webp` | el campeonato | чемпионат |
+| `b1_66_el_nadador_la_nadadora.webp` | el nadador / la nadadora | пловец / пловчиха |
+| `b1_66_el_rompecabezas.webp` | el rompecabezas | пазл, головоломка |
+| `b1_66_el_santo_la_santa.webp` | el santo / la santa | святой / святая; именины |
+| `b1_66_guay.webp` | guay | классный, здорово |
+| `b1_66_la_competicion.webp` | la competición | соревнование |
+| `b1_66_la_feria.webp` | la feria | ярмарка |
+| `b1_66_la_mascara.webp` | la máscara | маска |
+| `b1_66_la_pesca.webp` | la pesca | рыбалка |
+| `b1_66_marcar_un_gol.webp` | marcar un gol | забить гол |
+| `b1_66_mundial.webp` | mundial | мировой |
+| `b1_66_ni_hablar.webp` | ni hablar | ни за что, и речи быть не может |
+| `b1_66_probar_suerte.webp` | probar suerte | попытать счастья |
+| `b1_66_ser_aficionado_a_a.webp` | ser aficionado/a a | увлекаться, быть любителем |
+| `b1_66_toda_clase_de.webp` | toda clase de | всевозможные, всякого рода |
+| `b1_66_tomar_parte_en.webp` | tomar parte en | принимать участие в |
+| `b1_67_quien_lo_diria.webp` | ¡quién lo diría! | кто бы мог подумать! |
+| `b2_68_de_antemano.webp` | de antemano | заранее |
+| `b2_68_declarar.webp` | declarar | заявлять; декларировать |
+| `b2_68_el_bautizo.webp` | el bautizo | крестины |
+| `b2_68_el_heredero_la_heredera.webp` | el heredero / la heredera | наследник, наследница |
+| `b2_68_el_inventario.webp` | el inventario | опись имущества |
+| `b2_68_el_notario_la_notaria.webp` | el notario / la notaria | нотариус |
+| `b2_68_entrar_en_vigor.webp` | entrar en vigor | вступать в силу |
+| `b2_68_hacerse_cargo_de.webp` | hacerse cargo de | брать на себя, отвечать за |
+| `b2_68_hay_que_ver.webp` | hay que ver | надо же, подумать только |
+| `b2_68_inmobiliario_a.webp` | inmobiliario/a | относящийся к недвижимости |
+| `b2_68_la_burocracia.webp` | la burocracia | бюрократия |
+| `b2_68_la_finca.webp` | la finca | имение, загородный участок с домом |
+| `b2_68_la_herencia.webp` | la herencia | наследство |
+| `b2_68_no_obstante.webp` | no obstante | однако, тем не менее |
+| `b2_68_noble.webp` | noble | благородный; знатный |
+| `b2_68_quedarse_con_la_boca_abierta.webp` | quedarse con la boca abierta | остолбенеть, открыть рот от удивления |
+| `b2_68_ser_de_buen_genio.webp` | ser de buen genio | быть добродушным, иметь лёгкий характер |
+| `b2_68_un_sinfin_de.webp` | un sinfín de | бесконечное множество |
+| `b2_68_vamos_tirando.webp` | vamos tirando | потихоньку, живём помаленьку |
+| `b2_68_visto_que.webp` | visto que | ввиду того что, раз уж |
+| `b2_69_de_golpe.webp` | de golpe | вдруг, резко |
+| `b2_69_desarreglar.webp` | desarreglar | устраивать беспорядок |
+| `b2_69_descorrer_las_cortinas.webp` | descorrer las cortinas | раздвигать занавески (задёргивать — correr) |
+| `b2_69_desocupado_a.webp` | desocupado/a | свободный, незанятый |
+| `b2_69_el_aparador.webp` | el aparador | буфет (мебель) |
+| `b2_69_el_bufete.webp` | el bufete | адвокатская контора; (редко) буфет |
+| `b2_69_el_cadaver.webp` | el cadáver | труп, тело |
+| `b2_69_el_divan.webp` | el diván | диван, кушетка |
+| `b2_69_el_hueco.webp` | el hueco | дыра, пустое место, просвет |
+| `b2_69_el_mobiliario.webp` | el mobiliario | мебель, обстановка |
+| `b2_69_el_reflejo.webp` | el reflejo | отражение, отблеск |
+| `b2_69_el_trastero.webp` | el trastero | кладовка, чулан |
+| `b2_69_en_esto.webp` | en esto | и тут, в этот момент |
+| `b2_69_hacerse_el_muerto_la_muerta.webp` | hacerse el muerto / la muerta | притворяться мёртвым |
+| `b2_69_inexplicable.webp` | inexplicable | необъяснимый |
+| `b2_69_la_linterna.webp` | la linterna | фонарик |
+| `b2_69_maldito_a.webp` | maldito/a | проклятый |
+| `b2_69_oval.webp` | oval | овальный |
+| `b2_69_plegable.webp` | plegable | складной |
+| `b2_69_ponersele_a_uno_los_pelos_de_punta.webp` | ponérsele a uno los pelos de punta | волосы встают дыбом |
+| `b2_69_por_si_las_moscas.webp` | por si las moscas | на всякий случай |
+| `b2_69_rondar.webp` | rondar | бродить, ходить вокруг |
+| `b2_69_sombrio_a.webp` | sombrío/a | мрачный, тёмный |
+| `b2_69_tropezar_con.webp` | tropezar con | споткнуться о; наткнуться на |
+| `b2_70_abastecerse_de.webp` | abastecerse de | запасаться (чем-либо) |
+| `b2_70_aislar.webp` | aislar | отрезать, изолировать |
+| `b2_70_alerta.webp` | alerta | начеку, настороже |
+| `b2_70_brusco_a.webp` | brusco/a | резкий |
+| `b2_70_continuo_a.webp` | continuo/a | непрерывный, постоянный |
+| `b2_70_derretirse.webp` | derretirse | таять |
+| `b2_70_echar_un_cable.webp` | echar un cable | выручить, протянуть руку помощи |
+| `b2_70_el_aislamiento.webp` | el aislamiento | изоляция |
+| `b2_70_el_alud.webp` | el alud | снежная лавина, обвал |
+| `b2_70_el_deshielo.webp` | el deshielo | оттепель, таяние снега |
+| `b2_70_el_reno.webp` | el reno | северный олень |
+| `b2_70_el_suministro.webp` | el suministro | поставка, снабжение, подача |
+| `b2_70_el_tramo.webp` | el tramo | участок (дороги), пролёт |
+| `b2_70_escaso_a.webp` | escaso/a | скудный, недостаточный |
+| `b2_70_espeso_a.webp` | espeso/a | густой |
+| `b2_70_extremadamente.webp` | extremadamente | чрезвычайно, крайне |
+| `b2_70_helador_a.webp` | helador/a | леденящий, ледяной |
+| `b2_70_invernal.webp` | invernal | зимний |
+| `b2_70_la_prediccion.webp` | la predicción | прогноз, предсказание |
+| `b2_70_meteorologico_a.webp` | meteorológico/a | метеорологический, погодный |
+| `b2_70_no_se_te_ocurra_infinitivo.webp` | no se te ocurra + infinitivo | даже не вздумай |
+| `b2_70_oscilar.webp` | oscilar | колебаться |
+| `b2_70_preventivo_a.webp` | preventivo/a | предупредительный, профилактический |
+| `b2_70_quedarse_incomunicado_a.webp` | quedarse incomunicado/a | остаться без связи и дороги |
+| `b2_70_repentino_a.webp` | repentino/a | внезапный, неожиданный |
+| `b2_70_salvo.webp` | salvo | кроме, за исключением |
+| `b2_71_aceitunado_a.webp` | aceitunado/a | смуглый, оливковый (о коже) |
+| `b2_71_alargado_a.webp` | alargado/a | вытянутый, продолговатый |
+| `b2_71_arrogante.webp` | arrogante | высокомерный, спесивый |
+| `b2_71_avaro_a.webp` | avaro/a | скупой, жадный |
+| `b2_71_bondadoso_a.webp` | bondadoso/a | добрый, добросердечный |
+| `b2_71_canoso_a.webp` | canoso/a | седой, с сединой |
+| `b2_71_caoba.webp` | caoba | (цвета) красного дерева |
+| `b2_71_cobrizo_a.webp` | cobrizo/a | медно-рыжий, медный |
+| `b2_71_culto_a.webp` | culto/a | образованный, культурный |
+| `b2_71_de_cierta_edad.webp` | de cierta edad | в возрасте, немолодой |
+| `b2_71_de_edad_muy_avanzada.webp` | de edad muy avanzada | преклонного возраста |
+| `b2_71_decente.webp` | decente | порядочный, приличный |
+| `b2_71_distinguirse_de_por.webp` | distinguirse de / por | отличаться от / чем-либо |
+| `b2_71_el_parentesco.webp` | el parentesco | родство |
+| `b2_71_ingenioso_a.webp` | ingenioso/a | остроумный, хитроумный |
+| `b2_71_la_arruga.webp` | la arruga | морщина; складка |
+| `b2_71_la_modestia.webp` | la modestia | скромность |
+| `b2_71_la_pinta.webp` | la pinta | вид, внешность |
+| `b2_71_las_pestanyas_largas.webp` | las pestañas largas | длинные ресницы |
+| `b2_71_los_labios_gruesos.webp` | los labios gruesos | полные губы |
+| `b2_71_los_rasgos_marcados.webp` | los rasgos marcados | резкие черты лица |
+| `b2_71_los_rasgos_menudos.webp` | los rasgos menudos | мелкие черты лица |
+| `b2_71_malicioso_a.webp` | malicioso/a | злорадный, ехидный |
+| `b2_71_pretencioso_a.webp` | pretencioso/a | претенциозный, с большими претензиями |
+| `b2_71_reparar_en.webp` | reparar en | обращать внимание на, замечать |
+| `b2_71_rubio_ceniza.webp` | rubio ceniza | пепельно-русый |
+| `b2_71_un_hombre_hecho_y_derecho.webp` | un hombre hecho y derecho | взрослый, состоявшийся мужчина |
+| `b2_72_andino_a.webp` | andino/a | андский |
+| `b2_72_ansioso_a.webp` | ansioso/a | нетерпеливый, тревожный |
+| `b2_72_aportar.webp` | aportar | вносить (вклад), привносить |
+| `b2_72_atrevido_a.webp` | atrevido/a | смелый, дерзкий |
+| `b2_72_calificado_a.webp` | calificado/a | квалифицированный |
+| `b2_72_capacitado_a.webp` | capacitado/a | способный, подготовленный |
+| `b2_72_complementario_a.webp` | complementario/a | дополнительный, взаимодополняющий |
+| `b2_72_consigo.webp` | consigo | с собой, с самим собой |
+| `b2_72_de_la_mano_de.webp` | de la mano de | с помощью, под руководством |
+| `b2_72_de_pasada.webp` | de pasada | мимоходом, вскользь |
+| `b2_72_deseable.webp` | deseable | желательный |
+| `b2_72_el_entrevistado_la_entrevistada.webp` | el entrevistado, la entrevistada | собеседуемый, интервьюируемый |
+| `b2_72_energico_a.webp` | enérgico/a | энергичный |
+| `b2_72_enumerar.webp` | enumerar | перечислять |
+| `b2_72_esencial.webp` | esencial | главный, основной |
+| `b2_72_fluido_a.webp` | fluido/a | свободный, беглый (о языке) |
+| `b2_72_indispensable.webp` | indispensable | необходимый, обязательный |
+| `b2_72_ir_al_grano.webp` | ir al grano | переходить к делу |
+| `b2_72_la_convivencia.webp` | la convivencia | совместная жизнь |
+| `b2_72_la_determinacion.webp` | la determinación | решимость |
+| `b2_72_la_disponibilidad.webp` | la disponibilidad | доступность, готовность работать |
+| `b2_72_la_expectativa.webp` | la expectativa | ожидание (чего-либо) |
+| `b2_72_no_tener_inconveniente.webp` | no tener inconveniente | не иметь ничего против |
+| `b2_72_sin_mas.webp` | sin más | просто так, без лишних слов |
+| `b2_72_sustituir_a.webp` | sustituir (a) | замещать, заменять |
+| `b2_72_vacante.webp` | vacante | вакантный, свободный |
+| `b2_73_arrimar_el_hombro.webp` | arrimar el hombro | подставить плечо, взяться всем вместе |
+| `b2_73_cotizar.webp` | cotizar | делать взносы (на пенсию) |
+| `b2_73_currar.webp` | currar | работать, вкалывать |
+| `b2_73_currarselo.webp` | currárselo | постараться, вложить душу |
+| `b2_73_ejercer_de.webp` | ejercer (de) | работать по специальности |
+| `b2_73_el_autonomo_la_autonoma.webp` | el autónomo, la autónoma | самозанятый |
+| `b2_73_el_contrato_basura.webp` | el contrato basura | кабальный, ненадёжный договор |
+| `b2_73_el_currito.webp` | el currito | простой работяга |
+| `b2_73_el_enchufado_la_enchufada.webp` | el enchufado, la enchufada | блатной, устроенный по знакомству |
+| `b2_73_el_periodo_de_prueba.webp` | el período de prueba | испытательный срок |
+| `b2_73_el_sueldo_neto.webp` | el sueldo neto | чистая зарплата, «на руки» |
+| `b2_73_en_negro.webp` | en negro | вчёрную, неофициально |
+| `b2_73_gestionar.webp` | gestionar | управлять, вести (дела) |
+| `b2_73_hacerse_fijo_a.webp` | hacerse fijo/a | попасть в постоянный штат |
+| `b2_73_la_explotacion_laboral.webp` | la explotación laboral | трудовая эксплуатация |
+| `b2_73_la_hora_extra.webp` | la hora extra | сверхурочный час |
+| `b2_73_la_nomina.webp` | la nómina | расчётный листок; зарплата |
+| `b2_73_ponerse_las_pilas.webp` | ponerse las pilas | взяться за ум, собраться |
+| `b2_73_retribuir.webp` | retribuir | оплачивать (труд), вознаграждать |
+| `b2_73_sin_cobrar_un_duro.webp` | sin cobrar un duro | не получив ни гроша |
+| `b2_73_tener_madera_de.webp` | tener madera de | иметь задатки (кого-либо) |
+| `b2_74_a_condicion_de.webp` | a condición de | при условии (что) |
+| `b2_74_a_plazos.webp` | a plazos | в рассрочку |
+| `b2_74_adquirir.webp` | adquirir | приобретать |
+| `b2_74_agotar.webp` | agotar | исчерпывать; изматывать |
+| `b2_74_andar_mal_de.webp` | andar mal de | быть не в порядке с чем-либо; не хватать |
+| `b2_74_anticipar.webp` | anticipar | делать раньше срока; выдавать аванс |
+| `b2_74_arriesgar.webp` | arriesgar | рисковать |
+| `b2_74_de_sobra.webp` | de sobra | с избытком, с лихвой |
+| `b2_74_el_balance.webp` | el balance | баланс; итог |
+| `b2_74_el_capricho.webp` | el capricho | каприз, прихоть |
+| `b2_74_en_cierta_manera.webp` | en cierta manera | в каком-то смысле |
+| `b2_74_en_funcion_de.webp` | en función de | в зависимости от |
+| `b2_74_en_ningun_caso.webp` | en ningún caso | ни в коем случае |
+| `b2_74_estrategico.webp` | estratégico | стратегический |
+| `b2_74_favorable.webp` | favorable | благоприятный |
+| `b2_74_imprescindible.webp` | imprescindible | необходимый, незаменимый |
+| `b2_74_la_aportacion_economica.webp` | la aportación económica | денежный взнос |
+| `b2_74_la_casa_de_comercio.webp` | la casa de comercio | торговая фирма (устаревшее) |
+| `b2_74_la_demanda.webp` | la demanda | спрос |
+| `b2_74_la_hipoteca.webp` | la hipoteca | ипотека |
+| `b2_74_la_inflacion.webp` | la inflación | инфляция |
+| `b2_74_la_inversion.webp` | la inversión | вложение денег, инвестиция |
+| `b2_74_los_gastos_de_comunidad.webp` | los gastos de comunidad | коммунальные взносы на содержание дома |
+| `b2_74_no_me_da_la_gana.webp` | (no) me da la gana | (не) хочу, и всё тут |
+| `b2_74_persuadir.webp` | persuadir | убеждать, склонять |
+| `b2_74_por_igual.webp` | por igual | поровну, в равной мере |
+| `b2_74_rentable.webp` | rentable | прибыльный, выгодный |
+| `b2_74_restante.webp` | restante | оставшийся |
+| `b2_74_rotundamente.webp` | rotundamente | наотрез, категорически |
+| `b2_75_amarillento.webp` | amarillento | желтоватый, пожелтевший |
+| `b2_75_anaranjado.webp` | anaranjado | оранжеватый |
+| `b2_75_beis.webp` | beis | бежевый |
+| `b2_75_celeste.webp` | celeste | небесно-голубой |
+| `b2_75_dar_en_el_blanco.webp` | dar en el blanco | попасть в точку, в яблочко |
+| `b2_75_de_eso_nada.webp` | de eso nada | ничего подобного, ещё чего |
+| `b2_75_de_lo_mas_adj.webp` | de lo más + adj. | крайне, пре- (весьма) |
+| `b2_75_dorado.webp` | dorado | золотистый |
+| `b2_75_el_burdeos.webp` | el burdeos | бордо |
+| `b2_75_el_chico_modelo.webp` | el chico modelo | образцовый парень |
+| `b2_75_el_color_berenjena.webp` | el color berenjena | баклажанный цвет |
+| `b2_75_el_color_carne.webp` | el color carne | телесный цвет |
+| `b2_75_el_fucsia.webp` | el fucsia | фуксия |
+| `b2_75_el_pais_satelite.webp` | el país satélite | страна-сателлит |
+| `b2_75_el_verde_aceituna.webp` | el verde aceituna | оливковый цвет |
+| `b2_75_hortera.webp` | hortera | безвкусный, пошлый |
+| `b2_75_la_comida_basura.webp` | la comida basura | фастфуд, вредная еда |
+| `b2_75_la_familia_bien.webp` | la familia bien | состоятельная, «приличная» семья |
+| `b2_75_la_hora_punta.webp` | la hora punta | час пик |
+| `b2_75_lila.webp` | lila | сиреневый, лиловый |
+| `b2_75_no_es_para_tanto.webp` | no es para tanto | не так всё страшно, не стоит того |
+| `b2_75_no_tener_nada_de_adj.webp` | no tener nada de + adj. | вовсе не быть (каким-л.) |
+| `b2_75_pasable.webp` | pasable | сносный, терпимый |
+| `b2_75_plateado.webp` | plateado | серебристый |
+| `b2_75_rojizo.webp` | rojizo | красноватый, рыжеватый |
+| `b2_75_verdoso.webp` | verdoso | зеленоватый |
+| `b2_76_abrochar.webp` | abrochar | застёгивать (пуговицы, кнопки, ремень) |
+| `b2_76_absorber.webp` | absorber | впитывать |
+| `b2_76_bordado.webp` | bordado | вышитый |
+| `b2_76_como_si.webp` | como si | как будто, словно |
+| `b2_76_con_sumo_cuidado.webp` | con sumo cuidado | с превеликой осторожностью |
+| `b2_76_distintivo.webp` | distintivo | отличительный, характерный |
+| `b2_76_el_abrigo_de_pieles.webp` | el abrigo de pieles | шуба |
+| `b2_76_el_lino.webp` | el lino | лён |
+| `b2_76_el_pulover.webp` | el pulóver | пуловер; на Кубе — футболка |
+| `b2_76_el_tejido.webp` | el tejido | ткань |
+| `b2_76_el_textil.webp` | el textil | текстиль, текстильное производство |
+| `b2_76_el_traje_de_calle.webp` | el traje de calle | повседневный костюм |
+| `b2_76_gastar_los_zapatos.webp` | gastar los zapatos | износить, стоптать туфли |
+| `b2_76_hacerse_un_traje_a_la_medida.webp` | hacerse un traje a la medida | сшить себе костюм на заказ |
+| `b2_76_la_americana_de_una_fila.webp` | la americana de una fila | однобортный пиджак |
+| `b2_76_la_cadenita.webp` | la cadenita | цепочка |
+| `b2_76_la_paja.webp` | la paja | солома |
+| `b2_76_la_parka.webp` | la parka | парка |
+| `b2_76_la_sortija.webp` | la sortija | перстень, кольцо с камнем |
+| `b2_76_la_vestimenta.webp` | la vestimenta | одежда, облачение |
+| `b2_76_llamativo.webp` | llamativo | броский, вызывающий |
+| `b2_76_los_articulos_de_genero_de_punto.webp` | los artículos de género de punto | трикотажные изделия |
+| `b2_76_lucir.webp` | lucir | блистать; носить с гордостью |
+| `b2_76_oportunidades.webp` | oportunidades | «отдел уценённых товаров» |
+| `b2_76_por_el_estilo.webp` | por el estilo | в этом роде |
+| `b2_76_retocar.webp` | retocar | подправить, доделать |
+| `b2_76_sofisticado.webp` | sofisticado | изысканный, утончённый |
+| `b2_76_vistoso.webp` | vistoso | яркий, нарядный |
+| `b2_76_voluminoso.webp` | voluminoso | объёмный, громоздкий |
+| `b2_77_abrir_el_apetito.webp` | abrir el apetito | возбуждать аппетит |
+| `b2_77_ahumado.webp` | ahumado | копчёный |
+| `b2_77_alinyar.webp` | aliñar | заправлять (салат) |
+| `b2_77_cavar.webp` | cavar | копать, вскапывать |
+| `b2_77_el_cilantro.webp` | el cilantro | кинза, кориандр |
+| `b2_77_el_corral.webp` | el corral | загон, скотный двор |
+| `b2_77_el_higo.webp` | el higo | инжир |
+| `b2_77_el_laurel.webp` | el laurel | лавр; лавровый лист |
+| `b2_77_el_lote_de_mercancias.webp` | el lote de mercancías | партия товаров |
+| `b2_77_el_plato_precocinado.webp` | el plato precocinado | полуфабрикат |
+| `b2_77_el_salami.webp` | el salami | салями |
+| `b2_77_el_utensilio.webp` | el utensilio | инструмент, приспособление |
+| `b2_77_la_abundancia.webp` | la abundancia | обилие, изобилие |
+| `b2_77_la_alcachofa.webp` | la alcachofa | артишок |
+| `b2_77_la_bola_de_queso.webp` | la bola de queso | головка сыра |
+| `b2_77_la_hierbabuena.webp` | la hierbabuena | мята |
+| `b2_77_la_hortaliza.webp` | la hortaliza | овощ, зелень |
+| `b2_77_la_manteca.webp` | la manteca | смалец, жир |
+| `b2_77_la_mortadela.webp` | la mortadela | мортаделла, варёная колбаса |
+| `b2_77_la_rodaja.webp` | la rodaja | кружочек, ломтик |
+| `b2_77_la_toronja.webp` | la toronja | грейпфрут |
+| `b2_77_las_especias.webp` | las especias | специи |
+| `b2_77_moler.webp` | moler | молоть, размалывать |
+| `b2_77_nutritivo.webp` | nutritivo | питательный |
+| `b2_77_primaveral.webp` | primaveral | весенний |
+| `b2_77_rallar.webp` | rallar | тереть (на тёрке) |
+| `b2_77_un_hambre_de_perros.webp` | un hambre de perros | волчий голод |
+| `b2_77_untar.webp` | untar | намазывать |
+| `b2_77_virgen.webp` | virgen | нерафинированный; девственный, нетронутый |
+| `b2_78_bien_cargado.webp` | bien cargado | крепкий (о кофе, чае) |
+| `b2_78_certificar.webp` | certificar | отправлять заказным; удостоверять |
+| `b2_78_conferencias.webp` | Conferencias | междугородная телефонная станция (вывеска) |
+| `b2_78_el_abonado.webp` | el abonado | абонент |
+| `b2_78_el_apartado_de_correos.webp` | el apartado de correos | абонентский ящик |
+| `b2_78_el_buro_de_informacion.webp` | el buró de información | справочное бюро |
+| `b2_78_el_distrito_postal.webp` | el distrito postal | почтовый округ |
+| `b2_78_el_giro_postal.webp` | el giro postal | почтовый перевод |
+| `b2_78_el_individuo.webp` | el individuo | индивид, лицо; субъект |
+| `b2_78_el_palacio_de_comunicaciones.webp` | el Palacio de Comunicaciones | бывший Главпочтамт Мадрида |
+| `b2_78_el_presentimiento.webp` | el presentimiento | предчувствие |
+| `b2_78_el_pretexto.webp` | el pretexto | предлог, отговорка |
+| `b2_78_el_remitente.webp` | el remitente | отправитель |
+| `b2_78_el_telefonillo.webp` | el telefonillo | домофон |
+| `b2_78_el_telegrafo.webp` | el telégrafo | телеграф |
+| `b2_78_enviar_como_impreso.webp` | enviar como impreso | посылать бандеролью |
+| `b2_78_incomprensible.webp` | incomprensible | непонятный |
+| `b2_78_intuir.webp` | intuir | предчувствовать, угадывать чутьём |
+| `b2_78_la_central.webp` | la Central | телефонная станция |
+| `b2_78_la_suposicion.webp` | la suposición | предположение, догадка |
+| `b2_78_ocultar.webp` | ocultar | скрывать, прятать |
+| `b2_78_simultaneo.webp` | simultáneo | одновременный |
+| `b2_78_sucesivamente.webp` | sucesivamente | последовательно, один за другим |
+| `b2_78_susurrar.webp` | susurrar | шептать |
+| `b2_79_bilingue.webp` | bilingüe | двуязычный |
+| `b2_79_bloquearse.webp` | bloquearse | впадать в ступор, теряться |
+| `b2_79_chapurrear.webp` | chapurrear | лопотать, говорить кое-как |
+| `b2_79_clandestino.webp` | clandestino | нелегальный, подпольный |
+| `b2_79_comunitario.webp` | comunitario | относящийся к ЕС; общий, общинный |
+| `b2_79_el_prejuicio.webp` | el prejuicio | предрассудок, предубеждение |
+| `b2_79_entablar.webp` | entablar | завязывать (разговор, отношения) |
+| `b2_79_hablando_se_entiende_la_gente.webp` | Hablando se entiende la gente | За разговором всегда можно договориться |
+| `b2_79_la_idea_preconcebida.webp` | la idea preconcebida | предвзятое мнение, стереотип |
+| `b2_79_la_regularizacion.webp` | la regularización | легализация, урегулирование статуса |
+| `b2_79_la_xenofobia.webp` | la xenofobia | ксенофобия |
+| `b2_79_me_lo_has_quitado_de_la_boca.webp` | me lo has quitado de la boca | ты снял это у меня с языка |
+| `b2_79_no_caigo.webp` | no caigo | что-то не припоминаю |
+| `b2_79_no_entender_ni_jota.webp` | no entender ni jota | не понимать ни бельмеса |
+| `b2_79_seguir_en_pie.webp` | seguir en pie | оставаться в силе |
+| `b2_79_ser_negado_para.webp` | ser negado para | не иметь способностей к чему-либо |
+| `b2_80_ampliar.webp` | ampliar | расширять, увеличивать, продлевать |
+| `b2_80_atascarse.webp` | atascarse | засоряться, застревать |
+| `b2_80_contemporaneo.webp` | contemporáneo | современный |
+| `b2_80_deshacerse.webp` | deshacerse | распадаться, растворяться |
+| `b2_80_efectuar.webp` | efectuar | осуществлять, выполнять |
+| `b2_80_el_andamio.webp` | el andamio | строительные леса |
+| `b2_80_el_campanario.webp` | el campanario | колокольня |
+| `b2_80_el_carrete.webp` | el carrete | фотоплёнка |
+| `b2_80_el_equipamiento.webp` | el equipamiento | оснащение, оборудование |
+| `b2_80_el_manejo.webp` | el manejo | управление, обращение (с чем-либо) |
+| `b2_80_el_marmol.webp` | el mármol | мрамор |
+| `b2_80_el_pozo.webp` | el pozo | колодец |
+| `b2_80_el_roble.webp` | el roble | дуб |
+| `b2_80_ensanchar.webp` | ensanchar | расширять, растягивать |
+| `b2_80_la_fundacion.webp` | la fundación | основание; фонд |
+| `b2_80_la_moqueta.webp` | la moqueta | ковролин |
+| `b2_80_la_naturaleza_muerta.webp` | la naturaleza muerta | натюрморт |
+| `b2_80_modernista.webp` | modernista | в стиле модерн |
+| `b2_80_modernizado.webp` | modernizado | модернизированный |
+| `b2_80_para_colmo.webp` | para colmo | в довершение всего |
+| `b2_80_por_encargo_de.webp` | por encargo de | по поручению |
+| `b2_80_predominar.webp` | predominar | преобладать, доминировать |
+| `b2_81_apetitoso.webp` | apetitoso | аппетитный |
+| `b2_81_comer_al_cubierto.webp` | comer al cubierto | есть комплексный обед |
+| `b2_81_culinario.webp` | culinario | кулинарный |
+| `b2_81_devorar.webp` | devorar | пожирать, проглатывать |
+| `b2_81_el_caviar.webp` | el caviar | чёрная икра |
+| `b2_81_el_champan_semiseco.webp` | el champán semiseco | полусухое шампанское |
+| `b2_81_el_compas.webp` | el compás | ритм, такт |
+| `b2_81_el_conyac.webp` | el coñac | коньяк |
+| `b2_81_el_debut.webp` | el debut | дебют |
+| `b2_81_el_ganso.webp` | el ganso | гусь |
+| `b2_81_el_pimentero.webp` | el pimentero | перечница |
+| `b2_81_el_solomillo.webp` | el solomillo | вырезка, филе |
+| `b2_81_el_trago.webp` | el trago | глоток |
+| `b2_81_excepcional.webp` | excepcional | исключительный, выдающийся |
+| `b2_81_exquisito.webp` | exquisito | изысканный, превосходный |
+| `b2_81_la_bodega.webp` | la bodega | винный погреб |
+| `b2_81_la_brocheta.webp` | la brocheta | шашлычок на шпажке |
+| `b2_81_la_copita.webp` | la copita | рюмка, стопка |
+| `b2_81_la_cumbia.webp` | la cumbia | кумбия |
+| `b2_81_la_excelencia.webp` | la excelencia | совершенство, высокий уровень |
+| `b2_81_la_hoguera.webp` | la hoguera | костёр |
+| `b2_81_la_langosta.webp` | la langosta | лангуст |
+| `b2_81_la_ostra.webp` | la ostra | устрица |
+| `b2_81_la_parrillada.webp` | la parrillada | ассорти на гриле |
+| `b2_81_la_porcelana.webp` | la porcelana | фарфор |
+| `b2_81_los_rinyones.webp` | los riñones | почки |
+| `b2_81_por_excelencia.webp` | por excelencia | главный, самый что ни на есть |
+| `b2_81_repleto.webp` | repleto | переполненный, битком набитый |
+| `b2_81_sobre_gustos_no_hay_nada_escrito.webp` | sobre gustos no hay nada escrito | о вкусах не спорят |
+| `b2_81_soso.webp` | soso | пресный, несолёный; скучный |
+| `b2_81_veraniego.webp` | veraniego | летний |
+| `b2_82_a_todo_cristo.webp` | a todo cristo | всем подряд, всех |
+| `b2_82_a_todo_gas.webp` | a todo gas | на полной скорости |
+| `b2_82_algo_para_picar.webp` | algo para picar | что-нибудь перекусить |
+| `b2_82_de_chuparse_los_dedos.webp` | de chuparse los dedos | пальчики оближешь |
+| `b2_82_de_miedo.webp` | de miedo | потрясающе; жутко хорошо |
+| `b2_82_de_primera.webp` | de primera | первоклассный, отличный |
+| `b2_82_el_estupefaciente.webp` | el estupefaciente | наркотическое вещество |
+| `b2_82_guardar_cola.webp` | guardar cola | стоять в очереди |
+| `b2_82_la_calada.webp` | la calada | затяжка (сигаретой) |
+| `b2_82_la_chorrada.webp` | la chorrada | ерунда, чушь |
+| `b2_82_la_panda.webp` | la panda | компашка; шайка |
+| `b2_82_la_piba.webp` | la piba | девчонка |
+| `b2_82_la_tasca.webp` | la tasca | закусочная, маленький бар старого образца |
+| `b2_82_mogollon_de.webp` | mogollón de | куча, уйма |
+| `b2_82_ni_un_alma.webp` | ni un alma | ни души |
+| `b2_82_no_falla.webp` | no falla | действует безотказно |
+| `b2_82_ponerse_morado.webp` | ponerse morado | объесться, наесться до отвала |
+| `b2_82_un_pelin.webp` | un pelín | чуточку, капельку |
+| `b2_83_con_antelacion.webp` | con antelación | заранее, заблаговременно |
+| `b2_83_consentir.webp` | consentir | позволять, допускать |
+| `b2_83_decepcionante.webp` | decepcionante | разочаровывающий |
+| `b2_83_desafortunado.webp` | desafortunado | неудачный; невезучий |
+| `b2_83_el_cosmetologo.webp` | el cosmetólogo | косметолог |
+| `b2_83_el_esmalte_para_las_unyas.webp` | el esmalte para las uñas | лак для ногтей |
+| `b2_83_el_libro_de_reclamaciones.webp` | el libro de reclamaciones | жалобная книга |
+| `b2_83_el_rasurador_electrico.webp` | el rasurador eléctrico | электробритва |
+| `b2_83_el_reembolso.webp` | el reembolso | возврат денег |
+| `b2_83_el_ruego.webp` | el ruego | просьба, мольба |
+| `b2_83_enjabonar.webp` | enjabonar | намыливать |
+| `b2_83_eres_el_colmo.webp` | eres el colmo | ты просто невыносим |
+| `b2_83_escupir.webp` | escupir | плевать, выплюнуть |
+| `b2_83_esto_es_un_atraco.webp` | ¡Esto es un atraco! | Это грабёж! |
+| `b2_83_ganar_por_cuatro_a_dos.webp` | ganar por cuatro a dos | выиграть со счётом 4:2 |
+| `b2_83_grasiento.webp` | grasiento | жирный (о еде, волосах, пятнах) |
+| `b2_83_harto_de.webp` | harto de | сытый по горло |
+| `b2_83_la_cancha.webp` | la cancha | площадка, корт |
+| `b2_83_la_colilla.webp` | la colilla | окурок |
+| `b2_83_la_cuchilla.webp` | la cuchilla | лезвие, бритвенный станок |
+| `b2_83_la_permanente.webp` | la permanente | химическая завивка |
+| `b2_83_la_plataforma.webp` | la plataforma | платформа, сервис |
+| `b2_83_la_porteria.webp` | la portería | ворота (в спорте) |
+| `b2_83_la_travesura.webp` | la travesura | шалость |
+| `b2_83_las_patillas_en_punta.webp` | las patillas en punta | косые виски |
+| `b2_83_mimar.webp` | mimar | баловать |
+| `b2_83_ordinario.webp` | ordinario | обычный; грубый, неотёсанный |
+| `b2_83_pierda_cuidado.webp` | pierda cuidado | не беспокойтесь |
+| `b2_83_preferente.webp` | preferente | привилегированный, особый |
+| `b2_83_satisfacer.webp` | satisfacer | удовлетворять |
+| `b2_83_sofocante.webp` | sofocante | удушливый, изнурительный |
+| `b2_83_tendria_la_bondad_de.webp` | ¿Tendría la bondad de…? | Не будете ли вы добры…? |
+| `b2_83_tomar_el_fresco.webp` | tomar el fresco | дышать свежим воздухом |
+| `b2_84_altruista.webp` | altruista | альтруист, бескорыстный |
+| `b2_84_arisco.webp` | arisco | колючий, нелюдимый |
+| `b2_84_cachas.webp` | cachas | накачанный, мускулистый |
+| `b2_84_chulo.webp` | chulo | классный (о вещи); наглый (о человеке) |
+| `b2_84_cinico.webp` | cínico | циничный; циник |
+| `b2_84_cortante.webp` | cortante | резкий, отрывистый (о тоне) |
+| `b2_84_cursi.webp` | cursi | слащавый, манерный, безвкусный |
+| `b2_84_desinteresado.webp` | desinteresado | бескорыстный |
+| `b2_84_dominante.webp` | dominante | властный |
+| `b2_84_estar_en_la_parra.webp` | estar en la parra | витать в облаках |
+| `b2_84_fanfarron.webp` | fanfarrón | хвастун, хвастливый |
+| `b2_84_frivolo.webp` | frívolo | легкомысленный |
+| `b2_84_hacerse_el_gracioso.webp` | hacerse el gracioso | строить из себя остряка |
+| `b2_84_impresentable.webp` | impresentable | недостойный; человек, с которым стыдно показаться |
+| `b2_84_ingenuo.webp` | ingenuo | наивный |
+| `b2_84_inmaduro.webp` | inmaduro | незрелый |
+| `b2_84_irritable.webp` | irritable | раздражительный |
+| `b2_84_manosear.webp` | manosear | лапать, хватать руками; затаскать |
+| `b2_84_miedoso.webp` | miedoso | трусливый, пугливый |
+| `b2_84_pijo.webp` | pijo | мажор, сноб |
+| `b2_84_pirado.webp` | pirado | чокнутый, свихнувшийся |
+| `b2_84_ser_buena_gente.webp` | ser buena gente | быть хорошим человеком |
+| `b2_84_tener_buena_mano_con.webp` | tener buena mano con | уметь обращаться с |
+| `b2_84_tener_muchas_luces.webp` | tener muchas luces | хорошо соображать |
+| `b2_84_tocar_las_narices.webp` | tocar las narices | доставать, действовать на нервы |
+| `b2_85_abusar_de.webp` | abusar de | злоупотреблять |
+| `b2_85_ahogar.webp` | ahogar | душить; топить |
+| `b2_85_atropellar.webp` | atropellar | сбить, переехать |
+| `b2_85_dar_de_baja.webp` | dar de baja | дать больничный |
+| `b2_85_depresivo.webp` | depresivo | депрессивный |
+| `b2_85_el_calmante.webp` | el calmante | успокоительное; болеутоляющее |
+| `b2_85_el_vientre.webp` | el vientre | живот |
+| `b2_85_en_el_acto.webp` | en el acto | мгновенно, тут же |
+| `b2_85_estabilizar.webp` | estabilizar | стабилизировать |
+| `b2_85_la_criatura.webp` | la criatura | малыш, ребёнок |
+| `b2_85_no_pasar_de_un_susto.webp` | no pasar de un susto | отделаться лёгким испугом |
+| `b2_85_nutrirse.webp` | nutrirse | питаться |
+| `b2_85_prematuro.webp` | prematuro | преждевременный; недоношенный |
+| `b2_85_prevenir.webp` | prevenir | предупреждать, предотвращать |
+| `b2_85_progresivo.webp` | progresivo | постепенный |
+| `b2_85_quitar_un_peso_de_encima.webp` | quitar un peso de encima | снять камень с души |
+| `b2_85_tenerse_en_pie.webp` | tenerse en pie | держаться на ногах |
+| `b2_86_angustiado.webp` | angustiado | встревоженный, измученный тревогой |
+| `b2_86_compulsivo.webp` | compulsivo | навязчивый, компульсивный |
+| `b2_86_debilitar.webp` | debilitar | ослаблять |
+| `b2_86_desconcertar.webp` | desconcertar | сбивать с толку, озадачивать |
+| `b2_86_estar_cabreado.webp` | estar cabreado | быть злым, взбешённым |
+| `b2_86_estar_de_bajon.webp` | estar de bajón | приуныть, быть в упадке |
+| `b2_86_estar_de_mala_leche.webp` | estar de mala leche | быть в скверном настроении |
+| `b2_86_estar_mosqueado.webp` | estar mosqueado | дуться; насторожиться |
+| `b2_86_estar_quemado.webp` | estar quemado | выгореть, быть сытым по горло |
+| `b2_86_frenetico.webp` | frenético | бешеный, лихорадочный |
+| `b2_86_humillado.webp` | humillado | униженный |
+| `b2_86_hundido.webp` | hundido | сломленный, раздавленный |
+| `b2_86_la_ansiedad.webp` | la ansiedad | тревожность, тревога |
+| `b2_86_la_gota_que_colma_el_vaso.webp` | la gota que colma el vaso | последняя капля |
+| `b2_86_poner_negro_a_alguien.webp` | poner negro a alguien | доводить до белого каления |
+| `b2_86_temerse_lo_peor.webp` | temerse lo peor | опасаться худшего |
+| `b2_86_una_depresion_de_caballo.webp` | una depresión de caballo | тяжелейшая депрессия |
+| `b2_87_angosto.webp` | angosto | узкий, тесный |
+| `b2_87_desertico.webp` | desértico | пустынный |
+| `b2_87_desplazarse.webp` | desplazarse | перемещаться, передвигаться |
+| `b2_87_el_cabo.webp` | el cabo | мыс |
+| `b2_87_el_carnero.webp` | el carnero | баран |
+| `b2_87_el_desnivel.webp` | el desnivel | перепад высот |
+| `b2_87_el_equilibrio.webp` | el equilibrio | равновесие |
+| `b2_87_el_extremo.webp` | el extremo | край, крайность |
+| `b2_87_el_golfo.webp` | el golfo | залив |
+| `b2_87_el_macuto.webp` | el macuto | рюкзак, вещмешок |
+| `b2_87_el_obstaculo.webp` | el obstáculo | препятствие |
+| `b2_87_el_prado.webp` | el prado | луг |
+| `b2_87_el_rancho.webp` | el rancho | ранчо |
+| `b2_87_el_rumbo.webp` | el rumbo | курс, направление |
+| `b2_87_el_tulipan.webp` | el tulipán | тюльпан |
+| `b2_87_en_vano.webp` | en vano | напрасно, впустую |
+| `b2_87_estacionado.webp` | estacionado | припаркованный (в Америке) |
+| `b2_87_infinito.webp` | infinito | бесконечный |
+| `b2_87_la_brisa.webp` | la brisa | лёгкий ветер, бриз |
+| `b2_87_la_cadena_montanyosa.webp` | la cadena montañosa | горная цепь |
+| `b2_87_la_carga.webp` | la carga | груз |
+| `b2_87_la_escalada.webp` | la escalada | скалолазание |
+| `b2_87_la_marea.webp` | la marea | прилив и отлив |
+| `b2_87_la_meseta.webp` | la meseta | плоскогорье |
+| `b2_87_la_mora.webp` | la mora | ежевика |
+| `b2_87_la_violeta.webp` | la violeta | фиалка |
+| `b2_87_lanzarse.webp` | lanzarse | броситься, решиться |
+| `b2_87_navegable.webp` | navegable | судоходный |
+| `b2_87_occidental.webp` | occidental | западный |
+| `b2_87_rocoso.webp` | rocoso | скалистый, каменистый |
+| `b2_88_al_fin_y_al_cabo.webp` | al fin y al cabo | в конце концов |
+| `b2_88_alla_tu.webp` | allá tú | как знаешь, дело твоё |
+| `b2_88_dar_palo.webp` | dar palo | быть лень или неловко |
+| `b2_88_el_alma_gemela.webp` | el alma gemela | родственная душа |
+| `b2_88_enrollarse_con_alguien.webp` | enrollarse con alguien | замутить, целоваться с |
+| `b2_88_estas_pa_comerte.webp` | estás pa' comerte | ты просто загляденье |
+| `b2_88_ligar_con.webp` | ligar con | клеить, знакомиться с |
+| `b2_88_meter_la_pata.webp` | meter la pata | сесть в лужу, ляпнуть |
+| `b2_88_mojarse.webp` | mojarse | рискнуть, занять позицию |
+| `b2_88_para_nada.webp` | para nada | вовсе нет, нисколько |
+| `b2_88_para_que_lo_sepas.webp` | para que lo sepas | к твоему сведению |
+| `b2_88_ponerle_los_cuernos_a_alguien.webp` | ponerle los cuernos a alguien | изменять, наставлять рога |
+| `b2_88_ponerse_colorado.webp` | ponerse colorado | покраснеть (от стыда) |
+| `b2_88_ponerse_verde_de_envidia.webp` | ponerse verde de envidia | позеленеть от зависти |
+| `b2_88_que_se_le_va_a_hacer.webp` | qué se le va a hacer | что уж тут поделаешь |
+| `b2_88_sentar_la_cabeza.webp` | sentar la cabeza | остепениться |
+| `b2_88_tantear_el_terreno.webp` | tantear el terreno | прощупать почву |
+| `b2_88_tener_un_desliz.webp` | tener un desliz | оступиться, завести интрижку |
+| `b2_89_al_pie_de_la_carta.webp` | al pie de la carta | в конце письма |
+| `b2_89_apegado_a.webp` | apegado a | привязанный к |
+| `b2_89_cotidiano.webp` | cotidiano | будничный, повседневный |
+| `b2_89_cumplir_una_promesa.webp` | cumplir una promesa | сдержать обещание |
+| `b2_89_echar_en_falta.webp` | echar en falta | не хватать, скучать по |
+| `b2_89_el_afecto.webp` | el afecto | привязанность, нежность |
+| `b2_89_el_anyo_bisiesto.webp` | el año bisiesto | високосный год |
+| `b2_89_el_columpio.webp` | el columpio | качели |
+| `b2_89_en_su_dia.webp` | en su día | в своё время |
+| `b2_89_entre_risas_y_lagrimas.webp` | entre risas y lágrimas | сквозь смех и слёзы |
+| `b2_89_espiritual.webp` | espiritual | духовный |
+| `b2_89_eterno.webp` | eterno | вечный, бесконечный |
+| `b2_89_excitante.webp` | excitante | возбуждающий, будоражащий |
+| `b2_89_guardar_silencio.webp` | guardar silencio | хранить молчание |
+| `b2_89_intacto.webp` | intacto | нетронутый |
+| `b2_89_jurar.webp` | jurar | клясться |
+| `b2_89_legible.webp` | legible | разборчивый (почерк) |
+| `b2_89_nostalgico.webp` | nostálgico | тоскующий, ностальгический |
+| `b2_89_otonyal.webp` | otoñal | осенний |
+| `b2_89_poner_al_dorso_de_un_sobre.webp` | poner al dorso de un sobre | написать на обороте конверта |
+| `b2_89_ya_sabes_donde_tienes_tu_casa.webp` | ya sabes dónde tienes tu casa | мой дом — твой дом |
+| `b2_90_bombardear.webp` | bombardear | бомбить, засыпать |
+| `b2_90_brutal.webp` | brutal | жестокий; разг. потрясающий |
+| `b2_90_civil.webp` | civil | гражданский |
+| `b2_90_creyente.webp` | creyente | верующий |
+| `b2_90_diplomatico.webp` | diplomático | дипломатичный; дипломатический |
+| `b2_90_disparar.webp` | disparar | стрелять |
+| `b2_90_ejecutar.webp` | ejecutar | казнить; исполнять |
+| `b2_90_el_expediente.webp` | el expediente | личное дело, досье |
+| `b2_90_el_gabinete.webp` | el gabinete | кабинет (министров, врача) |
+| `b2_90_el_golpe_de_estado.webp` | el golpe de Estado | государственный переворот |
+| `b2_90_el_interrogatorio.webp` | el interrogatorio | допрос |
+| `b2_90_el_paquete_bomba.webp` | el paquete bomba | посылка со взрывчаткой |
+| `b2_90_en_llamas.webp` | en llamas | в огне |
+| `b2_90_expulsar.webp` | expulsar | выгонять, исключать |
+| `b2_90_imponer.webp` | imponer | навязывать, вводить |
+| `b2_90_la_autoridad.webp` | la autoridad | власть, авторитет |
+| `b2_90_la_dictadura.webp` | la dictadura | диктатура |
+| `b2_90_la_dominacion.webp` | la dominación | господство |
+| `b2_90_la_escopeta.webp` | la escopeta | ружьё |
+| `b2_90_la_imposicion.webp` | la imposición | навязывание |
+| `b2_90_la_invasion.webp` | la invasión | вторжение |
+| `b2_90_la_pena_de_muerte.webp` | la pena de muerte | смертная казнь |
+| `b2_90_la_posguerra.webp` | la posguerra | послевоенные годы |
+| `b2_90_la_rebelion.webp` | la rebelión | восстание, мятеж |
+| `b2_90_la_tortura.webp` | la tortura | пытка, мучение |
+| `b2_90_policial.webp` | policial | полицейский |
+| `b2_90_republicano.webp` | republicano | республиканец, республиканский |
+| `b2_90_sangriento.webp` | sangriento | кровавый |
+| `b2_90_someter_a.webp` | someter a | подвергать |
+| `b2_90_tomar_el_mando.webp` | tomar el mando | принять командование |
+| `b2_91_a_caballo_regalado_no_le_mires_el_diente.webp` | A caballo regalado no le mires el diente | дарёному коню в зубы не смотрят |
+| `b2_91_a_largo_plazo.webp` | a largo plazo | в долгосрочной перспективе |
+| `b2_91_a_toda_costa.webp` | a toda costa | любой ценой |
+| `b2_91_a_todo_trapo.webp` | a todo trapo | с размахом, на полную катушку |
+| `b2_91_cuatro_gatos.webp` | cuatro gatos | раз-два и обчёлся |
+| `b2_91_duplicarse.webp` | duplicarse | удваиваться |
+| `b2_91_estar_pelado.webp` | estar pelado | сидеть без гроша |
+| `b2_91_la_magnitud.webp` | la magnitud | масштаб, величина |
+| `b2_91_no_ganar_para_sustos.webp` | no ganar para sustos | одна напасть за другой |
+| `b2_91_pagar_la_comunidad.webp` | pagar la comunidad | платить взносы за содержание дома |
+| `b2_91_redondear.webp` | redondear | округлять |
+| `b2_91_verlo_todo_de_color_de_rosa.webp` | verlo todo de color de rosa | видеть всё в розовом свете |
+| `b2_91_y_pico.webp` | y pico | с лишним, с хвостиком |
+| `b2_92_anticonstitucional.webp` | anticonstitucional | антиконституционный |
+| `b2_92_centralista.webp` | centralista | централистский |
+| `b2_92_civico.webp` | cívico | гражданский (о долге, поведении) |
+| `b2_92_desolador.webp` | desolador | удручающий, безрадостный |
+| `b2_92_el_bien_comun.webp` | el bien común | общее благо |
+| `b2_92_el_machismo.webp` | el machismo | мачизм, мужской шовинизм |
+| `b2_92_el_patron.webp` | el patrón | модель, образец; хозяин |
+| `b2_92_fomentar.webp` | fomentar | поощрять, стимулировать |
+| `b2_92_la_ciudad_dormitorio.webp` | la ciudad dormitorio | город-спутник, спальный район |
+| `b2_92_la_despoblacion.webp` | la despoblación | обезлюдение, отток жителей |
+| `b2_92_la_rebeldia.webp` | la rebeldía | бунтарство |
+| `b2_92_los_recursos.webp` | los recursos | ресурсы, средства |
+| `b2_92_machista.webp` | machista | мачистский, сексистский |
+| `b2_92_tomar_medidas.webp` | tomar medidas | принимать меры |
+| `b2_93_agricola.webp` | agrícola | сельскохозяйственный |
+| `b2_93_asfaltado.webp` | asfaltado | асфальтированный |
+| `b2_93_ceder.webp` | ceder | уступать |
+| `b2_93_coherente.webp` | coherente | последовательный, связный |
+| `b2_93_comprometido.webp` | comprometido | неравнодушный; щекотливый (о теме) |
+| `b2_93_creciente.webp` | creciente | растущий |
+| `b2_93_dar_por_hecho.webp` | dar por hecho | принимать как должное, считать решённым |
+| `b2_93_de_tipo_social.webp` | de tipo social | социального характера |
+| `b2_93_desde_mi_punto_de_vista.webp` | desde mi punto de vista | с моей точки зрения |
+| `b2_93_el_aborigen.webp` | el aborigen | абориген, коренной житель |
+| `b2_93_el_crecimiento.webp` | el crecimiento | рост |
+| `b2_93_el_entorno.webp` | el entorno | окружение, окружающая среда |
+| `b2_93_el_indice.webp` | el índice | показатель, уровень |
+| `b2_93_el_mestizo.webp` | el mestizo | метис (исторический термин) |
+| `b2_93_el_mulato.webp` | el mulato | мулат (исторический термин) |
+| `b2_93_el_nucleo.webp` | el núcleo | ядро, центр, суть |
+| `b2_93_el_presupuesto_convencional.webp` | el presupuesto convencional | общепринятое допущение |
+| `b2_93_en_lo_que_toca_a.webp` | en lo que toca a | что касается |
+| `b2_93_la_alternativa.webp` | la alternativa | альтернатива, другой вариант |
+| `b2_93_la_delincuencia.webp` | la delincuencia | преступность |
+| `b2_93_la_densidad.webp` | la densidad | плотность |
+| `b2_93_la_eliminacion.webp` | la eliminación | устранение, уничтожение |
+| `b2_93_la_globalizacion.webp` | la globalización | глобализация |
+| `b2_93_la_hipocresia.webp` | la hipocresía | лицемерие |
+| `b2_93_la_natalidad.webp` | la natalidad | рождаемость |
+| `b2_93_la_pasividad.webp` | la pasividad | пассивность |
+| `b2_93_linguistico.webp` | lingüístico | языковой, лингвистический |
+| `b2_93_masivo.webp` | masivo | массовый |
+| `b2_93_matizar.webp` | matizar | уточнять, смягчать мысль |
+| `b2_93_poner_en_duda.webp` | poner en duda | ставить под сомнение |
+| `b2_93_radicalmente.webp` | radicalmente | радикально, коренным образом |
+| `b2_93_restringir.webp` | restringir | ограничивать |
+| `b2_93_tender_a.webp` | tender a | иметь склонность, тяготеть к |
+| `b2_93_tenso.webp` | tenso | напряжённый |
+| `b2_93_un_promedio.webp` | un promedio | среднее (число), в среднем |
+| `b2_94_acceder_a.webp` | acceder a | поступать в; получать доступ к |
+| `b2_94_al_termino_de.webp` | al término de | по окончании |
+| `b2_94_aplicado.webp` | aplicado | прилежный |
+| `b2_94_comprensivo.webp` | comprensivo | понимающий, чуткий |
+| `b2_94_costearse_los_gastos.webp` | costearse los gastos | самому оплачивать расходы |
+| `b2_94_disciplinado.webp` | disciplinado | дисциплинированный |
+| `b2_94_el_ambito.webp` | el ámbito | сфера, среда |
+| `b2_94_el_area_de_conocimiento.webp` | el área de conocimiento | область знаний |
+| `b2_94_el_ciclo_formativo.webp` | el ciclo formativo | программа профобразования |
+| `b2_94_el_decano.webp` | el decano | декан |
+| `b2_94_el_expediente_academico.webp` | el expediente académico | табель, академическая успеваемость |
+| `b2_94_el_fonolaboratorio.webp` | el fonolaboratorio | лингафонный кабинет |
+| `b2_94_el_monitor_del_grupo.webp` | el monitor del grupo | староста; ведущий группы |
+| `b2_94_el_preuniversitario.webp` | el preuniversitario | поступающий в университет, абитуриент |
+| `b2_94_el_rendimiento.webp` | el rendimiento | успеваемость; отдача |
+| `b2_94_el_sobresaliente.webp` | el sobresaliente | «отлично» (оценка) |
+| `b2_94_estudiantil.webp` | estudiantil | студенческий |
+| `b2_94_joder.webp` | ¡joder! | чёрт!, твою мать! (грубое) |
+| `b2_94_la_convocatoria.webp` | la convocatoria | объявление о конкурсе; экзаменационная сессия |
+| `b2_94_la_matricula_de_honor.webp` | la Matrícula de Honor | высшая оценка с отличием |
+| `b2_94_la_nota_de_corte.webp` | la nota de corte | проходной балл |
+| `b2_94_la_selectividad.webp` | la Selectividad | экзамен в университет (старое название) |
+| `b2_94_la_titulacion.webp` | la titulación | образование, квалификация (по диплому) |
+| `b2_94_las_ensenyanzas_tecnicas.webp` | las enseñanzas técnicas | технические специальности |
+| `b2_94_las_instituciones_publicas.webp` | las instituciones públicas | государственные учреждения |
+| `b2_94_letras.webp` | Letras | гуманитарные науки (направление) |
+| `b2_94_optar_por.webp` | optar por | выбрать, остановиться на |
+| `b2_94_prestigioso.webp` | prestigioso | престижный |
+| `b2_94_profundizar_en.webp` | profundizar en | углубляться в |
+| `b2_94_proseguir_los_estudios.webp` | proseguir los estudios | продолжить учёбу |
+| `b2_94_quedarse_en_blanco.webp` | quedarse en blanco | растеряться и всё забыть |
+| `b2_94_tomar_apuntes.webp` | tomar apuntes | вести конспект |
+| `b2_94_verbal.webp` | verbal | устный, словесный |
+| `b2_95_alterar.webp` | alterar | изменять, искажать; выбивать из колеи |
+| `b2_95_ampliamente.webp` | ampliamente | широко; с большим отрывом |
+| `b2_95_bloquear.webp` | bloquear | блокировать |
+| `b2_95_contrastar.webp` | contrastar | сверять, проверять по источникам |
+| `b2_95_convencional.webp` | convencional | обычный, традиционный |
+| `b2_95_destacado.webp` | destacado | выдающийся, известный |
+| `b2_95_el_acoso.webp` | el acoso | травля, преследование |
+| `b2_95_el_algoritmo.webp` | el algoritmo | алгоритм |
+| `b2_95_el_avance.webp` | el avance | продвижение, достижение |
+| `b2_95_el_becario.webp` | el becario | стажёр; стипендиат |
+| `b2_95_el_bulo.webp` | el bulo | фейк, ложный слух |
+| `b2_95_el_dispositivo.webp` | el dispositivo | устройство |
+| `b2_95_el_extra.webp` | el extra | статист (в кино) |
+| `b2_95_erroneo.webp` | erróneo | ошибочный |
+| `b2_95_hacerse_viral.webp` | hacerse viral | разлететься по сети, стать вирусным |
+| `b2_95_indudable.webp` | indudable | несомненный |
+| `b2_95_infinidad_de.webp` | infinidad de | бесчисленное множество |
+| `b2_95_invadir.webp` | invadir | заполонить, вторгнуться |
+| `b2_95_irreal.webp` | irreal | нереальный |
+| `b2_95_la_editorial.webp` | la editorial | издательство |
+| `b2_95_la_fuente_de_informacion.webp` | la fuente de información | источник информации |
+| `b2_95_la_red_social.webp` | la red social | социальная сеть |
+| `b2_95_la_suscripcion.webp` | la suscripción | подписка (платная) |
+| `b2_95_literalmente.webp` | literalmente | буквально |
+| `b2_95_los_datos_personales.webp` | los datos personales | персональные данные |
+| `b2_95_nos_llega_a_hacer_creer.webp` | nos llega a hacer creer | он (даже) заставит нас поверить |
+| `b2_95_puramente.webp` | puramente | чисто, исключительно |
+| `b2_95_respectivamente.webp` | respectivamente | соответственно |
+| `b2_95_sesgado.webp` | sesgado | предвзятый, однобокий |
+| `b2_95_subjetivo.webp` | subjetivo | субъективный |
+| `b2_95_superficial.webp` | superficial | поверхностный |
+| `b2_96_agitado.webp` | agitado | бурный, беспокойный |
+| `b2_96_arrasar.webp` | arrasar | сносить, уничтожать |
+| `b2_96_definitivo.webp` | definitivo | окончательный |
+| `b2_96_derrumbarse.webp` | derrumbarse | обрушиться, рухнуть |
+| `b2_96_dispersar.webp` | dispersar | разбросать, рассеять |
+| `b2_96_el_ciclon.webp` | el ciclón | циклон, ураган |
+| `b2_96_el_granizo.webp` | el granizo | град |
+| `b2_96_el_voluntario_la_voluntaria.webp` | el voluntario / la voluntaria | доброволец |
+| `b2_96_empapado.webp` | empapado | промокший до нитки |
+| `b2_96_enfrentarse_a.webp` | enfrentarse a | столкнуться лицом к лицу, дать отпор |
+| `b2_96_evacuar.webp` | evacuar | эвакуировать |
+| `b2_96_granizar.webp` | granizar | идти (о граде) |
+| `b2_96_inestable.webp` | inestable | неустойчивый, нестабильный |
+| `b2_96_la_llovizna.webp` | la llovizna | морось |
+| `b2_96_monstruoso.webp` | monstruoso | чудовищный |
+| `b2_96_prospero.webp` | próspero | благополучный, процветающий |
+| `b2_96_quedarse_de_brazos_cruzados.webp` | quedarse de brazos cruzados | сидеть сложа руки |
+| `b2_96_reconstruir.webp` | reconstruir | восстанавливать, отстраивать |
+| `b2_96_revuelto.webp` | revuelto | неустойчивый, переменчивый (о погоде) |
+| `b2_96_tormentoso.webp` | tormentoso | грозовой; бурный |
+| `b2_96_tronar.webp` | tronar | греметь (о громе) |
