@@ -5,7 +5,7 @@ python tools/voice_canal.py 149,151-181 55-87 [--first 6600] [--next 7900]
 
 Берёт уроки с аудио, у которых ещё нет своей записи (content/audio/<урок>/telegram.json), по порядку аргументов.
 Урок целиком попадает в один файл. Цена у Fish — 1 кредит за байт UTF-8, пустые строки тоже считаются.
-index.json: порция → голос и фразы; каждую фразу потом ищем по голосу и тексту. Не пересобирайте посреди записи:
+index.json: cast — урок → роль → голос, portions — порция → голос и фразы (фразу ищем по голосу и тексту). Не пересобирайте посреди записи:
 номера порций сдвинутся.
 """
 import argparse
@@ -20,8 +20,10 @@ LIMIT = 490                      # байт в одной генерации: н
 MALE = {("ciudad/lectura", "a2")}   # рассказ от лица мужчины, а в посте роль f1
 MALE_LINES = {"Soy de Ucrania. Soy ucraniano.", "Soy cubano.", "¿Cómo estás? Estoy cansado.",
               "Estoy cansado porque trabajo mucho."}   # мужчина говорит о себе
-VOICES = {"f1": ("A", "Alba", "женский"), "m1": ("B", "Javier", "мужской"),
-          "f2": ("C", "второй женский", "женский, не Alba")}
+VOICES = {"A": "Alba (женский)", "B": "Javier (мужской)", "C": "Voz Femenina Español, автор Carla Santos (женский)",
+          "D": "voz de locutor k, автор Ferrnanfloo (мужской)", "E": "jesus narrador, автор curso.excel787 (мужской)",
+          "F": "Colombiana IA, автор Nathaniel Marte (женский)"}
+CAST = {"f1": "AC", "m1": "BDE", "f2": "F"}   # голоса роли чередуются от урока к уроку; внутри урока голос один
 
 
 def size(phrases: list[str]) -> int:
@@ -46,7 +48,7 @@ def lessons(refs: list[str]) -> list[dict]:
     numbers = [n for ref in refs for part in ref.split(",") for a, _, b in [part.partition("-")]
                for n in range(int(a), int(b or a) + 1)]
     by_number = {x.number: x for x in publisher.lessons}
-    out = []
+    out, turn = [], dict.fromkeys(CAST, 0)
     for n in numbers:
         lesson = by_number[n]
         if (ROOT / "content/audio" / lesson.id / "telegram.json").is_file():
@@ -54,29 +56,34 @@ def lessons(refs: list[str]) -> list[dict]:
         found = [line for message in publisher.render(lesson) if isinstance(message, RichMessage)
                  for m in message.media if m.kind == "audio"
                  for role, text in m.segments for line in lines(lesson.id, m.id, role, text)]
+        cast = {}
+        for role in sorted({role for role, _ in found}):
+            cast[role] = CAST[role][turn[role] % len(CAST[role])]
+            turn[role] += 1
         if found:
-            out.append({"number": n, "lines": list(dict.fromkeys(found))})
+            out.append({"number": n, "id": lesson.id, "cast": cast,
+                        "lines": list(dict.fromkeys((cast[role], text) for role, text in found))})
     return out
 
 
 def portions(group: list[dict]) -> list[dict]:
     """Порции одного файла: у каждой один голос, порядок — по первому уроку."""
     done, seen = [], set()
-    for role in VOICES:
+    for voice in VOICES:
         phrases, first = [], 0
         for lesson in group:
-            for r, text in lesson["lines"]:
-                if r != role or (r, text) in seen:
+            for v, text in lesson["lines"]:
+                if v != voice or (v, text) in seen:
                     continue
-                seen.add((r, text))
+                seen.add((v, text))
                 if phrases and size([*phrases, text]) > LIMIT:
-                    done.append({"role": role, "first": first, "phrases": phrases})
+                    done.append({"voice": voice, "first": first, "phrases": phrases})
                     phrases = []
                 first = first if phrases else lesson["number"]
                 phrases.append(text)
         if phrases:
-            done.append({"role": role, "first": first, "phrases": phrases})
-    return sorted(done, key=lambda p: (p["first"], list(VOICES).index(p["role"])))
+            done.append({"voice": voice, "first": first, "phrases": phrases})
+    return sorted(done, key=lambda p: (p["first"], p["voice"]))
 
 
 def split(items: list[dict], first: int, following: int) -> list[list[dict]]:
@@ -102,30 +109,30 @@ def spans(numbers: list[int]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("lessons", nargs="+")
-    parser.add_argument("--first", type=int, default=6600)
+    parser.add_argument("--first", type=int, default=6300)
     parser.add_argument("--next", type=int, default=7900)
     args = parser.parse_args()
     head = (OUT / "instruccion.txt").read_text(encoding="utf-8").strip()
-    index, number = [], 0
+    index, cast, number = [], {}, 0
     for old in OUT.glob("Fish-*.txt"):
         old.unlink()
     for k, group in enumerate(split(lessons(args.lessons), args.first, args.next), 1):
         blocks, start, total = [], number + 1, 0
+        cast.update({x["id"]: x["cast"] for x in group})
         for p in portions(group):
             number += 1
             cost = size(p["phrases"])
             total += cost
-            letter, name, kind = VOICES[p["role"]]
-            blocks.append(f"===== ПОРЦИЯ {number:02d} · файл fish-{number:02d}.mp3 · голос {letter}: {name} ({kind}) · "
+            blocks.append(f"===== ПОРЦИЯ {number:02d} · файл fish-{number:02d}.mp3 · голос {p['voice']}: {VOICES[p['voice']]} · "
                           f"{cost} кредитов, фраз: {len(p['phrases'])} =====\n\n" + "\n\n".join(p["phrases"]))
-            index.append({"n": number, "file": k, "role": p["role"], "cost": cost, "phrases": p["phrases"]})
+            index.append({"n": number, "file": k, "voice": p["voice"], "cost": cost, "phrases": p["phrases"]})
         name = OUT / f"Fish-{k:02d}.txt"
         about = (f"Уроки канала: {spans([x['number'] for x in group])}. Порции {start:02d}–{number:02d}, "
                  f"всего {total} кредитов, если каждый голос стоит 1 кредит за байт.")
-        name.write_text("\n\n".join([head.replace("{ПЕРВАЯ}", f"{start:02d}").replace("{О ФАЙЛЕ}", about), *blocks]) + "\n",
+        name.write_text("\n\n".join([head.replace("{О ФАЙЛЕ}", about), *blocks]) + "\n",
                         encoding="utf-8")
         print(name.name, about)
-    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (OUT / "index.json").write_text(json.dumps({"cast": cast, "portions": index}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
