@@ -57,6 +57,17 @@ def test_listening_text_is_only_inside_details(extra):
     assert checked > 300
 
 
+def test_recall_differs_from_the_previous_lesson(extra):
+    """«Repaso» не повторяется слово в слово два урока подряд (раньше так было в 71 уроке)."""
+    recalls = [message.html.rpartition("<h3>🔁")[2].partition("<p>#")[0] for _, message in extra.items]
+    same = [lesson.number for (lesson, _), a, b in zip(extra.items[1:], recalls, recalls[1:]) if a and a == b]
+    assert same == []
+
+
+def test_no_author_marks_in_posts(extra):
+    assert [lesson.number for lesson, message in extra.items if "Возможный повтор" in message.html] == []
+
+
 def test_queue_continues_after_the_course(course, renderer, tmp_path, extra):
     done = [lesson.id for lesson in course.lessons]
     pub = make(course, renderer, tmp_path, extra, done[:-1])

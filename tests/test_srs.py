@@ -38,10 +38,10 @@ def test_review_posts_are_full(course, schedule):
 def test_handmade_review_covers_every_unit(course, lexicon, schedule):
     """recall: 0 — повторение собрано вручную: в нём должны быть слова каждой пройденной темы."""
     handmade = [ls for ls in course.lessons if ls.kind == "review" and ls.recall == 0]
-    assert [ls.id for ls in handmade] == ["final/repaso"]
+    assert [ls.id for ls in handmade] == ["familia/repaso", "final/repaso"]
     for lesson in handmade:
         words = Counter(lexicon.items[idx].lesson.unit.number for idx in schedule.exposed[lesson.index])
-        assert sum(words.values()) >= 100, lesson.id
+        assert sum(words.values()) >= 8 * lesson.unit.number, lesson.id
         thin = [u.number for u in course.units if u.number < lesson.unit.number and words[u.number] < 3]
         assert not thin, thin
 

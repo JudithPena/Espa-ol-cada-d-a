@@ -58,7 +58,8 @@ class _Labels:
 
 
 def _render_series(series: Series, course: Course, pending: list, old: list) -> list[tuple[Lesson, RichMessage]]:
-    """Статьи серии. pending — слова, которые ещё не повторяли, old — все пройденные: оба списка пополняются."""
+    """Статьи серии. pending — слова, которые ещё не повторяли, old — все пройденные, давно не встречавшиеся
+    первыми: оба списка пополняются."""
     rich = RichRenderer(_Labels(course), images=True)
     out, number = [], series.lesson
     for module in load(series):
@@ -115,14 +116,16 @@ def _article(rich: RichRenderer, lesson: Lesson, post: dict, first: bool) -> tup
 
 
 def _recall(lesson: Lesson, old: list, pending: list) -> str:
-    """Восемь слов на повторение: сначала ещё не повторявшиеся, затем давние."""
+    """Восемь слов на повторение: сначала ещё не повторявшиеся, затем те, что не встречались дольше всех."""
     picks = pending[:8]
     del pending[:len(picks)]
-    for w in old[len(old) % 7::max(1, len(old) // 7)]:
+    for w in old:
         if len(picks) >= 8:
             break
         if all(x.es != w.es for x in picks):
             picks.append(w)
+    shown = {id(w) for w in picks}  # показанные слова уходят в конец очереди, поэтому соседние уроки не повторяются
+    old[:] = [w for w in old if id(w) not in shown] + picks
     out = [f"<h3>🔁 {'Вспомним' if lesson.level == 'A0' else 'Repaso'}</h3>"]
     for n, w in enumerate(picks):
         es, ru = f"<i>{escape(w.es)}</i>", escape(w.ru)
