@@ -335,7 +335,7 @@ function g48ActiveReference(table, activeGroup) {
 function gContext(unit, step, heading=false, reviewProgress='') {
   const info=gBlockInfo(unit,step);
   if(step.correction) { const queue=G.steps.filter(s=>s.correction&&s.group===step.group);info.progress=`Повторение · ${queue.findIndex(s=>s.qi===step.qi)+1} из ${queue.length}`; }
-  return `<div class="wrap gcontext" aria-label="Текущий раздел"><div class="gcontext-copy"><span class="gcontext-meta">${esc(info.meta)}</span><${heading?'h2 id="g-title" tabindex="-1"':'span'} class="gcontext-title" title="${esc(info.title)}">${esc(info.title)}</${heading?'h2':'span'}></div><span class="gcontext-progress">${esc(reviewProgress || info.progress)}</span></div>`;
+  return `<div class="wrap gcontext" aria-label="Текущий раздел"><div class="gcontext-copy"><span class="gcontext-meta">${esc(info.meta)}</span><${heading?'h2 id="g-title" tabindex="-1"':'span'} class="gcontext-title" title="${esc(info.title)}">${gKeepEndings(esc(info.title))}</${heading?'h2':'span'}></div><span class="gcontext-progress">${esc(reviewProgress || info.progress)}</span></div>`;
 }
 function gRecoveryView(unit) {
   const group=gGroups(unit).find(g=>g.id===G.recovery), attempt=gAttempt(unit,group);
@@ -975,12 +975,17 @@ function grammarView() {
   return `<div class="groute groute-unit"><button class="btn ghost sm back" data-grammar-list>← Все уроки грамматики</button><div class="groute-body">${gHero(unit, `Раздел ${section}, урок ${unit.number} · ${esc(unit.level)}`, actions, "h2")}
     <section class="gstages"><h3 class="gsr">Шаги урока</h3><ol class="gtrack">${routes.map(r => gStageRow(unit, r, r === current)).join("")}</ol></section></div></div>`;
 }
+// Окончание вроде «-ar» не должно рваться после дефиса. Принимает готовый HTML; теги и <code> не трогает.
+function gKeepEndings(html) {
+  return html.split(/(<code[\s\S]*?<\/code>|<[^>]+>)/).map((part,i)=>i%2 ? part
+    : part.replace(/(^|[\s(«„“\/,;→+])(-\p{L}+)/gu, '$1<span class="gending">$2</span>')).join('');
+}
 function gTheoryText(text) {
-  return esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, (_, token) => {
+  return gKeepEndings(esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, (_, token) => {
     const recordings = gUnit()?.recordedAudio;
     const phrase = recordings?.[token] ? token : recordings?.[token + "."] ? token + "." : null;
     return `<code lang="es"${token.includes(" ") ? ' class="is-phrase"' : ""}>${token}</code>${phrase ? playBtn(phrase) : ""}`;
-  });
+  }));
 }
 function gArtExamples(art) {
   if(art.captionDialogue) return gTheoryDialogues([{lines:art.examples}]);
@@ -1038,11 +1043,13 @@ function gTheory(section) {
     ${section.wordGroups && !section.distanceMap ? grammarWordGroups(section.wordGroups) : ""}${section.schemes ? `<div${section.schemeGrid ? ' class="gsummary-cards"' : ""}>${grammarSchemes(section.schemes)}</div>` : ""}${section.table && !section.distanceMap ? gTheoryTable(section.table) : ""}${formsFirst?art:''}
     ${section.agreement ? `<div class="gagreement">${section.agreement.map(w => `<div><small>${esc(w.label)}</small><b>${esc(w.from)}</b><span>↓</span><b>${esc(w.to)}</b></div>`).join("")}</div>` : ""}
     <div class="gtheory-copy">${copy.slice(1).join('')}</div>${place==='examples' ? art : ''}<div class="gtheory-examples">${(section.examples || []).map(([es,ru]) => `<div class="gexample">${playBtn(es)} <b lang="es">${esc(es)}</b><small>${esc(ru)}</small></div>`).join("")}</div>
-    ${section.notes?.length ? `<aside class="gnotes"><b>Обрати внимание</b>${section.notes.map(n => `<p>${esc(n)}</p>`).join("")}</aside>` : ""}</article>`;
+    ${section.notes?.length ? `<aside class="gnotes"><b>Обрати внимание</b>${section.notes.map(n => `<p>${gKeepEndings(esc(n))}</p>`).join("")}</aside>` : ""}</article>`;
 }
 function gTheoryTable(table) {
   if(!table.compactForms)return grammarTable(table);
-  return `<div class="gforms-wide">${grammarTable(table)}</div><div class="gforms-mobile">${table.rows.map(row=>`<section><h3>${esc(row[0])}</h3><dl>${row.slice(1).map((value,i)=>`<div><dt>${esc(table.heads[i+1])}</dt><dd lang="es">${esc(value)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`;
+  // Слово от 10 букв (или «(vosotros/as)») не помещается в половину экрана телефона: такие карточки идут в один столбец.
+  const wide = table.rows.some(row=>/\p{L}{10,}|\S{13,}/u.test(row[0]));
+  return `<div class="gforms-wide">${grammarTable(table)}</div><div class="gforms-mobile${wide?' is-wide':''}">${table.rows.map(row=>`<section><h3>${esc(row[0])}</h3><dl>${row.slice(1).map((value,i)=>`<div><dt>${esc(table.heads[i+1])}</dt><dd lang="es">${esc(value)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`;
 }
 function gUnitFinished(unit) {
   const lastExercise = gRoutes(unit).filter(r=>r.startsWith('exercise:')).at(-1);

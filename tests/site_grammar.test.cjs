@@ -572,6 +572,9 @@ test('theory emphasis escapes HTML and renders only supported inline formatting'
  assert.ok(markup.includes('единственное число'));
  assert.ok(markup.includes('<code lang="es">singular</code>'));
  assert.equal(run('gTheoryText("<img src=x> **важно** `-s`")'),'&lt;img src=x&gt; <strong>важно</strong> <code lang="es">-s</code>');
+ assert.equal(run('gTheoryText("**-emos, -éis** и какой-то")'),'<strong><span class="gending">-emos</span>, <span class="gending">-éis</span></strong> и какой-то');
+ const cards=word=>run(`gTheoryTable({compactForms:true,heads:["Что","Как"],rows:[["${word}","de dónde"]]})`);
+ assert.ok(cards('Происхождение').includes('gforms-mobile is-wide') && !cards('Маршрут').includes('is-wide'));
 });
 
 test('unit 17 opens independently of skipped units and completes all four exercises', () => {
