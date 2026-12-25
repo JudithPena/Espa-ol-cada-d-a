@@ -1048,7 +1048,8 @@ function gTheory(section) {
 function gTheoryTable(table) {
   if(!table.compactForms)return grammarTable(table);
   // Слово от 10 букв (или «(vosotros/as)») не помещается в половину экрана телефона: такие карточки идут в один столбец.
-  const wide = table.rows.some(row=>/\p{L}{10,}|\S{13,}/u.test(row[0]));
+  // Широкие буквы вроде «ж» и «ы» считаем за полторы: «Ожидаемый» из девяти букв тоже не помещается.
+  const wide = table.rows.some(row=>/\S{13,}/.test(row[0]) || (row[0].match(/\p{L}+/gu) || []).some(w=>w.length+(w.match(/[жмфшщыю]/gi) || []).length/2>=10));
   return `<div class="gforms-wide">${grammarTable(table)}</div><div class="gforms-mobile${wide?' is-wide':''}">${table.rows.map(row=>`<section><h3>${esc(row[0])}</h3><dl>${row.slice(1).map((value,i)=>`<div><dt>${esc(table.heads[i+1])}</dt><dd lang="es">${esc(value)}</dd></div>`).join('')}</dl></section>`).join('')}</div>`;
 }
 function gUnitFinished(unit) {

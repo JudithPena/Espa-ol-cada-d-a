@@ -575,6 +575,7 @@ test('theory emphasis escapes HTML and renders only supported inline formatting'
  assert.equal(run('gTheoryText("**-emos, -éis** и какой-то")'),'<strong><span class="gending">-emos</span>, <span class="gending">-éis</span></strong> и какой-то');
  const cards=word=>run(`gTheoryTable({compactForms:true,heads:["Что","Как"],rows:[["${word}","de dónde"]]})`);
  assert.ok(cards('Происхождение').includes('gforms-mobile is-wide') && !cards('Маршрут').includes('is-wide'));
+ assert.ok(cards('Ожидаемый результат').includes('is-wide') && !cards('Отдельные формы').includes('is-wide') && !cards('несколько').includes('is-wide'));
 });
 
 test('unit 17 opens independently of skipped units and completes all four exercises', () => {
