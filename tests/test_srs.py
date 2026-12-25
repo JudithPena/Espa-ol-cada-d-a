@@ -31,8 +31,19 @@ def test_almost_every_word_comes_back(course, lexicon, schedule):
 
 def test_review_posts_are_full(course, schedule):
     for lesson in course.lessons:
-        if lesson.kind == "review":
+        if lesson.kind == "review" and lesson.recall != 0:
             assert len(schedule.picks_for(lesson)) >= 10, lesson.id
+
+
+def test_handmade_review_covers_every_unit(course, lexicon, schedule):
+    """recall: 0 — повторение собрано вручную: в нём должны быть слова каждой пройденной темы."""
+    handmade = [ls for ls in course.lessons if ls.kind == "review" and ls.recall == 0]
+    assert [ls.id for ls in handmade] == ["final/repaso"]
+    for lesson in handmade:
+        words = Counter(lexicon.items[idx].lesson.unit.number for idx in schedule.exposed[lesson.index])
+        assert sum(words.values()) >= 100, lesson.id
+        thin = [u.number for u in course.units if u.number < lesson.unit.number and words[u.number] < 3]
+        assert not thin, thin
 
 
 def test_production_after_two_reviews(schedule):
