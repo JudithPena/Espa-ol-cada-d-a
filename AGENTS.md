@@ -19,7 +19,7 @@ espanolcadadia.pages.dev. Устройство проекта и команды 
 | **Канал, боты, публикация и видео** (`content/units/**`, `content/videos/**`, `test-send.yml`) | [Публикация, боты, видео и правила контента](docs/claude/publishing_and_channel.md) (+ [video_guide.md](docs/video_guide.md), [bot_guide.md](docs/bot_guide.md)) |
 | **Личные колоды и карточки слов** (`content/mis_palabras/**`, `content/repaso/**`) | [Личные колоды и /repaso](docs/claude/decks_and_repaso.md) (+ [mis_palabras_guide.md](docs/mis_palabras_guide.md), [repaso_guide.md](docs/repaso_guide.md)) |
 | **Курс на сайте A0–A2** (`content/site/**`, движок, диалоги, озвучка, картинки слов) | [Сайт курса (A0–A2)](docs/claude/site_course.md) + [site_lessons_guide.md](docs/site_lessons_guide.md) |
-| **Грамматика на сайте** (`content/grammar/**`, плеер, теория, мини-проверки) | [content/grammar/AGENTS.md](content/grammar/AGENTS.md) + [GRAMMAR_UNIT_GUIDE.md](docs/grammar/GRAMMAR_UNIT_GUIDE.md) + [CODEX_GUIDE_SPANISH_GRAMMAR.md](content/grammar/CODEX_GUIDE_SPANISH_GRAMMAR.md) + [заметки раздела](docs/claude/site_grammar.md) |
+| **Грамматика на сайте** (`content/grammar/**`, плеер, теория, мини-проверки) | [content/grammar/AGENTS.md](content/grammar/AGENTS.md) + [GRAMMAR_UNIT_GUIDE.md](docs/grammar/GRAMMAR_UNIT_GUIDE.md) + [CODEX_GUIDE_SPANISH_GRAMMAR.md](content/grammar/CODEX_GUIDE_SPANISH_GRAMMAR.md) + [заметки раздела](docs/claude/site_grammar.md); если переписываешь теорию, ещё [GRAMMAR_THEORY_REWRITE_GUIDE.md](docs/grammar/GRAMMAR_THEORY_REWRITE_GUIDE.md) |
 | **UX и дизайн сайта (ECD Design 2.0)** | [.better-web-ui.md](.better-web-ui.md) + [better-web-ui.md](docs/design/better-web-ui.md) |
 
 ## Безопасность
