@@ -17,19 +17,19 @@ from playwright.sync_api import sync_playwright
 PREPARE = r"""async ({route,qi=0}) => {
   const u=COURSE.grammar.find(u=>u.number===56);
   if(!u)throw Error('Unit 56 missing');
-  if(u._data && (!u.sections?.[0]?.check?.questions || !u.exercises?.[0]?.questions))await dataLoad(u._data);
+  if(u._data && !u.exercises?.[0]?.questions)await dataLoad(u._data);
   P.grammar ||= {};P.grammarRead ||= {};
   const idx=gRoutes(u).indexOf(route);
   if(idx<0)throw Error('Route absent: '+route);
   for(const stage of gRoutes(u).slice(0,idx)){
-    const g=stage.startsWith('section:')?u.sections[+stage.split(':')[1]].check:u.exercises.find(x=>stage==='exercise:'+x.id);
+    const g=u.exercises.find(x=>stage==='exercise:'+x.id);
     if(g)P.grammar[grammarKey(u,g)]={correct:1,total:g.questions.length};
     else P.grammarRead[u.id+'/'+stage]=true;
   }
-  const group=route.startsWith('section:')?u.sections[+route.split(':')[1]].check:u.exercises.find(g=>route==='exercise:'+g.id);
+  const group=u.exercises.find(g=>route==='exercise:'+g.id);
   const records=gAttempts();delete records[grammarKey(u,group)];store.set(G_ATTEMPTS_KEY,JSON.stringify(records));
   save();gStart(u.id,route);gMove(1);
-  G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===(route.startsWith('section:')?u.sections[+route.split(':')[1]].check.id:route.split(':')[1])&&s.qi===qi);
+  G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===route.split(':')[1]&&s.qi===qi);
   if(G.at<0)throw Error('Question not found '+route+'/'+qi);
   gSave();render();
 }"""

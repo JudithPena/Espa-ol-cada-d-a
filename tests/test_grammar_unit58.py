@@ -61,9 +61,7 @@ def test_learning_route_and_unit_structure():
     assert [len(g["questions"]) for g in u["exercises"]] == [13, 10, 14, 10]
     for sec in u["sections"]:
         assert sec["title"] and sec["paragraphs"] and sec["presentation"] in {"paradigm", "examples", "comparison"}
-        check = sec["check"]
-        assert check["title"] == "Мини-проверка" and len(check["questions"]) == 3
-        assert all(q["options"] and set(q["answers"]) <= set(q["options"]) for q in check["questions"])
+        assert "check" not in sec
     for ex in u["exercises"]:
         assert ex["accentPolicy"] == "strict" and ex["theorySections"] and ex["inlineAnswer"]
         assert ex["title"].startswith(ex["id"] + " · ")

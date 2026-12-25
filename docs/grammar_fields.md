@@ -30,7 +30,6 @@
 |---|---|---|
 | `title` | строка | да |
 | `paragraphs` | массив [строка] | да |
-| `check` | group | да |
 | `presentation` | строка | нет |
 | `wordGroups` | массив [wordGroup] | нет |
 | `dialogues` | массив [dialogue] | нет |

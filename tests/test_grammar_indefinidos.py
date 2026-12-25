@@ -17,7 +17,7 @@ def test_unit20_covers_each_source_question_and_keeps_short_exercises():
             assert q['context'] and q['explain'] and q['answers']
             assert ''.join(q['inputChars'])=='áéíóúüñ'
     assert len(u['sections'])==5
-    assert all(len(s['check']['questions'])==2 for s in u['sections'])
+    assert all('check' not in s for s in u['sections'])
 
 
 def test_quantity_tasks_and_alternatives_are_explicit():

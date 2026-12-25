@@ -15,7 +15,7 @@ def test_new_possessive_units_preserve_each_source_task_and_add_targeted_correct
                 assert ''.join(q['inputChars']) == 'áéíóúüñ'
         assert len(u['sections']) == 4
         assert u['learningOrder'][-1] == 'summary'
-        assert all(len(s['check']['questions']) == 2 for s in u['sections'])
+        assert all('check' not in s for s in u['sections'])
 
 
 def test_possessive_context_and_normative_alternatives():

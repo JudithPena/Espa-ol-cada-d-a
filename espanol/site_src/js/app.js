@@ -377,8 +377,8 @@ document.addEventListener("submit", e => {
   if (!form) return;
   e.preventDefault();
   const unit = COURSE.grammar.find(u => u.id === view.grammar);
-  const group = [...unit.sections.map(s => s.check).filter(Boolean), ...unit.exercises].find(g => g.id === form.dataset.grammarForm);
-  if (grammarAttempts.has(grammarKey(unit, group))) return;
+  const group = unit.exercises.find(g => g.id === form.dataset.grammarForm);
+  if (!group || grammarAttempts.has(grammarKey(unit, group))) return;
   const data = new FormData(form);
   gSubmitGrammarForm(unit,group,group.questions.map((_,i)=>data.get(`q${i}`) || ''));
 });

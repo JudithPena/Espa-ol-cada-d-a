@@ -16,7 +16,7 @@ _GRAMMAR_CACHE: dict[tuple, list[dict]] = {}
 
 def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
     """Apply question-specific rules in memory, preserving source JSON and progress keys."""
-    groups = {group['id']: group for group in [section['check'] for section in unit['sections'] if section.get('check')] + unit['exercises']}
+    groups = {group['id']: group for group in unit['exercises']}
     for group_id, overrides in unit_policies.items():
         if group_id not in groups:
             raise ValueError(f"{path}: accent policy refers to unknown group {group_id}")
@@ -162,7 +162,7 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     raise ValueError(f"{path}: dialogue requires at least two bilingual turns")
                 art["image"] = _image_uri(directory, art["image"])
         ids = set()
-        for group in [s["check"] for s in unit["sections"] if s.get("check")] + unit["exercises"]:
+        for group in unit["exercises"]:
             if 'revision' in group and (type(group['revision']) is not int or group['revision'] < 1):
                 raise ValueError(f"{path}: revision must be a positive integer")
             if group["id"] in ids:

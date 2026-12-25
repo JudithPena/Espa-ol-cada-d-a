@@ -26,7 +26,7 @@ def test_unit21_covers_every_supplied_position_and_interleaves_its_own_theory():
             f = q.get('inputFormat', g['inputFormat'])
             assert f['instruction'] and f['placeholder']
             assert f.get('example') not in q['answers'], 'Do not give away the answer in format help'
-    assert all(len(s['check']['questions']) == 2 for s in u['sections'])
+    assert all('check' not in s for s in u['sections'])
     assert sum(bool(q.get('tiles')) for g in u['exercises'] for q in g['questions']) == 2
 
 

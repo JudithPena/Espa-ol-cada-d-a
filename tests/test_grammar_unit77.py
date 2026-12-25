@@ -42,13 +42,8 @@ def test_unit_contract():
     u = unit()
     assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
     assert u["learningOrder"][-1] == "summary"
-    for section in u["sections"]:
-        check = section["check"]
-        assert check["title"] == "Мини-проверка" and check["instruction"].strip()
-        assert len(check["questions"]) == 3 and "inputFormat" not in check
-        for q in check["questions"]:
-            assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
-    for group in [s["check"] for s in u["sections"]] + u["exercises"]:
+    assert all("check" not in section for section in u["sections"])
+    for group in u["exercises"]:
         for q in group["questions"]:
             assert q.get("context") and q.get("learningAction")
             for field in PLAIN_TEXT:
@@ -88,7 +83,6 @@ def test_irregular_forms_and_accepted_iros():
     u=unit();rows=u['sections'][3]['table']['rows']
     assert rows[1][2]=='váyase / no se vaya'
     assert rows[3][2]=='váyanse / no se vayan'
-    assert set(u['sections'][3]['check']['questions'][2]['answers'])=={'Idos','Iros'}
     text=json.dumps(u['sections'],ensure_ascii=False)
     assert 'no os riais' in text and 'no os riáis' not in text
     assert 'no os durmáis' in text

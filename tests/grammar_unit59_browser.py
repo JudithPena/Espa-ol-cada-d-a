@@ -12,15 +12,18 @@ from playwright.sync_api import sync_playwright
 PREPARE = r"""async ({route, qi=0}) => {
   const u=COURSE.grammar.find(u=>u.number===59);
   if(!u)throw Error('Unit 59 missing');
-  if(u._data && (!u.sections?.[0]?.check?.questions || !u.exercises?.[0]?.questions))await dataLoad(u._data);
+  if(u._data && !u.exercises?.[0]?.questions)await dataLoad(u._data);
   P.grammar ||= {}; P.grammarRead ||= {};
   const ix=gRoutes(u).indexOf(route);if(ix<0)throw Error('Invalid route '+route);
   for(const prev of gRoutes(u).slice(0,ix)){
-    const g=prev.startsWith('section:')?u.sections[+prev.split(':')[1]].check:u.exercises.find(e=>prev==='exercise:'+e.id);
+    const g=u.exercises.find(e=>prev==='exercise:'+e.id);
     if(g)P.grammar[grammarKey(u,g)]={correct:1,total:g.questions.length};
     else P.grammarRead[u.id+'/'+prev]=true;
   }
-  const group=route.startsWith('section:')?u.sections[+route.split(':')[1]].check:u.exercises.find(g=>route==='exercise:'+g.id);
+  if(route.startsWith('section:')){
+    save();gStart(u.id,route);gSave();render();return;
+  }
+  const group=u.exercises.find(g=>route==='exercise:'+g.id);
   const records=gAttempts(); delete records[grammarKey(u,group)];store.set(G_ATTEMPTS_KEY,JSON.stringify(records));
   save();gStart(u.id,route);gMove(1);
   G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===group.id&&s.qi===qi);
@@ -63,10 +66,11 @@ def main():
                 page.route('https://**/*',lambda route:route.abort())
                 page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='domcontentloaded')
                 page.wait_for_function("typeof gStart==='function' && COURSE.grammar.length>0")
-                # Each new theory mini-check and all tables must fit a narrow viewport.
+                # Each theory section and all tables must fit a narrow viewport.
                 for i in range(5):
-                    page.evaluate(PREPARE,{'route':f'section:{i}','qi':0})
-                    assert page.locator('[data-gpick]').count()>=2
+                    page.evaluate(PREPARE,{'route':f'section:{i}'})
+                    assert page.locator('.gtheory').count()==1
+                    assert page.evaluate('G.steps.length')==1
                     assert_layout(page,f'{width}:theory:{i}')
                     if i in (0,2,4):
                         page.screenshot(path=str(shots/f'unit59-{width}-theory-{i}.png'),animations='disabled')
@@ -157,7 +161,7 @@ def main():
                 assert page.locator('[data-gcheck]').count()==1
                 assert_layout(page,f'{width}:dialogue-build')
                 assert not errors,(width,errors)
-                outcomes.append({'width':width,'mini_check_sections':5,
+                outcomes.append({'width':width,'theory_sections':5,
                     'valid_irregular_forms':8,'two_and_three_gaps':True,
                     'three_lives_and_recovery':True,'strict_accents':True,
                     'correct_semantic_ser_choice':True,'overflow':False,'js_errors':errors})
@@ -167,7 +171,7 @@ def main():
         server.shutdown()
         args.report.write_text(json.dumps({'unit':59,'results':outcomes},ensure_ascii=False,indent=2),encoding='utf-8')
     assert len(outcomes)==4
-    print('Grammar 59 Chromium QA passed at 320/390/768/1280: irregulars, mini-checks, gaps, accents and recovery')
+    print('Grammar 59 Chromium QA passed at 320/390/768/1280: irregulars, theory, gaps, accents and recovery')
 
 
 if __name__=='__main__':

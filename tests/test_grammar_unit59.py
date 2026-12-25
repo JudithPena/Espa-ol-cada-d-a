@@ -67,8 +67,7 @@ def test_theory_route_and_contract():
     for section in u["sections"]:
         assert section["title"] and section["paragraphs"]
         assert section["presentation"] in {"paradigm","comparison","examples"}
-        assert len(section["check"]["questions"]) == 3
-        assert all(q.get("options") and set(q["answers"]) <= set(q["options"]) for q in section["check"]["questions"])
+        assert "check" not in section
     for group in u["exercises"]:
         assert group["accentPolicy"] == "strict"
         assert group["preview"]["answer"] and group["theorySections"]

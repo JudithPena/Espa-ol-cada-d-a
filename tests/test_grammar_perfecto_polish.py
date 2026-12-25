@@ -18,8 +18,8 @@ def test_changed_attempts_have_revisions_and_both_final_situations_are_routed():
         final=u['exercises'][-1]
         assert u['learningOrder'][-2]=='exercise:'+final['id']
         assert set(final['theorySections'])==set(range(len(u['sections'])))
-        changed=['check-2','check-3','60.2'] if u['number']==60 else ['check-1','check-2','61.3','61.4']
-        groups={g['id']:g for g in [*[s['check'] for s in u['sections']],*u['exercises']]}
+        changed=['60.2'] if u['number']==60 else ['61.3','61.4']
+        groups={g['id']:g for g in u['exercises']}
         assert all(groups[key]['revision']==2 for key in changed)
         if u['number']==61:
             assert all('has' not in q['inputFormat']['instruction'] for q in groups['61.4']['questions'])

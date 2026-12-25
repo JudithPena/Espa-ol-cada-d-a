@@ -57,14 +57,9 @@ def test_format_and_route():
     assert [len(g["questions"]) for g in u["exercises"]] == [11, 12, 7, 9]
     assert all(g["accentPolicy"] == "strict" for g in u["exercises"])
     assert [g.get("revision") for g in u["exercises"]] == [2, 2, 2, 2]
-    assert u["sections"][2]["check"]["revision"] == 2
     assert all(g["theorySections"] for g in u["exercises"])
     assert all(s["presentation"] in {"paradigm", "comparison", "examples"} for s in u["sections"])
-    for section in u["sections"]:
-        check = section["check"]
-        assert check["title"] == "Мини-проверка"
-        assert len(check["questions"]) == 3
-        assert all(q.get("options") and set(q["answers"]) <= set(q["options"]) for q in check["questions"])
+    assert all("check" not in section for section in u["sections"])
     for group in u["exercises"]:
         assert group["title"].startswith(group["id"] + " · ")
         assert group["inputFormat"]["instruction"] and group["inputFormat"]["placeholder"]
@@ -95,7 +90,6 @@ def test_contrast_and_emotional_repetition_are_explicit():
     u = unit()
     assert "выразительное повторение" in u["sections"][2]["title"].lower()
     assert "эмоци" in " ".join(u["sections"][2]["paragraphs"]).lower()
-    assert "Siempre llama a su madre" in u["sections"][2]["check"]["questions"][1]["prompt"]
     ex = u["exercises"][1]
     assert any(q.get("gapWordCounts") == [1, 2] and "trabaja está trabajando" in q["answers"] for q in ex["questions"])
     assert any("estoy haciendo" in q["answers"] and "hago" in q["options"] for q in ex["questions"] if q.get("options"))

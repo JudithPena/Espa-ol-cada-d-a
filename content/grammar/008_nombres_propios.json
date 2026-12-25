@@ -53,59 +53,6 @@
           ]
         }
       ],
-      "check": {
-        "id": "check-a",
-        "title": "Мини-проверка",
-        "instruction": "Выбери ответ по ситуации: рассказ о человеке или обращение к нему.",
-        "questions": [
-          {
-            "prompt": "En esta escuela trabaja ___ profesora Ruiz.",
-            "answers": [
-              "la"
-            ],
-            "options": [
-              "la",
-              "el",
-              "Без артикля"
-            ],
-            "explain": "`Profesora` обозначает конкретную преподавательницу, о которой рассказывают: `la profesora Ruiz`. При обращении к ней самой артикль не нужен.",
-            "context": "Коллега рассказывает, кто работает в школе.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Buenos días, ___ señor Alonso.",
-            "answers": [
-              "Без артикля"
-            ],
-            "options": [
-              "Без артикля",
-              "el",
-              "la"
-            ],
-            "explain": "Это прямое обращение к господину Алонсо: `Buenos días, señor Alonso`. Запятая выделяет обращение, артикля здесь нет.",
-            "context": "Посетитель приветствует господина Алонсо.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Какая пара различает вопрос о враче и приветствие?",
-            "answers": [
-              "¿Está el doctor Rojo? / Buenos días, doctor Rojo."
-            ],
-            "options": [
-              "¿Está el doctor Rojo? / Buenos días, doctor Rojo.",
-              "¿Está doctor Rojo? / Buenos días, el doctor Rojo.",
-              "¿Está la doctor Rojo? / Buenos días, la doctor Rojo."
-            ],
-            "explain": "В вопросе о третьем лице нужен `el doctor Rojo`, при личном приветствии — `doctor Rojo` без артикля. Запятая после приветствия отделяет обращение.",
-            "context": "Сначала ты ищешь врача, затем здороваешься с ним.",
-            "interaction": "choice",
-            "sourceRef": "extra"
-          }
-        ],
-        "revision": 2
-      },
       "illustration": {
         "image": "art/theory-004-014/008a.webp",
         "alt": "Слева посетители говорят о враче. Справа один посетитель приветствует её напрямую.",
@@ -190,59 +137,6 @@
           ]
         }
       ],
-      "check": {
-        "id": "check-b",
-        "title": "Мини-проверка",
-        "instruction": "Выбери артикль или опорное слово: учитывай род и число.",
-        "questions": [
-          {
-            "prompt": "Mi oficina está en ___ avenida del Puerto.",
-            "answers": [
-              "la"
-            ],
-            "options": [
-              "la",
-              "el",
-              "las"
-            ],
-            "explain": "`Avenida` женского рода единственного числа, значит `en la avenida del Puerto`. Название не влияет на артикль.",
-            "context": "Коллега сообщает адрес.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Какое слово определяет el в «el museo Picasso»?",
-            "answers": [
-              "museo"
-            ],
-            "options": [
-              "museo",
-              "Picasso",
-              "название города"
-            ],
-            "explain": "`Museo` — мужской род единственного числа. `Picasso` — часть названия, но род артикля выбирают по `museo`.",
-            "context": "Найди опорное слово в названии здания.",
-            "interaction": "choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "En la ciudad hay ___ museos.",
-            "answers": [
-              "los"
-            ],
-            "options": [
-              "los",
-              "las",
-              "el"
-            ],
-            "explain": "`Museos` — мужской род множественного числа: `los museos`. Разные названия отдельных музеев не изменяют согласование.",
-            "context": "Говорят о нескольких музеях города.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          }
-        ],
-        "revision": 2
-      },
       "illustration": {
         "image": "art/theory-004-014/008b.webp",
         "alt": "Двое друзей с картой стоят на площади рядом с музеем и улицей.",
@@ -348,59 +242,6 @@
           ]
         }
       ],
-      "check": {
-        "id": "check-c",
-        "title": "Мини-проверка",
-        "instruction": "Выбери правильный вариант или правило для имени места.",
-        "questions": [
-          {
-            "prompt": "Este verano viajo a ___ Habana.",
-            "answers": [
-              "La"
-            ],
-            "options": [
-              "La",
-              "El",
-              "Без артикля"
-            ],
-            "explain": "В имени города `La Habana` слово `La` — обязательная часть названия, даже после предлога.",
-            "context": "Летом едешь в Гавану.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Mi primo trabaja en ___ Cuba.",
-            "answers": [
-              "Без артикля"
-            ],
-            "options": [
-              "Без артикля",
-              "la",
-              "el"
-            ],
-            "explain": "Название страны `Cuba` в обычной фразе не требует артикля: `trabaja en Cuba`.",
-            "context": "Кузен рассказывает, где работает.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Почему в «el mar Mediterráneo» стоит el?",
-            "answers": [
-              "Артикль относится к слову mar."
-            ],
-            "options": [
-              "Артикль относится к слову mar.",
-              "El — первая часть имени Mediterráneo.",
-              "Все названия стран требуют el."
-            ],
-            "explain": "`Mar` — нарицательное существительное мужского рода. В `El Salvador` начальное `El` — часть собственного имени страны, а здесь `el` — обычный артикль.",
-            "context": "Сравни море и название страны.",
-            "interaction": "choice",
-            "sourceRef": "extra"
-          }
-        ],
-        "revision": 2
-      },
       "illustration": {
         "image": "art/theory-004-014/008c.webp",
         "alt": "Путешественник с чемоданом смотрит на улицу с цветными домами и балконами.",
@@ -470,59 +311,6 @@
           ]
         }
       ],
-      "check": {
-        "id": "check-d",
-        "title": "Мини-проверка",
-        "instruction": "Выбери форму: обычное el или El как часть названия.",
-        "questions": [
-          {
-            "prompt": "Mañana voy ___ mercado.",
-            "answers": [
-              "al"
-            ],
-            "options": [
-              "al",
-              "a el",
-              "a la"
-            ],
-            "explain": "`Mercado` — обычное существительное с артиклем `el`. Предлог `a` образует одно слово `al`: `voy al mercado`.",
-            "context": "Нужно купить фрукты.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Mi primo se muda ___ Salvador.",
-            "answers": [
-              "a El"
-            ],
-            "options": [
-              "a El",
-              "al",
-              "de El"
-            ],
-            "explain": "`El` входит в имя `El Salvador`. С предлогом направления `a` пишем два слова: `a El Salvador`.",
-            "context": "Двоюродный брат переезжает в Сальвадор.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          },
-          {
-            "prompt": "Esta postal es ___ Cairo.",
-            "answers": [
-              "de El"
-            ],
-            "options": [
-              "de El",
-              "del",
-              "al"
-            ],
-            "explain": "`El Cairo` — название города; `El` часть имени. После предлога `de` слияния нет: `de El Cairo`.",
-            "context": "Открытка пришла из Каира.",
-            "interaction": "gap-choice",
-            "sourceRef": "extra"
-          }
-        ],
-        "revision": 2
-      },
       "illustration": {
         "image": "art/theory-004-014/008d.webp",
         "alt": "Посетитель приветствует женщину-врача у входа в больницу.",

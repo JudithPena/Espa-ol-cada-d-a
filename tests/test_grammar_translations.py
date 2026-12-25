@@ -8,8 +8,7 @@ from espanol.grammar import GRAMMAR
 
 def question(unit, group_id, index):
     data = json.loads(next(GRAMMAR.glob(f"{unit:03d}_*.json")).read_text(encoding="utf-8"))
-    groups = [*data["exercises"], *(s["check"] for s in data["sections"])]
-    group = next(g for g in groups if g["id"] == group_id)
+    group = next(g for g in data["exercises"] if g["id"] == group_id)
     return group["questions"][index - 1]
 
 
@@ -35,8 +34,7 @@ def test_gap_dialogues_have_a_translation():
     missing = []
     for path in sorted(GRAMMAR.glob("[0-9]*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
-        groups = [*data["exercises"], *(s["check"] for s in data["sections"])]
-        for group in groups:
+        for group in data["exercises"]:
             for index, q in enumerate(group["questions"], 1):
                 if "—" in q["prompt"] and "___" in q["prompt"] and not any("А" <= c <= "я" for c in q["prompt"]):
                     if not q.get("translation", "").strip():

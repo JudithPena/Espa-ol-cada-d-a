@@ -28,8 +28,8 @@ def test_source_and_study_order(units, number):
     route = unit["learningOrder"]
     assert route[-1] == "summary"
     assert 4 <= len(unit["summary"]["topicMap"]["cards"]) <= 8
-    groups = [section["check"] for section in unit["sections"]]
-    assert all(len(group["questions"]) == 3 for group in groups)
+    assert all("check" not in section for section in unit["sections"])
+    groups = []
     for index, (group, count) in enumerate(zip(unit["exercises"], COUNTS[number], strict=True), 1):
         group_id = f"{number}.{index}"
         assert group["id"] == group_id

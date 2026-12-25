@@ -186,8 +186,7 @@ function gRefreshAttemptVersions(unit) {
     G.groupRevisions[group.id]=revision;
   }
   if(restartGroup) {
-    const start=G.steps.findIndex(s=>(s.group===restartGroup.id && s.type==='intro')
-      || (s.type==='theory' && unit.sections[s.section].check?.id===restartGroup.id));
+    const start=G.steps.findIndex(s=>s.group===restartGroup.id && s.type==='intro');
     G.at=start>=0 && gRouteOpen(unit,gStepRoute(unit,G.steps[start])) ? start
       : Math.max(0,G.steps.findIndex(s=>gRouteOpen(unit,gStepRoute(unit,s)) && !gRouteDone(unit,gStepRoute(unit,s))));
   }
@@ -237,8 +236,7 @@ function gFlushAttempt() {
   gStoreAttempt(gUnit(),group,attempt);
 }
 function gTheorySections(unit, group) {
-  const own=unit.sections.findIndex(s=>s.check?.id===group.id);
-  return own>=0 ? [own] : group.theorySections || [0];
+  return group.theorySections || [0];
 }
 function gReviewTheory() {
   const unit=gUnit(), group=gGroups(unit).find(g=>g.id===(G.recovery || G.steps[G.at]?.group));
@@ -292,10 +290,9 @@ function gHearts(attempt, group) {
 }
 function gBlockInfo(unit, step) {
   const group=step.group && gGroups(unit).find(g=>g.id===step.group);
-  const sectionIndex=step.type==='theory'?step.section:step.group?unit.sections.findIndex(s=>s.check?.id===step.group):-1;
-  if(sectionIndex>=0) {
-    const section=unit.sections[sectionIndex], total=1+(section.check?.questions.length || 0);
-    return {meta:`Юнит ${unit.number} · Теория ${unit.number}.${sectionIndex+1}`,title:section.title,progress:`${step.type==='question'?step.qi+2:1} из ${total}`};
+  if(step.type==='theory') {
+    const section=unit.sections[step.section];
+    return {meta:`Юнит ${unit.number} · Теория ${unit.number}.${step.section+1}`,title:section.title,progress:'1 из 1'};
   }
   if(group) {
     const title=group.title.startsWith(group.id+' · ')?group.title.slice(group.id.length+3):group.title;
@@ -399,10 +396,16 @@ function gToggleFeedback() {
 }
 window.visualViewport?.addEventListener('resize',gSyncViewport);
 window.visualViewport?.addEventListener('scroll',gSyncViewport);
-const gGroups = u => [...u.sections.map(s => s.check).filter(Boolean), ...u.exercises];
+const gGroups = u => [...u.exercises];
 const gRoutes = u => u.learningOrder || [...u.sections.map((_, i) => `section:${i}`), "summary", ...u.exercises.map(g => `exercise:${g.id}`)];
+function gSectionDone(unit, index) {
+  return !!(P.grammarRead?.[`${unit.id}/section:${index}`]
+    || P.grammar?.[`${unit.id}/check-${index + 1}`]
+    || P.grammar?.[`${unit.id}/check-${String.fromCharCode(97 + index)}`]);
+}
 function gRouteDone(unit, route) {
-  const group = route.startsWith("section:") ? unit.sections[+route.split(":")[1]]?.check : unit.exercises.find(g => route === `exercise:${g.id}`);
+  if (route.startsWith("section:")) return gSectionDone(unit, +route.split(":")[1]);
+  const group = unit.exercises.find(g => route === `exercise:${g.id}`);
   return group ? !!P.grammar?.[grammarKey(unit, group)] : !!P.grammarRead?.[`${unit.id}/${route}`];
 }
 function gRouteOpen(unit, route) {
@@ -413,8 +416,7 @@ function gRouteOpen(unit, route) {
 function gStepRoute(unit, step) {
   if (step.type === "theory") return `section:${step.section}`;
   if (step.type === "summary") return "summary";
-  const index = unit.sections.findIndex(s => s.check?.id === step.group);
-  return index >= 0 ? `section:${index}` : `exercise:${step.group}`;
+  return `exercise:${step.group}`;
 }
 function gSaved() { try { return JSON.parse(store.get(G_SESSION_KEY) || "null"); } catch (_) { return null; } }
 function gSave() { if (G) { gFlushAttempt(); store.set(G_SESSION_KEY, JSON.stringify(G)); } }
@@ -424,9 +426,8 @@ function gSteps(unit, route = "all") {
     if (route !== "all" && route !== r) return;
     if(r === "summary") { steps.push({type:"summary"}); return; }
     if(r.startsWith("section:")) {
-      const i=+r.split(":")[1], s=unit.sections[i];
+      const i=+r.split(":")[1];
       steps.push({type:"theory",section:i});
-      s.check?.questions.forEach((_,qi)=>steps.push({type:"question",group:s.check.id,qi}));
     } else {
       const g=unit.exercises.find(g=>r===`exercise:${g.id}`);
       steps.push({type:"intro",group:g.id});
@@ -441,7 +442,9 @@ function gStart(unitId, route = "all", resume = false) {
   const steps = gSteps(unit, route);
   if (saved?.unit === unit.id && Array.isArray(saved.steps) && saved.steps.length && saved.at >= 0 && saved.at < saved.steps.length) {
     const restoredRoute=gRouteOpen(unit,saved.route)?saved.route:'all';
-    const reordered=saved.retry && restoredRoute===saved.route && (saved.unitRevision || 1)===(unit.revision || 1) ? saved.steps : gSteps(unit,restoredRoute);
+    const validSavedSteps=saved.retry && restoredRoute===saved.route && (saved.unitRevision || 1)===(unit.revision || 1)
+      && saved.steps.every(s=>s.type!=='question' || gGroups(unit).some(g=>g.id===s.group && g.questions[s.qi]));
+    const reordered=validSavedSteps ? saved.steps : gSteps(unit,restoredRoute);
     const old=saved.steps[saved.at];
     let at=reordered.findIndex(s=>s.type===old.type && s.section===old.section && s.group===old.group && s.qi===old.qi && !!s.correction===!!old.correction);
     if(at<0 || !gRouteOpen(unit,gStepRoute(unit,reordered[at]))) at=reordered.findIndex(s=>gRouteOpen(unit,gStepRoute(unit,s)) && !gRouteDone(unit,gStepRoute(unit,s)));
@@ -451,12 +454,14 @@ function gStart(unitId, route = "all", resume = false) {
   else return;
   G.unitRevision=unit.revision || 1; G.attemptIds ||= {};
   gRefreshAttemptVersions(unit);
-  // Migrate sessions which used to force failed attempts to a separate screen.
+  // Migrate sessions which used to force failed attempts to a separate screen or pointed to removed mini-checks.
   if(G.recovery) {
     const failed=gGroups(unit).find(g=>g.id===G.recovery), attempt=failed && gAttempt(unit,failed);
-    if(attempt?.status==='failed') {
-      const wrong=G.steps.filter(s=>s.group===failed.id && s.type==='question' && attempt.responses[s.qi]?.checked && !attempt.responses[s.qi]?.good);
-      if(wrong.length) G.at=G.steps.indexOf(wrong.at(-1));
+    if(!failed || attempt?.status==='failed') {
+      if(failed && attempt?.status==='failed') {
+        const wrong=G.steps.filter(s=>s.group===failed.id && s.type==='question' && attempt.responses[s.qi]?.checked && !attempt.responses[s.qi]?.good);
+        if(wrong.length) G.at=G.steps.indexOf(wrong.at(-1));
+      }
       G.recovery=null;
     }
   }
@@ -677,7 +682,7 @@ function gMove(delta) {
   if (delta < 0 && G.at === 0) return gExit();
   const step = G.steps[G.at];
   if (delta > 0 && step.type === "question" && !gResponse(step)?.checked) return;
-  if (delta > 0 && (step.type === "summary" || (step.type === "theory" && !gUnit().sections[step.section].check))) {
+  if (delta > 0 && (step.type === "summary" || step.type === "theory")) {
     P.grammarRead ||= {}; P.grammarRead[`${G.unit}/${gStepRoute(gUnit(),step)}`] = true; save();
   }
   if(delta>0 && step.type==='question') {
@@ -724,8 +729,7 @@ function gNextRoute(unit, route) {
   return route === "all" ? null : routes[routes.indexOf(route) + 1];
 }
 function gSubmitGrammarForm(unit, group, values) {
-  const section=unit.sections.findIndex(s=>s.check?.id===group.id);
-  const route=section>=0 ? `section:${section}` : `exercise:${group.id}`;
+  const route=`exercise:${group.id}`;
   gStart(unit.id,route);
   if(!G || G.unit!==unit.id || G.route!==route || G.recovery) return;
   for(let qi=0;qi<group.questions.length;qi++) {
@@ -955,9 +959,9 @@ function gOpenCurrent(id) {
 function gStageRow(unit, route, current) {
   const kind = route.startsWith('section:') ? 'theory' : route.startsWith('exercise:') ? 'practice' : 'recap';
   const item = kind === 'theory' ? unit.sections[+route.split(":")[1]] : kind === 'practice' ? unit.exercises.find(g => route === `exercise:${g.id}`) : null;
-  const group = kind === 'theory' ? item.check : item, best = group && P.grammar?.[grammarKey(unit, group)];
+  const group = kind === 'practice' ? item : null, best = group && P.grammar?.[grammarKey(unit, group)];
   const open = gRouteOpen(unit, route), done = gRouteDone(unit, route), n = item?.questions?.length;
-  const label = {theory: group ? 'Теория и мини-проверка' : 'Теория', practice: 'Практика', recap: 'Памятка'}[kind];
+  const label = {theory: 'Теория', practice: 'Практика', recap: 'Памятка'}[kind];
   const detail = best ? ` · ${best.correct} из ${best.total}` : kind === 'practice' ? ` · ${n} ${plural(n, "задание", "задания", "заданий")}` : '';
   return `<li><button class="gstage${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}${open ? '' : ' glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}"${current ? ' aria-current="step"' : ''}${open ? '' : ' disabled aria-disabled="true"'}><span class="gdot">${uiIcon(done ? 'check' : kind)}</span><span><small>${current ? 'Сейчас · ' : ''}${label}${detail}</small><b>${esc(item ? item.title : "Что запомнить")}</b>${done ? '<span class="gsr">Пройдено</span>' : open ? '' : '<span class="gsr">Сначала пройди предыдущий раздел</span>'}</span>${uiIcon(open ? 'next' : 'lock')}</button></li>`;
 }
@@ -1050,7 +1054,6 @@ function gNextUnit(unit) {
 }
 function gUnitHydrated(unit) {
   return Array.isArray(unit.sections) && Array.isArray(unit.exercises)
-    && unit.sections.every(s=>!s.check || Array.isArray(s.check.questions))
     && unit.exercises.every(g=>Array.isArray(g.questions));
 }
 function gCanStartUnit(unit) {
@@ -1428,7 +1431,7 @@ function gPlayerView(failure=null) {
   }
   if (step.type === "question") {
     const q = group.questions[step.qi], block = (group.questionBlocks || []).filter(b => b.at <= step.qi).at(-1);
-    kicker = `${group.title === "Мини-проверка" ? "Мини-проверка" : "Вопрос"} · ${step.qi + 1} из ${group.questions.length}`;
+    kicker = `Вопрос · ${step.qi + 1} из ${group.questions.length}`;
     if(step.correction) kicker="Работа над ошибками";
     title = q.comicScene ? "Дополни реплику в облачке" : q.context || (group.inlineAnswer || q.interaction === 'gap-choice' ? "Дополни фразу" : q.image ? (group.pictureTitle || "Выбери название профессии") : q.prompt);
     const who = block ? `<div class="gwho"><img src="${esc(group.family.portraits[block.person])}" alt="" width="44" height="44"><b>Родственники ${esc(block.person)}</b></div>` : "";
@@ -1448,7 +1451,6 @@ function gPlayerView(failure=null) {
     const question = `${who}${pilotRef?g48ActiveReference(group.referenceTable,q.tableGroup):refTable}${source}${pilotRef?'':clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
     content = group.family ? `<div class="gfamily-work"><details class="gplay-family" ${G.treeOpen === false ? "" : "open"}><summary>Семейное дерево</summary>${grammarFamily({...group.family, activeName:block?.person})}</details><div class="ganswer-area">${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова родства</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`
       : `<div class="gquestion-work ${q.image || q.comicScene ? "has-image" : ""}${q.comicScene ? " has-comic" : ""}${pilotRef?' g48-question-work':''}">${q.comicScene ? gComic(q.comicScene,q.prompt,q.comicAlt || q.context) : gPicture(q)}<div class="ganswer-area">${q.comicScene || q.comicVerb ? gComicVerbs(group) : ""}${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова для упражнения</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div>${pilotRef?`<aside class="g48-reference"><details class="g48-ref"${window.innerWidth>=740?' open':''}><summary>Полная таблица</summary>${refTable}</details>${clues}</aside>`:''}</div>`;
-    if (group.title === "Мини-проверка" && group.instruction) content = `<p class="muted ginstruction">${esc(group.instruction.replace(/ Затем нажми.*$/, ""))}</p>` + content;
   }
   const progressAt = failure ? Math.max(0,G.steps.findIndex(s=>s.type==='question' && s.group===group.id && s.qi===step.qi)) : G.at;
   const checked = response?.checked;

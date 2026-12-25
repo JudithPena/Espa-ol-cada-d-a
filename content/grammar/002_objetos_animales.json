@@ -56,56 +56,6 @@
       "notes": [
         "У людей можно было заменить hijo на hija. С предметом так не получится: у libro нет женской пары, поэтому менять -o на -a нельзя."
       ],
-      "check": {
-        "id": "check-a",
-        "title": "Мини-проверка",
-        "instruction": "Выбери короткий ответ о роде предмета. Русский род не подсказывает испанский.",
-        "questions": [
-          {
-            "prompt": "Какая подпись правильно называет книгу?",
-            "answers": [
-              "el libro"
-            ],
-            "explain": "`Libro` мужского рода: `el libro`. Русский перевод «книга» не определяет испанский артикль.",
-            "context": "В русском книга — женского рода; в испанском вспоминаем род слова libro.",
-            "options": [
-              "la libro",
-              "el libro",
-              "la mesa"
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "___ silla",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Silla` — женский род, поэтому `la silla`; русский род слова «стул» здесь не помогает.",
-            "context": "Выбираешь артикль к слову «стул».",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "стул"
-          },
-          {
-            "prompt": "Почему правильно «la mesa», если «стол» по-русски мужского рода?",
-            "answers": [
-              "Род слова mesa определяет испанский артикль."
-            ],
-            "explain": "`Mesa` — существительное женского рода, поэтому `la mesa`; род русского слова «стол» на это не влияет.",
-            "context": "Сравни перевод слова и испанский артикль.",
-            "options": [
-              "Род слова mesa определяет испанский артикль.",
-              "Артикль зависит от русского перевода.",
-              "Артикль зависит от размера стола."
-            ],
-            "interaction": "choice"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "examples"
     },
     {
@@ -175,56 +125,6 @@
       "notes": [
         "В Испании радио обычно называют la radio, а в некоторых странах Америки говорят и el radio. Это региональные варианты, поэтому в заданиях урока мы используем только слова с одним артиклем."
       ],
-      "check": {
-        "id": "check-b",
-        "title": "Мини-проверка",
-        "instruction": "Проверь обычное окончание -o и исключения, не меняя самих названий.",
-        "questions": [
-          {
-            "prompt": "___ teléfono",
-            "answers": [
-              "el"
-            ],
-            "explain": "`Teléfono` обычно мужского рода: `el teléfono`. Окончание `-o` помогает, но не гарантирует род.",
-            "context": "Слово «телефон» оканчивается на -o.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "телефон"
-          },
-          {
-            "prompt": "___ mano",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Mano` — женского рода, несмотря на `-o`: `la mano`. Выучи это исключение с артиклем.",
-            "context": "Тебе нужно назвать кисть руки.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "кисть руки"
-          },
-          {
-            "prompt": "___ moto",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Moto` — сокращение от женского `motocicleta`, поэтому `la moto`. Окончание `-o` не меняет род.",
-            "context": "Название мотоцикла сократили от `motocicleta`.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "мотоцикл"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "examples"
     },
     {
@@ -302,56 +202,6 @@
       "notes": [
         "В Испании обычно говорят el pijama, а в некоторых странах Америки также la pijama или la piyama. Это региональные варианты, поэтому в заданиях урока мы используем слова без такой разницы."
       ],
-      "check": {
-        "id": "check-c",
-        "title": "Мини-проверка",
-        "instruction": "Выбери артикль или причину, почему окончание -a может обмануть.",
-        "questions": [
-          {
-            "prompt": "___ ventana",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Ventana` — женский род; обычно `-a` помогает выбрать `la`: `la ventana`.",
-            "context": "Нужно подписать окно.",
-            "options": [
-              "la",
-              "el"
-            ],
-            "interaction": "gap-choice",
-            "translation": "окно"
-          },
-          {
-            "prompt": "___ día",
-            "answers": [
-              "el"
-            ],
-            "explain": "`Día` мужского рода, хотя оканчивается на `-a`: `el día`. Это слово лучше запомнить с артиклем.",
-            "context": "Нужно назвать день.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "день"
-          },
-          {
-            "prompt": "Почему «la forma», но «el tema»?",
-            "answers": [
-              "По одному окончанию -ma род определить нельзя."
-            ],
-            "explain": "`Forma` — женский род, `tema` — мужской. Окончание `-ma` само по себе не определяет род; эти слова учат с артиклем.",
-            "context": "Сравни два знакомых слова с одинаковыми последними буквами.",
-            "options": [
-              "Все слова на -ma имеют мужской род.",
-              "По одному окончанию -ma род определить нельзя.",
-              "У слова forma нет грамматического рода."
-            ],
-            "interaction": "choice"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "examples"
     },
     {
@@ -464,56 +314,6 @@
           "exception": false
         }
       ],
-      "check": {
-        "id": "check-d",
-        "title": "Мини-проверка",
-        "instruction": "Проверь слова, у которых род нельзя надёжно угадать по последней букве.",
-        "questions": [
-          {
-            "prompt": "___ hotel",
-            "answers": [
-              "el"
-            ],
-            "explain": "`Hotel` — слово мужского рода: `el hotel`. Окончание на согласную не даёт общего правила для всех слов.",
-            "context": "Называешь гостиницу.",
-            "options": [
-              "la",
-              "el"
-            ],
-            "interaction": "gap-choice",
-            "translation": "отель"
-          },
-          {
-            "prompt": "___ luz",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Luz` — женский род: `la luz`. У слов на согласную артикль важно запомнить отдельно.",
-            "context": "Называешь свет.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "свет"
-          },
-          {
-            "prompt": "Какое утверждение о словах на -e правильное?",
-            "answers": [
-              "По окончанию -e род часто нельзя определить."
-            ],
-            "explain": "`El cine` мужского рода, а `la leche` женского. Конечная `-e` не определяет для них общий род.",
-            "context": "Вспомни контраст `el cine` и `la leche`.",
-            "options": [
-              "Любое слово на -e женского рода.",
-              "По окончанию -e род часто нельзя определить.",
-              "Любое слово на -e мужского рода."
-            ],
-            "interaction": "choice"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "examples"
     },
     {
@@ -576,56 +376,6 @@
           "exception": false
         }
       ],
-      "check": {
-        "id": "check-e",
-        "title": "Мини-проверка",
-        "instruction": "Выбери артикль и проверь, какое окончание действительно действует.",
-        "questions": [
-          {
-            "prompt": "___ habitación",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Habitación` женского рода; целое окончание `-ción` помогает выбрать `la`.",
-            "context": "Называешь комнату.",
-            "options": [
-              "la",
-              "el"
-            ],
-            "interaction": "gap-choice",
-            "translation": "комната"
-          },
-          {
-            "prompt": "Почему «el camión», хотя «la canción»?",
-            "answers": [
-              "Camión оканчивается на -ón, а canción — на -ción."
-            ],
-            "explain": "`Camión` не имеет суффикса `-ción`: `el camión`, но `la canción`. Не переноси подсказку на каждое слово с `-ón`.",
-            "context": "Важно посмотреть не только на последние две буквы.",
-            "options": [
-              "У обоих слов одно и то же окончание.",
-              "Camión оканчивается на -ón, а canción — на -ción.",
-              "Все слова на -ón женского рода."
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "___ amistad",
-            "answers": [
-              "la"
-            ],
-            "explain": "`Amistad` имеет женский род и окончание `-tad`: `la amistad`.",
-            "context": "Называешь дружбу.",
-            "options": [
-              "el",
-              "la"
-            ],
-            "interaction": "gap-choice",
-            "translation": "дружба"
-          }
-        ],
-        "revision": 3
-      },
       "presentation": "examples"
     },
     {
@@ -679,57 +429,6 @@
       "notes": [
         "Оба названия для самки гориллы признаёт RAE, Королевская академия испанского языка. Поэтому на картинке, где пол не указан, мы принимаем и el gorila, и la gorila."
       ],
-      "check": {
-        "id": "check-f",
-        "title": "Мини-проверка",
-        "instruction": "Выбери подпись для животного; иногда допустимы два грамматически правильных варианта.",
-        "questions": [
-          {
-            "prompt": "Как сказать «жираф-самец»?",
-            "answers": [
-              "la jirafa macho"
-            ],
-            "explain": "Название вида `jirafa` грамматически женского рода даже о самце: `la jirafa macho`.",
-            "context": "Пол — мужской, но название `jirafa` остаётся женского рода.",
-            "options": [
-              "la jirafa hembra",
-              "la jirafa macho",
-              "el jirafa macho"
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "Самка гориллы — это…",
-            "answers": [
-              "la gorila",
-              "el gorila hembra"
-            ],
-            "explain": "RAE допускает `la gorila` и `el gorila hembra` для самки. `El gorila macho` называет самца, а не самку.",
-            "context": "Достаточно выбрать один из двух допустимых вариантов.",
-            "options": [
-              "el gorila macho",
-              "la gorila",
-              "el gorila hembra"
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "___ pez",
-            "answers": [
-              "el"
-            ],
-            "explain": "`Pez` — слово мужского рода независимо от пола: `el pez`; если нужно, пол уточняют словами `macho/hembra`.",
-            "context": "Название вида рыбы без указания пола.",
-            "options": [
-              "la",
-              "el"
-            ],
-            "interaction": "gap-choice",
-            "translation": "рыба"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "examples"
     },
     {
@@ -791,56 +490,6 @@
       "notes": [
         "Если пол не важен, el gato и el perro называют животное вообще. А la gata и la perra — это всегда самка."
       ],
-      "check": {
-        "id": "check-g",
-        "title": "Мини-проверка",
-        "instruction": "Проверь, требуется ли изменение окончания или другое слово. Выбери полную форму с артиклем.",
-        "questions": [
-          {
-            "prompt": "Как назвать самку льва?",
-            "answers": [
-              "la leona"
-            ],
-            "explain": "`La leona` — название самки льва: `el león → la leona`. Это изменение формы слова.",
-            "context": "Вспомни изученную пару к слову `león`.",
-            "options": [
-              "la leona",
-              "la león",
-              "el león"
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "Как назвать самку петуха?",
-            "answers": [
-              "la gallina"
-            ],
-            "explain": "`El gallo → la gallina`: это пара разных форм, которую нужно запомнить целиком.",
-            "context": "Для этой пары меняется не только последняя буква.",
-            "options": [
-              "el gallina",
-              "la gallo",
-              "la gallina"
-            ],
-            "interaction": "choice"
-          },
-          {
-            "prompt": "Как назвать самца коровы?",
-            "answers": [
-              "el toro"
-            ],
-            "explain": "Самец — `el toro`, самка — `la vaca`. Нельзя получить название быка простой заменой окончания в `vaca`.",
-            "context": "У этих животных используются разные слова для полов.",
-            "options": [
-              "el vaco",
-              "el toro",
-              "la toro"
-            ],
-            "interaction": "choice"
-          }
-        ],
-        "revision": 2
-      },
       "presentation": "comparison"
     }
   ],
