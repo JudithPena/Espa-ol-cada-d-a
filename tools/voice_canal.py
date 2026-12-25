@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Собирает задания для озвучки постов канала в Fish Audio (docs/voice/canal).
 
-python tools/voice_canal.py 149,151-181 55-87 [--first 6600] [--next 7900]
+python tools/voice_canal.py 149,151-181 55-87 --first 6300 --next 7900
+python tools/voice_canal.py 182-400 --dir a2 --start 45 --first 7950 --next 7950
 
 Берёт уроки с аудио, у которых ещё нет своей записи (content/audio/<урок>/telegram.json), по порядку аргументов.
 Урок целиком попадает в один файл. Цена у Fish — 1 кредит за байт UTF-8, пустые строки тоже считаются.
@@ -17,12 +18,18 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 OUT = ROOT / "docs/voice/canal"
 LIMIT = 490                      # байт в одной генерации: на бесплатном тарифе не больше 500
-MALE = {("ciudad/lectura", "a2")}   # рассказ от лица мужчины, а в посте роль f1
+MALE = {("ciudad/lectura", "a2"), ("a2/12_12", "a3"), ("a2/18_07", "a3")}   # рассказ от лица мужчины, а в посте роль f1
 MALE_LINES = {"Soy de Ucrania. Soy ucraniano.", "Soy cubano.", "¿Cómo estás? Estoy cansado.",
-              "Estoy cansado porque trabajo mucho."}   # мужчина говорит о себе
+              "Estoy cansado porque trabajo mucho.", "De niño viví en un pueblo.",
+              "Estoy tumbado en el sofá porque he limpiado todo.", "Cuando era pequeño, vivía en un pueblo.",
+              "Era un niño feliz.", "Era un niño muy travieso.", "En general, era un niño muy tranquilo.",
+              "De pequeño quería tener una mascota.", "De pequeño me gustaban los dibujos de un león.",
+              "De pequeño dibujaba osos.", "De niño solía jugar en el parque.",
+              "De niño me gustaban las películas de acción."}   # мужчина говорит о себе
 VOICES = {"A": "Alba (женский)", "B": "Javier (мужской)", "C": "Voz Femenina Español, автор Carla Santos (женский)",
           "D": "voz de locutor k, автор Ferrnanfloo (мужской)", "E": "jesus narrador, автор curso.excel787 (мужской)",
           "F": "Colombiana IA, автор Nathaniel Marte (женский)"}
+SECOND = {"m2": "m1", "f3": "f1"}   # ещё один голос того же пола: следующий за голосом основной роли
 CAST = {"f1": "AC", "m1": "BDE", "f2": "F"}   # голоса роли чередуются от урока к уроку; внутри урока голос один
 
 
@@ -57,9 +64,13 @@ def lessons(refs: list[str]) -> list[dict]:
                  for m in message.media if m.kind == "audio"
                  for role, text in m.segments for line in lines(lesson.id, m.id, role, text)]
         cast = {}
-        for role in sorted({role for role, _ in found}):
+        for role in sorted({SECOND.get(role, role) for role, _ in found}):
             cast[role] = CAST[role][turn[role] % len(CAST[role])]
             turn[role] += 1
+        for role, main_role in SECOND.items():
+            if any(r == role for r, _ in found):
+                pool = CAST[main_role]
+                cast[role] = pool[(pool.index(cast[main_role]) + 1) % len(pool)]
         if found:
             out.append({"number": n, "id": lesson.id, "cast": cast,
                         "lines": list(dict.fromkeys((cast[role], text) for role, text in found))})
@@ -111,10 +122,14 @@ def main() -> None:
     parser.add_argument("lessons", nargs="+")
     parser.add_argument("--first", type=int, default=6300)
     parser.add_argument("--next", type=int, default=7900)
+    parser.add_argument("--dir", default="", help="подпапка docs/voice/canal со своей instruccion.txt")
+    parser.add_argument("--start", type=int, default=1, help="номер первой порции")
     args = parser.parse_args()
-    head = (OUT / "instruccion.txt").read_text(encoding="utf-8").strip()
-    index, cast, number = [], {}, 0
-    for old in OUT.glob("Fish-*.txt"):
+    out = OUT / args.dir
+    head = (out / "instruccion.txt").read_text(encoding="utf-8").strip()
+    index, cast, number = [], {}, args.start - 1
+    digits, prefix = (3, f"Fish-{args.dir.upper()}") if args.dir else (2, "Fish")
+    for old in out.glob("Fish-*.txt"):
         old.unlink()
     for k, group in enumerate(split(lessons(args.lessons), args.first, args.next), 1):
         blocks, start, total = [], number + 1, 0
@@ -123,16 +138,16 @@ def main() -> None:
             number += 1
             cost = size(p["phrases"])
             total += cost
-            blocks.append(f"===== ПОРЦИЯ {number:02d} · файл fish-{number:02d}.mp3 · голос {p['voice']}: {VOICES[p['voice']]} · "
+            blocks.append(f"===== ПОРЦИЯ {number:0{digits}d} · файл fish-{number:0{digits}d}.mp3 · голос {p['voice']}: {VOICES[p['voice']]} · "
                           f"{cost} кредитов, фраз: {len(p['phrases'])} =====\n\n" + "\n\n".join(p["phrases"]))
             index.append({"n": number, "file": k, "voice": p["voice"], "cost": cost, "phrases": p["phrases"]})
-        name = OUT / f"Fish-{k:02d}.txt"
-        about = (f"Уроки канала: {spans([x['number'] for x in group])}. Порции {start:02d}–{number:02d}, "
-                 f"всего {total} кредитов, если каждый голос стоит 1 кредит за байт.")
-        name.write_text("\n\n".join([head.replace("{О ФАЙЛЕ}", about), *blocks]) + "\n",
+        name = out / f"{prefix}-{k:02d}.txt"
+        about = (f"Уроки канала: {spans([x['number'] for x in group])}. Порции {start:0{digits}d}–{number:0{digits}d}, "
+                 f"всего {total} кредитов.")
+        name.write_text("\n\n".join([head.replace("{О ФАЙЛЕ}", about).replace("{ВСЕГО}", str(total)), *blocks]) + "\n",
                         encoding="utf-8")
         print(name.name, about)
-    (OUT / "index.json").write_text(json.dumps({"cast": cast, "portions": index}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (out / "index.json").write_text(json.dumps({"cast": cast, "portions": index}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

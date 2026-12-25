@@ -4,7 +4,7 @@
 python tools/voice_canal_montar.py ПАПКА
 
 ПАПКА — результат voice_cut.py: clips.json (voice_id — буква голоса из voice_canal.py) и mp3 фраз.
-Пишет content/audio/<урок>/a1.mp3… и telegram.json для уроков из docs/voice/canal/index.json, у которых есть все фразы.
+Пишет content/audio/<урок>/a1.mp3… и telegram.json для уроков из index.json в docs/voice/canal, у которых есть все фразы.
 Паузы между фразами как в прежних записях: 1,5 с в словах для повторения, 0,6 с в остальных.
 """
 import json
@@ -40,7 +40,8 @@ def main() -> None:
     course, _, renderer = build(settings)
     publisher = make_publisher(settings, course, renderer, need_api=False)
     jobs, ready, missing = [], [], {}
-    for lesson_id, cast in json.loads((OUT / "index.json").read_text(encoding="utf-8"))["cast"].items():
+    casts = {k: v for f in sorted(OUT.rglob("index.json")) for k, v in json.loads(f.read_text(encoding="utf-8"))["cast"].items()}
+    for lesson_id, cast in casts.items():
         article = next(m for m in publisher.render(publisher.lesson(lesson_id)) if isinstance(m, RichMessage))
         audio = [m for m in article.media if m.kind == "audio"]
         tracks = {m.id: [(cast[role], text) for segment in m.segments for role, text in lines(lesson_id, m.id, *segment)]
