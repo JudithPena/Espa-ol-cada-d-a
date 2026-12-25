@@ -87,6 +87,20 @@ test("публикация запускается только в часы PUBLI
   assert.deepEqual(calls[0].body, { ref: "main" });
 });
 
+test("PUBLISH_TIMEZONE: часы публикации считаются по Испании, а остальное — по Киеву", async () => {
+  const spain = { ...env, PUBLISH_HOURS: "9,12,15", PUBLISH_TIMEZONE: "Europe/Madrid" };
+  const hours = [];
+  for (let h = 0; h < 24; h += 1) {
+    const waits = [];
+    calls = [];
+    const iso = `2026-12-26T${String(h).padStart(2, "0")}:00:00Z`;
+    await bot.scheduled({ scheduledTime: Date.parse(iso) }, spain, { waitUntil: (p) => waits.push(p) });
+    await Promise.all(waits);
+    if (calls.some((c) => c.method === "dispatch")) hours.push(h);
+  }
+  assert.deepEqual(hours, [8, 11, 14]); // 9:00, 12:00 и 15:00 по Испании зимой
+});
+
 test("разбор видео выходит в канал в час publish_at, один раз; пропущенный час — не позже чем через 3 часа", async () => {
   const videos = [{ number: 6, title: "Обувной магазин", at: "2026-10-30T16:00:00Z" }]; // 18:00 по Киеву
   const run = (iso) => publishVideos(env, new Date(iso), videos);

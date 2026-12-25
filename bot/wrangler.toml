@@ -7,11 +7,14 @@ compatibility_date = "2025-09-01"
 workers_dev = true
 
 [triggers]
-crons = ["0 * * * *"]  # каждый час; публикует только в часы PUBLISH_HOURS по TIMEZONE
+crons = ["0 * * * *"]  # каждый час; публикует только в часы PUBLISH_HOURS по PUBLISH_TIMEZONE
 
 [vars]
 GRAMMAR_HOUR = "9"     # личные посты грамматики автора, один юнит в день по Киеву
-PUBLISH_HOURS = "9,15"  # во сколько по Киеву выходят уроки (два урока в день)
+# Три урока в день до начала A2 (урок 182). Чтобы вернуть два: PUBLISH_HOURS = "9,15" здесь и POSTS_PER_DAY: "2"
+# в .github/workflows/publish.yml.
+PUBLISH_HOURS = "9,12,15"  # во сколько выходят уроки
+PUBLISH_TIMEZONE = "Europe/Madrid"  # по какому времени считать PUBLISH_HOURS
 REMIND_DAYS = "3,6"     # в какие дни бот сам предлагает повторить слова: 0 — вс, 3 — ср, 6 — сб
 REMIND_HOUR = "19"      # во сколько по Киеву
 WORDS_HOURS = "8"      # «Мои слова» (/palabras, только автор): в какие часы по Киеву бот зовёт заниматься

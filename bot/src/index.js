@@ -1,5 +1,5 @@
 // Бот курса на Cloudflare Workers.
-//  • По расписанию (каждый час) в часы PUBLISH_HOURS по Киеву запускает на GitHub публикацию урока —
+//  • По расписанию (каждый час) в часы PUBLISH_HOURS (по PUBLISH_TIMEZONE) запускает на GitHub публикацию урока —
 //    у Cloudflare расписание точное, а cron в GitHub Actions опаздывает на несколько часов.
 //    Так же в свой час выпускает в канал разборы видео (publish_at в content/videos/ → data/videos.json).
 //  • Отвечает в личке: /repaso — слова из вышедших уроков: карточка нового слова, потом выбор перевода
@@ -57,7 +57,7 @@ export default {
 
   async scheduled(event, env, ctx) {
     const now = new Date(event.scheduledTime);
-    const hour = localHour(now, env.TIMEZONE);
+    const hour = localHour(now, env.PUBLISH_TIMEZONE || env.TIMEZONE);
     if (numbers(env.PUBLISH_HOURS).includes(hour)) ctx.waitUntil(dispatchPublish(env));
     ctx.waitUntil(publishVideos(env, now));
     ctx.waitUntil(sendGrammarDaily(env, now, GRAMMAR));

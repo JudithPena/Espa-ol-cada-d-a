@@ -1,10 +1,10 @@
 name: Публикация урока
 
 on:
-  # Уроки по расписанию запускает бот на Cloudflare: в 9:00 и 15:00 по Киеву (PUBLISH_HOURS
-  # в bot/wrangler.toml, docs/bot_guide.md) — точно в срок. Здесь только запасной запуск поздно вечером
+  # Уроки по расписанию запускает бот на Cloudflare: в 9:00, 12:00 и 15:00 по Испании
+  # (PUBLISH_HOURS в bot/wrangler.toml, docs/bot_guide.md) — точно в срок. Здесь только запасной запуск поздно вечером
   # (15:00 UTC, GitHub ещё и опаздывает): если бот почему-то не выпустил урок, его выпустит этот запуск,
-  # а если оба урока дня уже вышли, он ничего не делает (лимит POSTS_PER_DAY). Ранних запусков здесь
+  # а если все уроки дня уже вышли, он ничего не делает (лимит POSTS_PER_DAY). Ранних запусков здесь
   # не ставьте: опоздав на несколько часов, GitHub выпустит урок раньше бота.
   schedule:
     - cron: "0 15 * * *"
@@ -51,7 +51,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TIMEZONE: ${{ vars.TIMEZONE || 'Europe/Moscow' }}
-          POSTS_PER_DAY: ${{ vars.POSTS_PER_DAY || '2' }}
+          POSTS_PER_DAY: '3'  # до начала A2 (урок 182) — три урока в день, потом автор вернёт '2'; переменная репозитория не читается
           ENABLE_AUDIO: ${{ vars.ENABLE_AUDIO || '1' }}
           FORCE: ${{ inputs.force }}
           DRY_RUN: ${{ inputs.dry_run }}
