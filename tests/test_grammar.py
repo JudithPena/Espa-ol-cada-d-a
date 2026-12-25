@@ -13,7 +13,7 @@ def test_unit_covers_supplied_page(course):
     pictures = unit["exercises"][0]["questions"]
     assert all(q["image"].startswith("data:image/webp;base64,") and q["imageAlt"] for q in pictures)
     assert [q["prompt"] for q in pictures] == [f"№ {i}" for i in range(1, 11)]
-    assert all(s.get("check") for s in unit["sections"])
+    assert all("check" not in s for s in unit["sections"])
     feminine = unit["exercises"][1]["questions"]
     assert feminine[1]["answers"] == ["jefa", "jefe"]
     assert feminine[-1]["answers"] == ["médica"]
@@ -42,7 +42,7 @@ def test_second_unit_covers_pages_and_current_norm():
     assert unit['id'] == '002_el_libro_la_mesa'
     assert [len(g['questions']) for g in unit['exercises']] == [15, 11, 10]
     assert len(unit['sections']) == 7
-    assert all(s.get('check') for s in unit['sections'])
+    assert all('check' not in s for s in unit['sections'])
     classification = unit['exercises'][0]['questions']
     assert len({q['prompt'] for q in classification}) == 15
     assert 'el radio' in ' '.join(unit['sections'][1]['notes'])
@@ -65,9 +65,7 @@ def test_third_unit_covers_plural_rules_and_all_supplied_tasks():
     assert unit['id'] == '003_libro_libros'
     assert [len(g['questions']) for g in unit['exercises']] == [18, 10, 10]
     assert len(unit['sections']) == 9
-    variants = unit['sections'][2]['check']['questions']
-    assert variants[0]['answers'] == ['rubíes', 'rubís']
-    assert variants[1]['answers'] == ['bambúes', 'bambús']
+    assert all('check' not in s for s in unit['sections'])
     plural = {q['prompt']: q['answers'] for q in unit['exercises'][0]['questions']}
     assert plural['pantalones'] == ['pantalones']
     assert plural['jueves'] == ['jueves']

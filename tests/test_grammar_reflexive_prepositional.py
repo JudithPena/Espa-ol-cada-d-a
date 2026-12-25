@@ -46,7 +46,7 @@ def test_unit40_disambiguates_reflexive_reciprocal_and_nonreflexive_contexts():
     assert qs['40.2.5']['answers'][0] == 'Andrés y yo nos conocemos muy bien'
     assert qs['40.3.5']['answers'] == ['∅', '-', '—']
     assert qs['40.3.12']['answers'] == ['∅', '-', '—']
-    assert all(s['check']['questions'] for s in u['sections'])
+    assert all('check' not in s for s in u['sections'])
     assert Path('docs/grammar_unit_40_plan.md').exists()
 
 

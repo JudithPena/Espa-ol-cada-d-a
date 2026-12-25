@@ -18,7 +18,7 @@ def test_unit36_covers_both_pages_and_keeps_previous_units():
     assert len(refs) == len(set(refs)) == 26
     assert set(refs) == {f'36.{g}.{i}' for g, n in [(1, 7), (2, 10), (3, 9)] for i in range(1, n + 1)}
     assert len(u['sections']) == 3
-    assert all(len(s['check']['questions']) == 2 for s in u['sections'])
+    assert all('check' not in s for s in u['sections'])
     for g in u['exercises']:
         assert g['theorySections'] and len(g['questions']) < 15
         for q in g['questions']:
@@ -27,9 +27,6 @@ def test_unit36_covers_both_pages_and_keeps_previous_units():
             assert ''.join(q['inputChars']) == 'áéíóúüñ'
             assert fmt.get('example') not in q['answers']
     assert {q['answers'][0] for q in u['exercises'][0]['questions']} == {'me', 'te', 'le', 'nos', 'os'}
-    # The recipient, not the gender or the number of presents, controls le(s).
-    assert u['sections'][0]['check']['questions'][0]['answers'] == ['Le']
-    assert u['sections'][0]['check']['questions'][1]['answers'] == ['Les']
     assert all('gapWordCounts' in q for q in u['exercises'][2]['questions'])
 
 

@@ -52,13 +52,8 @@ def test_source_coverage_and_progression(adverbs, number):
     assert unit["learningOrder"][-1] == "summary"
     assert 3 <= len(unit["summary"]["topicMap"]["cards"]) <= 8
     assert Path(f"docs/grammar_units/{number}.md").is_file()
-    assert len({q["learningAction"] for g in unit["exercises"] for q in g["questions"]}
-               | {q["learningAction"] for s in unit["sections"] for q in s["check"]["questions"]}) >= 3
-    for section in unit["sections"]:
-        assert len(section["check"]["questions"]) == 3
-        assert {q["learningAction"] for q in section["check"]["questions"]} == {
-            "выбор по ситуации", "понимание смысла", "сравнение",
-        }
+    assert len({q["learningAction"] for g in unit["exercises"] for q in g["questions"]}) >= 2
+    assert all("check" not in section for section in unit["sections"])
     for group in unit["exercises"]:
         assert group["theorySections"] and 3 <= len(group["questions"]) <= 15
         for question in group["questions"]:

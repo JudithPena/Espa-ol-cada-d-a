@@ -270,8 +270,7 @@ def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
         for dialogue in section.get('dialogues', []):
             for phrase, _ in dialogue['lines']:
                 assert phrase.replace('**', '') in recordings
-    groups = [s['check'] for s in unit['sections']] + unit['exercises']
-    for group in groups:
+    for group in unit['exercises']:
         phrases = unit['recordedQuestions'][group['id']]
         assert len(phrases) == len(group['questions'])
         assert all(phrase in recordings for phrase in phrases)

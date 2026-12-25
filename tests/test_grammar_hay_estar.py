@@ -29,9 +29,7 @@ def test_hay_source_coverage_and_previous_units():
                     fmt = q.get('inputFormat', g['inputFormat'])
                     assert fmt['instruction'] and fmt['placeholder']
         assert Path(f'docs/grammar_unit_{n}_plan.md').exists()
-        for i, s in enumerate(u['sections']):
-            assert s['check']['limitedAttempt'] is True
-            assert s['check']['theorySections'] == [i]
+        assert all('check' not in s for s in u['sections'])
 
 
 def test_limited_attempt_requires_boolean(tmp_path):

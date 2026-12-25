@@ -10,19 +10,19 @@ def unit5():
 
 
 def groups(unit):
-    return [s["check"] for s in unit["sections"]] + unit["exercises"]
+    return unit["exercises"]
 
 
 def test_unit5_keeps_route_ids_and_revision_invalidates_old_attempts():
     u = unit5()
     assert u["id"] == "005_sin_articulo"
     assert u["revision"] == 3
-    assert [g["id"] for g in groups(u)] == ["check-a", "check-b", "check-c", "5.1", "5.2", "5.3"]
+    assert [g["id"] for g in groups(u)] == ["5.1", "5.2", "5.3"]
     assert all(g["revision"] == 3 for g in groups(u))
     assert u["learningOrder"] == ["section:0", "section:1", "exercise:5.1",
                                   "exercise:5.2", "section:2", "exercise:5.3", "summary"]
     assert [len(g["questions"]) for g in u["exercises"]] == [9, 13, 13]
-    assert [len(s["check"]["questions"]) for s in u["sections"]] == [3, 3, 3]
+    assert all("check" not in s for s in u["sections"])
 
 
 def test_unit5_theory_matches_sections_and_never_teaches_article_absolutes():
@@ -38,7 +38,7 @@ def test_unit5_theory_matches_sections_and_never_teaches_article_absolutes():
 
 def test_unit5_practice_requires_article_reasoning_not_instructions_that_give_away_answer():
     u = unit5()
-    assert sum(len(g["questions"]) for g in groups(u)) == 44
+    assert sum(len(g["questions"]) for g in groups(u)) == 35
     for group in groups(u):
         for q in group["questions"]:
             assert q["context"] and q["explain"] and len(q["explain"]) >= 65
@@ -67,11 +67,9 @@ def test_unit5_plural_alternatives_and_meaning_based_examples_are_not_marked_wro
     plural = u["exercises"][2]["questions"]
     coins = next(q for q in plural if q["prompt"] == "Tengo ___ monedas chinas.")
     books = next(q for q in plural if q["prompt"] == "En mi tienda vendo ___ libros.")
-    flowers = u["sections"][2]["check"]["questions"][2]
     assert set(coins["answers"]) == {"unas", "Без артикля"}
     assert set(books["answers"]) == {"unos", "Без артикля"}
-    assert set(flowers["answers"]) == {"unas", "Без артикля"}
-    assert all(len(q["explain"]) >= 65 and len(q["answers"]) == 2 for q in [coins, books, flowers])
+    assert all(len(q["explain"]) >= 65 and len(q["answers"]) == 2 for q in [coins, books])
     assert {q["answers"][0] for q in u["exercises"][1]["questions"]} >= {"un", "una", "Без артикля"}
 
 

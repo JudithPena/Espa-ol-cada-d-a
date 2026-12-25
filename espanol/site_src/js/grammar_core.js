@@ -206,8 +206,6 @@ function grammarForm(unit, group) {
   const optionAttempt=gAttempt(unit,group) || gNewAttempt(group);
   if(gEnsureChoiceOrders(group,optionAttempt) || !gAttempt(unit,group))gStoreAttempt(unit,group,optionAttempt);
   return `<form data-grammar-form="${esc(group.id)}" class="gform">
-    ${group.title === "Мини-проверка" ? "<h4>Мини-проверка</h4>" : ""}
-    ${group.title === "Мини-проверка" && group.instruction ? `<p class="ginstruction">${esc(group.instruction)}</p>` : ""}
     ${best ? `<p class="muted">Лучший результат: ${best.correct} из ${best.total}</p>` : ""}
     ${group.referenceTable ? gReferenceTable(group.referenceTable) : ""}
     ${group.questions.map((q, i) => {

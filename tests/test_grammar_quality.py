@@ -131,7 +131,7 @@ def test_summary_groups_and_human_report_remain_readable():
     totals=summarize(findings)
     assert set(totals['totals'])=={'ERROR','WARNING','INFO'}
     assert not totals['newErrors']
-    assert any(f.rule=='SHORT_CHECK' for f in findings)
+    assert not any(f.rule in {'SHORT_CHECK','EMPTY_CHECK_INSTRUCTION','CHECK_THEORY_SCOPE'} for f in findings)
     report=markdown_report(findings,*count_content())
     assert 'Десять примеров' in report
     assert report.count('Причина:')==10

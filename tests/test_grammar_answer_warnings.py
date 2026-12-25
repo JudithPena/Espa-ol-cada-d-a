@@ -27,10 +27,6 @@ def test_warning_scope_is_explicit_and_preserves_feminine_and_plural_contexts():
         q = next(q for g in units[3]['exercises'] if g['id'] == gid for q in g['questions'] if word in q['prompt'] and q['answers'] == ['un', 'una'])
         assert set(q['options']) == {'un', 'una', 'unos', 'unas'}
         assert q['answerWarnings']['una']['message'] == f'Допустимо, но лучше сказать un {word}.'
-    # Immediate adjacency and singular number matter; these are ordinary green answers.
-    checks = units[3]['sections'][2]['check']['questions']
-    assert checks[0]['answers'] == ['unas'] and not checks[0].get('answerWarnings')
-    assert checks[1]['answers'] == ['una'] and not checks[1].get('answerWarnings')
 
 
 @pytest.mark.parametrize('warnings', [

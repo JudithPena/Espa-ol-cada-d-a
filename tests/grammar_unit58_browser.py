@@ -11,16 +11,19 @@ from playwright.sync_api import sync_playwright
 PREPARE = r"""async ({route,qi=0}) => {
   const u=COURSE.grammar.find(u=>u.number===58);
   if(!u)throw Error('Unit 58 missing');
-  if(u._data && (!u.sections?.[0]?.check?.questions || !u.exercises?.[0]?.questions))await dataLoad(u._data);
+  if(u._data && !u.exercises?.[0]?.questions)await dataLoad(u._data);
   P.grammar ||= {};P.grammarRead ||= {};
   const idx=gRoutes(u).indexOf(route);
   if(idx<0)throw Error('Route absent: '+route);
   for(const stage of gRoutes(u).slice(0,idx)){
-    const g=stage.startsWith('section:')?u.sections[+stage.split(':')[1]].check:u.exercises.find(x=>stage==='exercise:'+x.id);
+    const g=u.exercises.find(x=>stage==='exercise:'+x.id);
     if(g)P.grammar[grammarKey(u,g)]={correct:1,total:g.questions.length};
     else P.grammarRead[u.id+'/'+stage]=true;
   }
-  const group=route.startsWith('section:')?u.sections[+route.split(':')[1]].check:u.exercises.find(g=>route==='exercise:'+g.id);
+  if(route.startsWith('section:')){
+    save();gStart(u.id,route);gSave();render();return;
+  }
+  const group=u.exercises.find(g=>route==='exercise:'+g.id);
   const records=gAttempts();delete records[grammarKey(u,group)];store.set(G_ATTEMPTS_KEY,JSON.stringify(records));
   save();gStart(u.id,route);gMove(1);
   G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===group.id&&s.qi===qi);
@@ -64,11 +67,12 @@ def main():
                 page.goto(f'http://127.0.0.1:{server.server_port}/',wait_until='domcontentloaded')
                 page.wait_for_function("typeof gStart==='function' && COURSE.grammar.length>0")
                 for i in range(4):
-                    page.evaluate(PREPARE,{'route':f'section:{i}','qi':0})
+                    page.evaluate(PREPARE,{'route':f'section:{i}'})
                     check_layout(page,f'{width}:theory:{i}')
-                    assert page.locator('[data-gpick]').count()>1
+                    assert page.locator('.gtheory').count()==1
+                    assert page.evaluate('G.steps.length')==1
                     if i in (0,1):
-                        page.screenshot(path=str(shots/f'unit58-{width}-check-{i}.png'),animations='disabled')
+                        page.screenshot(path=str(shots/f'unit58-{width}-theory-{i}.png'),animations='disabled')
                 # Multi-gap question checks two separate answers.
                 page.evaluate(PREPARE,{'route':'exercise:58.1','qi':0})
                 gaps=page.locator('[data-ggap]')
@@ -116,7 +120,7 @@ def main():
                 page.evaluate(PREPARE,{'route':'exercise:58.4','qi':5})
                 check_layout(page,f'{width}:biography')
                 assert not errors,(width,errors)
-                results.append({'width':width,'mini_checks':4,'multi_gap':True,
+                results.append({'width':width,'theory_sections':4,'multi_gap':True,
                                 'accent_strict':True,'three_lives':True,
                                 'overflow':False,'js_errors':errors})
                 ctx.close()
@@ -125,7 +129,7 @@ def main():
         server.shutdown()
         args.report.write_text(json.dumps({'unit':58,'results':results},ensure_ascii=False,indent=2),encoding='utf-8')
     assert len(results)==4
-    print('Unit 58 browser QA passed on 320/390/768/1280: mini checks, gaps, accents, 3 lives, no overflow')
+    print('Unit 58 browser QA passed on 320/390/768/1280: theory, gaps, accents, 3 lives, no overflow')
 
 if __name__=='__main__':
     main()

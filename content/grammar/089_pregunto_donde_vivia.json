@@ -43,62 +43,7 @@
           "Me gustaría saber qué pasó anoche.",
           "Я хотел бы знать, что произошло вчера вечером."
         ]
-      ],
-      "check": {
-        "id": "check-1",
-        "title": "Мини-проверка",
-        "instruction": "Выбери связку и объясни оформление встроенного вопроса.",
-        "questions": [
-          {
-            "context": "Тебя спрашивают о наличии паспорта.",
-            "prompt": "Quieren saber ___ tengo pasaporte.",
-            "answers": [
-              "si"
-            ],
-            "explain": "Вопрос допускает да или нет, поэтому нужен союз si без ударения. Sí означает утвердительный ответ.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "sí",
-              "si",
-              "que"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Передай вопрос о причине отъезда.",
-            "prompt": "Preguntan ___ se marcha Irene.",
-            "answers": [
-              "por qué"
-            ],
-            "explain": "Нужно назвать причину, поэтому сохраняем вопросительное por qué, раздельно и со знаком.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "porque",
-              "por qué",
-              "si"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Почему внутри сообщения нет знаков ¿ ?",
-            "prompt": "El guía pregunta cuánto cuesta la entrada.",
-            "answers": [
-              "Это вопрос, встроенный в сообщение."
-            ],
-            "explain": "Вопросительная часть зависит от pregunta; слово cuánto сохраняет ударение, а отдельные знаки не ставим.",
-            "sourceRef": "extra",
-            "learningAction": "объяснение различия",
-            "options": [
-              "Cuánto перестало быть вопросительным словом.",
-              "Это вопрос, встроенный в сообщение.",
-              "В испанском знаки вопроса не используются."
-            ],
-            "interaction": "choice"
-          }
-        ]
-      }
+      ]
     },
     {
       "title": "Вопросы о настоящем и прошлом: выбираем точку отсчёта",
@@ -137,62 +82,7 @@
       },
       "notes": [
         "Si факт по-прежнему актуален, возможны hablas и estás haciendo после preguntó. Самостоятельное прошедшее fui также не всегда заменяется на había ido: важно, что именно ты хочешь соотнести с разговором."
-      ],
-      "check": {
-        "id": "check-2",
-        "title": "Мини-проверка",
-        "instruction": "Определи одновременность и предшествование вопросу.",
-        "questions": [
-          {
-            "context": "Передай вчерашний вопрос о занятии в момент разговора.",
-            "prompt": "La vecina preguntó qué ___ preparando.",
-            "answers": [
-              "estábamos"
-            ],
-            "explain": "В момент прошлого вопроса мы готовили: estamos → estábamos.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "estábamos",
-              "estaremos",
-              "estaríamos"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Действие уже завершилось до вопроса.",
-            "prompt": "El médico preguntó si yo ___ bien.",
-            "answers": [
-              "había dormido"
-            ],
-            "explain": "Había dormido показывает сон до прошлого вопроса. Остальные формы относятся к будущему или условному действию.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "había dormido",
-              "dormiría",
-              "dormiré"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Вопрос задавали вчера, а факт остаётся верным сегодня.",
-            "prompt": "¿Puede mantenerse el presente al contarlo?",
-            "answers": [
-              "Да, если факт представлен как актуальный."
-            ],
-            "explain": "Выбор времени связан с точкой зрения рассказчика. Вопросительные слова сохраняют своё написание при любом времени.",
-            "sourceRef": "extra",
-            "learningAction": "объяснение различия",
-            "options": [
-              "Нет: после preguntó настоящее запрещено.",
-              "Да, если факт представлен как актуальный.",
-              "Да: но ударения в вопросительных словах исчезают."
-            ],
-            "interaction": "choice"
-          }
-        ]
-      }
+      ]
     },
     {
       "title": "Вопрос о будущем и вопрос о гипотезе",
@@ -223,61 +113,6 @@
             "Quiere saber qué haríamos en caso de que hiciera mal tiempo.",
             "Quería saber qué haríamos en caso de que hiciera mal tiempo."
           ]
-        ]
-      },
-      "check": {
-        "id": "check-3",
-        "title": "Мини-проверка",
-        "instruction": "Различи план, будущее из прошлого и условное желание.",
-        "questions": [
-          {
-            "context": "В прошлую пятницу обсуждали ещё не назначенное тогда время.",
-            "prompt": "Preguntaron a qué hora ___ la reunión.",
-            "answers": [
-              "empezaría"
-            ],
-            "explain": "Относительно прошлого вопроса начало было впереди: empezaría. Había empezado означало бы уже начавшуюся встречу.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "empezaría",
-              "había empezado",
-              "empezaste"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Фраза была условным предложением и при исходном вопросе.",
-            "prompt": "«¿Sería útil reservar?» Quería saber si ___ útil reservar.",
-            "answers": [
-              "sería"
-            ],
-            "explain": "Исходное sería сохраняет условную оценку; нельзя механически превращать его в другое время.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "será",
-              "sería",
-              "ha sido"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Прогулка была только планом в момент вопроса.",
-            "prompt": "Nos preguntó si ___ a dar un paseo.",
-            "answers": [
-              "íbamos"
-            ],
-            "explain": "Ir a + infinitivo передаёт план; из прошлого это íbamos a dar. Hemos ido и habíamos ido обозначили бы уже состоявшийся поход.",
-            "sourceRef": "extra",
-            "learningAction": "распознавание",
-            "options": [
-              "hemos ido",
-              "íbamos",
-              "habíamos ido"
-            ],
-            "interaction": "gap-choice"
-          }
         ]
       }
     },
@@ -312,62 +147,7 @@
             ]
           ]
         }
-      ],
-      "check": {
-        "id": "check-4",
-        "title": "Мини-проверка",
-        "instruction": "Определи, к кому относится действие в пересказе.",
-        "questions": [
-          {
-            "context": "Директор спросил у тебя: «¿Puede quedarse hasta las seis?»",
-            "prompt": "Me preguntó si ___ quedarme hasta las seis.",
-            "answers": [
-              "podía"
-            ],
-            "explain": "Остаться можешь ты, но рассказ ведёшь о себе, yo: podía quedarme. Podías относилось бы к собеседнику.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "podían",
-              "podía",
-              "podías"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Вопрос был обращён к тебе и брату. Теперь ты говоришь за вас обоих.",
-            "prompt": "Querían saber dónde ___ alojados.",
-            "answers": [
-              "estábamos"
-            ],
-            "explain": "В исходном вопросе к вам было vosotros. В вашем пересказе о себе — nosotros estábamos.",
-            "sourceRef": "extra",
-            "learningAction": "выбор по контексту",
-            "options": [
-              "estabais",
-              "estábamos",
-              "estaba"
-            ],
-            "interaction": "gap-choice"
-          },
-          {
-            "context": "Что нужно передать, если вопрос был «¿Cuándo termina el curso?»",
-            "prompt": "Me preguntaron cuándo terminaba el curso.",
-            "answers": [
-              "Сам вопрос о сроке окончания."
-            ],
-            "explain": "Косвенный вопрос сохраняет неизвестную спрашивающему информацию; он не превращается в готовый ответ.",
-            "sourceRef": "extra",
-            "learningAction": "объяснение различия",
-            "options": [
-              "Только ответ с датой окончания.",
-              "Приказ закончить курс.",
-              "Сам вопрос о сроке окончания."
-            ],
-            "interaction": "choice"
-          }
-        ]
-      }
+      ]
     }
   ],
   "learningOrder": [

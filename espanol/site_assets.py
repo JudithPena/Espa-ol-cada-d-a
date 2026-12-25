@@ -248,7 +248,7 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}
-        meta['sections'] = [{'check': {'id': s['check']['id']}} if s.get('check') else {} for s in unit['sections']]
+        meta['sections'] = [{} for _ in unit['sections']]
         meta['exercises'] = [{'id': g['id']} for g in unit['exercises']]
         unit.clear()
         unit.update(meta, _data=ref)

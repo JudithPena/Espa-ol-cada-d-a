@@ -49,13 +49,8 @@ def test_unit_contract():
     u = unit()
     assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
     assert u["learningOrder"][-1] == "summary"
-    for section in u["sections"]:
-        check = section["check"]
-        assert check["title"] == "Мини-проверка" and check["instruction"].strip()
-        assert len(check["questions"]) == 3 and "inputFormat" not in check
-        for q in check["questions"]:
-            assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
-    for group in [s["check"] for s in u["sections"]] + u["exercises"]:
+    assert all("check" not in section for section in u["sections"])
+    for group in u["exercises"]:
         for q in group["questions"]:
             assert q.get("context") and q.get("learningAction")
             for field in PLAIN_TEXT:

@@ -43,14 +43,12 @@ def test_contract_and_variety():
     assert len(u["sections"])==4
     assert [len(g["questions"]) for g in u["exercises"]]==[6,10,6]
     assert len(u["summary"]["topicMap"]["cards"])==6
-    assert all(len(s["check"]["questions"])==3 for s in u["sections"])
+    assert all("check" not in s for s in u["sections"])
     assert sum(bool(q.get("tiles")) for g in u["exercises"] for q in g["questions"])==4
     assert len({q["learningAction"] for g in u["exercises"] for q in g["questions"]})>=3
     for s in u["sections"]:
         assert s["presentation"] in ("paradigm","comparison","examples")
-        assert s["check"]["title"]=="Мини-проверка"
-        assert s["check"]["instruction"]
-    for g in [*[s["check"] for s in u["sections"]], *u["exercises"]]:
+    for g in u["exercises"]:
         assert len(g["questions"])>=3
         for q in g["questions"]:
             assert q.get("context") and q.get("learningAction") and q.get("sourceRef")

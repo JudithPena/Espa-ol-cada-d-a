@@ -14,7 +14,6 @@ def test_all_units_preserve_notes_checks_practice_order_and_summaries():
         u = json.loads(path.read_text())
         protected = {'titles': [s['title'] for s in u['sections']],
                      'notes': [s.get('notes', []) for s in u['sections']],
-                     'checks': [s.get('check') for s in u['sections']],
                      'exercises': u['exercises'], 'learningOrder': u['learningOrder'], 'summary': u['summary']}
         digest = hashlib.sha256(json.dumps(protected, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
         assert digest == snapshots[str(u['number'])], u['number']

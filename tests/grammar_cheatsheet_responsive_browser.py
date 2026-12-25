@@ -23,7 +23,7 @@ OPEN = """n=>{
   const unit=COURSE.grammar.find(u=>u.number===n);
   P.grammar={}; P.grammarRead={};
   for(const r of gRoutes(unit).slice(0,gRoutes(unit).indexOf('summary'))){
-    const g=r.startsWith('section:')?unit.sections[+r.split(':')[1]].check:unit.exercises.find(g=>r==='exercise:'+g.id);
+    const g=unit.exercises.find(g=>r==='exercise:'+g.id);
     if(g)P.grammar[grammarKey(unit,g)]={correct:g.questions.length,total:g.questions.length};
     else P.grammarRead[unit.id+'/'+r]=true;
   }

@@ -78,10 +78,8 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
     if not isinstance(unit, dict) or not isinstance(unit.get('sections'), list) or not isinstance(unit.get('exercises'), list):
         return found
     sections = unit['sections']
-    groups = [(s.get('check'), i, True) for i, s in enumerate(sections) if isinstance(s, dict) and isinstance(s.get('check'), dict)]
-    groups += [(g, None, False) for g in unit['exercises'] if isinstance(g, dict)]
     all_ids: set[str] = set()
-    for group, section_idx, is_check in groups:
+    for group in [g for g in unit['exercises'] if isinstance(g, dict)]:
         name = group.get('id')
         if not isinstance(name, str):
             continue
@@ -91,7 +89,7 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
                                 'Сохранить существующий id и устранить конфликт только у новой группы.', name))
         all_ids.add(name)
         refs = group.get('theorySections')
-        if not is_check and not refs:
+        if not refs:
             found.append(_issue('ERROR', 'MISSING_THEORY_LINK', unit, file, 'Упражнение не связано с теорией.',
                                 'При ошибке неизвестно, к какому правилу направить ученика.',
                                 'Указать непустой theorySections с индексами подходящих разделов.', name))
@@ -100,10 +98,6 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
                 found.append(_issue('ERROR', 'BROKEN_THEORY_LINK', unit, file, 'Некорректные theorySections.',
                                     'Ссылка не указывает на существующие разные теоретические разделы.',
                                     'Исправить индексы в пределах sections; не изменять id.', name))
-        if is_check and section_idx is not None and refs is not None and section_idx not in refs:
-            found.append(_issue('WARNING', 'CHECK_THEORY_SCOPE', unit, file, 'Мини-проверка не связана со своим разделом.',
-                                'Связь указывает только на другие теоретические блоки.',
-                                'Проверить учебный замысел и добавить текущий раздел при необходимости.', name))
         for index, q in enumerate(group.get('questions', []) if isinstance(group.get('questions'), list) else [], 1):
             if not isinstance(q, dict):
                 continue
@@ -328,20 +322,12 @@ def pedagogical_unit(unit: dict, file: str) -> list[Finding]:
     def note(level, rule, msg, reason, action, group=None, qi=None):
         out.append(_issue(level,rule,unit,file,msg,reason,action,group,qi))
     exercise_modes=[]
-    for group in [s['check'] for s in unit.get('sections',[]) if s.get('check')]+unit.get('exercises',[]):
+    for group in unit.get('exercises',[]):
         if not isinstance(group,dict):continue
         gid=group.get('id','?'); qs=group.get('questions',[])
-        check=gid.startswith('check') or group.get('title')=='Мини-проверка'
-        if check and (len(qs)<3 and all(_mode(q)=='choice' for q in qs)):
-            note('WARNING','SHORT_CHECK',f'Мини-проверка: {len(qs)} вопроса/вопросов только с выбором.',
-                 'Отгадывание не доказывает самостоятельное применение правила.',
-                 'Обсудить добавление короткого ввода или контрастной ситуации; два вопроса сами по себе не ошибка.',gid)
-        if check and not str(group.get('instruction','')).strip():
-            note('INFO','EMPTY_CHECK_INSTRUCTION','Мини-проверка без отдельной инструкции.',
-                 'Ученик получает меньше контекста о требуемом действии.','Добавить короткую понятную инструкцию.',gid)
         if not qs:continue
         modes=[_mode(q) for q in qs]
-        if not check:exercise_modes.extend(modes)
+        exercise_modes.extend(modes)
         run=max((sum(1 for _ in v) for _,v in __import__('itertools').groupby(modes)),default=0)
         if len(qs)>=8 and run>=8:
             note('WARNING','LONG_MODE_RUN',f'{run} последовательных вопросов в формате {Counter(modes).most_common(1)[0][0]}.',
@@ -465,7 +451,7 @@ def summarize(findings: Iterable[Finding]) -> dict:
 def markdown_report(findings: list[Finding], checked_units: int, checked_questions: int) -> str:
     stats=summarize(findings)
     lines=['# Аудит JSON и педагогического качества грамматики','',
-           f'Проверено **{checked_units} юнитов**, **{checked_questions} вопросов** (включая мини-проверки).',
+           f'Проверено **{checked_units} юнитов**, **{checked_questions} вопросов**.',
            '',f"**ERROR: {stats['totals']['ERROR']} · WARNING: {stats['totals']['WARNING']} · INFO: {stats['totals']['INFO']}**",
            f"Известных ранее ошибок структуры с документированным исключением: {stats['baselineErrors']}; новых блокирующих: {stats['newErrors']}.",
            '', '## Частые сигналы', '', '| Правило | Количество |', '|---|---:|']
@@ -506,5 +492,4 @@ def count_content(directory: Path = DIRECTORY, only: set[int] | None = None) -> 
         if only and u.get('number') not in only:continue
         count+=1
         questions+=sum(len(g['questions']) for g in u.get('exercises',[]))
-        questions+=sum(len(s['check']['questions']) for s in u.get('sections',[]) if s.get('check'))
     return count,questions
