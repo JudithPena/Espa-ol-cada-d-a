@@ -103,7 +103,7 @@ lessons:
             - say: "Nos llevamos muy bien porque tenemos el mismo carácter."
               a: "Nos llevamos muy bien porque tenemos el mismo carácter"
               explain: "Llevarse bien — «ладить»."
-              noaudio: {q: "Напишите по-испански: «Мы очень хорошо ладим, потому что у нас одинаковый характер».", a: "Nos llevamos muy bien porque tenemos el mismo carácter"}
+              noaudio: {q: "Напишите по-испански: «Мы очень хорошо ладим, потому что у нас одинаковый характер».", a: "Nos llevamos muy bien porque tenemos el mismo carácter", also: "Nos llevamos muy bien porque tenemos [el mismo carácter/un carácter igual/un carácter parecido/el mismo temperamento]"}
       - choose:
           title: Что ответить?
           free: true
@@ -313,14 +313,17 @@ lessons:
           items:
             - q: "Твоя сестра мне очень нравится (как человек)."
               a: "Tu hermana me cae muy bien | Me cae muy bien tu hermana"
+              also: "Me cae [genial/muy bien] tu hermana | Tu hermana me cae [genial/estupendamente/fenomenal]"
               explain: "О людях — me cae bien."
               mistakes:
                 "tu hermana me caes muy bien": "Сестра — она: me **cae** bien."
             - q: "Он кажется мне очень серьёзным."
               a: "Me parece muy serio | (Él) me parece muy serio"
+              also: "Me parece una persona muy seria | Lo veo muy serio | Me parece que es muy serio"
               explain: "Me parece + прилагательное."
             - q: "Мне кажется, что она грустит."
               a: "Me parece que está triste | Me parece que (ella) está triste"
+              also: "[Creo/Pienso] que está triste | Ella me parece triste | Me parece triste | Creo que ella está triste"
               explain: "Me parece que + estar."
       - build:
           title: Соберите фразу
@@ -377,21 +380,25 @@ lessons:
               explain: "El peluquero me corta el pelo."
             - q: "Mi hermana quiere ___. (стричься, подстригаться)"
               a: "cortarse el pelo | cortarse el cabello"
+              also: "hacerse un corte de pelo"
               explain: "Mi hermana quiere cortarse el pelo."
             - q: "В магазине скажите «Я хочу шампунь». En la tienda digo: «___, por favor»."
               a: "quiero un champú | quisiera un champú"
+              also: "quería [un champú/champú] | me gustaría un champú | quiero champú | necesito un champú"
               explain: "En la tienda digo: «Quiero un champú, por favor»."
             - q: "Para cortar uso las ___. (ножницы)"
               a: "tijeras"
               explain: "Para cortar uso las tijeras."
             - q: "Para la fiesta quiere ___ un poco. (приводить себя в порядок)"
               a: "arreglarse"
+              also: "arreglarse el pelo"
               explain: "Para la fiesta quiere arreglarse un poco."
             - q: "¿Cuánto cuesta el ___? (обслуживание, сервис)"
               a: "servicio"
               explain: "¿Cuánto cuesta el servicio?"
             - q: "¿Me puede ___ ahora? (обслуживать, принимать)"
               a: "atender"
+              also: "servir | ayudar"
               explain: "¿Me puede atender ahora?"
 
   - id: pareja
@@ -455,6 +462,7 @@ lessons:
                 "conocimos en madrid": "«Познакомились друг с другом» — с местоимением: **nos** conocimos."
             - q: "Они расстались в прошлом году."
               a: "Se separaron el año pasado | El año pasado se separaron"
+              also: "[Rompieron/Terminaron/Lo dejaron/Se separaron] el año pasado | El año pasado [rompieron/lo dejaron]"
               explain: "Расстались — se separaron."
       - choose:
           title: Послушайте
@@ -520,6 +528,7 @@ lessons:
           items:
             - q: "Продавщица очень любезная. La ___ es muy amable."
               a: "dependienta"
+              also: "vendedora"
               format: "только пропущенное слово или выражение"
               explain: "La dependienta es muy amable. — Продавщица очень любезная."
             - q: "Это самое элегантное платье в магазине. Es el vestido más ___ de la tienda."
@@ -532,10 +541,12 @@ lessons:
               explain: "Es caro, pero de muy buena calidad. — Дорого, но очень хорошего качества."
             - q: "В январе распродажи. En enero hay ___."
               a: "rebajas"
+              also: "descuentos"
               format: "слово без артикля"
               explain: "En enero hay rebajas. — В январе распродажи."
             - q: "Мне нравится рубашка в полоску. Me gusta la camisa ___."
               a: "de rayas"
+              also: "a rayas | rayada | con rayas"
               format: "только пропущенное слово или выражение"
               explain: "Me gusta la camisa de rayas. — Мне нравится рубашка в полоску."
 
@@ -605,6 +616,7 @@ lessons:
           items:
             - q: "¿Dónde estudia Sara?"
               a: "En la universidad | Estudia en la universidad"
+              also: "Sara estudia en la universidad | En una universidad"
               explain: "Es de Valencia y estudia en la universidad."
             - q: "Как Том говорит, что Сара ему очень нравится?"
               a: "me cae genial | Sara me cae genial"
@@ -655,27 +667,34 @@ lessons:
           items:
             - q: "Después de descansar espera ___ mejor. (чувствовать себя)"
               a: "sentirse"
+              also: "encontrarse"
               explain: "Después de descansar espera sentirse mejor."
             - q: "Empezó a ___ dolor en el pie. (чувствовать, сожалеть)"
               a: "sentir"
               explain: "Empezó a sentir dolor en el pie."
             - q: "Para ___ necesita dormir. (выздоравливать, идти на поправку)"
               a: "mejorarse"
+              also: "recuperarse | ponerse bien | curarse | mejorar"
               explain: "Para mejorarse necesita dormir."
             - q: "Me toca ___ mi abuela. (ухаживать за, заботиться о)"
               a: "cuidar de"
+              also: "cuidar a | ocuparme de | atender a | cuidar"
               explain: "Me toca cuidar de mi abuela."
             - q: "Холодно, стоит одеться потеплее. Hace frío y conviene ___. (тепло одеваться)"
               a: "abrigarse"
+              also: "taparse | ponerse un abrigo | llevar abrigo | ir abrigado"
               explain: "Hace frío y conviene abrigarse."
             - q: "Al caer puede ___ un brazo. (сломать (себе))"
               a: "romperse"
+              also: "partirse | fracturarse"
               explain: "Al caer puede romperse un brazo."
             - q: "Осторожнее, чтобы не пораниться. Ten cuidado para no ___. (пораниться, удариться)"
               a: "hacerse daño"
+              also: "hacerte daño | lastimarte | herirte | darte un golpe | lastimarse"
               explain: "Ten cuidado para no hacerse daño."
             - q: "Al levantarse puede ___ con la mesa. (удариться)"
               a: "darse un golpe | golpearse"
+              also: "golpear | chocar | hacerse daño"
               explain: "Al levantarse puede darse un golpe con la mesa."
 
   - id: mision
@@ -724,6 +743,7 @@ lessons:
               task: "Скажите, что она вам очень нравится как человек."
               skill: caer_parecer
               write: "Me cae muy bien | Me cae genial | Me cae muy bien(,) es muy simpática"
+              also: "[Me cae/Mi nueva compañera me cae/Mi compañera me cae/Ella me cae] [muy bien/genial/fenomenal/estupendamente] | Me cae muy bien, es [muy maja/muy agradable] | Muy bien, me cae [genial/muy bien]"
               format: впечатление
               mistakes:
                 "me gusta mucho": "О коллеге лучше **me cae muy bien**: me gusta о человеке звучит романтично."
@@ -742,6 +762,7 @@ lessons:
               task: "Скажите: да, очень хорошо."
               skill: caracter
               write: "Sí, nos llevamos muy bien | Sí, nos llevamos genial | Sí, muy bien"
+              also: "Sí, [nos llevamos fenomenal/nos llevamos estupendamente/genial/fenomenal/nos llevamos de maravilla] | Sí, claro, nos llevamos muy bien | Nos llevamos muy bien"
               format: ответ
               mistakes:
                 "sí llevamos muy bien": "Llevarse — возвратный: **nos** llevamos bien."
@@ -838,12 +859,15 @@ lessons:
           items:
             - q: "смелый"
               a: "valiente"
+              also: "valeroso | audaz"
               explain: "Valiente — смелый."
             - q: "странный, редкий (м. р.)"
               a: "raro"
+              also: "extraño"
               explain: "Raro — странный, редкий."
             - q: "очень общительный человек"
               a: "una persona muy sociable | persona muy sociable"
+              also: "una persona muy abierta"
               explain: "Sociable — общительный."
     allow: [callado, haya, sonríe]
 
@@ -888,10 +912,12 @@ lessons:
               explain: "Tiene dos años de garantía. — На него гарантия два года."
             - q: "Эти наушники не работают. Estos ___ no funcionan."
               a: "auriculares"
+              also: "cascos | audífonos"
               format: "только пропущенное слово или выражение"
               explain: "Estos auriculares no funcionan. — Эти наушники не работают."
             - q: "Покупатели довольны. Los ___ están contentos."
               a: "clientes"
+              also: "compradores | consumidores"
               format: "только пропущенное слово или выражение"
               explain: "Los clientes están contentos. — Покупатели довольны."
             - q: "У гостиницы пять звёзд. El hotel tiene cinco ___."
@@ -1011,6 +1037,7 @@ lessons:
               explain: "El anillo me queda grande en el dedo."
             - q: "Perdí un ___ de la oreja. (серьга)"
               a: "pendiente"
+              also: "arete | zarcillo"
               explain: "Perdí un pendiente de la oreja."
             - q: "Me gusta el olor de este ___. (духи)"
               a: "perfume"
@@ -1026,6 +1053,7 @@ lessons:
               explain: "Lee una revista de moda."
             - q: "Este color vuelve a ___. (быть в моде)"
               a: "estar de moda | ponerse de moda"
+              also: "estar a la moda"
               explain: "Este color vuelve a estar de moda."
 
   - id: vocab_caracter_negativo
@@ -1090,6 +1118,7 @@ lessons:
               explain: "El humor — юмор."
             - q: "Он разведён."
               a: "Está divorciado | Él está divorciado"
+              also: "Es divorciado | Se ha divorciado | Se divorció"
               explain: "С семейным положением часто используется estar: está divorciado."
     allow: [asunto, sentido, sí]
 
@@ -1120,6 +1149,7 @@ lessons:
               explain: "Mañana tengo una entrevista de trabajo. — Завтра у меня собеседование."
             - q: "Я прочитала ваше резюме. He leído su ___."
               a: "currículum"
+              also: "currículo | CV | curriculum vitae | currículum vitae"
               format: "только пропущенное слово или выражение"
               explain: "He leído su currículum. — Я прочитала ваше резюме."
             - q: "У меня есть опыт работы в гостиницах. Tengo ___ en hoteles."
@@ -1194,9 +1224,11 @@ lessons:
               explain: "Odiar — ненавидеть."
             - q: "любить (инфинитив на a-)"
               a: "amar"
+              also: "adorar"
               explain: "Amar — любить."
             - q: "Сегодня он в плохом настроении."
               a: "Hoy está de mal humor | Él está de mal humor hoy | Hoy él está de mal humor"
+              also: "Hoy (él )[está/anda] de mal [humor/genio] | Hoy no está de buen humor"
               explain: "Estar de mal humor — быть в плохом настроении."
     allow: [verte, levantarme]
 
@@ -1401,6 +1433,7 @@ lessons:
           items:
             - q: "La ___ abre la oficina. (служащий, сотрудник)"
               a: "empleada"
+              also: "trabajadora"
               explain: "La empleada abre la oficina."
             - q: "Архитектор чертит план. El ___ dibuja el plano. (архитектор)"
               a: "arquitecto"
@@ -1413,15 +1446,19 @@ lessons:
               explain: "Pagamos el alquiler del local."
             - q: "Nuestra ___ principal es vender libros. (деятельность, занятие)"
               a: "actividad"
+              also: "ocupación"
               explain: "Nuestra actividad principal es vender libros."
             - q: "¿Cuál es su ___ en la empresa? (положение, позиция)"
               a: "posición"
+              also: "puesto | cargo"
               explain: "¿Cuál es su posición en la empresa?"
             - q: "Hay otra ___ de hacer el trabajo. (способ, манера)"
               a: "manera"
+              also: "forma | modo"
               explain: "Hay otra manera de hacer el trabajo."
             - q: "¿Cuál fue la ___ del cambio? (причина, правота)"
               a: "razón"
+              also: "causa"
               explain: "¿Cuál fue la razón del cambio?"
 
   - id: repaso_mi_trabajo_3
@@ -1437,6 +1474,7 @@ lessons:
           items:
             - q: "Зарплата хорошая. El ___ es bueno."
               a: "sueldo"
+              also: "salario"
               format: "только пропущенное слово или выражение"
               explain: "El sueldo es bueno. — Зарплата хорошая."
             - q: "Моя начальница очень ответственная. Mi jefa es muy ___."
@@ -1445,14 +1483,17 @@ lessons:
               explain: "Mi jefa es muy responsable. — Моя начальница очень ответственная."
             - q: "Я окончил университет в 2015 году. Terminé la ___ en 2015."
               a: "carrera"
+              also: "universidad"
               format: "только пропущенное слово или выражение"
               explain: "Terminé la carrera en 2015. — Я окончил университет в 2015 году."
             - q: "У меня диплом преподавателя. Tengo el ___ de profesora."
               a: "título"
+              also: "diploma"
               format: "только пропущенное слово или выражение"
               explain: "Tengo el título de profesora. — У меня диплом преподавателя."
             - q: "Я сдал все экзамены. ___ todos los exámenes."
               a: "Aprobé"
+              also: "He aprobado | Yo aprobé | Pasé"
               format: "только пропущенное слово или выражение"
               explain: "Aprobé todos los exámenes. — Я сдал все экзамены."
 
@@ -1512,12 +1553,15 @@ lessons:
           items:
             - q: "целую (в конце сообщения)"
               a: "muchos besos | ¡Muchos besos!"
+              also: "un beso | besos | muchos besitos | un besito | besitos"
               explain: "Muchos besos — целую."
             - q: "Добро пожаловать! (мужчине)"
               a: "¡Bienvenido! | Bienvenido"
+              also: "¡Sea bienvenido!"
               explain: "¡Bienvenido! — Добро пожаловать!"
             - q: "Я уважаю своих родителей."
               a: "Respeto a mis padres | Yo respeto a mis padres"
+              also: "Tengo respeto a mis padres | Les tengo respeto a mis padres"
               explain: "Respetar a alguien — уважать кого-либо."
     allow: [mejilla, saludar, opiniones, pasad, verte]
 
@@ -1567,10 +1611,12 @@ lessons:
               skill: relaciones
             - q: "Он очень приятный и смелый."
               a: "Es muy agradable y valiente | Él es muy agradable y valiente"
+              also: "Es muy [simpático/amable/majo] y valiente | Es muy agradable y (muy )valiente | Es valiente y muy agradable"
               explain: "Постоянные черты характера — с глаголом ser."
               skill: ser_estar_adj
             - q: "Мне мешает шум."
               a: "Me molesta el ruido | A mí me molesta el ruido"
+              also: "El ruido me molesta | Me molestan los ruidos | Me molesta este ruido"
               explain: "Molestar работает как gustar: me molesta el ruido."
               skill: caer_parecer
       - build:
@@ -1696,7 +1742,7 @@ lessons:
           items:
             - say: "Tu hermano me cae muy bien: es muy generoso."
               a: "Tu hermano me cae muy bien: es muy generoso"
-              noaudio: {q: "Напишите по-испански: «Твой брат мне очень нравится: он очень щедрый».", a: "Tu hermano me cae muy bien: es muy generoso | Tu hermano me cae muy bien, es muy generoso"}
+              noaudio: {q: "Напишите по-испански: «Твой брат мне очень нравится: он очень щедрый».", a: "Tu hermano me cae muy bien: es muy generoso | Tu hermano me cae muy bien, es muy generoso", also: "Me cae muy bien tu hermano: es muy generoso | Tu hermano me cae [muy bien/genial] porque es muy generoso | Tu hermano me cae genial: es muy generoso"}
       - choose:
           title: Послушайте
           rule: none
@@ -1737,14 +1783,17 @@ lessons:
           items:
             - q: "Я похож на отца."
               a: "Me parezco a mi padre | (Yo) me parezco a mi padre"
+              also: "Soy [parecido/parecida] a mi padre | Me parezco a mi papá | He salido a mi padre"
               skill: caracter
               mistakes:
                 "parezco a mi padre": "Parecerse — возвратный: **me** parezco a mi padre."
             - q: "Мы познакомились в университете."
               a: "Nos conocimos en la universidad | Nosotros nos conocimos en la universidad | En la universidad nos conocimos | Nosotras nos conocimos en la universidad"
+              also: "Nos conocimos en la uni"
               skill: relaciones
             - q: "Добро пожаловать в наш дом!"
               a: "¡Bienvenido a nuestra casa! | ¡Bienvenida a nuestra casa! | ¡Bienvenidos a nuestra casa!"
+              also: "¡Bienvenidas a nuestra casa!"
               skill: relaciones
       - build:
           title: Соберите фразу

@@ -93,7 +93,7 @@ lessons:
             - say: "Pienso ir a la playa si hace buen tiempo."
               a: "Pienso ir a la playa si hace buen tiempo"
               explain: "Pienso ir — «собираюсь пойти»; si hace buen tiempo — «если будет хорошая погода»."
-              noaudio: {q: "Напишите по-испански: «Я собираюсь на пляж, если будет хорошая погода» (с pensar).", a: "Pienso ir a la playa si hace buen tiempo"}
+              noaudio: {q: "Напишите по-испански: «Я собираюсь на пляж, если будет хорошая погода» (с pensar).", a: "Pienso ir a la playa si hace buen tiempo", also: "[Pienso ir/Yo pienso ir] a la playa(,) si hace [buen tiempo/bueno/sol] | Si hace [buen tiempo/bueno](,) pienso ir a la playa"}
       - choose:
           title: Что ответить?
           free: true
@@ -205,6 +205,7 @@ lessons:
           items:
             - q: "Если будет хорошая погода, мы пойдём в парк."
               a: "Si hace buen tiempo, vamos al parque | Si hace buen tiempo, vamos a ir al parque"
+              also: "Si hace [buen tiempo/bueno](,) [iremos/vamos/vamos a ir/nos vamos] al parque | [Vamos/Vamos a ir/Iremos] al parque si hace buen tiempo"
               explain: "Si + hace…"
               mistakes:
                 "si hará buen tiempo vamos al parque": "После si — настоящее время: si **hace** buen tiempo."
@@ -246,27 +247,34 @@ lessons:
           items:
             - q: "Есть пострадавший. Нам нужно вызвать скорую. Hay un herido. Tenemos que ___. (вызвать скорую помощь)"
               a: "llamar a una ambulancia | llamar una ambulancia"
+              also: "pedir una ambulancia | llamar a la ambulancia | llamar a urgencias"
               explain: "Hay un herido. Tenemos que llamar a una ambulancia."
             - q: "El médico me dice que debo ___. (принимать лекарства)"
               a: "tomar medicinas"
+              also: "tomar [medicamentos/las medicinas/medicación/la medicina]"
               explain: "El médico me dice que debo tomar medicinas."
             - q: "Cayó al suelo sin ___. (сломать ногу)"
               a: "romperse la pierna | romperse una pierna"
+              also: "romperse el pie"
               explain: "Cayó al suelo sin romperse la pierna."
             - q: "Estos zapatos me pueden ___. (причинять вред, делать больно)"
               a: "hacer daño"
+              also: "lastimar"
               explain: "Estos zapatos me pueden hacer daño."
             - q: "Después de la fiebre está ___. (слабый)"
               a: "débil"
+              also: "flojo"
               explain: "Después de la fiebre está débil."
             - q: "Hoy me encuentro ___. (очень плохо, ужасно)"
               a: "fatal"
+              also: "muy mal | horrible"
               explain: "Hoy me encuentro fatal."
             - q: "La enfermera me toma la ___. (температура)"
               a: "temperatura"
               explain: "La enfermera me toma la temperatura."
             - q: "Hay que ___ la temperatura otra vez. (иметь рост, измерять)"
               a: "medir"
+              also: "tomar | mirar | comprobar | tomarse"
               explain: "Hay que medir la temperatura otra vez."
 
   - id: deseos
@@ -318,11 +326,13 @@ lessons:
           items:
             - q: "Я мечтаю жить в Испании."
               a: "Sueño con vivir en España | (Yo) sueño con vivir en España"
+              also: "Mi sueño es vivir en España | Tengo el sueño de vivir en España"
               explain: "Soñar con + инфинитив."
               mistakes:
                 "sueño de vivir en españa": "Soñar — с предлогом **con**: sueño con vivir…"
             - q: "Надеюсь найти работу."
               a: "Espero encontrar trabajo | Espero encontrar un trabajo"
+              also: "Espero encontrar [empleo/un empleo] | Tengo la esperanza de encontrar trabajo"
               explain: "Esperar + инфинитив."
       - build:
           title: Соберите фразу
@@ -382,6 +392,7 @@ lessons:
               explain: "Quiero volver a ver esta ciudad."
             - q: "Я работаю в туристической компании. Trabajo en una ___ de turismo."
               a: "empresa"
+              also: "compañía | agencia"
               format: "только пропущенное слово или выражение"
               explain: "Trabajo en una empresa de turismo. — Я работаю в туристической компании."
             - q: "У меня контракт на год. Tengo un ___ de un año."
@@ -453,9 +464,11 @@ lessons:
           items:
             - q: "Как вы празднуете Рождество? (вопрос к семье, на «вы» во мн. ч. — vosotros)"
               a: "¿Cómo celebráis la Navidad? | ¿Cómo celebráis vosotros la Navidad? | ¿Vosotros cómo celebráis la Navidad? | ¿Cómo celebráis la Navidad vosotros?"
+              also: "¿Cómo celebráis Navidad?"
               explain: "Vosotros — celebráis."
             - q: "В эти длинные выходные я собираюсь в горы."
               a: "Este puente pienso ir a la montaña | Pienso ir a la montaña este puente"
+              also: "[En este puente/Este puente] pienso ir [a la montaña/a la sierra/a las montañas] | Este puente pienso [irme/viajar] a la montaña | Pienso ir [a la sierra/a las montañas] este puente"
               explain: "Este puente — «в эти длинные выходные»."
       - choose:
           title: Послушайте
@@ -506,6 +519,7 @@ lessons:
           items:
             - q: "Llevo una ___ corta. (куртка)"
               a: "cazadora"
+              also: "chaqueta"
               explain: "Llevo una cazadora corta."
             - q: "Я надеваю кепку с козырьком. Me pongo una ___ con visera. (кепка)"
               a: "gorra"
@@ -518,6 +532,7 @@ lessons:
               explain: "El sombrero de verano tiene el ala ancha."
             - q: "Me pongo una ___ en el cuello. (шарф)"
               a: "bufanda"
+              also: "bufandita"
               explain: "Me pongo una bufanda en el cuello."
             - q: "Я ношу шёлковый платок. Llevo un ___ de seda. (платок)"
               a: "pañuelo"
@@ -581,9 +596,11 @@ lessons:
           items:
             - q: "¿Cuántas campanadas se oyen a medianoche?"
               a: "Doce | Doce campanadas | Se oyen doce campanadas"
+              also: "12 (campanadas) | Se oyen doce | Se oyen 12 campanadas"
               explain: "A medianoche se oyen las doce campanadas."
             - q: "¿Qué dice la gente después de las uvas?"
               a: "¡Feliz Año Nuevo! | Feliz Año Nuevo"
+              also: "Dice «¡Feliz Año Nuevo!» | Dicen «¡Feliz Año Nuevo!» | ¡Feliz año!"
               explain: "…todos dicen «¡Feliz Año Nuevo!»."
       - choose:
           title: Послушайте
@@ -642,10 +659,12 @@ lessons:
           items:
             - q: "Я завалил математику. ___ matemáticas."
               a: "Suspendí"
+              also: "He suspendido | Yo suspendí | Suspendí las"
               format: "только пропущенное слово или выражение"
               explain: "Suspendí matemáticas. — Я завалил математику."
             - q: "В старших классах я много учился. En el ___ estudiaba mucho."
               a: "instituto"
+              also: "bachillerato"
               format: "только пропущенное слово или выражение"
               explain: "En el instituto estudiaba mucho. — В старших классах я много учился."
             - q: "Я хожу на курс испанского. Hago un ___ de español."
@@ -658,6 +677,7 @@ lessons:
               explain: "Escribo una carta de presentación. — Я пишу сопроводительное письмо."
             - q: "Я работаю в детской больнице. Trabajo en un ___."
               a: "hospital infantil"
+              also: "hospital de niños | hospital pediátrico"
               format: "только пропущенное слово или выражение"
               explain: "Trabajo en un hospital infantil. — Я работаю в детской больнице."
 
@@ -707,11 +727,13 @@ lessons:
               task: "Скажите, что гостиница кажется вам отличной."
               skill: caer_parecer
               write: "Me parece genial | Me parece muy bien | Me parece perfecto | El hotel me parece genial"
+              also: "(El hotel )me parece [genial/estupendo/fantástico/perfecto/excelente/muy bueno/muy bien/fenomenal/maravilloso] | (El hotel )me gusta mucho | Me encanta | Me parece un hotel [estupendo/excelente/genial/muy bueno] | Sí, me parece [genial/estupendo/muy bien/perfecto]"
               format: мнение
             - say: "¿Y te viene bien del diez al diecisiete de julio? | А тебе удобно с десятого по семнадцатое июля?"
               task: "Ответьте: да, если на работе дадут отпуск в июле, — скажите это через si: «если у меня будет отпуск в июле»."
               skill: si_presente
               write: "Sí, si tengo vacaciones en julio | Sí, si tengo vacaciones en el trabajo | Si tengo vacaciones en julio, sí"
+              also: "(Sí, )(me viene bien )si [tengo vacaciones en julio/en julio tengo vacaciones/me dan vacaciones en julio/me dan las vacaciones en julio] | Sí, si me dan vacaciones"
               format: условие
               mistakes:
                 "sí si tendré vacaciones en julio": "После si — настоящее время: si **tengo** vacaciones."
@@ -719,6 +741,7 @@ lessons:
               task: "Скажите: да, забронируй её."
               skill: imperativo_tu
               write: "Sí, resérvalo | Sí, resérvalo(,) por favor | Sí, resérvalo hoy"
+              also: "Sí, [resérvalo ya/resérvalo tú/puedes reservarlo/reserva el hotel/reserva/resérvalo, gracias] | Vale, resérvalo | Resérvalo | Sí, claro, resérvalo | Sí, por favor, resérvalo"
               format: ответ
               mistakes:
                 "sí reservalo": "Почти: нужен знак ударения — res**é**rvalo."
@@ -774,21 +797,26 @@ lessons:
           items:
             - q: "Разговор был очень приятный. Fue una conversación muy ___. (приятный)"
               a: "agradable"
+              also: "placentera | grata"
               explain: "Fue una conversación muy agradable."
             - q: "El viaje fue ___ por el ruido. (неприятный)"
               a: "desagradable"
+              also: "poco agradable"
               explain: "El viaje fue desagradable por el ruido."
             - q: "Desde aquí hay una vista ___. (красивый, прекрасный)"
               a: "hermosa"
+              also: "preciosa | bonita | muy bonita | muy bella | bella | maravillosa"
               explain: "Desde aquí hay una vista hermosa."
             - q: "Mi hermana tiene el pelo rojo: es ___. (рыжий / рыжая)"
               a: "pelirroja"
               explain: "Mi hermana tiene el pelo rojo: es pelirroja."
             - q: "¡Qué ___ es este gato! (милый, симпатичный)"
               a: "mono"
+              also: "bonito | lindo | majo | guapo | simpático"
               explain: "¡Qué mono es este gato!"
             - q: "Ана легко заводит друзей: она общительная. Ana hace amigos fácilmente: es ___. (общительный)"
               a: "sociable"
+              also: "abierta | extrovertida | muy sociable"
               explain: "Ana hace amigos fácilmente: es sociable."
             - q: "Fue muy ___ al pedir ayuda. (смелый)"
               a: "valiente"
@@ -856,9 +884,11 @@ lessons:
               explain: "La Nochebuena — Сочельник."
             - q: "чудесно, замечательно"
               a: "de maravilla | ¡De maravilla!"
+              also: "maravilloso | maravillosamente | estupendamente | genial"
               explain: "De maravilla — чудесно."
             - q: "жаркий (м. р.)"
               a: "caluroso"
+              also: "cálido"
               explain: "Caluroso — жаркий."
     allow: [nubes, excursión]
 
@@ -876,6 +906,7 @@ lessons:
           items:
             - q: "Важно ладить с коллегами. Es importante ___ con los compañeros."
               a: "llevarse bien | llevarse muy bien"
+              also: "tener buena relación | llevarte bien | tener una buena relación"
               format: "только пропущенное слово или выражение"
               explain: "Es importante llevarse bien con los compañeros."
             - q: "Она очень щедрая с друзьями. Es muy ___ con sus amigos."
@@ -888,10 +919,12 @@ lessons:
               explain: "Mi profesor es muy paciente. — Мой учитель очень терпеливый."
             - q: "Она очень весёлая девушка. Es una chica muy ___."
               a: "alegre"
+              also: "divertida | feliz | animada"
               format: "только пропущенное слово или выражение"
               explain: "Es una chica muy alegre. — Она очень весёлая девушка."
             - q: "У него хороший характер. Tiene buen ___."
               a: "carácter"
+              also: "genio"
               format: "только пропущенное слово или выражение"
               explain: "Tiene buen carácter. — У него хороший характер."
 
@@ -954,9 +987,11 @@ lessons:
               explain: "Cualquier — любой."
             - q: "остальные"
               a: "los demás | las demás"
+              also: "el resto"
               explain: "Los demás — остальные."
             - q: "однако, тем не менее"
               a: "sin embargo | Sin embargo"
+              also: "no obstante"
               explain: "Sin embargo — однако."
 
   - id: escucha_vocab_tiempo_fiestas
@@ -1165,22 +1200,27 @@ lessons:
           items:
             - q: "Поначалу эта работа может показаться трудной. Al principio este trabajo puede ___ difícil."
               a: "parecer"
+              also: "resultar"
               format: "только пропущенное слово или выражение"
               explain: "Al principio este trabajo puede parecer difícil."
             - q: "Она очень искренняя подруга. Es una amiga muy ___."
               a: "sincera"
+              also: "honesta | franca"
               format: "только пропущенное слово или выражение"
               explain: "Es una amiga muy sincera. — Она очень искренняя подруга."
             - q: "Твои дети очень вежливые. Tus hijos son muy ___."
               a: "educados"
+              also: "amables | corteses"
               format: "только пропущенное слово или выражение"
               explain: "Tus hijos son muy educados. — Твои дети очень вежливые."
             - q: "Я живу со своим партнёром. Vivo con mi ___."
               a: "pareja"
+              also: "novio | novia | compañero | compañera"
               format: "только пропущенное слово или выражение"
               explain: "Vivo con mi pareja. — Я живу со своим партнёром."
             - q: "Я влюбилась в него в поездке. Me ___ de él en un viaje."
               a: "enamoré"
+              also: "he enamorado"
               format: "только пропущенное слово или выражение"
               explain: "Me enamoré de él en un viaje. — Я влюбилась в него в поездке."
 
@@ -1199,24 +1239,29 @@ lessons:
           items:
             - q: "Придя домой, он подошёл поцеловать маму. Al llegar se acercó para ___ a su madre. (целовать)"
               a: "besar"
+              also: "dar un beso | darle un beso | besarla"
               explain: "Al llegar se acercó para besar a su madre."
             - q: "Me gustaría ___ a mi hermano. (обнимать)"
               a: "abrazar"
+              also: "dar un abrazo | darle un abrazo"
               explain: "Me gustaría abrazar a mi hermano."
             - q: "Hay que ___ las ideas de otros. (уважать)"
               a: "respetar"
               explain: "Hay que respetar las ideas de otros."
             - q: "Prefiero decir la verdad a ___. (врать, говорить неправду)"
               a: "mentir"
+              also: "decir mentiras"
               explain: "Prefiero decir la verdad a mentir."
             - q: "Es difícil ___ la vida sin teléfono. (представлять себе, воображать)"
               a: "imaginar"
+              also: "imaginarse | imaginarme"
               explain: "Es difícil imaginar la vida sin teléfono."
             - q: "Gracias por tu ___. (дорогой, дорогая (обращение))"
               a: "cariño"
               explain: "Gracias por tu cariño."
             - q: "Termino la carta: «___». (целую (в конце письма))"
               a: "muchos besos"
+              also: "un beso | besos | muchos besitos"
               explain: "Termino la carta: «muchos besos»."
             - q: "¡___ a nuestra casa, Ana! (добро пожаловать, желанный)"
               a: "Bienvenida"
@@ -1268,10 +1313,12 @@ lessons:
               skill: si_presente
             - q: "Я собираюсь поехать в горы, хотя там холодно."
               a: "Pienso ir a la montaña aunque hace frío | Pienso ir a la montaña, aunque hace frío"
+              also: "[Pienso/Tengo pensado] ir a [la montaña/las montañas/la sierra](,) aunque [hace/hace mucho/allí hace/haga] frío | Aunque hace frío, pienso ir a la montaña"
               explain: "Pienso ir — собираюсь поехать; aunque — хотя."
               skill: planes
             - q: "Кроме испанского, я хочу учить итальянский."
               a: "Además de español, quiero estudiar italiano | Además de español quiero estudiar italiano"
+              also: "Además [de español/del español], quiero [estudiar/aprender] italiano | Aparte de español, quiero estudiar italiano"
               explain: "Además de — кроме."
               skill: deseos
       - build:
@@ -1303,7 +1350,7 @@ lessons:
           items:
             - say: "Si hace buen tiempo, vamos a la playa."
               a: "Si hace buen tiempo, vamos a la playa"
-              noaudio: {q: "Напишите по-испански: «Если будет хорошая погода, пойдём на пляж».", a: "Si hace buen tiempo, vamos a la playa | Si hace buen tiempo vamos a la playa"}
+              noaudio: {q: "Напишите по-испански: «Если будет хорошая погода, пойдём на пляж».", a: "Si hace buen tiempo, vamos a la playa | Si hace buen tiempo vamos a la playa", also: "Si hace [buen tiempo/bueno](,) [iremos/vamos a ir/nos vamos] a la playa | [Vamos/Vamos a ir/Iremos] a la playa si hace buen tiempo"}
       - choose:
           title: Послушайте
           rule: none
@@ -1344,14 +1391,17 @@ lessons:
           items:
             - q: "Летом я собираюсь на Майорку. (с pensar)"
               a: "En verano pienso ir a Mallorca | Pienso ir a Mallorca en verano"
+              also: "[En verano/Este verano/En el verano] pienso [ir/viajar] a Mallorca | Pienso [ir/viajar] a Mallorca este verano"
               skill: planes
             - q: "Если пойдёт дождь, останемся дома."
               a: "Si llueve, nos quedamos en casa | Si llueve, vamos a quedarnos en casa"
+              also: "Si llueve(,) [nos quedaremos/nos vamos a quedar/nos quedamos] en casa | [Nos quedamos/Nos quedaremos] en casa si llueve | Si llueve, estaremos en casa"
               skill: si_presente
               mistakes:
                 "si lloverá nos quedamos en casa": "После si — настоящее время: si **llueve**."
             - q: "В пятницу праздничный день."
               a: "El viernes es festivo | Este viernes es festivo"
+              also: "El viernes es [un día festivo/día festivo/fiesta/día de fiesta] | El viernes hay fiesta"
               skill: fiestas
       - build:
           title: Соберите фразу

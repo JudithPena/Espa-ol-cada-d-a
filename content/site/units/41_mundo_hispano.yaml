@@ -108,7 +108,7 @@ lessons:
             - say: "En México se dice «carro» y en España, «coche»."
               a: "En México se dice carro y en España coche | En México se dice «carro» y en España, «coche»"
               explain: "Se dice — «говорят»."
-              noaudio: {q: "Напишите по-испански: «В Мексике говорят carro, а в Испании — coche».", a: "En México se dice carro y en España coche | En México se dice carro y en España se dice coche"}
+              noaudio: {q: "Напишите по-испански: «В Мексике говорят carro, а в Испании — coche».", a: "En México se dice carro y en España coche | En México se dice carro y en España se dice coche", also: "En México se dice «carro», y en España, dicen «coche» | En México se dice «carro», pero en España, «coche» | En México se dice «carro», pero en España, se dice «coche» | En México se dice «carro», pero en España, dicen «coche» | En México se dice «carro», en España, «coche» | En México se dice «carro», en España, se dice «coche» | En México se dice «carro», en España, dicen «coche» | En México dicen «carro», y en España, «coche» | En México dicen «carro», y en España, se dice «coche» | En México dicen «carro», y en España, dicen «coche» | En México dicen «carro», pero en España, «coche» | En México dicen «carro», pero en España, se dice «coche» | En México dicen «carro», pero en España, dicen «coche» | En México dicen «carro», en España, «coche» | En México dicen «carro», en España, se dice «coche» | En México dicen «carro», en España, dicen «coche»"}
       - choose:
           title: Послушайте
           free: true
@@ -184,12 +184,15 @@ lessons:
           items:
             - q: "В Испании ужинают очень поздно."
               a: "En España se cena muy tarde | Se cena muy tarde en España"
+              also: "En España [cenan/la gente cena] muy tarde | En España se cena tardísimo"
               explain: "Se cena — «ужинают»."
             - q: "В Мексике говорят «celular»."
               a: "En México se dice celular | En México se dice «celular»"
+              also: "En México dicen «celular» | Se dice «celular» en México"
               explain: "Se dice — «говорят»."
             - q: "Паэлья — традиционное блюдо Валенсии."
               a: "La paella es un plato típico de Valencia"
+              also: "La paella es un plato [tradicional/típico] [de Valencia/valenciano] | La paella es el plato típico de Valencia | La paella es una comida típica de Valencia"
               explain: "Típico — традиционный, типичный."
       - build:
           title: Соберите фразу
@@ -236,15 +239,19 @@ lessons:
           items:
             - q: "¿Cuál es tu ___? (высота, рост)"
               a: "altura"
+              also: "estatura | talla"
               explain: "¿Cuál es tu altura?"
             - q: "Mi hermana hace ___ cada tarde. (зарядка, гимнастика)"
               a: "gimnasia"
+              also: "ejercicio"
               explain: "Mi hermana hace gimnasia cada tarde."
             - q: "Hoy tenemos ___ en el colegio. (физкультура)"
               a: "educación física"
+              also: "clase de educación física | gimnasia"
               explain: "Hoy tenemos educación física en el colegio."
             - q: "Necesito un bolso ___. (спортивный)"
               a: "deportivo"
+              also: "de deporte"
               explain: "Necesito un bolso deportivo."
             - q: "Me encanta el ___ en invierno. (лыжи)"
               a: "esquí"
@@ -327,9 +334,11 @@ lessons:
           items:
             - q: "Валенсия на побережье, на востоке Испании."
               a: "Valencia está en la costa, en el este de España | Valencia está en la costa este de España"
+              also: "Valencia [está/se encuentra] en la costa(,) [en el/al] este de España | Valencia está en el este de España, en la costa"
               explain: "En la costa, en el este de…"
             - q: "В Мексике больше ста миллионов жителей."
               a: "México tiene más de cien millones de habitantes | En México hay más de cien millones de habitantes"
+              also: "México tiene más de [cien/100] millones de [habitantes/personas] | En México [viven/hay] más de [cien/100] millones de [personas/habitantes]"
               explain: "Millones de habitantes."
               mistakes:
                 "méxico tiene más de cien millones habitantes": "После millones нужен **de**: millones de habitantes."
@@ -493,22 +502,27 @@ lessons:
           items:
             - q: "Она очень умная. Ya estoy listo. — Я уже готов. Es muy ___."
               a: "lista"
+              also: "inteligente"
               format: "только пропущенное слово или выражение"
               explain: "Es muy lista. — Она очень умная. Ya estoy listo. — Я уже готов."
             - q: "Я волнуюсь за сына. Estoy ___ por mi hijo."
               a: "preocupada"
+              also: "preocupado | inquieta"
               format: "только пропущенное слово или выражение"
               explain: "Estoy preocupada por mi hijo. — Я волнуюсь за сына."
             - q: "Почему ты сердишься? ¿Por qué estás ___?"
               a: "enfadado"
+              also: "enfadada | enojado | enojada"
               format: "только пропущенное слово или выражение"
               explain: "¿Por qué estás enfadado? — Почему ты сердишься?"
             - q: "Я очень горжусь тобой. Estoy muy ___ de ti."
               a: "orgullosa"
+              also: "orgulloso"
               format: "только пропущенное слово или выражение"
               explain: "Estoy muy orgullosa de ti. — Я очень горжусь тобой."
             - q: "Мне хочется понравиться его семье. Вставьте выражение с caer и местоимением. Quiero ___ a su familia."
               a: "caerle bien | caer bien"
+              also: "gustarle"
               format: "только пропущенное слово или выражение"
               explain: "Quiero caerle bien a su familia."
 
@@ -530,6 +544,7 @@ lessons:
               explain: "¿Hay algún descuento si compro dos?"
             - q: "¿Me puede ___? (сделать скидку)"
               a: "hacer un descuento | hacer una rebaja"
+              also: "dar un descuento | hacer descuento | hacer algún descuento"
               explain: "¿Me puede hacer un descuento?"
             - q: "Necesito una ___ para el carro. (монета)"
               a: "moneda"
@@ -548,6 +563,7 @@ lessons:
               explain: "¿Me puede cobrar con tarjeta?"
             - q: "¿Cuánto puede ___ este collar? (стоить)"
               a: "valer"
+              also: "costar"
               explain: "¿Cuánto puede valer este collar?"
 
   - id: lectura
@@ -614,6 +630,7 @@ lessons:
           items:
             - q: "¿Cuándo se celebra el Día de Muertos?"
               a: "El uno y el dos de noviembre | En noviembre | El 1 y el 2 de noviembre"
+              also: "[El uno y el dos/El 1 y 2/Los días uno y dos/Los días 1 y 2/El primero y el dos] de noviembre | Se celebra el [uno y el dos/1 y el 2] de noviembre | El uno y dos de noviembre"
               explain: "…el uno y el dos de noviembre."
             - q: "Как в тексте сказано «В детстве я праздновал его с бабушкой и дедушкой»?"
               a: "Cuando era pequeño, la celebraba con mis abuelos"
@@ -662,6 +679,7 @@ lessons:
           items:
             - q: "Al final Ana parece ___. (быть правым)"
               a: "tener razón"
+              also: "llevar razón"
               explain: "Al final Ana parece tener razón."
             - q: "El precio puede ___ del tamaño. (зависеть (от))"
               a: "depender"
@@ -674,6 +692,7 @@ lessons:
               explain: "Debemos incluir los gastos en el precio."
             - q: "Hay que ___ para la entrevista. (готовиться)"
               a: "prepararse"
+              also: "estar preparado"
               explain: "Hay que prepararse para la entrevista."
             - q: "Esta tarea te puede ___. (утомлять)"
               a: "cansar"
@@ -683,6 +702,7 @@ lessons:
               explain: "Es fácil cansarse de hacer siempre lo mismo."
             - q: "No quiero ___ a mis compañeros. (наскучивать, утомлять)"
               a: "aburrir"
+              also: "aburrirles"
               explain: "No quiero aburrir a mis compañeros."
 
   - id: repaso_la_gente_4
@@ -713,18 +733,22 @@ lessons:
           items:
             - q: "Иногда мы ссоримся, но любим друг друга. A veces ___, pero nos queremos."
               a: "discutimos"
+              also: "nos peleamos | reñimos | peleamos | nos enfadamos | nosotros discutimos"
               format: "только пропущенное слово или выражение"
               explain: "A veces discutimos, pero nos queremos. — Иногда мы ссоримся, но любим друг друга."
             - q: "Мои дядя и тётя развелись в прошлом году. Mis tíos se ___ el año pasado."
               a: "separaron"
+              also: "divorciaron"
               format: "только пропущенное слово или выражение"
               explain: "Mis tíos se separaron el año pasado. — Мои дядя и тётя развелись в прошлом году."
             - q: "В паре очень важно доверие. En una pareja, la ___ es muy importante."
               a: "confianza"
+              also: "confianza mutua"
               format: "только пропущенное слово или выражение"
               explain: "En una pareja, la confianza es muy importante. — В паре очень важно доверие."
             - q: "Моя соседка по квартире из Италии. Mi ___ es de Italia."
               a: "compañera de piso | compañera de apartamento"
+              also: "compañera de casa | compañera"
               format: "только пропущенное слово или выражение"
               explain: "Mi compañera de piso es de Italia. — Моя соседка по квартире из Италии."
             - q: "Наша дружба очень важна для меня. Nuestra ___ es muy importante para mí."
@@ -822,11 +846,13 @@ lessons:
               task: "Ответьте: там говорят «jugo»."
               skill: hispano
               write: "Allí se dice «jugo» | Se dice jugo | En México se dice jugo | Jugo"
+              also: "Allí dicen «jugo» | Dicen «jugo» | En México dicen «jugo» | Allí, «jugo»"
               format: ответ
             - say: "¿Y tú has estado alguna vez en Latinoamérica? | А ты когда-нибудь была в Латинской Америке?"
               task: "Ответьте: нет, никогда, но вам бы очень хотелось поехать в Мексику."
               skill: tiempos_a2
               write: "No, nunca, pero me gustaría (mucho) ir a México | No, nunca he estado, pero me gustaría (mucho) ir a México | No, nunca, pero me gustaría (mucho) viajar a México"
+              also: "No, [nunca/nunca he estado/no he estado nunca/nunca he estado allí](,) pero me [gustaría/gustaría mucho/encantaría] [ir a/viajar a/visitar] México | No, todavía no, pero me gustaría (mucho )ir a México"
               format: ответ
               mistakes:
                 "no nunca pero me gusta ir a méxico": "Желание — condicional: me **gustaría** ir a México."
@@ -909,9 +935,11 @@ lessons:
           items:
             - q: "арабский"
               a: "árabe"
+              also: "arábigo"
               explain: "Árabe — арабский."
             - q: "индийский (м. р.)"
               a: "indio"
+              also: "hindú"
               explain: "Indio — индийский, индиец."
             - q: "каталонский (м. р.)"
               a: "catalán"
@@ -1022,18 +1050,22 @@ lessons:
           items:
             - q: "Летом я собираюсь на Майорку. ___ ir a Mallorca en verano."
               a: "Pienso"
+              also: "Yo pienso | Quiero | Voy a | Tengo pensado"
               format: "только пропущенное слово или выражение"
               explain: "Pienso ir a Mallorca en verano. — Летом я собираюсь на Майорку."
             - q: "Хочется съездить в Мадрид. Напишите «мне хочется». ___ viajar a Madrid."
               a: "Tengo ganas de | Tengo deseos de"
+              also: "Me apetece | Me gustaría | Quiero | Tengo muchas ganas de"
               format: "только пропущенное слово или выражение"
               explain: "Tengo ganas de viajar a Madrid."
             - q: "Я забронировал гостиницу через интернет. ___ el hotel por internet."
               a: "Reservé"
+              also: "He reservado | Yo reservé"
               format: "только пропущенное слово или выражение"
               explain: "Reservé el hotel por internet. — Я забронировал гостиницу через интернет."
             - q: "В этом году хочу накопить денег. Este año quiero ___ dinero."
               a: "ahorrar"
+              also: "guardar"
               format: "только пропущенное слово или выражение"
               explain: "Este año quiero ahorrar dinero. — В этом году хочу накопить денег."
 
@@ -1052,24 +1084,30 @@ lessons:
           items:
             - q: "Fue un error ___. (глупый)"
               a: "tonto"
+              also: "estúpido"
               explain: "Fue un error tonto."
             - q: "Ты с ума сошёл? Вода ледяная! ¿Estás ___? ¡El agua está helada! (сумасшедший)"
               a: "loco"
+              also: "loca"
               explain: "¿Estás loco? ¡El agua está helada!"
             - q: "Nunca comparte nada: es ___. (эгоистичный)"
               a: "egoísta"
+              also: "muy egoísta | un egoísta | una egoísta"
               explain: "Nunca comparte nada: es egoísta."
             - q: "Fue ___ con la camarera. (невоспитанный)"
               a: "maleducado"
+              also: "muy maleducado | grosero | maleducada | un maleducado"
               explain: "Fue maleducado con la camarera."
             - q: "Mi tío está ___. (разведённый)"
               a: "divorciado"
               explain: "Mi tío está divorciado."
             - q: "Prefiero no hablar de mi vida ___. (личный)"
               a: "personal"
+              also: "privada"
               explain: "Prefiero no hablar de mi vida personal."
             - q: "El domingo tenemos una comida ___. (семейный)"
               a: "familiar"
+              also: "en familia | de familia"
               explain: "El domingo tenemos una comida familiar."
             - q: "Tiene muy buen sentido del ___. (юмор, настроение)"
               a: "humor"
@@ -1221,18 +1259,22 @@ lessons:
           items:
             - q: "Когда-нибудь я поеду в Мексику. ___ voy a ir a México."
               a: "Algún día"
+              also: "Un día | Alguna vez"
               format: "только пропущенное слово или выражение"
               explain: "Algún día voy a ir a México. — Когда-нибудь я поеду в Мексику."
             - q: "На Рождество ужинаем всей семьёй. En ___ cenamos con toda la familia."
               a: "Navidad"
+              also: "Navidades | Nochebuena"
               format: "слово без артикля"
               explain: "En Navidad cenamos con toda la familia. — На Рождество ужинаем всей семьёй."
             - q: "Где встречаешь Новый год? ¿Dónde pasas la ___?"
               a: "Nochevieja"
+              also: "Noche Vieja | noche de fin de año"
               format: "только пропущенное слово или выражение"
               explain: "¿Dónde pasas la Nochevieja? — Где встречаешь Новый год?"
             - q: "Дети ждут волхвов. Los niños esperan a los ___."
               a: "Reyes Magos"
+              also: "Magos | Reyes | Magos de Oriente"
               format: "только пропущенное слово или выражение"
               explain: "Los niños esperan a los Reyes Magos. — Дети ждут волхвов."
 
@@ -1254,24 +1296,30 @@ lessons:
               explain: "No veo la carretera por la niebla."
             - q: "La ___ trajo lluvia y viento. (гроза)"
               a: "tormenta"
+              also: "tempestad"
               explain: "La tormenta trajo lluvia y viento."
             - q: "Fue un verano muy ___. (жаркий)"
               a: "caluroso"
+              also: "cálido"
               explain: "Fue un verano muy caluroso."
             - q: "Abril fue muy ___. (дождливый)"
               a: "lluvioso"
               explain: "Abril fue muy lluvioso."
             - q: "Завтра будет солнечный день. Mañana tendremos un día ___. (солнечный)"
               a: "soleado"
+              also: "de sol | con sol"
               explain: "Mañana tendremos un día soleado."
             - q: "El lunes es ___ y no hay clase. (праздничный день)"
               a: "festivo"
+              also: "día festivo | fiesta | feriado"
               explain: "El lunes es festivo y no hay clase."
             - q: "El 24 de diciembre celebramos la ___. (Сочельник (канун Рождества))"
               a: "Nochebuena"
+              also: "Noche Buena"
               explain: "El 24 de diciembre celebramos la Nochebuena."
             - q: "Lo pasamos ___ en la cena. (чудесно, замечательно)"
               a: "de maravilla"
+              also: "estupendamente | maravillosamente | genial"
               explain: "Lo pasamos de maravilla en la cena."
 
   - id: drill_hispano
@@ -1333,10 +1381,12 @@ lessons:
               skill: se_pasiva
             - q: "В Испании в Сочельник едят много морепродуктов."
               a: "En España en Nochebuena se comen muchos mariscos | En Nochebuena se comen muchos mariscos en España | En España se come mucho marisco en Nochebuena"
+              also: "En España [se come/comen/se comen] [mucho marisco/muchos mariscos] [en Nochebuena/en la Nochebuena] | En Nochebuena se come mucho marisco en España | En España(,) en Nochebuena(,) se come mucho marisco | En España en Nochebuena [se come mucho marisco/comen mucho marisco/comen muchos mariscos]"
               explain: "Se comen muchos mariscos / se come mucho marisco."
               skill: se_pasiva
             - q: "Официант (в Мексике) принесёт нам торт."
               a: "El mesero nos va a traer la torta | El mesero va a traernos la torta"
+              also: "El mesero [nos va a traer/va a traernos/nos trae/nos traerá] [la torta/una torta/el pastel/un pastel]"
               explain: "El mesero — официант; la torta — торт."
               skill: hispano
       - build:
@@ -1419,7 +1469,7 @@ lessons:
           items:
             - say: "En Galicia llueve mucho, pero se come muy bien."
               a: "En Galicia llueve mucho, pero se come muy bien"
-              noaudio: {q: "Напишите по-испански: «В Галисии много дождей, но там очень хорошо едят».", a: "En Galicia llueve mucho, pero se come muy bien | En Galicia llueve mucho pero se come muy bien"}
+              noaudio: {q: "Напишите по-испански: «В Галисии много дождей, но там очень хорошо едят».", a: "En Galicia llueve mucho, pero se come muy bien | En Galicia llueve mucho pero se come muy bien", also: "En Galicia llueve mucho, [pero la comida es muy buena/pero comen muy bien/aunque se come muy bien/pero allí se come muy bien]"}
       - choose:
           title: Послушайте
           rule: none
@@ -1462,14 +1512,17 @@ lessons:
           items:
             - q: "Мой город на севере страны."
               a: "Mi ciudad está en el norte del país | Mi ciudad está en el norte de mi país"
+              also: "Mi ciudad [está/se encuentra] [en el/al] norte del país | Mi ciudad está al norte de mi país"
               skill: geografia
             - q: "Вчера мы ужинали в мексиканском ресторане."
               a: "Ayer cenamos en un restaurante mexicano | Cenamos en un restaurante mexicano ayer | Ayer nosotros cenamos en un restaurante mexicano | Nosotros cenamos ayer en un restaurante mexicano | Nosotros cenamos en un restaurante mexicano ayer | Ayer cenamos en un restaurante mejicano"
+              also: "Ayer cenamos en [el/un] restaurante mexicano | Ayer fuimos a cenar a un restaurante mexicano"
               skill: tiempos_a2
               mistakes:
                 "ayer hemos cenado en un restaurante mexicano": "Ayer — indefinido: **cenamos**."
             - q: "В Барселоне говорят по-испански и по-каталански."
               a: "En Barcelona se habla español y catalán | En Barcelona se hablan español y catalán"
+              also: "En Barcelona [se habla/hablan/se hablan/la gente habla] [catalán y español/castellano y catalán/español y catalán]"
               skill: se_pasiva
       - build:
           title: Соберите фразу

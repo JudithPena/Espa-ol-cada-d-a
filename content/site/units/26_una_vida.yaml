@@ -90,6 +90,7 @@ lessons:
           items:
             - q: "¿En qué año nació Picasso?"
               a: "En 1881 | Nació en 1881 | Picasso nació en 1881 | 1881"
+              also: "En mil ochocientos ochenta y uno | Nació en mil ochocientos ochenta y uno | En el año 1881 | Nació en el año 1881"
               explain: "Nació en Málaga … en 1881."
             - q: "Как в тексте сказано «он умер в 1973 году»?"
               a: "Murió en 1973"
@@ -459,9 +460,11 @@ lessons:
           items:
             - q: "Я вырос в Одессе."
               a: "Crecí en Odesa | (Yo) crecí en Odesa"
+              also: "Me crié en Odesa | Me crie en Odesa | Yo me crié en Odesa"
               explain: "Crecer → crecí."
             - q: "В двадцать лет я начал работать."
               a: "A los veinte años empecé a trabajar | Empecé a trabajar a los veinte años | A los 20 años empecé a trabajar | Empecé a trabajar a los 20 años"
+              also: "[A los veinte años/A los 20 años/A los veinte/Con veinte años/Con 20 años/Cuando tenía veinte años/Cuando tenía 20 años] [empecé/comencé] a trabajar | [Empecé/Comencé] a trabajar [con veinte años/con 20 años/a los veinte/cuando tenía veinte años]"
               explain: "A los veinte años — «в двадцать лет»; empecé a + инфинитив."
               mistakes:
                 "en veinte años empecé a trabajar": "Возраст — **a los** veinte años. En veinte años значит «через двадцать лет»."
@@ -599,12 +602,14 @@ lessons:
           items:
             - q: "Я приехал в Мадрид два года назад."
               a: "Llegué a Madrid hace dos años | Hace dos años llegué a Madrid | (Yo) llegué a Madrid hace dos años"
+              also: "[Vine/Llegué] a Madrid hace [dos/2] años | Hace dos años vine a Madrid"
               explain: "Llegué — прошедшее время, поэтому просто hace dos años."
               mistakes:
                 "llegué a madrid desde hace dos años": "С прошедшим временем — просто **hace**: llegué hace dos años."
                 "llegué a madrid dos años hace": "Hace стоит перед сроком: **hace** dos años."
             - q: "Мы познакомились недавно."
               a: "Nos conocimos hace poco | Hace poco nos conocimos | (Nosotros) nos conocimos hace poco"
+              also: "Nos conocimos [recientemente/no hace mucho/hace poco tiempo/hace poquito] | Nos hemos conocido hace poco | Nosotras nos conocimos hace poco"
               explain: "Nos conocimos — «мы познакомились»; hace poco — «недавно»."
       - compose:
           title: О себе
@@ -708,6 +713,7 @@ lessons:
           items:
             - q: "Для чего ты учишь испанский? ¿___ estudias español?"
               a: "Para qué"
+              also: "Por qué"
               format: "только пропущенное слово или выражение"
               explain: "¿Para qué estudias español? — Для чего ты учишь испанский?"
             - q: "Мне нравится испанская культура. Me gusta la ___ española."
@@ -858,11 +864,13 @@ lessons:
           items:
             - q: "Что он сказал?"
               a: "¿Qué dijo? | ¿Qué dijo él? | ¿Él qué dijo?"
+              also: "¿Qué ha dicho (él)? | ¿Qué es lo que dijo?"
               explain: "Él — dijo."
               mistakes:
                 "qué dice": "Dice — настоящее время: «что он говорит?». В прошлом — **dijo**."
             - q: "Я не смог прийти."
               a: "No pude venir | (Yo) no pude venir"
+              also: "No pude [llegar/ir/asistir] | No he podido venir"
               explain: "No pude + инфинитив."
               mistakes:
                 "no puedo venir": "No puedo — «не могу» сейчас. «Не смог» — **no pude**."
@@ -976,6 +984,7 @@ lessons:
           items:
             - q: "¿Cuántos hijos tuvieron los abuelos?"
               a: "Cuatro | Tuvieron cuatro hijos | Cuatro hijos | 4"
+              also: "Tuvieron cuatro | Los abuelos tuvieron cuatro hijos | Tuvieron 4 hijos | 4 hijos"
               explain: "Se casaron en 1965 y tuvieron cuatro hijos."
             - q: "Как в тексте сказано «поначалу было очень трудно»?"
               a: "Al principio fue muy difícil"
@@ -1102,6 +1111,7 @@ lessons:
             - say: "¡Muy bien! Ahora pregunta tú. | Очень хорошо! Теперь спрашивай ты."
               task: "Спросите Кармен, где она родилась (на «ты»)."
               write: "¿Dónde naciste? | (Y tú,) ¿dónde naciste? | ¿Dónde naciste tú? | Carmen, ¿dónde naciste?"
+              also: "¿En qué ciudad naciste? | ¿Dónde has nacido? | (Carmen, )¿(y )tú dónde naciste? | ¿En dónde naciste?"
               format: вопрос
               mistakes:
                 "dónde nació": "Nació — форма «он, она» и вежливое «вы». На «ты» — **naciste**."
@@ -1212,6 +1222,7 @@ lessons:
               explain: "Escucho canciones en español. — Я слушаю песни на испанском."
             - q: "Я часто смотрю сериалы. Veo series ___."
               a: "a menudo"
+              also: "con frecuencia | muchas veces | frecuentemente | muy a menudo"
               format: "только пропущенное слово или выражение"
               explain: "Veo series a menudo. — Я часто смотрю сериалы."
             - q: "Это очень красивая история. Es una ___ muy bonita."
@@ -1265,10 +1276,10 @@ lessons:
           format: артикль + слово
           skill: vida
           items:
-            - "рождение => el nacimiento"
+            - {q: "рождение", a: "el nacimiento", also: "el parto"}
             - "мир (покой) => la paz"
             - "королева => la reina"
-            - "дворец => el palacio"
+            - {q: "дворец", a: "el palacio", also: "el palacio real"}
     allow: [pintor, famosos, famoso]
 
   - id: vocab_ciencia_vida
@@ -1319,9 +1330,9 @@ lessons:
           format: глагол или фраза
           skill: vida
           items:
-            - "изобретать => inventar"
-            - "происходить => ocurrir"
-            - "Вчера мне исполнилось двадцать лет. => Ayer cumplí veinte años | Ayer cumplí 20 años | Cumplí veinte años ayer"
+            - {q: "изобретать", a: "inventar", also: "inventarse"}
+            - {q: "происходить", a: "ocurrir", also: "pasar | suceder"}
+            - {q: "Вчера мне исполнилось двадцать лет.", a: "Ayer cumplí veinte años | Ayer cumplí 20 años | Cumplí veinte años ayer", also: "Ayer hice veinte años | Ayer cumplí los veinte (años)"}
     allow: [Marie, Curie, Colón, América, importante, gran]
 
   - id: escucha_vocab_historia_a2
@@ -1463,9 +1474,9 @@ lessons:
           format: глагол или фраза
           skill: etapas
           items:
-            - "пытаться => intentar"
+            - {q: "пытаться", a: "intentar", also: "tratar de"}
             - "выбирать => elegir | escoger"
-            - "Я решил(а) учить испанский. => Decidí estudiar español | Yo decidí estudiar español"
+            - {q: "Я решил(а) учить испанский.", a: "Decidí estudiar español | Yo decidí estudiar español", also: "[Decidí/He decidido] [estudiar/aprender] español | Tomé la decisión de [estudiar/aprender] español"}
     allow: [nivel, curso, quería, mudarme, dedicarme]
 
   - id: repaso_ayer_1
@@ -1500,6 +1511,7 @@ lessons:
               explain: "Anteayer fui al médico. — Позавчера я ходил к врачу."
             - q: "Что ты делал вчера? ¿___ ayer?"
               a: "Qué hiciste"
+              also: "Qué hacías | Qué estuviste haciendo"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué hiciste ayer? — Что ты делал вчера?"
             - q: "Ана пригласила меня на вечеринку. Ana me ___ a su fiesta."
@@ -1727,9 +1739,11 @@ lessons:
               explain: "Llamo para felicitar a Ana."
             - q: "A Pablo le gusta ___ con sus amigos. (отлично провести время)"
               a: "pasárselo bien"
+              also: "pasarlo bien | divertirse | pasárselo [genial/muy bien/estupendamente/de maravilla]"
               explain: "A Pablo le gusta pasárselo bien con sus amigos."
             - q: "Никто не хочет плохо провести отпуск. Nadie quiere ___ en vacaciones. (плохо провести время)"
               a: "pasárselo mal"
+              also: "pasarlo mal"
               explain: "Nadie quiere pasárselo mal en vacaciones."
 
   - id: vocab_correo_etapas
@@ -1778,9 +1792,9 @@ lessons:
           skill: vida
           items:
             - "документ => el documento"
-            - "ежедневник => la agenda"
+            - {q: "ежедневник", a: "la agenda", also: "el diario"}
             - "почтовый ящик => el buzón"
-            - "подросток => el adolescente | la adolescente"
+            - {q: "подросток", a: "el adolescente | la adolescente", also: "el joven"}
     allow: [cartas, carta, eché, importante, curso, libro, telefónico]
 
   - id: repaso_ayer_3
@@ -1808,6 +1822,7 @@ lessons:
               explain: "El concierto fue increíble. — Концерт был потрясающий."
             - q: "Как прошла вечеринка? ¿___ la fiesta?"
               a: "Qué tal fue | Cómo fue"
+              also: "Qué tal | Qué tal estuvo | Cómo estuvo | Qué tal salió | Cómo ha sido | Qué tal ha sido | Cómo salió"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué tal fue la fiesta? — Как прошла вечеринка?"
 
@@ -2124,9 +2139,11 @@ lessons:
           items:
             - q: "Я родился в 1990 году."
               a: "Nací en 1990 | (Yo) nací en 1990 | Nací en mil novecientos noventa"
+              also: "[Nací en/Nací en el año/He nacido en] 1990 | En 1990 nací | Yo nací en el año 1990"
               skill: vida
             - q: "Мы познакомились два года назад."
               a: "Nos conocimos hace dos años | Hace dos años nos conocimos"
+              also: "Nos conocimos hace 2 años | Hace 2 años nos conocimos | Nosotras nos conocimos hace dos años"
               skill: hace_atras
       - build:
           title: Соберите фразу

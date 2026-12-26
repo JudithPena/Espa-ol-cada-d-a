@@ -104,7 +104,7 @@ lessons:
             - say: "Ayer fui al cine."
               a: "Ayer fui al cine"
               explain: "Fui — «я ходил»; al = a + el."
-              noaudio: {q: "Напишите по-испански: «Вчера я ходил в кино».", a: "Ayer fui al cine | Fui al cine ayer"}
+              noaudio: {q: "Напишите по-испански: «Вчера я ходил в кино».", a: "Ayer fui al cine | Fui al cine ayer", also: "Ayer estuve en el cine"}
       - choose:
           title: Что ответить?
           free: true
@@ -145,6 +145,7 @@ lessons:
           items:
             - q: "Вчера я ходил в музей."
               a: "Ayer fui al museo | Fui al museo ayer | (Yo) ayer fui al museo"
+              also: "Ayer [estuve en el museo/fui a un museo/visité un museo/visité el museo]"
               explain: "Fui al museo: a + el = al."
               mistakes:
                 "ayer voy al museo": "Voy — настоящее время. О вчерашнем — **fui**."
@@ -300,12 +301,14 @@ lessons:
           items:
             - q: "Вчера я работал весь день."
               a: "Ayer trabajé todo el día | Trabajé todo el día ayer | (Yo) ayer trabajé todo el día"
+              also: "Ayer trabajé el día entero | Ayer estuve trabajando todo el día | Todo el día de ayer trabajé"
               explain: "Trabajé — «я работал»."
               mistakes:
                 "ayer trabajo todo el día": "Trabajo — настоящее время. Вчера — **trabajé**."
                 "ayer trabaje todo el dia": "В форме «я» нужен знак ударения: trabaj**é**. И знак в слове d**í**a."
             - q: "Мы поужинали в ресторане."
               a: "Cenamos en un restaurante | Cenamos en el restaurante | (Nosotros) cenamos en [un/el] restaurante"
+              also: "Fuimos a cenar a un restaurante"
               explain: "Cenamos — «мы поужинали»: форма как в настоящем времени."
       - compose:
           title: О себе
@@ -453,11 +456,13 @@ lessons:
           items:
             - q: "Вчера я получил сообщение от Аны."
               a: "Ayer recibí un mensaje de Ana | Recibí un mensaje de Ana ayer | (Yo) ayer recibí un mensaje de Ana"
+              also: "Ayer me llegó un mensaje de Ana | Ayer recibí el mensaje de Ana | Ayer Ana me envió un mensaje | Ayer Ana me mandó un mensaje"
               explain: "Recibir → recibí."
               mistakes:
                 "ayer recibo un mensaje de ana": "Recibo — настоящее время. Вчера — **recibí**."
             - q: "Мы вернулись домой в десять."
               a: "Volvimos a casa a las diez | (Nosotros) volvimos a casa a las diez"
+              also: "[Regresamos/Llegamos] a casa a las diez | Volvimos a las diez a casa | A las diez volvimos a casa | Volvimos a casa a las 10"
               explain: "Volver → volvimos: корень в прошедшем времени не меняется."
               mistakes:
                 "volvemos a casa a las diez": "Volvemos — настоящее время. В прошлом — **volvimos**."
@@ -588,6 +593,7 @@ lessons:
           items:
             - q: "Концерт был потрясающий."
               a: "El concierto fue increíble"
+              also: "El concierto [fue/estuvo] [increíble/impresionante/estupendo/genial/fantástico/espectacular/maravilloso/alucinante/fenomenal]"
               explain: "Концерт — «он»: fue."
               mistakes:
                 "el concierto fui increíble": "Fui — форма «я». Концерт — «он»: **fue**."
@@ -715,12 +721,14 @@ lessons:
           items:
             - q: "В субботу я был дома."
               a: "El sábado estuve en casa | Estuve en casa el sábado | (Yo) el sábado estuve en casa"
+              also: "El sábado [me quedé en casa/estuve en mi casa] | El sábado pasado estuve en casa"
               explain: "«Был где-то» — estuve."
               mistakes:
                 "el sábado fui en casa": "«Был где-то» — **estuve**: estuve en casa. А fui a… — «ходил, ездил куда-то»."
                 "el sábado estoy en casa": "Estoy — настоящее время. О субботе — **estuve**."
             - q: "Мне пришлось работать."
               a: "Tuve que trabajar | (Yo) tuve que trabajar"
+              also: "Me tocó trabajar"
               explain: "Tuve que + инфинитив."
               mistakes:
                 "tuve trabajar": "Между tuve и инфинитивом нужно **que**: tuve **que** trabajar."
@@ -875,6 +883,7 @@ lessons:
           items:
             - q: "¿A qué hora llegaron a Toledo?"
               a: "A las diez | Llegaron (a Toledo) a las diez | A las 10"
+              also: "Llegaron a las diez de la mañana | A las diez de la mañana | Llegaron a las 10"
               explain: "Fuimos en tren y llegamos a las diez."
             - q: "Как в письме сказано «мы вернулись в Мадрид»?"
               a: "volvimos a Madrid"
@@ -937,6 +946,7 @@ lessons:
             - say: "Bien, muy tranquilo. ¿Qué hiciste el sábado? | Хорошо, очень спокойно. Что ты делал в субботу?"
               task: "В субботу вы ездили в Толедо с друзьями."
               write: "Fui a Toledo con mis amigos | El sábado fui a Toledo con mis amigos | Fui a Toledo con [unos/los] amigos | Fui a Toledo | El sábado fui a Toledo"
+              also: "(El sábado )[estuve en/visité] Toledo con (mis/unos/los) amigos | (El sábado )fuimos a Toledo | (El sábado )fui con mis amigos a Toledo | El sábado (mis amigos y yo )fuimos a Toledo | A Toledo, con mis amigos"
               format: куда и с кем
               mistakes:
                 "voy a toledo con mis amigos": "Voy — настоящее время. О субботе — **fui**."
@@ -949,6 +959,7 @@ lessons:
               task: "Вы с друзьями посетили собор и музей."
               skill: pret_ar
               write: "Visitamos la catedral y un museo | Visitamos la catedral y el museo | La catedral y [un/el] museo"
+              also: "Visitamos [el museo/un museo] y la catedral | [El museo/Un museo] y la catedral | Fuimos a la catedral y [al museo/a un museo] | Vimos la catedral y [el/un] museo"
               format: что вы посетили
               mistakes:
                 "visitasteis la catedral y un museo": "Visitasteis — «вы посетили». О себе с друзьями — **visitamos**."
@@ -957,6 +968,7 @@ lessons:
               task: "В воскресенье вы остались дома и ничего не делали."
               skill: pret_irregular
               write: "Me quedé en casa y no hice nada | El domingo me quedé en casa y no hice nada | Estuve en casa y no hice nada | El domingo estuve en casa y no hice nada | Me quedé en casa | No hice nada | El domingo no hice nada | Estuve en casa"
+              also: "(El domingo )no hice nada, me quedé en casa | (El domingo )[me quedé/estuve] en casa sin hacer nada | Nada, [me quedé/estuve] en casa"
               format: где были и что делали
               mistakes:
                 "me quedo en casa y no hago nada": "Это настоящее время. О воскресенье — **me quedé** и **no hice** nada."
@@ -1041,6 +1053,7 @@ lessons:
           items:
             - q: "Как давно ты учишь испанский? ¿___ estudias español?"
               a: "Cuánto tiempo hace que | Desde cuándo"
+              also: "Hace cuánto (tiempo )que | Cuánto hace que | Cuánto tiempo llevas"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuánto tiempo hace que estudias español? — Как давно ты учишь испанский?"
             - q: "Какой язык ты учишь? ¿Qué ___ estudias?"
@@ -1102,7 +1115,7 @@ lessons:
           format: слово или фраза
           skill: fui_fue
           items:
-            - "Вчера мы ходили на фестиваль. => Ayer fuimos a un festival | Fuimos a un festival ayer"
+            - {q: "Вчера мы ходили на фестиваль.", a: "Ayer fuimos a un festival | Fuimos a un festival ayer", also: "Ayer fuimos [al festival/de festival] | Ayer estuvimos en un festival"}
             - "живопись => la pintura"
             - "искусство => el arte"
     allow: [Buenos, Aires, moderno, famosas]
@@ -1156,9 +1169,9 @@ lessons:
           skill: pret_er_ir
           items:
             - "роман => la novela"
-            - "комедия => la comedia"
+            - {q: "комедия", a: "la comedia", also: "la película cómica"}
             - "персонаж => el personaje"
-            - "Вчера я прочитал роман. => Ayer leí una novela | Leí una novela ayer"
+            - {q: "Вчера я прочитал роман.", a: "Ayer leí una novela | Leí una novela ayer", also: "Ayer leí la novela | Ayer me leí una novela"}
     allow: [último, favorito, gran, acción, principal]
 
   - id: escucha_vocab_cultura_a2
@@ -1383,6 +1396,7 @@ lessons:
               explain: "Escribe «libros» en singular."
             - q: "Para practicar más, tomo ___. (частные уроки)"
               a: "clases particulares"
+              also: "clases privadas | lecciones particulares | clases individuales"
               explain: "Para practicar más, tomo clases particulares."
 
   - id: vocab_diversion
@@ -1434,9 +1448,9 @@ lessons:
           format: слово или фраза
           skill: pret_er_ir
           items:
-            - "анекдот => el chiste"
+            - {q: "анекдот", a: "el chiste", also: "la broma"}
             - "улыбаться => sonreír"
-            - "Я отлично повеселился. => Me divertí mucho | Yo me divertí mucho"
+            - {q: "Я отлично повеселился.", a: "Me divertí mucho | Yo me divertí mucho", also: "Lo pasé [muy bien/genial/estupendamente] | Me lo pasé [muy bien/genial/estupendamente] | Me divertí muchísimo"}
     allow: [contó, muchísimo, verme]
 
   - id: repaso_espanol_y_yo_3
@@ -1463,6 +1477,7 @@ lessons:
           items:
             - q: "Мне трудно даётся произношение. ___ la pronunciación."
               a: "Me cuesta"
+              also: "Me es difícil | Me resulta difícil | Me cuesta mucho"
               format: "только пропущенное слово или выражение"
               explain: "Me cuesta la pronunciación. — Мне трудно даётся произношение."
             - q: "Я не боюсь ошибок. No tengo miedo de los ___."
@@ -1475,6 +1490,7 @@ lessons:
               explain: "¿Tienes un consejo? — У тебя есть совет?"
             - q: "Лучше всего практиковаться каждый день. ___ practicar todos los días."
               a: "Lo mejor es | Lo mejor sería"
+              also: "Es mejor | Lo mejor de todo es"
               format: "только пропущенное слово или выражение"
               explain: "Lo mejor es practicar todos los días. — Лучше всего практиковаться каждый день."
             - q: "Это очень полезный совет. Es un consejo muy ___."
@@ -1528,9 +1544,9 @@ lessons:
           skill: pret_ar
           items:
             - "премия => el premio"
-            - "теленовости => el telediario"
+            - {q: "теленовости", a: "el telediario", also: "las noticias"}
             - "сюрприз => la sorpresa"
-            - "увлечение => la afición"
+            - {q: "увлечение", a: "la afición", also: "el hobby | el pasatiempo | el interés"}
     allow: [ganó, importante, plato, rico, gran, organizamos, éxito]
 
   - id: escucha_vocab_diversion
@@ -1677,8 +1693,10 @@ lessons:
           items:
             - q: "Вчера я отлично провёл(а) время."
               a: "Ayer lo pasé muy bien | Ayer me lo pasé muy bien | Lo pasé muy bien ayer | Me lo pasé muy bien ayer"
+              also: "Ayer (me )lo pasé [genial/estupendamente/fenomenal/de maravilla] | Ayer me divertí mucho"
             - q: "Мы поздравили Ану."
               a: "Felicitamos a Ana | Nosotros felicitamos a Ana"
+              also: "Hemos felicitado a Ana | Le dimos la enhorabuena a Ana"
       - build:
           title: "Соберите фразы"
           skill: pret_irregular
@@ -1882,7 +1900,7 @@ lessons:
           items:
             - say: "El sábado fuimos a la playa."
               a: "El sábado fuimos a la playa"
-              noaudio: {q: "Напишите по-испански: «В субботу мы ездили на пляж».", a: "El sábado fuimos a la playa | Fuimos a la playa el sábado"}
+              noaudio: {q: "Напишите по-испански: «В субботу мы ездили на пляж».", a: "El sábado fuimos a la playa | Fuimos a la playa el sábado", also: "El sábado fuimos al mar | El sábado estuvimos en la playa"}
       - choose:
           title: Послушайте
           rule: none
@@ -1929,6 +1947,7 @@ lessons:
           items:
             - q: "Вчера вечером я смотрел фильм."
               a: "Anoche vi una película | Vi una película anoche | Ayer por la noche vi una película"
+              also: "[Ayer por la noche/Ayer por la tarde] vi una película | Anoche estuve viendo una película | Anoche vi una peli | Ayer por la tarde estuve viendo una película"
       - build:
           title: Соберите вопрос
           rule: none

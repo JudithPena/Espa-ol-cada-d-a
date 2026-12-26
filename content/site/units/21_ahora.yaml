@@ -142,10 +142,10 @@ lessons:
           format: estar + герундий
           skill: estar_gerund
           items:
-            - "🏊 Pablo => Está nadando | Pablo está nadando"
-            - {q: "📖 Ana", a: "Está leyendo | (Ana) está [leyendo/estudiando]", mistakes: {"está leendo": "leer → **leyendo**."}}
-            - {q: "😴 el gato", a: "Está durmiendo | El gato está durmiendo", mistakes: {"está dormiendo": "dormir → **durmiendo**."}}
-            - "🍳 mis padres => Están cocinando | Mis padres están cocinando"
+            - {q: "🏊 Pablo", a: "Está nadando | Pablo está nadando", also: "Él está nadando"}
+            - {q: "📖 Ana", a: "Está leyendo | (Ana) está [leyendo/estudiando]", also: "Ella está leyendo | Está leyendo un libro | Ana está leyendo un libro", mistakes: {"está leendo": "leer → **leyendo**."}}
+            - {q: "😴 el gato", a: "Está durmiendo | El gato está durmiendo", also: "Está durmiendo el gato", mistakes: {"está dormiendo": "dormir → **durmiendo**."}}
+            - {q: "🍳 mis padres", a: "Están cocinando | Mis padres están cocinando", also: "Ellos están cocinando | Están [cocinando/preparando] la comida"}
             - "💃 nosotras => Estamos bailando | Nosotras estamos bailando"
       - tip:
           id: habit_now
@@ -175,6 +175,7 @@ lessons:
           items:
             - q: "Diego: ¿Y tu hermana?"
               a: "Está leyendo | Mi hermana está leyendo"
+              also: "Ella está leyendo | Está [leyendo un libro/estudiando/trabajando/durmiendo/cocinando/comiendo]"
               format: ответ по-испански
       - build:
           source: video
@@ -313,11 +314,14 @@ lessons:
           items:
             - q: "Звонит телефон. Ответьте, как отвечают в Испании."
               a: "¿Diga? | ¿Sí?"
+              also: "¿Dígame? | ¿Sí, diga? | ¿Sí, dígame?"
             - q: "Вы звоните Ане: «Привет, Ана. Это Пабло»."
               a: "(Hola, Ana. )Soy Pablo | Hola, Ana, soy Pablo"
+              also: "(Hola, Ana. )Aquí Pablo"
               mistakes: {"hola, ana. es pablo": "По телефону о себе — **soy**: Soy Pablo."}
             - q: "Скажите: «Я сейчас занят. Перезвоню тебе»."
               a: "(Ahora) estoy [ocupado/ocupada]. Luego te llamo"
+              also: "(Ahora) estoy [ocupado/ocupada]. [Te llamo luego/Te llamo más tarde/Más tarde te llamo/Te llamo después/Después te llamo/Te vuelvo a llamar/Te llamaré luego/Te llamaré más tarde] | Estoy [ocupado/ocupada] ahora. [Te llamo luego/Luego te llamo/Te llamo más tarde]"
       - choose:
           title: Что ответить?
           bank: true
@@ -358,21 +362,25 @@ lessons:
               explain: "La profesora escribe en la pizarra."
             - q: "Я записываю дату в блокнот. Apunto la fecha en mi ___. (тетрадь, блокнот)"
               a: "libreta"
+              also: "cuaderno"
               explain: "Apunto la fecha en mi libreta."
             - q: "Busco la palabra en el ___. (словарь)"
               a: "diccionario"
               explain: "Busco la palabra en el diccionario."
             - q: "Буква ñ есть в испанском алфавите. La ñ está en el ___ español. (алфавит)"
               a: "abecedario"
+              also: "alfabeto"
               explain: "La ñ está en el abecedario español."
             - q: "Откройте книгу на десятой странице. Abrid el libro por la ___ diez. (страница)"
               a: "página"
               explain: "Abrid el libro por la página diez."
             - q: "Напиши фразу с этим глаголом. Escribe una ___ con este verbo. (фраза, предложение)"
               a: "frase"
+              also: "oración"
               explain: "Escribe una frase con este verbo."
             - q: "La palabra «café» lleva ___. (знак ударения (´))"
               a: "tilde"
+              also: "acento"
               explain: "La palabra «café» lleva tilde."
 
   - id: drill_ahora
@@ -416,8 +424,10 @@ lessons:
           items:
             - q: "Прямо сейчас я жду автобус."
               a: "Ahora mismo estoy esperando el autobús | Estoy esperando el autobús ahora mismo | Ahora estoy esperando el autobús"
+              also: "Ahora mismo espero el [autobús/bus] | [Ahora mismo/Ahora/En este momento] estoy esperando [el autobús/el bus/al autobús] | Estoy esperando el [autobús/bus] ahora"
             - q: "Они сейчас готовят ужин."
               a: "Están cocinando la cena | Ahora están cocinando la cena | Ellos están cocinando la cena"
+              also: "([Ahora/Ahora mismo/En este momento]) están [cocinando/preparando/haciendo] la cena | Están [cocinando/preparando/haciendo] la cena [ahora/ahora mismo]"
       - build:
           title: "Соберите фразы"
           skill: estar_gerund
@@ -504,10 +514,12 @@ lessons:
               explain: "Mi hijo tiene fiebre. — У моего сына температура."
             - q: "У меня простуда. Tengo un ___."
               a: "resfriado"
+              also: "catarro | constipado"
               format: "только пропущенное слово или выражение"
               explain: "Tengo un resfriado. — У меня простуда."
             - q: "Что с вами? У меня болит горло. ¿___? Me duele la garganta."
               a: "Qué le pasa | Qué le ocurre"
+              also: "Qué [tiene/le duele/le sucede] | Qué tiene usted"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué le pasa? Me duele la garganta. — Что с вами? У меня болит горло."
             - q: "С каких пор у вас температура? С понедельника. ¿___ tiene fiebre? Desde el lunes."
@@ -516,6 +528,7 @@ lessons:
               explain: "¿Desde cuándo tiene fiebre? Desde el lunes. — С каких пор у вас температура? С понедельника."
             - q: "У меня простуда. Выздоравливай! Tengo un resfriado. ¡___!"
               a: "Que te mejores | Que te recuperes pronto"
+              also: "Que te recuperes | Que te mejores [pronto/mucho] | Mejórate | Recupérate | Que te pongas bien"
               format: "только пропущенное слово или выражение"
               explain: "Tengo un resfriado. ¡Que te mejores! — У меня простуда. Выздоравливай!"
 
@@ -555,6 +568,7 @@ lessons:
               task: "Ответьте, что вы сейчас готовите, учитесь, работаете или читаете (Estoy + герундий)."
               format: Estoy ...
               write: "Estoy estudiando | Estoy trabajando | Estoy cocinando | Estoy leyendo | Estoy comiendo | Ahora estoy estudiando | Ahora estoy trabajando | Estoy descansando"
+              also: "(Ahora/Ahora mismo) estoy [estudiando/estudiando español/trabajando/cocinando/leyendo/leyendo un libro/comiendo/descansando/desayunando/cenando/viendo la tele/viendo una película/escuchando música/paseando/preparando la cena/cocinando la cena/limpiando la casa/haciendo los deberes/hablando contigo]"
               skill: estar_gerund
             - say: "Oye, ¿puedes hablar cinco minutos? | Слушай, можешь поговорить пять минут?"
               task: "Скажите: «Извини, я сейчас занят, я готовлюсь к экзамену»."
@@ -612,13 +626,16 @@ lessons:
           items:
             - q: "Скажите: «Сейчас я готовлю ужин»"
               a: "Ahora estoy cocinando la cena | Estoy cocinando la cena (ahora) | Ahora mismo estoy cocinando la cena"
+              also: "([Ahora/Ahora mismo/En este momento]) estoy [cocinando/preparando/haciendo] la cena | Estoy [cocinando/preparando/haciendo] la cena [ahora/ahora mismo]"
               skill: estar_gerund
               mistakes: {"ahora cocino la cena": "Прямо сейчас — **estar + герундий**: estoy cocinando."}
             - q: "Спросите по телефону: «Что ты делаешь?»"
               a: "¿Qué estás haciendo? | ¿Qué haces?"
+              also: "¿Qué estás haciendo [ahora/ahora mismo]? | ¿Qué haces [ahora/ahora mismo]? | ¿Y qué [haces/estás haciendo]?"
               skill: estar_gerund
             - q: "Скажите: «Они сейчас читают газету»."
               a: "Están leyendo el periódico | Ahora están leyendo el periódico | Ellos están leyendo el periódico"
+              also: "Ahora mismo están leyendo el periódico | Están leyendo [ahora el periódico/un periódico/el periódico ahora]"
               skill: gerund
       - build:
           title: "Соберите фразу"

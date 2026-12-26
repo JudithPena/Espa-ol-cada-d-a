@@ -101,6 +101,7 @@ lessons:
               a: "Escucha"
             - q: "Скажите: «Повтори, пожалуйста»."
               a: "Repite, por favor | Por favor, repite"
+              also: "¿Puedes repetir(lo)(, por favor)? | Repítelo, por favor | ¿Puede repetir(lo)(, por favor)?"
 
   - id: vocab2
     kind: vocab
@@ -191,9 +192,9 @@ lessons:
           items:
             - "вопрос => la pregunta"
             - "перевод => la traducción"
-            - "задание => la tarea"
+            - {q: "задание", a: "la tarea", also: "el ejercicio | la actividad"}
             - "текст => el texto"
-            - "повторение => el repaso"
+            - {q: "повторение", a: "el repaso", also: "la repetición"}
       - build:
           title: Соберите задание
           skill: class_commands
@@ -284,7 +285,7 @@ lessons:
               noaudio: {q: "Напишите с артиклем: «ответ».", a: "la respuesta"}
             - say: "el repaso"
               a: "el repaso"
-              noaudio: {q: "Напишите с артиклем: «повторение».", a: "el repaso"}
+              noaudio: {q: "Напишите с артиклем: «повторение».", a: "el repaso", also: "la repetición"}
       - write:
           title: "Переведите инструкции"
           format: фраза по-испански
@@ -294,6 +295,7 @@ lessons:
               a: "Lee el texto | Lee el texto, por favor"
             - q: "Напиши ответ."
               a: "Escribe la respuesta | Escribe la respuesta, por favor"
+              also: "Escribe una respuesta"
             - q: "Переведи слово."
               a: "Traduce la palabra | Traduce la palabra, por favor"
       - build:
@@ -456,12 +458,13 @@ lessons:
             - say: "No sé."
               a: "No sé"
               explain: "No sé — «не знаю» (нужен знак ударения)."
-              noaudio: {q: "Напишите по-испански: «Я не знаю».", a: "No sé"}
+              noaudio: {q: "Напишите по-испански: «Я не знаю».", a: "No sé", also: "No lo sé"}
             - say: "Más despacio, por favor."
               a: "Más despacio, por favor | Por favor, más despacio"
-              noaudio: {q: "Напишите по-испански: «Помедленнее, пожалуйста».", a: "Más despacio, por favor | Por favor, más despacio"}
+              noaudio: {q: "Напишите по-испански: «Помедленнее, пожалуйста».", a: "Más despacio, por favor | Por favor, más despacio", also: "[Habla/Hable] más despacio, por favor | Más [lento/lentamente], por favor | ¿[Puedes/Puede] hablar más despacio(, por favor)?"}
             - q: "Спросите: «Как это пишется?»"
               a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
+              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe?"
       - build:
           title: "Соберите фразы"
           skill: ask_in_class
@@ -650,6 +653,7 @@ lessons:
               explain: "Señora, ¿cómo se llama usted?"
             - q: "Soy Lucía. ___. (очень приятно (о себе: мужчина / женщина))"
               a: "Encantada"
+              also: "Encantado | Mucho gusto | Un placer"
               explain: "Soy Lucía. Encantada."
 
   - id: drill_alfabeto
@@ -740,10 +744,12 @@ lessons:
           items:
             - q: "Я не понимаю."
               a: "No entiendo"
+              also: "No lo entiendo | No comprendo | No te entiendo | No le entiendo"
               mistakes:
                 "no entendo": "Почти: в этом слове после `t` — `ie`: entiendo."
             - q: "Ещё раз, пожалуйста."
               a: "Otra vez, por favor | Por favor, otra vez"
+              also: "[Una vez más/De nuevo], por favor"
               mistakes:
                 "mas despacio por favor": "Más despacio — «помедленнее». «Ещё раз» — **otra vez**."
       - build:
@@ -782,6 +788,7 @@ lessons:
           items:
             - q: "Profesora: ¿Cómo se dice «сыр» en español? — Ответьте."
               a: "El queso | Queso | Se dice queso | Se dice el queso"
+              also: "Es (el )queso | (En español )se dice queso | En español es queso | Se dice «queso» en español"
               explain: "Достаточно одного слова: queso. Полный ответ — Se dice «queso»."
       - choose:
           source: school
@@ -877,6 +884,7 @@ lessons:
               task: "Вы не расслышали. Попросите повторить ещё раз."
               format: фраза по-испански
               write: "Otra vez, por favor | Perdón, otra vez, por favor | Más despacio, por favor"
+              also: "[Una vez más/De nuevo/Repite/Repita/Repite otra vez], por favor | ¿[Puedes/Puede] repetir(lo)(, por favor)? | Repítelo, por favor | No entiendo, otra vez, por favor"
               skill: ask_in_class
             - say: "Vale: la tra-duc-ción. | Хорошо: la tra-duc-ción."
               task: "Поблагодарите преподавательницу."
@@ -928,8 +936,10 @@ lessons:
           items:
             - q: "Помедленнее, пожалуйста."
               a: "Más despacio, por favor | Por favor, más despacio"
+              also: "[Habla/Hable] más despacio, por favor | Más [lento/lentamente], por favor | ¿[Puedes/Puede] hablar más despacio(, por favor)?"
             - q: "Я не знаю."
               a: "No sé | Yo no sé"
+              also: "No lo sé"
             - q: "Его зовут Пабло."
               a: "Se llama Pablo | Él se llama Pablo"
               skill: me_llamo
@@ -985,6 +995,7 @@ lessons:
           items:
             - q: "Вы не поняли фразу. Скажите об этом и попросите повторить ещё раз."
               a: "No entiendo. Otra vez, por favor | Otra vez, por favor. No entiendo | Perdón, no entiendo. Otra vez, por favor"
+              also: "[No entiendo/No lo entiendo/No comprendo/No he entendido]. [Otra vez, por favor/Una vez más, por favor/Repite, por favor/Repita, por favor/¿Puedes repetir(, por favor)?/¿Puede repetir(, por favor)?] | [Repite/Repita/Una vez más], por favor. No entiendo"
               explain: "No entiendo — «я не понимаю», otra vez — «ещё раз»."
               mistakes:
                 "no entiendo": "Это верно. Добавьте просьбу повторить: **Otra vez, por favor**."
@@ -995,6 +1006,7 @@ lessons:
               skill: class_commands
             - q: "Спросите: «Как это пишется?»"
               a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
+              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe?"
               skill: ask_in_class
       - build:
           title: "Соберите фразы"

@@ -103,7 +103,7 @@ lessons:
             - say: "Hoy no he tenido tiempo."
               a: "Hoy no he tenido tiempo"
               explain: "He tenido — «у меня (сегодня) было»: tener → tenido."
-              noaudio: {q: "Напишите по-испански: «Сегодня у меня не было времени».", a: "Hoy no he tenido tiempo"}
+              noaudio: {q: "Напишите по-испански: «Сегодня у меня не было времени».", a: "Hoy no he tenido tiempo", also: "No he tenido tiempo hoy"}
       - choose:
           title: Что ответить?
           free: true
@@ -247,12 +247,14 @@ lessons:
           items:
             - q: "Я уже сделал задание."
               a: "Ya he hecho la tarea | (Yo) ya he hecho la tarea | He hecho la tarea ya"
+              also: "Ya he hecho [los deberes/el ejercicio/mi tarea/la actividad] | La tarea ya la he hecho"
               explain: "Ya + he hecho."
               mistakes:
                 "ya he hacido la tarea": "У hacer причастие неправильное: **hecho**."
                 "he ya hecho la tarea": "Между he и причастием ничего не ставят: **Ya he hecho**."
             - q: "Он ещё не вернулся."
               a: "Todavía no ha vuelto | (Él) todavía no ha vuelto | No ha vuelto todavía"
+              also: "[Aún/Todavía] no ha [vuelto/regresado] | No ha [vuelto/regresado] [aún/todavía]"
               explain: "Todavía no + ha vuelto."
               mistakes:
                 "todavía no ha volvido": "У volver причастие неправильное: **vuelto**."
@@ -384,11 +386,13 @@ lessons:
           items:
             - q: "Сегодня я не завтракал."
               a: "Hoy no he desayunado | (Yo) hoy no he desayunado | No he desayunado hoy"
+              also: "Hoy [no he tomado el desayuno/no he tomado desayuno]"
               explain: "Hoy → no he desayunado."
               mistakes:
                 "hoy no desayuné": "В Испании о сегодняшнем дне говорят **he desayunado**: день ещё не закончился."
             - q: "Вчера я не завтракал."
               a: "Ayer no desayuné | (Yo) ayer no desayuné | No desayuné ayer"
+              also: "Ayer no tomé el desayuno"
               explain: "Ayer → no desayuné."
               mistakes:
                 "ayer no he desayunado": "Ayer — период закончился: **desayuné**."
@@ -721,6 +725,7 @@ lessons:
               explain: "El martes fuimos a Córdoba en tren."
             - q: "Как в письме сказано «мы ещё не видели собор»?"
               a: "Todavía no hemos visto la catedral"
+              also: "Aún no hemos visto la catedral"
               explain: "Todavía no hemos visto la catedral: vamos mañana."
               skill: participios
       - choose:
@@ -842,18 +847,21 @@ lessons:
             - say: "¿Cuándo llegaste a Sevilla? | Когда ты приехал в Севилью?"
               task: "Вы приехали в пятницу."
               write: "El viernes | Llegué el viernes | Llegué a Sevilla el viernes"
+              also: "El viernes por la [mañana/tarde/noche] | [Llegué/Vine] [allí ]el viernes | Llegué este viernes"
               format: когда
               mistakes:
                 "he llegado el viernes": "Назван день, и он уже прошёл: **llegué** el viernes."
             - say: "¿Y qué hiciste allí? | И что ты там делал?"
               task: "Вы посетили собор и видели фламенко."
               write: "Visité la catedral y vi un espectáculo de flamenco | Visité la catedral y vi flamenco | Visité la catedral y vi el flamenco"
+              also: "Visité la catedral y [vi un show de flamenco/vi un tablao flamenco/vi bailar flamenco/fui a ver flamenco/fui a un espectáculo de flamenco] | (Allí )[visité/vi] la catedral y (vi) un espectáculo de flamenco | Fui a la catedral y vi (un espectáculo de) flamenco | [He visitado/Visitamos] la catedral y [he visto/vimos] flamenco"
               format: что вы делали
               mistakes:
                 "he visitado la catedral y he visto un espectáculo de flamenco": "Это было в прошлые выходные, там и тогда: **visité** и **vi**."
             - say: "¿Has comprado algo? | Ты что-нибудь купил?"
               task: "Да, вы купили сувениры."
               write: "Sí, he comprado recuerdos | Sí, he comprado unos recuerdos | He comprado (unos) recuerdos | Sí, compré (unos) recuerdos | Sí, recuerdos"
+              also: "Sí, [he comprado/compré/me he comprado] [algunos recuerdos/varios recuerdos/muchos recuerdos/souvenirs/unos souvenirs/recuerdos para mis amigos] | Unos recuerdos | Recuerdos | Sí, unos recuerdos | Sí, algunos recuerdos"
               format: что вы купили
             - say: "Yo nunca he estado en Sevilla. ¿Y tú? ¿Has estado alguna vez en el extranjero? | А я никогда не была в Севилье. А ты? Ты когда-нибудь был за границей?"
               task: "Ответьте от себя: были ли вы за границей."
@@ -936,9 +944,9 @@ lessons:
           format: артикль + слово
           skill: perf_indef
           items:
-            - "гостиная (sala) => la sala de estar | la sala"
-            - "прикроватная тумбочка => la mesita de noche"
-            - "кабинет => el despacho"
+            - {q: "гостиная (sala)", a: "la sala de estar | la sala", also: "el salón"}
+            - {q: "прикроватная тумбочка", a: "la mesita de noche", also: "la mesilla (de noche) | la mesita"}
+            - {q: "кабинет", a: "el despacho", also: "la oficina | el estudio"}
             - "подушка => la almohada"
     allow: [chalé, luz, reunido]
 
@@ -959,10 +967,12 @@ lessons:
               explain: "Toledo es una ciudad muy antigua. — Толедо — очень древний город."
             - q: "Напоследок мы выпили кофе. ___ tomamos un café."
               a: "Por último"
+              also: "Al final | Para terminar | Para acabar | Finalmente"
               format: "только пропущенное слово или выражение"
               explain: "Por último tomamos un café. — Напоследок мы выпили кофе."
             - q: "По субботам я хожу за продуктами. Используйте выражение со словом compra. Los sábados voy a ___."
               a: "hacer la compra | hacer mi compra"
+              also: "la compra | hacer la compra semanal | hacer compra"
               format: "только пропущенное слово или выражение"
               explain: "Los sábados voy a hacer la compra."
             - q: "Обнимаю, Ирина. Un ___, Irina."
@@ -1015,7 +1025,7 @@ lessons:
           format: артикль + слово
           skill: participios
           items:
-            - "штора => la cortina"
+            - {q: "штора", a: "la cortina", also: "las cortinas"}
             - "скатерть => el mantel"
             - "зеркало => el espejo"
             - "полотенце => la toalla"
@@ -1319,10 +1329,10 @@ lessons:
           format: артикль + слово
           skill: participios
           items:
-            - "кондиционер => el aire acondicionado"
-            - "утюг => la plancha"
+            - {q: "кондиционер", a: "el aire acondicionado", also: "el aire"}
+            - {q: "утюг", a: "la plancha", also: "la plancha de vapor"}
             - "духовка => el horno"
-            - "микроволновка => el microondas"
+            - {q: "микроволновка", a: "el microondas", also: "el horno microondas"}
     allow: [metido, lleno, encendemos, calentado, heladera, refrigerador]
 
   - id: vocab_tareas_casa
@@ -1370,9 +1380,9 @@ lessons:
           format: слово или фраза
           skill: perf_indef
           items:
-            - "фен => el secador de pelo"
-            - "приводить в порядок => ordenar | arreglar"
-            - "Я уже погладил(а) рубашку. => Ya he planchado la camisa | He planchado la camisa ya"
+            - {q: "фен", a: "el secador de pelo", also: "el secador"}
+            - {q: "приводить в порядок", a: "ordenar | arreglar", also: "poner en orden | recoger | organizar"}
+            - {q: "Я уже погладил(а) рубашку.", a: "Ya he planchado la camisa | He planchado la camisa ya", also: "La camisa ya está planchada | La camisa ya la he planchado"}
     allow: [ducharme, distancia, platos]
 
   - id: escucha_vocab_electrodomesticos
@@ -1697,8 +1707,8 @@ lessons:
           skill: participios
           items:
             - "доставать, выносить => sacar"
-            - "класть внутрь => meter"
-            - "Я уже вынес(ла) мусор. => Ya he sacado la basura | He sacado la basura ya"
+            - {q: "класть внутрь", a: "meter", also: "poner dentro | introducir"}
+            - {q: "Я уже вынес(ла) мусор.", a: "Ya he sacado la basura | He sacado la basura ya", also: "Ya he tirado la basura | Ya he bajado la basura | La basura ya la he sacado"}
     allow: [luz]
 
   - id: repaso_una_vida_5
@@ -1728,14 +1738,17 @@ lessons:
               explain: "Mi abuela se jubiló en 2010. — Моя бабушка вышла на пенсию в 2010 году."
             - q: "Я начал читать в пять лет. Вставьте два слова перед возрастом. Empecé a leer ___ cinco años."
               a: "a los | con"
+              also: "a"
               format: "только пропущенное слово или выражение"
               explain: "Empecé a leer a los cinco años."
             - q: "Я недавно переехал. Me mudé ___."
               a: "hace poco"
+              also: "hace poco tiempo | recientemente | no hace mucho"
               format: "только пропущенное слово или выражение"
               explain: "Me mudé hace poco. — Я недавно переехал."
             - q: "Я был в Мексике давно. Estuve en México ___."
               a: "hace mucho"
+              also: "hace mucho tiempo | hace tiempo | hace años"
               format: "только пропущенное слово или выражение"
               explain: "Estuve en México hace mucho. — Я был в Мексике давно."
 
@@ -1991,7 +2004,7 @@ lessons:
           items:
             - say: "Todavía no he visto la catedral."
               a: "Todavía no he visto la catedral"
-              noaudio: {q: "Напишите по-испански: «Я ещё не видел собор».", a: "Todavía no he visto la catedral | No he visto la catedral todavía"}
+              noaudio: {q: "Напишите по-испански: «Я ещё не видел собор».", a: "Todavía no he visto la catedral | No he visto la catedral todavía", also: "[Aún no he visto/No he visto aún] la catedral"}
       - choose:
           title: Послушайте
           rule: none
@@ -2037,9 +2050,11 @@ lessons:
           items:
             - q: "Я уже купил подарок."
               a: "Ya he comprado el regalo | Ya he comprado un regalo | (Yo) ya he comprado [el/un] regalo | He comprado [el/un] regalo ya"
+              also: "Ya he comprado [mi/tu/su] regalo | El regalo ya lo he comprado | Ya tengo el regalo"
               skill: participios
             - q: "Я никогда не был в Мексике."
               a: "Nunca he estado en México | No he estado nunca en México | (Yo) nunca he estado en México | No he estado en México nunca"
+              also: "Jamás he estado en México | No he estado jamás en México | Nunca he ido a México"
               skill: experiencia_detalle
       - build:
           title: Соберите вопрос

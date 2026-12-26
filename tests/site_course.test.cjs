@@ -406,6 +406,73 @@ test('TST-02: правильные ответы из реестра аудита
   assert.deepEqual(bad, []);
 });
 
+// Равноценные ответы: автор пишет их в also, а общие правила — в answer_forms.js. Проверяем обе стороны: верное
+// в другой записи принимается, ошибка — нет.
+test('ввод: ответы из also и верные варианты настоящих уроков приняты, похожие ошибки — нет', () => {
+  const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/data/answer_variants.json'), 'utf8'));
+  const run = context(site), strip = x => String(x || '').replace(/<[^>]*>/g, ''), bad = [];
+  for (const {lesson, q, accept, reject} of list) {
+    const L = site.lessons.find(x => x.id === lesson);
+    assert.ok(L, `нет урока ${lesson}`);
+    const it = L.blocks.filter(b => b.t === 'write').flatMap(b => b.items.flatMap(x => [x, {...x.noaudio, mistakes: {}}].map(y => ({type: 'write', ...y, accents: b.accents}))))
+      .find(x => x.a && strip(x.q).includes(q));
+    assert.ok(it, `в ${lesson} нет задания «${q}»`);
+    const ok = a => J(run, `writeResult(${JSON.stringify(it)}, ${JSON.stringify(a)}).ok`);
+    for (const a of accept) if (!ok(a)) bad.push(`не принят ${lesson}: ${a}`);
+    for (const a of reject) if (ok(a)) bad.push(`принят с ошибкой ${lesson}: ${a}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('ввод: та же фраза в другой записи верна, а ошибка и невыполненное условие — нет', () => {
+  const run = context(site), bad = [];
+  const cases = [
+    [{q:'Ana: ¿Dónde vives? — Ответьте: в Киеве.',a:['Vivo en Kiev']}, ['Yo vivo en Kiev','Hola, vivo en Kyiv','Ana, vivo en Kiev','Vivo en Kiev, gracias','Bueno, yo vivo en Kiev'], ['Tú vivo en Kiev','Vives en Kiev','Vivo a Kiev','No vivo en Kiev','Sí, vivo en Kiev','Él vivo en Kiev']],
+    [{q:'Я живу в Мадриде.',a:['Yo vivo en Madrid']}, ['Vivo en Madrid'], ['Vive en Madrid','Yo vive en Madrid']],
+    [{q:'Завтра я работаю.',a:['Mañana trabajo']}, ['Trabajo mañana','Yo trabajo mañana','Mañana yo trabajo'], ['Ayer trabajo','La mañana trabajo']],
+    [{q:'Он работает в банке.',a:['Trabaja en un banco']}, ['Él trabaja en un banco'], ['Ella trabaja en un banco','Yo trabaja en un banco','El trabaja en un banco','Trabaja en una banco']],
+    [{q:'Он жил в Мадриде.',a:['Vivía en Madrid']}, ['Él vivía en Madrid'], ['Yo vivía en Madrid','Tú vivía en Madrid']],
+    [{q:'Мне 32 года',a:['Tengo treinta y dos años']}, [], ['Tengo 32 años']],
+    [{q:'Lucía: ¿Cuántos años tienes? — Вам двадцать лет.',a:['Tengo veinte años']}, ['Tengo 20 años'], ['Tengo 21 años','Soy 20 años']],
+    [{q:'Напишите словами: у меня двадцать лет',a:['Tengo veinte años']}, [], ['Tengo 20 años']],
+    [{q:'Мне нравится кино.',a:['Me gusta el cine']}, ['A mí me gusta el cine'], ['Yo me gusta el cine','Me gusto el cine','Me gusta cine','A mi me gusta el cine']],
+    [{q:'Camarero: ¿Qué quiere tomar? — Попросите кофе.',a:['Un café, por favor']}, ['Por favor, un café'], ['Un café','Un cafe']],
+    [{q:'¿Tienes hermanos? — Ответьте, что у вас сестра.',a:['Tengo una hermana']}, ['Sí, tengo una hermana','Sí, yo tengo una hermana'], ['No, tengo una hermana','Tengo un hermana']],
+    [{q:'Ayer (llover) ___ toda la tarde.',a:['llovió']}, ['Ayer llovió toda la tarde','llovió toda la tarde','Ayer llovió'], ['Ayer llueve toda la tarde','Hoy llovió']],
+    [{q:'Если бы у меня было время, я бы пришёл.',a:['Si tuviera tiempo, iría']}, ['Si tuviese tiempo, iría','Si yo tuviera tiempo, iría'], ['Si tendría tiempo, iría']],
+    [{q:'Спросите сеньору, где вокзал.',a:['¿Dónde está la estación?']}, ['Perdone, ¿dónde está la estación?','Disculpe, señora, ¿dónde está la estación?','Hola, ¿dónde está la estación, por favor?','Buenos días, ¿dónde está la estación?'], ['¿Dónde es la estación?','¿Donde esta la estación?']],
+    [{q:'Послушайте и напишите.',say:'Vivo en Madrid.',a:['Vivo en Madrid']}, ['Vivo en Madrid'], ['Yo vivo en Madrid','Hola, vivo en Madrid']],
+    [{q:'Представьтесь.',a:['Me llamo Ana'],also:['Me llamo {nombre}','Soy de {lugar}']}, ['Me llamo Anton','Me llamo Oleg Koval','Soy de Nueva Zelanda','Yo me llamo Ana'], ['Me llamo bien','Me llama Oleg','Me llamo','Soy en Kiev']],
+    [{q:'Во сколько?',a:['A las siete'],also:['Me levanto {hora}','El {fecha}']}, ['Me levanto a las siete y media','Me levanto a las 7:30 de la mañana','Me levanto a la una','El 5 de mayo','El treinta y uno de diciembre'], ['Me levanto las siete','Me levanto a la siete y','Me levanto a la dos','El cinco mayo']],
+  ];
+  for (const [st, accept, reject] of cases) {
+    const ok = a => J(run, `writeResult(${JSON.stringify({type: 'write', mistakes: {}, accents: 'soft', ...st})}, ${JSON.stringify(a)}).ok`);
+    for (const a of accept) if (!ok(a)) bad.push(`не принят «${a}» (${st.q})`);
+    for (const a of reject) if (ok(a)) bad.push(`принят «${a}» (${st.q})`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('ввод: ошибка, которую описал автор (mistakes), не становится верной из-за общих правил', () => {
+  const run = context(site);
+  const bad = J(run, `LESSONS.flatMap(L => L.blocks.filter(b => b.t === "write").flatMap(b => b.items.flatMap(it => {
+    const st = { type: "write", accents: b.accents, ...it }, flat = x => wFlat(wNorm(x));
+    return Object.keys(it.mistakes || {}).filter(k => !it.a.some(a => flat(a) === flat(k)) && writeResult(st, k).ok).map(k => L.id + ": " + k);
+  })))`);
+  assert.deepEqual(bad, []);
+});
+
+test('also: своя ветка данных — образец, подсказка и запись берутся только из a', () => {
+  const data = mini([{id: 'a', kind: 'vocab', blocks: [{write: {items: [{q: 'Стол', a: 'la mesa', also: '[una/esa] mesa | la mesa'}]}}]}]);
+  const it = data.lessons.at(-1).blocks.find(b => b.t === 'write').items[0];
+  assert.deepEqual(it.a, ['la mesa']);
+  assert.deepEqual(it.also, ['una mesa', 'esa mesa']);
+  assert.equal(it.show, 'la mesa');
+  const run = context(data);
+  assert.equal(run(`writeResult(${JSON.stringify({type: 'write', ...it})}, "Esa mesa").ok`), true);
+  assert.throws(() => mini([{id: 'a', kind: 'vocab', blocks: [{write: {items: [{q: 'Стол', a: 'la mesa', also: 'el mesa', mistakes: {'el mesa': 'Род.'}}]}}]}]));
+});
+
 test('write: second attempt after a reason, answer shown after two misses, progressive hints', () => {
   const run = context(site);
   const step = {type: 'write', a: ['la mesa'], q: 'Стол', show: 'la mesa', key: 'k'};

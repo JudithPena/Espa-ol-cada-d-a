@@ -115,7 +115,7 @@ lessons:
           items:
             - say: "Un billete de ida y vuelta, por favor."
               a: "Un billete de ida y vuelta, por favor"
-              noaudio: {q: "Напишите по-испански: «Один билет туда и обратно, пожалуйста».", a: "Un billete de ida y vuelta, por favor | Por favor, un billete de ida y vuelta"}
+              noaudio: {q: "Напишите по-испански: «Один билет туда и обратно, пожалуйста».", a: "Un billete de ida y vuelta, por favor | Por favor, un billete de ida y vuelta", also: "Un billete ida y vuelta, por favor | Uno de ida y vuelta, por favor | [¿Me pone/Quiero/Quisiera/Póngame/Deme/¿Me da] un billete de ida y vuelta, por favor | Un billete de ida y vuelta para mí, por favor"}
       - choose:
           title: Что ответить?
           free: true
@@ -146,6 +146,7 @@ lessons:
           items:
             - q: "Во сколько отправляется поезд на Валенсию?"
               a: "¿A qué hora sale el tren para Valencia? | ¿A qué hora sale el tren a Valencia? | ¿A qué hora sale el tren de Valencia?"
+              also: "¿A qué hora sale el tren [hacia/con destino a] Valencia? | ¿Cuándo sale el tren [a/para] Valencia? | ¿A qué hora sale el tren que va a Valencia? | ¿El tren [a/para] Valencia a qué hora sale?"
               explain: "¿A qué hora sale…? — «во сколько отправляется?»; el tren para Valencia — «поезд на Валенсию»."
               mistakes:
                 "qué hora sale el tren para valencia": "«Во сколько» — **¿A qué hora…?**, с предлогом a."
@@ -288,12 +289,14 @@ lessons:
           items:
             - q: "О билетах: «Я купил их вчера»."
               a: "Los compré ayer | Ayer los compré | (Yo) los compré ayer"
+              also: "Yo ayer los compré"
               explain: "Los billetes → los; слово стоит перед глаголом."
               mistakes:
                 "compré los ayer": "Слово стоит перед глаголом: **Los compré** ayer."
                 "lo compré ayer": "Билетов несколько: **los** compré."
             - q: "О чемодане (la maleta): «Я его не вижу»."
               a: "No la veo | (Yo) no la veo"
+              also: "No puedo verla | No la puedo ver"
               explain: "La maleta → la; no — перед la."
               mistakes:
                 "no lo veo": "La maleta — женского рода: no **la** veo."
@@ -444,9 +447,11 @@ lessons:
           items:
             - q: "Я хочу сдать в багаж один чемодан."
               a: "Quiero facturar una maleta | (Yo) quiero facturar una maleta | Quiero facturar [la/esta/mi] maleta"
+              also: "[Quisiera/Quería/Me gustaría/Querría/Voy a/Necesito] facturar una maleta | Quiero facturar 1 maleta"
               explain: "Facturar una maleta — «сдать чемодан в багаж»."
             - q: "Спросите: «Какой выход на посадку?»"
               a: "¿Cuál es la puerta de embarque? | ¿Qué puerta de embarque es? | ¿De qué puerta sale (el vuelo)?"
+              also: "¿Cuál es [mi/nuestra/su] puerta de embarque? | ¿Qué puerta (de embarque) tenemos? | ¿Qué puerta es? | ¿Por qué puerta se embarca? | ¿Dónde está la puerta de embarque? | ¿Por qué puerta embarcamos?"
               explain: "¿Cuál es…? — «какой?»: ¿Cuál es la puerta de embarque?"
     forms: [conmigo, solo]
     quiz:
@@ -618,11 +623,13 @@ lessons:
           items:
             - q: "Я уезжаю завтра."
               a: "Me voy mañana | Mañana me voy | (Yo) me voy mañana"
+              also: "[Me marcho/Me iré/Me voy a ir] mañana | Mañana [me marcho/me iré/me voy de viaje]"
               explain: "Уезжать — irse: me voy."
               mistakes:
                 "voy mañana": "«Уезжаю» (отсюда) — **me voy**: без me получается «еду завтра» — и хочется спросить, куда."
             - q: "Мы едем в Валенсию на машине."
               a: "Vamos a Valencia en coche | (Nosotros) vamos a Valencia en coche | Vamos en coche a Valencia"
+              also: "Viajamos a Valencia en coche | [Vamos a ir/Iremos] a Valencia en coche"
               explain: "Куда — a, на чём — en."
               skill: preposiciones_viaje
               rule: preposiciones
@@ -784,11 +791,13 @@ lessons:
           items:
             - q: "Телевизор не работает."
               a: "La tele no funciona | No funciona la tele | La televisión no funciona | No funciona la televisión"
+              also: "El televisor no funciona | No funciona el televisor | La [tele/televisión] no [va/marcha] | La [tele/televisión] está [rota/estropeada]"
               explain: "О технике — funcionar: no funciona."
               mistakes:
                 "la tele no trabaja": "Trabajar — о людях. О технике — **funcionar**: la tele no funciona."
             - q: "Спросите: «Можно поменять номер?»"
               a: "¿Puedo cambiar de habitación? | ¿Puedo cambiar la habitación? | ¿Podemos cambiar de habitación?"
+              also: "¿Se puede cambiar [de/la] habitación? | ¿Es posible cambiar [de/la] habitación? | ¿Podría cambiar de habitación? | ¿Podemos cambiar la habitación? | ¿Me puede cambiar [de/la] habitación? | ¿Puede cambiarme [de/la] habitación?"
               explain: "Cambiar de habitación — «поменять номер»."
     quiz:
       - q: "Tengo una reserva ___ Carlos Ruiz."
@@ -963,6 +972,7 @@ lessons:
           items:
             - q: "¿Cuánto cuesta el desayuno en el Hotel Luna?"
               a: "Ocho euros | Cuesta ocho euros | 8 euros | Cuesta 8 euros"
+              also: "El desayuno cuesta [ocho/8] euros | Son ocho euros | Vale ocho euros | Ocho"
               explain: "El desayuno no está incluido: cuesta ocho euros."
             - q: "Как Ольга пишет «Рекомендую (эту гостиницу)!»?"
               a: "Lo recomiendo"
@@ -1024,12 +1034,14 @@ lessons:
             - say: "Buenos días. ¿Adónde viaja? | Добрый день. Куда едете?"
               task: "Вам нужно в Валенсию."
               write: "A Valencia | A Valencia, por favor | Voy a Valencia | (Quiero) un billete para Valencia(, por favor) | Un billete a Valencia(, por favor)"
+              also: "[Voy/Viajo] a Valencia | Quiero [ir/viajar] a Valencia | [Necesito/Quisiera] un billete [a/para] Valencia(, por favor) | Tengo que ir a Valencia | Necesito ir a Valencia | Para Valencia"
               format: куда
               mistakes:
                 "en valencia": "Куда — с предлогом **a**: a Valencia."
             - say: "¿Para cuándo? | На когда?"
               task: "На завтра, на утро."
               write: "Para mañana por la mañana | Mañana por la mañana | Para mañana"
+              also: "Para la mañana de mañana | Es para mañana por la mañana"
               format: когда
             - say: "Hay un tren a las nueve y cuarto y otro a las once. ¿Cuál prefiere? | Есть поезд в девять пятнадцать и ещё один в одиннадцать. Какой предпочитаете?"
               task: "Вы выбираете поезд в девять пятнадцать."
@@ -1042,6 +1054,7 @@ lessons:
             - say: "Son cuarenta y dos euros. | С вас сорок два евро."
               task: "Спросите, с какой платформы отправляется поезд."
               write: "¿De qué andén sale (el tren)? | ¿De qué andén sale el tren para Valencia?"
+              also: "¿[Desde/De] qué [andén/vía/plataforma] sale (el tren)(, por favor)? | ¿En qué [andén/vía] está el tren? | ¿Cuál es el andén? | ¿De qué andén sale mi tren? | (Aquí tiene. )¿De qué andén sale (el tren)? | ¿Qué andén es?"
               format: вопрос
               mistakes:
                 "qué andén sale el tren": "«С какой платформы» — **¿De qué andén…?**, с предлогом de."
@@ -1077,10 +1090,12 @@ lessons:
             - say: "Buenas noches. ¿Tiene una reserva? | Добрый вечер. У вас есть бронь?"
               task: "Да, на имя Олега Коваля."
               write: "Sí, a nombre de Oleg Koval | Sí, tengo una reserva a nombre de Oleg Koval | A nombre de Oleg Koval | Tengo una reserva a nombre de Oleg Koval"
+              also: "(Buenas noches. )Sí, [a nombre de/está a nombre de/hay una reserva a nombre de/la tengo a nombre de/tengo una a nombre de/tenemos una reserva a nombre de] Oleg Koval | Sí, a nombre de Koval | Sí, Oleg Koval"
               format: на чьё имя
             - say: "Una habitación doble para tres noches, ¿verdad? | Двухместный номер на три ночи, верно?"
               task: "Нет: одноместный номер на две ночи."
               write: "No, individual para dos noches | No, una habitación individual para dos noches | No, una individual para dos noches | No, (es) individual(,) para dos noches"
+              also: "No, [una individual/es una individual/una habitación individual/una simple/una habitación simple/quiero una habitación individual/he reservado una habitación individual/reservé una habitación individual/tengo una habitación individual/es una habitación individual] para [dos/2] noches | No, (es) una habitación individual, dos noches | No, individual, dos noches | No, una habitación individual por dos noches"
               format: какой номер и на сколько
               mistakes:
                 "no doble para dos noches": "Номер на одного — **individual**."
@@ -1092,6 +1107,7 @@ lessons:
             - say: "Gracias. Su habitación es la 412, en la cuarta planta. | Спасибо. Ваш номер 412, на пятом этаже."
               task: "Спросите, включён ли завтрак."
               write: "¿El desayuno está incluido? | ¿Está incluido el desayuno?"
+              also: "¿El precio incluye el desayuno? | ¿Está el desayuno incluido? | ¿El desayuno viene incluido? | ¿Incluye (el) desayuno? | ¿Con desayuno? | ¿Tiene (el) desayuno incluido? | ¿Tengo el desayuno incluido? | ¿El desayuno está incluido en el precio?"
               format: вопрос
             - say: "Sí, es de siete a diez, en la planta baja. | Да, с семи до десяти, на первом этаже."
               task: "Задайте ещё один вопрос о гостинице — любой: ¿Hay…? ¿Dónde está…? ¿A qué hora…?"
@@ -1224,9 +1240,9 @@ lessons:
           format: слово или фраза
           skill: hotel
           items:
-            - "кемпинг => el camping"
-            - "доступный, свободный => disponible"
-            - "виза => el visado"
+            - {q: "кемпинг", a: "el camping", also: "el cámping | el campamento"}
+            - {q: "доступный, свободный", a: "disponible", also: "libre"}
+            - {q: "виза", a: "el visado", also: "la visa"}
     allow: [Camino, costa, estaba]
 
   - id: vocab_carretera
@@ -1274,9 +1290,9 @@ lessons:
           format: артикль + слово
           skill: preposiciones_viaje
           items:
-            - "бензин => la gasolina"
+            - {q: "бензин", a: "la gasolina", also: "la bencina"}
             - "скорость => la velocidad"
-            - "шоссе => la carretera"
+            - {q: "шоссе", a: "la carretera", also: "la vía"}
             - "трамвай => el tranvía"
     allow: [gratuito, suficiente, paramos, baja, Lisboa, poner]
 
@@ -1400,6 +1416,7 @@ lessons:
               explain: "¿Cuándo fue la última vez? — Когда это было в последний раз?"
             - q: "В 2019 году я впервые съездил в Испанию. En 2019 fui a España ___."
               a: "por primera vez | por vez primera"
+              also: "por primera vez en mi vida"
               format: "только пропущенное слово или выражение"
               explain: "En 2019 fui a España por primera vez. — В 2019 году я впервые съездил в Испанию."
             - q: "У меня есть новость. Tengo una ___."
@@ -1538,6 +1555,7 @@ lessons:
               explain: "Las llaves están en el escritorio."
             - q: "Dejo el libro en la ___. (прикроватная тумбочка)"
               a: "mesita de noche | mesa de noche"
+              also: "mesilla de noche | mesilla | mesita"
               explain: "Dejo el libro en la mesita de noche."
             - q: "Quitamos la ___ para limpiar el suelo. (ковёр)"
               a: "alfombra"
@@ -1628,6 +1646,7 @@ lessons:
               explain: "Hay muchos turistas. — Здесь много туристов."
             - q: "Сегодня у меня есть время погулять. Hoy ___ para pasear."
               a: "tengo tiempo | tengo tiempo libre"
+              also: "sí tengo tiempo | hay tiempo"
               format: "только пропущенное слово или выражение"
               explain: "Hoy tengo tiempo para pasear."
             - q: "В последнее время я много работаю. ___ he trabajado mucho."
@@ -1680,9 +1699,9 @@ lessons:
           format: артикль + слово
           skill: hotel
           items:
-            - "регион => la región"
+            - {q: "регион", a: "la región", also: "la zona"}
             - "сезон => la temporada"
-            - "место => el sitio"
+            - {q: "место", a: "el sitio", also: "el lugar"}
             - "планета => el planeta"
     allow: [cuidar, Europa, América]
 
@@ -1986,8 +2005,8 @@ lessons:
           skill: lo_la
           items:
             - "туристический => turístico | turística"
-            - "фотоаппарат => la cámara fotográfica"
-            - "Пойдёшь со мной на вокзал? => ¿Me acompañas a la estación? | ¿Vienes conmigo a la estación?"
+            - {q: "фотоаппарат", a: "la cámara fotográfica", also: "la cámara (de fotos)"}
+            - {q: "Пойдёшь со мной на вокзал?", a: "¿Me acompañas a la estación? | ¿Vienes conmigo a la estación?", also: "¿Vienes a la estación conmigo? | ¿Te vienes conmigo a la estación? | ¿[Vas a venir/Quieres venir/Quieres ir/Vendrás/Irás] conmigo a la estación? | ¿Vas conmigo a la estación?"}
       - build:
           title: "Соберите фразу"
           skill: horario
@@ -2107,7 +2126,7 @@ lessons:
           items:
             - say: "El tren sale del andén cinco."
               a: "El tren sale del andén cinco | El tren sale del andén 5"
-              noaudio: {q: "Напишите по-испански: «Поезд отправляется с пятой платформы» (с платформы пять).", a: "El tren sale del andén cinco | El tren sale del andén 5"}
+              noaudio: {q: "Напишите по-испански: «Поезд отправляется с пятой платформы» (с платформы пять).", a: "El tren sale del andén cinco | El tren sale del andén 5", also: "El tren sale [del/desde el] andén (número) [cinco/5] | El tren sale de la vía [cinco/5]"}
       - choose:
           title: Послушайте
           rule: none
@@ -2152,9 +2171,11 @@ lessons:
           items:
             - q: "Душ не работает."
               a: "La ducha no funciona | No funciona la ducha"
+              also: "La ducha está [rota/estropeada] | La ducha no [va/marcha]"
               skill: hotel
             - q: "Я уезжаю завтра."
               a: "Me voy mañana | Mañana me voy | (Yo) me voy mañana"
+              also: "[Me marcho/Me iré/Me voy a ir] mañana | Mañana [me marcho/me iré/me voy de viaje]"
               skill: ir_irse
       - build:
           title: Соберите фразу

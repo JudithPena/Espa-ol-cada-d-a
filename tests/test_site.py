@@ -306,7 +306,7 @@ def test_site_template_modular_sources():
     assert len(CSS_MODULES) == 8
     assert CSS_MODULES.index("styles/lesson_stage.css") == CSS_MODULES.index("styles/lesson.css") + 1
     assert "styles/book_popover.css" in CSS_MODULES
-    assert len(JS_MODULES) == 10
+    assert len(JS_MODULES) == 11
     # Живая практика грамматики: движку нужны ядро и разбор форм, а приложению — она сама.
     order = [JS_MODULES.index(f"js/{name}.js") for name in ("grammar_core", "grammar_forms", "grammar_practice", "app")]
     assert order == sorted(order)

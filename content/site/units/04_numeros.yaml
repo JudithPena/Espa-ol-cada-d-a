@@ -539,6 +539,7 @@ lessons:
           items:
             - q: "Начните диктовать номер: «Мой номер — шесть, пять, ноль…»"
               a: "Mi número es seis, cinco, cero | Mi número de teléfono es seis, cinco, cero"
+              also: "Mi (número de )teléfono es (el )seis, cinco, cero | Mi número es el seis, cinco, cero"
               format: фраза по-испански
               mistakes:
                 "tu número es seis cinco cero": "Tu número — «твой номер». О своём номере говорят **mi** número."
@@ -563,12 +564,15 @@ lessons:
           items:
             - q: "Спросите друга: «Какой твой номер телефона?»"
               a: "¿Cuál es tu número de teléfono? | ¿Cuál es tu número? | ¿Cuál es tu teléfono?"
+              also: "¿Qué (número de )teléfono tienes? | ¿Me das tu (número de )teléfono? | ¿Me das tu número? | ¿Cuál es tu (número de )móvil? | ¿Qué número tienes?"
               mistakes: {"cuál es su número de teléfono": "Другу — на «ты»: **tu** número."}
             - q: "Спросите сеньору Лопес: «Какой ваш номер телефона?»"
               a: "¿Cuál es su número de teléfono? | ¿Cuál es su número? | ¿Cuál es su teléfono?"
+              also: "¿Qué (número de )teléfono tiene (usted)? | ¿Me da su (número de )teléfono? | ¿Me da su número? | ¿Cuál es su (número de )móvil?"
               mistakes: {"cuál es tu número de teléfono": "Сеньоре Лопес — на «вы»: **su** número."}
             - q: "Скажите: «Мой номер — шесть, два, девять…»"
               a: "Mi número es (el) seis, dos, nueve | Mi teléfono es (el) seis, dos, nueve"
+              also: "Mi número de teléfono es (el )seis, dos, nueve"
               mistakes: {"tu número es seis, dos, nueve": "О своём номере — **mi** número."}
       - write:
           title: Послушайте и запишите цифрами
@@ -588,6 +592,7 @@ lessons:
           items:
             - q: "Запишите цифрами: seis, nueve, cero, dos."
               a: "6902 | 69 02"
+              also: "6 9 0 2"
               answer: phone
               format: цифры
             - q: "Напишите словами номер 6 1 2."
@@ -845,6 +850,7 @@ lessons:
               explain: "Она — tiene: Ella tiene treinta años."
             - q: "Спросите у друга: «Сколько тебе лет?»"
               a: "¿Cuántos años tienes? | ¿Y tú, cuántos años tienes?"
+              also: "¿Qué edad tienes? | ¿Cuál es tu edad? | ¿Tú cuántos años tienes?"
               explain: "На «ты» — ¿Cuántos años tienes?"
       - build:
           title: "Соберите фразы"
@@ -924,11 +930,13 @@ lessons:
               task: "Поздоровайтесь и назовите себя (например, Пабло или Ана)."
               format: приветствие и имя
               write: "Buenos días, me llamo Pablo | Buenos días, me llamo Ana | Hola, me llamo Pablo | Hola, me llamo Ana | Soy Pablo | Soy Ana"
+              also: "[Buenos días/Hola/Hola, buenos días], [me llamo/soy/mi nombre es] {nombre} | Buenos días, [soy/mi nombre es] [Pablo/Ana]"
               skill: me_llamo
             - say: "Mucho gusto. ¿Cuántos años tienes? | Очень приятно. Сколько тебе лет?"
               task: "Скажите, что вам 25 лет (словами)."
               format: Tengo ... años
               write: "Tengo veinticinco años | Yo tengo veinticinco años | Veinticinco años"
+              also: "Veinticinco"
               skill: tener_age
             - say: "Muy bien. ¿Cuál es tu número de teléfono? | Очень хорошо. Какой у тебя номер телефона?"
               task: "Назовите номер: 612 340."
@@ -980,9 +988,11 @@ lessons:
               a: "Tengo dieciocho años | Yo tengo dieciocho años"
             - q: "Какой у тебя номер телефона?"
               a: "¿Cuál es tu número de teléfono? | ¿Cuál es tu número?"
+              also: "¿Qué (número de )teléfono tienes? | ¿Me das tu (número de )teléfono? | ¿Cuál es tu (número de )móvil? | ¿Cuál es tu teléfono?"
               skill: phone
             - q: "Я не понимаю. Помедленнее, пожалуйста."
               a: "No entiendo. Más despacio, por favor | Perdón, no entiendo. Más despacio, por favor"
+              also: "[No entiendo/No lo entiendo/No comprendo]. [Más despacio/Habla más despacio/Hable más despacio/Más lento], por favor | Más despacio, por favor. No entiendo"
               skill: ask_in_class
       - build:
           title: "Соберите фразы"

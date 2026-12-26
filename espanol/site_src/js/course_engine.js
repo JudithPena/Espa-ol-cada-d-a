@@ -201,7 +201,7 @@ function openSteps(b, li, k) {
     const chat = { id, k: t, n, who: b.who, cast: b.cast, title: b.title }, base = { chat, line: it.line, title: b.title, explain: it.explain, ...refsOf(it, li, b) };
     const key = `${id}|${t}`;
     if (it.kind === "build") return { ...base, type: "build", es: it.es, ru: it.ru, task: it.task, alt: it.alt, extra: it.extra, key };
-    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
+    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, also: it.also, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
     if (it.kind === "choose") {
       const order = shuffle(it.o.map((_, j) => j));
       return { ...base, type: "mc", mode: "choose", q: it.task, html: true, options: order.map(j => it.o[j][0]), plain: order.map(j => it.o[j][1]),
@@ -670,10 +670,12 @@ function lev(a, b) {
   return d[b.length];
 }
 const flatW = w => wFlat(w);
+// Все принимаемые ответы: образцы автора (a — их показываем и озвучиваем) и ещё верные варианты (also — только сравниваем).
+const accepted = st => st.also?.length ? st.a.concat(st.also) : st.a.slice();
 function nearestAnswer(st, got) {
   const gw = got.split(" ");
   const cost = x => { const aw = wNorm(x).split(" "); return lev(aw.map(flatW).join(" "), gw.map(flatW).join(" ")) + Math.abs(aw.length - gw.length); };
-  return st.a.slice().sort((x, y) => cost(x) - cost(y))[0];
+  return accepted(st).filter(x => !x.includes("{")).sort((x, y) => cost(x) - cost(y))[0];
 }
 function articleWhy(aw, gw) {
   const want = aw[0], had = gw[0], many = /s$/.test(want);
@@ -682,12 +684,14 @@ function articleWhy(aw, gw) {
   return "Слово верное, а артикль другой: проверьте род и число слова.";
 }
 const whyHTML = w => w && typeof w === "object" ? w.html : esc(w || "");
+const knownMistake = (st, got) => Object.entries(st.mistakes || {}).find(([k]) => wFlat(wNorm(k)) === wFlat(got))?.[1] || "";
 function writeWhy(st, typed) {
-  const got = wNorm(typed), gw = got.split(" ");
-  for (const [k, msg] of Object.entries(st.mistakes || {})) if (wFlat(wNorm(k)) === wFlat(got)) return { html: msg };
-  if (st.a.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
-  if (st.a.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
-  if (st.a.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
+  const got = wNorm(typed), gw = got.split(" "), all = accepted(st);
+  const known = knownMistake(st, got);
+  if (known) return { html: known };
+  if (all.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
+  if (all.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
+  if (all.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
   const best = nearestAnswer(st, got), a = wNorm(best), aw = a.split(" ");
   const same = (x, y) => x.map(flatW).join(" ") === y.map(flatW).join(" ");
   const accentToo = (x, y) => x.join(" ") !== y.join(" ") ? " И проверьте знак ударения." : "";
@@ -711,13 +715,13 @@ function writeWhy(st, typed) {
     if ([...aw].map(flatW).sort().join(" ") === [...gw].map(flatW).sort().join(" ")) return "Все слова верные. Измените порядок слов.";
   }
   // Число слов называем, только если ни один допустимый ответ не совпадает по длине с ответом ученика.
-  const lens = st.a.map(x => wNorm(x).split(" ").length);
+  const lens = all.map(x => wNorm(x).split(" ").length);
   if (!lens.includes(gw.length)) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }
   if (/^(только пропущенное слово или выражение|(слово|выражение) без артикля)$/.test(st.format)) {
-    const initial = aw[0].match(/[a-záéíóúüñ]/i)?.[0];
+    const initial = wNorm(st.a[0]).match(/[a-záéíóúüñ]/i)?.[0];
     if (initial) return `Для этого пропуска подойдёт ответ на «${initial}». Перечитайте реплику с русской подсказкой.`;
   }
   return "Пока не так.";
@@ -734,16 +738,16 @@ const AS_NORM = {
 // Артикль, который стоит в фразе прямо перед пропуском: «¿La ___?» → «la».
 const shownArticle = q => String(q || "").replace(/<[^>]*>/g, " ").match(/(?:^|[^\p{L}])(el|la|los|las|un|una|unos|unas)\s+_{2,}/iu)?.[1].toLowerCase() || "";
 function writeResult(st, typed) {
-  const got = wNorm(typed);
-  const exact = st.a.find(x => wNorm(x) === got);
+  const got = wNorm(typed), all = accepted(st);
+  const exact = all.find(x => wNorm(x) === got);
   if (exact) return { ok: true, match: exact };
   const norm = AS_NORM[st.as];
   if (norm && /\d/.test(typed) && norm(typed)) {
-    const same = st.a.find(x => /\d/.test(x) && norm(x) === norm(typed));
+    const same = all.find(x => /\d/.test(x) && norm(x) === norm(typed));
     if (same) return { ok: true, match: same };
   }
   if (st.accents !== "strict") {
-    const near = st.a.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
+    const near = all.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
     if (near) return { ok: true, almost: true, match: near };
   }
   // Артикль уже стоит в фразе перед пропуском («¿La ___?»), а ученик написал его ещё раз: ответ верный.
@@ -752,12 +756,15 @@ function writeResult(st, typed) {
     const r = writeResult({ ...st, q: "" }, got.slice(shown.length + 1));
     if (r.ok) return { ...r, twice: shown };
   }
+  // Та же фраза, записанная иначе (answer_forms.js). Ошибку, которую предусмотрел автор, это не отменяет.
+  const loose = knownMistake(st, got) ? null : sameAnswer(st, typed, all);
+  if (loose) return loose;
   return { ok: false, why: writeWhy(st, typed) };
 }
 // Только одно пропущенное слово. Сначала writeResult проверяет все допустимые ответы.
 function missingArticle(st, typed) {
   const got = wNorm(typed).split(" ");
-  for (const match of st.a) {
+  for (const match of accepted(st)) {
     const words = wNorm(match).split(" ");
     if (words.length !== got.length + 1) continue;
     const i = words.findIndex((w, k) => w !== got[k]);
@@ -932,7 +939,7 @@ function altStep(st) {
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
              correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
-  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
+  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, also: na.also, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
 }
 function useNoAudio() {

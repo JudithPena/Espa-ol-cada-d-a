@@ -93,7 +93,7 @@ lessons:
             - say: "Quería cambiar estos pantalones: me quedan anchos."
               a: "Quería cambiar estos pantalones: me quedan anchos"
               explain: "Me quedan anchos — «мне широки»."
-              noaudio: {q: "Напишите по-испански: «Я бы хотел поменять эти брюки: они мне широки».", a: "Quería cambiar estos pantalones: me quedan anchos | Quería cambiar estos pantalones, me quedan anchos"}
+              noaudio: {q: "Напишите по-испански: «Я бы хотел поменять эти брюки: они мне широки».", a: "Quería cambiar estos pantalones: me quedan anchos | Quería cambiar estos pantalones, me quedan anchos", also: "[Quería/Quisiera/Me gustaría/Querría] cambiar [estos pantalones/este pantalón]: [me quedan anchos/me queda ancho/me quedan grandes/me están anchos]"}
       - choose:
           title: Что сказать?
           free: true
@@ -179,21 +179,25 @@ lessons:
           items:
             - q: "Este jersey es (caro) ___."
               a: "carísimo"
+              also: "muy caro"
               explain: "Caro → carísimo."
               mistakes:
                 "carisimo": "Нужен знак ударения: car**í**simo."
             - q: "La sopa está (bueno) ___."
               a: "buenísima"
+              also: "muy buena"
               explain: "La sopa — женский род: buenísima."
               mistakes:
                 "buenísimo": "La sopa — женский род: buen**ísima**."
             - q: "El examen fue (fácil) ___."
               a: "facilísimo"
+              also: "muy fácil"
               explain: "Fácil → facilísimo: знак ударения уходит."
               mistakes:
                 "fácilísimo": "Ударение одно — на -ísimo: **facilísimo**."
             - q: "Las tapas de este bar están (rico) ___."
               a: "riquísimas"
+              also: "muy ricas"
               explain: "Rico → riquísimo: `c` → `qu`."
               mistakes:
                 "ricísimas": "Перед -ísimo `c` → `qu`: **riquísimas**."
@@ -224,6 +228,7 @@ lessons:
           items:
             - q: "Это самое элегантное платье в магазине."
               a: "Es el vestido más elegante de la tienda | Este es el vestido más elegante de la tienda"
+              also: "Ese es el vestido más elegante de la tienda | Es el más elegante de la tienda | Este vestido es el más elegante de la tienda"
               explain: "Самый — el más…; в магазине — de la tienda."
               mistakes:
                 "es el vestido más elegante en la tienda": "После «самый» — **de**: de la tienda."
@@ -295,14 +300,17 @@ lessons:
           items:
             - q: "— ¿Qué camiseta quieres? — Белую."
               a: "La blanca"
+              also: "Quiero la blanca | La camiseta blanca | La de color blanco"
               explain: "La camiseta → la blanca."
               mistakes:
                 "el blanco": "Camiseta — женский род: **la blanca**."
             - q: "— ¿Qué pantalones te pruebas? — Чёрные."
               a: "Los negros"
+              also: "Me pruebo los negros | Los pantalones negros | Los de color negro"
               explain: "Los pantalones → los negros."
             - q: "Мне нравится та, что в полоску (о рубашке)."
               a: "Me gusta la de rayas | A mí me gusta la de rayas | Me gusta la camisa de rayas"
+              also: "Me gusta [la camisa a rayas/la que tiene rayas/esta de rayas/esa de rayas/la que es de rayas/la rayada/la a rayas]"
               explain: "La camisa → la de rayas."
       - choose:
           title: Послушайте
@@ -454,24 +462,29 @@ lessons:
               explain: "Compro sobres en la papelería."
             - q: "Llevo las mantas a la ___. (прачечная)"
               a: "lavandería"
+              also: "tintorería"
               explain: "Llevo las mantas a la lavandería."
             - q: "Busco unas botas en la ___. (обувной магазин)"
               a: "zapatería"
               explain: "Busco unas botas en la zapatería."
             - q: "Compro el periódico en el ___. (киоск)"
               a: "quiosco"
+              also: "kiosco | kiosko"
               explain: "Compro el periódico en el quiosco."
             - q: "Las cajas están en el ___. (магазин, склад)"
               a: "almacén"
+              also: "depósito"
               explain: "Las cajas están en el almacén."
             - q: "En los ___ venden ropa y muebles. (универмаг)"
               a: "grandes almacenes"
               explain: "En los grandes almacenes venden ropa y muebles."
             - q: "Saco dinero del ___. (банкомат)"
               a: "cajero automático"
+              also: "cajero"
               explain: "Saco dinero del cajero automático."
             - q: "Buscamos un ___ para abrir una tienda. (помещение, заведение)"
               a: "local"
+              also: "lugar | sitio"
               explain: "Buscamos un local para abrir una tienda."
 
   - id: tecnica
@@ -530,11 +543,13 @@ lessons:
           items:
             - q: "Я купил этот ноутбук неделю назад, и он уже не работает."
               a: "Compré este portátil hace una semana y ya no funciona | Compré este portátil hace una semana(,) y ya no funciona"
+              also: "[Compré/He comprado] este (ordenador )portátil hace una semana(,) [y/pero] ya no funciona | Hace una semana compré este portátil y ya no funciona | Este portátil lo compré hace una semana y ya no funciona"
               explain: "Hace una semana — неделю назад; ya no funciona — уже не работает."
               mistakes:
                 "compré este portátil hace una semana y ya no funcionan": "Portátil — один: ya no **funciona**."
             - q: "Зарядка сломана."
               a: "El cargador está roto"
+              also: "El cargador [está estropeado/se ha roto/no funciona/se rompió/está dañado]"
               explain: "Сломан — está roto."
               mistakes:
                 "el cargador es roto": "Состояние — с **estar**: está roto."
@@ -592,10 +607,12 @@ lessons:
           items:
             - q: "Это главная улица. Es la calle ___."
               a: "principal"
+              also: "mayor"
               format: "только пропущенное слово или выражение"
               explain: "Es la calle principal. — Это главная улица."
             - q: "Туристический офис на площади. La ___ está en la plaza."
               a: "oficina de turismo"
+              also: "oficina de información turística | oficina de información"
               format: "только пропущенное слово или выражение"
               explain: "La oficina de turismo está en la plaza. — Туристический офис на площади."
             - q: "Садись на первую линию. Toma la ___ uno."
@@ -604,10 +621,12 @@ lessons:
               explain: "Toma la línea uno. — Садись на первую линию."
             - q: "Чтобы попасть на рынок, нужно выйти на следующей остановке. Para ir al mercado hay que ___ en la próxima parada."
               a: "bajarse"
+              also: "bajar"
               format: "только пропущенное слово или выражение"
               explain: "Para ir al mercado hay que bajarse en la próxima parada."
             - q: "В Соль нужна пересадка. Hay que ___ en Sol."
               a: "hacer transbordo"
+              also: "cambiar | hacer un transbordo | cambiar de línea | hacer un cambio | cambiar de tren"
               format: "только пропущенное слово или выражение"
               explain: "Hay que hacer transbordo en Sol. — В Соль нужна пересадка."
 
@@ -668,6 +687,7 @@ lessons:
           items:
             - q: "¿Cómo era el portátil de antes de Pablo?"
               a: "Más rápido | Era más rápido | Su portátil de antes era más rápido"
+              also: "Era más rápido que este | El de antes era más rápido | Su portátil era más rápido | Más rápido que el nuevo | Era más rápido que el nuevo | El portátil de antes era más rápido"
               explain: "Mi portátil de antes era más rápido."
               skill: comparar
             - q: "Как Лусия говорит, что батарея держит очень долго?"
@@ -749,6 +769,7 @@ lessons:
               task: "Скажите вежливо, что хотели бы поменять эти туфли."
               skill: devolver
               write: "Quería cambiar estos zapatos | Quería cambiar estos zapatos(,) por favor | Me gustaría cambiar estos zapatos(,) por favor | Me gustaría cambiar estos zapatos"
+              also: "[Quería/Quisiera/Querría/Me gustaría/Necesito] cambiar [estos zapatos/los zapatos/este par de zapatos] | (Buenos días, )(Hola, )quería cambiar estos zapatos(, por favor)"
               format: просьба
               mistakes:
                 "quería cambiar estas zapatos": "Zapatos — мужской род: **estos** zapatos."
@@ -756,6 +777,7 @@ lessons:
               task: "Скажите, что они вам тесные."
               skill: devolver
               write: "Me quedan estrechos | Me quedan un poco estrechos | Me quedan pequeños | Son un poco estrechos"
+              also: "(Es que )[me quedan/me están/son] [muy/un poco/demasiado] [estrechos/pequeños/justos/apretados] | (Es que )[me están/son/me quedan] [estrechos/pequeños/justos/apretados] | Me aprietan (un poco/mucho) | Son estrechos para mí"
               format: проблема
               mistakes:
                 "me queda estrechos": "Zapatos — мн. ч.: me **quedan** estrechos."
@@ -768,6 +790,7 @@ lessons:
               task: "Скажите, что предпочитаете чёрные."
               skill: sin_nombre
               write: "Prefiero los negros | Me gustan más los negros | Los negros(,) por favor"
+              also: "(Pues )[prefiero/me gustan más/quiero/me llevo/mejor/me gustan] [los negros/los de color negro/estos negros/estos/los zapatos negros](, por favor) | Prefiero estos, los negros | Los prefiero negros | Los prefiero en negro | En negro, por favor"
               format: выбор
               mistakes:
                 "prefiero las negras": "Zapatos — мужской род: **los negros**."
@@ -903,6 +926,7 @@ lessons:
               explain: "La sandalia → las sandalias."
             - q: "тёплая шапка"
               a: "un gorro de invierno | un gorro | el gorro"
+              also: "el gorro (de invierno/de lana/caliente) | un gorro (de lana/caliente)"
               explain: "El gorro — шапка (а la gorra — кепка)."
 
   - id: repaso_por_la_ciudad_4
@@ -928,10 +952,12 @@ lessons:
           items:
             - q: "Мы снимаем квартиру в центре. ___ un piso en el centro."
               a: "Alquilamos"
+              also: "Nosotros alquilamos | Hemos alquilado | Estamos alquilando"
               format: "только пропущенное слово или выражение"
               explain: "Alquilamos un piso en el centro. — Мы снимаем квартиру в центре."
             - q: "Что написано на вывеске? ¿Qué dice el ___?"
               a: "cartel"
+              also: "letrero | rótulo"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué dice el cartel? — Что написано на вывеске?"
             - q: "Мой дом напротив церкви. Mi casa está enfrente de la ___."
@@ -1003,12 +1029,15 @@ lessons:
           items:
             - q: "рукав"
               a: "la manga | una manga | manga"
+              also: "las mangas"
               explain: "La manga — рукав."
             - q: "пара туфель"
               a: "un par de zapatos | el par de zapatos"
+              also: "unos zapatos"
               explain: "Un par de... — пара чего-либо."
             - q: "тренировочный костюм"
               a: "el chándal | un chándal | chándal"
+              also: "la ropa deportiva"
               explain: "El chándal — тренировочный костюм."
 
   - id: escucha_vocab_ropa_invierno
@@ -1158,12 +1187,15 @@ lessons:
           items:
             - q: "мода"
               a: "la moda | moda"
+              also: "la tendencia"
               explain: "La moda — мода."
             - q: "Это пальто в моде."
               a: "Este abrigo está de moda | Ese abrigo está de moda"
+              also: "Este abrigo está a la moda | Est | [Este/Ese] abrigo está muy de moda"
               explain: "Estar de moda — быть в моде."
             - q: "золотое кольцо"
               a: "un anillo de oro | el anillo de oro | anillo de oro"
+              also: "una sortija de oro | una alianza de oro"
               explain: "El anillo — кольцо; de oro — золотой."
     allow: [huele]
 
@@ -1271,6 +1303,7 @@ lessons:
           items:
             - q: "Врач надеется, что завтра пациент почувствует себя лучше. Вставьте возвратный инфинитив. Mañana espera ___ mejor."
               a: "encontrarse"
+              also: "sentirse"
               format: "только пропущенное слово или выражение"
               explain: "Mañana espera encontrarse mejor."
             - q: "У меня сильный кашель. Tengo mucha ___."
@@ -1279,6 +1312,7 @@ lessons:
               explain: "Tengo mucha tos. — У меня сильный кашель."
             - q: "У меня грипп. Tengo la ___."
               a: "gripe"
+              also: "gripa"
               format: "только пропущенное слово или выражение"
               explain: "Tengo la gripe. — У меня грипп."
             - q: "Принимайте этот сироп от кашля. Tome este ___ para la tos."
@@ -1392,15 +1426,18 @@ lessons:
           items:
             - q: "Передай мне мяч. Pásame el ___. (мяч)"
               a: "balón"
+              also: "baloncito"
               explain: "Pásame el balón."
             - q: "Mi equipo marcó un ___. (гол)"
               a: "gol"
               explain: "Mi equipo marcó un gol."
             - q: "Me duele el pie al ___. (прыгать)"
               a: "saltar"
+              also: "brincar"
               explain: "Me duele el pie al saltar."
             - q: "¿Puedes ___ la pelota? (бросать)"
               a: "lanzar"
+              also: "tirar | arrojar | echar"
               explain: "¿Puedes lanzar la pelota?"
 
   - id: vocab_pago_tienda
@@ -1459,12 +1496,15 @@ lessons:
           items:
             - q: "брать плату, получать деньги (инфинитив)"
               a: "cobrar"
+              also: "cobrar dinero | recibir dinero"
               explain: "Cobrar — брать плату, получать зарплату."
             - q: "Сколько стоит эта сумка? (с valer)"
               a: "¿Cuánto vale este bolso? | ¿Cuánto vale esta bolsa?"
+              also: "¿Cuánto vale [ese bolso/el bolso/este bolso/la bolsa]?"
               explain: "¿Cuánto vale...? — Сколько стоит…?"
             - q: "Они сделали нам скидку."
               a: "Nos hicieron un descuento | Ellos nos hicieron un descuento"
+              also: "Nos [hicieron/han hecho/dieron/han dado] (un )descuento | Nos hicieron una rebaja"
               explain: "Hacer un descuento — сделать скидку."
     allow: [carrito]
 
@@ -1522,12 +1562,15 @@ lessons:
           items:
             - q: "размер (величина)"
               a: "el tamaño | un tamaño | tamaño"
+              also: "las dimensiones"
               explain: "El tamaño — размер."
             - q: "переодеваться (инфинитив)"
               a: "cambiarse de ropa | cambiarse de | cambiarse"
+              also: "cambiar de ropa"
               explain: "Cambiarse (de ropa) — переодеваться."
             - q: "Что вы желаете? (вежл. на usted)"
               a: "¿Qué deseaba usted? | ¿Qué deseaba?"
+              also: "¿Qué desea (usted)? | ¿Qué [quería/quiere] (usted)?"
               explain: "¿Qué deseaba usted? — вежливое обращение продавца."
     allow: [ni, cambiarme, preguntó]
 
@@ -1554,6 +1597,7 @@ lessons:
           items:
             - q: "Я занимаюсь спортом три раза в неделю. Hago ___ tres veces por semana."
               a: "ejercicio"
+              also: "deporte | ejercicio físico"
               format: "слово без артикля"
               explain: "Hago ejercicio tres veces por semana. — Я занимаюсь спортом три раза в неделю."
             - q: "У меня много стресса на работе. Tengo mucho ___ en el trabajo."
@@ -1704,14 +1748,17 @@ lessons:
           items:
             - q: "Este perfume es (bueno, -ísimo) ___."
               a: "buenísimo"
+              also: "muy bueno"
               explain: "Превосходная степень на -ísimo: buenísimo."
               skill: superlativo
             - q: "Эти сандалии — мои."
               a: "Estas sandalias son mías | Esas sandalias son mías"
+              also: "Estas sandalias son [las mías] | Las sandalias son mías | Estas son mis sandalias | Son mías estas sandalias"
               explain: "Las sandalias (ж. р., мн. ч.) → mías."
               skill: posesivos
             - q: "Сколько стоит этот ремень? (с valer)"
               a: "¿Cuánto vale este cinturón? | ¿Cuánto vale ese cinturón?"
+              also: "¿Cuánto vale [el/este] cinturón? | ¿Este cinturón cuánto vale? | ¿Qué vale este cinturón?"
               explain: "¿Cuánto vale...? — Сколько стоит…?"
               skill: devolver
       - build:
@@ -1815,7 +1862,7 @@ lessons:
           items:
             - say: "Quería cambiar esta camisa: me queda ancha."
               a: "Quería cambiar esta camisa: me queda ancha"
-              noaudio: {q: "Напишите по-испански: «Я бы хотел поменять эту рубашку: она мне широка».", a: "Quería cambiar esta camisa: me queda ancha | Quería cambiar esta camisa, me queda ancha"}
+              noaudio: {q: "Напишите по-испански: «Я бы хотел поменять эту рубашку: она мне широка».", a: "Quería cambiar esta camisa: me queda ancha | Quería cambiar esta camisa, me queda ancha", also: "[Quería/Quisiera/Me gustaría/Querría] cambiar [esta/la] [camisa]: me [queda/está] [ancha/grande]"}
       - choose:
           title: Послушайте
           rule: none
@@ -1839,6 +1886,7 @@ lessons:
           items:
             - q: "Este reloj es (caro) ___."
               a: "carísimo"
+              also: "muy caro"
               skill: superlativo
             - q: "Es el restaurante más famoso ___ Madrid."
               a: "de"
@@ -1856,14 +1904,17 @@ lessons:
           items:
             - q: "Наушники уже не работают."
               a: "Los auriculares ya no funcionan | Ya no funcionan los auriculares"
+              also: "Los auriculares [no funcionan ya/ya no van/han dejado de funcionar] | Los cascos ya no funcionan | Ya no funcionan los cascos"
               skill: devolver
             - q: "Это лучший ноутбук в магазине."
               a: "Es el mejor portátil de la tienda | Este es el mejor portátil de la tienda | Es el mejor ordenador portátil de la tienda"
+              also: "Ese es el mejor portátil de la tienda | Este portátil es el mejor de la tienda | Este es el mejor ordenador portátil de la tienda"
               skill: superlativo
               mistakes:
                 "es el mejor portátil en la tienda": "После «лучший» — **de**: de la tienda."
             - q: "Сколько стоит эта куртка? (с valer)"
               a: "¿Cuánto vale esta cazadora? | ¿Cuánto vale esta chaqueta?"
+              also: "¿Cuánto vale [esa/la] [cazadora/chaqueta]? | ¿Esta [cazadora/chaqueta] cuánto vale?"
               skill: devolver
       - build:
           title: Соберите фразу

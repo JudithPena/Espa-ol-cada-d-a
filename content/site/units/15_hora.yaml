@@ -69,9 +69,11 @@ lessons:
           items:
             - q: "в среду"
               a: "el miércoles"
+              also: "este miércoles"
               mistakes: {"en el miércoles": "Предлог не нужен: **el miércoles**."}
             - q: "по воскресеньям"
               a: "los domingos"
+              also: "todos los domingos | cada domingo"
               mistakes: {"los domingo": "domingo во множественном получает -s: **los domingos**.", "el domingo": "el domingo — «в это воскресенье». По воскресеньям — **los domingos**."}
             - q: "Сегодня понедельник."
               a: "Hoy es lunes | Es lunes"
@@ -129,26 +131,32 @@ lessons:
           format: время словами
           skill: time
           items:
-            - {q: "7:00", a: "Son las siete | Son las siete en punto", rule: es_son}
+            - {q: "7:00", a: "Son las siete | Son las siete en punto", also: "Son las siete de la [mañana/tarde] | Las siete (en punto)", rule: es_son}
             - q: "1:30"
               a: "Es la una y media"
+              also: "Es la una y treinta | La una y media | La una y treinta"
               rule: es_son
               mistakes: {"son las una y media": "Час один — **Es la una** y media."}
             - q: "10:15"
               a: "Son las diez y cuarto | Son las diez y quince"
+              also: "Las diez y [cuarto/quince]"
               explain: "В Испании обычно говорят **y cuarto**; y quince тоже верно."
             - q: "4:25"
               a: "Son las cuatro y veinticinco"
+              also: "Las cuatro y veinticinco"
               explain: "Десятки и 21–29 вы знаете с темы «Числа»: y veinticinco — «двадцать пять минут»."
             - q: "6:35"
               a: "Son las siete menos veinticinco"
+              also: "Las siete menos veinticinco | Son las seis y treinta y cinco"
               explain: "После половины — минуты до следующего часа: без двадцати пяти семь."
             - q: "5:45"
               a: "Son las seis menos cuarto"
+              also: "Las seis menos cuarto | Son las cinco y cuarenta y cinco | Son las seis menos quince"
               explain: "После половины минуты вычитают из следующего часа: шесть без четверти."
               mistakes: {"son las cinco menos cuarto": "Cinco menos cuarto — это 4:45. Для 5:45 вычитаем из шести: **Son las seis menos cuarto**."}
             - q: "3:50"
               a: "Son las cuatro menos diez"
+              also: "Las cuatro menos diez | Son las tres y cincuenta"
               mistakes: {"son las tres menos diez": "Tres menos diez — это 2:50. Для 3:50 вычитаем из четырёх: **Son las cuatro menos diez**."}
       - choose:
           title: Послушайте и выберите
@@ -223,9 +231,11 @@ lessons:
           items:
             - q: "Я завтракаю в семь утра."
               a: "Desayuno a las siete de la mañana | (Yo) desayuno a las siete( de la mañana)"
+              also: "A las siete de la mañana desayuno | Tomo el desayuno a las siete de la mañana"
               mistakes: {"desayuno a las siete por la mañana": "С точным временем — **de la mañana**: a las siete de la mañana."}
             - q: "Занятие заканчивается в час."
               a: "La clase termina a la una"
+              also: "La clase [acaba/finaliza] a la una | La clase es hasta la una | La lección termina a la una"
               rule: a_las
               mistakes: {"la clase termina a las una": "Час один: **a la una**."}
       - build:
@@ -268,21 +278,25 @@ lessons:
               explain: "Hoy hay una obra en el teatro."
             - q: "Quieren bailar en la ___. (дискотека, клуб)"
               a: "discoteca"
+              also: "disco"
               explain: "Quieren bailar en la discoteca."
             - q: "Я покупаю книгу в книжном магазине. Compro un libro en la ___. (книжный магазин)"
               a: "librería"
               explain: "Compro un libro en la librería."
             - q: "Mi hijo estudia en el ___. (школа)"
               a: "colegio"
+              also: "cole | instituto"
               explain: "Mi hijo estudia en el colegio."
             - q: "Можешь дать мне адрес? ¿Me puedes ___ la dirección? (давать)"
               a: "dar"
+              also: "decir"
               explain: "¿Me puedes dar la dirección?"
             - q: "Мы идём на прогулку по парку. Damos un ___ por el parque. (прогулка (dar un paseo — прогуляться))"
               a: "paseo"
               explain: "Damos un paseo por el parque."
             - q: "Уже поздно. Пойдём! Ya es tarde. ¡___! (Пошли! Поехали!)"
               a: "Vámonos"
+              also: "Vamos | Venga | Vámonos ya"
               explain: "Ya es tarde. ¡Vámonos!"
 
   - id: repaso_comida_2
@@ -306,6 +320,7 @@ lessons:
               explain: "Un plátano, por favor. — Банан, пожалуйста."
             - q: "Овощной суп. Sopa de ___."
               a: "verdura"
+              also: "verduras"
               format: "слово без артикля"
               explain: "Sopa de verdura. — Овощной суп."
             - q: "Обед в два. La ___ es a las dos."
@@ -376,6 +391,7 @@ lessons:
           items:
             - q: "Спросите: «А в воскресенье она открыта?»"
               a: "¿Y el domingo está abierta? | ¿Está abierta el domingo? | ¿Y el domingo? ¿Está abierta? | ¿Abre el domingo? | ¿Y el domingo abre?"
+              also: "¿Y [está abierta/abre] el domingo? | ¿Y los domingos [está abierta/abre]? | ¿Y el domingo está también abierta? | ¿[Está abierta/Abre] los domingos? | ¿Y el domingo también [está abierta/abre]?"
               format: вопрос по-испански
               explain: "La biblioteca женского рода — abierta."
               mistakes: {"¿y el domingo está abierto?": "La biblioteca — женского рода: **abierta**.", "¿está abierto el domingo?": "La biblioteca — женского рода: **abierta**."}
@@ -404,11 +420,14 @@ lessons:
           items:
             - q: "Спросите: «Во сколько открывается банк?»"
               a: "¿A qué hora abre el banco? | El banco, ¿a qué hora abre?"
+              also: "¿A qué hora abren el banco? | ¿Cuándo abre el banco? | ¿A qué hora se abre el banco?"
             - q: "Скажите: «По воскресеньям магазин закрыт»."
               a: "Los domingos la tienda está cerrada | La tienda está cerrada los domingos"
+              also: "La tienda no abre los domingos | La tienda cierra los domingos | Los domingos la tienda cierra | El domingo la tienda está cerrada"
               mistakes: {"los domingos la tienda está cerrado": "Tienda — женского рода: **cerrada**."}
             - q: "Скажите: «Музей открыт с десяти до шести»."
               a: "El museo está abierto de diez a seis | El museo abre de diez a seis"
+              also: "El museo está abierto [desde las diez hasta las seis/de las diez a las seis] | El museo abre desde las diez hasta las seis | El museo [abre/está abierto] de 10 a 6"
     forms: [siesta]
 
   - id: escucha
@@ -492,9 +511,9 @@ lessons:
           format: слово или фраза
           skill: time
           items:
-            - "в полдень => al mediodía"
-            - "через пять минут => dentro de cinco minutos | dentro de 5 minutos"
-            - "по интернету => por Internet"
+            - {q: "в полдень", a: "al mediodía", also: "a mediodía | a las doce"}
+            - {q: "через пять минут", a: "dentro de cinco minutos | dentro de 5 minutos", also: "en cinco minutos | en 5 minutos"}
+            - {q: "по интернету", a: "por Internet", also: "en Internet | por la red | online | a través de Internet"}
     allow: [sale, minutos, sobre, horarios, entradas, compro, necesito, abierta]
 
   - id: escucha_vocab_contacto
@@ -584,9 +603,11 @@ lessons:
           items:
             - q: "Я предпочитаю ходить пешком. Prefiero ___ a pie. (ходить, идти пешком)"
               a: "andar | caminar"
+              also: "ir"
               explain: "Prefiero andar a pie."
             - q: "Me gusta ___ por el centro. (идти пешком, гулять)"
               a: "caminar | andar"
+              also: "pasear"
               explain: "Me gusta caminar por el centro."
 
   - id: repaso_gustos_1
@@ -664,9 +685,9 @@ lessons:
           skill: days
           items:
             - "бумага => el papel"
-            - "открытка => la tarjeta postal"
-            - "отправлять => enviar"
-            - "использовать => usar"
+            - {q: "открытка", a: "la tarjeta postal", also: "la postal"}
+            - {q: "отправлять", a: "enviar", also: "mandar"}
+            - {q: "использовать", a: "usar", also: "utilizar"}
     allow: [necesito, envío, mensaje, traigo, cada, día]
 
   - id: drill_hora
@@ -696,8 +717,10 @@ lessons:
           items:
             - q: "Сейчас половина третьего (2:30)."
               a: "Son las dos y media | Ahora son las dos y media"
+              also: "Son las dos y treinta | Ahora son las dos y treinta"
             - q: "Музей открывается в десять утра."
               a: "El museo abre a las diez de la mañana | El museo abre a las diez"
+              also: "El museo [abre/se abre] a las 10 (de la mañana) | El museo abre por la mañana a las diez"
       - build:
           title: "Соберите фразы"
           skill: opening_hours
@@ -896,6 +919,7 @@ lessons:
               task: "Ответьте, во сколько заканчиваете (например, в пять, в шесть или в шесть тридцать)."
               format: A las ...
               write: "A las cinco | A las seis | A las seis y media | Termino a las cinco | Termino a las seis | Termino a las seis y media | A las siete"
+              also: "[Termino/Hoy termino/Acabo/Salgo/Termino el trabajo/Termino de trabajar] {hora} | {hora} | Termino hoy {hora}"
               skill: a_que_hora
             - say: "Estupendo. ¿Vamos a la cafetería a las siete y cuarto? | Замечательно. Пойдём в кофейню в семь пятнадцать?"
               task: "Скажите: «Да, в семь пятнадцать рядом с парком»."
@@ -952,14 +976,17 @@ lessons:
           items:
             - q: "Скажите: «Занятие начинается в девять утра»."
               a: "La clase empieza a las nueve( de la mañana)"
+              also: "La clase comienza a las nueve( de la mañana) | La [lección] empieza a las nueve de la mañana | A las nueve de la mañana empieza la clase"
               skill: a_que_hora
               mistakes: {"la clase empieza en las nueve": "«Во сколько» — **a las**: a las nueve."}
             - q: "Спросите: «Во сколько закрывается аптека?»"
               a: "¿A qué hora cierra la farmacia? | ¿La farmacia a qué hora cierra?"
+              also: "¿Cuándo cierra la farmacia? | ¿A qué hora cierran la farmacia? | ¿A qué hora se cierra la farmacia?"
               skill: a_que_hora
               mistakes: {"a que hora cerra la farmacia": "у cerrar `e` меняется на `ie`: **cierra**."}
             - q: "Скажите: «Мы обедаем в полдень»."
               a: "Comemos al mediodía | Nosotros comemos al mediodía"
+              also: "[Comemos/Almorzamos] [a/al] mediodía | A mediodía comemos | Al mediodía comemos | Comemos a las doce"
               skill: time
       - build:
           title: "Соберите фразу"

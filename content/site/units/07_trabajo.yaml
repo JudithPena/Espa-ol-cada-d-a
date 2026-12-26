@@ -64,10 +64,12 @@ lessons:
           items:
             - q: "Я программист."
               a: "Soy programador | Soy programadora | Yo soy programador | Yo soy programadora"
+              also: "Soy [informático/informática]"
               explain: "По-русски род не виден: мужчина скажет programador, женщина — programadora."
               mistakes: {"soy un programador": "После ser профессию называют без артикля: **Soy programador**.", "soy una programadora": "После ser профессию называют без артикля: **Soy programadora**."}
             - q: "Она врач."
               a: "Es médica | Ella es médica"
+              also: "Es doctora"
               mistakes: {"ella es médico": "О женщине — médic**a**: Ella es médica.", "es médico": "О женщине — médic**a**: Es médica.", "es una médica": "После ser профессию называют без артикля: **Es médica**."}
             - q: "Карлос официант."
               a: "Carlos es camarero"
@@ -433,6 +435,7 @@ lessons:
               explain: "Soy de Inglaterra. — Я из Англии."
             - q: "Я из США. Soy de ___."
               a: "Estados Unidos"
+              also: "los Estados Unidos | EE. UU."
               format: "только пропущенное слово или выражение"
               explain: "Soy de Estados Unidos. — Я из США."
             - q: "Я из Китая. Soy de ___."
@@ -563,6 +566,7 @@ lessons:
           items:
             - q: "Я врач и работаю в больнице."
               a: "Soy médico y trabajo en un hospital | Soy médica y trabajo en un hospital | Yo soy médico y trabajo en un hospital | Yo soy médica y trabajo en un hospital"
+              also: "Soy [doctor/doctora] y trabajo en un hospital | Soy [médico/médica] y trabajo en el hospital | Trabajo en un hospital, soy [médico/médica]"
               mistakes:
                 "soy un médico y trabajo en un hospital": "После ser профессия без артикля: **Soy médico**."
             - q: "В офисе есть пять человек."
@@ -616,6 +620,7 @@ lessons:
           items:
             - q: "¿Es el ___? (автобус)"
               a: "bus"
+              also: "autobús"
               explain: "¿Es el bus?"
 
   - id: drill_presente_ar
@@ -683,10 +688,12 @@ lessons:
           items:
             - q: "Что это? Это книга. ¿___? Es un libro."
               a: "Qué es esto | Esto qué es"
+              also: "Y esto qué es"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué es esto? Es un libro. — Что это? Это книга."
             - q: "Это ручка. Es un ___."
               a: "bolígrafo"
+              also: "boli"
               format: "только пропущенное слово или выражение"
               explain: "Es un bolígrafo. — Это ручка."
             - q: "Это ключ. Es una ___."
@@ -739,7 +746,7 @@ lessons:
           items:
             - say: "Trabajo en una oficina."
               a: "Trabajo en una oficina | Yo trabajo en una oficina"
-              noaudio: {q: "Напишите по-испански: «Я работаю в офисе».", a: "Trabajo en una oficina | Yo trabajo en una oficina"}
+              noaudio: {q: "Напишите по-испански: «Я работаю в офисе».", a: "Trabajo en una oficina | Yo trabajo en una oficina", also: "Trabajo en la oficina"}
             - say: "Estudiamos español."
               a: "Estudiamos español | Nosotros estudiamos español"
               skill: present_ar
@@ -806,10 +813,12 @@ lessons:
               task: "Назовите профессию без артикля (например, программист / врач / студент / учитель)."
               format: Soy ...
               write: "Soy programador | Soy programadora | Soy médico | Soy médica | Soy estudiante | Soy profesor | Soy profesora | Soy ingeniero | Soy ingeniera"
+              also: "(Yo) soy [estudiante/profesor/profesora/médico/médica/programador/programadora/ingeniero/ingeniera/camarero/camarera/cocinero/cocinera/periodista/abogado/abogada/enfermero/enfermera/dependiente/dependienta/secretario/secretaria/diseñador/diseñadora/economista/arquitecto/arquitecta/psicólogo/psicóloga/traductor/traductora/policía/conductor/músico/artista/jubilado/jubilada/maestro/maestra] | Trabajo [de/como] [camarero/camarera/profesor/profesora/programador/programadora]"
               skill: profession
             - say: "¡Qué bien! ¿Dónde trabajas? | Как здорово! Где ты работаешь?"
               task: "Скажите, что вы работаете в офисе (или в школе / в больнице / дома)."
               write: "Trabajo en una oficina | Trabajo en una escuela | Trabajo en un hospital | Trabajo en casa"
+              also: "[Trabajo en/En] [una oficina/la oficina/una escuela/un colegio/un hospital/una universidad/la universidad/una tienda/un restaurante/un banco/una empresa/un hotel/una fábrica/un supermercado/un café] | (Trabajo )[en/desde] casa"
               skill: trabajar_en
             - say: "¿Y los amigos estudian español también? | А твои друзья тоже учат испанский?"
               task: "Скажите: «Да, мы учим испанский в школе»."
@@ -843,9 +852,11 @@ lessons:
               a: "Hablamos español e inglés | Nosotros hablamos español e inglés"
             - q: "Она учительница и работает в школе."
               a: "Es profesora y trabaja en una escuela | Ella es profesora y trabaja en una escuela"
+              also: "Es [profesora/maestra] y trabaja en [una/la] [escuela] | Es [profesora/maestra] y trabaja en un colegio | Trabaja en una escuela, es profesora"
               skill: profession
             - q: "На столе есть два учебника (книги) и компьютер."
               a: "En la mesa hay dos libros y un ordenador | Hay dos libros y un ordenador en la mesa"
+              also: "[En/Sobre/Encima de] la mesa hay [dos libros y un ordenador/un ordenador y dos libros] | Hay [dos libros y un ordenador/un ordenador y dos libros] [en/sobre/encima de] la mesa"
               skill: hay
       - build:
           title: "Соберите фразы"

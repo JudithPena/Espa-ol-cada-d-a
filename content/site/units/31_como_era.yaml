@@ -108,7 +108,7 @@ lessons:
             - say: "Antes el barrio era más tranquilo."
               a: "Antes el barrio era más tranquilo"
               explain: "Más tranquilo — «спокойнее»."
-              noaudio: {q: "Напишите по-испански: «Раньше район был спокойнее».", a: "Antes el barrio era más tranquilo | El barrio era más tranquilo antes"}
+              noaudio: {q: "Напишите по-испански: «Раньше район был спокойнее».", a: "Antes el barrio era más tranquilo | El barrio era más tranquilo antes", also: "Antes el barrio era más [calmado/silencioso] | Antes este barrio era más tranquilo"}
       - choose:
           title: Что ответить?
           free: true
@@ -171,18 +171,22 @@ lessons:
           items:
             - q: "Madrid / grande / Valencia (+)"
               a: "Madrid es más grande que Valencia"
+              also: "Madrid es una ciudad más grande que Valencia"
               explain: "(+) — más … que."
             - q: "El taxi / caro / el autobús (+)"
               a: "El taxi es más caro que el autobús"
+              also: "Ir en taxi es más caro que ir en autobús | El taxi es más caro que el bus"
               explain: "(+) — más … que."
             - q: "Mi hermana / alto / yo (+)"
               a: "Mi hermana es más alta que yo"
+              also: "Mi hermana mide más que yo"
               explain: "Hermana — женский род: más alta."
               mistakes:
                 "mi hermana es más alto que yo": "О сестре — женский род: más **alta**."
                 "mi hermana es más alta que mí": "После que — **yo**: más alta que yo."
             - q: "El autobús / cómodo / el tren (−)"
               a: "El autobús es menos cómodo que el tren"
+              also: "El bus es menos cómodo que el tren | El tren es más cómodo que el autobús"
               explain: "(−) — menos … que."
       - learn: [lento/a, malo/a, peor, menor]
       - choose:
@@ -238,11 +242,13 @@ lessons:
           items:
             - q: "Мой испанский хуже, чем мой английский."
               a: "Mi español es peor que mi inglés"
+              also: "Hablo peor (el )español que (el )inglés | Mi español es peor que el inglés"
               explain: "Хуже — peor."
               mistakes:
                 "mi español es más malo que mi inglés": "О качестве — **peor**, а не «más malo»."
             - q: "Мой брат старше меня."
               a: "Mi hermano es mayor que yo"
+              also: "Mi hermano es más viejo que yo | Mi hermano tiene más años que yo"
               explain: "Старше — mayor."
               mistakes:
                 "mi hermano es más mayor que yo": "Mayor уже значит «старше»: **mayor que yo**."
@@ -371,15 +377,18 @@ lessons:
           items:
             - q: "Моя сестра такого же роста, как я."
               a: "Mi hermana es tan alta como yo"
+              also: "Mi hermana es igual de alta que yo | Mi hermana mide lo mismo que yo | Mi hermana y yo somos igual de altas"
               explain: "Tan alta como yo: о сестре — alta."
               mistakes:
                 "mi hermana es tan alto como yo": "О сестре — женский род: tan **alta** como yo."
                 "mi hermana es tan alta que yo": "После tan — **como**, а не que."
             - q: "Мой район не такой шумный, как центр."
               a: "Mi barrio no es tan ruidoso como el centro"
+              also: "Mi barrio es menos ruidoso que el centro | Mi barrio no tiene tanto ruido como el centro"
               explain: "No tan … como."
             - q: "У меня нет столько времени, сколько раньше."
               a: "No tengo tanto tiempo como antes | Ya no tengo tanto tiempo como antes"
+              also: "[No tengo/Ya no tengo] tanto tiempo como tenía antes | Tengo menos tiempo que antes"
               explain: "Перед существительным — tanto: tanto tiempo."
               mistakes:
                 "no tengo tan tiempo como antes": "Перед существительным — **tanto**: tanto tiempo."
@@ -516,16 +525,19 @@ lessons:
           items:
             - q: "Мой дедушка был высоким и худым."
               a: "Mi abuelo era alto y delgado"
+              also: "Mi abuelo era delgado y alto | Mi abuelo era alto y flaco"
               explain: "Каким был — era."
               mistakes:
                 "mi abuelo fue alto y delgado": "Описание в прошлом — **era**."
             - q: "У неё были кудрявые волосы."
               a: "(Ella) tenía el pelo rizado | (Ella) llevaba el pelo rizado"
+              also: "Su pelo era rizado | Era de pelo rizado | Tenía [el cabello/un pelo] rizado | Ella tenía pelo rizado | Tenía pelo rizado | Tenía rizos"
               explain: "Волосы — tenía el pelo…"
               mistakes:
                 "tenía el pelo rizada": "Rizado относится к el pelo: el pelo **rizado**."
             - q: "В молодости бабушка носила очки."
               a: "De joven mi abuela llevaba gafas | Mi abuela llevaba gafas de joven | De joven mi abuela tenía gafas"
+              also: "De joven, la abuela llevaba gafas | [Cuando era joven/En su juventud], mi abuela [llevaba/usaba] gafas | De joven, mi abuela usaba gafas | Mi abuela de joven llevaba gafas | La abuela llevaba gafas de joven | Mi abuela llevaba gafas cuando era joven"
               explain: "Очки — llevaba gafas."
       - build:
           title: Соберите фразу
@@ -579,10 +591,12 @@ lessons:
           items:
             - q: "Дайте мне килограмм апельсинов. ¿___ un kilo de naranjas?"
               a: "Me pone"
+              also: "Me da | Me puede [poner/dar] | Podría ponerme | Puede [ponerme/darme] | Me pones"
               format: "только пропущенное слово или выражение"
               explain: "¿Me pone un kilo de naranjas? — Дайте мне килограмм апельсинов."
             - q: "Больше ничего, спасибо. ___, gracias."
               a: "Nada más"
+              also: "Eso es todo | Nada | No, nada más | No quiero nada más | Ya está | Es todo"
               format: "только пропущенное слово или выражение"
               explain: "Nada más, gracias. — Больше ничего, спасибо."
             - q: "литр молока un ___ de leche"
@@ -712,6 +726,7 @@ lessons:
           items:
             - q: "Нынешние мобильные легче, чем прежние."
               a: "Los móviles de ahora son más ligeros que los de antes | Los de ahora son más ligeros que los de antes"
+              also: "Los móviles actuales son más ligeros que los [de antes/antiguos/anteriores] | Los móviles de ahora pesan menos que los de antes | Los móviles de hoy son más ligeros que los de antes | Los teléfonos de ahora son más ligeros que los de antes"
               explain: "Más ligeros que los de antes."
               mistakes:
                 "los móviles de ahora son más ligeros que las de antes": "Móviles — мужской род: **los** de antes."
@@ -723,6 +738,7 @@ lessons:
           items:
             - q: "Фильм длится два часа."
               a: "La película dura dos horas"
+              also: "La película dura 2 horas | La peli dura dos horas"
               explain: "Durar — правильный глагол: dura."
       - choose:
           title: Послушайте
@@ -900,6 +916,7 @@ lessons:
           items:
             - q: "¿Cómo está el aire ahora?"
               a: "No está tan limpio como antes | El aire no está tan limpio como antes | No tan limpio como antes | Menos limpio que antes"
+              also: "Está menos limpio que antes | El aire está menos limpio que antes | El aire ahora no está tan limpio como antes | Ahora no está tan limpio como antes | Más sucio que antes | Está más sucio que antes"
               explain: "El aire no está tan limpio como antes."
               skill: tan_como
             - q: "Как в тексте сказано «гораздо меньше и спокойнее, чем сейчас»?"
@@ -1002,6 +1019,7 @@ lessons:
               task: "Скажите, что нет: он не такой большой, как Мадрид."
               skill: tan_como
               write: "No, no es tan grande como Madrid | No, mi ciudad no es tan grande como Madrid | No, es más pequeña que Madrid | No, es menos grande que Madrid"
+              also: "No, mi ciudad es [más pequeña/menos grande] que Madrid | No, no tanto | No, Madrid es más grande | No, no tan grande como Madrid | No, es mucho más pequeña que Madrid | No, no es tan grande"
               format: ответ
               mistakes:
                 "no no es tan grande que madrid": "После tan — **como**: tan grande como Madrid."
@@ -1061,6 +1079,7 @@ lessons:
               explain: "Pon la ensalada en el bol."
             - q: "Para la sopa trae un ___. (глубокая тарелка)"
               a: "plato hondo"
+              also: "plato sopero"
               explain: "Para la sopa trae un plato hondo."
             - q: "Рядом с тарелкой салфетка. Hay una ___ junto al plato. (салфетка)"
               a: "servilleta"
@@ -1070,9 +1089,11 @@ lessons:
               explain: "Sirve el vino en esta copa."
             - q: "No necesito una ___ para el pan. (пластиковый пакет)"
               a: "bolsa de plástico | bolsita de plástico"
+              also: "bolsa plástica"
               explain: "No necesito una bolsa de plástico para el pan."
             - q: "Compra un ___ para el desayuno. (пакет молока)"
               a: "cartón de leche | brik de leche"
+              also: "envase de leche | paquete de leche"
               explain: "Compra un cartón de leche para el desayuno."
             - q: "El ___ cierra a las nueve. (супермаркет (разг.))"
               a: "súper"
@@ -1179,12 +1200,15 @@ lessons:
           items:
             - q: "коттедж, загородный дом"
               a: "el chalé | un chalé | chalé"
+              also: "la casa de campo | una casa de campo | el chalet | un chalet"
               explain: "El chalé — коттедж, загородный дом; пишут и el chalet."
             - q: "описание"
               a: "la descripción | una descripción | descripción"
+              also: "la caracterización"
               explain: "La descripción — описание."
             - q: "кожаный (из кожи)"
               a: "de piel | de la piel"
+              also: "de cuero"
               explain: "De piel — кожаный."
 
   - id: escucha_vocab_materiales
@@ -1311,9 +1335,11 @@ lessons:
               explain: "El queso está en oferta."
             - q: "El médico me recomienda ___. (сидеть на диете)"
               a: "seguir una dieta | hacer dieta"
+              also: "seguir dieta | estar a dieta | ponerse a dieta | que haga dieta | que siga una dieta"
               explain: "El médico me recomienda seguir una dieta."
             - q: "¿___ medio kilo de tomates? (взвесьте мне, пожалуйста…)"
               a: "Me pesa"
+              also: "Me puede pesar | Puede pesarme"
               explain: "¿Me pesa medio kilo de tomates?"
 
   - id: repaso_de_pequeno_1
@@ -1343,6 +1369,7 @@ lessons:
               explain: "Mis vecinos eran mis amigos. — Мои соседи были моими друзьями."
             - q: "Я смотрел мультики. Veía ___."
               a: "dibujos animados"
+              also: "los dibujos animados | dibujos"
               format: "выражение без артикля"
               explain: "Veía dibujos animados. — Я смотрел мультики."
             - q: "У меня было мало игрушек. No tenía muchos ___."
@@ -1414,6 +1441,7 @@ lessons:
           items:
             - q: "фиолетовый (м. р.)"
               a: "morado"
+              also: "violeta | lila | púrpura"
               explain: "Morado — фиолетовый."
             - q: "тёмный (м. р.)"
               a: "oscuro"
@@ -1478,12 +1506,15 @@ lessons:
           items:
             - q: "опасный (м. р.)"
               a: "peligroso"
+              also: "arriesgado"
               explain: "Peligroso — опасный."
             - q: "впритык, точный (м. р.)"
               a: "justo"
+              also: "ajustado | exacto"
               explain: "Justo — точный, впритык."
             - q: "тихая улица"
               a: "una calle silenciosa | la calle silenciosa | calle silenciosa"
+              also: "una calle tranquila | la calle tranquila"
               explain: "La calle (ж. р.) → silenciosa."
 
   - id: escucha_vocab_formas_colores
@@ -1737,6 +1768,7 @@ lessons:
               explain: "Mi hermana quería una mascota."
             - q: "В этой квартире разрешены домашние животные. En este piso permiten ___. (домашние животные)"
               a: "animales de compañía | mascotas"
+              also: "animales domésticos | animales"
               explain: "En este piso permiten animales de compañía."
 
   - id: drill_como_era
@@ -1785,10 +1817,12 @@ lessons:
               skill: tan_como
             - q: "Эта дорога опаснее, чем раньше."
               a: "Esta carretera es más peligrosa que antes | Esa carretera es más peligrosa que antes"
+              also: "[Esta/Esa] carretera es más peligrosa [de lo que era/que antes/de lo que era antes] | Este camino es más peligroso que antes"
               explain: "Más peligrosa que antes — опаснее, чем раньше."
               skill: comparar
             - q: "Деревянный стол был круглым."
               a: "La mesa de madera era redonda | Una mesa de madera era redonda"
+              also: "La mesa de madera [era redonda/era circular/tenía forma redonda] | Aquella mesa de madera era redonda | Esa mesa de madera era redonda"
               explain: "De madera — деревянный; era redonda — был круглым."
               skill: describir_pasado
       - build:
@@ -1820,7 +1854,7 @@ lessons:
           items:
             - say: "Antes mi barrio era más tranquilo que ahora."
               a: "Antes mi barrio era más tranquilo que ahora"
-              noaudio: {q: "Напишите по-испански: «Раньше мой район был спокойнее, чем сейчас».", a: "Antes mi barrio era más tranquilo que ahora | Mi barrio era más tranquilo antes que ahora"}
+              noaudio: {q: "Напишите по-испански: «Раньше мой район был спокойнее, чем сейчас».", a: "Antes mi barrio era más tranquilo que ahora | Mi barrio era más tranquilo antes que ahora", also: "Antes mi barrio era más tranquilo de lo que es ahora | Mi barrio antes era más tranquilo que ahora"}
       - choose:
           title: Послушайте
           rule: none
@@ -1863,14 +1897,17 @@ lessons:
           items:
             - q: "Раньше в моём районе было меньше машин."
               a: "Antes en mi barrio había menos coches | Antes había menos coches en mi barrio | En mi barrio antes había menos coches | Antes en mi barrio había menos tráfico | Antes había menos tráfico en mi barrio"
+              also: "[Antes en mi barrio/En mi barrio antes] [había menos coches/había menos tráfico/no había tantos coches] | Antes [mi barrio tenía menos coches/no había tantos coches en mi barrio] | Había menos coches en mi barrio antes"
               skill: comparar
               mistakes:
                 "antes en mi barrio había menos coches que": "Если не с чем сравнивать, que не нужен: había menos coches."
             - q: "У неё были длинные прямые волосы."
               a: "(Ella) tenía el pelo largo y liso | (Ella) llevaba el pelo largo y liso"
+              also: "Tenía el pelo [liso y largo] | [Tenía/Llevaba] el [cabello/pelo] [largo y liso/liso y largo/largo, liso] | Tenía pelo largo y liso | Su pelo era largo y liso"
               skill: describir_pasado
             - q: "Золото дороже серебра."
               a: "El oro es más caro que la plata | Oro es más caro que plata"
+              also: "El oro cuesta más que la plata"
               skill: comparar
       - build:
           title: Соберите фразу

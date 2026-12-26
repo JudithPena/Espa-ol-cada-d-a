@@ -58,8 +58,8 @@ lessons:
           title: Traduce
           format: фраза по-испански
           items:
-            - "В моём городе два супермаркета. => En mi ciudad hay dos supermercados | Hay dos supermercados en mi ciudad"
-            - "Рядом с парком есть магазин. => Al lado del parque hay una tienda | Hay una tienda al lado del parque"
+            - {q: "В моём городе два супермаркета.", a: "En mi ciudad hay dos supermercados | Hay dos supermercados en mi ciudad", also: "Mi ciudad tiene dos supermercados | [En mi ciudad tenemos/Tenemos en mi ciudad] dos supermercados"}
+            - {q: "Рядом с парком есть магазин.", a: "Al lado del parque hay una tienda | Hay una tienda al lado del parque", also: "[Cerca del/Junto al] parque hay una tienda | Hay una tienda [cerca del/junto al] parque"}
           rule: none
           skill: [city_places, hay]
       - choose:
@@ -235,10 +235,12 @@ lessons:
           items:
             - q: "Я еду на работу на автобусе."
               a: "Voy al trabajo en autobús | (Yo) voy [al trabajo en autobús/en autobús al trabajo]"
+              also: "Voy a trabajar en [autobús/bus] | Voy al trabajo en bus | Voy en [autobús/bus] a trabajar | Voy en bus al trabajo"
               rule: en_transport
               mistakes: {"voy al trabajo en el autobús": "Перед транспортом артикль не ставят: **en autobús**.", "voy a el trabajo en autobús": "a + el сливаются: **al** trabajo."}
             - q: "Мы идём в парк пешком."
               a: "Vamos al parque a pie | ([Nosotros/Nosotras]) vamos [al parque a pie/a pie al parque]"
+              also: "Vamos [andando/caminando] al parque | Vamos al parque [andando/caminando] | Vamos a ir al parque a pie"
               rule: a_pie
               mistakes: {"vamos al parque en pie": "Пешком — **a pie**."}
           skill: transport
@@ -326,6 +328,7 @@ lessons:
           items:
             - q: "Tom: ¿Está lejos? — Ответьте: «Нет, очень близко»."
               a: "No, está muy cerca | No, muy cerca | No, está cerca"
+              also: "No, está [cerca/bastante cerca/aquí cerca/aquí al lado/muy cerca de aquí] | No, muy cerquita | No, no está lejos, está muy cerca | No está lejos, está muy cerca"
               format: ответ по-испански
       - build:
           free: true
@@ -354,9 +357,11 @@ lessons:
           items:
             - q: "Спросите прохожего: «Извините, где аптека?»"
               a: "[Perdone/Perdona], ¿dónde está la farmacia?"
+              also: "[Disculpe/Disculpa/Perdón/Oiga], ¿dónde está la farmacia? | [Perdone/Perdón/Disculpe], ¿dónde hay una farmacia? | [Perdone/Perdón/Disculpe], ¿la farmacia dónde está? | ¿Me puede decir dónde está la farmacia?"
               mistakes: {"perdone, dónde es la farmacia": "Где находится — **está**: ¿dónde está la farmacia?"}
             - q: "Объясните: «Прямо и потом направо»."
               a: "(Es) todo recto y a la derecha"
+              also: "[Todo recto/Recto/Siga recto/Siga todo recto/Sigue recto/Sigue todo recto/Vaya todo recto] y [a la derecha/luego a la derecha/después a la derecha/luego gire a la derecha/después gire a la derecha/gire a la derecha/luego gira a la derecha]"
     forms: [perdona]
 
   - id: uso_descripcion_vocab_caracter
@@ -383,18 +388,22 @@ lessons:
               explain: "Dice que el dibujo es feo."
             - q: "Моя сестра рассказывает истории, она очень смешная. Mi hermana cuenta historias y es muy ___. (забавный, остроумный)"
               a: "graciosa"
+              also: "divertida | simpática"
               explain: "Mi hermana cuenta historias y es muy graciosa."
             - q: "Мой дядя живёт один и не женат. Mi tío vive solo y está ___. (холостой / незамужняя)"
               a: "soltero"
               explain: "Mi tío vive solo y está soltero."
             - q: "Какая замечательная идея! ¡Qué idea tan ___! (замечательный)"
               a: "estupenda"
+              also: "maravillosa | genial | fantástica | buena"
               explain: "¡Qué idea tan estupenda!"
             - q: "Какое фантастическое путешествие! ¡Qué viaje tan ___! (чудесный, фантастический)"
               a: "fantástico"
+              also: "maravilloso"
               explain: "¡Qué viaje tan fantástico!"
             - q: "Hoy es un día ___. (нормальный, обычный)"
               a: "normal"
+              also: "corriente"
               explain: "Hoy es un día normal."
 
   - id: lectura
@@ -491,10 +500,12 @@ lessons:
           items:
             - q: "Кот под кроватью. El gato está ___ la cama."
               a: "debajo de"
+              also: "bajo"
               format: "только пропущенное слово или выражение"
               explain: "El gato está debajo de la cama. — Кот под кроватью."
             - q: "Кот за дверью. El gato está ___ la puerta."
               a: "detrás de"
+              also: "tras"
               format: "только пропущенное слово или выражение"
               explain: "El gato está detrás de la puerta. — Кот за дверью."
             - q: "Гостиница далеко от площади. El hotel está ___ la plaza."
@@ -503,10 +514,12 @@ lessons:
               explain: "El hotel está lejos de la plaza. — Гостиница далеко от площади."
             - q: "Это старый дом. Es una casa ___."
               a: "vieja"
+              also: "antigua"
               format: "только пропущенное слово или выражение"
               explain: "Es una casa vieja. — Это старый дом."
             - q: "Это очень красивая квартира. Es un piso muy ___."
               a: "bonito"
+              also: "lindo | bello | hermoso"
               format: "только пропущенное слово или выражение"
               explain: "Es un piso muy bonito. — Это очень красивая квартира."
 
@@ -565,8 +578,8 @@ lessons:
           items:
             - "театр => el teatro"
             - "книжный магазин => la librería"
-            - "школа => el colegio"
-            - "прогулка => el paseo"
+            - {q: "школа", a: "el colegio", also: "la escuela"}
+            - {q: "прогулка", a: "el paseo", also: "la caminata"}
     allow: [por]
 
   - id: vocab_transporte_ext
@@ -619,9 +632,9 @@ lessons:
           format: фраза по-испански
           skill: transport
           items:
-            - "на корабле => en barco"
-            - "на мотоцикле => en moto"
-            - "Вокзал в двух километрах. => La estación está a dos kilómetros | La estación está a 2 kilómetros"
+            - {q: "на корабле", a: "en barco", also: "en [un barco/buque]"}
+            - {q: "на мотоцикле", a: "en moto", also: "en motocicleta"}
+            - {q: "Вокзал в двух километрах.", a: "La estación está a dos kilómetros | La estación está a 2 kilómetros", also: "La estación está a dos kilómetros de aquí | La estación de tren está a dos kilómetros | La estación queda a dos kilómetros"}
     allow: [isla, uso, lado]
 
   - id: escucha_vocab_lugares
@@ -756,8 +769,10 @@ lessons:
           items:
             - q: "Мы идём в кофейню с друзьями."
               a: "Vamos a la cafetería con amigos | Vamos a la cafetería con nuestros amigos | Vamos a la cafetería con los amigos"
+              also: "Vamos [a la cafetería/a una cafetería/al café] con [amigos/los amigos/nuestros amigos/unos amigos] | Vamos con [amigos/los amigos] a la cafetería"
             - q: "Я хожу в школу пешком."
               a: "Voy al colegio a pie | Ando al colegio | Camino al colegio"
+              also: "Voy [andando/caminando/a pie] [al colegio/a la escuela] | Voy [al colegio/a la escuela] [andando/caminando/a pie]"
               skill: transport
       - build:
           title: "Соберите фразы"
@@ -873,14 +888,17 @@ lessons:
           items:
             - q: "Я волнуюсь. Estoy ___."
               a: "nerviosa"
+              also: "nervioso | preocupado | preocupada | inquieta | inquieto"
               format: "только пропущенное слово или выражение"
               explain: "Estoy nerviosa. — Я волнуюсь."
             - q: "Сегодня я болен. Hoy estoy ___."
               a: "enfermo"
+              also: "enferma | malo | mala"
               format: "только пропущенное слово или выражение"
               explain: "Hoy estoy enfermo. — Сегодня я болен."
             - q: "Мне скучно. Estoy ___."
               a: "aburrido"
+              also: "aburrida"
               format: "только пропущенное слово или выражение"
               explain: "Estoy aburrido. — Мне скучно."
 
@@ -947,9 +965,11 @@ lessons:
               explain: "El garaje está abajo."
             - q: "Ключ внутри коробки. La llave está ___ de la caja. (внутри)"
               a: "dentro"
+              also: "adentro"
               explain: "La llave está dentro de la caja."
             - q: "Дети сейчас вне дома. Los niños están ___ de casa. (снаружи, на улице)"
               a: "fuera"
+              also: "afuera"
               explain: "Los niños están fuera de casa."
 
   - id: reading_ciudad
@@ -1014,6 +1034,7 @@ lessons:
               task: "Скажите, что идёте в кофейню, в театр или в книжный магазин."
               format: Voy a / al ...
               write: "Voy a la cafetería | Voy al teatro | Voy a la librería | Voy al parque | Voy al cine"
+              also: "(Ahora) voy [a la cafetería/al teatro/a la librería/al parque/al cine/a una cafetería/a un café/al café/a una librería/al trabajo/a casa] | [A la cafetería/Al teatro/A la librería/Al cine/Al parque]"
               skill: ir_a
             - say: "¿Está lejos? ¿Vas en metro o a pie? | Это далеко? Ты едешь на метро или идёшь пешком?"
               task: "Скажите: «Это близко, я иду пешком»."
@@ -1071,14 +1092,17 @@ lessons:
           items:
             - q: "Скажите: «Я еду на работу на метро»."
               a: "Voy al trabajo en metro | (Yo) voy [al trabajo en metro/en metro al trabajo]"
+              also: "Voy a trabajar en metro | Voy en metro a trabajar"
               skill: transport
               mistakes: {"voy al trabajo en el metro": "Перед транспортом артикль не ставят: **en metro**."}
             - q: "Спросите прохожего: «Извините, здесь есть аптека?»"
               a: "Perdone, ¿hay una farmacia por aquí? | ¿Hay una farmacia por aquí? | Perdone, ¿hay una farmacia aquí?"
+              also: "Perdone, ¿hay una farmacia aquí cerca? | Perdone, ¿hay una farmacia cerca? | Perdone, ¿hay una farmacia cerca de aquí? | Perdone, ¿hay alguna farmacia por aquí? | Perdone, ¿hay alguna farmacia aquí? | Perdone, ¿hay alguna farmacia aquí cerca? | Perdone, ¿hay alguna farmacia cerca? | Perdone, ¿hay alguna farmacia cerca de aquí? | Perdone, ¿hay farmacia por aquí? | Perdone, ¿hay farmacia aquí? | Perdone, ¿hay farmacia aquí cerca? | Perdone, ¿hay farmacia cerca? | Perdone, ¿hay farmacia cerca de aquí? | Perdona, ¿hay una farmacia por aquí? | Perdona, ¿hay una farmacia aquí? | Perdona, ¿hay una farmacia aquí cerca? | Perdona, ¿hay una farmacia cerca? | Perdona, ¿hay una farmacia cerca de aquí? | Perdona, ¿hay alguna farmacia por aquí? | Perdona, ¿hay alguna farmacia aquí? | Perdona, ¿hay alguna farmacia aquí cerca? | Perdona, ¿hay alguna farmacia cerca? | Perdona, ¿hay alguna farmacia cerca de aquí? | Perdona, ¿hay farmacia por aquí? | Perdona, ¿hay farmacia aquí? | Perdona, ¿hay farmacia aquí cerca? | Perdona, ¿hay farmacia cerca? | Perdona, ¿hay farmacia cerca de aquí? | Perdón, ¿hay una farmacia aquí? | Perdón, ¿hay una farmacia aquí cerca? | Perdón, ¿hay una farmacia cerca? | Perdón, ¿hay una farmacia cerca de aquí? | Perdón, ¿hay alguna farmacia por aquí? | Perdón, ¿hay alguna farmacia aquí? | Perdón, ¿hay alguna farmacia aquí cerca? | Perdón, ¿hay alguna farmacia cerca? | Perdón, ¿hay alguna farmacia cerca de aquí? | Perdón, ¿hay farmacia por aquí? | Perdón, ¿hay farmacia aquí? | Perdón, ¿hay farmacia aquí cerca? | Perdón, ¿hay farmacia cerca? | Perdón, ¿hay farmacia cerca de aquí? | Disculpe, ¿hay una farmacia por aquí? | Disculpe, ¿hay una farmacia aquí? | Disculpe, ¿hay una farmacia aquí cerca? | Disculpe, ¿hay una farmacia cerca? | Disculpe, ¿hay una farmacia cerca de aquí? | Disculpe, ¿hay alguna farmacia por aquí? | Disculpe, ¿hay alguna farmacia aquí? | Disculpe, ¿hay alguna farmacia aquí cerca? | Disculpe, ¿hay alguna farmacia cerca? | Disculpe, ¿hay alguna farmacia cerca de aquí? | Disculpe, ¿hay farmacia por aquí? | Disculpe, ¿hay farmacia aquí? | Disculpe, ¿hay farmacia aquí cerca? | Disculpe, ¿hay farmacia cerca? | Disculpe, ¿hay farmacia cerca de aquí? | Disculpa, ¿hay una farmacia por aquí? | Disculpa, ¿hay una farmacia aquí? | Disculpa, ¿hay una farmacia aquí cerca? | Disculpa, ¿hay una farmacia cerca? | Disculpa, ¿hay una farmacia cerca de aquí? | Disculpa, ¿hay alguna farmacia por aquí? | Disculpa, ¿hay alguna farmacia aquí? | Disculpa, ¿hay alguna farmacia aquí cerca? | Disculpa, ¿hay alguna farmacia cerca? | Disculpa, ¿hay alguna farmacia cerca de aquí? | Disculpa, ¿hay farmacia por aquí? | Disculpa, ¿hay farmacia aquí? | Disculpa, ¿hay farmacia aquí cerca? | Disculpa, ¿hay farmacia cerca? | Disculpa, ¿hay farmacia cerca de aquí? | Oiga, ¿hay una farmacia por aquí? | Oiga, ¿hay una farmacia aquí? | Oiga, ¿hay una farmacia aquí cerca? | Oiga, ¿hay una farmacia cerca? | Oiga, ¿hay una farmacia cerca de aquí? | Oiga, ¿hay alguna farmacia por aquí? | Oiga, ¿hay alguna farmacia aquí? | Oiga, ¿hay alguna farmacia aquí cerca? | Oiga, ¿hay alguna farmacia cerca? | Oiga, ¿hay alguna farmacia cerca de aquí? | Oiga, ¿hay farmacia por aquí? | Oiga, ¿hay farmacia aquí? | Oiga, ¿hay farmacia aquí cerca? | Oiga, ¿hay farmacia cerca? | Oiga, ¿hay farmacia cerca de aquí?"
               skill: directions
               mistakes: {"perdon hay una farmacia por aqui": "К незнакомому человеку, чтобы привлечь внимание, — **perdone**."}
             - q: "Скажите: «Я иду в книжный магазин пешком»."
               a: "Voy a la librería a pie | (Yo) voy a la librería a pie"
+              also: "Voy a pie a la librería | Voy [andando/caminando] a la librería | Voy a la librería [andando/caminando]"
               skill: ir_a
       - build:
           title: "Соберите фразу"
@@ -1150,7 +1174,7 @@ lessons:
           rule: none
           items:
             - {q: "¿Dónde ___ las llaves?", a: "están", format: одна форма глагола, skill: hay_esta}
-            - {q: "Мои подруги очень весёлые.", a: "Mis amigas son muy divertidas", skill: adj_agreement}
+            - {q: "Мои подруги очень весёлые.", a: "Mis amigas son muy divertidas", also: "Mis amigas son muy [alegres/graciosas/simpáticas]", skill: adj_agreement}
             - {q: "Я иду в банк.", a: "Voy al banco | (Yo) voy al banco", skill: ir_a, mistakes: {"voy a el banco": "a + el сливаются: **al** banco."}}
       - build:
           title: Соберите фразу

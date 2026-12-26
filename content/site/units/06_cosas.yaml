@@ -72,12 +72,15 @@ lessons:
           items:
             - img: la mochila
               a: "Es una mochila"
+              also: "Esto es una mochila"
               mistakes: {"es un mochila": "Перед mochila — **una**, как в примере: Es una mochila.", "una mochila": "Ответьте целой фразой: **Es** una mochila — «Это рюкзак».", "es la mochila": "Когда отвечают «что это?», говорят **una**: Es una mochila."}
             - img: el cuaderno
               a: "Es un cuaderno"
+              also: "Esto es un cuaderno"
               mistakes: {"es una cuaderno": "Перед cuaderno — **un**, как в примере: Es un cuaderno.", "un cuaderno": "Ответьте целой фразой: **Es** un cuaderno — «Это тетрадь».", "es el cuaderno": "Когда отвечают «что это?», говорят **un**: Es un cuaderno."}
             - img: la llave
               a: "Es una llave"
+              also: "Esto es una llave"
               mistakes: {"es un llave": "Перед llave — **una**, как в примере: Es una llave.", "una llave": "Ответьте целой фразой: **Es** una llave — «Это ключ»."}
       - choose:
           title: Послушайте и выберите
@@ -243,12 +246,15 @@ lessons:
           items:
             - q: "¿Qué es esto? — Ответьте: «Это стул»."
               a: "(Es) una silla"
+              also: "Esto es una silla"
               mistakes: {"es la silla": "Предмет называем впервые — **una**: Es una silla."}
             - q: "¿Qué es esto? — Ответьте: «Это карта»."
               a: "(Es) un mapa"
+              also: "Esto es un mapa"
               mistakes: {"es una mapa": "Mapa — мужского рода: **un** mapa."}
             - q: "¿Qué es esto? — Ответьте: «Это фото»."
               a: "(Es) una foto"
+              also: "Esto es una foto | (Es) una fotografía"
               mistakes: {"es un foto": "Foto — женского рода: **una** foto."}
       - choose:
           title: Выберите
@@ -298,10 +304,12 @@ lessons:
               a: "la puerta"
             - img: el móvil
               a: "el móvil"
+              also: "el teléfono (móvil) | el celular"
             - q: окно
               a: "la ventana"
             - q: компьютер
               a: "el ordenador"
+              also: "el portátil | la computadora | el computador"
       - choose:
           title: Послушайте и выберите
           rule: none
@@ -581,6 +589,7 @@ lessons:
               skill: plural
             - q: "`Hay el libro en la mesa.`"
               a: "Hay un libro en la mesa | En la mesa hay un libro"
+              also: "El libro está en la mesa | Está el libro en la mesa"
               explain: "После hay не ставят el и la: hay un libro."
               skill: hay
       - compare:
@@ -619,10 +628,12 @@ lessons:
           items:
             - q: "Сколько стульев в комнате? Ответьте фразой с hay."
               a: "Hay tres sillas | En la habitación hay tres sillas | Hay tres sillas en la habitación | En el cuarto hay tres sillas | Hay tres sillas en el cuarto"
+              also: "Hay tres(, en la habitación)"
               source: room
               mistakes: {"hay tres silla": "Стульев три — нужно множественное число: silla**s**.", "son tres sillas": "Что где есть — **hay**: Hay tres sillas."}
             - q: "Окна в комнате нет. Скажите это по-испански."
               a: "No hay ventanas | No hay ventana"
+              also: "No hay ventanas en [la habitación/el cuarto] | En [la habitación/el cuarto] no hay ventanas | No hay ninguna ventana | [La habitación/El cuarto] no tiene ventanas"
               explain: "Если чего-то нет, перед hay ставят no: No hay ventanas."
               free: true
       - choose:
@@ -689,8 +700,8 @@ lessons:
           format: un или una + слово
           skill: gender
           items:
-            - "автобус (неопр.) => un bus"
-            - "фотография (неопр.) => una foto"
+            - {q: "автобус (неопр.)", a: "un bus", also: "un autobús"}
+            - {q: "фотография (неопр.)", a: "una foto", also: "una fotografía"}
             - "карта (неопр.) => un mapa"
             - "рюкзак (неопр.) => una mochila"
       - build:
@@ -857,10 +868,10 @@ lessons:
             - say: "unas llaves"
               a: "unas llaves"
               skill: plural
-              noaudio: {q: "Напишите по-испански: «несколько ключей».", a: "unas llaves"}
+              noaudio: {q: "Напишите по-испански: «несколько ключей».", a: "unas llaves", also: "[algunas/varias] llaves"}
             - say: "un bus"
               a: "un bus"
-              noaudio: {q: "Напишите по-испански: «один автобус».", a: "un bus"}
+              noaudio: {q: "Напишите по-испански: «один автобус».", a: "un bus", also: "un autobús"}
 
   - id: repaso_paises_3
     kind: practice
@@ -952,6 +963,7 @@ lessons:
               task: "Ответьте: «Это книга»."
               format: Es un...
               write: "Es un libro | Un libro"
+              also: "Esto es un libro"
               skill: que_es_esto
             - say: "¿Qué hay en la mesa? | Что есть на столе?"
               task: "Скажите, что на столе есть два карандаша и тетрадь."
@@ -988,8 +1000,10 @@ lessons:
           items:
             - q: "На столе есть лампа и часы."
               a: "En la mesa hay una lámpara y un reloj | Hay una lámpara y un reloj en la mesa"
+              also: "[En/Sobre/Encima de] la mesa hay [una lámpara y un reloj/un reloj y una lámpara] | Hay [una lámpara y un reloj/un reloj y una lámpara] [en/sobre/encima de] la mesa"
             - q: "В доме нет окон."
               a: "No hay ventanas | En la casa no hay ventanas"
+              also: "No hay ventanas en [la casa/casa] | En casa no hay ventanas | La casa no tiene ventanas | [En la casa no hay/No hay] ninguna ventana"
               skill: plural
             - q: "Я живу в Испании и говорю по-испански."
               a: "Vivo en España y hablo español | Yo vivo en España y hablo español"
@@ -1043,15 +1057,18 @@ lessons:
           items:
             - q: "Скажите: «В рюкзаке есть книга и два ключа»."
               a: "En la mochila hay un libro y dos llaves | Hay un libro y dos llaves en la mochila"
+              also: "En la mochila hay dos llaves y un libro | Hay dos llaves y un libro en la mochila | En la mochila tengo un libro y dos llaves"
               skill: hay
             - q: "Вам показывают ключи и спрашивают: ¿Qué es esto? Ответьте."
               a: "Son unas llaves | Son llaves | Son las llaves"
+              also: "Llaves | Unas llaves | Esto son (unas )llaves | Son mis llaves | Las llaves"
               skill: plural
             - q: "Поставьте во множественное число с артиклем: el lápiz"
               a: "los lápices"
               skill: plural
             - q: "Скажите: «Это автобус»."
               a: "Es un bus | Esto es un bus"
+              also: "(Esto )es un autobús | Este es [un bus/un autobús]"
               skill: que_es_esto
       - build:
           title: "Соберите фразы"

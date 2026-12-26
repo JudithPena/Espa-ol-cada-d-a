@@ -102,7 +102,7 @@ lessons:
             - say: "Trabajé en un hotel desde 2018 hasta 2021."
               a: "Trabajé en un hotel desde 2018 hasta 2021 | Trabajé en un hotel desde dos mil dieciocho hasta dos mil veintiuno"
               explain: "Desde… hasta… — «с… по…»."
-              noaudio: {q: "Напишите по-испански: «Я работал в гостинице с 2018 по 2021 год» (годы — цифрами).", a: "Trabajé en un hotel desde 2018 hasta 2021"}
+              noaudio: {q: "Напишите по-испански: «Я работал в гостинице с 2018 по 2021 год» (годы — цифрами).", a: "Trabajé en un hotel desde 2018 hasta 2021", also: "(Yo) trabajé en un hotel [de 2018 a 2021/del 2018 al 2021/desde 2018 a 2021/desde el 2018 hasta el 2021/entre 2018 y 2021] | [De 2018 a 2021/Desde 2018 hasta 2021] trabajé en un hotel"}
       - choose:
           title: Что ответить?
           free: true
@@ -191,11 +191,13 @@ lessons:
           items:
             - q: "Я начал работать в двадцать лет."
               a: "Empecé a trabajar a los veinte años | (Yo) empecé a trabajar a los veinte años | A los veinte años empecé a trabajar"
+              also: "[Empecé/Comencé] a trabajar [a los veinte años/a los 20 años/con veinte años/con 20 años/a los veinte/cuando tenía veinte años] | [A los veinte años/A los 20 años/Con veinte años/A los veinte] [empecé/comencé] a trabajar"
               explain: "Empezar a + инфинитив; в двадцать лет — a los veinte años."
               mistakes:
                 "empecé trabajar a los veinte años": "Нужен предлог: empecé **a** trabajar."
             - q: "Я бросил курить."
               a: "Dejé de fumar | (Yo) dejé de fumar | He dejado de fumar"
+              also: "Yo he dejado de fumar"
               explain: "Dejar de + инфинитив."
               mistakes:
                 "dejé fumar": "Нужен предлог: dejé **de** fumar."
@@ -206,6 +208,7 @@ lessons:
                 "sigo a estudiar español": "После seguir — герундий без предлога: sigo **estudiando**."
             - q: "Вчера снова пошёл дождь."
               a: "Ayer volvió a llover | Volvió a llover ayer"
+              also: "Ayer llovió [otra vez/de nuevo] | Ayer [otra vez/de nuevo] llovió | Ayer empezó a llover [otra vez/de nuevo]"
               explain: "Volver a + инфинитив — «снова»."
       - build:
           title: Соберите фразу
@@ -258,15 +261,18 @@ lessons:
           items:
             - q: "Hay que ___ el número completo. (набирать номер)"
               a: "marcar"
+              also: "teclear"
               explain: "Hay que marcar el número completo."
             - q: "Busqué su número en la ___. (телефонный справочник)"
               a: "guía telefónica"
+              also: "guía de teléfonos | guía"
               explain: "Busqué su número en la guía telefónica."
             - q: "No puedo entrar en la ___. (сеть (в т. ч. интернет))"
               a: "red"
               explain: "No puedo entrar en la red."
             - q: "He olvidado la ___. (пароль)"
               a: "contraseña"
+              also: "clave"
               explain: "He olvidado la contraseña."
             - q: "No encuentro la ñ en el ___. (клавиатура)"
               a: "teclado"
@@ -276,9 +282,11 @@ lessons:
               explain: "Necesito imprimir el billete."
             - q: "¿Puedes ___ a la estación? (заходить / заезжать за мной)"
               a: "venir a buscarme | venirme a buscar"
+              also: "venir a recogerme | pasar a [buscarme/recogerme] | venir a por mí | pasar por mí | recogerme"
               explain: "¿Puedes venir a buscarme a la estación?"
             - q: "Hasta otro día, ___. (ещё увидимся)"
               a: "ya nos veremos | nos veremos"
+              also: "nos vemos | ya nos vemos"
               explain: "Hasta otro día, ya nos veremos."
 
   - id: plazos
@@ -369,6 +377,7 @@ lessons:
           items:
             - q: "Два года я жил в Севилье."
               a: "Durante dos años viví en Sevilla | Viví en Sevilla durante dos años | Viví dos años en Sevilla"
+              also: "Durante [dos/2] años viví en Sevilla | [Viví/He vivido/Estuve viviendo] (durante )dos años en Sevilla | He vivido en Sevilla (durante )dos años | Viví en Sevilla dos años | Dos años viví en Sevilla"
               explain: "Durante dos años — законченный срок: viví."
       - compose:
           title: Мой опыт
@@ -452,11 +461,13 @@ lessons:
           items:
             - q: "Я сдал все экзамены."
               a: "Aprobé todos los exámenes | He aprobado todos los exámenes"
+              also: "He pasado todos los exámenes | [He aprobado/Aprobé] todas las pruebas | Todos los exámenes los he aprobado"
               explain: "Aprobar — сдать."
               mistakes:
                 "pasé todos los exámenes": "«Сдать экзамен» — **aprobar**: aprobé todos los exámenes."
             - q: "Я окончил университет в 2015 году."
               a: "Terminé la carrera en 2015 | Terminé la carrera en dos mil quince | En 2015 terminé la carrera"
+              also: "[Terminé/Acabé/Me gradué en] la universidad en (el año )2015 | [Me gradué/Me licencié] en 2015 | Acabé la carrera en (el año )2015 | [En/En el año] 2015 [terminé/acabé] [la carrera/la universidad] | Terminé la carrera en el año 2015"
               explain: "Окончить вуз — terminar la carrera."
       - choose:
           title: Послушайте
@@ -511,14 +522,17 @@ lessons:
               explain: "Tengo dolor de garganta. — У меня болит горло."
             - q: "У меня кружится голова. Estoy ___."
               a: "mareada"
+              also: "mareado"
               format: "только пропущенное слово или выражение"
               explain: "Estoy mareada. — У меня кружится голова."
             - q: "Врач советует мне отдохнуть. El médico me ___ descansar."
               a: "aconseja"
+              also: "recomienda | ha aconsejado"
               format: "только пропущенное слово или выражение"
               explain: "El médico me aconseja descansar. — Врач советует мне отдохнуть."
             - q: "Я питаюсь здорово: много фруктов и овощей. Como ___: mucha fruta y verdura."
               a: "sano"
+              also: "muy bien | bien | saludable | sanamente | fenomenal | genial | estupendamente"
               format: "только пропущенное слово или выражение"
               explain: "Como sano: mucha fruta y verdura. — Я питаюсь здорово: много фруктов и овощей."
             - q: "Спорт полезен для здоровья. El deporte es bueno para la ___."
@@ -550,6 +564,7 @@ lessons:
               explain: "El tren ya sale. ¡Muévete!"
             - q: "En la biblioteca hay que ___. (замолчать)"
               a: "callarse"
+              also: "estar callado | guardar silencio | estar en silencio | callar"
               explain: "En la biblioteca hay que callarse."
             - q: "Si no sabes el precio, ___ al vendedor. (спроси его / её)"
               a: "pregúntale"
@@ -562,6 +577,7 @@ lessons:
               explain: "Por favor, tráigame la cuenta."
             - q: "Tengo tu llave, ___. (не беспокойся)"
               a: "no te preocupes | no te preocupes por eso"
+              also: "no se preocupe | tranquilo | tranquila"
               explain: "Tengo tu llave, no te preocupes."
 
   - id: lectura
@@ -622,6 +638,7 @@ lessons:
           items:
             - q: "¿En qué turno trabaja Olga ahora?"
               a: "En el turno de mañana | De mañana | En el de mañana"
+              also: "[Olga trabaja/Trabaja] [de mañana/por la mañana/por las mañanas/en el turno de mañana] | En el turno de la mañana | Por la mañana | En el de la mañana | El de mañana"
               explain: "…en el turno de mañana."
             - q: "Как в письме сказано «Я всё ещё учу испанский»?"
               a: "Sigo estudiando español"
@@ -715,6 +732,7 @@ lessons:
               task: "Скажите: да, три года работали в школе, с 2018 по 2021 год."
               skill: plazos
               write: "Sí, trabajé tres años en una escuela, desde 2018 hasta 2021 | Sí, trabajé en una escuela desde 2018 hasta 2021 | Sí, durante tres años trabajé en una escuela"
+              also: "Sí, [trabajé/he trabajado/estuve] (durante )[tres/3] años en [una escuela/la escuela/un colegio](,) [desde 2018 hasta 2021/de 2018 a 2021] | Sí, [trabajé/he trabajado] en [una escuela/un colegio] (durante )tres años(,) [desde 2018 hasta 2021/de 2018 a 2021] | Sí, tres años en una escuela(,) [desde 2018 hasta 2021/de 2018 a 2021] | Sí, [trabajé/he trabajado] en [una escuela/un colegio] de 2018 a 2021 | Sí, tengo tres años de experiencia en una escuela, [desde 2018 hasta 2021/de 2018 a 2021] | Sí, desde 2018 hasta 2021 trabajé en una escuela"
               format: опыт
               mistakes:
                 "sí trabajo tres años en una escuela desde 2018 hasta 2021": "Срок закончен — **trabajé**."
@@ -738,6 +756,7 @@ lessons:
               task: "Скажите, что можете начать в понедельник."
               skill: perifrasis
               write: "Puedo empezar el lunes | (Puedo empezar) el lunes que viene | El lunes"
+              also: "(Puedo empezar )[este lunes/el próximo lunes/desde el lunes/el lunes mismo/a partir del lunes] | (Puedo )[comenzar/empezar a trabajar] el lunes | El lunes puedo empezar"
               format: когда
             - say: "Perfecto. Le llamamos esta semana. ¡Muchas gracias! | Отлично. Позвоним вам на этой неделе. Большое спасибо!"
       - compose:
@@ -772,10 +791,12 @@ lessons:
           items:
             - q: "Рецепт не нужен. ___ receta."
               a: "No hace falta | No se necesita"
+              also: "No hay necesidad de | No necesitas | No necesita | No es necesaria | No necesitamos"
               format: "только пропущенное слово или выражение"
               explain: "No hace falta receta. — Рецепт не нужен."
             - q: "У вас есть пластыри? ¿Tiene ___?"
               a: "tiritas"
+              also: "tirita | curitas"
               format: "только пропущенное слово или выражение"
               explain: "¿Tiene tiritas? — У вас есть пластыри?"
             - q: "С гриппом можно заразить коллег. Con gripe puedes ___ a tus compañeros."
@@ -788,6 +809,7 @@ lessons:
               explain: "Las naranjas tienen mucha vitamina C. — В апельсинах много витамина C."
             - q: "Мой руки, особенно перед едой. Lávate las manos, ___ antes de comer."
               a: "sobre todo"
+              also: "especialmente | en especial"
               format: "только пропущенное слово или выражение"
               explain: "Lávate las manos, sobre todo antes de comer. — Мой руки, особенно перед едой."
 
@@ -817,15 +839,19 @@ lessons:
               explain: "El partido es en el estadio."
             - q: "Hay una ___ delante de la puerta. (очередь)"
               a: "cola"
+              also: "fila"
               explain: "Hay una cola delante de la puerta."
             - q: "Para entrar tenemos que ___. (стоять в очереди)"
               a: "hacer cola"
+              also: "esperar en la cola | esperar en cola | guardar cola | hacer la cola | hacer fila"
               explain: "Para entrar tenemos que hacer cola."
             - q: "¿Necesito ___ para pasar? (разрешение)"
               a: "permiso"
+              also: "autorización"
               explain: "¿Necesito permiso para pasar?"
             - q: "¿Quién va a ___ la visita? (направлять, руководить)"
               a: "dirigir"
+              also: "guiar | llevar"
               explain: "¿Quién va a dirigir la visita?"
 
   - id: vocab_trabajo_oficina
@@ -887,9 +913,11 @@ lessons:
               explain: "La manera — способ, манера."
             - q: "причина, правота"
               a: "la razón | una razón | razón"
+              also: "el motivo | la causa"
               explain: "La razón — причина, правота."
             - q: "аренда, квартплата"
               a: "el alquiler | alquiler"
+              also: "la renta"
               explain: "El alquiler — аренда, квартплата."
 
   - id: escucha_vocab_trabajo_oficina
@@ -1000,9 +1028,11 @@ lessons:
               explain: "La consulta empieza a las diez."
             - q: "Esta ___ me ayuda a dormir. (медицина, лекарство)"
               a: "medicina"
+              also: "medicación"
               explain: "Esta medicina me ayuda a dormir."
             - q: "Tome el ___ después de comer. (лекарство, медикамент)"
               a: "medicamento"
+              also: "remedio"
               explain: "Tome el medicamento después de comer."
             - q: "¿Tiene una ___ para el dolor de cabeza? (аспирин)"
               a: "aspirina"
@@ -1033,14 +1063,17 @@ lessons:
           items:
             - q: "Чек у вас есть? ¿Tiene el ___?"
               a: "tique"
+              also: "tíquet | ticket | recibo"
               format: "только пропущенное слово или выражение"
               explain: "¿Tiene el tique? — Чек у вас есть?"
             - q: "Куртка мне тесная. La chaqueta me queda ___."
               a: "estrecha"
+              also: "pequeña | ajustada | justa | apretada"
               format: "только пропущенное слово или выражение"
               explain: "La chaqueta me queda estrecha. — Куртка мне тесная."
             - q: "Брюки мне широки. Los pantalones me quedan ___."
               a: "anchos"
+              also: "grandes | holgados"
               format: "только пропущенное слово или выражение"
               explain: "Los pantalones me quedan anchos. — Брюки мне широки."
             - q: "Пройдите на кассу, пожалуйста. Pase por ___, por favor."
@@ -1107,9 +1140,11 @@ lessons:
               explain: "Cansarse de — уставать от."
             - q: "наскучивать (инфинитив)"
               a: "aburrir"
+              also: "aburrirse"
               explain: "Aburrir — наскучивать, утомлять."
             - q: "Ты прав."
               a: "Tienes razón | Tú tienes razón"
+              also: "Llevas razón | Estás en lo cierto"
               explain: "Tener razón — быть правым."
     allow: [cambio]
 
@@ -1170,9 +1205,11 @@ lessons:
               explain: "La mitad — половина."
             - q: "целый день"
               a: "el día entero | todo el día | un día entero"
+              also: "el día completo | un día completo"
               explain: "El día entero — целый день."
             - q: "по словам моего начальника (с según)"
               a: "según mi jefe | Según mi jefe"
+              also: "según [el/mi] jefe | según mi jefa"
               explain: "Según — по словам, согласно."
     allow: [personales, empleo, informe]
 
@@ -1290,6 +1327,7 @@ lessons:
           items:
             - q: "Ищу юбку в клетку. Busco una falda ___."
               a: "de cuadros"
+              also: "a cuadros | escocesa"
               format: "только пропущенное слово или выражение"
               explain: "Busco una falda de cuadros. — Ищу юбку в клетку."
             - q: "Беру розовую футболку. Me llevo la camiseta ___."
@@ -1306,6 +1344,7 @@ lessons:
               explain: "Esta maleta no es mía: es suya. — Этот чемодан не мой: он её."
             - q: "Мой ноутбук очень медленный. Mi ___ es muy lento."
               a: "portátil"
+              also: "ordenador portátil"
               format: "только пропущенное слово или выражение"
               explain: "Mi portátil es muy lento. — Мой ноутбук очень медленный."
 
@@ -1396,6 +1435,7 @@ lessons:
           items:
             - q: "Para nadar necesito un ___. (купальник, плавки)"
               a: "bañador"
+              also: "traje de baño"
               explain: "Para nadar necesito un bañador."
             - q: "Duermo con este ___. (пижама)"
               a: "pijama"
@@ -1465,6 +1505,7 @@ lessons:
               skill: plazos
             - q: "Я устал от этого расписания."
               a: "Me cansé de este horario | Estoy cansado de este horario"
+              also: "Me he cansado de este horario | Estoy [cansada/harto/harta] de este horario | Me cansa este horario | Este horario me cansa"
               explain: "Cansarse de — уставать от."
               skill: experiencia_trabajo
             - q: "Я снова начал учить испанский."
@@ -1501,7 +1542,7 @@ lessons:
           items:
             - say: "Empecé a trabajar aquí hace dos años."
               a: "Empecé a trabajar aquí hace dos años"
-              noaudio: {q: "Напишите по-испански: «Я начал работать здесь два года назад».", a: "Empecé a trabajar aquí hace dos años | Hace dos años empecé a trabajar aquí"}
+              noaudio: {q: "Напишите по-испански: «Я начал работать здесь два года назад».", a: "Empecé a trabajar aquí hace dos años | Hace dos años empecé a trabajar aquí", also: "[Empecé/Comencé] a trabajar aquí hace [dos/2] años | Hace [dos/2] años [empecé/comencé] a trabajar aquí"}
       - choose:
           title: Послушайте
           rule: none
@@ -1542,12 +1583,15 @@ lessons:
           items:
             - q: "Я всё ещё ищу работу."
               a: "Sigo buscando trabajo | (Yo) sigo buscando trabajo | Todavía busco trabajo"
+              also: "[Todavía/Aún] [busco/estoy buscando] [trabajo/empleo] | [Sigo/Continúo] buscando [un trabajo/empleo/trabajo]"
               skill: perifrasis
             - q: "Три года я работал в ночную смену."
               a: "Durante tres años trabajé en el turno de noche | Trabajé tres años en el turno de noche | Trabajé en el turno de noche durante tres años"
+              also: "[Durante tres años trabajé/Trabajé (durante )tres años] [por la noche/por las noches/de noche/en el turno de noche/en el turno de la noche/en turno de noche] | He trabajado (durante )tres años en el turno de noche | Trabajé en el turno de noche tres años | [Tres años/Durante 3 años] trabajé en el turno de noche"
               skill: experiencia_trabajo
             - q: "Ты прав, этот курс очень полезный (положительный)."
               a: "Tienes razón, este curso es muy positivo | Tú tienes razón, este curso es muy positivo"
+              also: "Tienes razón, este curso es muy [útil/bueno]"
               skill: experiencia_trabajo
       - build:
           title: Соберите фразу

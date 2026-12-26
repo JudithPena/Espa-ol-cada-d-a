@@ -52,11 +52,12 @@ lessons:
           format: фраза по-испански
           skill: hobbies
           items:
-            - {q: "В свободное время я пою и танцую.", a: "En mi tiempo libre canto y bailo | Canto y bailo en mi tiempo libre | En el tiempo libre canto y bailo", rule: regular}
-            - {q: "Мы много путешествуем.", a: "Viajamos mucho", rule: regular}
-            - {q: "Они бегают в парке.", a: "Corren en el parque | Ellos corren en el parque", rule: regular}
+            - {q: "В свободное время я пою и танцую.", a: "En mi tiempo libre canto y bailo | Canto y bailo en mi tiempo libre | En el tiempo libre canto y bailo", also: "En mi tiempo libre [bailo y canto/canto y también bailo] | [Bailo y canto/Canto y bailo] en [mi/el] tiempo libre | Cuando tengo tiempo libre, canto y bailo", rule: regular}
+            - {q: "Мы много путешествуем.", a: "Viajamos mucho", also: "Hacemos muchos viajes | Viajamos muchísimo | Viajamos bastante", rule: regular}
+            - {q: "Они бегают в парке.", a: "Corren en el parque | Ellos corren en el parque", also: "[Corren/Están corriendo] en el parque | Corren por el parque", rule: regular}
             - q: "Я смотрю телевизор."
               a: "Veo la tele | (Yo) veo la televisión | Yo veo la tele"
+              also: "[Veo/Miro/Estoy viendo] la [tele/televisión]"
               rule: ver
               mistakes: {"vo la tele": "У ver форма «я» — **veo**."}
 
@@ -154,9 +155,11 @@ lessons:
           items:
             - q: "Скажите: «Ему нравится плавать»."
               a: "(A él) le gusta nadar"
+              also: "A él le gusta la natación"
               mistakes: {"me gusta nadar": "О нём — **le** gusta."}
             - q: "Скажите: «Нам нравится танцевать»."
               a: "(A nosotros) nos gusta bailar"
+              also: "A nosotras nos gusta bailar | Nos gusta el baile"
               mistakes: {"nos gustan bailar": "Нравится действие — **gusta**: nos gusta bailar."}
 
   - id: vocab2
@@ -198,11 +201,12 @@ lessons:
           items:
             - q: "Мне нравится спорт."
               a: "(A mí) me gusta el deporte"
+              also: "Me gustan los deportes"
               mistakes: {"me gusta deporte": "Перед существительным нужен артикль: me gusta **el** deporte."}
             - q: "Мне нравятся сериалы."
               a: "(A mí) me gustan las series"
               mistakes: {"me gusta las series": "Сериалов много — **gustan**.", "me gustan series": "Перед существительным нужен артикль: **las** series."}
-            - "Тебе нравятся горы? => ¿Te gusta la montaña? | ¿Te gustan las montañas?"
+            - {q: "Тебе нравятся горы?", a: "¿Te gusta la montaña? | ¿Te gustan las montañas?", also: "¿A ti te gusta la montaña?"}
       - choose:
           title: Послушайте и выберите
           skill: gustar
@@ -288,6 +292,7 @@ lessons:
           items:
             - q: "Обожаю шоколад."
               a: "(A mí) me encanta el chocolate"
+              also: "Adoro el chocolate | Me gusta mucho el chocolate"
               mistakes: {"me encanta chocolate": "Перед существительным нужен артикль: me encanta **el** chocolate."}
       - write:
           title: Ответьте
@@ -296,9 +301,11 @@ lessons:
           items:
             - q: "Ana: Me gusta el cine. — Вам тоже нравится."
               a: "A mí también | Yo también | A mí también me gusta"
+              also: "A mí me gusta también | Me gusta también | También me gusta | A mí también me encanta | Me gusta el cine también | A mí también me gusta el cine"
               mistakes: {"a mi tampoco": "Вам тоже **нравится** — **también**; tampoco — «тоже нет»."}
             - q: "Ana: No me gusta el fútbol. — Вам тоже не нравится."
               a: "A mí tampoco | Yo tampoco | A mí tampoco me gusta"
+              also: "A mí tampoco me gusta el fútbol | Tampoco me gusta (el fútbol) | No me gusta tampoco | A mí no me gusta tampoco"
               mistakes: {"a mi tambien": "Согласие с отрицанием — **tampoco**: A mí tampoco."}
       - choose:
           title: Послушайте и выберите
@@ -319,11 +326,14 @@ lessons:
           items:
             - q: "Скажите: «Я обожаю пляж»."
               a: "(A mí) me encanta la playa"
+              also: "Adoro la playa"
               mistakes: {"me encanto la playa": "Нравится пляж — **me encanta**."}
             - q: "Скажите: «Мне совсем не нравится футбол»."
               a: "No me gusta nada el fútbol | El fútbol no me gusta nada"
+              also: "A mí no me gusta nada el fútbol | No me gusta el fútbol para nada | No me gusta el fútbol en absoluto | El fútbol no me gusta para nada"
             - q: "Скажите: «Я обожаю испанские сериалы»."
               a: "(A mí) me encantan las series españolas"
+              also: "Adoro las series españolas | Me encantan las series de España"
               mistakes: {"me encanta las series españolas": "Сериалов много — **me encantan**."}
       - choose:
           title: Выберите
@@ -341,6 +351,7 @@ lessons:
           items:
             - q: "Ana: Me gusta el cine. — Ответьте: «Мне тоже»."
               a: "A mí también | A mí también me gusta"
+              also: "A mí me gusta también | También me gusta | A mí también me gusta el cine"
               format: фраза по-испански
               mistakes: {"yo también": "С gustar — **a mí también**."}
 
@@ -365,6 +376,7 @@ lessons:
               explain: "Pablo está sentado junto a la puerta."
             - q: "¿Quiere ___ aquí? (садиться)"
               a: "sentarse"
+              also: "tomar asiento"
               explain: "¿Quiere sentarse aquí?"
             - q: "Te quiero ___ a mi madre. (представлять, знакомить)"
               a: "presentar"
@@ -374,12 +386,14 @@ lessons:
               explain: "Voy a saludar a tu hermana."
             - q: "Не могу поверить этой новости. No puedo ___ la noticia. (думать, полагать, верить)"
               a: "creer"
+              also: "creerme"
               explain: "No puedo creer la noticia."
             - q: "Можно мне пойти с тобой? ¿Puedo ir ___? (с тобой)"
               a: "contigo"
               explain: "¿Puedo ir contigo?"
             - q: "¿No hay bus? ___ vamos a pie. (ну, так вот)"
               a: "pues"
+              also: "entonces | bueno"
               explain: "¿No hay bus? pues vamos a pie."
 
   - id: dialogo
@@ -452,6 +466,7 @@ lessons:
           items:
             - q: "Diego: ¿Playa o montaña?"
               a: "Montaña | La montaña | Me gusta la montaña | Me encanta la montaña"
+              also: "Prefiero la montaña | A mí me gusta [más ]la montaña | Montaña, claro | La montaña, por supuesto | Me gusta más la montaña | Mejor la montaña | Montañas | Las montañas"
               format: ответ по-испански
       - build:
           source: exchange
@@ -512,6 +527,7 @@ lessons:
               explain: "Huevo con jamón. — Яйцо с хамоном."
             - q: "Тортилья с картофелем. Tortilla de ___."
               a: "patatas"
+              also: "patata | papas | papa"
               format: "только пропущенное слово или выражение"
               explain: "Tortilla de patatas. — Тортилья с картофелем."
 
@@ -631,7 +647,7 @@ lessons:
           format: слово или фраза
           skill: gustar
           items:
-            - "Меня интересует музыка. => Me interesa la música | A mí me interesa la música"
+            - {q: "Меня интересует музыка.", a: "Me interesa la música | A mí me interesa la música", also: "Estoy interesado en la música | Estoy interesada en la música"}
             - "плавание => la natación"
             - "теннис => el tenis"
     allow: [invierno, escuchar, interesan]
@@ -690,7 +706,7 @@ lessons:
             - "газета => el periódico"
             - "журнал => la revista"
             - "передача => el programa"
-            - "певица => la cantante"
+            - {q: "певица", a: "la cantante", also: "una cantante"}
     allow: [escucho, escucha, mañana, este, televisión, cada, día, compro, favorita, famoso, gran]
 
   - id: escucha_vocab_deportes_medios
@@ -907,6 +923,7 @@ lessons:
           items:
             - q: "Мне чай. ___, un té."
               a: "Para mí"
+              also: "Yo"
               format: "только пропущенное слово или выражение"
               explain: "Para mí, un té. — Мне чай."
             - q: "Пять евро. Son cinco ___."
@@ -940,6 +957,7 @@ lessons:
               explain: "¿Qué bebida quiere con la comida?"
             - q: "Para beber, ___, por favor. (минеральная вода)"
               a: "agua mineral"
+              also: "un agua mineral"
               explain: "Para beber, agua mineral, por favor."
             - q: "De primero quiero una ___. (смешанный салат)"
               a: "ensalada mixta"
@@ -955,9 +973,11 @@ lessons:
               explain: "Para mí, una copa de vino tinto."
             - q: "Vamos a ___ la cena. (готовить, подготавливать)"
               a: "preparar"
+              also: "hacer | cocinar"
               explain: "Vamos a preparar la cena."
             - q: "El camarero pregunta: «¿___?» (Что вы желаете? (вежливо))"
               a: "Qué desean"
+              also: "Qué [desea/quieren/quiere] | Qué desean ustedes"
               explain: "El camarero pregunta: «¿Qué desean?»"
 
   - id: drill_gustos
@@ -997,8 +1017,10 @@ lessons:
           items:
             - q: "Я обожаю читать журналы."
               a: "Me encanta leer revistas | A mí me encanta leer revistas"
+              also: "Me encanta leer (las) revistas | Adoro leer revistas"
             - q: "Моей сестре нравится этот актёр."
               a: "A mi hermana le gusta este actor | Le gusta este actor a mi hermana"
+              also: "A mi hermana le gusta [ese/este] actor | Este actor le gusta a mi hermana"
               skill: gustar_pron
       - build:
           title: "Соберите фразы"
@@ -1099,6 +1121,7 @@ lessons:
               task: "Скажите, что любите теннис, плавание или кататься на лыжах."
               format: Me gusta ... / Me encanta ...
               write: "Me gusta el tenis | Me encanta el tenis | Me gusta la natación | Me encanta la natación | Me gusta esquiar | Me encanta esquiar | Me gusta nadar | Me gusta el deporte"
+              also: "(Sí, )[me gusta/me encanta] [el tenis/la natación/esquiar/nadar/el deporte/jugar al tenis/el esquí/hacer deporte/practicar la natación] | (Sí, )[me gusta/me encanta] mucho [el tenis/nadar/esquiar]"
               skill: hobbies
             - say: "¡Qué bien! A mí me encanta la música y escucho la radio. ¿Y a ti? | Как здорово! Я обожаю музыку и слушаю радио. А ты?"
               task: "Ответьте: «Мне тоже нравится музыка»."
@@ -1155,14 +1178,17 @@ lessons:
           items:
             - q: "Скажите: «Мне нравится читать. А тебе?»"
               a: "Me gusta leer. ¿Y a ti? | (A mí) me gusta leer, ¿y a ti?"
+              also: "Me gusta leer. ¿Y a ti te gusta (leer)? | Me gusta la lectura. ¿Y a ti? | Me gusta leer, ¿a ti también?"
               skill: gustar
               mistakes: {"me gusta leer y tu": "«А тебе?» — **¿Y a ti?**: после a — ti."}
             - q: "Скажите: «Моему брату нравятся машины»."
               a: "A mi hermano le gustan los coches | Le gustan los coches a mi hermano"
+              also: "Los coches le gustan a mi hermano | A mi hermano le gustan los [autos/carros/automóviles]"
               skill: gustar
               mistakes: {"a mi hermano le gusta los coches": "Машин много — **gustan**.", "mi hermano gusta los coches": "О другом человеке — **a mi hermano le gustan**."}
             - q: "Скажите: «Меня интересует этот журнал»."
               a: "Me interesa esta revista | A mí me interesa esta revista"
+              also: "Esta revista me interesa | Estoy [interesado/interesada] en esta revista"
               skill: gustar
       - build:
           title: "Соберите фразу"

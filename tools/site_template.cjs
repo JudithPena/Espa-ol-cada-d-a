@@ -19,6 +19,7 @@ const CSS_MODULES = [
 const JS_MODULES = [
   'js/core.js',
   'js/course_engine.js',
+  'js/answer_forms.js',
   'js/home.js',
   'js/grammar_core.js',
   'js/grammar_forms.js',

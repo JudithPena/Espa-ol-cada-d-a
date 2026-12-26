@@ -49,9 +49,9 @@ lessons:
           title: Traduce
           format: фраза по-испански
           items:
-            - "большая гостиная => un salón grande | el salón grande"
-            - "Моя спальня маленькая. => Mi dormitorio es pequeño | Mi habitación es pequeña"
-            - "У нас нет балкона. => No tenemos balcón | Nosotros no tenemos balcón | No hay balcón"
+            - {q: "большая гостиная", a: "un salón grande | el salón grande", also: "una sala (de estar) grande | un salón amplio | un gran salón | la sala grande"}
+            - {q: "Моя спальня маленькая.", a: "Mi dormitorio es pequeño | Mi habitación es pequeña", also: "Mi [cuarto/alcoba] es [pequeño] | Mi [dormitorio/cuarto] es pequeñito"}
+            - {q: "У нас нет балкона.", a: "No tenemos balcón | Nosotros no tenemos balcón | No hay balcón", also: "En casa no hay balcón | No tenemos ningún balcón | Nuestro piso no tiene balcón"}
           skill: home_words
       - choose:
           title: Послушайте и выберите
@@ -109,7 +109,7 @@ lessons:
           title: Traduce
           format: фраза по-испански
           items:
-            - "В спальне кровать и шкаф. => En el dormitorio hay una cama y un armario | Hay una cama y un armario en el dormitorio"
+            - {q: "В спальне кровать и шкаф.", a: "En el dormitorio hay una cama y un armario | Hay una cama y un armario en el dormitorio", also: "En [el dormitorio/la habitación/el cuarto] hay [una cama y un armario/un armario y una cama] | Hay [una cama y un armario/un armario y una cama] en [el dormitorio/la habitación/el cuarto]"}
           skill: hay
       - build:
           title: Соберите фразу
@@ -190,9 +190,11 @@ lessons:
           items:
             - q: "🐱 под 🛏 — ¿Dónde está el gato?"
               a: "Está debajo de la cama | Debajo de la cama | El gato está debajo de la cama"
+              also: "(El gato )está bajo la cama | Bajo la cama | Debajo de la cama está el gato"
               mistakes: {"es debajo de la cama": "Где кто-то находится — **está**: Está debajo de la cama.", "hay debajo de la cama": "Где находится известный кот — **está**: Está debajo de la cama."}
             - q: "📕 на 🛋 — ¿Dónde está el libro?"
               a: "Está encima del sofá | [Está/El libro está] [encima del/en el] sofá | [Encima del/En el] sofá"
+              also: "(El libro )está sobre el sofá | Sobre el sofá"
               mistakes: {"está encima de el sofá": "de + el сливаются: encima **del** sofá.", "encima de el sofá": "de + el сливаются: encima **del** sofá."}
               explain: "de + el = del: encima del sofá."
       - choose:
@@ -250,10 +252,12 @@ lessons:
           items:
             - q: "Кот за диваном."
               a: "El gato está detrás del sofá | Está detrás del sofá"
+              also: "El gato está tras el sofá | Detrás del sofá está el gato"
               mistakes: {"el gato está detrás de el sofá": "de + el сливаются: detrás **del** sofá.", "el gato es detrás del sofá": "Где кто-то находится — **está**."}
-            - "Стул перед окном. => La silla está delante de la ventana | Está delante de la ventana"
+            - {q: "Стул перед окном.", a: "La silla está delante de la ventana | Está delante de la ventana", also: "(La silla )está enfrente de la ventana | Delante de la ventana está la silla"}
             - q: "Ванная между кухней и спальней."
               a: "El baño está entre la cocina y el dormitorio | Está entre la cocina y el dormitorio"
+              also: "(El [baño/cuarto de baño] )está entre [la cocina y la habitación/el dormitorio y la cocina] | El cuarto de baño está entre la cocina y el dormitorio"
               mistakes: {"el baño está entre de la cocina y el dormitorio": "После **entre** de не ставят: entre la cocina y el dormitorio."}
           rule: prep_de
           skill: prepositions
@@ -279,6 +283,7 @@ lessons:
           items:
             - q: "Моя жена врач. Mi ___ es médica."
               a: "mujer"
+              also: "esposa"
               format: "только пропущенное слово или выражение"
               explain: "Mi mujer es médica. — Моя жена врач."
             - q: "Моя девушка итальянка. Mi ___ es italiana."
@@ -287,6 +292,7 @@ lessons:
               explain: "Mi novia es italiana. — Моя девушка итальянка."
             - q: "Смотри, это моя семья. ___, es mi familia."
               a: "Mira"
+              also: "Oye | Ves"
               format: "только пропущенное слово или выражение"
               explain: "Mira, es mi familia. — Смотри, это моя семья."
 
@@ -436,6 +442,7 @@ lessons:
           items:
             - q: "Diego: ¿Tienes balcón? — Ответьте: «Нет, балкона нет»."
               a: "No, no tengo balcón | No, no hay balcón | No tengo balcón | No hay balcón"
+              also: "No, el piso no tiene balcón | No, no tengo"
               format: ответ по-испански
       - choose:
           title: Послушайте и выберите
@@ -587,6 +594,7 @@ lessons:
               mistakes: {"mexicana": "Диего — мужчина: **mexicano**.", "méxico": "Нужна национальность, а не страна: **mexicano**."}
             - q: "Dirección:"
               a: "Calle Alcalá(,) [15/quince] | Calle Alcalá(,) número [15/quince]"
+              also: "C/ Alcalá, 15 | c/ Alcalá, número 15 | Alcalá, 15"
               format: улица и номер дома
             - q: "Teléfono:"
               a: "615 238 047"
@@ -594,6 +602,7 @@ lessons:
               format: цифры
             - q: "Correo electrónico:"
               a: "diego.navarro@correo.es"
+              also: "diego.navarro arroba correo punto es"
               format: адрес почты
               mistakes: {"diego navarro correo es": "Точка — **punto** (`.`), «собака» — **arroba** (`@`): diego.navarro@correo.es."}
             - q: "Edad:"
@@ -627,6 +636,7 @@ lessons:
           items:
             - q: "Nacionalidad: — вы украинец (вы — мужчина)."
               a: "ucraniano"
+              also: "Soy ucraniano"
               format: национальность
               mistakes: {"ucrania": "Нужна национальность, а не страна: **ucraniano**.", "ucraniana": "Вы — мужчина: **ucraniano**."}
 
@@ -678,8 +688,8 @@ lessons:
           items:
             - "сад => el jardín"
             - "терраса => la terraza"
-            - "пол => el suelo"
-            - "гараж => el garaje"
+            - {q: "пол", a: "el suelo", also: "el piso"}
+            - {q: "гараж", a: "el garaje", also: "el garage"}
 
   - id: repaso_descripcion_1
     kind: practice
@@ -694,6 +704,7 @@ lessons:
           items:
             - q: "Это урок грамматики. Es la ___ de gramática."
               a: "lección"
+              also: "clase"
               format: "только пропущенное слово или выражение"
               explain: "Es la lección de gramática. — Это урок грамматики."
             - q: "Это урок лексики. Es la lección de ___."
@@ -706,6 +717,7 @@ lessons:
               explain: "Pablo es moreno. — Пабло брюнет."
             - q: "Твоя сестра очень красивая. Tu hermana es muy ___."
               a: "guapa"
+              also: "bonita | linda | bella"
               format: "только пропущенное слово или выражение"
               explain: "Tu hermana es muy guapa. — Твоя сестра очень красивая."
 
@@ -767,8 +779,10 @@ lessons:
           items:
             - q: "Спальня наверху."
               a: "El dormitorio está arriba"
+              also: "(El [dormitorio/cuarto]/La habitación) está [arriba/en el piso de arriba]"
             - q: "Я убираю кухню."
               a: "Limpio la cocina | Yo limpio la cocina"
+              also: "[Limpio/Estoy limpiando/Friego] la cocina | Hago la cocina"
               skill: present_ar
 
   - id: escucha_vocab_casa_ext
@@ -927,6 +941,7 @@ lessons:
               explain: "El taxi es amarillo. — Такси жёлтое."
             - q: "Стол коричневый. La mesa es ___."
               a: "marrón"
+              also: "café"
               format: "только пропущенное слово или выражение"
               explain: "La mesa es marrón. — Стол коричневый."
             - q: "У него голубые глаза. Tiene los ___ azules."
@@ -935,6 +950,7 @@ lessons:
               explain: "Tiene los ojos azules. — У него голубые глаза."
             - q: "У неё каштановые волосы. Tiene el pelo ___."
               a: "castaño"
+              also: "marrón"
               format: "только пропущенное слово или выражение"
               explain: "Tiene el pelo castaño. — У неё каштановые волосы."
 
@@ -1089,6 +1105,7 @@ lessons:
               task: "Скажите, что она большая и удобная (или маленькая, но удобная)."
               format: Es ...
               write: "Es grande y cómodo | Es pequeño pero cómodo | Mi piso es grande y cómodo | Es muy cómodo"
+              also: "(Mi piso nuevo )es [grande y cómodo/cómodo y grande/pequeño pero cómodo/pequeño, pero muy cómodo/muy grande y cómodo/grande y muy cómodo/pequeño y cómodo] | (Mi casa )es [grande y cómoda/pequeña pero cómoda]"
               skill: home_words
             - say: "¿Qué hay en el salón? | Что есть в гостиной?"
               task: "Скажите, что есть диван, кресло и телевизор."
@@ -1144,13 +1161,16 @@ lessons:
           items:
             - q: "Скажите: «В моей квартире две спальни и большая кухня»."
               a: "En mi piso hay dos dormitorios y una cocina grande | Mi piso tiene dos dormitorios y una cocina grande"
+              also: "[En mi piso/En mi casa/En mi apartamento] hay dos [dormitorios/habitaciones] y una cocina grande | [Mi piso/Mi casa/Mi apartamento] tiene dos [dormitorios/habitaciones] y una cocina grande | Hay dos [dormitorios/habitaciones] y una cocina grande en mi piso | Mi piso tiene dos [dormitorios/habitaciones] y una gran cocina"
               skill: home_words
             - q: "Спросите: «Где ключи?»"
               a: "¿Dónde están las llaves? | ¿Dónde están mis llaves?"
+              also: "¿Y las llaves, dónde están?"
               skill: estar_location
               mistakes: {"donde estan los llaves": "la llave — женского рода: **las** llaves.", "donde son las llaves": "Где что находится — **están**."}
             - q: "Скажите: «Телевизор в гостиной»."
               a: "El televisor está en el salón"
+              also: "La [tele/televisión] está en [el salón/la sala] | El televisor está en la sala"
               skill: hay_esta
       - build:
           title: "Соберите фразы"

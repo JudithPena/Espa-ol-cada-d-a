@@ -617,6 +617,8 @@ def _options(raw: Any) -> list[str]:
 
 
 MAX_ANSWERS = 96
+MAX_ALSO = 256   # also: ещё принимаемые ответы — без озвучки и без показа, поэтому перечень длиннее
+ALSO_MARKS = ("nombre", "lugar", "hora", "fecha")   # {nombre} и т. п. в also: любое имя, место, время, дата
 ANSWER_KINDS = ("number", "time", "phone", "date")
 
 
@@ -668,7 +670,7 @@ def _expand(text: str) -> list[str]:
     return out
 
 
-def _alts(raw: Any) -> list[str]:
+def _alts(raw: Any, limit: int = MAX_ANSWERS) -> list[str]:
     """Допустимые ответы: «el libro | un libro» или список. Шаблоны «(Yo) vivo [en/a] …» разворачиваются
     в варианты при сборке (docs/site_lessons_guide.md, «Шаблоны ответов»)."""
     out: list[str] = []
@@ -676,8 +678,40 @@ def _alts(raw: Any) -> list[str]:
         for v in (_expand(item) if re.search(r"[(\[]", item) else [item]):
             if v not in out:
                 out.append(v)
-    if len(out) > MAX_ANSWERS:
+    if len(out) > limit:
         raise ContentError(f"слишком много вариантов ответа ({len(out)}): {str(raw)[:60]!r}")
+    return out
+
+
+def _answer_key(text: str) -> str:
+    """Ответ так, как его сравнивает страница: без регистра, знаков препинания и ударений."""
+    text = re.sub(r"[¿¡?!.,;:«»\"“”'…()\[\]—–-]", " ", text.lower())
+    return " ".join(text.translate(_NO_ACCENTS).split())
+
+
+def _also(it: dict, answers: list[str], where: str) -> list[str]:
+    """also: ещё верные ответы, которые ученик может написать. Страница их принимает, но не показывает, не
+    озвучивает и не проверяет по словам урока. Повторы ответов из `a` отбрасываются; авторская ошибка
+    (mistakes) не может быть верным ответом."""
+    if not it.get("also"):
+        return []
+    try:
+        extra = _alts(it["also"], MAX_ALSO)
+    except ContentError as e:
+        raise ContentError(f"{where}: also — {e}") from None
+    for mark in re.findall(r"\{([^}]*)\}", " ".join(extra)):
+        if mark not in ALSO_MARKS:
+            raise ContentError(f"{where}: also — неизвестная метка {{{mark}}}, есть {', '.join(ALSO_MARKS)}")
+    seen, out = {" ".join(re.sub(r"[¿¡?!.,;:]", " ", a.lower()).split()) for a in answers}, []
+    for a in extra:
+        key = " ".join(re.sub(r"[¿¡?!.,;:]", " ", a.lower()).split())
+        if key not in seen:
+            seen.add(key)
+            out.append(a)
+    wrong = {_answer_key(str(k)) for k in (it.get("mistakes") or {})}
+    clash = [a for a in out if _answer_key(a) in wrong]
+    if clash:
+        raise ContentError(f"{where}: also — «{clash[0]}» записан и как ошибка (mistakes)")
     return out
 
 
@@ -714,6 +748,7 @@ def _noaudio(raw: Any, btype: str, where: str) -> dict | None:
             raise ContentError(f"{where}: у noaudio нужны options (первый — верный)")
     else:
         out["answers"] = _alts(raw.get("a"))
+        out["also"] = _also(raw, out["answers"], where)
         out["format"] = str(raw.get("format") or "").strip()
         if not out["answers"]:
             raise ContentError(f"{where}: у noaudio нужен a")
@@ -829,6 +864,7 @@ def _scenario_block(btype: str, value: Any, w: str) -> Block:
                             alt=_alts(b.get("alt")), extra=[str(x).strip() for x in _items(b.get("extra"))])
             elif kind == "write":
                 item.update(answers=_alts(t["write"]), format=str(t.get("format") or "").strip())
+                item["also"] = _also(t, item["answers"], w)
                 if not item["answers"]:
                     raise ContentError(f"{w}: у хода с write нет ответа")
             elif kind == "choose":
@@ -869,12 +905,13 @@ def _scenario_block(btype: str, value: Any, w: str) -> Block:
                 q, answers = str(it.get("q") or "").strip(), _alts(it.get("a"))
                 extra = {k: str(it.get(k) or "").strip() for k in ("explain", "say", "format", "img", "answer")}
                 extra["meta"], extra["noaudio"] = _item_meta(it, w), _noaudio(it.get("noaudio"), "write", w)
+                extra["also"] = _also(it, answers, w)
             else:
                 q, found, a = str(it).partition(" => ")
                 if not found:
                     raise ContentError(f"{w}: строка ввода — «вопрос => ответ | другой ответ»: {it!r}")
                 q, answers = q.strip(), _alts(a)
-                extra = {"explain": "", "say": "", "format": "", "img": "", "answer": "", "meta": {"mistakes": {}}, "noaudio": None}
+                extra = {"explain": "", "say": "", "format": "", "img": "", "answer": "", "meta": {"mistakes": {}}, "noaudio": None, "also": []}
             items.append({"q": q, "answers": answers, **extra, **({"vg": it["vg"]} if isinstance(it, dict) and "vg" in it else {})})
         accents = str(spec.get("accents") or "soft")
         if accents not in ("soft", "strict"):

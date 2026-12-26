@@ -45,8 +45,9 @@ lessons:
           items:
             - q: "в следующую пятницу"
               a: "el próximo viernes | el viernes próximo"
+              also: "el viernes que viene | este viernes | el viernes siguiente"
               mistakes: {"en el próximo viernes": "Предлог не нужен: **el próximo viernes**.", "el próxima viernes": "viernes — мужского рода: el **próximo** viernes."}
-            - "сегодня вечером => esta noche"
+            - {q: "сегодня вечером", a: "esta noche", also: "esta tarde | hoy por la noche | hoy por la tarde"}
       - note:
           id: para
           text: "**para** — «для» или «на»: _planes para el sábado_ — «планы на субботу». Вы знаете его по _para mí_ — «для меня»."
@@ -132,14 +133,18 @@ lessons:
           items:
             - q: "Завтра я буду отдыхать."
               a: "Mañana voy a descansar | Voy a descansar mañana"
+              also: "Mañana descanso | Mañana descansaré | Mañana voy a relajarme"
               mistakes: {"mañana voy descansar": "После ir нужно **a**: voy a descansar."}
             - q: "Мы собираемся путешествовать."
               a: "Vamos a viajar | (Nosotros) vamos a viajar"
+              also: "Vamos a hacer un viaje | Vamos a ir de viaje | Vamos a irnos de viaje"
               mistakes: {"vamos viajar": "После ir нужно **a**: vamos a viajar."}
             - q: "В субботу я встречаюсь с друзьями. (quedar)"
               a: "El sábado voy a quedar con mis amigos | El sábado quedo con mis amigos | Voy a quedar con mis amigos el sábado"
+              also: "El sábado [voy a quedar/quedo/he quedado] con [mis amigos/amigos/unos amigos/los amigos/mis amigas] | [Voy a quedar/Quedo/He quedado] con [mis amigos/amigos/unos amigos/los amigos] el sábado"
             - q: "Мы пойдём на вечеринку."
               a: "Vamos a ir a la fiesta | Vamos a la fiesta"
+              also: "Vamos a ir a una fiesta | Iremos a (la/una) fiesta | Vamos a una fiesta"
       - choose:
           title: Послушайте и выберите
           skill: ir_a_inf
@@ -159,12 +164,15 @@ lessons:
           items:
             - q: "Скажите: «В субботу я навещу бабушку»."
               a: "El sábado voy a visitar a mi abuela | El sábado visito a mi abuela"
+              also: "El sábado [voy a visitar/visitaré/voy a ver/visito] a mi [abuela/abuelita] | [Voy a visitar/Visitaré/Visito] a mi abuela el sábado | El sábado voy a visitar a la abuela"
               mistakes: {"el sábado voy a visitar mi abuela": "Перед человеком — **a**: visitar **a** mi abuela."}
             - q: "Скажите: «Я хочу увидеть Ану»."
               a: "(Yo) quiero ver a Ana"
+              also: "Tengo ganas de ver a Ana"
               mistakes: {"quiero ver ana": "Перед человеком — **a**: ver **a** Ana."}
             - q: "Скажите: «Мы собираемся посетить музей»."
               a: "(Nosotros) vamos a visitar el museo"
+              also: "Vamos a ir al museo | Vamos a visitar un museo | Vamos a ver el museo"
               mistakes: {"vamos a visitar a el museo": "Перед местом a не нужна: visitar **el** museo."}
       - choose:
           title: Выберите
@@ -214,9 +222,11 @@ lessons:
           items:
             - q: "Нам нужно купить хлеб."
               a: "Tenemos que comprar pan | (Nosotros) tenemos que comprar pan"
+              also: "Debemos comprar pan | Necesitamos comprar pan | Tenemos que comprar (el) pan | Necesitamos comprar el pan"
               mistakes: {"hay que comprar pan": "Нужно конкретно нам — **tenemos que**.", "tenemos comprar pan": "После tener нужно **que**: tenemos que comprar."}
             - q: "Мне нужно позвонить маме. (llamar — звонить)"
               a: "Tengo que llamar a mi madre | (Yo) tengo que llamar a [mi madre/mamá]"
+              also: "[Tengo que/Debo/Necesito] llamar a [mi madre/mamá/mi mamá]"
               mistakes: {"tengo que llamar mi madre": "Перед человеком — **a**: llamar a mi madre."}
       - rule:
           id: sin_que
@@ -256,15 +266,19 @@ lessons:
               explain: "Escribo la dirección en un papel."
             - q: "Я отправляю открытку из Мадрида. Mando una ___ desde Madrid. (почтовая открытка)"
               a: "tarjeta postal"
+              also: "postal"
               explain: "Mando una tarjeta postal desde Madrid."
             - q: "Я собираюсь отправить письмо. Voy a ___ una carta. (отправлять, посылать)"
               a: "enviar"
+              also: "mandar"
               explain: "Voy a enviar una carta."
             - q: "Можешь принести ручку? ¿Puedes ___ un boli? (приносить, привозить)"
               a: "traer"
+              also: "traerme"
               explain: "¿Puedes traer un boli?"
             - q: "¿Puedo ___ tu teléfono? (использовать, пользоваться)"
               a: "usar"
+              also: "utilizar | coger"
               explain: "¿Puedo usar tu teléfono?"
 
   - id: invitacion
@@ -358,10 +372,13 @@ lessons:
           items:
             - q: "Пригласите Ану в кино в пятницу."
               a: "(Ana, )¿quieres ir al cine el viernes? | ¿Vamos al cine el viernes?"
+              also: "¿[Vienes/Te vienes/Quieres venir/Vamos/Te apetece ir/Te gustaría ir/Quieres ir] al cine (conmigo) el viernes? | ¿El viernes [vamos/quieres ir/vienes/te apetece ir] al cine? | ¿Por qué no vamos al cine el viernes? | Ana, ¿vamos al cine el viernes? | Vamos al cine el viernes, ¿vale?"
             - q: "Откажитесь: «Извини, я не могу. Давай в другой день»."
               a: "Lo siento, no puedo. Otro día | Lo siento, no puedo. ¿Otro día?"
+              also: "[Lo siento/Perdona/Perdón/Lo siento mucho/Lo siento, pero], no puedo. [Otro día/¿Quedamos otro día?/Mejor otro día/Vamos otro día/¿Qué tal otro día?/¿Y otro día?/Lo dejamos para otro día]"
             - q: "Согласитесь: «Отлично! Во сколько встречаемся?»"
               a: "¡[Genial/Perfecto]! ¿A qué hora quedamos?"
+              also: "[Genial/Perfecto/Estupendo/Fenomenal/Vale, genial/Muy bien/Excelente/Qué bien/Fantástico/Bien], ¿[a qué hora quedamos/cuándo quedamos/a qué hora nos vemos/a qué hora nos encontramos]?"
 
   - id: lectura
     kind: reading
@@ -458,14 +475,17 @@ lessons:
           items:
             - q: "Я ношу кроссовки для бега. Llevo ___ para correr."
               a: "zapatillas"
+              also: "zapatillas de deporte | deportivas | zapatillas deportivas | zapatos de deporte"
               format: "слово без артикля"
               explain: "Llevo zapatillas para correr. — Я ношу кроссовки для бега."
             - q: "Твой телефон там (рядом с тобой). Tu móvil está ___."
               a: "ahí"
+              also: "allí"
               format: "только пропущенное слово или выражение"
               explain: "Tu móvil está ahí. — Твой телефон там (рядом с тобой)."
             - q: "Сколько стоит эта футболка? ¿___ esta camiseta?"
               a: "Cuánto cuesta"
+              also: "Cuánto [vale/es] | Qué precio tiene"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuánto cuesta esta camiseta? — Сколько стоит эта футболка?"
             - q: "Какая цена? ¿Cuál es el ___?"
@@ -525,9 +545,9 @@ lessons:
           format: артикль + слово
           skill: ir_a_inf
           items:
-            - "словарь => el diccionario"
-            - "алфавит => el abecedario"
-            - "знак ударения => la tilde"
+            - {q: "словарь", a: "el diccionario", also: "un diccionario"}
+            - {q: "алфавит", a: "el abecedario", also: "el alfabeto"}
+            - {q: "знак ударения", a: "la tilde", also: "el acento"}
             - "доска => la pizarra"
     allow: [fácil, palabras, palabra]
 
@@ -708,10 +728,10 @@ lessons:
           format: слово или фраза
           skill: ir_a_inf
           items:
-            - "например => por ejemplo"
-            - "правильный => correcto"
+            - {q: "например", a: "por ejemplo", also: "p. ej. | como por ejemplo"}
+            - {q: "правильный", a: "correcto", also: "verdadero"}
             - "неправильный => incorrecto"
-            - "ученица => la alumna"
+            - {q: "ученица", a: "la alumna", also: "la estudiante"}
     allow: [explica, respuesta]
 
   - id: vocab_verbos_clase
@@ -761,8 +781,8 @@ lessons:
           skill: ir_a_inf
           items:
             - "объяснять => explicar"
-            - "понимать => comprender"
-            - "Что значит это слово? => ¿Qué significa esta palabra? | ¿Qué significa la palabra?"
+            - {q: "понимать", a: "comprender", also: "entender"}
+            - {q: "Что значит это слово?", a: "¿Qué significa esta palabra? | ¿Qué significa la palabra?", also: "¿Qué quiere decir esta palabra? | ¿Esta palabra qué significa? | ¿Qué es esta palabra?"}
     allow: [preguntas, texto, correo, palabra]
 
   - id: escucha_vocab_estudio
@@ -870,6 +890,7 @@ lessons:
           items:
             - q: "Какая сегодня погода? Солнечно. ¿___ hoy? Hace sol."
               a: "Qué tiempo hace | Cómo está el tiempo"
+              also: "Qué tal (está) el tiempo | Qué tiempo tenemos"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué tiempo hace hoy? Hace sol. — Какая сегодня погода? Солнечно."
             - q: "Сегодня очень ветрено. Hoy hace mucho ___."
@@ -878,6 +899,7 @@ lessons:
               explain: "Hoy hace mucho viento. — Сегодня очень ветрено."
             - q: "Какое твоё любимое время года? ¿Cuál es tu ___ favorita?"
               a: "estación del año | estación"
+              also: "época del año | época"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuál es tu estación del año favorita? — Какое твоё любимое время года?"
             - q: "Весной хорошая погода. En ___ hace buen tiempo."
@@ -886,6 +908,7 @@ lessons:
               explain: "En primavera hace buen tiempo. — Весной хорошая погода."
             - q: "Сегодня пасмурно. Hoy ___."
               a: "está nublado"
+              also: "[está nuboso/está cubierto/hay nubes/el cielo está nublado/está el cielo nublado]"
               format: "только пропущенное слово или выражение"
               explain: "Hoy está nublado. — Сегодня пасмурно."
 
@@ -919,8 +942,10 @@ lessons:
           items:
             - q: "Завтра я собираюсь объяснить эту часть."
               a: "Mañana voy a explicar esta parte | Voy a explicar esta parte mañana"
+              also: "Mañana [voy a explicar/explico/explicaré] esta parte"
             - q: "Мне нужно ответить на письмо."
               a: "Tengo que responder al correo | Tengo que contestar al correo | Yo tengo que responder al correo"
+              also: "[Tengo que/Debo/Necesito] [responder/contestar] [al correo/a un correo/al mensaje/a la carta/a una carta/al correo electrónico/al email] | Tengo que contestar el correo"
               skill: tener_que
       - build:
           title: "Соберите фразы"
@@ -1100,6 +1125,7 @@ lessons:
               task: "Расскажите о плане с voy a + инфинитив (отдыхать, учиться, идти в кино/парк)."
               format: Voy a ...
               write: "Voy a descansar | Voy a estudiar | Voy a estudiar español | Voy a ir al cine | Voy a ir al parque | Voy a visitar a mis amigos | Voy a viajar"
+              also: "(Este fin de semana )voy a [descansar/estudiar/estudiar español/ir al cine/ir al parque/ver una película/trabajar/estar en casa/quedar con amigos/ver a mis amigos/viajar/dormir/leer/descansar en casa] | Voy a [descansar y leer/visitar a mis padres/visitar a mi familia/ir a la playa/ir de compras/limpiar la casa/hacer deporte/salir con amigos/cocinar/pasear]"
               skill: ir_a_inf
             - say: "¿Quieres ir al teatro el sábado por la tarde? | Хочешь пойти в театр в субботу вечером?"
               task: "Скажите, что вам жаль, вы не можете: вам нужно работать (или учиться)."
@@ -1157,14 +1183,17 @@ lessons:
           items:
             - q: "Скажите: «В субботу я буду отдыхать»"
               a: "El sábado voy a descansar | (Yo) voy a descansar el sábado | El sábado (yo) voy a descansar"
+              also: "El sábado [descanso/descansaré]"
               skill: ir_a_inf
               mistakes: {"el sabado voy descansar": "После ir — **a** перед инфинитивом: voy **a** descansar."}
             - q: "Откажитесь: «Извини, не могу: мне нужно работать»"
               a: "Lo siento, no puedo: tengo que trabajar | Lo siento, no puedo. Tengo que trabajar | Lo siento, tengo que trabajar"
+              also: "[Lo siento/Perdona/Perdón/Lo siento mucho], no puedo(,) [tengo que trabajar/debo trabajar/porque tengo que trabajar/necesito trabajar/es que tengo que trabajar]"
               skill: tener_que
               mistakes: {"lo siento no puedo tengo trabajar": "«Нужно» — **tengo que**: tengo que trabajar."}
             - q: "Спросите: «Что значит эта фраза?»"
               a: "¿Qué significa esta frase? | ¿Qué significa la frase?"
+              also: "¿Qué quiere decir esta frase? | ¿Esta frase qué significa? | ¿Qué significa esta oración?"
               skill: ir_a_inf
       - build:
           title: "Соберите фразу"

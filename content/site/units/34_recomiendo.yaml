@@ -103,7 +103,7 @@ lessons:
             - say: "Pon las patatas en la sartén."
               a: "Pon las patatas en la sartén"
               explain: "Pon — «положи», инструкция для «ты»."
-              noaudio: {q: "Напишите по-испански: «Положи картошку на сковороду» (на «ты»).", a: "Pon las patatas en la sartén"}
+              noaudio: {q: "Напишите по-испански: «Положи картошку на сковороду» (на «ты»).", a: "Pon las patatas en la sartén", also: "[Pon/Echa] [las patatas/la patata/las papas] [en la sartén/a la sartén] | Pon en la sartén las patatas"}
       - choose:
           title: Послушайте
           free: true
@@ -288,18 +288,22 @@ lessons:
               explain: "El plato combinado trae carne, patatas y huevo."
             - q: "¿Cuál es la ___? (фирменное блюдо)"
               a: "especialidad de la casa | especialidad del restaurante"
+              also: "especialidad"
               explain: "¿Cuál es la especialidad de la casa?"
             - q: "De primero quiero una ___. (суп из морепродуктов)"
               a: "sopa de mariscos | sopa de marisco"
               explain: "De primero quiero una sopa de mariscos."
             - q: "Para desayunar pido ___ con aceite. (тост, гренка)"
               a: "pan tostado"
+              also: "tostadas | una tostada"
               explain: "Para desayunar pido pan tostado con aceite."
             - q: "Dejamos una ___ al camarero. (чаевые)"
               a: "propina"
+              also: "propinita"
               explain: "Dejamos una propina al camarero."
             - q: "Ya tienes la comida. ¡___! (Приятного аппетита!)"
               a: "Buen provecho"
+              also: "Que aproveche | Buen apetito"
               explain: "Ya tienes la comida. ¡Buen provecho!"
 
   - id: imperativo_usted
@@ -441,6 +445,7 @@ lessons:
           items:
             - q: "В итоге ничего не случилось. ___, no pasó nada."
               a: "Al final"
+              also: "Al fin y al cabo"
               format: "только пропущенное слово или выражение"
               explain: "Al final, no pasó nada. — В итоге ничего не случилось."
             - q: "Как страшно! Вот это испуг! ¡Qué ___!"
@@ -543,11 +548,13 @@ lessons:
           items:
             - q: "Позвони мне завтра."
               a: "Llámame mañana | Mañana llámame"
+              also: "Llámame por teléfono mañana"
               explain: "Llama + me → llámame."
               mistakes:
                 "me llama mañana": "В инструкции местоимение — в конце и слитно: **llámame**."
             - q: "Я дарю бабушке цветы."
               a: "Le regalo flores a mi abuela | A mi abuela le regalo flores | Le regalo unas flores a mi abuela"
+              also: "Regalo [flores/unas flores] a mi abuela | Le regalo [flores/unas flores] a la abuela | A mi abuela le regalo unas flores"
               explain: "Кому — le; a mi abuela уточняет."
       - build:
           title: Соберите фразу
@@ -596,6 +603,7 @@ lessons:
           items:
             - q: "Me gusta el ___ de este queso. (вкус)"
               a: "sabor"
+              also: "gusto"
               explain: "Me gusta el sabor de este queso."
             - q: "La sopa está demasiado ___. (солёный)"
               a: "salada"
@@ -611,6 +619,7 @@ lessons:
               explain: "¿La salsa es picante?"
             - q: "El postre está ___. (восхитительный (о еде))"
               a: "delicioso"
+              also: "buenísimo | riquísimo | rico | exquisito | muy bueno | muy rico"
               explain: "El postre está delicioso."
             - q: "Pon un poco de ___ en el huevo. (перец (специя))"
               a: "pimienta"
@@ -687,9 +696,11 @@ lessons:
           items:
             - q: "¿Qué puedes añadir al final, si quieres?"
               a: "Un poco más de sal o de vinagre | Un poco más de sal o vinagre | Más sal o vinagre | Sal o vinagre"
+              also: "(Puedes añadir )(un poco )más [de sal o de vinagre/sal o vinagre] | Sal o más vinagre | Un poco de sal o vinagre | Más sal o más vinagre | Un poco más de vinagre o de sal | Más vinagre o sal"
               explain: "…si quieres, añade un poco más de sal o de vinagre."
             - q: "Как в рецепте сказано «Положи всё в блендер»?"
               a: "Pon todo en la batidora"
+              also: "Ponlo todo en la batidora"
               explain: "Pon — особая форма poner."
               skill: imperativo_tu
       - choose:
@@ -740,14 +751,17 @@ lessons:
               explain: "Me caí en las escaleras. — Я упал на лестнице."
             - q: "Расскажу тебе, что со мной случилось. Te ___ qué me pasó."
               a: "cuento"
+              also: "explico | contaré | voy a contar"
               format: "только пропущенное слово или выражение"
               explain: "Te cuento qué me pasó. — Расскажу тебе, что со мной случилось."
             - q: "Ты опоздал на поезд? Как не повезло! ¿Perdiste el tren? ¡___!"
               a: "Qué mala suerte | Qué mala pata"
+              also: "Vaya mala suerte | Mala suerte | Qué mala fortuna"
               format: "только пропущенное слово или выражение"
               explain: "¿Perdiste el tren? ¡Qué mala suerte! — Ты опоздал на поезд? Как не повезло!"
             - q: "Хорошо, что у тебя был зонт. ___ que tenías paraguas."
               a: "Menos mal"
+              also: "Qué bien"
               format: "только пропущенное слово или выражение"
               explain: "Menos mal que tenías paraguas. — Хорошо, что у тебя был зонт."
 
@@ -799,6 +813,7 @@ lessons:
               task: "Скажите: купи картошку, лук и шесть яиц."
               skill: imperativo_tu
               write: "Compra patatas, [cebolla/una cebolla] y seis huevos | Compra seis huevos, patatas y [cebolla/una cebolla]"
+              also: "[Compra/Tienes que comprar/Necesitas/Hay que comprar] patatas, [cebolla/una cebolla/cebollas] y [seis/6] huevos | Compra (unas )patatas, (una )cebolla y 6 huevos | Compra [seis huevos, cebolla y patatas/seis huevos, una cebolla y patatas/cebolla, patatas y seis huevos/una cebolla, patatas y seis huevos] | Patatas, [cebolla/una cebolla] y seis huevos"
               format: инструкция
               mistakes:
                 "compras patatas cebolla y seis huevos": "Инструкция на «ты» — **compra**, без -s."
@@ -806,11 +821,13 @@ lessons:
               task: "Скажите: сначала почисти и нарежь картошку."
               skill: imperativo_tu
               write: "Primero(,) pela y corta las patatas | Primero(,) pela las patatas y córtalas | Pela y corta las patatas"
+              also: "[Primero tienes que/Tienes que/Primero hay que] pelar y cortar las patatas | [Primero pela/Pela] (las )patatas y [córtalas/después córtalas/luego córtalas] | Primero, pela las patatas, luego córtalas | [Pela/Primero pela] y corta (la )patata | Primero hay que pelar las patatas y cortarlas"
               format: первый шаг
             - say: "¿Y después? | А потом?"
               task: "Скажите: обжарь картошку с луком на сковороде."
               skill: imperativo_tu
               write: "Fríe las patatas [con/y] la cebolla en [la/una] sartén | Después(,) fríe las patatas [con/y] la cebolla en [la/una] sartén | Fríelas con la cebolla en [la/una] sartén"
+              also: "[Fríe/Después fríe/Luego fríe] [las patatas con cebolla/la cebolla y las patatas/la patata con la cebolla/las patatas con la cebolla/las patatas y la cebolla/las patatas junto con la cebolla] en [la/una] sartén | [Fríe/Después fríe/Luego fríe] en la sartén las patatas con (la )cebolla | [Después tienes que/Tienes que/Hay que] freír las patatas con (la )cebolla en [la/una] sartén"
               format: второй шаг
               mistakes:
                 "frie las patatas con la cebolla en la sartén": "Почти: в fríe нужен знак ударения — fr**í**e."
@@ -867,24 +884,31 @@ lessons:
               explain: "Ayer vimos una película de acción con muchas carreras."
             - q: "Era nuestra ___ comer juntos el domingo. (привычка, обычай)"
               a: "costumbre"
+              also: "tradición | rutina"
               explain: "Era nuestra costumbre comer juntos el domingo."
             - q: "Mi abuelo dejó el ___ en la mesa. (сигарета)"
               a: "cigarrillo"
+              also: "cigarro | pitillo"
               explain: "Mi abuelo dejó el cigarrillo en la mesa."
             - q: "El niño necesita ___ antes de salir. (писать (разг., детск.))"
               a: "hacer pis"
+              also: "hacer pipí"
               explain: "El niño necesita hacer pis antes de salir."
             - q: "Llegamos ___ agosto. (в конце (месяца, года))"
               a: "a finales de | a fines de"
+              also: "al final de | a final de"
               explain: "Llegamos a finales de agosto."
             - q: "Te llamé y viniste ___. (сразу же, тотчас)"
               a: "en seguida | enseguida"
+              also: "al momento | inmediatamente | de inmediato | al instante"
               explain: "Te llamé y viniste en seguida."
             - q: "No recuerdo ___ la fecha. (точно, ровно)"
               a: "exactamente"
+              also: "con exactitud"
               explain: "No recuerdo exactamente la fecha."
             - q: "Había un ___ gente en la fiesta. (куча, множество)"
               a: "montón de"
+              also: "gran cantidad de"
               explain: "Había un montón de gente en la fiesta."
 
   - id: vocab_consejos_normas
@@ -943,12 +967,15 @@ lessons:
           items:
             - q: "помнить о (инфинитив)"
               a: "acordarse de | acordarse"
+              also: "recordar"
               explain: "Acordarse de — помнить, вспоминать (о)."
             - q: "забывать о (инфинитив)"
               a: "olvidarse de | olvidarse"
+              also: "olvidar"
               explain: "Olvidarse de — забывать (о)."
             - q: "Это невозможно."
               a: "Es imposible | Esto es imposible"
+              also: "No es posible"
               explain: "Es imposible — это невозможно."
 
   - id: repaso_quedamos_1
@@ -979,14 +1006,17 @@ lessons:
           items:
             - q: "Не можешь прийти? Как жаль! ¿No puedes venir? ¡___!"
               a: "Qué pena"
+              also: "Qué lástima"
               format: "только пропущенное слово или выражение"
               explain: "¿No puedes venir? ¡Qué pena! — Не можешь прийти? Как жаль!"
             - q: "Может, сходим в кино? ¿___ vamos al cine?"
               a: "Por qué no | Y si"
+              also: "Qué tal si | Por qué no nos"
               format: "только пропущенное слово или выражение"
               explain: "¿Por qué no vamos al cine? — Может, сходим в кино?"
             - q: "Друг предлагает встретиться в шесть. Ответьте «Договорились» двумя словами. ¿A las seis? — ___."
               a: "De acuerdo | Vale | Está bien"
+              also: "De acuerdo, a las seis | Muy bien | Trato hecho | Hecho"
               format: "только пропущенное слово или выражение"
               explain: "¿A las seis? — De acuerdo."
             - q: "Спасибо за звонок. Gracias por la ___."
@@ -1050,12 +1080,15 @@ lessons:
           items:
             - q: "принесите мне (на «вы», одно слово)"
               a: "tráigame"
+              also: "me trae"
               explain: "Tráigame — принесите мне (usted)."
             - q: "Не беспокойся."
               a: "No te preocupes | No te preocupes, por favor"
+              also: "No te [preocupes/inquietes] | Tranquilo | Tranquila | No se preocupe"
               explain: "No te preocupes — не беспокойся."
             - q: "спроси его / её (одно слово)"
               a: "pregúntale"
+              also: "pregúntaselo"
               explain: "Pregúntale — спроси его / её."
 
   - id: escucha_vocab_consejos_normas
@@ -1279,14 +1312,17 @@ lessons:
           items:
             - q: "Том всегда очень пунктуален. Tom siempre es muy ___."
               a: "puntual"
+              also: "puntualísimo"
               format: "только пропущенное слово или выражение"
               explain: "Tom siempre es muy puntual. — Том всегда очень пунктуален."
             - q: "Мне нужно отменить встречу. Tengo que ___ la cita."
               a: "cancelar"
+              also: "anular | suspender"
               format: "только пропущенное слово или выражение"
               explain: "Tengo que cancelar la cita. — Мне нужно отменить встречу."
             - q: "Хочу договориться о встрече с Аной. Вставьте глагол и предлог. Quiero ___ Ana."
               a: "quedar con"
+              also: "citarme con | encontrarme con | verme con"
               format: "только пропущенное слово или выражение"
               explain: "Quiero quedar con Ana."
 
@@ -1305,27 +1341,34 @@ lessons:
           items:
             - q: "Платок мягкий на ощупь. El pañuelo es ___ al tocarlo. (мягкий, нежный)"
               a: "suave"
+              also: "blando"
               explain: "El pañuelo es suave al tocarlo."
             - q: "La toalla ya está ___. (сухой)"
               a: "seca"
               explain: "La toalla ya está seca."
             - q: "Este hotel es muy ___. (тихий, бесшумный)"
               a: "silencioso"
+              also: "tranquilo | callado"
               explain: "Este hotel es muy silencioso."
             - q: "Стой спокойно для фото. Обращаются к мальчику. Quédate ___ para la foto. (спокойный, неподвижный)"
               a: "quieto"
+              also: "tranquilo | parado | quietecito"
               explain: "Quédate quieto para la foto."
             - q: "Это сиденье неудобное. Este asiento es ___. (неудобный)"
               a: "incómodo"
+              also: "poco cómodo"
               explain: "Este asiento es incómodo."
             - q: "Мой район отличается от твоего. Впишите прилагательное «другой». Mi barrio es ___ al tuyo. (другой, отличный)"
               a: "distinto"
+              also: "diferente"
               explain: "Mi barrio es distinto al tuyo."
             - q: "Мне кажется, это справедливая цена. Me parece un precio ___. (точный, впритык)"
               a: "justo"
+              also: "correcto | adecuado"
               explain: "Me parece un precio justo."
             - q: "Здесь опасно переходить дорогу. Cruzar aquí es ___. (опасный)"
               a: "peligroso"
+              also: "arriesgado"
               explain: "Cruzar aquí es peligroso."
 
   - id: drill_recomiendo
@@ -1374,10 +1417,12 @@ lessons:
               skill: imperativo_tu
             - q: "Не беспокойся, я помню адрес."
               a: "No te preocupes, me acuerdo de la dirección | No te preocupes, recuerdo la dirección"
+              also: "No te preocupes, [me acuerdo de/recuerdo/ya recuerdo/ya me acuerdo de] [la dirección/las señas/tu dirección] | [Tranquilo/Tranquila], me acuerdo de la dirección"
               explain: "No te preocupes — не беспокойся; acordarse de — помнить."
               skill: le_les
             - q: "Принесите мне стакан воды, пожалуйста."
               a: "Tráigame un vaso de agua, por favor | Por favor, tráigame un vaso de agua"
+              also: "¿Me [trae/puede traer/da] un vaso de agua, por favor? | ¿Puede traerme un vaso de agua, por favor? | Tráigame, por favor, un vaso de agua | ¿Me podría traer un vaso de agua, por favor?"
               explain: "Tráigame — вежливый императив на usted."
               skill: imperativo_usted
       - build:
@@ -1410,7 +1455,7 @@ lessons:
           items:
             - say: "Corta la cebolla y pon todo en la sartén."
               a: "Corta la cebolla y pon todo en la sartén"
-              noaudio: {q: "Напишите по-испански: «Нарежь лук и выложи всё на сковороду».", a: "Corta la cebolla y pon todo en la sartén"}
+              noaudio: {q: "Напишите по-испански: «Нарежь лук и выложи всё на сковороду».", a: "Corta la cebolla y pon todo en la sartén", also: "[Corta/Pica] la cebolla y [pon todo/ponlo todo/échalo todo/echa todo] [en/a] la sartén"}
       - choose:
           title: Послушайте
           rule: none
@@ -1451,16 +1496,19 @@ lessons:
           items:
             - q: "Скажи мне правду."
               a: "Dime la verdad | Dime la verdad por favor | Por favor dime la verdad"
+              also: "Dime toda la verdad"
               skill: le_les
               mistakes:
                 "me di la verdad": "В инструкции местоимение — в конце и слитно: **dime**."
             - q: "Подпишите здесь, пожалуйста."
               a: "Firme aquí(,) por favor | Por favor(,) firme aquí"
+              also: "Firme usted aquí, por favor | ¿Puede firmar aquí, por favor? | ¿Me firma aquí, por favor?"
               skill: imperativo_usted
               mistakes:
                 "firma aquí por favor": "Firma — на «ты». На «вы» — **firme**."
             - q: "Принесите мне счёт, пожалуйста."
               a: "Tráigame la cuenta, por favor | Por favor, tráigame la cuenta"
+              also: "¿[Me trae/Me puede traer/Puede traerme/Nos trae/Me podría traer] la cuenta, por favor? | La cuenta, por favor | Tráiganos la cuenta, por favor | Tráigame, por favor, la cuenta"
               skill: imperativo_usted
       - build:
           title: Соберите фразу

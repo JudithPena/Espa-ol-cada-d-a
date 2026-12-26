@@ -74,11 +74,13 @@ lessons:
           items:
             - q: "Вас зовут Лусия. Представьтесь."
               a: "Me llamo Lucía | Hola, me llamo Lucía"
+              also: "[Soy/Mi nombre es] Lucía"
               mistakes:
                 "te llamas lucía": "Te llamas — «тебя зовут». О себе говорят **me llamo**: Me llamo Lucía."
                 "se llama lucía": "Se llama — «её (его) зовут». О себе говорят **me llamo**: Me llamo Lucía."
             - q: "Спросите ровесника: «Как тебя зовут?»"
               a: "¿Cómo te llamas? | Hola, ¿cómo te llamas?"
+              also: "¿Cuál es tu nombre? | ¿Tú cómo te llamas? | ¿Y tú, cómo te llamas?"
               explain: "На «ты» имя спрашивают так: ¿Cómo te llamas?"
               mistakes:
                 "como se llama usted": "Это вежливо на «вы». Ровеснику говорят **¿Cómo te llamas?**"
@@ -173,6 +175,7 @@ lessons:
           items:
             - q: "Ana: Hola, me llamo Ana. ¿Y tú? — Ответьте: вас зовут Пабло, вам очень приятно."
               a: "Me llamo Pablo. Encantado | Hola, me llamo Pablo. Encantado | Me llamo Pablo. Mucho gusto | Hola, me llamo Pablo. Mucho gusto | Hola, Ana. Me llamo Pablo. Encantado | Hola, Ana. Me llamo Pablo. Mucho gusto | Encantado. Me llamo Pablo | Me llamo Pablo. Encantado, Ana | Me llamo Pablo. Mucho gusto, Ana | Encantado, Ana. Me llamo Pablo | Mucho gusto. Me llamo Pablo | Mucho gusto, Ana. Me llamo Pablo | Hola, me llamo Pablo. Encantado, Ana | Hola, me llamo Pablo. Mucho gusto, Ana | Hola, Ana. Encantado. Me llamo Pablo | Hola, Ana. Mucho gusto. Me llamo Pablo"
+              also: "[Soy/Mi nombre es/Me llamo] Pablo. [Encantado/Mucho gusto/Un placer/Es un placer/Encantado de conocerte] | [Encantado/Mucho gusto/Un placer/Es un placer/Encantado de conocerte]. [Soy/Mi nombre es/Me llamo] Pablo"
               explain: "О себе — me llamo; Пабло — мужчина, поэтому encantado. Mucho gusto подходит всем."
               mistakes:
                 "me llamo pablo encantada": "Пабло — мужчина и говорит о себе, поэтому **encantado**. Encantada сказала бы женщина."
@@ -191,9 +194,11 @@ lessons:
           items:
             - q: "Ana: Me llamo Ana. — Ответьте (вы — женщина): «Очень приятно»."
               a: "Encantada | Mucho gusto"
+              also: "(Es )un placer | Encantada de conocerte | Mucho gusto en conocerte"
               mistakes: {"encantado": "Вы — женщина: **encantada**."}
             - q: "Pablo: Encantado. — Ответьте: «Взаимно»."
               a: "Igualmente"
+              also: "Lo mismo digo"
 
   - id: drill_nombres
     kind: practice
@@ -248,9 +253,10 @@ lessons:
             - say: "Igualmente"
               a: "Igualmente"
               explain: "Igualmente — «взаимно»."
-              noaudio: {q: "Напишите по-испански: «Взаимно».", a: "Igualmente"}
+              noaudio: {q: "Напишите по-испански: «Взаимно».", a: "Igualmente", also: "Lo mismo digo"}
             - q: "Спросите вежливо: «Как вас зовут?»"
               a: "¿Cómo se llama usted? | ¿Cómo se llama?"
+              also: "¿Cuál es su nombre? | ¿Usted cómo se llama?"
               skill: me_llamo
               explain: "Вежливо на «вы»: ¿Cómo se llama usted?"
       - build:
@@ -444,6 +450,7 @@ lessons:
           items:
             - q: "Её зовут Лусия."
               a: "Se llama Lucía | Ella se llama Lucía"
+              also: "Su nombre es Lucía"
               explain: "«Он», «она», «вы» — se llama: Se llama Lucía."
               mistakes:
                 "me llamo lucía": "Me llamo — «меня зовут». О другом человеке — **se llama**: Se llama Lucía."
@@ -518,6 +525,7 @@ lessons:
               explain: "О себе — me llamo."
             - q: "Спросите: «Кто это?»"
               a: "¿Quién es? | ¿Quién es él? | ¿Quién es ella?"
+              also: "¿Quién es [este/esta/ese/esa]?"
               skill: ser_forms
               explain: "«Кто это?» — ¿Quién es?"
       - choose:
@@ -627,10 +635,12 @@ lessons:
           items:
             - q: "Как дела? Так себе. ¿Qué tal? ___."
               a: "Regular"
+              also: "Así así | Más o menos | Ni bien ni mal"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué tal? Regular. — Как дела? Так себе."
             - q: "Спасибо. Не за что. Gracias. ___."
               a: "De nada"
+              also: "No hay de qué"
               format: "только пропущенное слово или выражение"
               explain: "Gracias. De nada. — Спасибо. Не за что."
 
@@ -699,15 +709,18 @@ lessons:
           items:
             - q: "В девять утра вы входите в класс. Скажите «доброе утро». Son las nueve de la mañana. ¡___! (доброе утро; добрый день (до обеда))"
               a: "Buenos días"
+              also: "Muy buenos días"
               explain: "Son las nueve de la mañana. ¡Buenos días!"
             - q: "В четыре часа дня вы встречаете преподавателя. Скажите «добрый день». Son las cuatro de la tarde. ¡___! (добрый день; добрый вечер (после обеда))"
               a: "Buenas tardes"
+              also: "Muy buenas tardes"
               explain: "Son las cuatro de la tarde. ¡Buenas tardes!"
             - q: "Уже темно. Пожелайте собеседнику доброй ночи. Es de noche. ¡___! (доброй ночи; добрый вечер (поздно))"
               a: "Buenas noches"
               explain: "Es de noche. ¡Buenas noches!"
             - q: "Вы уходите. Скажите «пока». Me voy. ¡___! (пока)"
               a: "Adiós"
+              also: "Hasta luego | Chao | Hasta pronto"
               explain: "Me voy. ¡Adiós!"
 
   - id: reading_presentarse
@@ -798,6 +811,7 @@ lessons:
               task: "Представьтесь: вас зовут Пабло."
               format: представление по-испански
               write: "Me llamo Pablo | Hola, me llamo Pablo | Soy Pablo | Hola, soy Pablo"
+              also: "[Me llamo/Soy/Mi nombre es] Pablo(, [encantado/mucho gusto/un placer]) | [Encantado/Mucho gusto], [me llamo/soy] Pablo | Pablo"
               skill: me_llamo
             - say: "Encantada, Pablo. | Очень приятно, Пабло."
               task: "Ответьте на «очень приятно»."
@@ -813,6 +827,7 @@ lessons:
             - say: "¡Igualmente, Pablo! ¿Qué tal? | Взаимно, Пабло! Как дела?"
               task: "Ответьте, что у вас всё очень хорошо."
               write: "Muy bien | Muy bien, gracias | Bien, gracias"
+              also: "[Todo muy bien/Estoy muy bien/Fenomenal/Genial/Estupendamente/Muy muy bien] | Muy bien, muchas gracias | Gracias, muy bien"
               skill: how_are_you
             - say: "¡Hasta luego, Pablo! | До встречи, Пабло!"
 
@@ -836,10 +851,12 @@ lessons:
               task: "Ответьте, что всё хорошо, поблагодарите и спросите «А вы?» на «вы»."
               format: ответ на «вы»
               write: "Bien, gracias. ¿Y usted? | Muy bien, gracias. ¿Y usted?"
+              also: "[Bien/Muy bien/Todo bien/Todo muy bien/Estoy bien/Estoy muy bien/Fenomenal/Genial], [gracias/muchas gracias], ¿y usted(, [cómo está/qué tal])? | Buenas noches, [bien/muy bien/todo bien], gracias, ¿y usted?"
               skill: tu_usted
             - say: "Muy bien, gracias. ¿Cómo se llama usted? | Очень хорошо, спасибо. Как вас зовут?"
               task: "Назовите себя: Карлос Лопес."
               write: "Me llamo Carlos López | Soy Carlos López | Carlos López"
+              also: "Mi nombre es Carlos López | Me llamo Carlos | Soy Carlos"
               skill: me_llamo
             - say: "Mucho gusto, señor López. | Очень приятно, сеньор Лопес."
               task: "Ответьте вежливо: «Взаимно»."
@@ -893,10 +910,12 @@ lessons:
               explain: "Yo soy Pablo / Soy Pablo."
             - q: "«Её зовут Мария»"
               a: "Se llama María | Ella se llama María"
+              also: "Su nombre es María"
               skill: me_llamo
               explain: "Она — se llama: Se llama María."
             - q: "«Очень приятно» (универсальная фраза)"
               a: "Mucho gusto | Encantado | Encantada"
+              also: "(Es )un placer"
               skill: encantado
               explain: "Mucho gusto подходит всем."
       - build:
@@ -949,17 +968,21 @@ lessons:
           items:
             - q: "Вы — Ана. Pablo: Hola, me llamo Pablo. ¿Y tú? — Представьтесь и скажите, что вам очень приятно."
               a: "Me llamo Ana. Encantada | (Hola, )me llamo Ana. [Encantada/Mucho gusto] | [Encantada/Mucho gusto]. Me llamo Ana"
+              also: "[Soy/Mi nombre es/Me llamo] Ana. [Encantada/Mucho gusto/Un placer/Encantada de conocerte] | [Encantada/Mucho gusto/Un placer/Encantada de conocerte]. [Soy/Mi nombre es/Me llamo] Ana"
               skill: encantado
               mistakes: {"me llamo ana encantado": "Ана — женщина: **encantada**."}
             - q: "Спросите пожилую сеньору, как её зовут (вежливо)."
               a: "¿Cómo se llama usted? | ¿Cómo se llama?"
+              also: "¿Cuál es su nombre? | ¿Usted cómo se llama?"
               skill: me_llamo
               mistakes: {"como te llamas": "С пожилой сеньорой — на «вы»: **¿Cómo se llama usted?**"}
             - q: "Скажите: «Его зовут Карлос»."
               a: "Se llama Carlos | Él se llama Carlos"
+              also: "Su nombre es Carlos"
               skill: me_llamo
             - q: "Скажите: «Это Лусия» (через ser)."
               a: "Es Lucía | Ella es Lucía"
+              also: "Esta es Lucía"
               skill: ser_forms
       - build:
           title: "Соберите фразы"

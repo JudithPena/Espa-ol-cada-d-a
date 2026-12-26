@@ -10,6 +10,7 @@
 - `styles/grammar.css`      — самостоятельный раздел грамматики, схемы дистанции, комиксы, карты-памятки
 - `js/core.js`              — утилиты, прогресс в localStorage, вход через Telegram, TTS озвучка, диалоги
 - `js/course_engine.js`     — генерация шагов, сценарий урока, навыки SRS, звук в заданиях, ход урока
+- `js/answer_forms.js`      — равноценные записи ответа ученика: что ещё считать верным при вводе
 - `js/home.js`              — шапка, панель вкладок, главный экран выбора разделов
 - `js/grammar_core.js`      — проверка ответов грамматики (`grammarResult`), политика диакритики, таблицы
 - `js/grammar_forms.js`     — поиск форм прошедших времён и ошибок в них в свободном тексте (`grammarForms`)
@@ -40,6 +41,7 @@ CSS_MODULES: tuple[str, ...] = (
 JS_MODULES: tuple[str, ...] = (
     "js/core.js",
     "js/course_engine.js",
+    "js/answer_forms.js",
     "js/home.js",
     "js/grammar_core.js",
     "js/grammar_forms.js",
