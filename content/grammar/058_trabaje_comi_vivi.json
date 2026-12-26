@@ -300,17 +300,55 @@
   "exercises": [
     {
       "id": "58.1",
-      "title": "58.1 · Говорим о том, что сделали вчера",
-      "instruction": "Используй нужное лицо, окончания indefinido и возвратные местоимения. В длинных предложениях заполняй несколько полей.",
+      "title": "58.1 · Отличи «вчера» от «сейчас»",
+      "instruction": "Расскажи о прошедших днях и научись слышать, кто и когда это сделал.",
       "theorySections": [
         0
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 3,
+          "name": "Заметь"
+        },
+        {
+          "at": 6,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Впиши форму прошедшего времени. Если пропусков несколько, заполни каждый отдельно; используй ударения á é í ó ú и ñ.",
-        "placeholder": "Форма прошедшего времени"
+        "instruction": "Впиши форму глагола в прошедшем времени.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "el despertador",
+            "будильник"
+          ],
+          [
+            "el pelo",
+            "волосы"
+          ],
+          [
+            "la fiesta",
+            "вечеринка"
+          ],
+          [
+            "tarde",
+            "поздно"
+          ]
+        ]
       },
       "preview": {
         "source": "Pablo y Mar ___ hace tres meses.",
@@ -322,25 +360,34 @@
         "translation": "Пабло и Мар поженились три месяца назад.",
         "targetPrefix": ""
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "В воскресенье утром я не выходил из дома и встал поздно.",
-          "prompt": "El domingo por la mañana yo no ___ y ___ tarde.",
+          "context": "Расскажи подруге о ленивом воскресенье.",
+          "prompt": "El domingo por la mañana no ___ de casa y ___ tarde.",
           "answers": [
             "salí me levanté"
           ],
-          "explain": "Yo: salir → salí; levantarse → me levanté. В обоих действиях речь о завершённом утре.",
+          "explain": "О себе у -ir окончание -í, у -ar — -é. Частица me стоит перед глаголом.",
           "sourceRef": "58.1.2a",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "El domingo por la mañana yo no ",
-            " y ",
-            " tarde."
-          ],
-          "gapWordCounts": [
-            1,
-            2
-          ],
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "salgo": {
+              "note": "Salgo — «выхожу» сейчас. Воскресенье прошло, поэтому salí."
+            },
+            "salió": {
+              "note": "Salió — это «он» или «она». О себе — salí."
+            },
+            "levanté": {
+              "note": "Вставать — levantarse, с частицей: me levanté."
+            },
+            "me levanto": {
+              "note": "Me levanto — «встаю» сейчас или обычно. О воскресенье — me levanté."
+            },
+            "se levantó": {
+              "note": "Se levantó — это «он» или «она». О себе — me levanté."
+            }
+          },
           "clues": [
             [
               "salir",
@@ -351,6 +398,15 @@
               "вставать"
             ]
           ],
+          "gapParts": [
+            "El domingo por la mañana no ",
+            " de casa y ",
+            " tarde."
+          ],
+          "gapWordCounts": [
+            1,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -362,98 +418,58 @@
           ]
         },
         {
-          "context": "Потом я помыл голову и позавтракал.",
-          "prompt": "Luego ___ el pelo y ___.",
+          "context": "Продолжай: что было дальше в то утро.",
+          "prompt": "Luego ___ el pelo, ___ y ___ a mi madre.",
           "answers": [
-            "me lavé desayuné"
+            "me lavé desayuné escribí"
           ],
-          "explain": "Yo: lavarse → me lavé; desayunar → desayuné. Местоимение me стоит перед глаголом.",
+          "explain": "Три действия подряд: -ar даёт -é, а -ir даёт -í.",
           "sourceRef": "58.1.2b",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "Luego ",
-            " el pelo y ",
-            "."
-          ],
-          "gapWordCounts": [
-            2,
-            1
-          ],
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "lavé": {
+              "note": "Мыть голову себе — lavarse, с частицей: me lavé."
+            },
+            "me lavó": {
+              "note": "Me lavó — «он мне помыл» или «она мне помыла». О себе — me lavé."
+            },
+            "desayuno": {
+              "note": "Desayuno — «завтракаю» сейчас. О прошедшем утре — desayuné."
+            },
+            "desayunó": {
+              "note": "Desayunó — это «он» или «она». О себе — desayuné."
+            },
+            "escribo": {
+              "note": "Escribo — «пишу» сейчас. О прошедшем утре — escribí."
+            },
+            "escribió": {
+              "note": "Escribió — это «он» или «она». О себе — escribí."
+            }
+          },
           "clues": [
             [
-              "lavarse",
-              "мыться"
+              "lavarse el pelo",
+              "мыть голову"
             ],
             [
               "desayunar",
               "завтракать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Потом я написал несколько писем.",
-          "prompt": "Después ___ algunas cartas.",
-          "answers": [
-            "escribí"
-          ],
-          "explain": "Escribir, yo в indefinido: escribí.",
-          "sourceRef": "58.1.2c",
-          "learningAction": "воспроизведение",
-          "clues": [
+            ],
             [
               "escribir",
               "писать"
             ]
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "В прошлом году мы видели Мерседес Сосу вживую.",
-          "prompt": "El año pasado nosotros ___ a Mercedes Sosa en directo.",
-          "answers": [
-            "vimos"
+          "gapParts": [
+            "Luego ",
+            " el pelo, ",
+            " y ",
+            " a mi madre."
           ],
-          "explain": "Ver → vimos для nosotros, без знака ударения.",
-          "sourceRef": "58.1.3",
-          "learningAction": "выбор по контексту",
-          "options": [
-            "vimos",
-            "vio",
-            "vi"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Йоланда и Артур жили в Аргентине до 1998 года.",
-          "prompt": "Yolanda y Arturo ___ en Argentina hasta 1998.",
-          "answers": [
-            "vivieron"
-          ],
-          "explain": "Третье лицо множественного: vivieron. Период до 1998 закончился.",
-          "sourceRef": "58.1.4",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
+          "gapWordCounts": [
+            2,
+            1,
+            1
           ],
           "inputChars": [
             "á",
@@ -466,18 +482,52 @@
           ]
         },
         {
-          "context": "Друзья спрашивают двоих знакомых, почему они вчера опоздали.",
-          "prompt": "—¿Qué os ___ ayer? —No ___ el despertador y ___ tarde.",
-          "translation": "— Что с вами вчера случилось? — Будильник не прозвенел, и мы пришли поздно.",
+          "context": "Вы с братом опоздали, и друзья спрашивают почему.",
+          "prompt": "— ¿Qué os ___ ayer? — No ___ el despertador y ___ tarde.",
           "answers": [
             "pasó sonó llegamos"
           ],
-          "explain": "Qué os pasó — что с вами случилось; будильник no sonó; мы llegamos tarde. Вопрос о трёх разных подлежащих.",
+          "explain": "Случилось «что-то», зазвонил будильник — это «он», поэтому -ó. Пришли вы вдвоём: llegamos.",
           "sourceRef": "58.1.5",
-          "learningAction": "применение данных",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "pasa": {
+              "note": "Pasa — «случается» сейчас. О вчерашнем дне — pasó."
+            },
+            "pasasteis": {
+              "note": "Действует не «вы», а «что»: что случилось — qué pasó."
+            },
+            "suena": {
+              "note": "Suena — «звонит» сейчас. О вчерашнем дне — sonó."
+            },
+            "suenó": {
+              "note": "Чередование ue бывает только в настоящем времени: sonó."
+            },
+            "llegaron": {
+              "note": "Llegaron — это «они». О себе и брате — llegamos."
+            },
+            "llegué": {
+              "note": "Llegué — «я», а вас двое: llegamos."
+            }
+          },
+          "translation": "— Что с вами вчера случилось? — Будильник не зазвонил, и мы опоздали.",
+          "clues": [
+            [
+              "pasar",
+              "случаться"
+            ],
+            [
+              "sonar",
+              "звонить"
+            ],
+            [
+              "llegar",
+              "приходить"
+            ]
+          ],
           "gapParts": [
-            "—¿Qué os ",
-            " ayer? —No ",
+            "— ¿Qué os ",
+            " ayer? — No ",
             " el despertador y ",
             " tarde."
           ],
@@ -486,19 +536,127 @@
             1,
             1
           ],
-          "clues": [
-            [
-              "pasar",
-              "случаться"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лола рассказывает о себе и о сестре.",
+          "prompt": "Кто и когда? Слушай конец глагола.",
+          "answers": [
+            "Я сейчас · Она вчера · Я вчера · Она вчера · Я вчера · Я сейчас"
+          ],
+          "explain": "Всю разницу несёт конец слова: hablo — «я говорю», hablé — «я поговорила», habló — «она поговорила».",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "Я сейчас",
+              "Я вчера",
+              "Она вчера"
             ],
-            [
-              "sonar",
-              "звенеть"
-            ],
-            [
-              "llegar",
-              "приходить"
+            "cards": [
+              {
+                "who": "Lola",
+                "es": "Hablo con Ana.",
+                "voice": true,
+                "column": 0,
+                "note": "Hablo: ударение в начале слова, «я говорю»."
+              },
+              {
+                "who": "Lola",
+                "es": "Habló con Ana.",
+                "voice": true,
+                "column": 2,
+                "note": "Habló: ударение на последнем слоге, «она поговорила»."
+              },
+              {
+                "who": "Lola",
+                "es": "Hablé con Ana.",
+                "voice": true,
+                "column": 1,
+                "note": "Hablé: на конце é, «я поговорила»."
+              },
+              {
+                "who": "Lola",
+                "es": "Trabajó en casa.",
+                "voice": true,
+                "column": 2,
+                "note": "Trabajó: ударение на последнем слоге, «она поработала»."
+              },
+              {
+                "who": "Lola",
+                "es": "Trabajé en casa.",
+                "voice": true,
+                "column": 1,
+                "note": "Trabajé: на конце é, «я поработала»."
+              },
+              {
+                "who": "Lola",
+                "es": "Trabajo en casa.",
+                "voice": true,
+                "column": 0,
+                "note": "Trabajo: ударение в середине слова, «я работаю»."
+              }
             ]
+          }
+        },
+        {
+          "context": "Сосед пишет: «Trabajamos hasta las nueve».",
+          "prompt": "Какое слово покажет, что это было вчера?",
+          "answers": [
+            "anoche"
+          ],
+          "explain": "Trabajamos — это и «работаем», и «поработали». Время подскажет слово рядом: anoche — «вчера вечером».",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "todos los días": {
+              "note": "Todos los días — «каждый день». Это привычка, с ней trabajamos звучит как «работаем»."
+            },
+            "ahora": {
+              "note": "Ahora — «сейчас». С ним trabajamos звучит как «работаем»."
+            }
+          },
+          "options": [
+            "anoche",
+            "todos los días",
+            "ahora"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Друг спрашивает тебя. Так ошибаются и сами испанцы, исправь форму.",
+          "prompt": "¿Con quién ___ el domingo?",
+          "answers": [
+            "saliste"
+          ],
+          "explain": "В indefinido у tú на конце нет s: saliste, hablaste, comiste.",
+          "sourceRef": "58.1.8",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "sales": {
+              "note": "Sales — «выходишь» сейчас или обычно. О воскресенье — saliste."
+            },
+            "salisteis": {
+              "note": "Salisteis — вопрос нескольким людям. Друг спрашивает тебя: saliste."
+            },
+            "salió": {
+              "note": "Salió — это «он» или «она». Вопрос тебе — saliste."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "¿Con quién ",
+            "salistes",
+            " el domingo?"
           ],
           "inputChars": [
             "á",
@@ -511,30 +669,55 @@
           ]
         },
         {
-          "context": "Спросите Галю и её друга, когда они познакомились, и ответьте за двоих.",
-          "prompt": "—¿Cuándo ___ Gala y tú? —___ en 1999.",
-          "translation": "— Когда вы с Галой познакомились? — Мы познакомились в 1999 году.",
+          "context": "Педро женат на Гале. Спроси, когда они познакомились.",
+          "prompt": "— ¿Cuándo ___ Gala y tú? — ___ en 1999.",
           "answers": [
-            "os conocisteis nos conocimos"
+            "os conocisteis Nos conocimos"
           ],
-          "explain": "Gala y tú = vosotros: os conocisteis. Ответ от двоих: nos conocimos.",
+          "explain": "Gala y tú — это vosotros, поэтому os conocisteis. Педро отвечает «мы»: nos conocimos.",
           "sourceRef": "58.1.6",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "—¿Cuándo ",
-            " Gala y tú? —",
-            " en 1999."
-          ],
-          "gapWordCounts": [
-            2,
-            2
-          ],
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "te conociste": {
+              "note": "Gala y tú — это двое, поэтому os conocisteis."
+            },
+            "conocisteis": {
+              "note": "Познакомиться друг с другом — conocerse, с частицей: os conocisteis."
+            },
+            "conocimos": {
+              "note": "Познакомиться друг с другом — conocerse, с частицей: nos conocimos."
+            },
+            "os conocéis": {
+              "note": "Os conocéis — «вы знакомы» сейчас. Как это началось — os conocisteis."
+            },
+            "nos conocemos": {
+              "note": "Nos conocemos — «мы знакомы» сейчас. О 1999 годе — nos conocimos."
+            }
+          },
+          "answerWarnings": {
+            "se conocieron": {
+              "preferred": "os conocisteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Cuándo se conocieron Gala y tú? — так спросят в Америке. В Испании друзьям говорят os conocisteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "translation": "— Когда вы с Галой познакомились? — Мы познакомились в 1999 году.",
           "clues": [
             [
               "conocerse",
               "познакомиться"
             ]
           ],
+          "gapParts": [
+            "— ¿Cuándo ",
+            " Gala y tú? — ",
+            " en 1999."
+          ],
+          "gapWordCounts": [
+            2,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -546,68 +729,56 @@
           ]
         },
         {
-          "context": "Вчера была вечеринка; собеседник спрашивает, когда она закончилась.",
-          "prompt": "—¿A qué hora ___ la fiesta anoche?",
-          "translation": "— Во сколько вчера вечером закончился праздник?",
+          "context": "Вчера была вечеринка, а Марк лёг спать рано.",
+          "prompt": "— ¿A qué hora ___ la fiesta anoche? — No lo sé, yo ___ a las doce.",
           "answers": [
-            "acabó"
+            "acabó me acosté"
           ],
-          "explain": "Подлежащее la fiesta, поэтому acabó с ударением на ó.",
-          "sourceRef": "58.1.7a",
-          "learningAction": "выбор по контексту",
+          "explain": "Закончилась вечеринка, это «она»: acabó. Марк говорит о себе: me acosté.",
+          "sourceRef": "58.1.7",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "acaba": {
+              "note": "Acaba — «заканчивается» сейчас. О вчерашнем вечере — acabó."
+            },
+            "acabaste": {
+              "note": "Acabaste — это «ты». Закончилась вечеринка: acabó."
+            },
+            "acabé": {
+              "note": "Acabé — это «я». Закончилась вечеринка: acabó."
+            },
+            "me acuesto": {
+              "note": "Me acuesto — «ложусь» обычно. О вчерашнем вечере — me acosté."
+            },
+            "me acuesté": {
+              "note": "Чередование ue бывает только в настоящем времени: me acosté."
+            },
+            "acosté": {
+              "note": "Лечь спать — acostarse, с частицей: me acosté."
+            },
+            "se acostó": {
+              "note": "Марк говорит о себе: me acosté."
+            }
+          },
+          "translation": "— Во сколько вчера закончилась вечеринка? — Не знаю, я лёг спать в двенадцать.",
           "clues": [
             [
               "acabar",
               "заканчиваться"
-            ]
-          ],
-          "options": [
-            "acabó",
-            "acabaste",
-            "acabaron"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Ответивший ушёл спать в полночь и не знает, когда закончилась вечеринка.",
-          "prompt": "—No lo sé. Yo ___ a las doce.",
-          "translation": "— Я не знаю. Я лёг спать в двенадцать.",
-          "answers": [
-            "me acosté"
-          ],
-          "explain": "Acostarse от yo → me acosté.",
-          "sourceRef": "58.1.7b",
-          "learningAction": "воспроизведение",
-          "clues": [
+            ],
             [
               "acostarse",
               "ложиться спать"
             ]
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "С кем ты выходил в воскресенье?",
-          "prompt": "¿Con quién ___ el domingo?",
-          "answers": [
-            "saliste"
+          "gapParts": [
+            "— ¿A qué hora ",
+            " la fiesta anoche? — No lo sé, yo ",
+            " a las doce."
           ],
-          "explain": "Salir, tú → saliste, без графического ударения.",
-          "sourceRef": "58.1.8",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "salir",
-              "выходить"
-            ]
+          "gapWordCounts": [
+            1,
+            2
           ],
           "inputChars": [
             "á",
@@ -620,104 +791,323 @@
           ]
         },
         {
-          "context": "Соседи недавно поженились.",
-          "prompt": "Как сказать о двух людях, поженившихся в прошлом году?",
+          "context": "В 1998 году Йоланда и Артуро уехали из Аргентины.",
+          "prompt": "___.",
           "answers": [
-            "Se casaron el año pasado."
+            "Yolanda y Arturo vivieron en Argentina hasta 1998"
           ],
-          "explain": "Для ellos возвратное местоимение se и окончание -aron.",
-          "sourceRef": "extra",
-          "learningAction": "выбор",
-          "options": [
-            "Se casaron el año pasado.",
-            "Me casé el año pasado.",
-            "Se casa el año pasado."
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Вчера он работал до девяти.",
-          "prompt": "Ayer él ___ hasta las nueve.",
-          "answers": [
-            "trabajó"
-          ],
-          "explain": "В indefinido третье лицо trabajar → trabajó. Ударение на ó.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ]
-        },
-        {
-          "context": "Собери фразу «Вчера мы поели в ресторане».",
-          "prompt": "Собери предложение по ситуации.",
-          "answers": [
-            "ayer comimos en un restaurante"
-          ],
-          "explain": "Comer для nosotros → comimos, ayer обозначает прошлое.",
-          "sourceRef": "extra",
+          "explain": "Жизнь в Аргентине закончилась в 1998 году. Их двое, поэтому vivieron.",
+          "sourceRef": "58.1.4",
           "learningAction": "построение фразы",
+          "mistakes": {
+            "vivió": {
+              "note": "Vivió — об одном человеке, а их двое: vivieron."
+            },
+            "viven": {
+              "note": "Viven — «живут» сейчас, а они уже уехали: vivieron."
+            }
+          },
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
-            "ayer",
-            "comimos",
+            "Yolanda",
+            "y",
+            "Arturo",
+            "vivieron",
             "en",
-            "un",
-            "restaurante",
-            "comemos",
-            "comieron"
+            "Argentina",
+            "hasta",
+            "1998",
+            "vivió",
+            "viven"
+          ]
+        },
+        {
+          "context": "У Марты всё по расписанию, но вчера вышло иначе.",
+          "prompt": "Marta siempre desayuna a las ocho y come en casa. Ayer ___ a las diez y ___ en un bar.",
+          "answers": [
+            "desayunó comió"
+          ],
+          "explain": "Привычка стоит в настоящем времени, а вчерашний день — в indefinido: -ar даёт -ó, а -er даёт -ió.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "desayuna": {
+              "note": "Desayuna — привычка. О вчерашнем дне — desayunó."
+            },
+            "desayuno": {
+              "note": "Без знака ударения это «я завтракаю». О Марте вчера — desayunó."
+            },
+            "desayuné": {
+              "note": "Desayuné — это «я». О Марте — desayunó."
+            },
+            "come": {
+              "note": "Come — привычка. О вчерашнем дне — comió."
+            },
+            "comí": {
+              "note": "Comí — это «я». О Марте — comió."
+            },
+            "comó": {
+              "note": "Comer — глагол на -er, окончание -ió: comió."
+            }
+          },
+          "gapParts": [
+            "Marta siempre desayuna a las ocho y come en casa. Ayer ",
+            " a las diez y ",
+            " en un bar."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
       ]
     },
     {
       "id": "58.2",
-      "title": "58.2 · Переспрашиваем собеседника о прошлом",
-      "instruction": "Прочитай сообщение человека и запиши вопрос к нему: говорящий рассказывает от первого лица, а ты обращаешься к нему на tú или к группе на vosotros.",
+      "title": "58.2 · Расспроси Лолу о поездке",
+      "instruction": "Отвечай Лоле о себе и спрашивай её: иногда она пишет об одной себе, а иногда — вместе с сестрой.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 1,
+          "name": "Проживи"
+        },
+        {
+          "at": 9,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Лола",
+        "note": "Вернулась с Кубы вместе с сестрой Сарой"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Впиши форму прошедшего времени. Если пропусков несколько, заполни каждый отдельно; используй ударения á é í ó ú и ñ.",
-        "placeholder": "Форма прошедшего времени"
+        "instruction": "Впиши форму глагола в прошедшем времени.",
+        "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Ayer conocí a Donato. —¿A quién ___ ayer?",
-        "sentenceParts": [
-          "Ayer conocí a Donato. —¿A quién ",
-          " ayer?"
-        ],
-        "answer": "conociste",
-        "translation": "Вчера я познакомился с Донато. — С кем ты познакомился вчера?",
-        "targetPrefix": ""
-      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Группа друзей говорит: «El domingo dimos un paseo por el Malecón». Ты обращаешься к группе на vosotros.",
-          "prompt": "—¿Por dónde ___ un paseo el domingo?",
-          "translation": "— Где вы прогулялись в воскресенье?",
+          "context": "Лола скоро напишет, а пока вспомни правописание.",
+          "prompt": "Что появится на письме в форме «я»?",
           "answers": [
-            "disteis"
+            "-qué · -gué · -cé · -qué · -gué · -cé"
           ],
-          "explain": "Dar для vosotros → disteis, без графического ударения. Спрашивающий не включён в группу.",
+          "explain": "Буквы меняются только в форме «я»: перед é нужно сохранить звук. В остальных лицах всё обычно: buscaste, jugó, cruzamos.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "-qué",
+              "-gué",
+              "-cé"
+            ],
+            "cards": [
+              {
+                "es": "buscar",
+                "ru": "искать",
+                "column": 0,
+                "note": "Busqué: чтобы сохранить звук «к», пишут qu."
+              },
+              {
+                "es": "jugar",
+                "ru": "играть",
+                "column": 1,
+                "note": "Jugué: u не читается, она сохраняет звук «г»."
+              },
+              {
+                "es": "cruzar",
+                "ru": "переходить, пересекать",
+                "column": 2,
+                "note": "Crucé: перед e вместо z пишут c."
+              },
+              {
+                "es": "tocar",
+                "ru": "трогать; играть на инструменте",
+                "column": 0,
+                "note": "Toqué: чтобы сохранить звук «к», пишут qu."
+              },
+              {
+                "es": "pagar",
+                "ru": "платить",
+                "column": 1,
+                "note": "Pagué: u не читается, она сохраняет звук «г»."
+              },
+              {
+                "es": "comenzar",
+                "ru": "начинать",
+                "column": 2,
+                "note": "Comencé: перед e вместо z пишут c, а чередование ie пропадает."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Поездка в Валенсию удалась, а поезд обратно пришёл вчера ночью.",
+          "prompt": "¡Genial! ___ a casa anoche a las once.",
+          "answers": [
+            "Llegué"
+          ],
+          "explain": "У llegar в форме «я» появляется u: llegué. Она не читается, а сохраняет звук «г».",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "llegé": {
+              "note": "Без ещё одной буквы g перед e читается как «х»."
+            },
+            "llego": {
+              "note": "Llego — «приезжаю» сейчас.",
+              "reply": "¿Ahora? ¿Todavía no estás en casa?"
+            },
+            "llegó": {
+              "note": "Llegó — это «он» или «она».",
+              "reply": "¿Quién? ¿Y tú?"
+            },
+            "llegue": {
+              "note": "Без знака ударения это уже другая форма глагола."
+            }
+          },
+          "retryHint": "Говори о себе. После g перед é нужна ещё одна буква.",
+          "lines": [
+            {
+              "es": "¡Hola!"
+            },
+            {
+              "es": "¿Qué tal el viaje?",
+              "voice": true
+            }
+          ],
+          "clues": [
+            [
+              "llegar",
+              "приезжать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В телефоне больше двухсот новых снимков.",
+          "prompt": "Sí, ___ más de doscientas.",
+          "answers": [
+            "saqué"
+          ],
+          "explain": "У sacar в форме «я» пишут qu: saqué. В остальных формах c остаётся: sacaste, sacó.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "sacé": {
+              "note": "Перед e буква c читается мягко, и звук «к» пропадает."
+            },
+            "sacó": {
+              "note": "Sacó — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermano?"
+            },
+            "saco": {
+              "note": "Saco — «фотографирую» сейчас.",
+              "reply": "¿Ahora? ¿Todavía?"
+            },
+            "sacaste": {
+              "note": "Sacaste — это «ты», а речь о тебе.",
+              "reply": "¿Yo? ¡Yo pregunto por ti!"
+            }
+          },
+          "retryHint": "Говори о себе. Перед é звук «к» пишут двумя буквами.",
+          "lines": [
+            {
+              "es": "¡Qué bien! ¿Y sacaste fotos?"
+            }
+          ],
+          "clues": [
+            [
+              "sacar fotos",
+              "фотографировать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лола пишет о себе и о сестре. Спроси, где они гуляли.",
+          "prompt": "¡Qué bien! ¿Por dónde ___ el paseo?",
+          "answers": [
+            "disteis",
+            "dieron"
+          ],
+          "explain": "Лола пишет dimos — «мы», значит, вопрос к двоим: disteis. Dar берёт окончания глаголов на -er и -ir.",
           "sourceRef": "58.2.2",
-          "learningAction": "преобразование",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "diste": {
+              "note": "Diste — вопрос одной Лоле, а гуляли двое.",
+              "reply": "¿Yo sola? No, con Sara."
+            },
+            "dasteis": {
+              "note": "У dar окончания как у глаголов на -er и -ir."
+            },
+            "dimos": {
+              "note": "Dimos — это «мы», а гуляли они.",
+              "reply": "¿Tú también? ¡Pero si estabas en Valencia!"
+            },
+            "dais": {
+              "note": "Dais — «гуляете» сейчас или обычно.",
+              "reply": "¿Ahora? Ahora estamos en casa."
+            }
+          },
+          "retryHint": "Вопрос к двоим, на «ты». У dar окончания как у глаголов на -er и -ir.",
+          "lines": [
+            {
+              "es": "¡Quiero verlas! Sara y yo volvimos ayer de Cuba."
+            },
+            {
+              "es": "El domingo dimos un paseo precioso por La Habana."
+            }
+          ],
+          "answerWarnings": {
+            "dieron": {
+              "preferred": "disteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Por dónde dieron el paseo? — так спросят двух друзей в Америке. В Испании говорят disteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
           "clues": [
             [
               "dar un paseo",
@@ -735,15 +1125,48 @@
           ]
         },
         {
-          "context": "Человек рассказывает: «De joven, viví seis meses en Chile». Уточни у него место.",
-          "prompt": "—¿Dónde ___ de joven?",
-          "translation": "— Где ты жил в молодости?",
+          "context": "Скорее узнай, что это было.",
+          "prompt": "¿Qué ___?",
           "answers": [
-            "viviste"
+            "visteis",
+            "vieron"
           ],
-          "explain": "Вопрос к tú: vivir → viviste.",
-          "sourceRef": "58.2.3",
-          "learningAction": "преобразование",
+          "explain": "Снова «мы» у Лолы, поэтому вопрос к двоим: visteis. У ver короткие формы, без лишней e.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "viste": {
+              "note": "Viste — вопрос одной Лоле, а видели обе.",
+              "reply": "¿Yo? ¡Las dos!"
+            },
+            "veisteis": {
+              "note": "У ver короткие формы, лишняя гласная перед окончанием не нужна."
+            },
+            "veis": {
+              "note": "Veis — «видите» сейчас.",
+              "reply": "¿Ahora? ¡La maleta sin abrir!"
+            }
+          },
+          "retryHint": "Вопрос к двоим, на «ты». У ver короткие формы.",
+          "lines": [
+            {
+              "es": "Por el Malecón, la avenida junto al mar. ¡Y vimos algo increíble!"
+            }
+          ],
+          "answerWarnings": {
+            "vieron": {
+              "preferred": "visteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Qué vieron? — так спросят двух друзей в Америке. В Испании говорят visteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "clues": [
+            [
+              "ver",
+              "видеть"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -752,67 +1175,83 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
           ]
         },
         {
-          "context": "Собеседница говорит: «El año pasado trabajé en una academia». Спроси, где она работала.",
-          "prompt": "—¿Dónde ___ el año pasado?",
-          "translation": "— Где ты работал в прошлом году?",
+          "context": "Теперь Лола пишет только о себе. Узнай, с кем она познакомилась.",
+          "prompt": "___",
           "answers": [
-            "trabajaste"
+            "¿A quién conociste?"
           ],
-          "explain": "Trabajar для tú → trabajaste.",
-          "sourceRef": "58.2.4",
-          "learningAction": "преобразование",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
+          "explain": "Лола пишет conocí — «я», поэтому вопрос к ней одной: conociste.",
+          "sourceRef": "58.2.1",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "¿A quién conocisteis?": {
+              "note": "Это вопрос к двоим, а Лола пишет о себе одной.",
+              "reply": "¿Quiénes? ¡Solo yo!"
+            },
+            "¿A quién conoció?": {
+              "note": "Это вопрос о ком-то третьем: «он» или «она».",
+              "reply": "¿Quién? ¿Sara? No, yo."
+            }
+          },
+          "retryHint": "Лола пишет о себе одной. Вопрос к ней на «ты».",
+          "lines": [
+            {
+              "es": "¡Delfines! Muy cerca de la playa. Y el lunes conocí a alguien especial."
+            }
           ],
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ]
-        },
-        {
-          "context": "Собеседник говорит: «Anoche hablé con Alicia». Ты спрашиваешь, с кем.",
-          "prompt": "—¿Con quién ___ anoche?",
-          "translation": "— С кем ты разговаривал вчера вечером?",
-          "answers": [
-            "hablaste"
-          ],
-          "explain": "Hablé → hablaste, так как вопрос к tú.",
-          "sourceRef": "58.2.5",
-          "learningAction": "выбор по контексту",
           "options": [
-            "hablaste",
-            "habló",
-            "hablasteis"
+            "¿A quién conociste?",
+            "¿A quién conocisteis?",
+            "¿A quién conoció?"
           ],
           "interaction": "choice"
         },
         {
-          "context": "Двое друзей рассказывают: «La semana pasada comimos en un mesón». Спроси обоих на vosotros.",
-          "prompt": "—¿Dónde ___ la semana pasada?",
-          "translation": "— Где вы ели на прошлой неделе?",
+          "context": "Спроси, о чём Лола и Донато говорили.",
+          "prompt": "¿De qué ___?",
           "answers": [
-            "comisteis"
+            "hablasteis",
+            "hablaron"
           ],
-          "explain": "Comer для vosotros → comisteis.",
-          "sourceRef": "58.2.6",
-          "learningAction": "преобразование",
+          "explain": "Говорили Лола и Донато, поэтому вопрос к двоим: hablasteis.",
+          "sourceRef": "58.2.5",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "hablaste": {
+              "note": "Hablaste — вопрос одной Лоле, а говорили двое.",
+              "reply": "¿Yo sola? No, él también habló mucho."
+            },
+            "habláis": {
+              "note": "Habláis — «говорите» обычно.",
+              "reply": "¿Siempre? ¡De todo!"
+            },
+            "hablastes": {
+              "note": "Без i перед последней s такой формы нет."
+            }
+          },
+          "retryHint": "Лола пишет «мы»: она и Донато. Вопрос к двоим, на «ты».",
+          "lines": [
+            {
+              "es": "A Donato, un músico. Anoche hablamos más de una hora por teléfono."
+            }
+          ],
+          "answerWarnings": {
+            "hablaron": {
+              "preferred": "hablasteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿De qué hablaron? — так спросят двух друзей в Америке. В Испании говорят hablasteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "clues": [
+            [
+              "hablar",
+              "говорить"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -821,70 +1260,44 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "comer",
-              "есть, обедать"
-            ]
           ]
         },
         {
-          "context": "Друзья говорят: «El sábado pasamos el día con Araceli». Ты спрашиваешь этих друзей.",
-          "prompt": "—¿Con quién ___ el día el sábado?",
-          "translation": "— С кем вы провели день в субботу?",
-          "answers": [
-            "pasasteis"
-          ],
-          "explain": "Pasar для vosotros → pasasteis, вопрос о прошедшей субботе.",
-          "sourceRef": "58.2.7",
-          "learningAction": "преобразование",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "pasar",
-              "проводить время"
-            ]
-          ]
-        },
-        {
-          "context": "Собеседник сказал: «Di una fiesta hace una semana». Спроси, когда это было.",
-          "prompt": "—¿Cuándo ___ una fiesta?",
-          "translation": "— Когда ты устроил праздник?",
+          "context": "Лола снова пишет только о себе. Узнай, что это был за подарок.",
+          "prompt": "¡Qué detalle! ¿Qué le ___?",
           "answers": [
             "diste"
           ],
-          "explain": "Dar: yo → di, tú → diste; вопрос к собеседнику.",
-          "sourceRef": "58.2.8",
-          "learningAction": "выбор по контексту",
-          "options": [
-            "diste",
-            "di",
-            "dio"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Вчера я сделал фотографию.",
-          "prompt": "Ayer yo ___ una foto.",
-          "answers": [
-            "saqué"
-          ],
-          "explain": "Sacar, yo → saqué, орфографическое c → qu.",
+          "explain": "Лола пишет di — «я», поэтому вопрос к ней одной: diste.",
           "sourceRef": "extra",
-          "learningAction": "воспроизведение",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "disteis": {
+              "note": "Disteis — вопрос к двоим, а подарок был только от Лолы.",
+              "reply": "¿Quiénes? ¡Solo yo!"
+            },
+            "daste": {
+              "note": "У dar окончания как у глаголов на -er и -ir."
+            },
+            "dio": {
+              "note": "Dio — это «он» или «она».",
+              "reply": "¿Quién? ¿Donato?"
+            },
+            "das": {
+              "note": "Das — «даришь» сейчас или обычно.",
+              "reply": "¿Todos los días? ¡No!"
+            }
+          },
+          "retryHint": "Вопрос к одной Лоле. У dar окончания как у глаголов на -er и -ir.",
+          "lines": [
+            {
+              "es": "De música y de viajes. Ah, y el último día le di un regalo."
+            }
+          ],
           "clues": [
             [
-              "sacar",
-              "вынимать; делать фото"
+              "dar",
+              "дарить, давать"
             ]
           ],
           "inputChars": [
@@ -898,30 +1311,46 @@
           ]
         },
         {
-          "context": "Вчера Кармен начала читать текст.",
-          "prompt": "Ayer Carmen ___ a leer el texto.",
+          "context": "Первый урок испанского был у тебя в январе.",
+          "prompt": "___ en enero.",
           "answers": [
-            "empezó"
+            "Empecé"
           ],
-          "explain": "Carmen — ella, поэтому empezó. Изменение z → c нужно только в yo: empecé.",
+          "explain": "Перед é вместо z пишут c, а чередование ie пропадает: empiezo, но empecé.",
           "sourceRef": "extra",
-          "learningAction": "смысловой контраст",
-          "options": [
-            "empezó",
-            "empecé",
-            "empezaste"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "empezé": {
+              "note": "Перед e вместо z пишут другую букву."
+            },
+            "empiezo": {
+              "note": "Empiezo — «начинаю» сейчас.",
+              "reply": "¿Ahora? ¡Pero si escribes muy bien!"
+            },
+            "empiecé": {
+              "note": "Чередование ie бывает только в настоящем времени."
+            },
+            "empezó": {
+              "note": "Empezó — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermano?"
+            }
+          },
+          "retryHint": "Говори о себе. Перед é вместо z пишут другую букву, чередования нет.",
+          "lines": [
+            {
+              "es": "¡Mi libro favorito! Bueno, basta de Cuba."
+            },
+            {
+              "es": "¿Cuándo empezaste a estudiar español?",
+              "voice": true
+            }
           ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Я пришёл домой в семь.",
-          "prompt": "Yo ___ a casa a las siete.",
-          "answers": [
-            "llegué"
+          "clues": [
+            [
+              "empezar",
+              "начинать"
+            ]
           ],
-          "explain": "Llegar в yo: llegué — gu сохраняет произношение.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -930,83 +1359,168 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Лола спрашивает о вчерашнем вечере.",
+          "prompt": "Ответь одной или двумя фразами.",
+          "answers": [
+            "No, me quedé en casa. Cené pronto y vi una película."
           ],
-          "clues": [
-            [
-              "llegar",
-              "приходить, приезжать"
+          "explain": "Вчерашний вечер закончился, поэтому каждое действие — в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¡Pues escribes muy bien! ¿Y anoche? ¿Saliste con alguien?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué bien! Un beso, hablamos pronto."
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две разные формы indefinido о себе",
+                "tense": "indefinido",
+                "count": 2,
+                "self": true
+              }
             ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
       ]
     },
     {
       "id": "58.3",
-      "title": "58.3 · Ночная история: события одно за другим",
-      "instruction": "Продолжи историю после фразы «Una noche me despertó un ruido». У каждой сцены свой действующий персонаж.",
+      "title": "58.3 · Расскажи ночную историю",
+      "instruction": "Впиши глаголы по порядку и следи, кто действует: Диего или фигура за окном.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Собери"
+        },
+        {
+          "at": 9,
+          "name": "Заметь"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "Ночная история",
+        "note": "Рассказывает Диего"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Впиши форму прошедшего времени. Если пропусков несколько, заполни каждый отдельно; используй ударения á é í ó ú и ñ.",
-        "placeholder": "Форма прошедшего времени"
+        "instruction": "Впиши форму глагола в прошедшем времени.",
+        "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Una noche me ___ un ruido.",
-        "sentenceParts": [
-          "Una noche me ",
-          " un ruido."
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
         ],
-        "answer": "despertó",
-        "translation": "Однажды ночью меня разбудил шум.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "el ruido",
+            "шум"
+          ],
+          [
+            "la ventana",
+            "окно"
+          ],
+          [
+            "el susto",
+            "испуг"
+          ],
+          [
+            "la nota",
+            "записка"
+          ],
+          [
+            "las llaves",
+            "ключи"
+          ],
+          [
+            "el vecino, la vecina",
+            "сосед, соседка"
+          ]
+        ]
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Я встал и пошёл к двери.",
-          "prompt": "___ y fui hacia la puerta.",
+          "context": "Диего рассказывает о себе.",
+          "prompt": "___ y después ___ la luz.",
           "answers": [
-            "Me levanté"
+            "Me levanté encendí"
           ],
-          "explain": "Levantarse, yo → me levanté. Рассказчик совершил действие сам.",
-          "sourceRef": "58.3.2",
+          "explain": "Диего говорит «я», поэтому me levanté и encendí. Чередование ie из enciendo пропадает.",
+          "sourceRef": "58.3.2+3",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "levanté": {
+              "note": "Вставать — levantarse, с частицей: me levanté."
+            },
+            "se levantó": {
+              "note": "Диего говорит о себе: me levanté."
+            },
+            "me levanto": {
+              "note": "Me levanto — настоящее время. В этом рассказе всё уже случилось: me levanté."
+            },
+            "enciendí": {
+              "note": "Чередование ie бывает только в настоящем времени: encendí."
+            },
+            "enciendo": {
+              "note": "Enciendo — настоящее время. В этом рассказе всё уже случилось: encendí."
+            },
+            "encendió": {
+              "note": "Диего говорит о себе: encendí."
+            }
+          },
+          "lines": [
+            {
+              "es": "Una noche me despertó un ruido."
+            }
+          ],
           "clues": [
             [
               "levantarse",
               "вставать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Потом я включил свет.",
-          "prompt": "Después ___ la luz.",
-          "answers": [
-            "encendí"
-          ],
-          "explain": "Encender для yo → encendí.",
-          "sourceRef": "58.3.3",
-          "learningAction": "воспроизведение",
-          "clues": [
+            ],
             [
               "encender",
               "включать"
             ]
           ],
+          "gapParts": [
+            "",
+            " y después ",
+            " la luz."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1018,75 +1532,145 @@
           ]
         },
         {
-          "context": "Я подошёл к окну.",
-          "prompt": "Yo ___ a la ventana.",
+          "context": "Диего идёт смотреть, что там за окном.",
+          "prompt": "___ a la ventana y ___ una figura blanca en la calle.",
           "answers": [
-            "me acerqué"
+            "Me acerqué vi"
           ],
-          "explain": "Acercarse для yo: me acerqué, c → qu сохраняет произношение.",
-          "sourceRef": "58.3.4",
-          "learningAction": "выбор",
-          "options": [
-            "me acerqué",
-            "se acercó",
-            "me acercó"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "На улице я увидел фигуру в белом.",
-          "prompt": "En la calle ___ una figura vestida de blanco.",
-          "answers": [
-            "vi"
-          ],
-          "explain": "Ver от yo → vi без графического ударения.",
-          "sourceRef": "58.3.5",
+          "explain": "У acercarse в форме «я» пишут qu: me acerqué. Vi — один слог, без знака ударения.",
+          "sourceRef": "58.3.4+5",
           "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "mistakes": {
+            "me acercé": {
+              "note": "Чтобы сохранить звук «к», перед é пишут qu: me acerqué."
+            },
+            "acerqué": {
+              "note": "Подойти — acercarse, с частицей: me acerqué."
+            },
+            "se acercó": {
+              "note": "Se acercó — «он подошёл». Диего говорит о себе: me acerqué."
+            },
+            "ví": {
+              "note": "Vi — один слог, знак ударения не нужен."
+            },
+            "vio": {
+              "note": "Vio — это «он» или «она». Диего говорит о себе: vi."
+            },
+            "veí": {
+              "note": "У ver короткая форма: vi."
+            }
+          },
           "clues": [
+            [
+              "acercarse",
+              "подходить"
+            ],
             [
               "ver",
               "видеть"
             ]
+          ],
+          "gapParts": [
+            "",
+            " a la ventana y ",
+            " una figura blanca en la calle."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Когда фигура меня увидела, она подняла руку.",
-          "prompt": "Cuando la figura me ___, levantó la mano.",
+          "context": "Теперь действует фигура.",
+          "prompt": "La figura también me ___ y me ___ con la mano.",
           "answers": [
-            "vio"
+            "vio llamó"
           ],
-          "explain": "Фигура — третье лицо; ver → vio, без ударения.",
-          "sourceRef": "58.3.6",
-          "learningAction": "выбор",
-          "options": [
-            "vio",
-            "vi",
-            "vió"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Она поманила меня рукой.",
-          "prompt": "Me ___ con la mano.",
-          "answers": [
-            "llamó"
-          ],
-          "explain": "Llamar для ella → llamó: «она поманила меня».",
-          "sourceRef": "58.3.7",
-          "learningAction": "воспроизведение",
+          "explain": "Фигура — это «она»: vio без знака ударения, llamó со знаком.",
+          "sourceRef": "58.3.6+7",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "vi": {
+              "note": "Vi — «я увидел». Здесь смотрит фигура: vio."
+            },
+            "vió": {
+              "note": "Vio — один слог, знак ударения не нужен."
+            },
+            "llamé": {
+              "note": "Llamé — «я позвал». Здесь зовёт фигура: llamó."
+            },
+            "llamo": {
+              "note": "Без знака ударения это «я зову». О фигуре — llamó."
+            },
+            "llama": {
+              "note": "Llama — настоящее время. В этом рассказе всё уже случилось: llamó."
+            }
+          },
           "clues": [
             [
+              "ver",
+              "видеть"
+            ],
+            [
               "llamar con la mano",
-              "поманить рукой"
+              "подзывать рукой"
+            ]
+          ],
+          "gapParts": [
+            "La figura también me ",
+            " y me ",
+            " con la mano."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Диего не ждал такого.",
+          "prompt": "¡Qué susto! ___ un grito.",
+          "answers": [
+            "Di"
+          ],
+          "explain": "Dar берёт окончания глаголов на -er и -ir: di. Один слог пишут без знака ударения.",
+          "sourceRef": "58.3.8",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "dí": {
+              "note": "Di — один слог, знак ударения не нужен."
+            },
+            "dé": {
+              "note": "Dar берёт окончания глаголов на -er и -ir: di."
+            },
+            "dio": {
+              "note": "Dio — это «он» или «она». Диего говорит о себе: di."
+            },
+            "doy": {
+              "note": "Doy — настоящее время. В этом рассказе всё уже случилось: di."
+            }
+          },
+          "clues": [
+            [
+              "dar un grito",
+              "вскрикнуть"
             ]
           ],
           "inputChars": [
@@ -1100,152 +1684,308 @@
           ]
         },
         {
-          "context": "Я вскрикнул.",
-          "prompt": "Yo ___ un grito.",
-          "answers": [
-            "di"
-          ],
-          "explain": "Dar un grito — вскрикнуть. Yo → di, без ударения.",
-          "sourceRef": "58.3.8",
-          "learningAction": "выбор",
-          "options": [
-            "di",
-            "dio",
-            "dí"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Фигура быстро удалилась.",
+          "context": "Фигура испугалась крика.",
           "prompt": "La figura ___ rápidamente.",
           "answers": [
             "se alejó"
           ],
-          "explain": "Alejarse от ella → se alejó.",
+          "explain": "Уходит фигура, это «она»: se alejó. Частица se стоит перед глаголом.",
           "sourceRef": "58.3.9",
-          "learningAction": "воспроизведение",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "me alejé": {
+              "note": "Me alejé — «я ушёл». Уходит фигура: se alejó."
+            },
+            "alejó": {
+              "note": "Удаляться — alejarse, с частицей: se alejó."
+            }
+          },
           "clues": [
             [
               "alejarse",
               "удаляться"
             ]
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
+          "options": [
+            "se alejó",
+            "me alejé",
+            "alejó"
+          ],
+          "interaction": "gap-choice"
         },
         {
-          "context": "Я вернулся к кровати.",
-          "prompt": "Yo ___ a la cama.",
+          "context": "Диего хочет только одного — спать.",
+          "prompt": "___ la luz y ___ a la cama.",
           "answers": [
-            "regresé"
+            "Apagué regresé"
           ],
-          "explain": "Regresar от yo → regresé.",
-          "sourceRef": "58.3.10",
+          "explain": "У apagar в форме «я» появляется u: apagué. Regresar — обычный глагол: regresé.",
+          "sourceRef": "58.3.10+11",
           "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "mistakes": {
+            "apagé": {
+              "note": "Чтобы сохранить звук «г», перед é пишут gu: apagué."
+            },
+            "apagó": {
+              "note": "Apagó — это «он» или «она». Диего говорит о себе: apagué."
+            },
+            "apago": {
+              "note": "Apago — настоящее время. В этом рассказе всё уже случилось: apagué."
+            },
+            "regresó": {
+              "note": "Regresó — это «он» или «она». Диего говорит о себе: regresé."
+            },
+            "regreso": {
+              "note": "Regreso — настоящее время. В этом рассказе всё уже случилось: regresé."
+            }
+          },
           "clues": [
+            [
+              "apagar",
+              "выключать"
+            ],
             [
               "regresar",
-              "вернуться"
+              "возвращаться"
             ]
+          ],
+          "gapParts": [
+            "",
+            " la luz y ",
+            " a la cama."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Я выключил свет.",
-          "prompt": "Yo ___ la luz.",
+          "context": "Диего ложится, но сначала ещё раз смотрит в темноту.",
+          "prompt": "___.",
           "answers": [
-            "apagué"
+            "me acosté otra vez y cerré los ojos",
+            "otra vez me acosté y cerré los ojos"
           ],
-          "explain": "Apagar → apagué: g → gu перед é.",
-          "sourceRef": "58.3.11",
-          "learningAction": "выбор",
-          "options": [
-            "apagué",
-            "apagó",
-            "apagé"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Потом я снова лёг спать.",
-          "prompt": "Después ___ otra vez.",
-          "answers": [
-            "me acosté"
-          ],
-          "explain": "Acostarse от yo → me acosté.",
+          "explain": "Диего говорит «я»: me acosté, cerré. Чередования ue и ie из настоящего времени здесь пропадают.",
           "sourceRef": "58.3.12",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "acostarse",
-              "ложиться спать"
-            ]
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "acostó": {
+              "note": "Acostó — это «он» или «она». Диего говорит о себе: me acosté."
+            },
+            "cierro": {
+              "note": "Cierro — настоящее время. В этом рассказе всё уже случилось: cerré."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "me",
+            "acosté",
+            "otra",
+            "vez",
+            "y",
+            "cerré",
+            "los",
+            "ojos",
+            "acostó",
+            "cierro"
           ]
         },
         {
-          "context": "Больше я никогда её не видел.",
-          "prompt": "Nunca más ___ a verla.",
+          "context": "Утром Диего выходит из квартиры.",
+          "prompt": "Por la mañana ___ una nota en la puerta.",
           "answers": [
-            "volví"
+            "encontré"
           ],
-          "explain": "Volver для yo → volví; никакого дополнительного местоимения перед этим глаголом не требуется.",
-          "sourceRef": "58.3.13",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "volver",
-              "снова сделать (volver a + инф.)"
-            ]
-          ]
-        },
-        {
-          "context": "Исправь неправильную форму в рассказе.",
-          "prompt": "Впиши только исправленную форму: «Yo apagé la luz».",
-          "answers": [
-            "apagué"
-          ],
-          "explain": "Apagar в yo требует gu: apagué, а не apagé.",
+          "explain": "В настоящем времени encuentro, а в indefinido чередование пропадает: encontré.",
           "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Yo ",
-            "apagé",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "encuentré": {
+              "note": "Чередование ue бывает только в настоящем времени: encontré."
+            },
+            "encuentro": {
+              "note": "Encuentro — настоящее время. В этом рассказе всё уже случилось: encontré."
+            },
+            "encontró": {
+              "note": "Encontró — это «он» или «она». Диего говорит о себе: encontré."
+            }
+          },
+          "clues": [
+            [
+              "encontrar",
+              "находить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Записку написала соседка Кармен. Теперь «я» — это она.",
+          "prompt": "«Anoche ___ las llaves. Te ___ con la mano y tú ___ la luz».",
+          "answers": [
+            "perdí llamé apagaste"
+          ],
+          "explain": "Кармен пишет о себе: perdí, llamé. А Диего для неё — tú: apagaste.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "pierdí": {
+              "note": "Чередование ie бывает только в настоящем времени: perdí."
+            },
+            "perdió": {
+              "note": "Perdió — это «он» или «она». Кармен пишет о себе: perdí."
+            },
+            "llamó": {
+              "note": "Llamó — это «он» или «она». Кармен пишет о себе: llamé."
+            },
+            "apagué": {
+              "note": "Apagué — «я выключила». Свет выключил Диего, он здесь tú: apagaste."
+            },
+            "apagó": {
+              "note": "Кармен пишет Диего на «ты»: apagaste."
+            },
+            "apagastes": {
+              "note": "У tú на конце нет s: apagaste."
+            }
+          },
+          "after": [
+            {
+              "es": "«Dormí en el jardín. Carmen, tu vecina»."
+            }
+          ],
+          "clues": [
+            [
+              "perder",
+              "терять"
+            ],
+            [
+              "llamar",
+              "звать"
+            ],
+            [
+              "apagar",
+              "выключать"
+            ]
+          ],
+          "gapParts": [
+            "«Anoche ",
+            " las llaves. Te ",
+            " con la mano y tú ",
+            " la luz»."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Диего дочитал записку.",
+          "prompt": "Кто стоял ночью под окном?",
+          "answers": [
+            "Соседка без ключей"
+          ],
+          "explain": "Кармен пишет о себе: perdí las llaves, te llamé con la mano. Она потеряла ключи и звала Диего.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Привидение": {
+              "note": "Записка всё объясняет: te llamé con la mano. Диего звала Кармен, его соседка."
+            },
+            "Подруга Диего": {
+              "note": "Записку подписала Кармен, tu vecina — «твоя соседка»."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Соседка без ключей",
+            "Привидение",
+            "Подруга Диего"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Кармен рассказывает эту историю подруге.",
+          "prompt": "Mi vecino me ___, ___ un grito y ___ la luz.",
+          "answers": [
+            "vio dio apagó"
+          ],
+          "explain": "Теперь о Диего говорят «он»: vio и dio без знака ударения, apagó со знаком.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "vi": {
+              "note": "Vi — «я». Кармен говорит о соседе: vio."
+            },
+            "vió": {
+              "note": "Vio — один слог, знак ударения не нужен."
+            },
+            "di": {
+              "note": "Di — «я». Кармен говорит о соседе: dio."
+            },
+            "dió": {
+              "note": "Dio — один слог, знак ударения не нужен."
+            },
+            "apagué": {
+              "note": "Apagué — «я». Кармен говорит о соседе: apagó."
+            },
+            "apagaste": {
+              "note": "Apagaste — «ты». Кармен говорит о соседе: apagó."
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "ver",
+              "видеть"
+            ],
+            [
+              "dar",
+              "давать"
+            ],
+            [
+              "apagar",
+              "выключать"
+            ]
+          ],
+          "gapParts": [
+            "Mi vecino me ",
+            ", ",
+            " un grito y ",
             " la luz."
           ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1254,109 +1994,136 @@
             "ú",
             "ü",
             "ñ"
-          ]
-        },
-        {
-          "context": "Составь: «После этого я подошёл к окну».",
-          "prompt": "Собери фразу в прошедшем времени.",
-          "answers": [
-            "después me acerqué a la ventana"
-          ],
-          "explain": "С yo возвратное acercarse → me acerqué; после después возможен Indefinido.",
-          "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "tiles": [
-            "después",
-            "me",
-            "acerqué",
-            "a",
-            "la",
-            "ventana",
-            "acercó",
-            "acerca"
           ]
         }
       ]
     },
     {
       "id": "58.4",
-      "title": "58.4 · Биография: собери хронологию жизни",
-      "instruction": "Заполни биографию Исабель Альенде формами indefinido из словаря. Учитывай подлежащее и возвращайся к датам.",
+      "title": "58.4 · Напиши биографию по датам",
+      "instruction": "Допиши статью в прошедшем времени, а факты возьми из заметок на карточке.",
       "theorySections": [
         0,
         1,
         2,
         3
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Собери"
+        },
+        {
+          "at": 7,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "Isabel Allende",
+        "note": "Статья для сайта"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Впиши форму прошедшего времени. Если пропусков несколько, заполни каждый отдельно; используй ударения á é í ó ú и ñ.",
-        "placeholder": "Форма прошедшего времени"
+        "instruction": "Впиши форму глагола в прошедшем времени.",
+        "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Isabel Allende ___ en Lima, Perú, el 2 de agosto de 1942.",
-        "sentenceParts": [
-          "Isabel Allende ",
-          " en Lima, Perú, el 2 de agosto de 1942."
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
         ],
-        "answer": "nació",
-        "translation": "Исабель Альенде родилась в Лиме (Перу) 2 августа 1942 года.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "la escritora",
+            "писательница"
+          ],
+          [
+            "la novela",
+            "роман"
+          ],
+          [
+            "dar la vuelta al mundo",
+            "обойти весь мир"
+          ],
+          [
+            "actualmente",
+            "сейчас, в наши дни"
+          ]
+        ]
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "В 1945 году мать Исабель переехала вместе с детьми в Чили.",
-          "prompt": "En 1945 su madre ___ a Chile con los niños.",
+          "context": "В другой статье есть такая фраза.",
+          "prompt": "Хуан всё ещё живёт в Севилье?",
           "answers": [
-            "se trasladó"
+            "Нет, эти десять лет закончились"
           ],
-          "explain": "Trasladarse, ella → se trasladó; местоимение se перед глаголом.",
-          "sourceRef": "58.4.2",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "trasladarse",
-              "переезжать"
-            ]
+          "explain": "Vivió — закрытый срок: десять лет начались и закончились. О том, что ещё длится, говорят в настоящем времени: vive.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Да, уже десять лет": {
+              "note": "О том, что ещё длится, сказали бы vive. А vivió — это закрытый срок."
+            },
+            "По фразе не понять": {
+              "note": "Время выдаёт глагол: vivió говорит, что срок закончился."
+            }
+          },
+          "quotes": [
+            {
+              "es": "Juan vivió diez años en Sevilla."
+            }
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "В 1962 году Исабель впервые вышла замуж.",
-          "prompt": "En 1962 Isabel ___ por primera vez.",
-          "answers": [
-            "se casó"
-          ],
-          "explain": "Isabel — ella: se casó.",
-          "sourceRef": "58.4.3",
-          "learningAction": "выбор",
+          "aside": true,
           "options": [
-            "se casó",
-            "se casaron",
-            "me casé"
+            "Нет, эти десять лет закончились",
+            "Да, уже десять лет",
+            "По фразе не понять"
           ],
           "interaction": "choice"
         },
         {
-          "context": "В следующем году у Исабель родилась дочь Паула.",
-          "prompt": "Al año siguiente ___ su hija Paula.",
+          "context": "Начни с рождения героини.",
+          "prompt": "___ en Lima, Perú, en 1942.",
           "answers": [
-            "nació"
+            "Nació"
           ],
-          "explain": "Слово hija — подлежащее, поэтому nació (третье лицо).",
-          "sourceRef": "58.4.4",
-          "learningAction": "воспроизведение",
+          "explain": "Рождение — одно событие с датой: nació, со знаком ударения на ó.",
+          "sourceRef": "58.4.1",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "nace": {
+              "note": "В биографиях встречается и настоящее время, но эта статья написана в прошедшем: nació."
+            },
+            "nací": {
+              "note": "Nací — «я». Об Исабель — nació."
+            },
+            "nacé": {
+              "note": "Nacer — глагол на -er, а говорим о «ней»: nació."
+            }
+          },
+          "lines": [
+            {
+              "es": "Isabel Allende es una escritora chilena."
+            }
+          ],
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "1942",
+                "Лима, Перу"
+              ]
+            ]
+          },
           "clues": [
             [
               "nacer",
@@ -1374,19 +2141,175 @@
           ]
         },
         {
-          "context": "В 1975 году она нашла убежище в Каракасе, Венесуэла.",
-          "prompt": "En 1975 ___ en Caracas, Venezuela.",
+          "context": "Теперь речь о матери Исабель.",
+          "prompt": "En 1945 su madre ___ a Chile con sus hijos.",
           "answers": [
-            "se refugió"
+            "se trasladó"
           ],
-          "explain": "Refugiarse, ella → se refugió; местоимение se обязательное.",
-          "sourceRef": "58.4.5",
-          "learningAction": "воспроизведение",
+          "explain": "Действует мать, это «она»: se trasladó. Частица se стоит перед глаголом.",
+          "sourceRef": "58.4.2",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "trasladó": {
+              "note": "Переехать — trasladarse, с частицей: se trasladó."
+            },
+            "se trasladaron": {
+              "note": "Действует su madre, она одна: se trasladó."
+            },
+            "se traslada": {
+              "note": "Эта статья написана в прошедшем времени: se trasladó."
+            },
+            "me trasladé": {
+              "note": "Me trasladé — «я». О матери — se trasladó."
+            }
+          },
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "1945",
+                "мать с детьми переезжает в Чили"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "trasladarse",
+              "переезжать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Снова об Исабель, а потом о её дочери.",
+          "prompt": "En 1962 Isabel ___ y un año después ___ su hija Paula.",
+          "answers": [
+            "se casó nació"
+          ],
+          "explain": "Замуж вышла Исабель, родилась Паула. Каждый раз это «она»: se casó, nació.",
+          "sourceRef": "58.4.3+4",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "casó": {
+              "note": "Выйти замуж — casarse, с частицей: se casó."
+            },
+            "se casaron": {
+              "note": "Подлежащее — одна Исабель: se casó."
+            },
+            "me casé": {
+              "note": "Me casé — «я». Об Исабель — se casó."
+            },
+            "nacieron": {
+              "note": "Родилась одна дочь: nació."
+            },
+            "nace": {
+              "note": "Эта статья написана в прошедшем времени: nació."
+            }
+          },
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "1962",
+                "свадьба"
+              ],
+              [
+                "1963",
+                "дочь Паула"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "casarse",
+              "жениться, выходить замуж"
+            ],
+            [
+              "nacer",
+              "рождаться"
+            ]
+          ],
+          "gapParts": [
+            "En 1962 Isabel ",
+            " y un año después ",
+            " su hija Paula."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Начинаются годы вдали от дома.",
+          "prompt": "En 1975 ___ en Venezuela y ___ trece años en Caracas.",
+          "answers": [
+            "se refugió vivió"
+          ],
+          "explain": "Тринадцать лет — долгий, но закрытый срок, поэтому vivió. Refugiarse — с частицей: se refugió.",
+          "sourceRef": "58.4.5+6",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "refugió": {
+              "note": "Найти убежище — refugiarse, с частицей: se refugió."
+            },
+            "vive": {
+              "note": "Vive — «живёт» сейчас. Эти тринадцать лет закончились: vivió."
+            },
+            "vivía": {
+              "note": "Срок измерен и закончился, поэтому нужен indefinido: vivió."
+            },
+            "viví": {
+              "note": "Viví — «я». Об Исабель — vivió."
+            }
+          },
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "1975",
+                "эмиграция в Венесуэлу"
+              ],
+              [
+                "13 лет",
+                "жизнь в Каракасе"
+              ]
+            ]
+          },
           "clues": [
             [
               "refugiarse",
-              "укрываться, искать убежище"
+              "находить убежище"
+            ],
+            [
+              "vivir",
+              "жить"
             ]
+          ],
+          "gapParts": [
+            "En 1975 ",
+            " en Venezuela y ",
+            " trece años en Caracas."
+          ],
+          "gapWordCounts": [
+            2,
+            1
           ],
           "inputChars": [
             "á",
@@ -1399,131 +2322,148 @@
           ]
         },
         {
-          "context": "В Каракасе она прожила тринадцать лет.",
-          "prompt": "Allí ___ trece años.",
+          "context": "Там появилась её первая книга.",
+          "prompt": "___.",
           "answers": [
-            "vivió"
+            "allí escribió su primera novela",
+            "escribió allí su primera novela",
+            "escribió su primera novela allí"
           ],
-          "explain": "В завершённом периоде в биографии: vivió trece años.",
-          "sourceRef": "58.4.6",
-          "learningAction": "выбор",
-          "options": [
-            "vivió",
-            "viví",
-            "vivieron"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "В Каракасе она написала известную книгу «La casa de los espíritus».",
-          "prompt": "Allí ___ La casa de los espíritus.",
-          "answers": [
-            "escribió"
-          ],
-          "explain": "Escribir, ella → escribió; письмо книги — завершённый этап.",
+          "explain": "Книга написана, событие закрыто: escribió, со знаком ударения на ó.",
           "sourceRef": "58.4.7",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "escribir",
-              "писать"
+          "learningAction": "применение данных",
+          "mistakes": {
+            "escribí": {
+              "note": "Escribí — «я». Об Исабель — escribió."
+            },
+            "escribe": {
+              "note": "Escribe — «пишет» сейчас. Роман давно закончен: escribió."
+            }
+          },
+          "after": [
+            {
+              "es": "La casa de los espíritus dio la vuelta al mundo."
+            }
+          ],
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "Каракас",
+                "первый роман, «Дом духов»"
+              ]
             ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "В 1987 году она вернулась в Соединённые Штаты.",
-          "prompt": "En 1987 ___ a los Estados Unidos.",
-          "answers": [
-            "regresó"
-          ],
-          "explain": "Regresar, ella → regresó; схема биографии даёт завершённое событие.",
-          "sourceRef": "58.4.8",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "regresar",
-              "возвращаться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Хуан прожил десять лет в Севилье.",
-          "prompt": "Juan ___ diez años en Sevilla.",
-          "answers": [
-            "vivió"
-          ],
-          "explain": "Завершённый ограниченный период: él vivió.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "options": [
-            "vivió",
-            "viví",
-            "vivieron"
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Писательница родилась в 1912 году.",
-          "prompt": "La escritora ___ en 1912.",
-          "answers": [
-            "nació"
-          ],
-          "explain": "Nacer в третьем лице indefinido: nació.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "nacer",
-              "родиться"
-            ]
-          ]
-        },
-        {
-          "context": "Собери фразу: «В 1999 году они переехали в Валенсию».",
-          "prompt": "Собери сообщение о завершённом переезде.",
-          "answers": [
-            "en 1999 se trasladaron a Valencia"
-          ],
-          "explain": "Они → se trasladaron; в 1999 завершённый момент прошлого.",
-          "sourceRef": "extra",
-          "learningAction": "построение фразы",
+          },
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
-            "en",
-            "1999",
-            "se",
-            "trasladaron",
-            "a",
-            "Valencia",
-            "trasladaronse",
-            "trasladó"
+            "allí",
+            "escribió",
+            "su",
+            "primera",
+            "novela",
+            "escribí",
+            "escribe"
+          ]
+        },
+        {
+          "context": "Закончи статью сегодняшним днём.",
+          "prompt": "En 1987 ___ a Estados Unidos, donde ___ actualmente.",
+          "answers": [
+            "se mudó vive",
+            "se trasladó vive"
+          ],
+          "explain": "Переезд — событие с датой: se mudó. А actualmente — «сейчас», поэтому глагол возвращается в настоящее время: vive.",
+          "sourceRef": "58.4.8",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "mudó": {
+              "note": "Переехать — mudarse, с частицей: se mudó."
+            },
+            "se muda": {
+              "note": "Эта статья написана в прошедшем времени: se mudó."
+            },
+            "vivió": {
+              "note": "Actualmente — «в наши дни», поэтому нужно настоящее время: vive."
+            }
+          },
+          "facts": {
+            "label": "Из заметок",
+            "items": [
+              [
+                "1987",
+                "переезд в США"
+              ],
+              [
+                "сейчас",
+                "живёт в США"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "mudarse",
+              "переезжать"
+            ],
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "gapParts": [
+            "En 1987 ",
+            " a Estados Unidos, donde ",
+            " actualmente."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Теперь твоя биография. Можно придумать себе любую жизнь.",
+          "prompt": "Напиши о себе две-три фразы с датами.",
+          "answers": [
+            "Nací en Kazán en 1990. Estudié Economía y trabajé tres años en un banco. En 2015 me mudé a Moscú."
+          ],
+          "explain": "События с датами и закрытые сроки стоят в indefinido. То, что длится сейчас, — в настоящем времени.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "aside": true,
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Фраза о рождении с глаголом nacer",
+                "words": [
+                  "nací"
+                ]
+              },
+              {
+                "label": "Три разные формы indefinido о себе",
+                "tense": "indefinido",
+                "count": 3,
+                "self": true
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
       ]

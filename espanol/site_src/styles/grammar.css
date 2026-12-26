@@ -1006,6 +1006,11 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gstory .gthread b { font-weight:800; color:var(--accent); }
 /* Рядом с лентой подсказка со словом занимает одну строку: поле ответа остаётся на экране. */
 :is(.gchat,.gstory) ~ .gquestion-work .gclues > span { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:6px 12px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts { display:grid; gap:4px; padding:8px 12px; margin-bottom:10px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts h3 { margin:0; font-size:13px; color:var(--muted); }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-grid { grid-template-columns:1fr; gap:2px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-item { flex-direction:row; justify-content:flex-start; align-items:baseline; gap:10px; padding:0; background:none; text-align:left; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-item > b { font-size:16px; color:var(--ink); }
 .gmsg { align-self:flex-start; max-width:86%; padding:8px 12px; border-radius:12px 12px 12px 3px; background:var(--surface); font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
 .gmsg small { display:block; color:var(--muted); font-size:13px; }
 .gmsg-who { display:block; color:var(--accent); font-size:13px; }
@@ -1035,6 +1040,7 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gsort-card > p[lang="es"] { font-size:17px; font-weight:700; line-height:1.4; }
 .gsort-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
 .gsort[data-gcolumns="3"] .gsort-columns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gsort[data-gcolumns="3"] .gsort-pick { padding-inline:4px; }
 .gsort-pick { min-height:44px; padding:6px 8px; border:1px solid var(--gdesign-control); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:750; line-height:1.25; cursor:pointer; }
 .gsort-pick:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); }
 .gsort-pick[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:var(--on-accent); }

@@ -119,12 +119,14 @@ function gQuotes(q, response) {
 }
 
 /* ---------------------------------------------------------------- переписка и история */
-// Готовая фраза с ответом ученика: ответ стоит в пропуске, первая буква заглавная.
+// Первая буква предложения заглавная, даже если ученик вписал её строчной; теги <b> пропускаем.
+const gCapital = text => text.replace(/(^|[.!?]\s+)((?:<b>|[¿¡«"\s])*)(\p{Ll})/gu, (_, end, lead, letter) => end + lead + letter.toLocaleUpperCase('es'));
+// Готовая фраза с ответом ученика: ответ стоит в пропуске.
 function gSpoken(q, value, gaps = null) {
   const said = String(value).trim();
   if (q.own) return said;
   const text = q.gapParts ? gComposeGaps(q.gapParts, gaps || gGapValues(q, value)) : q.prompt.includes('___') ? q.prompt.replace('___', () => said) : said;
-  return text.replace(/^([¿¡«"\s]*)(\p{Ll})/u, (_, lead, letter) => lead + letter.toLocaleUpperCase('es'));
+  return gCapital(text);
 }
 const gSaidRight = (q, given) => given?.value && (given.good || q.own) ? gSpoken(q, given.value, given.gapValues) : gSpoken(q, q.answers[0]);
 // В истории выделяем только то, что вписал ученик: целые предложения остаются обычным текстом.
@@ -133,7 +135,7 @@ function gStoryPhrase(q, given) {
   if (q.own || !/[\p{L}\d]/u.test(q.gapParts ? q.gapParts.join('') : q.prompt.replace('___', ''))) return esc(gSpoken(q, said));
   const gaps = q.gapParts && (right.gapValues || gGapValues(q, said));
   const html = gaps ? q.gapParts.map((part, i) => esc(part) + (i < gaps.length ? mark(gaps[i]) : '')).join('') : q.prompt.split('___').map(esc).join(mark(said));
-  return html.replace(/^((?:<b>|[¿¡«"\s])*)(\p{Ll})/u, (_, lead, letter) => lead + letter.toLocaleUpperCase('es'));
+  return gCapital(html);
 }
 function gChatItems(group, qi, response, attempt) {
   const items = [];
@@ -165,7 +167,7 @@ function gStory(group, qi, response, attempt) {
   return text && `<section class="gstory" aria-label="История"><header><b${gLang(name)}>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</header><div class="gthread" tabindex="0" role="region" aria-label="Текст истории"><p lang="es">${text}</p></div></section>`;
 }
 function gThread(group, qi, response, attempt) {
-  if (!group.thread) return '';
+  if (!group.thread || group.questions[qi].aside && group.questions.slice(0, qi).every(q => q.aside)) return '';   // разговор ещё не начался
   const chat = group.thread.kind === 'chat', view = (chat ? gChat : gStory)(group, qi, response, attempt);
   return group.questions[qi].aside && view ? `<details class="gthread-fold"><summary>${chat ? 'Перечитать переписку' : 'Перечитать текст'}</summary>${view}</details>` : view;
 }
@@ -176,11 +178,11 @@ function gThreadToEnd() {
 
 /* ---------------------------------------------------------------- сортировка */
 function gSortView(q, response) {
-  const {columns, cards} = q.sort, placed = response.placed || {};
+  const {columns, cards} = q.sort, placed = response.placed || {}, named = new Set(cards.map(card => card.who)).size > 1;   // одно имя на всех не повторяем
   return `<ol class="gsort" data-gcolumns="${columns.length}">${cards.map((card, i) => {
     const right = card.column === placed[i], state = response.checked ? right ? ' is-right' : ' is-wrong' : '';
     const buttons = columns.map((name, k) => `<button type="button" class="gsort-pick${response.checked && k === card.column ? ' is-answer' : ''}" data-gsort="${i}" data-gcolumn="${k}" aria-pressed="${placed[i] === k}" ${response.checked ? 'disabled' : ''}>${esc(name)}</button>`).join('');
-    return `<li class="gsort-card${state}">${card.who ? `<b class="gsort-who">${esc(card.who)}</b>` : ''}${gLineText(card, !!response.checked)}<div class="gsort-columns" role="group" aria-label="Карточка ${i + 1}: куда отнести">${buttons}</div>${response.checked ? `<p class="gsort-note"><b>${right ? 'Верно.' : 'Неверно.'}</b> ${esc(card.note)}</p>` : ''}</li>`;
+    return `<li class="gsort-card${state}">${card.who && named ? `<b class="gsort-who">${esc(card.who)}</b>` : ''}${gLineText(card, !!response.checked)}<div class="gsort-columns" role="group" aria-label="Карточка ${i + 1}: куда отнести">${buttons}</div>${response.checked ? `<p class="gsort-note"><b>${right ? 'Верно.' : 'Неверно.'}</b> ${esc(card.note)}</p>` : ''}</li>`;
   }).join('')}</ol>`;
 }
 function gSortPick(index, column) {
@@ -257,7 +259,7 @@ function gPracticeSentence(q, response, group, mode, options) {
 /* ---------------------------------------------------------------- разбор */
 const gFirstCounts = '<p class="muted">В результат идёт первый ответ. Вопрос вернётся в работе над ошибками.</p>';
 function gOwnForms(text) {
-  const forms = grammarForms(text).forms.map(f => f.text);
+  const forms = grammarForms(text).forms.map(f => gLower(f.text));
   return forms.length ? `<span class="ex">Формы в твоём ответе: ${forms.map(f => `<b lang="es">${esc(f)}</b>`).join(', ')}.</span>` : '';
 }
 function gPracticeTitle(response) {
