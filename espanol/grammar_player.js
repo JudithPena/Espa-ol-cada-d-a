@@ -1103,7 +1103,9 @@ function gFinalView(unit, tested, good) {
     <button class="btn ghost wide" data-gmain>На главную</button><button class="btn ghost wide" data-gexit>К разделам урока</button>${nextUnit && nextOpen?'<button class="btn ghost wide" data-grammar-list>К списку уроков</button>':''}</div></div><div></div></div>`;
 }
 function gBlank(text) {
-  return esc(text).replace(/_{3,}/g, '<span class="gblank" role="img" aria-label="Место для ответа">…</span>');
+  // Кавычка после пропуска («Lo vi todo. ___».) не уходит на новую строку в одиночестве.
+  const blank = '<span class="gblank" role="img" aria-label="Место для ответа">…</span>';
+  return esc(text).replace(/_{3,}(»[.,?!]?)?/g, (_, quote) => quote ? `<span class="gblank-quoted">${blank}${quote}</span>` : blank);
 }
 function gWorkedPreview(preview) {
   if (preview.gapParts) return preview.gapParts.map((part,i)=>`${esc(part)}${i < preview.gapAnswers.length ? `<mark class="gpreview-insert">${esc(preview.gapAnswers[i])}</mark>` : ""}`).join("");

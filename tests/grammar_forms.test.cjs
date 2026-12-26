@@ -23,6 +23,8 @@ test('верные фразы не помечаются ошибками', () =>
     'Yo no fui al cine. Mi hermano y yo fuimos al parque.', 'Marta y yo hemos comido. Tú y yo ya lo habíamos hablado.', 'Entre tú y yo ha habido problemas.', 'Alguien como yo ha visto eso.',
     'Ella me gustó. Tú me gustabas. A mí me ha gustado la película.', 'Yo vivía allí y él también vivía allí.', '¿Usted ha comido ya? Ustedes han llegado tarde.', 'Yo visto a mi hija y yo cuido el jardín. Yo pido un café.',
     'Fui yo quien lo hizo.', 'Yo decido, yo olvido, yo nado.', 'Lo dicho, dicho está.', 'Cuando ella llamó, nosotros estábamos cenando.', 'Un viaje organizado. Me gusta el pan tostado.', 'Me gusta el vino tinto y tengo un traje nuevo.', 'Mi familia vive en Andalucía, cerca de una panadería.', 'Hacia las ocho cenamos.',
+    // entre, tarde, barrio и choque похожи на формы без знака ударения
+    'Ayer entre las ocho y las nueve estaba cenando. Ayer tarde sonó el móvil.', 'Ayer hubo un choque en mi barrio, pero no contesté.', 'Nos reímos mucho y Ana sonrió.', 'Cumplí veinte años y me inscribí en un curso.',
   ];
   for (const text of good) assert.deepEqual(scan(text).errors, [], text);
 });
@@ -33,6 +35,8 @@ test('время каждой формы определяется', () => {
   assert.deepEqual(tenses('Antes comía en casa y veía la tele.'), ['imperfecto', 'imperfecto']);
   assert.deepEqual(tenses('A las ocho estaba cenando.'), ['estaba']);
   assert.deepEqual(tenses('Ya había comido.'), ['pluscuamperfecto']);
+  assert.deepEqual(tenses('Estaba durmiendo y sonó el móvil, pero no contesté.'), ['estaba', 'indefinido', 'indefinido']);
+  assert.deepEqual(tenses('Mis primos se rieron. Siempre se reían.'), ['indefinido', 'imperfecto']);
   assert.deepEqual(tenses('Me gusta el vino.'), []);
   assert.equal(scan('No he dormido bien.').forms[0].neg, true);
   assert.equal(scan('Todavía no lo he visto.').forms[0].neg, true);
@@ -52,11 +56,12 @@ test('типичные ошибки находятся, и для каждой �
     'he escribido': 'he escrito', 'hemos hacido': 'hemos hecho', 'ha ponido': 'ha puesto', 'has volvido': 'has vuelto', 'ha morido': 'ha muerto', 'he visto': null,
     'he me levantado': 'me he levantado', 'he no comido': 'no he comido', 'he ya comido': 'ya he comido', 'hemos comprada': 'hemos comprado', 'ha hecha': 'ha hecho',
     'he comer': 'he comido', 'hemos hacer': 'hemos hecho', 'he comí': 'he comido', 'habeis cerrado': 'habéis cerrado', 'he leido': 'he leído', 'hemos trabajando': 'hemos + причастие', 'han habido': 'ha habido',
+    'he inscribido': 'he inscrito',
     // indefinido
     'llegé': 'llegué', 'buscé': 'busqué', 'empezé': 'empecé', 'jugé': 'jugué', 'comi': 'comí', 'escribio': 'escribió', 'hablastes': 'hablaste', 'fuistes': 'fuiste', 'trabaje mucho': 'trabajé',
     'fué': 'fue', 'dió': 'dio', 'hizó': 'hizo', 'tuvé': 'tuve', 'hací': 'hice', 'hació': 'hizo', 'tenió': 'tuvo', 'podió': 'pudo', 'andó': 'anduvo', 'tradució': 'tradujo',
     'dijieron': 'dijeron', 'dormió': 'durmió', 'pedieron': 'pidieron', 'durmí': 'dormí', 'sintiste': 'sentiste', 'leió': 'leyó', 'leiste': 'leíste', 'construíste': 'construiste',
-    'cierré': 'cerré', 'empiecé': 'empecé', 'juegué': 'jugué', 'vuelvió': 'volvió', 'trabajió': 'trabajó', 'viví': null, 'hubieron muchos problemas': 'hubo',
+    'cierré': 'cerré', 'empiecé': 'empecé', 'juegué': 'jugué', 'vuelvió': 'volvió', 'trabajió': 'trabajó', 'viví': null, 'hubieron muchos problemas': 'hubo', 'suenó el móvil': 'sonó', 'nos reimos': 'reímos', 'ayer viaje': 'viajé', 'yo entre en casa': 'entré',
     // imperfecto
     'comia': 'comía', 'viviamos': 'vivíamos', 'trabajabamos': 'trabajábamos', 'eramos': 'éramos', 'ibamos': 'íbamos', 'veia': 'veía', 'hiba': 'iba', 'trabajava': 'trabajaba', 'comaba': 'comía', 'trabajía': 'trabajaba', 'teniaba': 'tenía', 'habían muchas personas': 'había', 'hacia frío': 'hacía',
     'quierías': 'querías', 'juegaba': 'jugaba', 'nos acuestábamos': 'acostábamos', 'tienían': 'tenían', 'tienia': 'tenía', 'puedía': 'podía', 'pidía': 'pedía', 'vienían': 'venían', 'trabajábais': 'trabajabais', 'érais': 'erais',

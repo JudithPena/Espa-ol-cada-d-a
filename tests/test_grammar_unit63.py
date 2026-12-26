@@ -67,7 +67,7 @@ def test_yard_accepts_both_verbs():
 
 def test_narrator_recordings_follow_the_questions():
     manifest = json.loads((GRAMMAR / "audio" / unit(NUMBER)["id"] / "index.json").read_text(encoding="utf-8"))
-    plain = lambda text: text.lower().strip("—. ").replace(" —", "—")
+    plain = lambda text: text.lower().strip("—. ").replace(" —", "—").replace(",", "")
     for g in unit(NUMBER)["exercises"]:
         recorded = manifest["questions"][g["id"]]
         assert len(recorded) == len(g["questions"])

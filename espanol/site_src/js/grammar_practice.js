@@ -67,7 +67,7 @@ function grammarMistake(q, value, group, gaps = null) {
   const entry = gMistakeEntry(q, value);
   if (entry) return {reason: 'mistake', explanation: entry.note, reply: entry.reply};
   if (q.tiles) {
-    const words = value.split(' '), known = q.answers.map(a => a.split(' '));
+    const cut = text => grammarComparisonValue(q, text).split(' '), words = cut(value), known = q.answers.map(cut);
     if (known.some(k => [...k].sort().join(' ') === [...words].sort().join(' '))) return {reason: 'order', explanation: 'Слова выбраны верно, но порядок другой.'};
     if (words.length < Math.min(...known.map(k => k.length))) return {reason: 'missing', explanation: 'Во фразе не хватает слов.'};
     return null;
@@ -128,10 +128,12 @@ function gSpoken(q, value, gaps = null) {
   const text = q.gapParts ? gComposeGaps(q.gapParts, gaps || gGapValues(q, value)) : q.prompt.includes('___') ? q.prompt.replace('___', () => said) : said;
   return gCapital(text);
 }
-const gSaidRight = (q, given) => given?.value && (given.good || q.own) ? gSpoken(q, given.value, given.gapValues) : gSpoken(q, q.answers[0]);
+// Собранная из плиток фраза показывается со знаками препинания, как в answers.
+const gWritten = (q, value) => q.tiles && q.answers.find(a => grammarComparisonValue(q, a) === grammarComparisonValue(q, value)) || value;
+const gSaidRight = (q, given) => given?.value && (given.good || q.own) ? gSpoken(q, gWritten(q, given.value), given.gapValues) : gSpoken(q, q.answers[0]);
 // В истории выделяем только то, что вписал ученик: целые предложения остаются обычным текстом.
 function gStoryPhrase(q, given) {
-  const right = given?.good ? given : {value: q.answers[0]}, mark = text => `<b>${esc(text)}</b>`, said = String(right.value).trim();
+  const right = given?.good ? given : {value: q.answers[0]}, mark = text => `<b>${esc(text)}</b>`, said = String(gWritten(q, right.value)).trim();
   if (q.own || !/[\p{L}\d]/u.test(q.gapParts ? q.gapParts.join('') : q.prompt.replace('___', ''))) return esc(gSpoken(q, said));
   const gaps = q.gapParts && (right.gapValues || gGapValues(q, said));
   const html = gaps ? q.gapParts.map((part, i) => esc(part) + (i < gaps.length ? mark(gaps[i]) : '')).join('') : q.prompt.split('___').map(esc).join(mark(said));

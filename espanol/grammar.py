@@ -255,7 +255,7 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     tiles = q["tiles"]
                     if (q.get("interaction") != "build" or q.get("options") or not isinstance(tiles, list)
                             or not all(isinstance(t, str) and t.strip() for t in tiles)
-                            or Counter(q["answers"][0].split()) - Counter(tiles)):
+                            or Counter(q["answers"][0].replace(",", "").split()) - Counter(t.replace(",", "") for t in tiles)):
                         raise ValueError(f"{path}: tiles must allow building the complete answer")
                 if "clock" in q:
                     clock = q["clock"]

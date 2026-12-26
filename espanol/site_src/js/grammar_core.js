@@ -48,8 +48,9 @@ const G_ACCENT_EXPLANATIONS = {
 function grammarComparisonValue(q,value) {
   const normalized=grammarNormalize(value,q.caseSensitive);
   // Remove only framing punctuation; interior punctuation and all letters stay significant.
+  // Запятую из плиток не поставить, поэтому в сборке она не сравнивается: в answers фраза пишется как положено.
   return q.normalize==='phrase'
-    ? normalized.replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
+    ? (q.tiles ? normalized.replace(/,/g,'') : normalized).replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
     : normalized;
 }
 function grammarAccentPolicy(q,group={}) {

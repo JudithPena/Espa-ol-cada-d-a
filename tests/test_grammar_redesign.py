@@ -34,7 +34,9 @@ def test_all_units_interleave_theory_with_practice_and_keep_independent_writing(
     assert all(2 <= len(q['options']) <= 6 for q in questions if q.get('options'))
     for q in questions:
         if q.get('tiles'):
-            assert not (Counter(q['answers'][0].split()) - Counter(q['tiles']))
+            # запятую из плиток не поставить: в ответе она есть, в сборке не сравнивается
+            words = lambda items: Counter(' '.join(items).replace(',', '').split())
+            assert not words(q['answers'][:1]) - words(q['tiles'])
 
 
 def test_story_context_does_not_reveal_the_current_completed_sentence():

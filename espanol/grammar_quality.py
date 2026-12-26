@@ -122,7 +122,7 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
                                     'Одновременно переданы options и составные элементы другого формата.',
                                     'Оставить один поддерживаемый формат задания.', name, index))
             if tiles is not None and (mode != 'build' or not isinstance(tiles, list) or not isinstance(answers, list)
-                                      or not answers or Counter(answers[0].split()) - Counter(tiles)):
+                                      or not answers or Counter(answers[0].replace(',','').split()) - Counter(t.replace(',','') for t in tiles)):
                 found.append(_issue('ERROR', 'UNBUILDABLE_ANSWER', unit, file, 'Сборка из плиток не позволяет получить первый правильный ответ.',
                                     'Банк tiles несовместим с interaction: build или не содержит необходимых слов.',
                                     'Проверить порядок и количество плиток без изменения существующих answers.', name, index))

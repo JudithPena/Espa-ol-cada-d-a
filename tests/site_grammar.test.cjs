@@ -828,7 +828,7 @@ test('all 17 units complete through their actual interaction and keep canonical 
         for(const word of f.choices[values.length])search([...values,word]);};search();
       found.forEach((word,i)=>gSelectGap(i,f.choices[i].indexOf(word)));gCheck();
     }
-    else if(q.tiles){const r=gResponse(s);for(const word of q.answers[0].split(' ')){gBuild('add',q.tiles.findIndex((w,i)=>w===word&&!r.chosen?.includes(i)));}gCheck();}
+    else if(q.tiles){const r=gResponse(s),bare=w=>w.replace(/,/g,'');for(const word of q.answers[0].split(' ')){gBuild('add',q.tiles.findIndex((w,i)=>bare(w)===bare(word)&&!r.chosen?.includes(i)));}gCheck();}
     else if(q.options)gPick(q.options.indexOf(q.answers[0]));
     else{gResponse(s).value=q.answers[0];gCheck();}
    }gMove(1);

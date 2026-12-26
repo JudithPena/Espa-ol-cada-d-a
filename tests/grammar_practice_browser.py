@@ -63,8 +63,8 @@ def check_layout(page, tag, qi=None):
 
 
 def slip(q):
-    """Предсказуемая ошибка из данных вопроса; для пропусков — та, что не подходит ни к одному полю."""
-    words = set(" ".join(q["answers"]).lower().split())
+    """Предсказуемая ошибка из данных вопроса; для пропусков — та, что не подходит ни к одному полю даже с пометкой."""
+    words = set(" ".join([*q["answers"], *q.get("answerWarnings", {})]).lower().split())
     return next((key for key in q.get("mistakes", {}) if not set(key.lower().split()) <= words), "nada")
 
 
@@ -84,7 +84,7 @@ def fill(page, q, wrong):
     elif q.get("tiles"):
         while page.locator("[data-gremove]").count():
             page.locator("[data-gremove]").first.click()
-        words, used = right.split(), set()
+        words, used = right.replace(",", "").split(), set()   # запятые в плитки не входят
         if wrong:
             words[1 if len(words) > 1 else 0] = q["tiles"][len(words)]
         for word in words:

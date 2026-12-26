@@ -199,51 +199,70 @@
   "exercises": [
     {
       "id": "65.1",
-      "title": "65.1 · Что делали свидетели аварии",
-      "instruction": "Вчера в шесть вечера на перекрёстке случилась авария. Полиция опрашивает свидетелей. По описанию на карточке впиши, что делал каждый в тот момент.",
+      "title": "65.1 · Запиши показания соседей",
+      "instruction": "С площади пропал велосипед: передай инспектору, что делал каждый свидетель в ту минуту.",
       "theorySections": [
         0
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Инспектор Вега",
+        "note": "Ищет пропавший велосипед"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "estar + gerundio",
       "inputFormat": {
-        "instruction": "Впиши estar в imperfecto и герундий. Знак ударения обязателен.",
-        "placeholder": "estar + gerundio"
+        "instruction": "Впиши estar и gerundio, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма глагола"
       },
       "vocabulary": {
         "heads": [
-          "Выражение",
-          "Перевод"
+          "Слово",
+          "Значение"
         ],
         "rows": [
+          [
+            "la plaza",
+            "площадь"
+          ],
+          [
+            "el ladrón",
+            "вор"
+          ],
+          [
+            "el robo",
+            "кража"
+          ],
+          [
+            "la gorra",
+            "кепка"
+          ],
+          [
+            "el escaparate",
+            "витрина"
+          ],
           [
             "aparcar",
             "парковаться"
           ],
           [
-            "cruzar la calle",
-            "переходить улицу"
-          ],
-          [
             "echar una carta",
-            "опускать письмо в ящик"
+            "опустить письмо в ящик"
           ],
           [
-            "esperar el autobús",
-            "ждать автобус"
-          ],
-          [
-            "hablar por teléfono",
-            "говорить по телефону"
-          ],
-          [
-            "leer el periódico",
-            "читать газету"
-          ],
-          [
-            "mirar un escaparate",
-            "смотреть на витрину"
+            "mentir (miente)",
+            "говорить неправду"
           ]
         ]
       },
@@ -257,23 +276,75 @@
         "targetPrefix": "",
         "translation": "Рикардо: Я ничего не видел. В тот момент я покупал газету."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Мар: «Мой парень и я всё видели. Мы ждали автобус».",
-          "prompt": "Mar: Mi novio y yo lo vimos todo. ___ el autobús.",
+          "context": "Суббота, за час до кражи. На площади всё спокойно.",
+          "prompt": "Un señor estaba ___ en un banco, su mujer estaba ___ una revista y un niño estaba ___ un helado.",
           "answers": [
-            "Estábamos esperando"
+            "durmiendo leyendo pidiendo"
           ],
-          "explain": "Мар говорит о себе и парне — nosotros: estábamos esperando.",
-          "facts": {
-            "label": "Что было видно",
-            "items": [
-              [
-                "Мар и её парень",
-                "стоят на остановке"
-              ]
-            ]
+          "explain": "У dormir и pedir в этой форме меняется гласная: durmiendo, pidiendo. У leer между гласными появляется y: leyendo.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "dormiendo": {
+              "note": "У dormir гласная o меняется на u: durmiendo."
+            },
+            "leiendo": {
+              "note": "Между гласными вместо i пишут y: leyendo."
+            },
+            "leendo": {
+              "note": "Между гласными появляется y: leyendo."
+            },
+            "pediendo": {
+              "note": "У pedir гласная e меняется на i: pidiendo."
+            },
+            "pedido": {
+              "note": "Pedido — форма для he pedido. После estaba нужно gerundio: pidiendo."
+            },
+            "leído": {
+              "note": "Leído — форма для he leído. После estaba нужно gerundio: leyendo."
+            }
           },
+          "answerWarnings": {
+            "dormido": {
+              "preferred": "durmiendo",
+              "message": "Так можно, но форма другая",
+              "explanation": "Estaba dormido — «был спящим», это состояние. Действие в разгаре показывает gerundio: durmiendo.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "aside": true,
+          "inputFormat": {
+            "instruction": "Впиши gerundio.",
+            "placeholder": "Gerundio"
+          },
+          "clues": [
+            [
+              "dormir",
+              "спать"
+            ],
+            [
+              "leer",
+              "читать"
+            ],
+            [
+              "pedir",
+              "просить, заказывать"
+            ]
+          ],
+          "gapParts": [
+            "Un señor estaba ",
+            " en un banco, su mujer estaba ",
+            " una revista y un niño estaba ",
+            " un helado."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -282,39 +353,247 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.1.2",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Самуэль: «Моя девушка и я ничего не видели. Она говорила по телефону, а я читал газету».",
-          "prompt": "Samuel: Mi novia y yo no vimos nada. Ella ___ por teléfono y yo ___ el periódico.",
+          "context": "Инспектор Вега расспрашивает двух подростков.",
+          "prompt": "—¿Dónde ___ a las seis tu hermana y tú? —En la plaza. ___ tomando un helado.",
+          "answers": [
+            "estabais Estábamos"
+          ],
+          "explain": "Tu hermana y tú — это vosotros: estabais, без знака ударения. Отвечают за двоих, «мы»: estábamos, со знаком.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estábais": {
+              "note": "Ударение и так падает на предпоследний слог, знак не нужен: estabais."
+            },
+            "estabas": {
+              "note": "Estabas — об одном человеке, а спрашивают двоих: estabais."
+            },
+            "estabáis": {
+              "note": "Знак ударения здесь не нужен: estabais."
+            },
+            "estáis": {
+              "note": "Estáis — сейчас. О субботе — estabais."
+            },
+            "Estaba": {
+              "note": "Отвечают за двоих: estábamos."
+            },
+            "Estamos": {
+              "note": "Estamos — сейчас. О субботе — estábamos."
+            }
+          },
+          "answerWarnings": {
+            "estaban": {
+              "preferred": "estabais",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "В Испании детям и друзьям говорят vosotros: estabais.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            },
+            "estuvisteis": {
+              "preferred": "estabais",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvisteis спрашивает обо всём времени целиком. Здесь важна одна минута, шесть часов: estabais.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "aside": true,
+          "inputFormat": {
+            "instruction": "Впиши форму estar.",
+            "placeholder": "Форма estar"
+          },
+          "translation": "— Где в шесть были вы с сестрой? — На площади. Мы ели мороженое.",
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ]
+          ],
+          "gapParts": [
+            "—¿Dónde ",
+            " a las seis tu hermana y tú? —En la plaza. ",
+            " tomando un helado."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Начни с Мар: она была на площади вместе с парнем.",
+          "prompt": "Mar dice: «Mi novio y yo lo vimos todo. ___ el autobús».",
+          "answers": [
+            "Estábamos esperando",
+            "Esperábamos",
+            "Estuvimos esperando"
+          ],
+          "explain": "Mi novio y yo — это «мы»: estábamos esperando. В шесть они ещё стояли на остановке.",
+          "sourceRef": "65.1.2",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Estaba esperando": {
+              "note": "Estaba — об одном человеке, а Мар говорит за двоих.",
+              "reply": "¿Mar o su novio?"
+            },
+            "Estaban esperando": {
+              "note": "Estaban — это «они». Мар говорит и о себе.",
+              "reply": "¿Quiénes?"
+            },
+            "Estamos esperando": {
+              "note": "Estamos — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora? ¿Todavía?"
+            },
+            "Esperamos": {
+              "note": "Такая форма читается как «ждём» или «подождали». Покажи, что ожидание ещё шло.",
+              "reply": "¿Ahora?"
+            },
+            "Éramos esperando": {
+              "note": "Перед gerundio стоит estar, а не ser."
+            }
+          },
+          "retryHint": "Мар говорит за двоих, и автобус ещё не пришёл.",
+          "lines": [
+            {
+              "es": "Buenos días. ¿Has hablado con los vecinos?"
+            },
+            {
+              "es": "La bici desapareció el sábado a las seis."
+            }
+          ],
+          "after": [
+            {
+              "es": "¿Y cómo era el ladrón?"
+            },
+            {
+              "me": true,
+              "es": "Alto y con una gorra roja."
+            }
+          ],
+          "answerWarnings": {
+            "Esperábamos": {
+              "preferred": "Estábamos esperando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Estuvimos esperando": {
+              "preferred": "Estábamos esperando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvimos esperando подводит итог: подождали, и всё. Инспектору важна сама минута кражи: estábamos esperando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "esperar",
+              "ждать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Самуэль сидел на скамейке с девушкой, и каждый был занят своим.",
+          "prompt": "Samuel dice: «Mi novia y yo no vimos nada. Ella ___ por teléfono y yo ___ el periódico».",
           "answers": [
             "estaba hablando estaba leyendo"
           ],
-          "explain": "Девушка — ella: estaba hablando. Самуэль о себе — yo: estaba leyendo. У yo и ella форма estaba одна.",
+          "explain": "Ella и yo совпадают по форме: estaba. У leer между гласными появляется y: leyendo.",
+          "sourceRef": "65.1.3",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estaba leiendo": {
+              "note": "Между двумя гласными вместо i пишется другая буква."
+            },
+            "estabas leyendo": {
+              "note": "Estabas — это «ты», а Самуэль говорит о себе.",
+              "reply": "¿Yo? ¡No!"
+            },
+            "habló": {
+              "note": "Habló — короткий законченный разговор. А в шесть он ещё шёл.",
+              "reply": "¿Y a las seis?"
+            },
+            "leí": {
+              "note": "Leí — газета уже прочитана. А в шесть она была у него в руках.",
+              "reply": "¿Y a las seis?"
+            },
+            "está hablando": {
+              "note": "Está — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora?"
+            },
+            "estoy leyendo": {
+              "note": "Estoy — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora?"
+            }
+          },
+          "retryHint": "Оба занятия ещё шли. У второго глагола в середине меняется буква.",
+          "lines": [
+            {
+              "es": "¡Una gorra roja! Bien. ¿Y Samuel?"
+            }
+          ],
+          "answerWarnings": {
+            "hablaba": {
+              "preferred": "estaba hablando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "leía": {
+              "preferred": "estaba leyendo",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estuvo hablando": {
+              "preferred": "estaba hablando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvo hablando подводит итог разговору. В минуту кражи он ещё шёл: estaba hablando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estuve leyendo": {
+              "preferred": "estaba leyendo",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuve leyendo подводит итог чтению. В минуту кражи оно ещё шло: estaba leyendo.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "hablar",
+              "говорить"
+            ],
+            [
+              "leer",
+              "читать"
+            ]
+          ],
           "gapParts": [
-            "Samuel: Mi novia y yo no vimos nada. Ella ",
+            "Samuel dice: «Mi novia y yo no vimos nada. Ella ",
             " por teléfono y yo ",
-            " el periódico."
+            " el periódico»."
           ],
           "gapWordCounts": [
             2,
             2
           ],
-          "facts": {
-            "label": "Что было видно",
-            "items": [
-              [
-                "Девушка Самуэля",
-                "с телефоном у уха"
-              ],
-              [
-                "Самуэль",
-                "с газетой"
-              ]
-            ]
-          },
           "inputChars": [
             "á",
             "é",
@@ -323,54 +602,63 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.1.3",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Сеньор Маркес: «Мы с женой ничего не видели. Мы рассматривали витрину».",
-          "prompt": "Sr. Márquez: Mi mujer y yo no vimos nada. ___ un escaparate.",
+          "context": "Сеньор Маркес гулял с женой и остановился у магазина.",
+          "prompt": "El señor Márquez dice: «Mi mujer y yo no vimos nada. ___ un escaparate».",
           "answers": [
-            "Estábamos mirando"
+            "Estábamos mirando",
+            "Mirábamos",
+            "Estuvimos mirando"
           ],
-          "explain": "Он с женой — nosotros: estábamos mirando.",
-          "facts": {
-            "label": "Что было видно",
-            "items": [
-              [
-                "Сеньор Маркес с женой",
-                "смотрят на витрину магазина"
-              ]
-            ]
-          },
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "Mi mujer y yo — это «мы»: estábamos mirando. Витрина занимала их в ту самую минуту.",
           "sourceRef": "65.1.4",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Томас: «Я всё видел. В этот момент я переходил улицу».",
-          "prompt": "Tomás: Lo vi todo. En ese momento ___ la calle.",
-          "answers": [
-            "estaba cruzando"
-          ],
-          "explain": "Томас о себе — yo: estaba cruzando.",
-          "facts": {
-            "label": "Что было видно",
-            "items": [
-              [
-                "Томас",
-                "на пешеходном переходе"
-              ]
-            ]
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Estaba mirando": {
+              "note": "Estaba — об одном человеке, а сеньор Маркес говорит за двоих.",
+              "reply": "¿Él o su mujer?"
+            },
+            "Estaban mirando": {
+              "note": "Estaban — это «они». Сеньор Маркес говорит и о себе.",
+              "reply": "¿Quiénes?"
+            },
+            "Estamos mirando": {
+              "note": "Estamos — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora? ¿Todavía?"
+            },
+            "Miramos": {
+              "note": "Такая форма читается как «смотрим» или «посмотрели». Покажи, что действие ещё шло.",
+              "reply": "¿Ahora?"
+            }
           },
+          "retryHint": "Сеньор Маркес говорит за двоих, и от витрины они ещё не отошли.",
+          "lines": [
+            {
+              "es": "¡Qué pena! ¿Y los Márquez?"
+            }
+          ],
+          "answerWarnings": {
+            "Mirábamos": {
+              "preferred": "Estábamos mirando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Estuvimos mirando": {
+              "preferred": "Estábamos mirando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvimos mirando подводит итог: посмотрели и пошли дальше. В минуту кражи они ещё стояли у витрины: estábamos mirando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "mirar",
+              "рассматривать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -379,39 +667,86 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.1.5",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Майте: «Мы ничего не видели. Мои родители парковались, а я опускала письмо в ящик».",
-          "prompt": "Maite: No vimos nada. Mis padres ___ y yo ___ una carta.",
+          "context": "Майте приехала на площадь с родителями на машине.",
+          "prompt": "Maite dice: «No vimos nada. Mis padres ___ y yo ___ una carta».",
           "answers": [
             "estaban aparcando estaba echando"
           ],
-          "explain": "Родители — ellos: estaban aparcando. Майте о себе — yo: estaba echando.",
+          "explain": "Mis padres — это «они»: estaban aparcando. О себе Майте говорит estaba echando.",
+          "sourceRef": "65.1.6",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estaba aparcando": {
+              "note": "Estaba — об одном человеке, а родителей двое.",
+              "reply": "¿Solo tu padre?"
+            },
+            "estaban echando": {
+              "note": "Письмо опускала одна Майте.",
+              "reply": "¿Los tres?"
+            },
+            "aparcaron": {
+              "note": "Aparcaron — машина уже на месте. А в шесть они только искали, куда встать.",
+              "reply": "¿Y a las seis?"
+            },
+            "eché": {
+              "note": "Eché — письмо уже в ящике. А в шесть оно было у неё в руках.",
+              "reply": "¿Y a las seis?"
+            }
+          },
+          "retryHint": "Сначала Майте говорит о родителях, потом о себе. Оба дела ещё шли.",
+          "lines": [
+            {
+              "es": "Siempre igual. ¿Y la familia de Maite?"
+            }
+          ],
+          "answerWarnings": {
+            "aparcaban": {
+              "preferred": "estaban aparcando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "echaba": {
+              "preferred": "estaba echando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estuvieron aparcando": {
+              "preferred": "estaban aparcando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvieron aparcando подводит итог: машину уже поставили. В минуту кражи они ещё искали место: estaban aparcando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estuve echando": {
+              "preferred": "estaba echando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuve echando подводит итог. В минуту кражи Майте ещё стояла у ящика: estaba echando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "aparcar",
+              "парковаться"
+            ],
+            [
+              "echar",
+              "опускать в ящик"
+            ]
+          ],
           "gapParts": [
-            "Maite: No vimos nada. Mis padres ",
+            "Maite dice: «No vimos nada. Mis padres ",
             " y yo ",
-            " una carta."
+            " una carta»."
           ],
           "gapWordCounts": [
             2,
             2
           ],
-          "facts": {
-            "label": "Что было видно",
-            "items": [
-              [
-                "Родители Майте",
-                "ставят машину у тротуара"
-              ],
-              [
-                "Майте",
-                "у почтового ящика"
-              ]
-            ]
-          },
           "inputChars": [
             "á",
             "é",
@@ -420,43 +755,476 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Томас видел всё: в ту минуту он переходил улицу.",
+          "prompt": "Tomás dice: «Lo vi todo. ___».",
+          "answers": [
+            "En ese momento estaba cruzando la calle",
+            "Estaba cruzando la calle en ese momento",
+            "Estaba en ese momento cruzando la calle"
           ],
-          "sourceRef": "65.1.6",
-          "learningAction": "воспроизведение"
+          "explain": "Томас был посреди дороги, когда увидел вора, поэтому estaba cruzando.",
+          "sourceRef": "65.1.5",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "crucé": {
+              "note": "Crucé — уже на другой стороне. А Томас был посреди дороги.",
+              "reply": "¿Antes o después del robo?"
+            },
+            "cruzado": {
+              "note": "Cruzado — форма для he cruzado. Здесь нужна форма действия в разгаре."
+            }
+          },
+          "retryHint": "Томас ещё был посреди дороги.",
+          "lines": [
+            {
+              "es": "¡Nadie ve nada en esta plaza! ¿Y Tomás?"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "En",
+            "ese",
+            "momento",
+            "estaba",
+            "cruzando",
+            "la",
+            "calle",
+            "crucé",
+            "cruzado"
+          ]
+        },
+        {
+          "context": "Томас узнал своего соседа Рубена.",
+          "prompt": "Tomás dice: «Mi vecino Rubén ___ al lado de las bicis».",
+          "answers": [
+            "estaba paseando",
+            "paseaba",
+            "estuvo paseando"
+          ],
+          "explain": "Томас застал Рубена посреди этой прогулки, действие ещё шло: estaba paseando.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estaban paseando": {
+              "note": "Estaban — о нескольких людях, а Рубен один.",
+              "reply": "¿Cuántos eran?"
+            },
+            "está paseando": {
+              "note": "Está — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora mismo?"
+            },
+            "pasea": {
+              "note": "Pasea — сейчас или каждый день. А речь о той минуте.",
+              "reply": "¿Todos los días?"
+            },
+            "paseó": {
+              "note": "Paseó — вся прогулка целиком, от начала до конца. Томас увидел её середину.",
+              "reply": "¿Y a las seis?"
+            }
+          },
+          "retryHint": "Рубен один, и его прогулка ещё не закончилась.",
+          "lines": [
+            {
+              "es": "¡Por fin! ¿Qué vio?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¿Y llevaba gorra?"
+            },
+            {
+              "me": true,
+              "es": "Sí, una gorra roja."
+            }
+          ],
+          "answerWarnings": {
+            "paseaba": {
+              "preferred": "estaba paseando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estuvo paseando": {
+              "preferred": "estaba paseando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvo paseando подводит итог: погулял и ушёл. Томас застал его посреди прогулки: estaba paseando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "pasear",
+              "прогуливаться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Рубен уверяет, что мыл голову.",
+          "prompt": "Rubén dice: «No sé nada. A las seis ___ el pelo en casa».",
+          "answers": [
+            "me estaba lavando",
+            "estaba lavándome",
+            "me lavaba",
+            "me lavé"
+          ],
+          "explain": "Местоимение стоит перед estar или в конце gerundio: me estaba lavando, estaba lavándome. Во втором случае нужен знак ударения.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estaba lavando": {
+              "note": "Он мыл голову себе, а не кому-то: не хватает местоимения.",
+              "reply": "¿El pelo de quién?"
+            },
+            "se estaba lavando": {
+              "note": "Se — это «он», а Рубен говорит о себе.",
+              "reply": "¿Quién?"
+            },
+            "estaba lavándose": {
+              "note": "Se — это «он», а Рубен говорит о себе.",
+              "reply": "¿Quién?"
+            },
+            "me estaba lavándome": {
+              "note": "Местоимение нужно только один раз."
+            },
+            "me estoy lavando": {
+              "note": "Estoy — сейчас, а кража была в субботу.",
+              "reply": "¿Ahora?"
+            }
+          },
+          "retryHint": "Рубен говорит о себе. Для местоимения есть два места: перед estar или в самом конце.",
+          "lines": [
+            {
+              "es": "¡Ajá! ¿Y qué dice Rubén?"
+            }
+          ],
+          "answerWarnings": {
+            "me lavaba": {
+              "preferred": "me estaba lavando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "me lavé": {
+              "preferred": "me estaba lavando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Me lavé — дело целиком, от начала до конца. Для алиби важно, чем он занят ровно в шесть: me estaba lavando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "lavarse",
+              "мыть себе"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Чьи слова не сходятся? Переписку можно пролистать.",
+          "prompt": "___",
+          "answers": [
+            "Rubén. No estaba en casa: Tomás lo vio en la plaza."
+          ],
+          "explain": "Рубен говорит, что был дома, а Томас видел его у велосипедов. Остальные показания друг другу не мешают.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Samuel. No estaba leyendo: estaba hablando por teléfono.": {
+              "note": "По телефону говорила его девушка, а он держал газету.",
+              "reply": "¿Seguro? Lee otra vez sus palabras."
+            },
+            "Maite. No estaba echando una carta: estaba aparcando.": {
+              "note": "Машину ставили её родители, а у неё было письмо.",
+              "reply": "¿Seguro? Lee otra vez sus palabras."
+            }
+          },
+          "retryHint": "Найди двух людей, которые говорят о разном месте.",
+          "lines": [
+            {
+              "es": "Mmm… Uno de los vecinos miente. ¿Quién?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Exacto! Voy a buscarlo ahora mismo."
+            }
+          ],
+          "options": [
+            "Rubén. No estaba en casa: Tomás lo vio en la plaza.",
+            "Samuel. No estaba leyendo: estaba hablando por teléfono.",
+            "Maite. No estaba echando una carta: estaba aparcando."
+          ],
+          "interaction": "choice"
         }
       ]
     },
     {
       "id": "65.2",
-      "title": "65.2 · Процесс или событие",
-      "instruction": "Поставь глагол с карточки в нужную форму: процесс в тот момент — estar + gerundio, событие — indefinido. В последних двух заданиях собери фразу из слов.",
+      "title": "65.2 · Реши, что шло, а что случилось",
+      "instruction": "Действие, которое уже шло, поставь в estaba + gerundio, а событие — в indefinido.",
       "theorySections": [
         1,
         0
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму прошедшего времени глагола с карточки: estar + gerundio, imperfecto или indefinido. У глагола с se — вместе с местоимением. Знак ударения обязателен.",
+        "instruction": "Впиши estaba + gerundio или indefinido, а у возвратного глагола ещё и местоимение.",
         "placeholder": "Форма глагола"
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Софья заметила тебя на улице.",
+          "context": "Ева пришла в девять. Ужин готовишь не только ты.",
+          "prompt": "Cuando llegó Eva, ___ la cena. Cuando llegó Eva, ___ la cena.",
+          "answers": [
+            "estábamos preparando preparamos"
+          ],
+          "explain": "Ужин уже готовился, когда вошла Ева, — estábamos preparando. Взялись за него после её прихода — preparamos.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "preparamos": {
+              "note": "Preparamos — взялись за ужин после её прихода. А мясо уже стояло в духовке: estábamos preparando."
+            },
+            "estábamos preparando": {
+              "note": "До прихода Евы никто не готовил. Одно событие за другим: preparamos."
+            },
+            "preparábamos": {
+              "note": "До прихода Евы никто не готовил. Одно событие за другим: preparamos."
+            },
+            "estuvimos preparando": {
+              "note": "Estuvimos preparando подводит итог, а ужин ещё готовился: estábamos preparando."
+            },
+            "estaba preparando": {
+              "note": "Готовишь не только ты: estábamos preparando."
+            },
+            "preparé": {
+              "note": "Готовишь не только ты: preparamos."
+            }
+          },
+          "answerWarnings": {
+            "preparábamos": {
+              "preferred": "estábamos preparando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "situations": [
+            "Мясо стояло в духовке с восьми.",
+            "До её прихода никто не начинал."
+          ],
+          "clues": [
+            [
+              "preparar",
+              "готовить — nosotros"
+            ]
+          ],
+          "gapParts": [
+            "Cuando llegó Eva, ",
+            " la cena.\nCuando llegó Eva, ",
+            " la cena."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Пабло прислал голосовые о субботе на пляже. Какой пересказ точный?",
+          "prompt": "___",
+          "answers": [
+            "Los chicos estaban jugando al fútbol cuando llegó un perro."
+          ],
+          "explain": "Игра уже шла, поэтому estaban jugando. Пёс прибежал внезапно, это событие: llegó.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Los chicos jugaron al fútbol cuando llegó un perro.": {
+              "note": "Так выходит, что играть начали только после появления пса."
+            },
+            "Los chicos estaban corriendo cuando llegó un perro.": {
+              "note": "Побежали они уже потом, вслед за псом."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Пабло",
+              "es": "¡Hola! Te cuento qué me pasó el sábado. Estaba en la playa con mis amigos. Hacía mucho sol y estábamos jugando al fútbol.",
+              "voice": true
+            },
+            {
+              "who": "Пабло",
+              "es": "De repente, un perro llegó corriendo y se fue con nuestra pelota. Corrimos detrás de él, pero era muy rápido.",
+              "voice": true
+            }
+          ],
+          "options": [
+            "Los chicos estaban jugando al fútbol cuando llegó un perro.",
+            "Los chicos jugaron al fútbol cuando llegó un perro.",
+            "Los chicos estaban corriendo cuando llegó un perro."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Послушай, чем закончилась эта история.",
+          "prompt": "Cuando el perro se llevó la pelota, todos ___ detrás de él. Al final, el perro ___ con ellos toda la tarde.",
+          "answers": [
+            "corrieron jugó"
+          ],
+          "explain": "Сначала пёс схватил мяч, потом все побежали: corrieron. Toda la tarde показывает игру целиком, до самого конца: jugó.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "estaban corriendo": {
+              "note": "Побежали они уже после: corrieron."
+            },
+            "corrían": {
+              "note": "Побежали они уже после: corrieron."
+            },
+            "corrió": {
+              "note": "Побежали все, их несколько: corrieron."
+            },
+            "corrimos": {
+              "note": "Corrimos — это «мы», так говорит Пабло. О нём с друзьями — corrieron."
+            },
+            "estaba jugando": {
+              "note": "Toda la tarde — срок целиком, и он закончился: jugó."
+            },
+            "jugaba": {
+              "note": "Toda la tarde — срок целиком, и он закончился: jugó."
+            },
+            "jugo": {
+              "note": "Jugo — это «сок». В прошедшем времени нужен знак ударения: jugó."
+            },
+            "jugaron": {
+              "note": "Здесь речь о псе, он один: jugó."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Пабло",
+              "es": "Al final, el perro volvió con la pelota y jugó al fútbol con nosotros toda la tarde. ¡Fue muy divertido!",
+              "voice": true
+            }
+          ],
+          "answerWarnings": {
+            "estuvo jugando": {
+              "preferred": "jugó",
+              "message": "Так тоже можно",
+              "explanation": "Estuvo jugando тоже показывает весь срок целиком и подчёркивает, что игра была долгой.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "correr",
+              "бежать"
+            ],
+            [
+              "jugar",
+              "играть"
+            ]
+          ],
+          "gapParts": [
+            "Cuando el perro se llevó la pelota, todos ",
+            " detrás de él. Al final, el perro ",
+            " con ellos toda la tarde."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "София заметила тебя на улице, в компании подруг.",
           "prompt": "Cuando me vio Sofía, ___ con unas amigas.",
           "answers": [
             "estaba hablando",
             "hablaba"
           ],
-          "explain": "Разговор шёл в тот момент, когда Софья тебя увидела: estaba hablando. Простой imperfecto hablaba тоже верен.",
+          "explain": "Разговор уже шёл, и посреди него тебя увидела София: estaba hablando.",
+          "sourceRef": "65.2.1",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "hablé": {
+              "note": "Hablé — разговор начался уже потом. А София застала его посередине: estaba hablando."
+            },
+            "estuve hablando": {
+              "note": "Estuve hablando подводит итог. А София застала разговор посередине: estaba hablando."
+            },
+            "estabas hablando": {
+              "note": "Estabas — это «ты». О себе — estaba hablando."
+            },
+            "estaba hablado": {
+              "note": "Hablado — форма для he hablado. После estaba нужно gerundio: hablando."
+            }
+          },
+          "answerWarnings": {
+            "hablaba": {
+              "preferred": "estaba hablando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
           "clues": [
             [
               "hablar",
               "разговаривать — yo"
             ]
           ],
-          "translation": "Когда Софья меня увидела, я разговаривал с подругами.",
           "inputChars": [
             "á",
             "é",
@@ -465,25 +1233,51 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.1",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Свет погас вечером.",
-          "prompt": "¿Qué ___ cuando se apagó la luz?",
+          "context": "За окном белым-бело. Спроси пожилую соседку, застала ли она снегопад.",
+          "prompt": "¿___ cuando usted salió?",
           "answers": [
-            "estabas haciendo",
-            "hacías"
+            "Estaba nevando",
+            "Nevaba"
           ],
-          "explain": "Вопрос о том, что шло в момент события: estabas haciendo. Hacías тоже верно.",
+          "explain": "Ты спрашиваешь, шёл ли снег в ту минуту, когда она вышла: estaba nevando.",
+          "sourceRef": "65.2.4",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Nevó": {
+              "note": "Nevó — снег прошёл и закончился. А вопрос о минуте, когда она вышла: estaba nevando."
+            },
+            "Estaba nevado": {
+              "note": "Estaba nevado — «лежал снег». А вопрос о том, шёл ли он: estaba nevando."
+            },
+            "Está nevando": {
+              "note": "Está — сейчас. О той минуте — estaba nevando."
+            },
+            "Estaba nievando": {
+              "note": "Чередование e → ie в этой форме исчезает: nevando."
+            },
+            "Estabas nevando": {
+              "note": "Снег идёт сам, поэтому форма как для «он»: estaba nevando."
+            }
+          },
+          "answerWarnings": {
+            "Nevaba": {
+              "preferred": "Estaba nevando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "image": "art/056/snowing.webp",
+          "imageAlt": "Девушка у окна, за которым падают снежинки.",
           "clues": [
             [
-              "hacer",
-              "делать — tú"
+              "nevar",
+              "идти, о снеге"
             ]
           ],
-          "translation": "Что ты делал, когда погас свет?",
           "inputChars": [
             "á",
             "é",
@@ -492,24 +1286,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.2",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Вы вошли — и ровно тогда преподаватель начал урок.",
+          "context": "Преподаватель ждал опоздавших и начал, как только все сели.",
           "prompt": "La clase ___ cuando llegamos.",
           "answers": [
             "empezó"
           ],
-          "explain": "Урок начался вместе с вашим приходом, это два события подряд: empezó.",
+          "explain": "Сначала все пришли, потом начался урок. Два события подряд, поэтому empezó.",
+          "sourceRef": "65.2.3",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "estaba empezando": {
+              "note": "Estaba empezando — урок уже начинался без вас. Но преподаватель ждал всех: empezó."
+            },
+            "empezaba": {
+              "note": "Empezaba — урок уже начинался без вас. Но преподаватель ждал всех: empezó."
+            },
+            "empiezó": {
+              "note": "В indefinido основа без ie: empezó."
+            },
+            "empecé": {
+              "note": "Empecé — это «я». Об уроке — empezó."
+            },
+            "empieza": {
+              "note": "Empieza — сейчас. О том уроке — empezó."
+            }
+          },
           "clues": [
             [
               "empezar",
               "начинаться"
             ]
           ],
-          "translation": "Урок начался, когда мы пришли.",
           "inputChars": [
             "á",
             "é",
@@ -518,53 +1328,51 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.3",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Ты спрашиваешь соседку о погоде.",
-          "prompt": "¿___ cuando usted salió?",
+          "context": "Педрито вернулся из больницы в гипсе.",
+          "prompt": "Pedrito ___ y ___ una pierna cuando ___ al fútbol.",
           "answers": [
-            "Estaba nevando",
-            "Nevaba"
+            "se cayó se rompió estaba jugando"
           ],
-          "explain": "Снег шёл в момент выхода — фон: estaba nevando. Nevaba тоже верно.",
-          "clues": [
-            [
-              "nevar",
-              "идти (о снеге)"
-            ]
-          ],
-          "translation": "Шёл снег, когда Вы вышли?",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "65.2.4",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Педрито получил травму на футболе.",
-          "prompt": "Pedrito ___ y ___ una pierna cuando estaba jugando al fútbol.",
-          "answers": [
-            "se cayó se rompió"
-          ],
-          "explain": "Упал и сломал — события на фоне игры: se cayó, se rompió.",
-          "gapParts": [
-            "Pedrito ",
-            " y ",
-            " una pierna cuando estaba jugando al fútbol."
-          ],
-          "gapWordCounts": [
-            2,
-            2
-          ],
+          "explain": "Игра уже шла: estaba jugando. Посреди неё случились два события: se cayó, se rompió.",
+          "sourceRef": "65.2.5",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "se caía": {
+              "note": "Упал он один раз: se cayó."
+            },
+            "se estaba cayendo": {
+              "note": "Упал он один раз: se cayó."
+            },
+            "cayó": {
+              "note": "Упасть — caerse, с местоимением: se cayó."
+            },
+            "rompió": {
+              "note": "Сломать ногу себе — romperse, с местоимением: se rompió."
+            },
+            "se rompía": {
+              "note": "Перелом случился один раз: se rompió."
+            },
+            "jugó": {
+              "note": "Игра уже шла, когда он упал: estaba jugando."
+            },
+            "se caió": {
+              "note": "Между гласными вместо i пишут y: se cayó."
+            },
+            "estuvo jugando": {
+              "note": "Estuvo jugando подводит итог игре. А он упал посреди неё: estaba jugando."
+            }
+          },
+          "answerWarnings": {
+            "jugaba": {
+              "preferred": "estaba jugando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
           "clues": [
             [
               "caerse",
@@ -572,10 +1380,24 @@
             ],
             [
               "romperse",
-              "сломать себе"
+              "ломать себе"
+            ],
+            [
+              "jugar",
+              "играть"
             ]
           ],
-          "translation": "Педрито упал и сломал ногу, когда играл в футбол.",
+          "gapParts": [
+            "Pedrito ",
+            " y ",
+            " una pierna cuando ",
+            " al fútbol."
+          ],
+          "gapWordCounts": [
+            2,
+            2,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -584,26 +1406,52 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.5",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Телефон зазвонил, когда ты был в душе.",
+          "context": "Телефон зазвонил в самый неподходящий момент.",
           "prompt": "___ cuando sonó el teléfono.",
           "answers": [
             "Me estaba duchando",
             "Estaba duchándome",
             "Me duchaba"
           ],
-          "explain": "Душ — процесс, звонок его прервал. Местоимение перед estar или в конце герундия; me duchaba тоже верно.",
+          "explain": "Вода уже лилась, когда раздался звонок: me estaba duchando или estaba duchándome.",
+          "sourceRef": "65.2.6",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Me duché": {
+              "note": "Me duché — душ был уже после звонка. А звонок раздался посреди него: me estaba duchando."
+            },
+            "Estaba duchando": {
+              "note": "Ducharse — с местоимением: me estaba duchando."
+            },
+            "Se estaba duchando": {
+              "note": "Se — это «он» или «она». О себе — me estaba duchando."
+            },
+            "Me estuve duchando": {
+              "note": "Me estuve duchando подводит итог. А звонок раздался посреди душа: me estaba duchando."
+            },
+            "Me estaba duchándome": {
+              "note": "Местоимение нужно один раз: me estaba duchando или estaba duchándome."
+            }
+          },
+          "answerWarnings": {
+            "Me duchaba": {
+              "preferred": "Me estaba duchando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "image": "art/060/shower.webp",
+          "imageAlt": "Женщина моет волосы под душем.",
           "clues": [
             [
               "ducharse",
               "принимать душ — yo"
             ]
           ],
-          "translation": "Я принимал душ, когда зазвонил телефон.",
           "inputChars": [
             "á",
             "é",
@@ -612,24 +1460,43 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.6",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Начальник пришёл, и после этого Фина и Селия ушли.",
+          "context": "Фина и Селия дождались начальника, отдали ему ключи и пошли домой.",
           "prompt": "Cuando llegó el jefe, Fina y Celia ___.",
           "answers": [
             "se fueron"
           ],
-          "explain": "Сначала пришёл начальник, потом они ушли: два события подряд, se fueron.",
+          "explain": "Сначала пришёл начальник, потом они ушли. Два события подряд, поэтому se fueron.",
+          "sourceRef": "65.2.7",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "se iban": {
+              "note": "Se iban — они уже уходили, когда он вошёл. Но они его дождались: se fueron."
+            },
+            "se estaban yendo": {
+              "note": "Se estaban yendo — они уже уходили, когда он вошёл. Но они его дождались: se fueron."
+            },
+            "estaban yéndose": {
+              "note": "Так выходит, что они уже уходили, когда он вошёл. Но они его дождались: se fueron."
+            },
+            "fueron": {
+              "note": "Уйти — irse, с местоимением: se fueron."
+            },
+            "se fue": {
+              "note": "Их двое: se fueron."
+            },
+            "se van": {
+              "note": "Se van — сейчас. О том дне — se fueron."
+            }
+          },
           "clues": [
             [
               "irse",
               "уходить"
             ]
           ],
-          "translation": "Когда пришёл начальник, Фина и Селия ушли.",
           "inputChars": [
             "á",
             "é",
@@ -638,65 +1505,270 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "65.2.7",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Звонок в дверь разбудил тебя.",
-          "prompt": "Собери фразу.",
+          "context": "Вчера в девять погас свет. Спроси Пако, чем он был занят.",
+          "prompt": "¿Qué ___ cuando se apagó la luz?",
           "answers": [
-            "estaba durmiendo cuando sonó el timbre",
-            "cuando sonó el timbre estaba durmiendo"
+            "estabas haciendo",
+            "hacías"
           ],
+          "explain": "Ты спрашиваешь о деле, которое прервала темнота: estabas haciendo.",
+          "sourceRef": "65.2.2",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "hiciste": {
+              "note": "Hiciste спрашивает, что он сделал потом, уже в темноте. А тебе интересно, чем он был занят: estabas haciendo."
+            },
+            "estaba haciendo": {
+              "note": "Estaba — это «я» или «он». На «ты» — estabas haciendo."
+            },
+            "estás haciendo": {
+              "note": "Estás — сейчас. О вчерашнем вечере — estabas haciendo."
+            },
+            "estuviste haciendo": {
+              "note": "Estuviste haciendo подводит итог. А свет погас посреди дела: estabas haciendo."
+            }
+          },
+          "answerWarnings": {
+            "hacías": {
+              "preferred": "estabas haciendo",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "hacer",
+              "делать — tú"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Развязка дела о велосипеде: полиция застала Рубена с кисточкой в руке.",
+          "prompt": "___.",
+          "answers": [
+            "Rubén estaba pintando la bici cuando entró la policía",
+            "Cuando entró la policía, Rubén estaba pintando la bici",
+            "Rubén estaba pintando la bici cuando la policía entró",
+            "Cuando la policía entró, Rubén estaba pintando la bici",
+            "Estaba Rubén pintando la bici cuando entró la policía"
+          ],
+          "explain": "Рубен красил велосипед, и посреди этого вошла полиция: estaba pintando, entró.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "pintó": {
+              "note": "Pintó — покрасил уже после. А полиция застала его за делом: estaba pintando."
+            },
+            "entraba": {
+              "note": "Полиция вошла один раз и внезапно: entró."
+            }
+          },
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
+            "Rubén",
             "estaba",
-            "durmiendo",
+            "pintando",
+            "la",
+            "bici",
             "cuando",
-            "sonó",
-            "el",
-            "timbre",
-            "durmió",
-            "estuvo"
-          ],
-          "explain": "Сон — процесс, звонок — событие: estaba durmiendo, sonó.",
-          "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "answerHint": "Я спал, когда позвонили в дверь."
+            "entró",
+            "la",
+            "policía",
+            "pintó",
+            "entraba"
+          ]
         },
         {
-          "context": "Сначала пришли гости, потом все поели.",
-          "prompt": "Собери фразу.",
+          "context": "Объясни, почему на звонок никто не ответил. Исправь глагол.",
+          "prompt": "Cuando me llamaste, ___ y no oí el teléfono.",
           "answers": [
-            "comimos cuando llegaron los invitados",
-            "cuando llegaron los invitados comimos"
+            "estaba durmiendo",
+            "dormía",
+            "estaba dormido",
+            "estaba dormida"
           ],
-          "interaction": "build",
-          "tiles": [
-            "comimos",
-            "cuando",
-            "llegaron",
-            "los",
-            "invitados",
-            "comíamos",
-            "llegaban"
-          ],
-          "explain": "Действия идут одно за другим, оба в indefinido: llegaron, comimos.",
+          "explain": "Русское «спал» не показывает, шло действие или уже закончилось. Здесь сон прервал звонок: estaba durmiendo.",
           "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "answerHint": "Мы поели, когда пришли гости."
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "estaba dormiendo": {
+              "note": "У dormir гласная o меняется на u: estaba durmiendo."
+            },
+            "estuve durmiendo": {
+              "note": "Estuve durmiendo подводит итог. А звонок раздался посреди сна: estaba durmiendo."
+            },
+            "durmió": {
+              "note": "Durmió — это «он» или «она». О себе — estaba durmiendo."
+            },
+            "me dormí": {
+              "note": "Me dormí — «заснуть» после звонка. А сон уже шёл: estaba durmiendo."
+            }
+          },
+          "answerWarnings": {
+            "dormía": {
+              "preferred": "estaba durmiendo",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estaba dormido": {
+              "preferred": "estaba durmiendo",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba dormido описывает состояние. Действие в разгаре показывает estaba durmiendo.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estaba dormida": {
+              "preferred": "estaba durmiendo",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba dormida описывает состояние. Действие в разгаре показывает estaba durmiendo.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Cuando me llamaste, ",
+            "dormí",
+            " y no oí el teléfono."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В дверь постучали посреди ужина. Исправь глагол.",
+          "prompt": "___ cenando cuando llamaron a la puerta.",
+          "answers": [
+            "Estábamos"
+          ],
+          "explain": "Estuvimos cenando — ужин целиком, он уже закончился. Стук раздался посреди него, поэтому estábamos cenando.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "Éramos": {
+              "note": "Перед gerundio стоит estar, а не ser: estábamos."
+            },
+            "Estamos": {
+              "note": "Estamos — сейчас. О том вечере — estábamos."
+            },
+            "Estaba": {
+              "note": "За столом сидели вместе: estábamos."
+            },
+            "Estaban": {
+              "note": "Ужинали и говорящие: estábamos."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "",
+            "Estuvimos",
+            " cenando cuando llamaron a la puerta."
+          ],
+          "inputFormat": {
+            "instruction": "Впиши форму estar.",
+            "placeholder": "Форма estar"
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     },
     {
       "id": "65.3",
-      "title": "65.3 · Imperfecto или estaba + gerundio",
-      "instruction": "Выбери форму, которую обычно используют в такой фразе.",
+      "title": "65.3 · Объясни пропущенные звонки",
+      "instruction": "Ответь подруге: действие в разгаре поставь в estaba + gerundio, а состояние — в простой imperfecto.",
       "theorySections": [
         2,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        },
+        {
+          "at": 10,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Инес",
+        "note": "Вчера не дозвонилась до тебя"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Впиши estaba + gerundio или простой imperfecto.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "contestar",
+            "отвечать на звонок"
+          ],
+          [
+            "los auriculares",
+            "наушники"
+          ],
+          [
+            "tampoco",
+            "тоже нет"
+          ],
+          [
+            "el susto",
+            "испуг"
+          ],
+          [
+            "¡Menos mal!",
+            "Слава богу"
+          ],
+          [
+            "la carretera",
+            "шоссе"
+          ],
+          [
+            "¡Qué envidia!",
+            "Завидую"
+          ]
+        ]
+      },
       "preview": {
         "source": "—¿Qué te pasaba anoche? —___ mucho sueño.",
         "sentenceParts": [
@@ -707,120 +1779,696 @@
         "targetPrefix": "",
         "translation": "—Что с тобой было вчера вечером? —Мне очень хотелось спать."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Тере видела тебя вчера на улице.",
-          "prompt": "¿Adónde ___ ayer cuando te vio Tere?",
+          "context": "Вчера в девять вечера, дом напротив.",
+          "prompt": "Подойдёт ли здесь и estaba + gerundio?",
           "answers": [
-            "ibas"
+            "да · нет · да · нет · да · нет"
           ],
-          "options": [
-            "ibas",
-            "estabas yendo"
-          ],
-          "interaction": "gap-choice",
-          "explain": "С ir обычно берут простой imperfecto: ibas. Estabas yendo встречается в разговоре, но обычнее ibas.",
-          "sourceRef": "65.3.2",
-          "learningAction": "выбор по контексту",
-          "translation": "Куда ты шёл вчера, когда тебя увидела Тере?"
+          "explain": "Estaba + gerundio любит то, что можно увидеть в процессе. Знание, желание, нужда и одежда на человеке остаются в простом imperfecto.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "да",
+              "нет"
+            ],
+            "cards": [
+              {
+                "es": "Marta buscaba las llaves.",
+                "column": 0,
+                "note": "Поиск виден со стороны, это действие: estaba buscando las llaves."
+              },
+              {
+                "es": "Un chico llevaba una gorra roja.",
+                "column": 1,
+                "note": "Кепка просто была на нём. Это картинка, а не действие."
+              },
+              {
+                "es": "Dos hombres subían un piano.",
+                "column": 0,
+                "note": "Подъём виден со стороны, это действие: estaban subiendo un piano."
+              },
+              {
+                "es": "Nadie sabía la verdad.",
+                "column": 1,
+                "note": "Знание нельзя увидеть в процессе. С saber остаётся простой imperfecto."
+              },
+              {
+                "es": "Los niños dormían.",
+                "column": 0,
+                "note": "Сон — тоже процесс: estaban durmiendo."
+              },
+              {
+                "es": "Mi abuela necesitaba un médico.",
+                "column": 1,
+                "note": "Нужда — это состояние. С necesitar остаётся простой imperfecto."
+              }
+            ]
+          }
         },
         {
-          "context": "Сёстры были в поездке всю прошлую неделю.",
-          "prompt": "—¿Dónde estaban tus hermanas la semana pasada? —___ por Argentina.",
+          "context": "Марта переезжает. Глагол один, а смысла два.",
+          "prompt": "Cuando vi a Marta, ___ un abrigo verde y ___ una caja al coche.",
           "answers": [
-            "Estaban viajando",
-            "Viajaban"
+            "llevaba estaba llevando"
           ],
-          "options": [
+          "explain": "Пальто просто на ней, это состояние: llevaba. Коробку она несёт, это действие в разгаре: estaba llevando.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "estaba llevando": {
+              "note": "Пальто просто на ней, это не действие: llevaba."
+            },
+            "llevó": {
+              "note": "Llevó — «отнесла», уже готово. А ты видишь Марту посреди дела: estaba llevando."
+            },
+            "lleva": {
+              "note": "Lleva — сейчас, а встреча была раньше: llevaba."
+            },
+            "llevabas": {
+              "note": "Llevabas — это «ты». О Марте — llevaba."
+            }
+          },
+          "answerWarnings": {
+            "llevaba": {
+              "preferred": "estaba llevando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "llevar",
+              "быть в одежде; нести"
+            ]
+          ],
+          "gapParts": [
+            "Cuando vi a Marta, ",
+            " un abrigo verde y ",
+            " una caja al coche."
+          ],
+          "gapWordCounts": [
+            1,
+            2
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В девять утра ты в парке, на пробежке.",
+          "prompt": "___ en el parque y ___ auriculares.",
+          "answers": [
+            "Estaba corriendo llevaba"
+          ],
+          "explain": "Пробежка была в разгаре: estaba corriendo. Наушники просто на голове, это состояние: llevaba.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "estaba llevando": {
+              "note": "Наушники просто на голове. Это картинка, а не действие."
+            },
+            "Corrí": {
+              "note": "Corrí — вся пробежка целиком. А телефон зазвонил посреди неё.",
+              "reply": "¿Y a las nueve?"
+            },
+            "llevé": {
+              "note": "Llevé — «отнести куда-то», одно законченное дело. А наушники просто на голове."
+            },
+            "Estabas corriendo": {
+              "note": "Estabas — это «ты». Скажи о себе.",
+              "reply": "¿Yo? ¡No!"
+            },
+            "Estoy corriendo": {
+              "note": "Estoy — сейчас, а звонок был вчера.",
+              "reply": "¿Ahora?"
+            }
+          },
+          "retryHint": "Бег виден в процессе, а наушники — просто часть картинки.",
+          "lines": [
+            {
+              "es": "¡Por fin! Ayer te llamé cuatro veces."
+            },
+            {
+              "es": "A las nueve de la mañana no contestaste."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué deportista!"
+            }
+          ],
+          "answerWarnings": {
+            "Corría": {
+              "preferred": "Estaba corriendo",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Estuve corriendo": {
+              "preferred": "Estaba corriendo",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuve corriendo — вся пробежка целиком. Звонок пришёлся на её середину: estaba corriendo.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "image": "art/060/jogging.webp",
+          "imageAlt": "Женщина в спортивной одежде бежит по парковой дорожке.",
+          "clues": [
+            [
+              "correr",
+              "бегать"
+            ],
+            [
+              "llevar",
+              "быть в чём-то"
+            ]
+          ],
+          "gapParts": [
+            "",
+            " en el parque y ",
+            " auriculares."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Днём тебя видела Тере: ты на пути к Аните.",
+          "prompt": "Sí. Cuando me vio, ___ a casa de Anita.",
+          "answers": [
+            "iba",
+            "estaba yendo"
+          ],
+          "explain": "Дорога уже шла, когда Тере тебя увидела. С ir для этого хватает простого imperfecto: iba.",
+          "sourceRef": "65.3.2",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "fui": {
+              "note": "Fui — дорога началась только после встречи с Тере.",
+              "reply": "¿Después? ¿Y en la plaza?"
+            },
+            "voy": {
+              "note": "Voy — сейчас, а встреча была вчера.",
+              "reply": "¿Ahora?"
+            },
+            "ibas": {
+              "note": "Ibas — это «ты». Скажи о себе.",
+              "reply": "¿Yo? No."
+            },
+            "íba": {
+              "note": "Знак ударения здесь не нужен."
+            },
+            "estaba iendo": {
+              "note": "Gerundio от ir начинается с y. А ещё проще взять короткую форму."
+            }
+          },
+          "retryHint": "Дорога была в разгаре. С этим глаголом обычно берут короткую форму.",
+          "lines": [
+            {
+              "es": "¿Y a las cinco? Tere te vio en la plaza."
+            }
+          ],
+          "answerWarnings": {
+            "estaba yendo": {
+              "preferred": "iba",
+              "message": "Так тоже говорят, но реже",
+              "explanation": "С ir испанцы обычно берут короткую форму: iba.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "ir",
+              "идти"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Анита хорошо чинит компьютеры, а твой сломан.",
+          "prompt": "Mi ordenador no funcionaba y ___ su ayuda.",
+          "answers": [
+            "necesitaba",
+            "necesité"
+          ],
+          "explain": "Нужда — это состояние, его не увидеть в процессе. С necesitar берут простой imperfecto: necesitaba.",
+          "sourceRef": "65.3.6",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estaba necesitando": {
+              "note": "Нужда — это состояние, её не видно в процессе."
+            },
+            "necesito": {
+              "note": "Necesito — сейчас, а визит был вчера.",
+              "reply": "¿Todavía?"
+            },
+            "necesitabas": {
+              "note": "Necesitabas — это «ты». Скажи о себе.",
+              "reply": "¿Yo?"
+            }
+          },
+          "retryHint": "Это причина, а не действие. Опиши, как обстояли дела.",
+          "lines": [
+            {
+              "es": "¿A casa de Anita? ¿Para qué?"
+            }
+          ],
+          "answerWarnings": {
+            "necesité": {
+              "preferred": "necesitaba",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Necesité подводит итог: помощь один раз понадобилась. Как обстояли дела, описывает necesitaba.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "necesitar",
+              "нуждаться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В девять вечера ты в ресторане, и напротив сидит Начо.",
+          "prompt": "___ con Nacho. ¡___ un poncho chileno muy bonito! ___ un cantante famoso.",
+          "answers": [
+            "Estaba cenando Llevaba Parecía"
+          ],
+          "explain": "Ужин был в разгаре: estaba cenando. Пончо и впечатление — просто картинка, поэтому llevaba и parecía.",
+          "sourceRef": "65.3.4",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Estaba llevando": {
+              "note": "Пончо просто на нём. Это картинка, а не действие."
+            },
+            "Estaba pareciendo": {
+              "note": "Впечатление — это картинка, а не действие."
+            },
+            "Llevó": {
+              "note": "Llevó — «отнёс», одно законченное дело. А пончо просто было на нём."
+            },
+            "Pareció": {
+              "note": "Pareció — впечатление на одну минуту. А Начо выглядел так весь вечер."
+            },
+            "Estabas cenando": {
+              "note": "Estabas — это «ты». Скажи о себе.",
+              "reply": "¿Yo?"
+            }
+          },
+          "retryHint": "Ужин можно увидеть в процессе. Одежда и внешний вид — просто картинка.",
+          "lines": [
+            {
+              "es": "Vale, vale. ¿Y a las nueve de la noche?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué gracia! Nacho es así."
+            }
+          ],
+          "answerWarnings": {
+            "Cenaba": {
+              "preferred": "Estaba cenando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Cené": {
+              "preferred": "Estaba cenando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Cené — весь ужин целиком. Звонок пришёлся на его середину: estaba cenando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Estuve cenando": {
+              "preferred": "Estaba cenando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuve cenando — весь ужин целиком. Звонок пришёлся на его середину: estaba cenando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "cenar",
+              "ужинать"
+            ],
+            [
+              "llevar",
+              "быть в одежде"
+            ],
+            [
+              "parecer",
+              "выглядеть как"
+            ]
+          ],
+          "gapParts": [
+            "",
+            " con Nacho. ¡",
+            " un poncho chileno muy bonito! ",
+            " un cantante famoso."
+          ],
+          "gapWordCounts": [
+            2,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сёстры всю прошлую неделю провели в Аргентине.",
+          "prompt": "___ por Argentina.",
+          "answers": [
             "Estaban viajando",
             "Viajaban",
-            "Estaba viajando"
+            "Estuvieron viajando",
+            "Viajaron"
           ],
-          "interaction": "gap-choice",
-          "explain": "Viajar — обычный глагол действия, поэтому верны обе формы: estaban viajando подчёркивает процесс, viajaban — простой фон. Estaba — форма для одного человека, а сестёр несколько.",
+          "explain": "Поездка шла все эти дни, и звонки пришлись на неё: estaban viajando.",
           "sourceRef": "65.3.3",
-          "learningAction": "выбор по контексту",
-          "translation": "— Где были твои сёстры на прошлой неделе? — Они путешествовали по Аргентине."
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Estábamos viajando": {
+              "note": "Estábamos — это «мы», вместе с тобой.",
+              "reply": "¿Tú también?"
+            },
+            "Estaba viajando": {
+              "note": "Estaba — об одном человеке, а сестёр несколько.",
+              "reply": "¿Quién?"
+            },
+            "Están viajando": {
+              "note": "Están — сейчас, а неделя уже прошла.",
+              "reply": "¿Todavía?"
+            }
+          },
+          "retryHint": "Сестёр несколько, и поездка тогда ещё не закончилась.",
+          "lines": [
+            {
+              "es": "Oye, ¿y tus hermanas? La semana pasada tampoco contestaron."
+            }
+          ],
+          "answerWarnings": {
+            "Viajaban": {
+              "preferred": "Estaban viajando",
+              "message": "Так тоже можно",
+              "explanation": "Простой imperfecto здесь уместен. Estaba + gerundio сильнее показывает действие в ту самую минуту.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Estuvieron viajando": {
+              "preferred": "Estaban viajando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estuvieron viajando — вся поездка целиком. Что происходило в те дни, показывает estaban viajando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "Viajaron": {
+              "preferred": "Estaban viajando",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Viajaron — вся поездка целиком. Что происходило в те дни, показывает estaban viajando.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "viajar",
+              "путешествовать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Начо был в красивом чилийском пончо.",
-          "prompt": "Cuando nos encontramos con Nacho, ___ un poncho chileno muy bonito.",
+          "context": "Теперь спроси ты: зачем Инес звонила?",
+          "prompt": "¿Y tú? ¿Qué ___? ¡Me llamaste cuatro veces!",
           "answers": [
-            "llevaba"
+            "querías"
           ],
-          "options": [
-            "llevaba",
-            "estaba llevando"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Llevar в значении «быть одетым» — глагол из списка: llevaba.",
-          "sourceRef": "65.3.4a",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда мы встретили Начо, на нём было очень красивое чилийское пончо."
-        },
-        {
-          "context": "Как выглядел Начо в пончо.",
-          "prompt": "Llevaba un poncho chileno. ___ un mapuche.",
-          "answers": [
-            "Parecía"
-          ],
-          "options": [
-            "Parecía",
-            "Estaba pareciendo"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Parecer — впечатление, обычно в простом imperfecto: parecía.",
-          "sourceRef": "65.3.4b",
-          "learningAction": "выбор по контексту",
-          "translation": "На нём было чилийское пончо. Он был похож на мапуче."
-        },
-        {
-          "context": "Ученики уже болтали, когда вошёл преподаватель.",
-          "prompt": "Cuando entró el profesor, los alumnos ___.",
-          "answers": [
-            "estaban hablando"
-          ],
-          "options": [
-            "estaban hablando",
-            "hablaron"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Разговор уже шёл, когда вошёл преподаватель: estaban hablando. Hablaron значило бы, что заговорили после.",
+          "explain": "Желание — это чувство, его не увидеть в процессе. С querer берут простой imperfecto: querías.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда вошёл преподаватель, ученики разговаривали."
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estabas queriendo": {
+              "note": "Желание — это чувство, его не видно в процессе."
+            },
+            "quieres": {
+              "note": "Quieres — сейчас, а звонки были вчера.",
+              "reply": "¿Ahora? Nada, hablar contigo."
+            },
+            "quisiste": {
+              "note": "Quisiste — «попыталась». А ты спрашиваешь, зачем она звонила."
+            },
+            "quería": {
+              "note": "Quería — это «я» или «она». Инес ты говоришь «ты».",
+              "reply": "¿Quién?"
+            },
+            "quierías": {
+              "note": "В этой форме основа без ie."
+            }
+          },
+          "retryHint": "Желание — чувство, а не действие. И звонки были вчера.",
+          "lines": [
+            {
+              "es": "¡Qué envidia!"
+            }
+          ],
+          "clues": [
+            [
+              "querer",
+              "хотеть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Друзья попали в аварию по дороге.",
-          "prompt": "¿De dónde ___ cuando tuvieron el accidente?",
+          "context": "Пако и Лола попали в аварию по дороге домой.",
+          "prompt": "¡Menos mal! ¿De dónde ___ cuando tuvieron el accidente?",
           "answers": [
-            "venían"
-          ],
-          "options": [
             "venían",
             "estaban viniendo"
           ],
-          "interaction": "gap-choice",
-          "explain": "С venir обычно берут простой imperfecto: venían.",
+          "explain": "Они были ещё в пути, когда случилась авария. С venir для этого хватает простого imperfecto: venían.",
           "sourceRef": "65.3.5",
-          "learningAction": "выбор по контексту",
-          "translation": "Откуда они ехали, когда попали в аварию?"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "vinieron": {
+              "note": "Vinieron — уже доехали. А авария случилась в пути.",
+              "reply": "No llegaron: fue en la carretera."
+            },
+            "vienen": {
+              "note": "Vienen — сейчас, а авария уже была.",
+              "reply": "¿Ahora? Están en casa."
+            },
+            "venía": {
+              "note": "Venía — об одном человеке, а их двое.",
+              "reply": "¿Quién? Son dos."
+            },
+            "veníais": {
+              "note": "Veníais — это «вы», а Пако и Лола — «они».",
+              "reply": "¿Nosotros?"
+            },
+            "veníamos": {
+              "note": "Veníamos — это «мы», а Пако и Лола — «они».",
+              "reply": "¿Quiénes?"
+            }
+          },
+          "retryHint": "Они были ещё в пути. С этим глаголом обычно берут короткую форму.",
+          "lines": [
+            {
+              "es": "Paco y Lola tuvieron un accidente con el coche."
+            },
+            {
+              "es": "Están bien, solo fue un susto."
+            }
+          ],
+          "after": [
+            {
+              "es": "De la playa. Una vaca estaba cruzando la carretera."
+            }
+          ],
+          "answerWarnings": {
+            "estaban viniendo": {
+              "preferred": "venían",
+              "message": "Так тоже говорят, но реже",
+              "explanation": "С venir испанцы обычно берут короткую форму: venían.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "venir",
+              "ехать сюда, возвращаться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Ты объясняешь, зачем ходил к Аните.",
-          "prompt": "Fui a ver a Anita porque ___ su ayuda.",
+          "context": "Об аварии тебе до этой минуты никто не говорил.",
+          "prompt": "¡Qué susto! Perdona, no ___ nada.",
           "answers": [
-            "necesitaba"
+            "sabía",
+            "supe"
           ],
-          "options": [
-            "necesitaba",
-            "estaba necesitando"
+          "explain": "Знание — это состояние, его не увидеть в процессе. С saber берут простой imperfecto: sabía.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estaba sabiendo": {
+              "note": "Знание — это состояние, его не видно в процессе."
+            },
+            "sé": {
+              "note": "Sé — сейчас. А сейчас ты уже всё знаешь.",
+              "reply": "¡Pero si te lo acabo de contar!"
+            },
+            "sabías": {
+              "note": "Sabías — это «ты». Скажи о себе.",
+              "reply": "¿Yo? Sí, claro."
+            }
+          },
+          "retryHint": "Опиши, как обстояли дела до этого разговора.",
+          "lines": [
+            {
+              "es": "Te llamé para contártelo."
+            }
           ],
-          "interaction": "gap-choice",
-          "explain": "Necesitar — глагол из списка: necesitaba.",
-          "sourceRef": "65.3.6",
-          "learningAction": "выбор по контексту",
-          "translation": "Я пошёл к Аните, потому что мне нужна была её помощь."
+          "after": [
+            {
+              "es": "No pasa nada."
+            }
+          ],
+          "answerWarnings": {
+            "supe": {
+              "preferred": "sabía",
+              "message": "Так можно, но смысл другой",
+              "explanation": "No supe nada — «до меня ничего не дошло», взгляд на итог. О незнании до этой минуты говорят no sabía nada.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
+          "clues": [
+            [
+              "saber",
+              "знать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Осталось четвёртое объяснение, теперь о настоящем вечере.",
+          "prompt": "Напиши, что было вчера в одиннадцать вечера, одной или двумя фразами.",
+          "answers": [
+            "Estaba viendo una película y no oí el teléfono."
+          ],
+          "explain": "Что шло в одиннадцать, показывает estaba + gerundio. Что из-за этого случилось, стоит в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿Y a las once? También te llamé."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Vale, vale! La próxima vez te escribo un mensaje."
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Действие в разгаре: estaba + gerundio",
+                "tense": "estaba"
+              },
+              {
+                "label": "Событие: форма indefinido",
+                "tense": "indefinido"
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     }
