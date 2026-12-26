@@ -273,5 +273,7 @@ def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
     for group in unit['exercises']:
         phrases = unit['recordedQuestions'][group['id']]
         assert len(phrases) == len(group['questions'])
-        assert all(phrase in recordings for phrase in phrases)
+        # None — у нового вопроса нет записи диктора; у остальных запись дословно совпадает с готовой фразой.
+        assert all(phrase is None or phrase in recordings for phrase in phrases)
+        assert sum(phrase is not None for phrase in phrases) >= 5
     assert all((out / 'a' / f'{clip}.mp3').stat().st_size > 500 for clip in recordings.values())

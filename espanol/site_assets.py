@@ -245,8 +245,8 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
                 relative = resources.write('a', source.read_bytes(), 'mp3')
                 recordings[phrase] = Path(relative).stem
             for mapping in (manifest['questions'], manifest['previews']):
-                for value in mapping.values():
-                    if any(phrase not in recordings for phrase in (value if isinstance(value, list) else [value])):
+                for value in mapping.values():   # None — у вопроса нет записи диктора
+                    if any(phrase is not None and phrase not in recordings for phrase in (value if isinstance(value, list) else [value])):
                         raise ValueError(f'{index}: отсутствует запись для задания')
             unit.update(recordedAudio=recordings, recordedQuestions=manifest['questions'],
                         recordedPreviews=manifest['previews'])

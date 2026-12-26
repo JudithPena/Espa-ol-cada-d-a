@@ -59,6 +59,7 @@ test('типичные ошибки находятся, и для каждой �
     'cierré': 'cerré', 'empiecé': 'empecé', 'juegué': 'jugué', 'vuelvió': 'volvió', 'trabajió': 'trabajó', 'viví': null, 'hubieron muchos problemas': 'hubo',
     // imperfecto
     'comia': 'comía', 'viviamos': 'vivíamos', 'trabajabamos': 'trabajábamos', 'eramos': 'éramos', 'ibamos': 'íbamos', 'veia': 'veía', 'hiba': 'iba', 'trabajava': 'trabajaba', 'comaba': 'comía', 'trabajía': 'trabajaba', 'teniaba': 'tenía', 'habían muchas personas': 'había', 'hacia frío': 'hacía',
+    'quierías': 'querías', 'juegaba': 'jugaba', 'nos acuestábamos': 'acostábamos', 'tienían': 'tenían', 'tienia': 'tenía', 'puedía': 'podía', 'pidía': 'pedía', 'vienían': 'venían', 'trabajábais': 'trabajabais', 'érais': 'erais',
     // лицо спорит с местоимением; пропущен haber
     'Yo fue al cine': 'Yo fui', 'Ayer ella fui al parque': 'ella fue', 'yo no lo hizo': 'yo no lo hice', 'Nosotros comieron': 'Nosotros comimos', 'pero tú trabajé': 'tú trabajaste', 'Yo ha comido': 'Yo he comido', 'ellos ha llegado': 'ellos han llegado',
     'Marta y yo ha comido': 'yo he comido', 'Yo vivían allí': 'Yo vivía', 'Tú era alto': 'Tú eras', 'ellas estaba leyendo': 'ellas estaban leyendo', 'Nosotros había salido': 'Nosotros habíamos salido', 'Yo me gustó la película': 'a mí me gustó', 'Yo me ha gustado': 'a mí me ha gustado',

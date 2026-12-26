@@ -13,6 +13,8 @@ const GF_Y = {leer:'le',creer:'cre',caer:'ca',oír:'o'};
 const GF_UIR = ['construir','destruir','incluir','huir','contribuir','concluir'];
 const GF_STRONG = {tener:'tuv',estar:'estuv',andar:'anduv',poder:'pud',poner:'pus',saber:'sup',haber:'hub',venir:'vin',querer:'quis',hacer:'hic',decir:'dij',traer:'traj',conducir:'conduj',traducir:'traduj',producir:'produj',obtener:'obtuv',mantener:'mantuv',proponer:'propus'};
 const GF_DIPHTHONG = {cerrar:'cierr',pensar:'piens',empezar:'empiez',comenzar:'comienz',despertar:'despiert',sentar:'sient',calentar:'calient',fregar:'frieg',encender:'enciend',perder:'pierd',entender:'entiend',contar:'cuent',encontrar:'encuentr',costar:'cuest',acostar:'acuest',volver:'vuelv',devolver:'devuelv',mover:'muev',doler:'duel',llover:'lluev',jugar:'jueg',recordar:'recuerd',probar:'prueb',soñar:'sueñ',almorzar:'almuerz',mostrar:'muestr',volar:'vuel',colgar:'cuelg',dormir:'duerm',morir:'muer',sentir:'sient',preferir:'prefier'};
+// Другие чередования настоящего времени. В imperfecto основа та же, что в инфинитиве: *quierías, *juegaba, *pidía.
+const GF_PRESENT = {...GF_DIPHTHONG,querer:'quier',poder:'pued',tener:'tien',venir:'vien',soler:'suel',pedir:'pid',servir:'sirv',repetir:'repit',seguir:'sigu',conseguir:'consigu',vestir:'vist',decir:'dic',elegir:'elig'};
 const GF_PARTICIPLES = {hacer:'hecho',ver:'visto',escribir:'escrito',romper:'roto',morir:'muerto',abrir:'abierto',poner:'puesto',volver:'vuelto',decir:'dicho',cubrir:'cubierto',descubrir:'descubierto',resolver:'resuelto',devolver:'devuelto',describir:'descrito',proponer:'propuesto'};
 const GF_FALSE_PARTICIPLES = {hacido:'hacer',veído:'ver',veido:'ver',escribido:'escribir',rompido:'romper',morido:'morir',abrido:'abrir',ponido:'poner',volvido:'volver',decido:'decir',dicido:'decir',cubrido:'cubrir',descubrido:'descubrir',resolvido:'resolver',devolvido:'devolver',describido:'describir',proponido:'proponer'};
 const GF_FALSE_GERUNDS = {leiendo:['leyendo','leer'],oiendo:['oyendo','oír'],caiendo:['cayendo','caer'],creiendo:['creyendo','creer'],traiendo:['trayendo','traer'],construiendo:['construyendo','construir'],iendo:['yendo','ir'],dormiendo:['durmiendo','dormir'],moriendo:['muriendo','morir'],pediendo:['pidiendo','pedir'],deciendo:['diciendo','decir'],veniendo:['viniendo','venir'],sentiendo:['sintiendo','sentir'],serviendo:['sirviendo','servir'],seguiendo:['siguiendo','seguir'],vestiendo:['vistiendo','vestir'],repetiendo:['repitiendo','repetir'],divertiendo:['divirtiendo','divertir']};
@@ -53,6 +55,7 @@ const GF_NOTES = {
   classIa: 'У глаголов на -er и -ir в imperfecto окончания -ía, -ías, -ían.',
   classAba: 'У глаголов на -ar в imperfecto окончания -aba, -abas, -aban.',
   iba: 'Imperfecto глагола ir пишется без h и через b.',
+  stem: 'В imperfecto гласная в корне не меняется: основа та же, что в инфинитиве.',
   noHaber: 'Перед причастием нужна форма haber.',
   impersonal: 'Когда haber значит «было», форма одна, даже если предметов много.',
   accentEnding: 'В этой форме ударение падает на окончание, и его нужно отметить на письме.',
@@ -182,16 +185,20 @@ function gfBuild() {
       bad(s + 'abamos', s + 'ábamos', GF_NOTES.abamos);
       ['ava', 'avas', 'ávamos', 'avan'].forEach((e, i) => bad(s + e, s + ['aba', 'abas', 'ábamos', 'aban'][i], GF_NOTES.aba));
       bad(s + 'avamos', s + 'ábamos', GF_NOTES.aba);
-      ['ába', 'ábas', 'ában'].forEach(e => bad(s + e, s + gfPlain(e), GF_NOTES.noAccentImperfecto));
+      ['ába', 'ábas', 'ábais', 'ában'].forEach(e => bad(s + e, s + gfPlain(e), GF_NOTES.noAccentImperfecto));
       ['ía', 'ías', 'íamos', 'ían'].forEach((e, i) => bad(s + e, s + ['aba', 'abas', 'ábamos', 'aban'][i], GF_NOTES.classAba));
     });
+  }
+  for (const [inf, stem] of Object.entries(GF_PRESENT)) {
+    const s = inf.slice(0, -2), ends = /ar$/.test(inf) ? ['aba', 'abas', 'ábamos', 'aban'] : ['ía', 'ías', 'íamos', 'ían'];
+    later.push(() => ends.forEach(e => { bad(stem + e, s + e, GF_NOTES.stem); if (/^í/.test(e)) bad(stem + gfPlain(e), s + e, GF_NOTES.stem); }));
   }
   ['era', 'eras', 'éramos', 'erais', 'eran'].forEach(f => imperfect.set(f, 'ser'));
   ['iba', 'ibas', 'íbamos', 'ibais', 'iban'].forEach(f => imperfect.set(f, 'ir'));
   ['veía', 'veías', 'veíamos', 'veíais', 'veían'].forEach(f => imperfect.set(f, 'ver'));
   later.push(() => {
     bad('eramos', 'éramos', GF_NOTES.abamos); bad('ibamos', 'íbamos', GF_NOTES.abamos);
-    Object.entries({éra: 'era', éran: 'eran', íba: 'iba', íban: 'iban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.noAccentImperfecto));
+    Object.entries({éra: 'era', érais: 'erais', éran: 'eran', íba: 'iba', íbais: 'ibais', íban: 'iban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.noAccentImperfecto));
     ['hiba', 'hibas', 'hiban'].forEach(w => bad(w, w.slice(1), GF_NOTES.iba));
     Object.entries({ivas: 'ibas', ivamos: 'íbamos', ivan: 'iban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.iba));
     ['veia', 'veias', 'veiamos', 'veian'].forEach(w => bad(w, w.replace('i', 'í'), GF_NOTES.ia));

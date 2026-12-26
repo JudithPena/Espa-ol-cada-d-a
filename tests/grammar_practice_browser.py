@@ -6,6 +6,7 @@
 """
 import argparse
 import json
+import re
 import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -121,7 +122,8 @@ def walk(page, group, how, tag, last):
             # Собеседник переспросил или в своём тексте нашлась ошибка: ответ ещё не раскрыт, есть вторая попытка,
             # но в счёт идёт первая.
             assert state["first"] and not state["checked"], (label, "нет второй попытки", state)
-            assert q["answers"][0] not in state["panel"], (label, "подсказка раскрыла ответ", state)
+            # Целым словом: в «los veranos» есть буквы eran, но это не ответ.
+            assert not re.search(rf"(?<!\w){re.escape(q['answers'][0])}(?!\w)", state["panel"]), (label, "подсказка раскрыла ответ", state)
             check_layout(page, label + ", переспрос")
             state = submit(page, q, False)
             assert state["checked"] and state["second"] is True and not state["good"], (label, "вторая попытка", state)
