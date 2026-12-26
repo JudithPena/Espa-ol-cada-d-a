@@ -223,6 +223,10 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
         shell['resources']['recorded'] = True
     from .site_audio import grammar_voices
     lesson_audio, audio = dict(reference_audio), site.get('audio') or {}
+    any_voice = {}   # та же фраза у любого персонажа курса: ключ «@голос|текст» → текст
+    for key, clip in lesson_audio.items():
+        if key.startswith('@'):
+            any_voice.setdefault(key.split('|', 1)[1], clip)
     for unit in shell['grammar']:
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():
@@ -248,8 +252,9 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
                         recordedPreviews=manifest['previews'])
             reference_audio.update(recordings)
         # Голосовые реплики упражнений: сначала готовая запись живого голоса из курса, потом нейроголос.
+        # Имя кириллицей не привязано к голосу, поэтому подойдёт запись любого персонажа.
         clips = {text: clip for text, (key, _) in grammar_voices(unit).items()
-                 if (clip := lesson_audio.get(key) or lesson_audio.get(text) or audio.get(key))}
+                 if (clip := lesson_audio.get(key) or lesson_audio.get(text) or (key == text and any_voice.get(text)) or audio.get(key))}
         if clips:
             unit['voiceAudio'] = clips
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')

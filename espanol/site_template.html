@@ -2915,12 +2915,14 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 
 .gvoice { display:grid; grid-template-columns:44px minmax(60px,180px) auto; align-items:center; gap:4px 12px; }
 .gvoice-text { min-width:0; font-size:14px; }
+.gvoice-text:not([open]) { min-width:max-content; }
 .gvoice-text > summary { white-space:nowrap; }
 .gvoice-text[open] { grid-column:1/-1; }
 .gvoice-text[open] > summary { display:none; }
 .gvoice-text p { font-size:17px; font-weight:700; line-height:1.4; }
 .gmsg .gvoice { min-width:min(220px,60vw); }
-.gmsg .gvoice, .gsort-card .gvoice { grid-template-columns:44px minmax(48px,1fr) auto; }
+.gsort-card .gvoice { grid-template-columns:44px minmax(48px,1fr) auto; }
+.gmsg .gvoice { grid-template-columns:44px minmax(28px,1fr) auto; column-gap:8px; }
 .gwave { --bar:linear-gradient(90deg,var(--gdesign-control) 3px,#0000 0); height:22px; background:var(--bar) 0px center/42px 8px repeat-x,var(--bar) 7px center/42px 16px repeat-x,var(--bar) 14px center/42px 10px repeat-x,var(--bar) 21px center/42px 22px repeat-x,var(--bar) 28px center/42px 12px repeat-x,var(--bar) 35px center/42px 18px repeat-x; }
 
 .gsort { display:grid; gap:10px; margin:0; padding:0; list-style:none; }

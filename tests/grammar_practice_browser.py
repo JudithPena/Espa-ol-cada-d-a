@@ -183,8 +183,8 @@ def main(*default):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for unit in units:
-                results[f"unit{unit['number']}"] = check_unit(browser, f"http://127.0.0.1:{server.server_port}/", unit, shots)
-                print(f"Юнит {unit['number']}: {results[f'unit{unit['number']}'][0]['questions']} вопросов, ширины {', '.join(map(str, PLAN))} — без ошибок", flush=True)
+                rows = results[f"unit{unit['number']}"] = check_unit(browser, f"http://127.0.0.1:{server.server_port}/", unit, shots)
+                print(f"Юнит {unit['number']}: вопросов {rows[0]['questions']}, ширины {', '.join(map(str, PLAN))} — без ошибок", flush=True)
             browser.close()
     finally:
         server.shutdown()

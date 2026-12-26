@@ -195,16 +195,15 @@ jobs:
           git worktree add --detach /tmp/ecd-site-baseline HEAD^
           (cd /tmp/ecd-site-baseline && python -m espanol site -o /tmp/ecd-site-before/index.html)
           python tests/site_static_browser.py --site site --baseline /tmp/ecd-site-before --report /tmp/site-static-browser.json
-      - name: Упражнения грамматики 56–59 в браузере
+      - name: Упражнения грамматики 56–66 в браузере
         if: ${{ needs.plan.outputs.grammar != 'false' }}
         run: |
           python tests/grammar_unit56_browser.py --site site --report /tmp/grammar-unit56-browser.json
           python tests/grammar_unit57_browser.py --site site --report /tmp/grammar-unit57-browser.json
-          python tests/grammar_unit58_browser.py --site site --report /tmp/grammar-unit58-browser.json
-          python tests/grammar_unit59_browser.py --site site --report /tmp/grammar-unit59-browser.json
+          python tests/grammar_practice_browser.py --site site --report /tmp/grammar-practice-browser.json
       - name: Browser diagnostics in job summary
         if: always()
-        run: python tools/ci_evidence.py /tmp/site-static-browser.json /tmp/grammar-unit56-browser.json /tmp/grammar-unit57-browser.json /tmp/grammar-unit58-browser.json /tmp/grammar-unit59-browser.json
+        run: python tools/ci_evidence.py /tmp/site-static-browser.json /tmp/grammar-unit56-browser.json /tmp/grammar-unit57-browser.json /tmp/grammar-practice-browser.json
       - name: Archive complete browser evidence on request
         if: always() && github.event_name == 'workflow_dispatch' && inputs.archive_diagnostics
         uses: actions/upload-artifact@v4
@@ -215,10 +214,8 @@ jobs:
             /tmp/site-static-browser.json
             /tmp/grammar-unit56-browser.json
             /tmp/grammar-unit57-browser.json
-            /tmp/grammar-unit58-browser.json
-            /tmp/grammar-unit59-browser.json
-            /tmp/grammar59-screenshots/*.png
-            /tmp/grammar58-screenshots/*.png
+            /tmp/grammar-practice-browser.json
+            /tmp/grammar-practice-browser-screenshots/*.png
             /tmp/grammar57-screenshots/*.png
             /tmp/grammar56-screenshots/*.png
 

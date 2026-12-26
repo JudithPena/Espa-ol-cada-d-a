@@ -472,42 +472,179 @@
   "exercises": [
     {
       "id": "59.1a",
-      "title": "59.1a · Изменяем гласную только в третьем лице",
-      "instruction": "Сначала определи лицо. В некоторых глаголах на -ir третье лицо изменяет e → i или o → u.",
+      "title": "59.1a · Раздели счёт за ужин",
+      "instruction": "Помоги Луису понять, кто что заказал, и следи за гласной в корне: она меняется, только когда речь о других.",
       "theorySections": [
         0
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Проживи"
+        },
+        {
+          "at": 8,
+          "name": "Заметь"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Луис",
+        "note": "Делит счёт за вчерашний ужин"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Ayer yo ___ a Nuria ayuda.",
-        "sentenceParts": [
-          "Ayer yo ",
-          " a Nuria ayuda."
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
         ],
-        "answer": "pedí",
-        "translation": "Вчера я попросил Нурию о помощи.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "la cuenta",
+            "счёт"
+          ],
+          [
+            "el pescado",
+            "рыба"
+          ],
+          [
+            "la tarta",
+            "торт"
+          ],
+          [
+            "la copa de vino",
+            "бокал вина"
+          ],
+          [
+            "el camino",
+            "дорога"
+          ]
+        ]
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Когда умерли бабушка и дедушка Мириам?",
-          "prompt": "¿Cuándo ___ los abuelos de Miriam?",
+          "context": "Друзья вспоминают вчерашний вечер.",
+          "prompt": "О ком речь? Смотри на гласную в корне.",
           "answers": [
-            "murieron"
+            "он, она, они · я или мы · я или мы · он, она, они · я или мы · он, она, они"
           ],
-          "explain": "Morir, ellos → murieron. Гласная o меняется на u только в третьем лице.",
-          "sourceRef": "59.1.8",
+          "explain": "Гласная меняется, только когда говорят о других: pidieron, durmió, prefirió. О себе и о «нас» корень прежний: pedí, dormimos.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "я или мы",
+              "он, она, они"
+            ],
+            "cards": [
+              {
+                "es": "Pidieron pescado.",
+                "ru": "pedir — заказывать",
+                "column": 1,
+                "note": "Pidieron: e сменилась на i, речь о «них»."
+              },
+              {
+                "es": "Pedí una sopa.",
+                "ru": "pedir — заказывать",
+                "column": 0,
+                "note": "Pedí: гласная e на месте, говорят о себе."
+              },
+              {
+                "es": "Dormimos muy bien.",
+                "ru": "dormir — спать",
+                "column": 0,
+                "note": "Dormimos: гласная o на месте, это «мы»."
+              },
+              {
+                "es": "Durmió en el sofá.",
+                "ru": "dormir — спать",
+                "column": 1,
+                "note": "Durmió: o сменилась на u, это «он» или «она»."
+              },
+              {
+                "es": "Preferimos la terraza.",
+                "ru": "preferir — предпочитать",
+                "column": 0,
+                "note": "Preferimos: гласная e на месте, это «мы»."
+              },
+              {
+                "es": "Prefirió un café.",
+                "ru": "preferir — предпочитать",
+                "column": 1,
+                "note": "Prefirió: вторая e сменилась на i, это «он» или «она»."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Твой заказ есть в счёте.",
+          "prompt": "___ una sopa de pescado.",
+          "answers": [
+            "Pedí"
+          ],
+          "explain": "О себе гласная не меняется: pedí, как в инфинитиве pedir.",
+          "sourceRef": "extra",
           "learningAction": "применение данных",
+          "mistakes": {
+            "pidí": {
+              "note": "О себе гласная не меняется."
+            },
+            "pido": {
+              "note": "Pido — «заказываю» сейчас.",
+              "reply": "¿Ahora? ¡El restaurante está cerrado!"
+            },
+            "pidió": {
+              "note": "Pidió — это «он» или «она».",
+              "reply": "¿Quién? ¿Y tú?"
+            }
+          },
+          "retryHint": "Говори о себе. Гласная в корне та же, что в инфинитиве.",
+          "lines": [
+            {
+              "es": "¡Hola! Tengo la cuenta de anoche."
+            },
+            {
+              "es": "¿Qué pediste tú?"
+            }
+          ],
+          "facts": {
+            "label": "Счёт",
+            "items": [
+              [
+                "ты",
+                "рыбный суп"
+              ],
+              [
+                "Ана",
+                "паэлья"
+              ],
+              [
+                "Хуан и Марта",
+                "рыба, две порции"
+              ],
+              [
+                "на всех",
+                "большой торт"
+              ]
+            ]
+          },
           "clues": [
             [
-              "morir",
-              "умирать"
+              "pedir",
+              "заказывать"
             ]
           ],
           "inputChars": [
@@ -521,30 +658,182 @@
           ]
         },
         {
-          "context": "Они попросили большой стол.",
-          "prompt": "Ellos ___ una mesa grande.",
+          "context": "Посмотри в счёте, чья это была паэлья.",
+          "prompt": "La ___ Ana.",
           "answers": [
-            "pidieron"
+            "pidió"
           ],
-          "explain": "Pedir, ellos → pidieron; изменение e → i в третьем лице.",
+          "explain": "Ана — это «она», поэтому e меняется на i: pidió.",
           "sourceRef": "extra",
-          "learningAction": "смысловой контраст",
-          "interaction": "gap-choice",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "pedió": {
+              "note": "В третьем лице e меняется на i."
+            },
+            "pedí": {
+              "note": "Pedí — это «я».",
+              "reply": "¿Sopa y paella? ¡Qué hambre!"
+            },
+            "pide": {
+              "note": "Pide — «заказывает» сейчас.",
+              "reply": "¿Ahora? ¡Pero si estamos en casa!"
+            },
+            "pidieron": {
+              "note": "Pidieron — «они», а паэлья была у одной Аны.",
+              "reply": "¿Quiénes?"
+            }
+          },
+          "retryHint": "Говори об Ане: в третьем лице гласная меняется.",
+          "lines": [
+            {
+              "es": "Bien. ¿Y la paella? Es lo más caro."
+            }
+          ],
+          "facts": {
+            "label": "Счёт",
+            "items": [
+              [
+                "ты",
+                "рыбный суп"
+              ],
+              [
+                "Ана",
+                "паэлья"
+              ],
+              [
+                "Хуан и Марта",
+                "рыба, две порции"
+              ],
+              [
+                "на всех",
+                "большой торт"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "pedir",
+              "заказывать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Посмотри в счёте, чья рыба.",
+          "prompt": "___",
+          "answers": [
+            "Los pidieron Juan y Marta."
+          ],
+          "explain": "Хуан и Марта — это «они»: pidieron, тоже с i в корне.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Los pidió Marta.": {
+              "note": "Pidió — об одном человеке, а в счёте двое.",
+              "reply": "¿Marta sola comió dos pescados?"
+            },
+            "Los pedimos Juan y yo.": {
+              "note": "Pedimos — «мы», а у тебя в счёте другое блюдо.",
+              "reply": "¿No pediste sopa?"
+            }
+          },
+          "retryHint": "Рыбу заказали двое, и тебя среди них нет.",
+          "lines": [
+            {
+              "es": "Claro, Ana. ¿Y los dos pescados?"
+            }
+          ],
+          "facts": {
+            "label": "Счёт",
+            "items": [
+              [
+                "ты",
+                "рыбный суп"
+              ],
+              [
+                "Ана",
+                "паэлья"
+              ],
+              [
+                "Хуан и Марта",
+                "рыба, две порции"
+              ],
+              [
+                "на всех",
+                "большой торт"
+              ]
+            ]
+          },
           "options": [
-            "pedieron",
-            "pidieron",
-            "pedimos"
-          ]
+            "Los pidieron Juan y Marta.",
+            "Los pidió Marta.",
+            "Los pedimos Juan y yo."
+          ],
+          "interaction": "choice"
         },
         {
-          "context": "Мой брат отлично провёл время на вечеринке вчера.",
-          "prompt": "Mi hermano ___ mucho en la fiesta.",
+          "context": "Торт заказали вместе, и ты тоже.",
+          "prompt": "La ___ todos juntos.",
           "answers": [
-            "se divirtió"
+            "pedimos"
           ],
-          "explain": "Divertirse в él → se divirtió, возвратное местоимение остаётся перед формой.",
+          "explain": "Todos juntos вместе с тобой — это «мы»: pedimos. Гласная остаётся прежней.",
           "sourceRef": "extra",
-          "learningAction": "воспроизведение",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "pidimos": {
+              "note": "У «мы» гласная не меняется."
+            },
+            "pidieron": {
+              "note": "Pidieron — «они», а торт ели и вы с Луисом.",
+              "reply": "¿Ellos? ¡Tú comiste dos trozos!"
+            },
+            "pedí": {
+              "note": "Pedí — «я», а заказывали все вместе.",
+              "reply": "¿Tú? ¡Entonces la pagas tú!"
+            }
+          },
+          "retryHint": "Говори «мы». Гласная в корне та же, что в инфинитиве.",
+          "lines": [
+            {
+              "es": "¿Y esta tarta tan grande?"
+            }
+          ],
+          "facts": {
+            "label": "Счёт",
+            "items": [
+              [
+                "ты",
+                "рыбный суп"
+              ],
+              [
+                "Ана",
+                "паэлья"
+              ],
+              [
+                "Хуан и Марта",
+                "рыба, две порции"
+              ],
+              [
+                "на всех",
+                "большой торт"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "pedir",
+              "заказывать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -553,23 +842,42 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Марта выбрала воду.",
+          "prompt": "No, Marta ___ agua.",
+          "answers": [
+            "prefirió"
+          ],
+          "explain": "Марта — это «она», поэтому вторая e меняется на i: prefirió.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "preferió": {
+              "note": "В третьем лице вторая e меняется на i."
+            },
+            "prefiere": {
+              "note": "Prefiere — «предпочитает» обычно.",
+              "reply": "¿Siempre? ¿Y anoche?"
+            },
+            "preferí": {
+              "note": "Preferí — это «я».",
+              "reply": "¿Tú? ¿Y Marta?"
+            }
+          },
+          "retryHint": "Говори о Марте. В третьем лице вторая гласная e меняется.",
+          "lines": [
+            {
+              "es": "Vale. Aquí hay tres copas de vino. ¿Una es de Marta?"
+            }
           ],
           "clues": [
             [
-              "divertirse",
-              "веселиться, хорошо провести время"
+              "preferir",
+              "предпочитать"
             ]
-          ]
-        },
-        {
-          "context": "Я вчера проспал девять часов.",
-          "prompt": "Anoche yo ___ nueve horas.",
-          "answers": [
-            "dormí"
           ],
-          "explain": "Dormir, yo → dormí, а не durmí: изменение o → u только в третьем лице.",
-          "sourceRef": "extra",
-          "learningAction": "применение",
           "inputChars": [
             "á",
             "é",
@@ -578,39 +886,45 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Вы с Хуаном ехали домой на такси, и всю дорогу он спал.",
+          "prompt": "Sí, y Juan ___ todo el camino.",
+          "answers": [
+            "durmió"
+          ],
+          "explain": "Хуан — это «он», поэтому o меняется на u: durmió.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "dormió": {
+              "note": "В третьем лице o меняется на u."
+            },
+            "duerme": {
+              "note": "Duerme — «спит» сейчас или обычно.",
+              "reply": "¿Todavía? ¡Son las doce!"
+            },
+            "dormí": {
+              "note": "Dormí — это «я».",
+              "reply": "¿Tú también? ¡Qué fiesta!"
+            }
+          },
+          "retryHint": "Говори о Хуане. В третьем лице o меняется.",
+          "lines": [
+            {
+              "es": "Perfecto: veinte euros cada uno."
+            },
+            {
+              "es": "¿Llegasteis bien a casa?"
+            }
           ],
           "clues": [
             [
               "dormir",
               "спать"
             ]
-          ]
-        },
-        {
-          "context": "Дети вчера рано легли и быстро уснули.",
-          "prompt": "Los niños se ___ pronto.",
-          "answers": [
-            "durmieron"
           ],
-          "explain": "Dormirse, ellos → se durmieron.",
-          "sourceRef": "extra",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "dormieron",
-            "durmieron",
-            "durmimos"
-          ]
-        },
-        {
-          "context": "Она вчера почувствовала усталость.",
-          "prompt": "Ella ___ cansancio ayer.",
-          "answers": [
-            "sintió"
-          ],
-          "explain": "Sentir, ella → sintió, e → i.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -619,23 +933,50 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "sentir",
-              "чувствовать"
-            ]
           ]
         },
         {
-          "context": "Мы попросили официанта принести меню.",
-          "prompt": "Ayer nosotros ___ la carta.",
+          "context": "Теперь спроси Луиса о его ночи.",
+          "prompt": "¿Y tú? ¿___ bien?",
           "answers": [
-            "pedimos"
+            "Dormiste"
           ],
-          "explain": "Nosotros не меняет e, pedir → pedimos.",
+          "explain": "Вопрос на «ты»: dormiste. Гласная меняется только в третьем лице.",
           "sourceRef": "extra",
-          "learningAction": "применение",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "durmiste": {
+              "note": "В форме «ты» гласная не меняется."
+            },
+            "dormistes": {
+              "note": "У «ты» на конце нет s."
+            },
+            "duermes": {
+              "note": "Duermes — «спишь» сейчас или обычно.",
+              "reply": "¿Ahora? ¡No, te escribo!"
+            },
+            "durmió": {
+              "note": "Durmió — это «он» или «она».",
+              "reply": "¿Quién? ¿Juan otra vez?"
+            }
+          },
+          "retryHint": "Спроси на «ты». Гласная в корне та же, что в инфинитиве.",
+          "lines": [
+            {
+              "es": "¡Ja, ja! Pobre Juan."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Diez horas! Un abrazo."
+            }
+          ],
+          "clues": [
+            [
+              "dormir",
+              "спать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -644,29 +985,32 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "pedir",
-              "просить, заказывать"
-            ]
           ]
         },
         {
-          "context": "Вставь правильную форму: «Ayer ellos pedieron ayuda». Исправь только глагол.",
-          "prompt": "Правильная форма для ellos в indefinido: ___",
+          "context": "Марта пишет в общий чат и ошибается. Исправь форму.",
+          "prompt": "¡Anoche nos ___ muchísimo!",
           "answers": [
-            "pidieron"
+            "divertimos"
           ],
-          "explain": "У pedir третье лицо plural: pidieron, e → i.",
+          "explain": "Марта пишет «мы», а у «мы» гласная не меняется: nos divertimos. С i говорят о других: se divirtió.",
           "sourceRef": "extra",
           "learningAction": "исправление ошибки",
-          "sourceParts": [
-            "Ayer ellos ",
-            "pedieron",
-            " ayuda."
-          ],
+          "mistakes": {
+            "divirtieron": {
+              "note": "Divirtieron — это «они». Марта пишет «мы»: nos divertimos."
+            },
+            "diviertimos": {
+              "note": "Чередование ie бывает только в настоящем времени: nos divertimos."
+            }
+          },
+          "aside": true,
           "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "¡Anoche nos ",
+            "divirtimos",
+            " muchísimo!"
+          ],
           "inputChars": [
             "á",
             "é",
@@ -681,17 +1025,64 @@
     },
     {
       "id": "59.1b",
-      "title": "59.1b · Читаем и строим: -yó / -yeron",
-      "instruction": "Восстанови формы с y, не забывая, что в первом лице может стоять í.",
+      "title": "59.1b · Допиши новость о буре",
+      "instruction": "Впиши глаголы в заметку местной газеты: между двумя гласными вместо i появляется y.",
       "theorySections": [
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Собери"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "La Voz del Valle",
+        "note": "Местная газета"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "la tormenta",
+            "буря"
+          ],
+          [
+            "el vecino",
+            "сосед"
+          ],
+          [
+            "el árbol",
+            "дерево"
+          ],
+          [
+            "el tejado",
+            "крыша"
+          ],
+          [
+            "la gallina",
+            "курица"
+          ],
+          [
+            "el techo",
+            "потолок"
+          ]
+        ]
       },
       "preview": {
         "source": "Ayer Ana ___ un artículo.",
@@ -703,57 +1094,63 @@
         "translation": "Вчера Ана прочитала статью.",
         "targetPrefix": ""
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Этот дом построил отец Оскара пятьдесят лет назад.",
-          "prompt": "Esta casa la ___ el padre de Óscar hace cincuenta años.",
+          "context": "Звук «и» оказался между двумя гласными.",
+          "prompt": "Eva ___ la novela en dos días.",
           "answers": [
-            "construyó"
+            "leyó"
           ],
-          "explain": "Construir: él → construyó; окончание -yó с ударением.",
-          "sourceRef": "59.1.5",
-          "learningAction": "применение данных",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "Leer без окончания — le-, дальше идёт -ió. Между двумя гласными i пишут как y: leyó.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "leió": {
+              "note": "Между двумя гласными i пишут как y: leyó."
+            },
+            "leí": {
+              "note": "Leí — это «я». Об Еве — leyó."
+            }
+          },
+          "aside": true,
           "clues": [
             [
-              "construir",
-              "строить"
+              "leer",
+              "читать"
             ]
-          ]
-        },
-        {
-          "context": "Вчера они прочитали новость.",
-          "prompt": "Ayer ellas ___ la noticia.",
-          "answers": [
-            "leyeron"
           ],
-          "explain": "Leer, ellas → leyeron, не leieron.",
-          "sourceRef": "extra",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
           "options": [
-            "leieron",
-            "leyeron",
-            "leyó"
-          ]
+            "leyó",
+            "leió",
+            "leí"
+          ],
+          "interaction": "gap-choice"
         },
         {
-          "context": "Я услышал шаги в коридоре.",
-          "prompt": "Yo ___ pasos en el pasillo.",
+          "context": "Корректор забыл один знак. Исправь слово.",
+          "prompt": "Ayer ___ la noticia juntos.",
           "answers": [
-            "oí"
+            "leímos"
           ],
-          "explain": "Oír в yo: oí, ударение на í; y здесь не появляется.",
+          "explain": "Без знака ударения гласные e и i слились бы в один слог. Поэтому leímos, как leíste и leí.",
           "sourceRef": "extra",
-          "learningAction": "воспроизведение",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "leyimos": {
+              "note": "Буква y появляется только в третьем лице. У «мы» — leímos."
+            },
+            "leyeron": {
+              "note": "Leyeron — это «они». Juntos в этой фразе о «нас»: leímos."
+            }
+          },
+          "aside": true,
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Ayer ",
+            "leimos",
+            " la noticia juntos."
+          ],
           "inputChars": [
             "á",
             "é",
@@ -762,64 +1159,169 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Заметка начинается с шума.",
+          "prompt": "A las once los vecinos ___ un ruido enorme.",
+          "answers": [
+            "oyeron"
+          ],
+          "explain": "Соседи — это «они». Между гласными o и e вместо i пишут y: oyeron.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "oieron": {
+              "note": "Между двумя гласными i пишут как y: oyeron."
+            },
+            "oyó": {
+              "note": "Oyó — об одном человеке, а соседей много: oyeron."
+            },
+            "oyen": {
+              "note": "Oyen — «слышат» сейчас. Буря была вчера: oyeron."
+            }
+          },
+          "lines": [
+            {
+              "es": "Anoche una tormenta llegó al valle."
+            }
           ],
           "clues": [
             [
               "oír",
               "слышать"
             ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Птицы улетели от опасности.",
-          "prompt": "Los pájaros ___ al ver al gato.",
+          "context": "Шумело дерево в саду Оскара.",
+          "prompt": "Un árbol ___ sobre la casa de Óscar y ___ el tejado.",
+          "answers": [
+            "cayó destruyó"
+          ],
+          "explain": "Дерево — это «оно»: cayó, destruyó. В обоих словах есть y и знак ударения на ó.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "caió": {
+              "note": "Между двумя гласными i пишут как y: cayó."
+            },
+            "caí": {
+              "note": "Caí — это «я». Упало дерево: cayó."
+            },
+            "cae": {
+              "note": "Cae — «падает» сейчас. Буря была вчера: cayó."
+            },
+            "destruió": {
+              "note": "Между двумя гласными i пишут как y: destruyó."
+            },
+            "destruí": {
+              "note": "Destruí — это «я». Крышу разрушило дерево: destruyó."
+            },
+            "destruye": {
+              "note": "Destruye — «разрушает» сейчас. Буря была вчера: destruyó."
+            }
+          },
+          "clues": [
+            [
+              "caer",
+              "падать"
+            ],
+            [
+              "destruir",
+              "разрушать"
+            ]
+          ],
+          "gapParts": [
+            "Un árbol ",
+            " sobre la casa de Óscar y ",
+            " el tejado."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Куры испугались больше всех.",
+          "prompt": "Las gallinas ___ al campo.",
           "answers": [
             "huyeron"
           ],
-          "explain": "Huir, ellos → huyeron.",
+          "explain": "Кур много, это «они»: huyeron. В этой форме есть y, а знака ударения нет.",
           "sourceRef": "extra",
-          "learningAction": "применение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "huieron": {
+              "note": "Между двумя гласными i пишут как y: huyeron."
+            },
+            "huyó": {
+              "note": "Huyó — об одной курице, а их много: huyeron."
+            },
+            "huyen": {
+              "note": "Huyen — «убегают» сейчас. Буря была вчера: huyeron."
+            }
+          },
           "clues": [
             [
               "huir",
-              "убегать, улетать от опасности"
+              "убегать"
             ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Вчера он упал у входа.",
-          "prompt": "Él ___ junto a la puerta.",
+          "context": "Газета рассказывает о доме Оскара.",
+          "prompt": "La casa la ___ el padre de Óscar hace cincuenta años.",
           "answers": [
-            "cayó"
+            "construyó"
           ],
-          "explain": "Caer, él → cayó; i → y в третьем лице.",
-          "sourceRef": "extra",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "caió",
-            "cayó",
-            "caí"
-          ]
-        },
-        {
-          "context": "Мы вчера прочитали важные письма.",
-          "prompt": "Ayer nosotros ___ las cartas.",
-          "answers": [
-            "leímos"
-          ],
-          "explain": "Leer, nosotros → leímos с ударением на í.",
-          "sourceRef": "extra",
+          "explain": "Строил один человек, el padre: construyó, с y и знаком ударения.",
+          "sourceRef": "59.1.5",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "construió": {
+              "note": "Между двумя гласными i пишут как y: construyó."
+            },
+            "construyeron": {
+              "note": "Construyeron — это «они», а строил один отец: construyó."
+            },
+            "construí": {
+              "note": "Construí — это «я». Об отце Оскара — construyó."
+            }
+          },
+          "clues": [
+            [
+              "construir",
+              "строить"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -828,23 +1330,34 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "leer",
-              "читать"
-            ]
           ]
         },
         {
-          "context": "В прошлом году инженеры включили новое правило в инструкцию.",
-          "prompt": "El año pasado los ingenieros ___ una norma.",
+          "context": "Журналист спросил Оскара о той ночи.",
+          "prompt": "«Yo no ___ nada», contó Óscar.",
           "answers": [
-            "incluyeron"
+            "oí"
           ],
-          "explain": "Incluir, ellos → incluyeron.",
+          "explain": "Оскар говорит о себе: oí. Буква y появляется только в третьем лице.",
           "sourceRef": "extra",
-          "learningAction": "применение",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "oyó": {
+              "note": "Oyó — это «он» или «она». Оскар говорит о себе: oí."
+            },
+            "oyí": {
+              "note": "Буква y появляется только в третьем лице. О себе — oí."
+            },
+            "oigo": {
+              "note": "Oigo — «слышу» сейчас. О той ночи — oí."
+            }
+          },
+          "clues": [
+            [
+              "oír",
+              "слышать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -853,155 +1366,296 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "На следующий день в газете появилась ещё одна строка.",
+          "prompt": "___.",
+          "answers": [
+            "Óscar leyó esta noticia y después miró el techo",
+            "Óscar leyó esta noticia y miró el techo después"
           ],
-          "clues": [
-            [
-              "incluir",
-              "включать"
-            ]
+          "explain": "Оскар — это «он»: leyó, miró. О дереве на своей крыше он узнал из газеты.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "leí": {
+              "note": "Leí — это «я». Об Оскаре — leyó."
+            },
+            "leyeron": {
+              "note": "Leyeron — это «они». Об Оскаре — leyó."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "Óscar",
+            "leyó",
+            "esta",
+            "noticia",
+            "y",
+            "después",
+            "miró",
+            "el",
+            "techo",
+            "leí",
+            "leyeron"
           ]
         }
       ]
     },
     {
       "id": "59.1c",
-      "title": "59.1c · Особая основа: tuve, hizo, dijeron, hubo",
-      "instruction": "Спряги частые неправильные глаголы. Там, где действующие лица меняются, заполняй независимые поля.",
+      "title": "59.1c · Передай отговорки гостей",
+      "instruction": "Объясни Росе, почему никто не пришёл: гости пишут о себе, а ты рассказываешь о них.",
       "theorySections": [
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        },
+        {
+          "at": 10,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Роса",
+        "note": "На её вечеринку никто не пришёл"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Alba ___ a España en 2001.",
-        "sentenceParts": [
-          "Alba ",
-          " a España en 2001."
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
         ],
-        "answer": "vino",
-        "translation": "Альба приехала в Испанию в 2001 году.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "el edificio",
+            "здание"
+          ],
+          [
+            "el incendio",
+            "пожар"
+          ],
+          [
+            "la tarta",
+            "торт"
+          ],
+          [
+            "nadie",
+            "никто"
+          ],
+          [
+            "faltar",
+            "отсутствовать"
+          ],
+          [
+            "perdonar",
+            "прощать"
+          ]
+        ]
       },
+      "revision": 3,
       "questions": [
         {
-          "context": "У друзей в прошлые выходные случилась авария.",
-          "prompt": "Unos amigos míos ___ un accidente el fin de semana pasado.",
-          "answers": [
-            "tuvieron"
-          ],
-          "explain": "Tener: ellos → tuvieron.",
-          "sourceRef": "59.1.2",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "tener",
-              "иметь (tener un accidente)"
-            ]
-          ]
-        },
-        {
-          "context": "Лусия и Палома не пришли на праздник, потому что не захотели.",
-          "prompt": "—¿Por qué no ___ Lucía y Paloma? —Porque no ___.",
-          "translation": "— Почему Лусия и Палома не пришли? — Потому что они не захотели.",
-          "answers": [
-            "vinieron quisieron"
-          ],
-          "explain": "Ellas: venir → vinieron; querer → quisieron.",
-          "sourceRef": "59.1.3",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "—¿Por qué no ",
-            " Lucía y Paloma? —Porque no ",
-            "."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "venir",
-              "приходить"
-            ],
-            [
-              "querer",
-              "хотеть"
-            ]
-          ]
-        },
-        {
-          "context": "Сколько детей было у бабушки Тере?",
+          "context": "Друзья рассматривают старую семейную фотографию.",
           "prompt": "¿Cuántos hijos ___ la abuela de Tere?",
           "answers": [
             "tuvo"
           ],
-          "explain": "La abuela = ella: tener → tuvo.",
+          "explain": "У tener особая основа tuv-, а окончание -o без знака ударения: tuvo. Бабушка одна.",
           "sourceRef": "59.1.4",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "tenió": {
+              "note": "У tener особая основа tuv-: tuvo."
+            },
+            "tuvieron": {
+              "note": "Tuvieron — это «они», а бабушка одна: tuvo."
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "tener",
+              "иметь"
+            ]
+          ],
           "options": [
-            "tenió",
             "tuvo",
+            "tenió",
             "tuvieron"
-          ]
+          ],
+          "interaction": "gap-choice"
         },
         {
-          "context": "Начальник сказал нам правду.",
-          "prompt": "El jefe nos ___ la verdad.",
+          "context": "Так ошибаются и сами испанцы. Исправь форму.",
+          "prompt": "Mis amigos no ___ la verdad.",
           "answers": [
-            "dijo"
+            "dijeron"
           ],
-          "explain": "По смыслу «сказал» — decir; él → dijo. Сделал бы hizo, а pude относится к yo.",
+          "explain": "После j буква i исчезает: dijeron, как и trajeron.",
           "sourceRef": "extra",
-          "learningAction": "самостоятельный выбор глагола по смыслу",
-          "interaction": "gap-choice",
-          "options": [
-            "dijo",
-            "pude",
-            "hizo"
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "decieron": {
+              "note": "У decir особая основа dij-: dijeron."
+            },
+            "dijo": {
+              "note": "Dijo — об одном человеке, а друзей несколько: dijeron."
+            },
+            "dicen": {
+              "note": "Dicen — «говорят» сейчас. В исходной фразе прошедшее время: dijeron."
+            }
+          },
+          "aside": true,
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Mis amigos no ",
+            "dijieron",
+            " la verdad."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Друзья обсуждают, чем занимались в воскресенье и почему Энрике остался дома.",
-          "prompt": "—¿Qué ___ ustedes el domingo? —Nada especial. ___ en casa viendo la tele. Enrique no ___ salir.",
-          "translation": "— Что вы делали в воскресенье? — Ничего особенного. Мы были дома, смотрели телевизор. Энрике не захотел выходить.",
+          "context": "Передай Росе слова Лусии.",
+          "prompt": "Porque no ___ salir.",
           "answers": [
-            "hicieron estuvimos quiso"
+            "quisieron"
           ],
-          "explain": "Вопрос на ustedes → hicieron; ответ от nosotros → estuvimos; Энрике → quiso.",
-          "sourceRef": "59.1.6",
-          "learningAction": "применение данных",
+          "explain": "Лусия пишет о «нас»: quisimos. Ты говоришь о «них»: quisieron. Основа quis- не меняется.",
+          "sourceRef": "59.1.3",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "quisimos": {
+              "note": "Quisimos — это «мы», а ты говоришь о них.",
+              "reply": "¿Tú tampoco?"
+            },
+            "querieron": {
+              "note": "Нужна особая основа, как в сообщении Лусии."
+            },
+            "quisió": {
+              "note": "Лусия и Палома — это «они»."
+            },
+            "quiso": {
+              "note": "Quiso — об одном человеке, а их двое.",
+              "reply": "¿Quién? ¿Lucía o Paloma?"
+            },
+            "quieren": {
+              "note": "Quieren — «хотят» сейчас.",
+              "reply": "¿Ahora? ¡La fiesta ya acabó!"
+            }
+          },
+          "retryHint": "Лусия и Палома — это «они». Основа та же, что в сообщении Лусии.",
+          "lines": [
+            {
+              "es": "¡Qué desastre! Preparé comida para veinte personas y no llegó nadie."
+            },
+            {
+              "es": "¿Por qué no vinieron Lucía y Paloma?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Лусия",
+              "es": "No quisimos salir. ¡Qué frío!"
+            }
+          ],
+          "clues": [
+            [
+              "querer",
+              "хотеть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Теперь передай слова Сары.",
+          "prompt": "No ___ entrar en casa y ___ que dormir en el coche.",
+          "answers": [
+            "pudieron tuvieron"
+          ],
+          "explain": "Сара и Хуан — это «они»: pudieron, tuvieron. Основы те же, что в сообщении: pud-, tuv-.",
+          "sourceRef": "59.1.7",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "pudimos": {
+              "note": "Pudimos — это «мы», а ты говоришь о них.",
+              "reply": "¿Tú también?"
+            },
+            "podieron": {
+              "note": "Нужна особая основа, как в сообщении Сары."
+            },
+            "pudo": {
+              "note": "Pudo — об одном человеке, а их двое.",
+              "reply": "¿Quién? ¿Sara o Juan?"
+            },
+            "tuvimos": {
+              "note": "Tuvimos — это «мы», а ты говоришь о них.",
+              "reply": "¿Tú dormiste en el coche?"
+            },
+            "tenieron": {
+              "note": "Нужна особая основа, как в сообщении Сары."
+            }
+          },
+          "retryHint": "Сара и Хуан — это «они». Основы возьми из сообщения.",
+          "lines": [
+            {
+              "es": "¡Vaya amigas! ¿Y Sara y Juan?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Сара",
+              "es": "Perdimos las llaves. No pudimos entrar en casa y tuvimos que dormir en el coche."
+            }
+          ],
+          "clues": [
+            [
+              "poder",
+              "мочь"
+            ],
+            [
+              "tener que",
+              "быть вынужденным"
+            ]
+          ],
           "gapParts": [
-            "—¿Qué ",
-            " ustedes el domingo? —Nada especial. ",
-            " en casa viendo la tele. Enrique no ",
-            " salir."
+            "No ",
+            " entrar en casa y ",
+            " que dormir en el coche."
           ],
           "gapWordCounts": [
-            1,
             1,
             1
           ],
@@ -1013,6 +1667,280 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Анхель написал тебе вчера в девять вечера.",
+          "prompt": "Anoche ___ un incendio en su edificio, pero está bien.",
+          "answers": [
+            "hubo"
+          ],
+          "explain": "Прошедшее от hay — всегда hubo: одна форма и для одного, и для многих событий.",
+          "sourceRef": "59.1.11",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "hay": {
+              "note": "Hay — «есть» сейчас, а пожар был вчера.",
+              "reply": "¿Ahora? ¡Llama a los bomberos!"
+            },
+            "hubieron": {
+              "note": "У hay в прошедшем времени одна форма, единственного числа."
+            },
+            "fue": {
+              "note": "Нужно прошедшее время от hay, а не от ser."
+            },
+            "había": {
+              "note": "Пожар — одно событие, которое случилось вчера. Нужно indefinido."
+            },
+            "ha habido": {
+              "note": "Есть слово anoche, вчерашний вечер закончился.",
+              "reply": "¿Hoy? ¿O anoche?"
+            }
+          },
+          "retryHint": "Поставь hay в прошедшее время. Форма здесь одна для всех случаев.",
+          "lines": [
+            {
+              "es": "¡Pobres! ¿Y Ángel?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Анхель",
+              "es": "¡Hay un incendio en mi edificio! No puedo ir."
+            }
+          ],
+          "clues": [
+            [
+              "haber (hay)",
+              "быть, случаться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Передай голосовое сообщение Нурии.",
+          "prompt": "___ el último tren y ___ a casa a pie.",
+          "answers": [
+            "Perdió volvió"
+          ],
+          "explain": "Perder и volver — обычные глаголы: perdió, volvió, со знаком на ó. У tuvo и dijo такого знака нет.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "perdí": {
+              "note": "Perdí — это «я».",
+              "reply": "¿Tú? ¿Y Nuria?"
+            },
+            "pierdió": {
+              "note": "Чередование ie бывает только в настоящем времени."
+            },
+            "pierde": {
+              "note": "Pierde — «опаздывает» обычно.",
+              "reply": "¿Siempre? ¿Y ayer?"
+            },
+            "volví": {
+              "note": "Volví — это «я».",
+              "reply": "¿Tú volviste a pie?"
+            },
+            "vuelvió": {
+              "note": "Чередование ue бывает только в настоящем времени."
+            }
+          },
+          "retryHint": "Нурия — это «она». Глаголы здесь обычные, на -er.",
+          "lines": [
+            {
+              "es": "¡Qué susto! ¿Y Nuria?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Нурия",
+              "es": "Te cuento qué me pasó: ayer perdí el último tren y volví a casa a pie.",
+              "voice": true
+            }
+          ],
+          "clues": [
+            [
+              "perder",
+              "терять, опаздывать на"
+            ],
+            [
+              "volver",
+              "возвращаться"
+            ]
+          ],
+          "gapParts": [
+            "",
+            " el último tren y ",
+            " a casa a pie."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "А это прислала Лаура.",
+          "prompt": "Se casó el viernes y no ___ nada a nadie.",
+          "answers": [
+            "dijo"
+          ],
+          "explain": "Лаура — это «она»: dijo. Основа dij-, окончание -o без знака ударения.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "dije": {
+              "note": "Dije — это «я».",
+              "reply": "¿Tú? ¿Y Laura?"
+            },
+            "dijó": {
+              "note": "Ударение падает на основу, знак не нужен."
+            },
+            "deció": {
+              "note": "Нужна особая основа, как в сообщении Лауры."
+            },
+            "dice": {
+              "note": "Dice — «говорит» сейчас.",
+              "reply": "¿Ahora? ¿Y qué dice?"
+            }
+          },
+          "retryHint": "Лаура — это «она». Основа та же, что в её сообщении.",
+          "lines": [
+            {
+              "es": "¡Qué mala suerte! ¿Y Laura?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Лаура",
+              "es": "Me casé el viernes. No dije nada, ¡qué nervios!"
+            }
+          ],
+          "clues": [
+            [
+              "decir",
+              "говорить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Тебе рассказала её сестра.",
+          "prompt": "Lo ___ por su hermana.",
+          "answers": [
+            "supe"
+          ],
+          "explain": "Узнать новость — одно событие, поэтому saber стоит в indefinido: supe, без знака ударения.",
+          "sourceRef": "59.1.10",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "sabí": {
+              "note": "У saber особая основа."
+            },
+            "supo": {
+              "note": "Supo — это «он» или «она».",
+              "reply": "¿Quién? ¿Y tú?"
+            },
+            "sé": {
+              "note": "Sé — «знаю» сейчас. Скажи, как новость до тебя дошла.",
+              "reply": "Ya, pero ¿cómo?"
+            },
+            "supé": {
+              "note": "Ударение падает на основу, знак не нужен."
+            }
+          },
+          "retryHint": "Говори о себе. У saber особая основа, а знак ударения не нужен.",
+          "lines": [
+            {
+              "es": "¿Laura? ¿¡Casada!?"
+            },
+            {
+              "es": "¿Y tú cómo lo sabes?"
+            }
+          ],
+          "clues": [
+            [
+              "saber",
+              "узнать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Карлос не понимает, о чём речь. Передай его слова.",
+          "prompt": "Dice que ___ una tarta y ___ la música.",
+          "answers": [
+            "hizo puso"
+          ],
+          "explain": "Карлос — это «он»: hizo, puso. У hacer перед o пишут z, иначе читалось бы «ико».",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "hice": {
+              "note": "Hice — это «я».",
+              "reply": "¿Tú? ¿Y Carlos?"
+            },
+            "hico": {
+              "note": "Перед o буква c читалась бы как «к»."
+            },
+            "hació": {
+              "note": "Нужна особая основа, как в сообщении Карлоса."
+            },
+            "puse": {
+              "note": "Puse — это «я».",
+              "reply": "¿Tú pusiste la música?"
+            },
+            "ponió": {
+              "note": "Нужна особая основа, как в сообщении Карлоса."
+            },
+            "pusó": {
+              "note": "Ударение падает на основу, знак не нужен."
+            }
+          },
+          "retryHint": "Карлос — это «он». Основы возьми из сообщения, но перед o вместо c пишут другую букву.",
+          "lines": [
+            {
+              "es": "¡Cuántos secretos! ¿Y Carlos? ¡Él nunca falta!"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Карлос",
+              "es": "¿Cómo que nadie? ¡Hice una tarta y puse la música!"
+            }
           ],
           "clues": [
             [
@@ -1020,32 +1948,71 @@
               "делать"
             ],
             [
+              "poner",
+              "ставить, включать"
+            ]
+          ],
+          "gapParts": [
+            "Dice que ",
+            " una tarta y ",
+            " la música."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Роса живёт в доме девять. Объясни ей, что произошло.",
+          "prompt": "¡___ en la fiesta de los vecinos!",
+          "answers": [
+            "Estuvo"
+          ],
+          "explain": "Находиться где-то — estar, основа estuv-: estuvo. Карлос весь вечер провёл в гостях у соседей Росы.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estuve": {
+              "note": "Estuve — это «я».",
+              "reply": "¿Tú? ¿En otra fiesta?"
+            },
+            "está": {
+              "note": "Está — «находится» сейчас.",
+              "reply": "¿Todavía? ¡Llámalo!"
+            },
+            "estó": {
+              "note": "Нужна особая основа, как в сообщении Карлоса."
+            },
+            "estuvió": {
+              "note": "Окончание здесь короткое, без i и без знака ударения."
+            }
+          },
+          "retryHint": "Карлос — это «он». Основа та же, что в его сообщении.",
+          "lines": [
+            {
+              "es": "¿Qué música? ¡Aquí no vino!"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Карлос",
+              "es": "Estuve en el número siete hasta las tres. ¿No vives allí?"
+            }
+          ],
+          "clues": [
+            [
               "estar",
               "быть, находиться"
-            ],
-            [
-              "querer",
-              "хотеть"
             ]
-          ]
-        },
-        {
-          "context": "Вчера ночью нам пришлось спать у Альфредо. Мы не смогли попасть в свой дом.",
-          "prompt": "Anoche nosotros ___ que dormir en casa de Alfredo. No ___ entrar en la nuestra.",
-          "answers": [
-            "tuvimos pudimos"
-          ],
-          "explain": "Nosotros: tener → tuvimos, poder → pudimos.",
-          "sourceRef": "59.1.7",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "Anoche nosotros ",
-            " que dormir en casa de Alfredo. No ",
-            " entrar en la nuestra."
-          ],
-          "gapWordCounts": [
-            1,
-            1
           ],
           "inputChars": [
             "á",
@@ -1055,95 +2022,45 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "tener",
-              "иметь (tener que)"
-            ],
-            [
-              "poder",
-              "мочь"
-            ]
           ]
         },
         {
-          "context": "Я попытался открыть дверь, но не смог.",
-          "prompt": "Intenté abrir la puerta, pero no ___.",
+          "context": "Роса ждёт объяснений и от тебя.",
+          "prompt": "Придумай отговорку в одной или двух фразах.",
           "answers": [
-            "pude"
+            "No pude ir porque tuve que trabajar hasta las once. ¡Perdona!"
           ],
-          "explain": "Смысл «не смог» задаёт poder; yo → pude. Сначала выбери глагол по ситуации, затем особую основу pud-.",
+          "explain": "Вчерашний вечер закончился, поэтому и отговорка стоит в indefinido.",
           "sourceRef": "extra",
-          "learningAction": "самостоятельный выбор глагола по смыслу",
-          "interaction": "gap-choice",
-          "options": [
-            "dijo",
-            "pude",
-            "hizo"
-          ]
-        },
-        {
-          "context": "Лаура на прошлой неделе вышла замуж, но случайно сломала руку.",
-          "prompt": "Laura ___ la semana pasada y ___ un brazo.",
-          "answers": [
-            "se casó se rompió"
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¡Ja, ja! Por eso oí música toda la noche."
+            },
+            {
+              "es": "¿Y tú? ¡Tú tampoco viniste!"
+            }
           ],
-          "explain": "Обе формы правильных глаголов предыдущего юнита: ella se casó, se rompió. Не все глаголы в упражнении должны иметь особую основу.",
-          "sourceRef": "59.1.9",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "Laura ",
-            " la semana pasada y ",
-            " un brazo."
+          "after": [
+            {
+              "es": "Bueno, te perdono. ¡Pero el sábado hago otra!"
+            }
           ],
-          "gapWordCounts": [
-            2,
-            2
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "inputFormat": {
-            "instruction": "В каждом пропуске введи одну форму; возвратное se уже напечатано.",
-            "placeholder": "Форма прошедшего"
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Скажи, чего не случилось: no",
+                "no": true
+              },
+              {
+                "label": "Две разные формы indefinido о себе",
+                "tense": "indefinido",
+                "count": 2,
+                "self": true
+              }
+            ]
           },
-          "clues": [
-            [
-              "casarse",
-              "жениться, выходить замуж"
-            ],
-            [
-              "romperse",
-              "сломать (себе)"
-            ]
-          ]
-        },
-        {
-          "context": "Сеньора узнала о болезни, только когда врач ей сказал.",
-          "prompt": "—¿Cuándo ___ usted que estaba enferma? —Cuando me lo ___ el médico.",
-          "translation": "— Когда Вы узнали, что больны? — Когда мне это сказал врач.",
-          "answers": [
-            "supo dijo"
-          ],
-          "explain": "Saber, usted → supo; decir, él → dijo.",
-          "sourceRef": "59.1.10",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "—¿Cuándo ",
-            " usted que estaba enferma? —Cuando me lo ",
-            " el médico."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
           "inputChars": [
             "á",
             "é",
@@ -1152,89 +2069,57 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "saber",
-              "узнать"
-            ],
-            [
-              "decir",
-              "сказать"
-            ]
-          ]
-        },
-        {
-          "context": "Вчера мама сделала пирог.",
-          "prompt": "Ayer mamá ___ una tarta.",
-          "answers": [
-            "hizo"
-          ],
-          "explain": "Сначала смысл «сделала» — hacer, затем ella → hizo. Не путай с dijo («сказала») и pude («смог»).",
-          "sourceRef": "extra",
-          "learningAction": "самостоятельный выбор глагола по смыслу",
-          "interaction": "gap-choice",
-          "options": [
-            "dijo",
-            "pude",
-            "hizo"
-          ]
-        },
-        {
-          "context": "В доме Анхеля вчера вечером произошёл пожар.",
-          "prompt": "—¿Qué ___ anoche? —___ un incendio en el bloque de Ángel.",
-          "translation": "— Что произошло вчера вечером? — В доме, где живёт Анхель, произошёл пожар.",
-          "answers": [
-            "pasó hubo"
-          ],
-          "explain": "Pasar (правильный) → pasó; impersonal haber → hubo, даже если объектов несколько.",
-          "sourceRef": "59.1.11",
-          "learningAction": "применение данных",
-          "gapParts": [
-            "—¿Qué ",
-            " anoche? —",
-            " un incendio en el bloque de Ángel."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "pasar",
-              "происходить"
-            ],
-            [
-              "haber (hay)",
-              "быть, случаться"
-            ]
           ]
         }
-      ],
-      "revision": 2
+      ]
     },
     {
       "id": "59.1d",
-      "title": "59.1d · Conducir и traducir: формы с j",
-      "instruction": "Вспомни, что после j в третьем лице множественного не пишут i.",
+      "title": "59.1d · Расскажи, кто был за рулём",
+      "instruction": "Вспомни поездку в Кадис и ставь глаголы на -ducir в прошедшее время: у них общая основа -duj-.",
       "theorySections": [
         3
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 1,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Выражение",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "por primera vez",
+            "впервые"
+          ],
+          [
+            "el chiste",
+            "шутка"
+          ],
+          [
+            "el camarero",
+            "официант"
+          ],
+          [
+            "a la vuelta",
+            "на обратном пути"
+          ]
+        ]
       },
       "preview": {
         "source": "Hace unos años yo ___ un libro.",
@@ -1246,16 +2131,59 @@
         "translation": "Несколько лет назад я перевёл книгу.",
         "targetPrefix": ""
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Когда Вы впервые водили машину? (usted)",
-          "prompt": "¿Cuándo ___ usted un coche por primera vez?",
+          "context": "Инструктор по вождению говорит с новым учеником на «вы».",
+          "prompt": "— ¿Cuándo ___ usted un coche por primera vez? — ___ por primera vez en 2010.",
           "answers": [
-            "condujo"
+            "condujo Conduje"
           ],
-          "explain": "Usted → condujo, без ударения.",
+          "explain": "Usted берёт форму третьего лица: condujo. Ученик отвечает о себе: conduje. Знака ударения нет нигде.",
           "sourceRef": "59.1.12",
-          "learningAction": "воспроизведение",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "conducio": {
+              "note": "У глаголов на -ducir основа -duj-: condujo."
+            },
+            "condució": {
+              "note": "У глаголов на -ducir основа -duj-: condujo."
+            },
+            "condujó": {
+              "note": "Ударение падает на u, знак не нужен: condujo."
+            },
+            "condujiste": {
+              "note": "Condujiste — это «ты». Инструктор говорит usted: condujo."
+            },
+            "conduce": {
+              "note": "Conduce — «водит» сейчас. О первом разе — condujo."
+            },
+            "conducí": {
+              "note": "У глаголов на -ducir основа -duj-: conduje."
+            },
+            "condujé": {
+              "note": "Ударение падает на u, знак не нужен: conduje."
+            },
+            "conduzco": {
+              "note": "Conduzco — «вожу» сейчас. О 2010 годе — conduje."
+            }
+          },
+          "translation": "— Когда Вы впервые водили машину? — Впервые я водил машину в 2010 году.",
+          "clues": [
+            [
+              "conducir",
+              "водить машину"
+            ]
+          ],
+          "gapParts": [
+            "— ¿Cuándo ",
+            " usted un coche por primera vez? — ",
+            " por primera vez en 2010."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1264,39 +2192,134 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Вы поехали в Кадис вчетвером. Кто за кем вёл машину?",
+          "prompt": "Hasta Córdoba ___ yo, hasta Sevilla ___ Eva y hasta Cádiz ___ Raúl y Paco.",
+          "answers": [
+            "conduje condujo condujeron"
           ],
+          "explain": "Одна основа conduj- и три окончания. После j в форме «они» нет i: condujeron.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "condujieron": {
+              "note": "После j буква i исчезает: condujeron."
+            },
+            "conducieron": {
+              "note": "У глаголов на -ducir основа -duj-: condujeron."
+            },
+            "conducí": {
+              "note": "У глаголов на -ducir основа -duj-: conduje."
+            },
+            "condució": {
+              "note": "У глаголов на -ducir основа -duj-: condujo."
+            },
+            "condujó": {
+              "note": "Ударение падает на u, знак не нужен: condujo."
+            },
+            "condujé": {
+              "note": "Ударение падает на u, знак не нужен: conduje."
+            }
+          },
+          "facts": {
+            "label": "За рулём",
+            "items": [
+              [
+                "до Кордовы",
+                "ты"
+              ],
+              [
+                "до Севильи",
+                "Ева"
+              ],
+              [
+                "до Кадиса",
+                "Рауль и Пако по очереди"
+              ]
+            ]
+          },
           "clues": [
             [
               "conducir",
               "водить машину"
             ]
+          ],
+          "gapParts": [
+            "Hasta Córdoba ",
+            " yo, hasta Sevilla ",
+            " Eva y hasta Cádiz ",
+            " Raúl y Paco."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Они перевели договор.",
-          "prompt": "Ellos ___ el contrato.",
+          "context": "В кафе у дороги меню было только на английском. Ева знает язык.",
+          "prompt": "Eva lo ___ para todos.",
+          "answers": [
+            "tradujo"
+          ],
+          "explain": "Traducir меняется как conducir: основа traduj-, окончание -o. Ева — это «она».",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "tradució": {
+              "note": "У глаголов на -ducir основа -duj-: tradujo."
+            },
+            "traduje": {
+              "note": "Traduje — это «я». Переводила Ева: tradujo."
+            }
+          },
+          "clues": [
+            [
+              "traducir",
+              "переводить"
+            ]
+          ],
+          "options": [
+            "tradujo",
+            "tradució",
+            "traduje"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Рауль и Пако тоже помогали. Исправь форму.",
+          "prompt": "Raúl y Paco ___ los chistes del camarero.",
           "answers": [
             "tradujeron"
           ],
-          "explain": "Traducir, ellos → tradujeron; без i после j.",
+          "explain": "После j в форме «они» буква i исчезает: tradujeron, как dijeron и condujeron.",
           "sourceRef": "extra",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "traducieron": {
+              "note": "У глаголов на -ducir основа -duj-: tradujeron."
+            },
+            "tradujo": {
+              "note": "Tradujo — об одном человеке, а их двое: tradujeron."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Raúl y Paco ",
             "tradujieron",
-            "tradujeron",
-            "traducieron"
-          ]
-        },
-        {
-          "context": "В прошлом году я впервые водил машину.",
-          "prompt": "El año pasado yo ___ por primera vez.",
-          "answers": [
-            "conduje"
+            " los chistes del camarero."
           ],
-          "explain": "Conducir, yo → conduje.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -1305,23 +2328,34 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Обратно за рулём были вы с Евой, по очереди.",
+          "prompt": "A la vuelta ___ Eva y yo.",
+          "answers": [
+            "condujimos"
           ],
+          "explain": "Eva y yo — это «мы»: condujimos. Conducimos звучит похоже, но это «водим» сейчас.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "conducimos": {
+              "note": "Conducimos — «водим» сейчас. О поездке — condujimos."
+            },
+            "condujeron": {
+              "note": "Condujeron — это «они». Eva y yo — «мы»: condujimos."
+            },
+            "condujo": {
+              "note": "Condujo — об одном человеке. Eva y yo — «мы»: condujimos."
+            }
+          },
           "clues": [
             [
               "conducir",
               "водить машину"
             ]
-          ]
-        },
-        {
-          "context": "В прошлом году они производили станки на фабрике.",
-          "prompt": "El año pasado ___ muchas máquinas.",
-          "answers": [
-            "produjeron"
           ],
-          "explain": "Producir, ellos → produjeron.",
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -1330,36 +2364,14 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "producir",
-              "производить"
-            ]
-          ]
-        },
-        {
-          "context": "Мы перевели текст вчера.",
-          "prompt": "Nosotros ___ un texto ayer.",
-          "answers": [
-            "tradujimos"
-          ],
-          "explain": "Traducir, nosotros → tradujimos.",
-          "sourceRef": "extra",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "traducimos",
-            "tradujimos",
-            "tradujieron"
           ]
         }
       ]
     },
     {
       "id": "59.2",
-      "title": "59.2 · История Америки: выбираем неправильные формы",
-      "instruction": "Сопоставляй дату, действующее лицо и значение. Исторические формулировки скорректированы, чтобы не выдавать спорные даты за факты.",
+      "title": "59.2 · Проверь подписи в музее",
+      "instruction": "Допиши подписи к выставке и исправь ошибки стажёра, пока зал ещё закрыт.",
       "theorySections": [
         0,
         1,
@@ -1367,33 +2379,164 @@
         3,
         4
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Собери"
+        },
+        {
+          "at": 8,
+          "name": "Заметь"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "Sala de América",
+        "note": "Подписи к выставке"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "Cuba ___ como república el 20 de mayo de 1902.",
-        "sentenceParts": [
-          "Cuba ",
-          " como república el 20 de mayo de 1902."
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
         ],
-        "answer": "se independizó",
-        "translation": "Куба стала независимой республикой 20 мая 1902 года.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "el siglo",
+            "век"
+          ],
+          [
+            "el constructor",
+            "строитель"
+          ],
+          [
+            "el declive",
+            "упадок"
+          ],
+          [
+            "el gobernador",
+            "губернатор"
+          ],
+          [
+            "esclavizado",
+            "порабощённый"
+          ]
+        ]
       },
+      "revision": 3,
       "questions": [
         {
-          "context": "Симон Боливар умер в 1830 году.",
-          "prompt": "Bolívar ___ en 1830.",
+          "context": "Нина рассказывает о поездке к родным.",
+          "prompt": "Fui, fue, fuimos: это «поехать» или «быть»?",
           "answers": [
-            "murió"
+            "ir, «поехать» · ser, «быть» · ser, «быть» · ir, «поехать» · ser, «быть» · ir, «поехать»"
           ],
-          "explain": "Morir, él → murió, o → u в третьем лице.",
-          "sourceRef": "59.2.2",
+          "explain": "Формы одинаковые, а смысл решает сосед. После ir стоит a и место, а после ser — описание или оценка.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "ir, «поехать»",
+              "ser, «быть»"
+            ],
+            "cards": [
+              {
+                "who": "Nina",
+                "es": "Fuimos a un pueblo de la montaña.",
+                "voice": true,
+                "column": 0,
+                "note": "Рядом a и место: fuimos — «мы поехали», это ir."
+              },
+              {
+                "who": "Nina",
+                "es": "Al principio fue difícil.",
+                "voice": true,
+                "column": 1,
+                "note": "Рядом оценка difícil: fue — «было», это ser."
+              },
+              {
+                "who": "Nina",
+                "es": "Fue una boda muy bonita.",
+                "voice": true,
+                "column": 1,
+                "note": "Рядом описание una boda: fue — «была», это ser."
+              },
+              {
+                "who": "Nina",
+                "es": "El sábado fui a la playa.",
+                "voice": true,
+                "column": 0,
+                "note": "Рядом a и место: fui — «я поехала», это ir."
+              },
+              {
+                "who": "Nina",
+                "es": "Fue un día horrible.",
+                "voice": true,
+                "column": 1,
+                "note": "Рядом описание un día horrible: fue — «был», это ser."
+              },
+              {
+                "who": "Nina",
+                "es": "Fui a la policía.",
+                "voice": true,
+                "column": 0,
+                "note": "Рядом a и место: fui — «я пошла», это ir."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Выставка начинается с майя.",
+          "prompt": "Los mayas ___ grandes constructores.",
+          "answers": [
+            "fueron",
+            "eran"
+          ],
+          "explain": "Кем были майя — это ser. Их много: fueron.",
+          "sourceRef": "59.2.9",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "fue": {
+              "note": "Fue — об одном человеке, а майя много: fueron."
+            },
+            "estuvieron": {
+              "note": "Estuvieron говорит, где кто-то находился. Кем были — это ser: fueron."
+            },
+            "son": {
+              "note": "Son — «есть» сейчас. Подпись о прошлом: fueron."
+            }
+          },
+          "lines": [
+            {
+              "es": "Bienvenidos a la sala de América."
+            }
+          ],
+          "answerWarnings": {
+            "eran": {
+              "preferred": "fueron",
+              "message": "Так тоже можно",
+              "explanation": "Los mayas eran… описывает жизнь народа изнутри. Подпись подводит итог, поэтому музей выбрал fueron.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1402,39 +2545,202 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Дальше речь об упадке городов.",
+          "prompt": "El declive de muchas ciudades mayas ___ entre los siglos IX y X.",
+          "answers": [
+            "se produjo"
+          ],
+          "explain": "Происходить — producirse, основа produj-. El declive один: se produjo.",
+          "sourceRef": "59.2.7",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "produjo": {
+              "note": "Происходить — producirse, с частицей: se produjo."
+            },
+            "se produció": {
+              "note": "У глаголов на -ducir основа -duj-: se produjo."
+            },
+            "se produjeron": {
+              "note": "Произошёл el declive, он один: se produjo."
+            },
+            "se produce": {
+              "note": "Se produce — «происходит» сейчас. О прошлом — se produjo."
+            }
+          },
+          "clues": [
+            [
+              "producirse",
+              "происходить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Стажёр ошибся в одном слове. Исправь его.",
+          "prompt": "En el siglo XV los incas ___ Machu Picchu.",
+          "answers": [
+            "construyeron"
+          ],
+          "explain": "Между двумя гласными i пишут как y: construyeron. Знака ударения в этой форме нет.",
+          "sourceRef": "59.2.4",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "construyó": {
+              "note": "Construyó — об одном человеке, а инков много: construyeron."
+            },
+            "construyen": {
+              "note": "Construyen — «строят» сейчас. О XV веке — construyeron."
+            }
+          },
+          "sourceLabel": "Черновик стажёра",
+          "sourceParts": [
+            "En el siglo XV los incas ",
+            "construieron",
+            " Machu Picchu."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Какую должность занимал Кортес?",
+          "prompt": "Hernán Cortés ___ gobernador de Nueva España.",
+          "answers": [
+            "fue"
+          ],
+          "explain": "Должность — это ser: fue gobernador. Estuvo сказало бы, где он находился.",
+          "sourceRef": "59.2.6",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "estuvo": {
+              "note": "Estuvo говорит, где человек находился. Кем он был — fue."
+            },
+            "hizo": {
+              "note": "Hizo — «сделал». Кем человек был — fue."
+            }
+          },
+          "options": [
+            "fue",
+            "estuvo",
+            "hizo"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Ещё одна ошибка в черновике.",
+          "prompt": "Los españoles ___ el tomate y la patata de América.",
+          "answers": [
+            "trajeron"
+          ],
+          "explain": "У traer основа traj-. После j в форме «они» буква i исчезает: trajeron.",
+          "sourceRef": "59.2.5",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "trayeron": {
+              "note": "У traer особая основа traj-: trajeron."
+            },
+            "traieron": {
+              "note": "У traer особая основа traj-: trajeron."
+            },
+            "trajo": {
+              "note": "Trajo — об одном человеке, а испанцев много: trajeron."
+            }
+          },
+          "sourceLabel": "Черновик стажёра",
+          "sourceParts": [
+            "Los españoles ",
+            "trajieron",
+            " el tomate y la patata de América."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Собери подпись о работорговле.",
+          "prompt": "En el siglo XVI ___.",
+          "answers": [
+            "llegaron a América los primeros africanos esclavizados",
+            "los primeros africanos esclavizados llegaron a América"
+          ],
+          "explain": "Los primeros africanos — это «они»: llegaron. Глагол может стоять и перед тем, кто действует.",
+          "sourceRef": "59.2.3",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "llegó": {
+              "note": "Llegó — об одном человеке, а их много: llegaron."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "llegaron",
+            "a",
+            "América",
+            "los",
+            "primeros",
+            "africanos",
+            "esclavizados",
+            "llegó"
+          ]
+        },
+        {
+          "context": "Последняя подпись — о Симоне Боливаре.",
+          "prompt": "Simón Bolívar ___ en 1830.",
+          "answers": [
+            "murió"
+          ],
+          "explain": "Боливар — это «он», поэтому o меняется на u: murió.",
+          "sourceRef": "59.2.2",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "morió": {
+              "note": "В третьем лице o меняется на u: murió."
+            },
+            "muere": {
+              "note": "Muere — настоящее время. Остальные подписи в прошедшем: murió."
+            },
+            "nació": {
+              "note": "Боливар родился в 1783 году. Дан глагол morir: murió."
+            },
+            "murieron": {
+              "note": "Murieron — это «они». О Боливаре — murió."
+            }
+          },
+          "after": [
+            {
+              "es": "Cuba se independizó como república el 20 de mayo de 1902."
+            }
           ],
           "clues": [
             [
               "morir",
               "умереть"
             ]
-          ]
-        },
-        {
-          "context": "Первые порабощённые африканцы прибыли в Америку в XVI веке.",
-          "prompt": "Los primeros africanos esclavizados ___ a América en el siglo XVI.",
-          "answers": [
-            "llegaron"
           ],
-          "explain": "Llegar в третьем лице множественного indefinido: llegaron; глагол правильный.",
-          "sourceRef": "59.2.3",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "llegaron",
-            "llegó",
-            "llegaronse"
-          ]
-        },
-        {
-          "context": "Инки построили Мачу-Пикчу в XV веке.",
-          "prompt": "Los incas ___ Machu Picchu en el siglo XV.",
-          "answers": [
-            "construyeron"
-          ],
-          "explain": "Construir, ellos → construyeron; в третьем лице появляется y.",
-          "sourceRef": "59.2.4",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -1443,195 +2749,210 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "construir",
-              "строить"
-            ]
           ]
         },
         {
-          "context": "Испанцы привезли из Америки в Европу помидоры и картофель.",
-          "prompt": "Los españoles ___ el tomate y la patata de América.",
+          "context": "Первый гость оставил отзыв и перепутал глагол. Исправь его.",
+          "prompt": "___ en el museo dos horas.",
           "answers": [
-            "trajeron"
+            "Estuvimos"
           ],
-          "explain": "Traer, ellos → trajeron, после j нет i.",
-          "sourceRef": "59.2.5",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "traer",
-              "привозить, приносить"
-            ]
-          ]
-        },
-        {
-          "context": "Эрнан Кортес был губернатором Новой Испании.",
-          "prompt": "Hernán Cortés ___ gobernador de Nueva España.",
-          "answers": [
-            "fue"
-          ],
-          "explain": "Ser, él → fue: должность, а не движение.",
-          "sourceRef": "59.2.6",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "fue",
-            "fui",
-            "fueron"
-          ]
-        },
-        {
-          "context": "Упадок многих городов майя произошёл между IX и X веками.",
-          "prompt": "El declive de muchas ciudades mayas ___ entre los siglos IX y X.",
-          "answers": [
-            "se produjo"
-          ],
-          "explain": "Producirse, él → se produjo; -ducir получает j.",
-          "sourceRef": "59.2.7",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "producirse",
-              "происходить"
-            ]
-          ]
-        },
-        {
-          "context": "Тупак Амару I был последним правителем неоинкского государства.",
-          "prompt": "Túpac Amaru I ___ el último gobernante del Estado neoinca.",
-          "answers": [
-            "fue"
-          ],
-          "explain": "Ser, él → fue в биографической характеристике.",
-          "sourceRef": "59.2.8",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "fue",
-            "fui",
-            "estuvo"
-          ]
-        },
-        {
-          "context": "Майя были искусными строителями.",
-          "prompt": "Los mayas ___ grandes constructores.",
-          "answers": [
-            "fueron"
-          ],
-          "explain": "Ser, ellos → fueron. «Grandes constructores» — характеристика.",
-          "sourceRef": "59.2.9",
-          "learningAction": "воспроизведение",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "ser",
-              "быть"
-            ]
-          ]
-        },
-        {
-          "context": "На изображении путешественница с рюкзаком. Марта рассказывает, куда ездила в прошлом году.",
-          "prompt": "El año pasado Marta fue a una ciudad nueva. Здесь fue — форма какого глагола?",
-          "answers": [
-            "ir"
-          ],
-          "explain": "«A una ciudad nueva» указывает на перемещение к месту: fue — от ir. Форма написана так же, как в ser, поэтому решает смысл.",
+          "explain": "En el museo отвечает на вопрос «где», это estar: estuvimos. Fuimos требует a: fuimos al museo.",
           "sourceRef": "extra",
-          "learningAction": "определение глагола по смыслу и сцене",
-          "interaction": "gap-choice",
-          "options": [
-            "ser",
-            "ir"
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "estuvieron": {
+              "note": "Estuvieron — это «они». Гость пишет «мы»: estuvimos."
+            },
+            "estamos": {
+              "note": "Estamos — «находимся» сейчас. Отзыв о прошедшем визите: estuvimos."
+            },
+            "estábamos": {
+              "note": "Dos horas — закрытый срок, поэтому нужно indefinido: estuvimos."
+            }
+          },
+          "aside": true,
+          "sourceLabel": "Книга отзывов",
+          "sourceParts": [
+            "",
+            "Fuimos",
+            " en el museo dos horas."
           ],
-          "image": "art/059/ir_traveler.webp",
-          "imageAlt": "Путешественница с рюкзаком стоит перед городским зданием."
-        },
-        {
-          "context": "На картинке преподавательница у доски. Фраза сообщает о её прежней профессии.",
-          "prompt": "Elena fue profesora durante quince años. Здесь fue — форма какого глагола?",
-          "answers": [
-            "ser"
-          ],
-          "explain": "«Fue profesora» — кем она была, значит ser. Поездку к месту описывал бы ir; одинаковое написание fue не определяет значение само по себе.",
-          "sourceRef": "extra",
-          "learningAction": "определение глагола по смыслу и сцене",
-          "interaction": "gap-choice",
-          "options": [
-            "ir",
-            "ser"
-          ],
-          "image": "art/059/ser_teacher.webp",
-          "imageAlt": "Женщина держит книги и указку у школьной доски."
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
-      ],
-      "revision": 2
+      ]
     },
     {
       "id": "59.3",
-      "title": "59.3 · Два разговора о путешествии и выходных",
-      "instruction": "Сначала пройди поездку в Чили, затем вечер в клубе сальсы. Вставляй только формы, не копируя готовые реплики.",
+      "title": "59.3 · Вспомни поездку с Матео",
+      "instruction": "Расскажи Матео о своём лете и расспроси его о выходных.",
       "theorySections": [
         0,
         2,
+        3,
         4
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        },
+        {
+          "at": 9,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Матео",
+        "note": "Вы давно не виделись"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма в Pretérito indefinido",
       "inputFormat": {
-        "instruction": "Вводи только пропущенную форму; при двух-трёх пропусках заполни каждое поле. Обязательные знаки ударения ставь с клавиатуры или кнопок á é í ó ú ü ñ.",
+        "instruction": "Впиши форму глагола в прошедшем времени.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "—¿Qué ___ el verano pasado? —Fui a Chile.",
-        "sentenceParts": [
-          "—¿Qué ",
-          " el verano pasado? —Fui a Chile."
+      "vocabulary": {
+        "heads": [
+          "Выражение",
+          "Значение"
         ],
-        "answer": "hiciste",
-        "translation": "Что ты делал прошлым летом? — Ездил в Чили.",
-        "targetPrefix": ""
+        "rows": [
+          [
+            "la envidia",
+            "зависть"
+          ],
+          [
+            "el sur",
+            "юг"
+          ],
+          [
+            "el fin del mundo",
+            "край света"
+          ],
+          [
+            "quedarse",
+            "оставаться"
+          ],
+          [
+            "como locos",
+            "как сумасшедшие"
+          ]
+        ]
       },
+      "revision": 3,
       "questions": [
         {
-          "context": "Собеседник рассказывает, куда ездил летом.",
-          "prompt": "—¿Qué hiciste el verano pasado? —___ a Chile.",
-          "translation": "— Что ты делал прошлым летом? — Я ездил в Чили.",
+          "context": "Подбери подпись к картинке.",
+          "prompt": "Какая фраза о ней?",
           "answers": [
-            "fui"
+            "Fue profesora quince años."
           ],
-          "explain": "Ir, yo → fui: направление a Chile.",
+          "explain": "Профессия без предлога a — это ser: «была учительницей». Fue a… значило бы «поехала».",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Fue a la escuela en taxi.": {
+              "note": "Fue a… — это ir, «поехала». На картинке она ведёт урок: fue profesora."
+            },
+            "Estuvo en la escuela de visita.": {
+              "note": "Estuvo — «побывала». На картинке она ведёт урок: fue profesora."
+            }
+          },
+          "aside": true,
+          "image": "art/059/ser_teacher.webp",
+          "imageAlt": "Женщина держит книги и указку у школьной доски.",
+          "options": [
+            "Fue profesora quince años.",
+            "Fue a la escuela en taxi.",
+            "Estuvo en la escuela de visita."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "А теперь путешественница.",
+          "prompt": "Какая фраза о ней?",
+          "answers": [
+            "Fue a una ciudad nueva."
+          ],
+          "explain": "Предлог a и место — это ir: «поехала в новый город». Без a получилось бы «это был новый город».",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Fue una ciudad nueva.": {
+              "note": "Без предлога a это ser: «это был новый город». Она поехала: fue a…"
+            },
+            "Fue guía muchos años.": {
+              "note": "Fue guía — «была гидом». На картинке путешественница: fue a…"
+            }
+          },
+          "aside": true,
+          "image": "art/059/ir_traveler.webp",
+          "imageAlt": "Путешественница с рюкзаком стоит перед городским зданием.",
+          "options": [
+            "Fue a una ciudad nueva.",
+            "Fue una ciudad nueva.",
+            "Fue guía muchos años."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Прошлым летом у тебя была поездка в Чили.",
+          "prompt": "___ a Chile. ¡Por fin!",
+          "answers": [
+            "Fui"
+          ],
+          "explain": "Предлог a показывает направление, это ir. О себе — fui, без знака ударения.",
           "sourceRef": "59.3.1a",
           "learningAction": "ответ на реплику",
+          "mistakes": {
+            "fue": {
+              "note": "Fue — это «он» или «она».",
+              "reply": "¿Quién? ¿Y tú?"
+            },
+            "voy": {
+              "note": "Voy — «еду» сейчас.",
+              "reply": "¿Ahora? ¡Te pregunto por el verano!"
+            },
+            "estuve": {
+              "note": "Estuve говорит «где» и просит en. Здесь a, то есть «куда»."
+            },
+            "fuí": {
+              "note": "В этом слове один слог, знак ударения не нужен."
+            },
+            "iba": {
+              "note": "Поездка состоялась, это одно событие. Нужно indefinido."
+            }
+          },
+          "retryHint": "Говори о себе. У ir в прошедшем времени совсем другой корень.",
+          "lines": [
+            {
+              "es": "¡Hola! ¡Cuánto tiempo!"
+            },
+            {
+              "es": "¿Qué hiciste el verano pasado?"
+            }
+          ],
+          "clues": [
+            [
+              "ir",
+              "ехать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1640,42 +2961,53 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Расскажи, как вы путешествовали.",
+          "prompt": "Con unos amigos. ___ un coche y ___ el sur hasta Tierra del Fuego.",
+          "answers": [
+            "Alquilamos recorrimos"
+          ],
+          "explain": "Unos amigos и ты — это «мы»: alquilamos, recorrimos. Эти глаголы обычные.",
+          "sourceRef": "59.3.1c",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "alquilé": {
+              "note": "Alquilé — «я», а вы путешествовали вместе.",
+              "reply": "¿Tú? ¿Y tus amigos?"
+            },
+            "alquilaron": {
+              "note": "Alquilaron — «они», а в поездке были и ты, и друзья.",
+              "reply": "¿Ellos? ¿Y tú?"
+            },
+            "recorrí": {
+              "note": "Recorrí — «я», а вы путешествовали вместе.",
+              "reply": "¿Y tus amigos?"
+            },
+            "recorremos": {
+              "note": "Recorremos — «объезжаем» сейчас.",
+              "reply": "¿Ahora? ¿Estás en Chile?"
+            }
+          },
+          "retryHint": "Говори «мы». Глаголы обычные: один на -ar, другой на -er.",
+          "lines": [
+            {
+              "es": "¡Qué envidia! ¿Con quién fuiste?"
+            }
           ],
           "clues": [
             [
-              "ir",
-              "ехать, идти"
+              "alquilar",
+              "брать напрокат"
+            ],
+            [
+              "recorrer",
+              "объезжать"
             ]
-          ]
-        },
-        {
-          "context": "Уточни, с кем собеседник ездил.",
-          "prompt": "—¿Con quién ___? —Con un grupo de amigos.",
-          "translation": "— С кем ты ездил? — С группой друзей.",
-          "answers": [
-            "fuiste"
           ],
-          "explain": "Ir, tú → fuiste, без -s на конце.",
-          "sourceRef": "59.3.1b",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "fuiste",
-            "fue",
-            "estuvistes"
-          ]
-        },
-        {
-          "context": "Мы арендовали машину и объехали юг до Огненной Земли.",
-          "prompt": "___ un coche y ___ el sur hasta Tierra del Fuego.",
-          "answers": [
-            "alquilamos recorrimos"
-          ],
-          "explain": "Мы (nosotros) арендовали машину и проехали юг: alquilamos, recorrimos, оба глагола правильные.",
-          "sourceRef": "59.3.1c",
-          "learningAction": "применение данных",
           "gapParts": [
-            "",
+            "Con unos amigos. ",
             " un coche y ",
             " el sur hasta Tierra del Fuego."
           ],
@@ -1691,28 +3023,45 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "alquilar",
-              "арендовать"
-            ],
-            [
-              "recorrer",
-              "объехать"
-            ]
           ]
         },
         {
-          "context": "Расспроси компанию, понравилась ли им поездка.",
-          "prompt": "—¿Os ___?",
-          "translation": "— Вам понравилось?",
+          "context": "Почти всю дорогу машину вёл не друг, а ты.",
+          "prompt": "Casi siempre ___ yo.",
           "answers": [
-            "gustó"
+            "conduje"
           ],
-          "explain": "Нечто одно, поездка (el viaje), понравилось вам (os): gustó, без изменения согласования по группе людей.",
-          "sourceRef": "59.3.1d",
+          "explain": "Conducir берёт основу conduj-. О себе — conduje, без знака ударения.",
+          "sourceRef": "extra",
           "learningAction": "ответ на реплику",
+          "mistakes": {
+            "condujo": {
+              "note": "Condujo — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu amigo?"
+            },
+            "conducí": {
+              "note": "Нужна особая основа, как в вопросе Матео."
+            },
+            "conduzco": {
+              "note": "Conduzco — «вожу» сейчас.",
+              "reply": "¿Ahora? ¡Entonces no escribas!"
+            },
+            "condujé": {
+              "note": "Ударение падает на u, знак не нужен."
+            }
+          },
+          "retryHint": "Говори о себе. Основа та же, что в вопросе Матео.",
+          "lines": [
+            {
+              "es": "¿Hasta el fin del mundo? ¿Quién condujo?"
+            }
+          ],
+          "clues": [
+            [
+              "conducir",
+              "водить машину"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1721,41 +3070,48 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "gustar",
-              "нравиться"
-            ]
           ]
         },
         {
-          "context": "Собеседник оценивает путешествие.",
-          "prompt": "—Sí, ___ un viaje interesantísimo.",
-          "translation": "— Да, это было очень интересное путешествие.",
+          "context": "Поездка понравилась всем.",
+          "prompt": "Sí, ___ un viaje interesantísimo.",
           "answers": [
             "fue"
           ],
-          "explain": "Ser, el viaje → fue: характеристика прошедшего события.",
+          "explain": "Оценка поездки — это ser: fue un viaje interesantísimo.",
           "sourceRef": "59.3.1e",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "fue",
-            "fui",
-            "fueron"
-          ]
-        },
-        {
-          "context": "На выходных девушка отправилась в клуб сальсы с Армандо.",
-          "prompt": "—¿Qué tal el fin de semana? —___ a un club de salsa con Armando.",
-          "translation": "— Как прошли выходные? — Я ходила в клуб сальсы с Армандо.",
-          "answers": [
-            "Fui"
-          ],
-          "explain": "Ir, yo → fui; направление a un club.",
-          "sourceRef": "59.3.2a",
           "learningAction": "ответ на реплику",
+          "mistakes": {
+            "fui": {
+              "note": "Fui — это «я».",
+              "reply": "¿Tú? ¿Un viaje?"
+            },
+            "fueron": {
+              "note": "Поездка одна, нужно единственное число."
+            },
+            "estuvo": {
+              "note": "Чем была поездка — это ser, а не estar."
+            },
+            "es": {
+              "note": "Es — «есть» сейчас, а поездка закончилась.",
+              "reply": "¿Todavía estás allí?"
+            },
+            "era": {
+              "note": "Поездка закончилась, это итог. Нужно indefinido."
+            }
+          },
+          "retryHint": "Говори о поездке: это «она», одна.",
+          "lines": [
+            {
+              "es": "¡Bravo! ¿Os gustó?"
+            }
+          ],
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1764,40 +3120,93 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Однажды вечером все гостиницы оказались заняты.",
+          "prompt": "Solo uno: una noche no ___ encontrar hotel.",
+          "answers": [
+            "pudimos"
+          ],
+          "explain": "Искали вы вместе: pudimos. No pudimos — «пытались, но не смогли».",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "podimos": {
+              "note": "У poder в indefinido особая основа."
+            },
+            "pude": {
+              "note": "Pude — «я», а искали вы вместе.",
+              "reply": "¿Tú? ¿Y tus amigos?"
+            },
+            "podemos": {
+              "note": "Podemos — «можем» сейчас.",
+              "reply": "¿Ahora? ¿Dónde estáis?"
+            },
+            "pudieron": {
+              "note": "Pudieron — это «они».",
+              "reply": "¿Quiénes?"
+            }
+          },
+          "retryHint": "Говори «мы». У poder в indefinido особая основа.",
+          "lines": [
+            {
+              "es": "¿Y no hubo problemas?"
+            }
+          ],
+          "clues": [
+            [
+              "poder",
+              "мочь"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Теперь твоя очередь спрашивать.",
+          "prompt": "¿Y el fin de semana? ¿Adónde ___?",
+          "answers": [
+            "fuiste"
+          ],
+          "explain": "Adónde спрашивает о направлении, это ir. На «ты» — fuiste, без s на конце.",
+          "sourceRef": "59.3.1b",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "fuistes": {
+              "note": "У «ты» на конце нет s."
+            },
+            "estuviste": {
+              "note": "Estuviste спрашивает «где», а adónde — «куда»."
+            },
+            "vas": {
+              "note": "Vas — «едешь» сейчас или обычно.",
+              "reply": "¿Este fin de semana? Todavía no sé."
+            },
+            "fue": {
+              "note": "Fue — это «он», «она» или usted.",
+              "reply": "¿Quién? ¿Armando?"
+            }
+          },
+          "retryHint": "Спроси на «ты». Корень тот же, что в твоём ответе о Чили.",
+          "lines": [
+            {
+              "es": "¡Eso es una aventura! Yo me quedé en Madrid todo el verano."
+            }
           ],
           "clues": [
             [
               "ir",
-              "идти, пойти"
+              "ходить, ехать"
             ]
-          ]
-        },
-        {
-          "context": "Они танцевали всю ночь.",
-          "prompt": "—___ como locos toda la noche.",
-          "translation": "— Мы танцевали как сумасшедшие всю ночь.",
-          "answers": [
-            "Bailamos"
           ],
-          "explain": "Мы (говорящая и Армандо) → bailamos, правильный глагол из юнита 58.",
-          "sourceRef": "59.3.2b",
-          "learningAction": "выбор",
-          "interaction": "gap-choice",
-          "options": [
-            "Bailamos",
-            "Bailaron",
-            "Bailé"
-          ]
-        },
-        {
-          "context": "Армандо отлично повеселился.",
-          "prompt": "Armando ___ muchísimo.",
-          "answers": [
-            "se divirtió"
-          ],
-          "explain": "Divertirse, él → se divirtió; e → i в третьем лице.",
-          "sourceRef": "59.3.2c",
-          "learningAction": "воспроизведение",
           "inputChars": [
             "á",
             "é",
@@ -1806,31 +3215,44 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Узнай, понравился ли вечер Армандо.",
+          "prompt": "¿Y Armando? ¿___?",
+          "answers": [
+            "Se divirtió"
+          ],
+          "explain": "Армандо — это «он», поэтому e меняется на i: se divirtió.",
+          "sourceRef": "59.3.2c",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "se divertió": {
+              "note": "В третьем лице вторая гласная меняется."
+            },
+            "te divertiste": {
+              "note": "Te divertiste — вопрос к самому Матео.",
+              "reply": "¿Yo? ¡Mucho! ¿Y qué quieres saber de Armando?"
+            },
+            "divirtió": {
+              "note": "Глагол возвратный: не хватает частицы."
+            },
+            "se divierte": {
+              "note": "Se divierte — «веселится» обычно.",
+              "reply": "¿Siempre? ¡Siempre!"
+            }
+          },
+          "retryHint": "Спроси об Армандо. Нужна частица, а гласная в корне меняется.",
+          "lines": [
+            {
+              "es": "A un club de salsa con Armando. Bailamos como locos toda la noche."
+            }
           ],
           "clues": [
             [
               "divertirse",
               "веселиться"
             ]
-          ]
-        },
-        {
-          "context": "Прошлым летом я ездил в Лиму. Поездка была фантастической.",
-          "prompt": "El verano pasado yo ___ a Lima. El viaje ___ fantástico.",
-          "answers": [
-            "fui fue"
-          ],
-          "explain": "Первое — движение yo: ir → fui. Второе — характеристика el viaje: ser → fue. Здесь нужны два разных глагола с похожими формами.",
-          "sourceRef": "extra",
-          "learningAction": "самостоятельный выбор глагола и лица",
-          "gapParts": [
-            "El verano pasado yo ",
-            " a Lima. El viaje ",
-            " fantástico."
-          ],
-          "gapWordCounts": [
-            1,
-            1
           ],
           "inputChars": [
             "á",
@@ -1840,39 +3262,65 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "ir",
-              "ездить"
-            ],
-            [
-              "ser",
-              "быть"
-            ]
           ]
         },
         {
-          "context": "После путешествия собеседник кратко оценивает поездку, а не сообщает, куда ездил.",
-          "prompt": "Собери одно короткое предложение-оценку путешествия из плиток.",
+          "context": "Матео спрашивает о лучшей поездке в твоей жизни.",
+          "prompt": "Ответь двумя или тремя фразами.",
           "answers": [
-            "fue un viaje fantástico"
+            "Fui a Georgia con mi hermana. Hicimos muchas fotos. Fue un viaje precioso."
           ],
-          "explain": "Это оценка поездки: ser → fue; существительное viaje — мужского рода, поэтому un viaje fantástico. Движение к месту не описывается.",
+          "explain": "Поездка закончилась, поэтому всё стоит в indefinido. Fui a… говорит куда, а fue un viaje… — каким он был.",
           "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "tiles": [
-            "viaje",
-            "fue",
-            "un",
-            "fantástico",
-            "fui",
-            "fuimos"
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¡Muchísimo! No quiso volver a casa."
+            },
+            {
+              "es": "¿Cuál es el mejor viaje de tu vida? ¿Adónde fuiste?",
+              "voice": true
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué bien! El próximo viaje, juntos."
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Куда: ir в прошедшем времени",
+                "words": [
+                  "fui",
+                  "fuimos"
+                ]
+              },
+              {
+                "label": "Какой она была: fue",
+                "words": [
+                  "fue"
+                ]
+              },
+              {
+                "label": "Три разные формы indefinido",
+                "tense": "indefinido",
+                "count": 3
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
-      ],
-      "revision": 2
+      ]
     }
   ],
   "summary": {
