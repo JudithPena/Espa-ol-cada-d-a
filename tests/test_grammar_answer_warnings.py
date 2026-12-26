@@ -22,7 +22,7 @@ def test_warning_scope_is_explicit_and_preserves_feminine_and_plural_contexts():
         for value, warning in q['answerWarnings'].items():
             # В живой практике пометка может стоять у значения одного пропуска: «hice» при верном «he hecho».
             slot = value not in q['answers']
-            assert not slot or (gid in practice and q.get('gapParts') and value.count(' ') <= 2)
+            assert not slot or (gid in practice and q.get('gapParts') and value.count(' ') <= max(q['gapWordCounts']))
             assert warning['preferred'] in (' '.join(q['answers']) if slot else q['answers'])
             assert warning['preferred'] not in q['answerWarnings']
             assert warning['source'].startswith('https://www.rae.es/')

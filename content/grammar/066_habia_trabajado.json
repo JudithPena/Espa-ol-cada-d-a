@@ -224,18 +224,81 @@
   "exercises": [
     {
       "id": "66.1",
-      "title": "66.1 · Какое событие произошло раньше",
-      "instruction": "Соедини события по смыслу: вписывай pluscuamperfecto для более раннего действия. В конце выбери форму и собери фразу из плиток.",
+      "title": "66.1 · Покажи, что случилось раньше",
+      "instruction": "Допиши рассказ об отпуске: событие, которое случилось раньше, поставь в había + причастие.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Заметь"
+        },
+        {
+          "at": 4,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "La hora perdida",
+        "note": "Рассказ об одном воскресенье"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
-      "inputLabel": "Форма pluscuamperfecto",
+      "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только недостающую форму haber и причастие (при необходимости — с местоимением). Знаки ударения обязательны.",
-        "placeholder": "Форма pluscuamperfecto"
+        "instruction": "Впиши форму глагола, если нужно, вместе с местоимением.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "alquilar un coche",
+            "взять машину напрокат"
+          ],
+          [
+            "la carretera",
+            "шоссе, дорога"
+          ],
+          [
+            "parar",
+            "останавливать"
+          ],
+          [
+            "la mochila",
+            "рюкзак"
+          ],
+          [
+            "el bocadillo",
+            "бутерброд"
+          ],
+          [
+            "la recepción",
+            "стойка в отеле"
+          ],
+          [
+            "el jarrón",
+            "ваза"
+          ],
+          [
+            "el espejo",
+            "зеркало"
+          ],
+          [
+            "cambiar la hora",
+            "переводить часы"
+          ]
+        ]
       },
       "preview": {
         "source": "La reunión acabó. Llegué a la oficina. → Cuando llegué a la oficina, la reunión ___.",
@@ -247,40 +310,325 @@
         "targetPrefix": "",
         "translation": "Когда я пришёл в офис, собрание уже закончилось."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Самолёт вылетел, а через двадцать минут мы приехали в аэропорт.",
+          "context": "Ты приходишь домой, а там без тебя кто-то побывал.",
+          "prompt": "Alguien había ___ la ventana, había ___ música y había ___ «hola» en el espejo.",
+          "answers": [
+            "abierto puesto escrito"
+          ],
+          "explain": "У abrir, poner и escribir особые причастия: abierto, puesto, escrito. После había они не меняются.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "abrido": {
+              "note": "У abrir особое причастие: abierto."
+            },
+            "abierta": {
+              "note": "После había причастие всегда на -o: abierto."
+            },
+            "abrió": {
+              "note": "После había стоит причастие, а не форма прошедшего: abierto."
+            },
+            "ponido": {
+              "note": "У poner особое причастие: puesto."
+            },
+            "puesta": {
+              "note": "После había причастие всегда на -o: puesto."
+            },
+            "puso": {
+              "note": "После había стоит причастие, а не форма прошедшего: puesto."
+            },
+            "escribido": {
+              "note": "У escribir особое причастие: escrito."
+            },
+            "escribió": {
+              "note": "После había стоит причастие, а не форма прошедшего: escrito."
+            }
+          },
+          "aside": true,
+          "inputFormat": {
+            "instruction": "Впиши причастие.",
+            "placeholder": "Причастие"
+          },
+          "clues": [
+            [
+              "abrir",
+              "открывать"
+            ],
+            [
+              "poner",
+              "ставить, включать"
+            ],
+            [
+              "escribir",
+              "писать"
+            ]
+          ],
+          "gapParts": [
+            "Alguien había ",
+            " la ventana, había ",
+            " música y había ",
+            " «hola» en el espejo."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Друзья не позвонили из отеля, и ты спрашиваешь почему.",
+          "prompt": "—¿Por qué no llamasteis? ¿___ perdido mi número? —No, nos ___ dejado el móvil en casa.",
+          "answers": [
+            "Habíais habíamos"
+          ],
+          "explain": "Спрашивают двоих, vosotros: habíais. Они отвечают о себе, «мы»: habíamos. Знак над í есть во всех шести формах.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Habéis": {
+              "note": "Habéis смотрит из сегодняшнего дня. Номер потеряли ещё до того, как не позвонили: habíais."
+            },
+            "Habías": {
+              "note": "Спрашивают двоих: habíais."
+            },
+            "Habían": {
+              "note": "Вопрос начат на vosotros (llamasteis): habíais."
+            },
+            "Estabais": {
+              "note": "С причастием здесь нужен haber, а не estar: habíais."
+            },
+            "hemos": {
+              "note": "Hemos смотрит из сегодняшнего дня. Телефон забыли ещё до отъезда: habíamos."
+            },
+            "había": {
+              "note": "Отвечают за двоих: habíamos."
+            },
+            "habían": {
+              "note": "Habían — это «они». Друзья говорят о себе: habíamos."
+            },
+            "estábamos": {
+              "note": "С причастием здесь нужен haber, а не estar: habíamos."
+            }
+          },
+          "aside": true,
+          "inputFormat": {
+            "instruction": "Впиши форму haber.",
+            "placeholder": "Форма haber"
+          },
+          "translation": "— Почему вы не позвонили? Вы потеряли мой номер? — Нет, мы забыли телефон дома.",
+          "clues": [
+            [
+              "haber",
+              "вспомогательный глагол"
+            ]
+          ],
+          "gapParts": [
+            "—¿Por qué no llamasteis? ¿",
+            " perdido mi número? —No, nos ",
+            " dejado el móvil en casa."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ана пришла к Луису. Ответ зависит только от формы глагола.",
+          "prompt": "Увиделись ли Ана и Луис?",
+          "answers": [
+            "да · нет · нет · да · нет · да"
+          ],
+          "explain": "Había + причастие делает шаг назад: Луиса уже не было. Indefinido идёт дальше по порядку, значит, они встретились.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "да",
+              "нет"
+            ],
+            "cards": [
+              {
+                "es": "Cuando Ana llegó, Luis se fue.",
+                "column": 0,
+                "note": "Se fue — следующий шаг: Луис ушёл уже при ней."
+              },
+              {
+                "es": "Luis había salido cuando Ana llamó a la puerta.",
+                "column": 1,
+                "note": "Había salido — раньше звонка. То, что Луис назван первым, ничего не меняет."
+              },
+              {
+                "es": "Cuando Ana entró en el café, Luis había pagado y se había ido.",
+                "column": 1,
+                "note": "Оба дела закончились ещё до её прихода."
+              },
+              {
+                "es": "Luis salió cuando Ana llamó a la puerta.",
+                "column": 0,
+                "note": "Salió — вышел на её звонок."
+              },
+              {
+                "es": "Cuando Ana llegó, Luis se había ido.",
+                "column": 1,
+                "note": "Se había ido — шаг назад: дома его уже не было."
+              },
+              {
+                "es": "Cuando Ana entró en el café, Luis pagó y se fue.",
+                "column": 0,
+                "note": "Pagó и se fue — следующие шаги: всё это было при ней."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Фраза одна, а сцены две.",
+          "prompt": "Cuando entré en el salón, el gato ___ el jarrón. Cuando entré en el salón, el gato ___ el jarrón.",
+          "answers": [
+            "había roto rompió"
+          ],
+          "explain": "Осколки лежали ещё до тебя — había roto. Кот дождался зрителя — rompió.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "rompió": {
+              "note": "Rompió — кот разбил вазу уже при тебе. А осколки лежали ещё раньше: había roto."
+            },
+            "había roto": {
+              "note": "Había roto — ваза разбилась ещё до тебя. А кот сделал это у тебя на глазах: rompió."
+            },
+            "había rompido": {
+              "note": "У romper особое причастие: roto."
+            },
+            "había rota": {
+              "note": "После había причастие всегда на -o: había roto."
+            },
+            "habían roto": {
+              "note": "Кот один: había roto."
+            },
+            "ha roto": {
+              "note": "Ha смотрит из сегодняшнего дня. Осколки появились до твоего прихода: había roto."
+            },
+            "rompía": {
+              "note": "Rompía — «разбивал» не раз или ещё не до конца. Кот толкнул вазу один раз: rompió."
+            }
+          },
+          "aside": true,
+          "situations": [
+            "На полу уже осколки, кот спит на диване.",
+            "Кот смотрит тебе в глаза и толкает вазу."
+          ],
+          "clues": [
+            [
+              "romper",
+              "разбивать"
+            ]
+          ],
+          "gapParts": [
+            "Cuando entré en el salón, el gato ",
+            " el jarrón.\nCuando entré en el salón, el gato ",
+            " el jarrón."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сверься с часами в аэропорту.",
           "prompt": "Cuando llegamos al aeropuerto, el avión ya ___.",
           "answers": [
             "se había ido"
           ],
-          "explain": "Уже вылетел раньше нашего приезда: el avión se había ido. Местоимение se ставится перед había.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "Самолёт улетел на двадцать минут раньше: шаг назад, se había ido. Se стоит перед había.",
           "sourceRef": "66.1.2",
-          "learningAction": "воспроизведение",
-          "translation": "Когда мы приехали в аэропорт, самолёт уже улетел.",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "se fue": {
+              "note": "Se fue — самолёт улетел уже при вас. А взлетел он раньше: se había ido."
+            },
+            "había se ido": {
+              "note": "Se стоит перед había: se había ido."
+            },
+            "había ido": {
+              "note": "Уехать, улететь — irse, с местоимением: se había ido."
+            },
+            "se había ida": {
+              "note": "После había причастие всегда на -o: se había ido."
+            },
+            "se ha ido": {
+              "note": "Ha смотрит из сегодняшнего дня. История прошлая, и самолёт улетел ещё до вас: se había ido."
+            },
+            "se habían ido": {
+              "note": "Самолёт один: se había ido."
+            },
+            "se iba": {
+              "note": "Se iba — самолёт ещё только улетал. А он уже двадцать минут в небе: se había ido."
+            },
+            "nos habíamos ido": {
+              "note": "Улетел самолёт, а не вы: se había ido."
+            }
+          },
+          "lines": [
+            {
+              "es": "Aquel domingo Aurora y yo íbamos de vacaciones a Cádiz."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué raro! En mi reloj eran las ocho menos diez."
+            }
+          ],
+          "facts": {
+            "label": "По часам аэропорта",
+            "items": [
+              [
+                "8:30",
+                "самолёт взлетел"
+              ],
+              [
+                "8:50",
+                "вы у стойки"
+              ]
+            ]
+          },
           "clues": [
             [
               "irse",
-              "уехать, уйти, улететь"
+              "уехать, улететь"
             ]
-          ]
-        },
-        {
-          "context": "К моменту, когда Аурора захотела купить продукты, магазины были уже закрыты.",
-          "prompt": "Cuando Aurora quiso comprar comida, las tiendas ya ___.",
-          "answers": [
-            "habían cerrado"
           ],
-          "explain": "Магазины (ellas) закрылись раньше: habían cerrado. Подлежащее во множественном числе.",
           "inputChars": [
             "á",
             "é",
@@ -289,23 +637,141 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "На улице было сухо. Дождь полил, как только вы выехали.",
+          "prompt": "Cuando salimos a la carretera, ___ a llover.",
+          "answers": [
+            "empezó"
           ],
+          "explain": "Дождь начался после выезда, следующим шагом. Для этого хватает indefinido: empezó.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "había empezado": {
+              "note": "Había empezado — дождь шёл ещё до выезда. А он начался уже в дороге: empezó."
+            },
+            "empezaba": {
+              "note": "Empezaba — «начинался» не раз. Здесь новое событие: empezó."
+            }
+          },
+          "lines": [
+            {
+              "es": "Entonces alquilamos un coche."
+            }
+          ],
+          "options": [
+            "empezó",
+            "había empezado",
+            "empezaba"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Полиция остановила все машины: впереди столкнулись два грузовика.",
+          "prompt": "Cuando nos pararon en la carretera, ya ___ un accidente.",
+          "answers": [
+            "había habido",
+            "había"
+          ],
+          "explain": "Авария случилась раньше, чем вас остановили. Прошедшее от hay с шагом назад — había habido.",
+          "sourceRef": "66.1.5",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "hubo": {
+              "note": "Hubo — авария случилась уже при вас. А дорогу закрыли раньше: había habido."
+            },
+            "habían habido": {
+              "note": "Эта форма всегда в единственном числе: había habido."
+            },
+            "ha habido": {
+              "note": "Ha смотрит из сегодняшнего дня. Авария случилась ещё до вас: había habido."
+            },
+            "había hubido": {
+              "note": "Причастие от haber — habido: había habido."
+            },
+            "había sido": {
+              "note": "Об аварии, которая произошла, говорит haber, а не ser: había habido."
+            }
+          },
+          "answerWarnings": {
+            "había": {
+              "preferred": "había habido",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Había un accidente рисует картину: на дороге авария. Что она случилась ещё до вас, показывает había habido.",
+              "source": "https://www.rae.es/dpd/haber"
+            }
+          },
+          "clues": [
+            [
+              "haber (hay)",
+              "случаться, происходить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В воскресенье даже супермаркеты закрываются в девять.",
+          "prompt": "Cuando Aurora quiso comprar comida, las tiendas ya ___.",
+          "answers": [
+            "habían cerrado",
+            "estaban cerradas",
+            "se habían cerrado"
+          ],
+          "explain": "Магазины закрылись за час до этого: habían cerrado. Их много, поэтому habían.",
           "sourceRef": "66.1.3",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "había cerrado": {
+              "note": "Магазинов много: habían cerrado."
+            },
+            "habían cerradas": {
+              "note": "После habían причастие всегда на -o: habían cerrado."
+            },
+            "cerraron": {
+              "note": "Cerraron — закрылись уже при Ауроре. А она опоздала на час: habían cerrado."
+            },
+            "han cerrado": {
+              "note": "Han смотрит из сегодняшнего дня. Магазины закрылись ещё до вас: habían cerrado."
+            },
+            "cerraban": {
+              "note": "Cerraban — как раз закрывались. А она опоздала на час: habían cerrado."
+            }
+          },
+          "lines": [
+            {
+              "es": "Llegamos a Cádiz a las diez de la noche."
+            }
+          ],
+          "answerWarnings": {
+            "estaban cerradas": {
+              "preferred": "habían cerrado",
+              "message": "Так тоже говорят",
+              "explanation": "Estaban cerradas описывает состояние: двери закрыты. Что магазины закрылись раньше, показывает habían cerrado.",
+              "source": "https://www.rae.es/dpd/estar"
+            },
+            "se habían cerrado": {
+              "preferred": "habían cerrado",
+              "message": "Так тоже можно",
+              "explanation": "О магазине, который закончил работу, обычно говорят cerrar без se: habían cerrado.",
+              "source": "https://www.rae.es/dpd/cerrar"
+            }
+          },
           "clues": [
             [
               "cerrar",
               "закрывать(ся)"
             ]
-          ]
-        },
-        {
-          "context": "Соня позвонила только после того, как я закончил ужин.",
-          "prompt": "Cuando Sonia me llamó, yo ya ___.",
-          "answers": [
-            "había cenado"
           ],
-          "explain": "Ужин закончился до звонка: yo había cenado. Форма yo — había.",
           "inputChars": [
             "á",
             "é",
@@ -314,23 +780,48 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Соня живёт в Кадисе и зовёт вас на ужин. А бутерброда уже нет.",
+          "prompt": "Cuando Sonia nos invitó a cenar, nosotros ya ___.",
+          "answers": [
+            "habíamos cenado"
           ],
+          "explain": "Бутерброд съели раньше, чем позвонила Соня: habíamos cenado.",
           "sourceRef": "66.1.4",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "cenamos": {
+              "note": "Cenamos — поужинали уже после приглашения. А бутерброд съели раньше: habíamos cenado."
+            },
+            "cenábamos": {
+              "note": "Cenábamos — ещё ели, когда она позвонила. А бутерброда уже нет: habíamos cenado."
+            },
+            "estábamos cenando": {
+              "note": "Estábamos cenando — ещё ели, когда она позвонила. А бутерброда уже нет: habíamos cenado."
+            },
+            "había cenado": {
+              "note": "Ели вдвоём: habíamos cenado."
+            },
+            "hemos cenado": {
+              "note": "Hemos смотрит из сегодняшнего дня. Ужин был раньше приглашения: habíamos cenado."
+            },
+            "habíamos cenados": {
+              "note": "После habíamos причастие всегда на -o: habíamos cenado."
+            }
+          },
+          "lines": [
+            {
+              "es": "Por suerte, en mi mochila había un bocadillo y nos lo comimos en dos minutos."
+            }
+          ],
           "clues": [
             [
               "cenar",
               "ужинать"
             ]
-          ]
-        },
-        {
-          "context": "Сначала произошла авария, а потом нас остановили на трассе.",
-          "prompt": "Cuando nos pararon en la carretera, ya ___ un accidente.",
-          "answers": [
-            "había habido"
           ],
-          "explain": "Había habido — правильная форма pluscuamperfecto от haber в значении «произойти, иметь место»: сначала была авария, потом нас остановили.",
           "inputChars": [
             "á",
             "é",
@@ -339,70 +830,224 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "66.1.5",
-          "learningAction": "воспроизведение",
-          "translation": "Когда нас остановили на дороге, там уже произошла авария.",
-          "clues": [
-            [
-              "haber un accidente",
-              "произойти аварии"
-            ]
           ]
         },
         {
-          "context": "Роберто успел купить билеты до приезда друзей.",
-          "prompt": "Cuando llegaron sus amigos, Roberto ya ___ las entradas.",
+          "context": "Портье смеётся: в ночь на воскресенье часы перевели вперёд.",
+          "prompt": "El recepcionista nos lo explicó todo: ___.",
           "answers": [
-            "había comprado"
+            "la noche anterior habían cambiado la hora",
+            "habían cambiado la hora la noche anterior",
+            "habían cambiado la noche anterior la hora"
           ],
-          "options": [
-            "había comprado",
-            "habían comprado",
-            "habíamos comprado"
-          ],
-          "interaction": "choice",
-          "explain": "Роберто — один человек: había comprado. Покупка была закончена к приезду друзей.",
+          "explain": "Часы перевели раньше всех приключений, поэтому habían cambiado. Кто именно, неважно, и глагол стоит в форме «они».",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту"
-        },
-        {
-          "context": "Когда пришёл начальник, мы уже закончили работу.",
-          "prompt": "Собери часть фразы: Cuando llegó el jefe, nosotros ya ___.",
-          "answers": [
-            "habíamos terminado el trabajo"
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "cambiaban": {
+              "note": "Cambiaban — «переводили» каждый год. А речь об одной прошлой ночи: habían cambiado."
+            },
+            "había": {
+              "note": "Кто перевёл часы, неизвестно, и глагол стоит в форме «они»: habían cambiado."
+            }
+          },
+          "lines": [
+            {
+              "es": "En la recepción del hotel eran las doce, y en mi reloj, las once."
+            }
           ],
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
-            "habíamos",
-            "terminado",
-            "el",
-            "trabajo",
-            "había",
-            "terminando"
+            "la",
+            "noche",
+            "anterior",
+            "habían",
+            "cambiado",
+            "la",
+            "hora",
+            "cambiaban",
+            "había"
+          ]
+        },
+        {
+          "context": "Вот и весь секрет потерянного часа.",
+          "prompt": "Nadie nos ___ nada y por eso ___ tarde a todo.",
+          "answers": [
+            "había dicho llegamos"
           ],
-          "explain": "Nosotros требует habíamos. После haber — причастие terminado, не герундий.",
+          "explain": "Предупредить могли раньше — había dicho. Опоздания — это уже итог, шаг назад не нужен: llegamos.",
           "sourceRef": "extra",
-          "learningAction": "построение фразы"
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "había decido": {
+              "note": "У decir особое причастие: dicho."
+            },
+            "habían dicho": {
+              "note": "Nadie — «никто», глагол стоит в единственном числе: había dicho."
+            },
+            "ha dicho": {
+              "note": "Ha смотрит из сегодняшнего дня. Предупредить могли до поездки: había dicho."
+            },
+            "decía": {
+              "note": "Decía — «говорил» обычно. Речь об одном предупреждении до поездки: había dicho."
+            },
+            "habíamos llegado": {
+              "note": "Опоздания — это итог, шаг назад здесь не нужен: llegamos."
+            },
+            "llegábamos": {
+              "note": "Llegábamos — «опаздывали» обычно. Это итог одного дня: llegamos."
+            },
+            "llegué": {
+              "note": "Ехали вдвоём: llegamos."
+            }
+          },
+          "answerWarnings": {
+            "dijo": {
+              "preferred": "había dicho",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "decir",
+              "говорить"
+            ],
+            [
+              "llegar",
+              "приходить, приезжать"
+            ]
+          ],
+          "gapParts": [
+            "Nadie nos ",
+            " nada y por eso ",
+            " tarde a todo."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Рассказ закончен. С чего на самом деле всё началось?",
+          "prompt": "___",
+          "answers": [
+            "Habían cambiado la hora."
+          ],
+          "explain": "Рассказ говорит о часах в самом конце, но случилось это раньше всего. Порядок фраз и порядок событий — разные вещи.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "El avión se había ido.": {
+              "note": "Самолёт улетел утром. А часы перевели ещё ночью: habían cambiado la hora."
+            },
+            "Las tiendas habían cerrado.": {
+              "note": "Магазины закрылись вечером. А часы перевели ещё в прошлую ночь: habían cambiado la hora."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Habían cambiado la hora.",
+            "El avión se había ido.",
+            "Las tiendas habían cerrado."
+          ],
+          "interaction": "choice"
         }
       ]
     },
     {
       "id": "66.2",
-      "title": "66.2 · Объясни последствия более ранними действиями",
-      "instruction": "Свяжи прошлую причину с результатом через porque. Часть ответов впиши, часть выбери или собери из плиток.",
+      "title": "66.2 · Объясни, почему так вышло",
+      "instruction": "Расскажи тёте семейные новости: причину, которая случилась раньше, поставь в había + причастие.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        },
+        {
+          "at": 11,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Тётя Пилар",
+        "note": "Пропустила семейный обед"
+      },
       "inlineAnswer": true,
-      "phraseInput": true,
       "accentPolicy": "strict",
-      "inputLabel": "Причина в pluscuamperfecto",
+      "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только недостающую часть после porque: pluscuamperfecto с нужными словами. Знаки ударения обязательны.",
-        "placeholder": "Причина в прошлом"
+        "instruction": "Впиши форму глагола, если нужно, вместе с местоимением.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "el despertador",
+            "будильник"
+          ],
+          [
+            "sonar",
+            "звонить (о будильнике)"
+          ],
+          [
+            "el tráfico",
+            "движение, пробки"
+          ],
+          [
+            "aprobar",
+            "сдать экзамен"
+          ],
+          [
+            "reconocer",
+            "узнавать"
+          ],
+          [
+            "las luces encendidas",
+            "включённый свет"
+          ],
+          [
+            "el instituto",
+            "средняя школа"
+          ],
+          [
+            "es que",
+            "дело в том, что"
+          ],
+          [
+            "¡Qué cabeza!",
+            "Ну и память!"
+          ],
+          [
+            "¡Qué va!",
+            "Да нет!"
+          ]
+        ]
       },
       "preview": {
         "source": "No pude comprar nada porque ___.",
@@ -414,14 +1059,139 @@
         "targetPrefix": "",
         "translation": "Я ничего не смог купить, потому что забыл кредитную карту."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Родители оставили свет включённым и были вынуждены вернуться домой.",
-          "prompt": "Mis padres tuvieron que volver a casa porque ___.",
+          "context": "Шесть отговорок одного опоздавшего.",
+          "prompt": "Это случилось ещё дома или было в дороге?",
           "answers": [
-            "se habían dejado las luces encendidas"
+            "ещё дома · в дороге · ещё дома · в дороге · ещё дома · в дороге"
           ],
-          "explain": "Причина раньше результата: se habían dejado las luces encendidas. Mis padres — ellos, поэтому habían.",
+          "explain": "Había + причастие называет то, что случилось заранее. Простой imperfecto показывает, что было вокруг в ту самую минуту.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "ещё дома",
+              "в дороге"
+            ],
+            "cards": [
+              {
+                "es": "Llegué tarde porque había perdido las llaves.",
+                "column": 0,
+                "note": "Había perdido — ключи потерялись раньше, чем начался путь."
+              },
+              {
+                "es": "Llegué tarde porque había mucho tráfico.",
+                "column": 1,
+                "note": "После había стоит tráfico, а не причастие. Это прошедшее от hay: «были пробки»."
+              },
+              {
+                "es": "Llegué tarde porque el despertador no había sonado.",
+                "column": 0,
+                "note": "No había sonado — будильник подвёл ещё до выхода."
+              },
+              {
+                "es": "Llegué tarde porque nevaba.",
+                "column": 1,
+                "note": "Nevaba — картина вокруг, пока шёл путь."
+              },
+              {
+                "es": "Llegué tarde porque había olvidado la dirección.",
+                "column": 0,
+                "note": "Había olvidado — адрес забылся ещё до выхода."
+              },
+              {
+                "es": "Llegué tarde porque me dolía una pierna.",
+                "column": 1,
+                "note": "Me dolía — состояние, которое мешало идти."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Двое опоздавших прислали голосовые. Послушай и перескажи.",
+          "prompt": "Nina llegó tarde porque ___ y Pablo, porque ___ de calle.",
+          "answers": [
+            "se había dormido se había equivocado"
+          ],
+          "explain": "В пересказе сначала стоит итог, а причина случилась раньше: se había dormido, se había equivocado.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "me había dormido": {
+              "note": "Ты говоришь о Нине: se había dormido."
+            },
+            "había dormido": {
+              "note": "Había dormido — «поспала». Проспать — dormirse, с местоимением: se había dormido."
+            },
+            "había se dormido": {
+              "note": "Se стоит перед había: se había dormido."
+            },
+            "se ha dormido": {
+              "note": "Ha смотрит из сегодняшнего дня. Нина проспала ещё до опоздания: se había dormido."
+            },
+            "me había equivocado": {
+              "note": "Ты говоришь о Пабло: se había equivocado."
+            },
+            "había equivocado": {
+              "note": "Ошибиться — equivocarse, с местоимением: se había equivocado."
+            },
+            "había se equivocado": {
+              "note": "Se стоит перед había: se había equivocado."
+            },
+            "se ha equivocado": {
+              "note": "Ha смотрит из сегодняшнего дня. Пабло ошибся ещё до опоздания: se había equivocado."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Nina",
+              "es": "Me dormí y llegué tarde.",
+              "voice": true
+            },
+            {
+              "who": "Pablo",
+              "es": "Me equivoqué de calle y llegué tarde.",
+              "voice": true
+            }
+          ],
+          "answerWarnings": {
+            "se durmió": {
+              "preferred": "se había dormido",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            },
+            "se equivocó": {
+              "preferred": "se había equivocado",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "dormirse",
+              "заснуть, проспать"
+            ],
+            [
+              "equivocarse",
+              "ошибиться"
+            ]
+          ],
+          "gapParts": [
+            "Nina llegó tarde porque ",
+            " y Pablo, porque ",
+            " de calle."
+          ],
+          "gapWordCounts": [
+            3,
+            3
+          ],
           "inputChars": [
             "á",
             "é",
@@ -430,99 +1200,66 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "66.2.2",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "dejarse algo",
-              "забыть что-то где-то"
-            ]
           ]
         },
         {
-          "context": "Они не смогли войти в дом, потому что они забыли ключи внутри.",
-          "prompt": "No pudieron entrar en casa porque ___.",
+          "context": "Мила месяц просидела за учебниками.",
+          "prompt": "Sí, aprobó todo porque ___ mucho.",
           "answers": [
-            "se habían dejado las llaves dentro"
+            "había estudiado",
+            "estudió",
+            "estudiaba"
           ],
-          "options": [
-            "se habían dejado las llaves dentro",
-            "se había dejado las llaves dentro",
-            "me había dejado las llaves dentro"
-          ],
-          "interaction": "choice",
-          "explain": "Феликс и Ракель — двое, поэтому se habían dejado. Оставленные раньше ключи объясняют, почему они не вошли.",
-          "sourceRef": "66.2.3",
-          "learningAction": "выбор по контексту"
-        },
-        {
-          "context": "Ты упал в обморок, потому что ты ничего не ел.",
-          "prompt": "Собери причину: Te desmayaste porque ___.",
-          "answers": [
-            "no habías comido nada"
-          ],
-          "interaction": "build",
-          "tiles": [
-            "no",
-            "habías",
-            "comido",
-            "nada",
-            "habían",
-            "comiendo"
-          ],
-          "explain": "Обращение на tú: no habías comido nada. Сначала не поел, потом потерял сознание.",
-          "sourceRef": "66.2.4",
-          "learningAction": "построение фразы"
-        },
-        {
-          "context": "Мы её не узнали, потому что она покрасила волосы.",
-          "prompt": "No la reconocimos porque ___.",
-          "answers": [
-            "se había teñido el pelo"
-          ],
-          "explain": "Изменение внешности раньше: se había teñido el pelo. Se перед había, participio teñido с ñ.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "66.2.5",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "teñirse el pelo",
-              "красить волосы"
-            ]
-          ]
-        },
-        {
-          "context": "Мила много занималась и успешно сдала все экзамены.",
-          "prompt": "Mila aprobó todo porque ___.",
-          "answers": [
-            "había estudiado mucho"
-          ],
-          "options": [
-            "había estudiado mucho",
-            "habían estudiado mucho",
-            "habías estudiado mucho"
-          ],
-          "interaction": "choice",
-          "explain": "Мила одна: había estudiado. Подготовка состоялась раньше сдачи экзаменов.",
+          "explain": "Сначала учёба, потом экзамены: había estudiado.",
           "sourceRef": "66.2.6",
-          "learningAction": "выбор по контексту"
-        },
-        {
-          "context": "Виктор немного опоздал из-за аварии, которая случилась ранее.",
-          "prompt": "Víctor llegó tarde porque ___.",
-          "answers": [
-            "había tenido un pequeño accidente"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "ha estudiado": {
+              "note": "Ha смотрит из сегодняшнего дня, а экзамены уже позади.",
+              "reply": "¿Hoy? ¿No fueron la semana pasada?"
+            },
+            "habían estudiado": {
+              "note": "Мила одна, а форма для нескольких.",
+              "reply": "¿Quiénes?"
+            },
+            "había estudiada": {
+              "note": "После haber причастие всегда на -o."
+            }
+          },
+          "retryHint": "Учёба закончилась ещё до экзаменов.",
+          "lines": [
+            {
+              "es": "¡Hola, cariño! Una semana fuera y no sé nada de la familia."
+            },
+            {
+              "es": "¿Qué tal Mila? ¿Aprobó los exámenes?"
+            }
           ],
-          "explain": "Сначала Víctor había tenido un pequeño accidente, затем llegó tarde. Haber для Víctor — había.",
+          "after": [
+            {
+              "es": "¡Qué lista es mi Mila!"
+            }
+          ],
+          "answerWarnings": {
+            "estudió": {
+              "preferred": "había estudiado",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            },
+            "estudiaba": {
+              "preferred": "había estudiado",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estudiaba описывает привычку тех месяцев. Что учёба закончилась до экзаменов, показывает había estudiado.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "estudiar",
+              "учиться, заниматься"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -531,111 +1268,587 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "66.2.7",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Я не смог с ним поговорить, потому что он уже ушёл.",
-          "prompt": "Собери причину: No pude hablar con él porque ___.",
+          "context": "Рамон отвечал за продукты и обо всём забыл.",
+          "prompt": "No, no pudimos comer en casa porque Ramón no ___ comida.",
           "answers": [
-            "se había ido"
+            "había comprado",
+            "compró"
+          ],
+          "explain": "Продуктов не было ещё до обеда, поэтому había comprado. No стоит перед había.",
+          "sourceRef": "66.2.9",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "compraba": {
+              "note": "Compraba — «покупал» обычно. А речь об одном дне.",
+              "reply": "¿Nunca? ¡Pobre Ramón!"
+            },
+            "ha comprado": {
+              "note": "Ha смотрит из сегодняшнего дня, а обед уже прошёл.",
+              "reply": "¿Hoy? ¿Y el domingo?"
+            },
+            "habían comprado": {
+              "note": "Рамон один, а форма для нескольких.",
+              "reply": "¿Ramón y quién más?"
+            }
+          },
+          "retryHint": "За продуктами надо было сходить ещё до обеда.",
+          "lines": [
+            {
+              "es": "¿Y lo celebrasteis en casa?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Ay, este Ramón! ¿Y dónde comisteis?"
+            },
+            {
+              "me": true,
+              "es": "En un restaurante."
+            }
+          ],
+          "answerWarnings": {
+            "compró": {
+              "preferred": "había comprado",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "comprar",
+              "покупать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "По дороге Виктор слегка задел столб.",
+          "prompt": "Sí, pero esta vez ___ un pequeño accidente.",
+          "answers": [
+            "había tenido",
+            "tuvo"
+          ],
+          "explain": "Сначала столб, потом опоздание: había tenido.",
+          "sourceRef": "66.2.7",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "tenía": {
+              "note": "Tenía — «имел», это состояние. А авария случилась один раз, ещё в пути.",
+              "reply": "¿Tenía qué?"
+            },
+            "ha tenido": {
+              "note": "Ha смотрит из сегодняшнего дня, а обед уже прошёл.",
+              "reply": "¿Hoy también?"
+            },
+            "había habido": {
+              "note": "Так говорят, что авария вообще была. А здесь она случилась с Виктором.",
+              "reply": "¿Víctor también?"
+            }
+          },
+          "retryHint": "Столб встретился раньше, чем Виктор пришёл.",
+          "lines": [
+            {
+              "es": "¿Y Víctor? Llegó tarde, como siempre, ¿no?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Dios mío! ¿Está bien?"
+            },
+            {
+              "me": true,
+              "es": "Sí, está bien."
+            }
+          ],
+          "answerWarnings": {
+            "tuvo": {
+              "preferred": "había tenido",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "tener un accidente",
+              "попасть в аварию"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Палома теперь ходит с зелёными волосами.",
+          "prompt": "Sí, pero al principio no la reconocí: ___ el pelo.",
+          "answers": [
+            "se había teñido",
+            "se tiñó",
+            "se ha teñido"
+          ],
+          "explain": "Волосы стали зелёными ещё до обеда: se había teñido. Se стоит перед había.",
+          "sourceRef": "66.2.5",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "había teñido": {
+              "note": "Красить себе волосы — teñirse. Не хватает местоимения."
+            },
+            "se había teñida": {
+              "note": "После haber причастие всегда на -o."
+            },
+            "me había teñido": {
+              "note": "Me — это о себе, а речь о Паломе.",
+              "reply": "¿Tú también?"
+            }
+          },
+          "retryHint": "Палома пришла на обед уже с новым цветом.",
+          "lines": [
+            {
+              "es": "¿Y viste a Paloma?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¿De qué color?"
+            },
+            {
+              "me": true,
+              "es": "¡De verde!"
+            },
+            {
+              "es": "¡De verde! ¡Qué moderna!"
+            }
+          ],
+          "answerWarnings": {
+            "se tiñó": {
+              "preferred": "se había teñido",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            },
+            "se ha teñido": {
+              "preferred": "se había teñido",
+              "message": "Так тоже говорят",
+              "explanation": "Se ha teñido подчёркивает, что цвет виден и сейчас. Что она перекрасилась ещё до встречи, показывает se había teñido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "teñirse",
+              "красить себе (волосы)"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Родители вспомнили, что дома горит свет.",
+          "prompt": "No, tuvieron que volver a casa. ___.",
+          "answers": [
+            "Se habían dejado las luces encendidas",
+            "Se habían dejado encendidas las luces"
+          ],
+          "explain": "Свет остался гореть ещё до обеда: se habían dejado. Причастие после habían не меняется, а encendidas описывает las luces.",
+          "sourceRef": "66.2.2",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "había": {
+              "note": "Родителей двое, а форма для одного.",
+              "reply": "¿Tu padre o tu madre?"
+            },
+            "dejadas": {
+              "note": "После haber причастие всегда на -o."
+            }
+          },
+          "retryHint": "Забыли двое, и случилось это ещё до обеда.",
+          "lines": [
+            {
+              "es": "¿Y tus padres? ¿Se quedaron mucho rato?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué cabeza!"
+            }
           ],
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
-            "se",
-            "había",
-            "ido",
+            "Se",
             "habían",
-            "fue"
-          ],
-          "explain": "Se había ido: уход был раньше твоей неудачной попытки поговорить.",
-          "sourceRef": "66.2.8",
-          "learningAction": "построение фразы"
-        },
-        {
-          "context": "Мы не смогли пообедать дома, потому что Рамон не купил продукты.",
-          "prompt": "No pudimos comer en casa porque Ramón no ___.",
-          "answers": [
-            "había comprado comida"
-          ],
-          "explain": "Рамон раньше не купил продукты: no había comprado comida. Отрицание относится к более раннему действию.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "66.2.9",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "comprar comida",
-              "покупать продукты"
-            ]
+            "dejado",
+            "las",
+            "luces",
+            "encendidas",
+            "había",
+            "dejadas"
           ]
         },
         {
-          "context": "Алисия не смогла открыть дверь, поскольку раньше забыла ключ на работе.",
-          "prompt": "Alicia no pudo abrir la puerta porque ___ la llave en la oficina.",
+          "context": "Дверь захлопнулась, а ключи остались на столе.",
+          "prompt": "¡Pobres! No pudieron entrar en casa porque ___ las llaves dentro.",
           "answers": [
-            "había dejado"
+            "se habían dejado"
           ],
-          "explain": "Пропущенное действие завершилось раньше: Alicia había dejado la llave en la oficina.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
+          "explain": "Ключи остались внутри раньше, чем они вернулись. Их двое, поэтому se habían dejado.",
+          "sourceRef": "66.2.3",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "se había dejado": {
+              "note": "Их двое, а форма для одного.",
+              "reply": "¿Félix o Raquel?"
+            },
+            "se dejaban": {
+              "note": "Se dejaban — «забывали» каждый раз. А речь об одном дне.",
+              "reply": "¿Siempre?"
+            }
+          },
+          "retryHint": "Забыли двое, и случилось это ещё до возвращения.",
+          "lines": [
+            {
+              "es": "¿Y Félix y Raquel?"
+            }
           ],
-          "sourceRef": "extra",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "dejar",
-              "оставлять"
-            ]
-          ]
-        },
-        {
-          "context": "Результат в прошлом связан с более ранним событием. Выбери подходящую фразу.",
-          "prompt": "Вчера Марта была счастлива: ей раньше предложили работу.",
-          "answers": [
-            "Marta estaba feliz porque le habían ofrecido un trabajo."
+          "after": [
+            {
+              "es": "¡Otra vez! En esta familia nadie se acuerda de nada."
+            }
           ],
           "options": [
-            "Marta estaba feliz porque le habían ofrecido un trabajo.",
-            "Marta estaba feliz porque le había ofrecido un trabajo."
+            "se dejaban",
+            "se habían dejado",
+            "se había dejado"
           ],
-          "interaction": "choice",
-          "explain": "Работу предложили Марте другие люди, неопределённое множественное подлежащее: le habían ofrecido. Единственное число потребовало бы названного предлагающего.",
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Ты в школе в шесть, а кабинет учителя уже закрыт.",
+          "prompt": "No. Cuando ___ al instituto, ya ___.",
+          "answers": [
+            "llegué se había ido"
+          ],
+          "explain": "Твой приход — второе событие: llegué. Учитель ушёл раньше: se había ido.",
+          "sourceRef": "66.2.8",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "había llegado": {
+              "note": "Твой приход — второе событие, шаг назад ему не нужен.",
+              "reply": "¿Y él?"
+            },
+            "llegaba": {
+              "note": "Llegaba — «как раз подходил». А ты уже на месте.",
+              "reply": "¿Y lo viste en la calle?"
+            },
+            "se fue": {
+              "note": "Так выходит, что он ушёл уже при тебе.",
+              "reply": "¿Se fue sin hablar contigo?"
+            },
+            "se ha ido": {
+              "note": "Ha смотрит из сегодняшнего дня, а это было на прошлой неделе.",
+              "reply": "¿Hoy?"
+            },
+            "me había ido": {
+              "note": "Me — это о себе, а ушёл учитель.",
+              "reply": "¿Tú?"
+            },
+            "había ido": {
+              "note": "Уходить — irse. Не хватает местоимения."
+            }
+          },
+          "retryHint": "Сначала ушёл учитель, потом подошёл ты. Шаг назад нужен только первому событию.",
+          "lines": [
+            {
+              "es": "¿Y hablaste con el profesor de Mila?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué pena!"
+            }
+          ],
+          "clues": [
+            [
+              "llegar",
+              "приходить"
+            ],
+            [
+              "irse",
+              "уходить"
+            ]
+          ],
+          "gapParts": [
+            "No. Cuando ",
+            " al instituto, ya ",
+            "."
+          ],
+          "gapWordCounts": [
+            1,
+            3
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "С самого утра у тебя во рту не было ни крошки.",
+          "prompt": "Sí, es que no ___ nada en todo el día.",
+          "answers": [
+            "había comido",
+            "comí"
+          ],
+          "explain": "Обморок случился потому, что весь день до него прошёл без еды: no había comido.",
+          "sourceRef": "66.2.4",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "habías comido": {
+              "note": "Habías — это «ты», а рассказ о себе.",
+              "reply": "¿Yo? ¡Yo siempre como muy bien!"
+            },
+            "he comido": {
+              "note": "He смотрит из сегодняшнего дня, а обморок был на прошлой неделе.",
+              "reply": "¿Hoy tampoco?"
+            },
+            "había comida": {
+              "note": "Comida — это «еда», а нужно причастие.",
+              "reply": "¿No había comida en el restaurante?"
+            },
+            "comía": {
+              "note": "Comía — «ел» обычно. А речь об одном дне.",
+              "reply": "¿Nunca?"
+            }
+          },
+          "retryHint": "Весь голодный день прошёл ещё до обморока.",
+          "lines": [
+            {
+              "es": "Oye, ¿es verdad que te desmayaste en el restaurante?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Por Dios! El domingo cocino yo."
+            }
+          ],
+          "answerWarnings": {
+            "comí": {
+              "preferred": "había comido",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "comer",
+              "есть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Теперь спрашиваешь ты: самой тёти на обеде тоже не было.",
+          "prompt": "Y tú, ¿por qué no viniste? ¿___ el tren?",
+          "answers": [
+            "Habías perdido",
+            "Perdiste"
+          ],
+          "explain": "Поезд уходит раньше, чем начинается обед: habías perdido. Тёте говорят «ты», поэтому habías.",
           "sourceRef": "extra",
-          "learningAction": "применение в ситуации"
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Había perdido": {
+              "note": "Так спрашивают о ком-то другом. Тёте говорят «ты».",
+              "reply": "¿Quién?"
+            },
+            "Has perdido": {
+              "note": "Has смотрит из сегодняшнего дня, а обед был на прошлой неделе.",
+              "reply": "¿Hoy? Hoy no viajo."
+            },
+            "Perdías": {
+              "note": "Perdías — «опаздывала» обычно. А речь об одном дне.",
+              "reply": "¿Yo? ¡Nunca!"
+            },
+            "Habíais perdido": {
+              "note": "Тётя одна, а форма для нескольких.",
+              "reply": "¿Quiénes?"
+            }
+          },
+          "retryHint": "Обращайся на «ты» и сделай шаг назад.",
+          "after": [
+            {
+              "es": "¡Qué va! ¡Había olvidado la fecha!"
+            }
+          ],
+          "answerWarnings": {
+            "Perdiste": {
+              "preferred": "Habías perdido",
+              "message": "Так тоже можно",
+              "explanation": "Порядок событий ясен из смысла. Había + причастие прямо показывает, что это случилось раньше.",
+              "source": "https://www.rae.es/gramática/sintaxis/tiempos-compuestos-no-orientados-directamente-desde--el-momento-del-habla-el-pretérito-pluscuamperfecto-había-cantado-el-pretérito-anterior-hube-cantado-el-futuro-compuesto-habré-cantado-el-condicional-compuesto-habría-cantado"
+            }
+          },
+          "clues": [
+            [
+              "perder el tren",
+              "опоздать на поезд"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Тётя права: ей никто не напомнил. Придумай, почему так вышло.",
+          "prompt": "Оправдайся одной или двумя фразами.",
+          "answers": [
+            "Perdona, había perdido el móvil y no tenía tu número."
+          ],
+          "explain": "Что случилось заранее, стоит в había + причастие. Как обстояли дела в ту минуту, описывает простой imperfecto.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿Y por qué no me llamaste?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Vale, vale! Nos vemos el domingo."
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Что случилось раньше: había + причастие",
+                "tense": "pluscuamperfecto",
+                "count": 1
+              },
+              {
+                "label": "Как было в ту минуту: imperfecto",
+                "tense": "imperfecto",
+                "count": 1
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     },
     {
       "id": "66.3",
-      "title": "66.3 · Что успели и не успели сделать к приходу Хавьера",
-      "instruction": "Хавьер зашёл к друзьям утром. По описанию ситуации выбери ya или todavía no и напиши, что было сделано до его прихода.",
+      "title": "66.3 · Проверь, кто успел к восьми",
+      "instruction": "Хавьер заехал за друзьями в восемь утра: напиши, что к его приходу уже было сделано, а что ещё нет.",
       "theorySections": [
         0,
         1,
         3
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Собери"
+        },
+        {
+          "at": 8,
+          "name": "Скажи о себе"
+        }
+      ],
       "inlineAnswer": true,
-      "phraseInput": true,
       "accentPolicy": "strict",
-      "inputLabel": "Ya / todavía no + pluscuamperfecto",
+      "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши недостающую часть с ya или todavía no, если эти слова не напечатаны. Знаки ударения обязательны.",
-        "placeholder": "Фраза о прошлом"
+        "instruction": "Впиши ya или todavía no и форму глагола.",
+        "placeholder": "ya / todavía no"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "recoger la habitación",
+            "убрать комнату"
+          ],
+          [
+            "hacer la cama",
+            "заправить кровать"
+          ],
+          [
+            "ducharse",
+            "принимать душ"
+          ],
+          [
+            "por fin",
+            "наконец"
+          ],
+          [
+            "dormirse",
+            "заснуть"
+          ],
+          [
+            "oscuro",
+            "тёмный"
+          ]
+        ]
       },
       "preview": {
         "source": "Fernando ___ todavía.",
@@ -647,144 +1860,506 @@
         "targetPrefix": "",
         "translation": "Когда Хавьер пришёл, Фернандо ещё не встал с кровати."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "У Лидии на полу разбросаны вещи: к приходу Хавьера она ещё не прибрала комнату.",
-          "prompt": "Cuando Javier llegó, Lidia ___ la habitación.",
+          "context": "Хавьер звонит в дверь. Анхель и Пилар дома.",
+          "prompt": "Cuando llegó Javier, Ángel y Pilar ___. Cuando llegó Javier, Ángel y Pilar ___. Cuando llegó Javier, Ángel y Pilar ___.",
           "answers": [
-            "todavía no había recogido",
-            "no había recogido todavía"
+            "habían desayunado estaban desayunando desayunaron",
+            "habían desayunado desayunaban desayunaron"
           ],
-          "explain": "Комната ещё не была убрана: todavía no había recogido или no había recogido todavía. Оба порядка правильны.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "66.3.2",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "recoger",
-              "прибирать, убирать"
-            ]
-          ]
-        },
-        {
-          "context": "Мигель уже заправил кровать: она ровно застелена.",
-          "prompt": "Cuando Javier entró, Miguel ya ___ la cama.",
-          "answers": [
-            "había hecho"
-          ],
-          "explain": "Ya había hecho la cama: кровать уже была заправлена до прихода Хавьера. Hacer имеет причастие hecho.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "66.3.3",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "hacer la cama",
-              "заправлять кровать"
-            ]
-          ]
-        },
-        {
-          "context": "Роса всё ещё в пижаме, хотя Хавьер уже пришёл.",
-          "prompt": "Cuando Javier llamó, Rosa ___ .",
-          "answers": [
-            "todavía no se había vestido",
-            "no se había vestido todavía"
-          ],
-          "explain": "Todavía no se había vestido — к звонку Хавьера Роса ещё не оделась. Местоимение se стоит перед había.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "66.3.4",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "vestirse",
-              "одеваться"
-            ]
-          ]
-        },
-        {
-          "context": "На столе остались пустые чашки: Анхель и Пилар уже позавтракали.",
-          "prompt": "Cuando llegó Javier, Ángel y Pilar ya ___.",
-          "answers": [
-            "habían desayunado"
-          ],
-          "explain": "Ángel y Pilar — двое: habían desayunado. Ya сообщает, что завтрак закончился до прихода Хавьера.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "Раньше прихода — habían desayunado, в ту самую минуту — estaban desayunando, после него — desayunaron.",
           "sourceRef": "66.3.5",
-          "learningAction": "воспроизведение",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "desayunaron": {
+              "note": "Desayunaron — сели за стол уже после его прихода."
+            },
+            "habían desayunado": {
+              "note": "Habían desayunado — завтрак закончился ещё до его прихода."
+            },
+            "estaban desayunando": {
+              "note": "Estaban desayunando — ели как раз в ту минуту."
+            },
+            "desayunaban": {
+              "note": "Desayunaban — ели как раз в ту минуту."
+            },
+            "había desayunado": {
+              "note": "Их двое: habían desayunado."
+            },
+            "han desayunado": {
+              "note": "Han смотрит из сегодняшнего дня. Завтрак закончился до его прихода: habían desayunado."
+            }
+          },
+          "situations": [
+            "Чашки на столе уже пустые.",
+            "Они сидят за столом и пьют кофе.",
+            "Они ждали его и только теперь сели за стол."
+          ],
           "clues": [
             [
               "desayunar",
               "завтракать"
             ]
+          ],
+          "gapParts": [
+            "Cuando llegó Javier, Ángel y Pilar ",
+            ".\nCuando llegó Javier, Ángel y Pilar ",
+            ".\nCuando llegó Javier, Ángel y Pilar ",
+            "."
+          ],
+          "gapWordCounts": [
+            2,
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Магазин открылся в девять; Луис пришёл в половине десятого.",
-          "prompt": "Cuando Luis llegó, la tienda ___ .",
+          "context": "В горах есть ресторан. Он открывается в двенадцать.",
+          "prompt": "Cuando llegamos, el restaurante ___. Cuando llegamos, el restaurante ___.",
           "answers": [
-            "ya había abierto"
+            "ya había abierto todavía no había abierto",
+            "ya había abierto no había abierto todavía",
+            "ya había abierto aún no había abierto",
+            "ya había abierto no había abierto aún",
+            "había abierto ya todavía no había abierto",
+            "había abierto ya no había abierto todavía",
+            "había abierto ya aún no había abierto",
+            "había abierto ya no había abierto aún"
           ],
-          "options": [
-            "ya había abierto",
-            "todavía no había abierto",
-            "ya habían abierto"
-          ],
-          "interaction": "choice",
-          "explain": "Открытие было в девять, приход — в 9:30: ya había abierto. La tienda — ед. число.",
+          "explain": "Половина первого — уже открыт: ya había abierto. Половина двенадцатого — ещё нет: todavía no había abierto.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту"
+          "learningAction": "применение данных",
+          "mistakes": {
+            "todavía no había abierto": {
+              "note": "В 12:30 ресторан уже полчаса работает: ya había abierto."
+            },
+            "ya había abierto": {
+              "note": "В 11:30 до открытия ещё полчаса: todavía no había abierto."
+            },
+            "ya abrió": {
+              "note": "Открытие было раньше вашего прихода: ya había abierto."
+            },
+            "ya ha abierto": {
+              "note": "Ha смотрит из сегодняшнего дня. Ресторан открылся до вашего прихода: ya había abierto."
+            },
+            "ya había abrido": {
+              "note": "У abrir особое причастие: ya había abierto."
+            },
+            "todavía no abrió": {
+              "note": "К вашему приходу дело ещё не было сделано: todavía no había abierto."
+            },
+            "todavía no ha abierto": {
+              "note": "Ha смотрит из сегодняшнего дня. Речь о той минуте: todavía no había abierto."
+            },
+            "todavía no había abrido": {
+              "note": "У abrir особое причастие: todavía no había abierto."
+            }
+          },
+          "answerWarnings": {
+            "ya estaba abierto": {
+              "preferred": "ya había abierto",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba abierto описывает состояние: двери открыты. Само открытие и его порядок показывает había abierto.",
+              "source": "https://www.rae.es/dpd/estar"
+            },
+            "todavía no estaba abierto": {
+              "preferred": "todavía no había abierto",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba abierto описывает состояние: двери открыты. Само открытие и его порядок показывает había abierto.",
+              "source": "https://www.rae.es/dpd/estar"
+            },
+            "no estaba abierto todavía": {
+              "preferred": "todavía no había abierto",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba abierto описывает состояние: двери открыты. Само открытие и его порядок показывает había abierto.",
+              "source": "https://www.rae.es/dpd/estar"
+            },
+            "aún no estaba abierto": {
+              "preferred": "todavía no había abierto",
+              "message": "Так тоже говорят",
+              "explanation": "Estaba abierto описывает состояние: двери открыты. Само открытие и его порядок показывает había abierto.",
+              "source": "https://www.rae.es/dpd/estar"
+            },
+            "ya se había abierto": {
+              "preferred": "ya había abierto",
+              "message": "Так тоже можно",
+              "explanation": "О ресторане, который начал работу, обычно говорят abrir без se: había abierto.",
+              "source": "https://www.rae.es/dpd/abrir"
+            },
+            "todavía no se había abierto": {
+              "preferred": "todavía no había abierto",
+              "message": "Так тоже можно",
+              "explanation": "О ресторане, который начал работу, обычно говорят abrir без se: había abierto.",
+              "source": "https://www.rae.es/dpd/abrir"
+            }
+          },
+          "situations": [
+            "Вы у дверей в 12:30.",
+            "Вы у дверей в 11:30."
+          ],
+          "inputFormat": {
+            "instruction": "Впиши ya или todavía no и форму глагола.",
+            "placeholder": "ya / todavía no"
+          },
+          "clues": [
+            [
+              "abrir",
+              "открывать(ся)"
+            ]
+          ],
+          "gapParts": [
+            "Cuando llegamos, el restaurante ",
+            ".\nCuando llegamos, el restaurante ",
+            "."
+          ],
+          "gapWordCounts": [
+            3,
+            4
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "К приходу врача дети ещё не проснулись.",
-          "prompt": "Собери пропущенную часть: Cuando llegó el médico, los niños ___.",
+          "context": "Лидия ищет ботинки в горе одежды на полу.",
+          "prompt": "Cuando llegó Javier, Lidia ___ la habitación.",
           "answers": [
-            "todavía no se habían despertado"
+            "todavía no había recogido",
+            "no había recogido todavía",
+            "aún no había recogido",
+            "no había recogido aún",
+            "no había recogido"
           ],
-          "interaction": "build",
-          "tiles": [
-            "todavía",
-            "no",
-            "se",
-            "habían",
-            "despertado",
-            "había",
-            "despertando"
+          "explain": "К восьми комната ещё не была убрана: todavía no había recogido. Todavía может стоять и в конце.",
+          "sourceRef": "66.3.2",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "ya había recogido": {
+              "note": "Одежда на полу: комната ещё не убрана, todavía no había recogido."
+            },
+            "había todavía no recogido": {
+              "note": "Между había и причастием ничего не ставят: todavía no había recogido."
+            },
+            "todavía no recogió": {
+              "note": "К восьми дело ещё не было сделано: todavía no había recogido."
+            },
+            "todavía no ha recogido": {
+              "note": "Ha смотрит из сегодняшнего дня. Речь о том утре: todavía no había recogido."
+            },
+            "todavía no recogía": {
+              "note": "Recogía — «убирала» обычно. К восьми дело не было сделано: todavía no había recogido."
+            }
+          },
+          "answerWarnings": {
+            "no había recogido": {
+              "preferred": "todavía no había recogido",
+              "message": "Форма верная, но пропало «ещё»",
+              "explanation": "No había recogido — «не убрала». Todavía добавляет, что она ещё не успела.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            }
+          },
+          "clues": [
+            [
+              "recoger",
+              "убирать"
+            ]
           ],
-          "explain": "Los niños — ellos: habían. Todavía no и местоимение se стоят перед haber.",
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Кровать Мигеля ровно застелена.",
+          "prompt": "Miguel ___ la cama.",
+          "answers": [
+            "ya había hecho",
+            "había hecho ya",
+            "había hecho"
+          ],
+          "explain": "К восьми кровать была уже в порядке: ya había hecho. У hacer особое причастие.",
+          "sourceRef": "66.3.3",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "todavía no había hecho": {
+              "note": "Кровать застелена: Мигель успел, ya había hecho."
+            },
+            "ya había hacido": {
+              "note": "У hacer особое причастие: ya había hecho."
+            },
+            "ya hizo": {
+              "note": "Мигель успел ещё до прихода Хавьера: ya había hecho."
+            },
+            "ya ha hecho": {
+              "note": "Ha смотрит из сегодняшнего дня. Речь о том утре: ya había hecho."
+            },
+            "ya hacía": {
+              "note": "Hacía — «заправлял» обычно или как раз тогда. Дело закончено раньше: ya había hecho."
+            }
+          },
+          "answerWarnings": {
+            "había hecho": {
+              "preferred": "ya había hecho",
+              "message": "Форма верная, но пропало «уже»",
+              "explanation": "Había hecho говорит, что дело сделано раньше. Ya подчёркивает, что он успел к приходу Хавьера.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            }
+          },
+          "clues": [
+            [
+              "hacer la cama",
+              "заправлять кровать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Роса открывает дверь в пижаме.",
+          "prompt": "Rosa ___.",
+          "answers": [
+            "todavía no se había vestido",
+            "no se había vestido todavía",
+            "aún no se había vestido",
+            "no se había vestido aún",
+            "no se había vestido"
+          ],
+          "explain": "Порядок такой: todavía, no, se, había, причастие. Todavía может стоять и в конце.",
+          "sourceRef": "66.3.4",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "todavía no había vestido": {
+              "note": "Одеваться — vestirse, с местоимением: todavía no se había vestido."
+            },
+            "todavía se no había vestido": {
+              "note": "No стоит перед se: todavía no se había vestido."
+            },
+            "todavía no había se vestido": {
+              "note": "Se стоит перед había: todavía no se había vestido."
+            },
+            "ya se había vestido": {
+              "note": "Роса в пижаме: она ещё не готова, todavía no se había vestido."
+            },
+            "todavía no se había vestida": {
+              "note": "После había причастие всегда на -o: todavía no se había vestido."
+            },
+            "todavía no se vistió": {
+              "note": "К восьми дело ещё не было сделано: todavía no se había vestido."
+            },
+            "todavía no se ha vestido": {
+              "note": "Ha смотрит из сегодняшнего дня. Речь о том утре: todavía no se había vestido."
+            }
+          },
+          "answerWarnings": {
+            "no se había vestido": {
+              "preferred": "todavía no se había vestido",
+              "message": "Форма верная, но пропало «ещё»",
+              "explanation": "No se había vestido — «не оделась». Todavía добавляет, что она ещё не успела.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            }
+          },
+          "clues": [
+            [
+              "vestirse",
+              "одеваться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Хавьер ждёт уже полчаса. Исправь порядок слов.",
+          "prompt": "A las ocho y media Rosa ___.",
+          "answers": [
+            "ya se había duchado",
+            "se había duchado ya"
+          ],
+          "explain": "Между había и причастием ничего не ставят, а se стоит перед había: ya se había duchado.",
           "sourceRef": "extra",
-          "learningAction": "построение фразы"
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "se ya había duchado": {
+              "note": "Se стоит вплотную перед había: ya se había duchado."
+            },
+            "se había ya duchado": {
+              "note": "Между había и причастием ничего не ставят: ya se había duchado."
+            },
+            "ya había se duchado": {
+              "note": "Se стоит перед había: ya se había duchado."
+            },
+            "había se duchado ya": {
+              "note": "Se стоит перед había: se había duchado ya."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "A las ocho y media Rosa ",
+            "había ya se duchado",
+            "."
+          ],
+          "inputFormat": {
+            "instruction": "Впиши слова в верном порядке.",
+            "placeholder": "Верный порядок"
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Еды в дорогу нет, и Хавьер сердится.",
+          "prompt": "Javier dijo: «Cuando os llamé a las siete, ¿todavía no ___ nada?».",
+          "answers": [
+            "habíais preparado"
+          ],
+          "explain": "Хавьер спрашивает о семи часах и обращается ко всем сразу, vosotros: habíais preparado.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "habían preparado": {
+              "note": "Хавьер говорит друзьям os llamé, то есть обращается на vosotros: habíais preparado."
+            },
+            "habías preparado": {
+              "note": "Друзей несколько: habíais preparado."
+            },
+            "habéis preparado": {
+              "note": "Habéis смотрит из этой минуты. Хавьер спрашивает о семи часах: habíais preparado."
+            },
+            "preparasteis": {
+              "note": "К семи дело ещё не было сделано: habíais preparado."
+            },
+            "preparabais": {
+              "note": "Preparabais — «готовили» обычно. Хавьер спрашивает, что было сделано к семи: habíais preparado."
+            }
+          },
+          "inputFormat": {
+            "instruction": "Впиши форму глагола.",
+            "placeholder": "Форма глагола"
+          },
+          "clues": [
+            [
+              "preparar",
+              "готовить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сборы затянулись до десяти. А Хавьер всё это время ждал в машине.",
+          "prompt": "Cuando por fin salieron a la calle, ___.",
+          "answers": [
+            "Javier se había dormido",
+            "se había dormido Javier"
+          ],
+          "explain": "Хавьер заснул раньше, чем друзья вышли: se había dormido.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "habían": {
+              "note": "Хавьер один: se había dormido."
+            },
+            "durmiendo": {
+              "note": "После había стоит причастие: dormido."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "Javier",
+            "se",
+            "había",
+            "dormido",
+            "habían",
+            "durmiendo"
+          ]
+        },
+        {
+          "context": "Последняя история раздела, теперь твоя. Можно придумать.",
+          "prompt": "Расскажи в двух или трёх фразах о сюрпризе, приятном или не очень.",
+          "answers": [
+            "Un día llegué a casa y todo estaba oscuro. Mis amigos habían preparado una fiesta."
+          ],
+          "explain": "Фон стоит в imperfecto, событие — в indefinido, а шаг назад делает había + причастие.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Что было вокруг: imperfecto",
+                "tense": "imperfecto",
+                "count": 1
+              },
+              {
+                "label": "Что случилось: indefinido",
+                "tense": "indefinido",
+                "count": 1
+              },
+              {
+                "label": "Что произошло раньше: había + причастие",
+                "tense": "pluscuamperfecto",
+                "count": 1
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     }

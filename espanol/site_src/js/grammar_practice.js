@@ -55,10 +55,11 @@ const gFormNote = text => grammarForms(text).errors[0]?.note || '';
 function gGapNotes(q, values) {
   const fits = (v, r) => gSame(v, r) || !!gSlotVariant(q, v, r), hits = row => row.filter((r, i) => fits(values[i], r)).length;
   const best = q.answers.map(a => gGapValues(q, a)).reduce((a, b) => hits(b) > hits(a) ? b : a);
-  const notes = values.map((v, i) => [v, best[i]]).filter(([v, r]) => !fits(v, r)).map(([v, r]) => gMistakeEntry(q, v)?.note
+  const wrong = values.map((v, i) => [v, best[i], gMistakeEntry(q, v)]).filter(([v, r]) => !fits(v, r));
+  const notes = wrong.map(([v, r, entry]) => entry?.note
     || (grammarMissingAccents(grammarNormalize(r), grammarNormalize(v)) ? `Не хватает знака ударения: ${r}.` : gFormNote(v)));
-  const known = [...new Set(notes.filter(Boolean))];
-  return known.length ? {reason: notes.every(Boolean) ? 'mistake' : 'part', explanation: known.join(' ')} : null;
+  const known = [...new Set(notes.filter(Boolean))], reply = wrong.map(([, , entry]) => entry?.reply).find(Boolean);
+  return known.length ? {reason: notes.every(Boolean) ? 'mistake' : 'part', explanation: known.join(' '), ...(reply && {reply})} : null;
 }
 // Пояснение к ошибке {reason, explanation, reply}. С reason "mistake" оно стоит вместо общего explain, иначе — перед ним.
 function grammarMistake(q, value, group, gaps = null) {
@@ -75,10 +76,10 @@ function grammarMistake(q, value, group, gaps = null) {
   const note = !q.options && gFormNote(value);
   return note ? {reason: 'form', explanation: note} : null;
 }
-const gChatReply = (group, q, value) => grammarMistake(q, value, group)?.reply || '¿Cómo? No entiendo.';
+const gChatReply = (group, q, given) => grammarMistake(q, given.value, group, given.gapValues)?.reply || '¿Cómo? No entiendo.';
 // Подсказка перед второй попыткой называет признак, но не верную форму.
-function gTryHint(group, q, value) {
-  const known = grammarMistake(q, value, group);
+function gTryHint(group, q, {value, gapValues}) {
+  const known = grammarMistake(q, value, group, gapValues);
   if (['mistake', 'form'].includes(known?.reason)) return known.explanation;
   const result = grammarResult(q, value, group, !q.options && !q.tiles);
   if (/^accent/.test(result.reason || '')) return 'Буквы верные, проверь знак ударения.';
@@ -103,8 +104,7 @@ const gWords = text => (String(text).match(/[\p{L}\p{M}]+/gu) || []).length;
 const gReady = (q, response) => !!response.value.trim() && response.value.trim() !== response.first?.value.trim() && (!q?.own || gWords(response.value) >= 3);
 const gTried = (response, value) => response.checked ? response.second?.value === value && !response.second.good : response.first?.value === value;
 function gTryNote(group, q, response) {
-  const {value} = response.first;
-  return `<div class="fb gtry" tabindex="0" role="region" aria-label="Подсказка"><h3 role="status">Пока неверно. Попробуй ещё раз</h3>${q.own ? gOwnMistakes(q, value) : `<p>${esc(gTryHint(group, q, value))}</p>`}</div>`;
+  return `<div class="fb gtry" tabindex="0" role="region" aria-label="Подсказка"><h3 role="status">Пока неверно. Попробуй ещё раз</h3>${q.own ? gOwnMistakes(q, response.first.value) : `<p>${esc(gTryHint(group, q, response.first))}</p>`}</div>`;
 }
 
 /* ---------------------------------------------------------------- голос и цитаты */
@@ -149,7 +149,7 @@ function gChatItems(group, qi, response, attempt) {
     const failed = given?.first || (given?.checked && !given.good ? given : null);
     if (failed?.value && !q.own) {
       add([{es: gSpoken(q, failed.value, failed.gapValues)}], {me: true, wrong: true});
-      add([{es: gChatReply(group, q, failed.value)}]);
+      add([{es: gChatReply(group, q, failed)}]);
     }
     if (!open) return;
     add([{es: gSaidRight(q, given?.second || given)}], {me: true});
@@ -210,7 +210,7 @@ function gSituationRows(q, response, group) {
   const values = response.gapValues || (response.value ? gGapValues(q, response.value) : []);
   const wrong = response.checked && !response.good ? gGapMistakes(q, response, group)?.wrong : null;
   const field = i => `<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i] ? 'ggap-incorrect' : ''}" id="${i ? 'g-answer-' + i : 'g-answer'}" data-ggap="${i}" data-gwords="${gGapWidth(q, group, i)}" aria-label="Ситуация ${i + 1}${wrong?.[i] ? ', неверно' : ''}" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked ? 'disabled' : ''}></span>`;
-  const rows = q.gapParts.map((part, i) => esc(part) + (i < q.gapParts.length - 1 ? field(i) : '')).join('').split('\n');
+  const rows = gStickMark(q.gapParts.map((part, i) => esc(part) + (i < q.gapParts.length - 1 ? field(i) : '')).join('')).split('\n');
   return `<div class="gfill-sentence gsituations">${rows.map((row, i) => `<div class="gsituation"><p class="gsituation-when">${esc(q.situations[i])}</p><p class="ggap-line" lang="es">${row}</p></div>`).join('')}${response.checked ? '' : gCharsPanel(q, 'g-answer')}</div>`;
 }
 

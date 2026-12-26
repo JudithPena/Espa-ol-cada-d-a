@@ -1103,10 +1103,11 @@ function gFinalView(unit, tested, good) {
     <button class="btn ghost wide" data-gmain>На главную</button><button class="btn ghost wide" data-gexit>К разделам урока</button>${nextUnit && nextOpen?'<button class="btn ghost wide" data-grammar-list>К списку уроков</button>':''}</div></div><div></div></div>`;
 }
 function gBlank(text) {
-  // Кавычка после пропуска («Lo vi todo. ___».) не уходит на новую строку в одиночестве.
+  // Знаки вокруг пропуска («¿___ ya?», «Lo vi todo. ___».) переносятся вместе с ним, а не остаются одни на строке.
   const blank = '<span class="gblank" role="img" aria-label="Место для ответа">…</span>';
-  return esc(text).replace(/_{3,}(»[.,?!]?)?/g, (_, quote) => quote ? `<span class="gblank-quoted">${blank}${quote}</span>` : blank);
+  return esc(text).replace(/([¿¡«]*)_{3,}(»[.,?!]?)?/g, (_, mark, quote = '') => mark || quote ? `<span class="gblank-quoted">${mark}${blank}${quote}</span>` : blank);
 }
+const gStickMark = html => html.replace(/([¿¡«]+)(<span class="ggap-control">)/g, '$2$1');   // то же для поля ввода
 function gWorkedPreview(preview) {
   if (preview.gapParts) return preview.gapParts.map((part,i)=>`${esc(part)}${i < preview.gapAnswers.length ? `<mark class="gpreview-insert">${esc(preview.gapAnswers[i])}</mark>` : ""}`).join("");
   if (!preview.sentenceParts) return gBlank(preview.source);
@@ -1168,7 +1169,7 @@ function gGapSentence(q,response,group={}) {
   let offset=0;
   const values=response.gapValues || (q.gapWordCounts ? q.gapWordCounts.map(n=>{const value=words.slice(offset,offset+n).join(' ');offset+=n;return value;}) : words);
   const wrong=response.checked&&!response.good?gGapMistakes(q,response,group)?.wrong:null;
-  return `<div class="gfill-sentence"><p class="ggap-line" lang="es">${q.gapParts.map((part,i)=>`${esc(part)}${i<q.gapParts.length-1?`<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i]?'ggap-incorrect':''}" id="${i?'g-answer-'+i:'g-answer'}" data-ggap="${i}" data-gwords="${gGapWidth(q,group,i)}" aria-describedby="g-answer-format" aria-label="Пропуск ${i+1}${wrong?.[i]?', неверно':''}" ${wrong?.[i]?'aria-invalid="true"':''} lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked?'disabled':''}></span>`:''}`).join('')}</p>${response.checked?'':gCharsPanel(q,'g-answer')}</div>`;
+  return `<div class="gfill-sentence"><p class="ggap-line" lang="es">${gStickMark(q.gapParts.map((part,i)=>`${esc(part)}${i<q.gapParts.length-1?`<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i]?'ggap-incorrect':''}" id="${i?'g-answer-'+i:'g-answer'}" data-ggap="${i}" data-gwords="${gGapWidth(q,group,i)}" aria-describedby="g-answer-format" aria-label="Пропуск ${i+1}${wrong?.[i]?', неверно':''}" ${wrong?.[i]?'aria-invalid="true"':''} lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked?'disabled':''}></span>`:''}`).join(''))}</p>${response.checked?'':gCharsPanel(q,'g-answer')}</div>`;
 }
 function gRefCell(cell) {
   if (!cell || (!cell.es && !cell.ru)) return "";
@@ -1469,7 +1470,7 @@ function gPlayerView(failure=null) {
     const inlineInput = inline ? `<span class="ggap-control"><label class="sr-only" for="g-answer">Ответ на испанском</label><input class="ginput ggap-input ginline-input" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(inlinePlaceholder.length <= 16 ? inlinePlaceholder : '…')}" value="${esc(response.value)}" ${response.checked ? "disabled" : ""}></span>` : "";
     const [inlineBefore, ...inlineRest] = inline ? q.prompt.split("___") : ["", ""];
     const practice = gPractice(group) ? gPracticeSentence(q,response,group,mode,options) : null;
-    const sentence = practice!==null ? practice : mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${esc(inlineBefore)}${inlineInput}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${(q.context || group.inlineAnswer || q.interaction === 'gap-choice') && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
+    const sentence = practice!==null ? practice : mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${gStickMark(esc(inlineBefore)+inlineInput)}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${(q.context || group.inlineAnswer || q.interaction === 'gap-choice') && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
     const refTable = group.referenceTable ? gReferenceTable(group.referenceTable, q.tableGroup || null) : "";
     const pilotRef = gIsUnit48Pilot(unit) && group.id === '48.1' && q.tableGroup && group.referenceTable;
     const question = `${who}${pilotRef?g48ActiveReference(group.referenceTable,q.tableGroup):refTable}${gQuotes(q,response)}${source}${pilotRef?'':clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
