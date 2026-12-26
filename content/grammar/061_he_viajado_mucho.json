@@ -196,34 +196,140 @@
   "exercises": [
     {
       "id": "61.1",
-      "title": "61.1 · Восстанови биографию Аны",
-      "instruction": "По рисунку или карточке впиши форму perfecto глагола. Говори об Ане в третьем лице, не указывая год события.",
+      "title": "61.1 · Узнай, что было в жизни у других",
+      "instruction": "Пойми, какой опыт есть у человека, и расскажи о его жизни в perfecto.",
       "theorySections": [
         0
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 3,
+          "name": "Заметь"
+        },
+        {
+          "at": 6,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма pretérito perfecto",
       "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
       },
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "beber",
+            "пить"
+          ],
+          [
+            "escribir",
+            "писать"
+          ],
+          [
+            "estar",
+            "быть, бывать"
+          ],
+          [
+            "perderse",
+            "заблудиться"
+          ],
+          [
+            "probar",
+            "пробовать"
+          ],
+          [
+            "tener",
+            "иметь"
+          ],
+          [
+            "trabajar",
+            "работать"
+          ],
+          [
+            "ver",
+            "видеть, смотреть"
+          ],
+          [
+            "vivir",
+            "жить"
+          ]
+        ]
+      },
+      "preview": {
+        "source": "Ana ___ en Uruguay.",
+        "sentenceParts": [
+          "Ana ",
+          " en Uruguay."
+        ],
+        "answer": "ha estado",
+        "targetPrefix": "",
+        "translation": "Ана побывала в Уругвае."
+      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Что Ана создала за свою жизнь?",
-          "prompt": "Ana ___ un libro.",
+          "context": "Ана пишет книги, и одна из них принесла ей известность.",
+          "prompt": "Ana ha ___ un libro muy famoso.",
           "answers": [
-            "ha escrito"
+            "escrito"
           ],
-          "explain": "Escribir имеет особое причастие escrito; Ana — ella, поэтому ha.",
+          "explain": "У escribir особое причастие: escrito. После ha оно не подстраивается ни под Ану, ни под книгу.",
           "sourceRef": "61.1.2",
-          "learningAction": "применение данных",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "escribido": {
+              "note": "По правилу с -ido причастие у escribir не построить. Оно особое: escrito."
+            },
+            "escrita": {
+              "note": "После haber причастие не меняется, даже если речь о женщине: ha escrito."
+            }
+          },
           "image": "art/061/book.webp",
           "imageAlt": "Женщина работает с рукописью; рядом лежит готовая книга.",
+          "options": [
+            "escrito",
+            "escribido",
+            "escrita"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "У Аны с мужем большая семья.",
+          "prompt": "Ana y su marido ___ cinco hijos.",
+          "answers": [
+            "han tenido"
+          ],
+          "explain": "Ана с мужем — это «они», поэтому han. Причастие у tener обычное: tenido.",
+          "sourceRef": "61.1.6",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "ha tenido": {
+              "note": "Ha — это одна Ана. Вместе с мужем их двое, поэтому han tenido."
+            },
+            "tienen": {
+              "note": "Tienen — это «у них есть», настоящее время. О жизненном опыте говорят han tenido."
+            },
+            "han tenidos": {
+              "note": "После haber причастие не меняется: han tenido."
+            }
+          },
+          "image": "art/061/family.webp",
+          "imageAlt": "Мать с младенцем на руках и четырьмя старшими детьми.",
           "clues": [
             [
-              "escribir",
-              "писать"
+              "tener",
+              "иметь"
             ]
           ],
           "inputChars": [
@@ -237,49 +343,383 @@
           ]
         },
         {
-          "context": "С кем Ана познакомилась за свою жизнь?",
-          "prompt": "Ana ___ a personajes famosos.",
+          "context": "Подруга вспоминает свои поездки в Лиссабон.",
+          "prompt": "___ dos veces en Lisboa.",
           "answers": [
-            "ha conocido"
+            "Me he perdido"
           ],
-          "explain": "Conocer в perfecto имеет регулярное причастие conocido. A стоит перед обозначением людей.",
-          "sourceRef": "61.1.3",
-          "learningAction": "применение данных",
-          "image": "art/061/celebrities.webp",
-          "imageAlt": "Женщина снимается рядом с певицей с микрофоном и актёром с наградой.",
+          "explain": "Perderse — возвратный глагол. О себе говорят me, и стоит оно перед he perdido.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "He me perdido": {
+              "note": "Me не может стоять внутри пары he perdido. Местоимение уходит вперёд: me he perdido."
+            },
+            "Me ha perdido": {
+              "note": "Me ha perdido — это «он меня потерял». Подруга заблудилась сама: me he perdido."
+            }
+          },
           "clues": [
             [
-              "conocer",
-              "знакомиться, быть знакомым"
+              "perderse",
+              "заблудиться"
             ]
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
+          "options": [
+            "Me he perdido",
+            "He me perdido",
+            "Me ha perdido"
+          ],
+          "interaction": "gap-choice"
         },
         {
-          "context": "Ана жила в Чили.",
-          "prompt": "Ana ___ en Chile.",
+          "context": "Кармен прислала голосовое о Мадриде.",
+          "prompt": "Что из него ясно?",
           "answers": [
-            "ha vivido"
+            "Она бывала в Мадриде, а когда — неизвестно"
           ],
-          "explain": "Vivir образует причастие vivido; для ella выбираем ha. Это часть её жизненного опыта.",
-          "sourceRef": "61.1.4",
+          "explain": "Perfecto без даты говорит об опыте за всю жизнь. Важно, что это было, а не когда.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Она была в Мадриде сегодня": {
+              "note": "Una vez — «один раз» за всю жизнь. О сегодняшнем дне Кармен сказала бы hoy."
+            },
+            "Она сейчас живёт в Мадриде": {
+              "note": "Тогда Кармен сказала бы vivo en Madrid. He estado — «я бывала»."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Carmen",
+              "es": "He estado en Madrid una vez.",
+              "voice": true
+            }
+          ],
+          "options": [
+            "Она бывала в Мадриде, а когда — неизвестно",
+            "Она была в Мадриде сегодня",
+            "Она сейчас живёт в Мадриде"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Друг пробует твой соус и пишет в общий чат.",
+          "prompt": "Доводилось ли ему раньше есть такое острое блюдо?",
+          "answers": [
+            "Нет, никогда"
+          ],
+          "explain": "En mi vida в начале фразы уже значит «никогда в жизни», поэтому слова no здесь нет.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Да, один раз": {
+              "note": "«Один раз» — это una vez. En mi vida перед глаголом значит «никогда в жизни»."
+            },
+            "Да, много раз": {
+              "note": "Слова no во фразе нет, но en mi vida перед глаголом само отрицает: «никогда в жизни»."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Рауль",
+              "es": "En mi vida he probado algo tan picante."
+            }
+          ],
+          "clues": [
+            [
+              "picante",
+              "острый"
+            ]
+          ],
+          "options": [
+            "Нет, никогда",
+            "Да, один раз",
+            "Да, много раз"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Друзья прислали голосовые о своём опыте.",
+          "prompt": "Это с ними было, не было или они спрашивают тебя?",
+          "answers": [
+            "Было · Вопрос · Не было · Вопрос · Было · Не было"
+          ],
+          "explain": "В вопросах об опыте часто звучит alguna vez. Nunca отрицает само, а hasta ahora — только вместе с no.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "Было",
+              "Не было",
+              "Вопрос"
+            ],
+            "cards": [
+              {
+                "who": "Pablo",
+                "es": "He estado allí varias veces.",
+                "voice": true,
+                "column": 0,
+                "note": "Varias veces — «несколько раз»."
+              },
+              {
+                "who": "Carmen",
+                "es": "¿Has visto la película?",
+                "voice": true,
+                "column": 2,
+                "note": "Has — это «ты». Порядок слов обычный, вопрос слышен по голосу."
+              },
+              {
+                "who": "Pablo",
+                "es": "Nunca he vivido en el extranjero.",
+                "voice": true,
+                "column": 1,
+                "note": "Nunca перед глаголом значит «никогда», слово no не нужно."
+              },
+              {
+                "who": "Pablo",
+                "es": "¿Has probado alguna vez la paella?",
+                "voice": true,
+                "column": 2,
+                "note": "Alguna vez в вопросе — «когда-нибудь»."
+              },
+              {
+                "who": "Carmen",
+                "es": "He visto la película muchas veces.",
+                "voice": true,
+                "column": 0,
+                "note": "Muchas veces — «много раз»."
+              },
+              {
+                "who": "Pablo",
+                "es": "Hasta ahora no he tenido problemas.",
+                "voice": true,
+                "column": 1,
+                "note": "Hasta ahora no — «до сих пор нет»."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Перескажи анкету Аны одной фразой.",
+          "prompt": "Ana ___ en Chile y ___ en un hospital.",
+          "answers": [
+            "ha vivido ha trabajado"
+          ],
+          "explain": "Об Ане говорят ha. Годов в анкете нет, поэтому о её жизни рассказывают в perfecto.",
+          "sourceRef": "61.1.4+5",
           "learningAction": "применение данных",
+          "mistakes": {
+            "he vivido": {
+              "note": "He vivido говорят о себе. Об Ане — ha vivido."
+            },
+            "he trabajado": {
+              "note": "He trabajado говорят о себе. Об Ане — ha trabajado."
+            },
+            "vive": {
+              "note": "Vive — «живёт» сейчас. В анкете её опыт за всю жизнь: ha vivido."
+            },
+            "trabaja": {
+              "note": "Trabaja — «работает» сейчас. В анкете её опыт за всю жизнь: ha trabajado."
+            }
+          },
+          "answerWarnings": {
+            "vivió": {
+              "preferred": "ha vivido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Ana vivió en Chile — так о жизненном опыте говорят во многих странах Америки. В Испании без даты чаще скажут ha vivido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "trabajó": {
+              "preferred": "ha trabajado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Trabajó en un hospital — так о жизненном опыте говорят во многих странах Америки. В Испании без даты чаще скажут ha trabajado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "facts": {
-            "label": "Из биографии Аны",
+            "label": "Анкета Аны",
             "items": [
               [
-                "Страна прежнего проживания",
-                "Chile"
+                "Страны",
+                "Чили"
+              ],
+              [
+                "Работа",
+                "медсестра в больнице"
               ]
             ]
+          },
+          "clues": [
+            [
+              "vivir",
+              "жить"
+            ],
+            [
+              "trabajar",
+              "работать"
+            ]
+          ],
+          "gapParts": [
+            "Ana ",
+            " en Chile y ",
+            " en un hospital."
+          ],
+          "gapWordCounts": [
+            2,
+            2
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Вы с братом ни разу не пили текилу. Расскажи об этом.",
+          "prompt": "___.",
+          "answers": [
+            "no hemos bebido nunca tequila",
+            "nunca hemos bebido tequila"
+          ],
+          "explain": "Есть два верных порядка: nunca hemos bebido или no hemos bebido nunca. Два отрицания перед глаголом не ставят.",
+          "sourceRef": "61.2.5",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "nunca no": {
+              "note": "Nunca перед глаголом уже отрицает, и no не нужно: nunca hemos bebido."
+            },
+            "no nunca": {
+              "note": "Перед глаголом остаётся одно отрицание: nunca hemos bebido или no hemos bebido nunca."
+            },
+            "he": {
+              "note": "He — это «я». Вас двое, поэтому hemos."
+            },
+            "bebidos": {
+              "note": "После haber причастие не меняется: hemos bebido."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "no",
+            "hemos",
+            "bebido",
+            "nunca",
+            "tequila",
+            "he",
+            "bebidos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "61.2",
+      "title": "61.2 · Познакомься с новой соседкой",
+      "instruction": "Ирене расспрашивает о твоей жизни: отвечай ей по ситуации и задавай свои вопросы.",
+      "theorySections": [
+        0
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Ирене",
+        "note": "Новая соседка по квартире"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма pretérito perfecto",
+      "inputFormat": {
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
+      },
+      "revision": 2,
+      "questions": [
+        {
+          "context": "С соседями тебе приходилось жить уже трижды.",
+          "prompt": "___",
+          "answers": [
+            "Sí, he compartido piso tres veces."
+          ],
+          "explain": "Год здесь не нужен, важен сам опыт, поэтому perfecto. О себе говорят he compartido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, ha compartido piso tres veces.": {
+              "note": "Ha говорят о другом человеке: «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermana?"
+            },
+            "No, nunca he compartido piso.": {
+              "note": "Nunca — это «никогда», а у тебя такой опыт был.",
+              "reply": "¿Nunca? ¡Pues vas a aprender conmigo!"
+            }
+          },
+          "retryHint": "Такой опыт у тебя есть, и рассказываешь ты о себе.",
+          "lines": [
+            {
+              "es": "¡Hola! Soy Irene, tu nueva compañera de piso. ¿Has compartido piso alguna vez?"
+            }
+          ],
+          "clues": [
+            [
+              "compartir piso",
+              "снимать квартиру вместе"
+            ]
+          ],
+          "options": [
+            "Sí, he compartido piso tres veces.",
+            "Sí, ha compartido piso tres veces.",
+            "No, nunca he compartido piso."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Теперь твой вопрос. Узнай, приходилось ли ей жить за границей.",
+          "prompt": "¿___ alguna vez en el extranjero?",
+          "answers": [
+            "Has vivido",
+            "Viviste"
+          ],
+          "explain": "Вопрос к одному человеку на «ты», поэтому has. Alguna vez спрашивает об опыте за всю жизнь.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "ha vivido": {
+              "note": "Ha — это «он», «она» или «вы» на usted. С соседкой вы на «ты».",
+              "reply": "¿Quién? ¿Mi madre? No, ella no."
+            },
+            "he vivido": {
+              "note": "He говорят о себе, а вопрос — к Ирене.",
+              "reply": "¿Tú? No lo sé, dímelo tú."
+            },
+            "vives": {
+              "note": "Vives — это «живёшь» сейчас. Спроси о том, что уже было.",
+              "reply": "¿Ahora? Ahora vivo aquí, contigo."
+            }
+          },
+          "retryHint": "Вопрос к Ирене, вы на «ты». Нужны две части: haber и причастие.",
+          "lines": [
+            {
+              "es": "¡Genial! Entonces ya sabes: la cocina, siempre limpia."
+            }
+          ],
+          "answerWarnings": {
+            "Viviste": {
+              "preferred": "Has vivido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Viviste alguna vez en el extranjero? — норма во многих странах Америки. В Испании об опыте спрашивают has vivido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
           },
           "clues": [
             [
@@ -298,120 +738,95 @@
           ]
         },
         {
-          "context": "Где Ана работала в течение жизни?",
-          "prompt": "Ana ___ en un hospital.",
+          "context": "В Риме тебе бывать ещё не приходилось.",
+          "prompt": "No, ___.",
           "answers": [
-            "ha trabajado"
+            "no he estado nunca en Roma",
+            "nunca he estado en Roma",
+            "no he estado en Roma nunca",
+            "nunca he estado",
+            "no he estado nunca"
           ],
-          "explain": "Один человек — ha; trabajar → trabajado. Не меняй причастие из-за женского рода.",
-          "sourceRef": "61.1.5",
-          "learningAction": "применение данных",
-          "image": "art/061/hospital.webp",
-          "imageAlt": "Женщина в медицинской форме с планшетом для записей; за ней больничная койка.",
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
+          "explain": "Nunca перед глаголом обходится без no. После глагола no обязательно: no he estado nunca.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "nunca no": {
+              "note": "Nunca перед глаголом уже отрицает, второе отрицание лишнее.",
+              "reply": "¿Sí o no? No te entiendo."
+            },
+            "no nunca": {
+              "note": "Перед глаголом остаётся только одно отрицание.",
+              "reply": "¿Sí o no? No te entiendo."
+            },
+            "ha": {
+              "note": "Ha говорят о другом человеке, а Ирене спрашивает о тебе.",
+              "reply": "¿Quién no ha ido? ¿Tu hermano?"
+            },
+            "estada": {
+              "note": "После haber причастие не меняется, даже если говорит женщина."
+            }
+          },
+          "retryHint": "Слово «никогда» стоит либо перед глаголом и без «не», либо после глагола вместе с «не».",
+          "lines": [
+            {
+              "es": "Sí, un año en Italia. ¿Has estado alguna vez en Roma?"
+            }
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "no",
+            "he",
+            "estado",
+            "nunca",
+            "en",
+            "Roma",
+            "ha",
+            "estada"
           ]
         },
         {
-          "context": "Расскажи о семье Аны.",
-          "prompt": "Ana ___ cinco hijos.",
+          "context": "С тобой такое однажды случилось, в Лиссабоне.",
+          "prompt": "Sí, ___ una vez, en Lisboa.",
           "answers": [
-            "ha tenido"
+            "me he enamorado",
+            "me enamoré"
           ],
-          "explain": "Tener образует регулярное причастие tenido. Cinco hijos — дополнение, а подлежащее Ana требует ha.",
-          "sourceRef": "61.1.6",
-          "learningAction": "применение данных",
-          "image": "art/061/family.webp",
-          "imageAlt": "Мать с младенцем на руках и четырьмя старшими детьми.",
-          "clues": [
-            [
-              "tener",
-              "иметь"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        }
-      ],
-      "preview": {
-        "source": "Ana ___ en Uruguay.",
-        "sentenceParts": [
-          "Ana ",
-          " en Uruguay."
-        ],
-        "answer": "ha estado",
-        "targetPrefix": "",
-        "translation": "Ана побывала в Уругвае."
-      }
-    },
-    {
-      "id": "61.2",
-      "title": "61.2 · Спроси об опыте и вырази «никогда»",
-      "instruction": "Дополняй вопросы и отрицания формой perfecto. В одном задании собери всю фразу, в другом выбери её смысл.",
-      "theorySections": [
-        0
-      ],
-      "inlineAnswer": true,
-      "accentPolicy": "strict",
-      "inputLabel": "Форма pretérito perfecto",
-      "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
-      },
-      "questions": [
-        {
-          "context": "Вы когда-нибудь ели тортилью? (ustedes)",
-          "prompt": "¿Ustedes ___ alguna vez tortilla?",
-          "answers": [
-            "han comido"
-          ],
-          "explain": "Ustedes требует han; alguna vez спрашивает, был ли такой опыт.",
-          "sourceRef": "61.2.2",
-          "learningAction": "построение фразы",
-          "clues": [
-            [
-              "comer",
-              "есть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Вы когда-нибудь влюблялись? (vosotros)",
-          "prompt": "¿___ alguna vez?",
-          "answers": [
-            "Os habéis enamorado"
-          ],
-          "explain": "Enamorarse сохраняет возвратность: os перед habéis; ударение в habéis обязательно.",
+          "explain": "Enamorarse — возвратный глагол: me стоит перед he. Причастие одно и то же у мужчин и женщин: enamorado.",
           "sourceRef": "61.2.3",
-          "learningAction": "построение фразы",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "he enamorado": {
+              "note": "Без местоимения это «влюбить в себя кого-то».",
+              "reply": "¡Vaya! ¿A quién?"
+            },
+            "me he enamorada": {
+              "note": "После haber причастие не меняется, даже если говорит женщина."
+            },
+            "te has enamorado": {
+              "note": "Te has говорят собеседнику, а вопрос был о тебе.",
+              "reply": "¿Yo? ¡Qué va! Cuéntame lo tuyo."
+            },
+            "se ha enamorado": {
+              "note": "Se ha говорят о другом человеке: «он» или «она».",
+              "reply": "¿Quién? ¿Tu amigo?"
+            }
+          },
+          "retryHint": "Глагол возвратный. О себе нужно местоимение, и стоит оно перед haber.",
+          "lines": [
+            {
+              "es": "¡Tienes que ir! Allí la gente se enamora en dos días. ¿Te has enamorado alguna vez en un viaje?"
+            }
+          ],
+          "answerWarnings": {
+            "me enamoré": {
+              "preferred": "me he enamorado",
+              "message": "Так тоже можно",
+              "explanation": "Me enamoré una vez, en Lisboa — рассказ об одном случае. Ирене спросила об опыте, поэтому проще ответить тем же временем: me he enamorado.",
+              "source": "https://www.rae.es/libro-estilo-lengua-española/tiempos-verbales"
+            }
+          },
           "clues": [
             [
               "enamorarse",
@@ -429,14 +844,73 @@
           ]
         },
         {
-          "context": "Ты никогда не бывал в опере. Начни с Yo nunca.",
-          "prompt": "Собери фразу из слов.",
+          "context": "В этой игре признаётся тот, с кем такое было. Улиток тебе приходилось пробовать дважды.",
+          "prompt": "___",
           "answers": [
-            "yo nunca he ido a la ópera"
+            "Pues yo sí: he comido caracoles dos veces."
           ],
-          "explain": "Nunca перед haber не требует no. Для yo — he ido; ópera пишется со знаком ударения.",
+          "explain": "Yo sí — «а я — да». Дальше о себе: he comido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Pues yo tampoco: nunca he comido caracoles.": {
+              "note": "Tampoco — это «тоже нет», а у тебя такой опыт есть.",
+              "reply": "¡Qué aburrido! ¿Nadie los ha probado?"
+            },
+            "Pues yo sí: has comido caracoles dos veces.": {
+              "note": "Has — это «ты». Получилось, что улиток пробовала Ирене.",
+              "reply": "¿Yo? ¡Que no! ¡Nunca!"
+            }
+          },
+          "retryHint": "Такой опыт у тебя есть. Говори о себе.",
+          "lines": [
+            {
+              "es": "¡Qué romántico! Esta noche jugamos a «Yo nunca» con Pablo y Carmen. Empiezo yo: yo nunca he comido caracoles."
+            }
+          ],
+          "clues": [
+            [
+              "caracol",
+              "улитка"
+            ]
+          ],
+          "options": [
+            "Pues yo sí: he comido caracoles dos veces.",
+            "Pues yo tampoco: nunca he comido caracoles.",
+            "Pues yo sí: has comido caracoles dos veces."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Твоя очередь. В опере тебе бывать не приходилось, признайся в этом.",
+          "prompt": "___.",
+          "answers": [
+            "yo nunca he ido a la ópera",
+            "yo no he ido nunca a la ópera"
+          ],
+          "explain": "Nunca стоит перед he ido, и слово no здесь не нужно.",
           "sourceRef": "61.2.4",
           "learningAction": "построение фразы",
+          "mistakes": {
+            "nunca no": {
+              "note": "Nunca перед глаголом уже отрицает, второе отрицание лишнее.",
+              "reply": "¿Has ido o no has ido?"
+            },
+            "no nunca": {
+              "note": "Перед глаголом остаётся только одно отрицание.",
+              "reply": "¿Has ido o no has ido?"
+            },
+            "ha": {
+              "note": "Ha говорят о другом человеке, а играешь ты.",
+              "reply": "¿Quién no ha ido? ¡Te toca a ti!"
+            }
+          },
+          "retryHint": "Начни так же, как Ирене, только глагол возьми другой.",
+          "lines": [
+            {
+              "es": "¡Qué valiente! Te toca."
+            }
+          ],
           "interaction": "build",
           "normalize": "phrase",
           "tiles": [
@@ -447,64 +921,60 @@
             "a",
             "la",
             "ópera",
-            "ha",
-            "no"
+            "no",
+            "ha"
           ]
         },
         {
-          "context": "Мы никогда не пили текилу.",
-          "prompt": "Nosotros no ___ nunca tequila.",
+          "context": "Предложи вопрос сразу для обоих: приходилось ли им прыгать с парашютом.",
+          "prompt": "¿___ alguna vez en paracaídas?",
           "answers": [
-            "hemos bebido"
+            "Habéis saltado",
+            "Han saltado"
           ],
-          "explain": "Nosotros требует hemos bebido. После глагола nunca сочетается с no перед haber.",
-          "sourceRef": "61.2.5",
+          "explain": "Друзей двое, и вы на «ты», поэтому habéis, с ударением на é.",
+          "sourceRef": "extra",
           "learningAction": "построение фразы",
+          "mistakes": {
+            "has saltado": {
+              "note": "Has — это вопрос одному человеку, а друзей двое.",
+              "reply": "¿A quién preguntas? ¿A Pablo o a Carmen?"
+            },
+            "habeis saltado": {
+              "note": "В форме для vosotros нужно ударение."
+            },
+            "hemos saltado": {
+              "note": "Hemos — это «мы». А вопрос — к Пабло и Кармен.",
+              "reply": "¿Nosotros? ¡Yo no!"
+            }
+          },
+          "retryHint": "Друзей двое, и вы на «ты». Подбери форму haber для vosotros.",
+          "lines": [
+            {
+              "es": "¡Yo tampoco! Pablo y Carmen ya están aquí. ¿Qué les preguntamos?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Buena pregunta! Ven, te esperamos."
+            }
+          ],
+          "answerWarnings": {
+            "Han saltado": {
+              "preferred": "Habéis saltado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Двум друзьям в Америке говорят ustedes han saltado. В Испании друзьям говорят vosotros habéis saltado.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
           "clues": [
             [
-              "beber",
-              "пить"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Подруга слышит нечто небывалое для себя.",
-          "prompt": "En mi vida he oído algo así.",
-          "answers": [
-            "Никогда в жизни она не слышала ничего подобного."
-          ],
-          "explain": "В таком отрицательном контексте en mi vida перед глаголом означает «никогда в жизни» и обходится без no.",
-          "sourceRef": "extra",
-          "learningAction": "объяснение различия",
-          "options": [
-            "Никогда в жизни она не слышала ничего подобного.",
-            "Она слышит это прямо сейчас впервые за сегодняшний день.",
-            "Она слышит это каждый день с детства."
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "До сих пор мы посетили три страны.",
-          "prompt": "Hasta ahora nosotros ___ tres países.",
-          "answers": [
-            "hemos visitado"
-          ],
-          "explain": "Nosotros требует hemos visitado; hasta ahora задаёт итог путешествия к настоящему моменту.",
-          "sourceRef": "extra",
-          "learningAction": "применение данных",
-          "clues": [
+              "saltar",
+              "прыгать"
+            ],
             [
-              "visitar",
-              "посещать"
+              "paracaídas",
+              "парашют"
             ]
           ],
           "inputChars": [
@@ -517,47 +987,224 @@
             "ñ"
           ]
         }
-      ],
-      "preview": {
-        "source": "Reinaldo ___ en África.",
-        "sentenceParts": [
-          "Reinaldo ",
-          " en África."
-        ],
-        "answer": "no ha estado nunca",
-        "targetPrefix": "",
-        "translation": "Рейнальдо никогда не был в Африке."
-      }
+      ]
     },
     {
       "id": "61.3",
-      "title": "61.3 · Объясни причину нынешней ситуации",
-      "instruction": "Выбери причину нынешней ситуации, впиши форму или исправь ошибку. Действующее лицо указано в каждой ситуации.",
+      "title": "61.3 · Объясни, почему сейчас всё так",
+      "instruction": "Найди причину в чужих сообщениях, а потом назови её по-испански.",
       "theorySections": [
         0,
         1
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма pretérito perfecto",
       "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
       },
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "esconder",
+            "прятать"
+          ],
+          [
+            "hacerse daño",
+            "ушибиться"
+          ],
+          [
+            "llevarse",
+            "забрать с собой"
+          ],
+          [
+            "olvidar",
+            "забывать"
+          ],
+          [
+            "robar",
+            "красть"
+          ],
+          [
+            "romperse",
+            "сломать себе"
+          ]
+        ]
+      },
+      "preview": {
+        "source": "No puedo entrar en casa porque ___ las llaves.",
+        "sentenceParts": [
+          "No puedo entrar en casa porque ",
+          " las llaves."
+        ],
+        "answer": "he perdido",
+        "targetPrefix": "",
+        "translation": "Я не могу войти в дом, потому что потерял ключи."
+      },
+      "revision": 3,
       "questions": [
         {
-          "context": "Хуана плохо видит, потому что она сломала очки.",
-          "prompt": "Juana no ve bien porque ___ las gafas.",
+          "context": "Друзья пишут, что у них случилось.",
+          "prompt": "Какая причина что объясняет? Разложи сообщения.",
+          "answers": [
+            "No puedo pagar · No puedo entrar · No puedo correr · No puedo pagar · No puedo entrar · No puedo correr"
+          ],
+          "explain": "Perfecto называет то, что уже случилось и из-за чего сейчас что-то невозможно.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "No puedo entrar",
+              "No puedo pagar",
+              "No puedo correr"
+            ],
+            "cards": [
+              {
+                "es": "Me he dejado la tarjeta en el hotel.",
+                "column": 1,
+                "note": "Карта осталась в гостинице, платить нечем."
+              },
+              {
+                "es": "Mi hermana se ha llevado las llaves.",
+                "column": 0,
+                "note": "Ключи унесла сестра, дверь не открыть."
+              },
+              {
+                "es": "Me he torcido el tobillo.",
+                "column": 2,
+                "note": "Torcerse el tobillo — «подвернуть ногу»."
+              },
+              {
+                "es": "Me han robado el bolso en el metro.",
+                "column": 1,
+                "note": "Сумку украли, кошелёк был в ней."
+              },
+              {
+                "es": "La puerta se ha cerrado y las llaves están dentro.",
+                "column": 0,
+                "note": "Дверь захлопнулась, а ключи внутри."
+              },
+              {
+                "es": "Me he hecho daño en la rodilla.",
+                "column": 2,
+                "note": "Hacerse daño — «ушибиться», rodilla — «колено»."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Марта стоит у кассы и пишет тебе.",
+          "prompt": "Кто спрятал кошелёк?",
+          "answers": [
+            "Сын Марты"
+          ],
+          "explain": "Ha escondido — это «он спрятал»: действовал сын. Me показывает, у кого.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Сама Марта": {
+              "note": "О себе Марта сказала бы he escondido. Ha escondido — это её сын."
+            },
+            "Неизвестно кто": {
+              "note": "Тогда было бы han escondido. А здесь назван сын: mi hijo ha escondido."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Марта",
+              "es": "No puedo pagar porque mi hijo me ha escondido la cartera."
+            }
+          ],
+          "clues": [
+            [
+              "esconder",
+              "прятать"
+            ],
+            [
+              "cartera",
+              "кошелёк"
+            ]
+          ],
+          "options": [
+            "Сын Марты",
+            "Сама Марта",
+            "Неизвестно кто"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Друзья зовут тебя на футбол. Объясни, почему сегодня не получится.",
+          "prompt": "No puedo jugar: ___",
+          "answers": [
+            "me he roto un dedo."
+          ],
+          "explain": "Палец сломан сейчас, поэтому me he roto. Перелом в десять лет сегодняшней игре не мешает.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "me rompí un dedo a los diez años.": {
+              "note": "Это давняя история: перелом был в десять лет. Сегодняшней игре он не мешает."
+            },
+            "me voy a romper un dedo.": {
+              "note": "Это «я собираюсь сломать палец». Причина должна уже случиться: me he roto."
+            }
+          },
+          "clues": [
+            [
+              "romperse un dedo",
+              "сломать палец"
+            ]
+          ],
+          "options": [
+            "me he roto un dedo.",
+            "me rompí un dedo a los diez años.",
+            "me voy a romper un dedo."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "У Хуаны рука в гипсе. Объясни почему.",
+          "prompt": "Juana no puede escribir porque ___ la mano derecha.",
           "answers": [
             "se ha roto"
           ],
-          "explain": "Хуана сломала свои очки: se ha roto las gafas. Подлежащее причины — Juana, а las gafas — дополнение; причастие roto не меняется.",
+          "explain": "Рука её собственная, поэтому romperse: se ha roto. Причастие особое, и под mano оно не меняется.",
           "sourceRef": "61.3.2",
-          "learningAction": "применение данных",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "ha roto": {
+              "note": "Без se это «сломала какую-то вещь». О своей руке говорят se ha roto."
+            },
+            "se ha rota": {
+              "note": "После haber причастие не меняется, хотя mano женского рода: se ha roto."
+            },
+            "se ha rompido": {
+              "note": "У romper особое причастие: roto."
+            },
+            "me he roto": {
+              "note": "Me he roto говорят о себе. Руку сломала Хуана: se ha roto."
+            }
+          },
           "clues": [
             [
               "romperse",
-              "ломаться"
+              "сломать себе"
             ]
           ],
           "inputChars": [
@@ -571,18 +1218,36 @@
           ]
         },
         {
-          "context": "Я не могу заплатить, потому что я забыл кошелёк.",
+          "context": "Ты в кафе и понимаешь, что кошелёк остался дома.",
           "prompt": "No puedo pagar porque ___ la cartera.",
           "answers": [
+            "he olvidado",
             "me he olvidado",
-            "he olvidado"
+            "se me ha olvidado",
+            "olvidé"
           ],
-          "explain": "В значении «оставить вещь где-то по забывчивости» допустимы me he olvidado и he olvidado: местоимение me необязательно. Haber относится к говорящему: he.",
+          "explain": "Olvidar и olvidarse здесь одинаково верны: he olvidado и me he olvidado. Говорят и se me ha olvidado.",
           "sourceRef": "61.3.3",
-          "learningAction": "применение данных",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "ha olvidado": {
+              "note": "Ha olvidado говорят о другом человеке. О себе — he olvidado."
+            },
+            "me ha olvidado": {
+              "note": "Me ha olvidado — это «он меня забыл». Кошелёк остался дома у тебя: he olvidado."
+            }
+          },
+          "answerWarnings": {
+            "olvidé": {
+              "preferred": "he olvidado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "No puedo pagar porque olvidé la cartera — норма во многих странах Америки. В Испании кошелька нет сейчас, поэтому говорят he olvidado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "clues": [
             [
-              "olvidarse",
+              "olvidar",
               "забывать"
             ]
           ],
@@ -597,165 +1262,180 @@
           ]
         },
         {
-          "context": "Они вымотаны, потому что они много работали весь день.",
-          "prompt": "Están agotadas porque ___ mucho todo el día.",
+          "context": "Подруга удивилась, что ты без машины. А машину взяла сестра.",
+          "prompt": "Porque ___.",
           "answers": [
-            "han trabajado"
+            "mi hermana se ha llevado el coche"
           ],
-          "explain": "Говорим о двух женщинах — ellas han trabajado. Причастие не получает окончание -as, хотя agotadas согласуется с женщинами.",
+          "explain": "Действовала сестра, поэтому ha, хотя едешь на автобусе ты. Se стоит перед ha llevado.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "he": {
+              "note": "He — это «я». Машину взяла сестра, поэтому se ha llevado."
+            },
+            "llevada": {
+              "note": "После haber причастие не меняется, даже если речь о сестре: llevado."
+            },
+            "ha se": {
+              "note": "Se не может стоять внутри пары ha llevado: se ha llevado."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Подруга",
+              "es": "¿Por qué vienes en autobús?"
+            }
+          ],
+          "clues": [
+            [
+              "llevarse",
+              "забрать с собой"
+            ]
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "mi",
+            "hermana",
+            "se",
+            "ha",
+            "llevado",
+            "el",
+            "coche",
+            "he",
+            "llevada"
+          ]
+        },
+        {
+          "context": "Ана и Луиса весь день двигали мебель. В их сообщении одна ошибка, исправь её.",
+          "prompt": "Estamos agotadas porque ___ todo el día.",
+          "answers": [
+            "hemos trabajado"
+          ],
+          "explain": "Agotadas описывает подруг и подстраивается под них. Причастие после hemos не меняется: trabajado.",
           "sourceRef": "61.3.4",
-          "learningAction": "применение данных",
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Вы пришли за билетами, но касса уже всё продала.",
-          "prompt": "No quedan entradas porque…",
-          "answers": [
-            "las han vendido todas."
-          ],
-          "options": [
-            "las han vendido todas.",
-            "todavía no las han vendido.",
-            "ya las hemos comprado."
-          ],
-          "interaction": "choice",
-          "explain": "Продажа всех билетов объясняет, почему в кассе ничего не осталось. Во втором варианте билеты ещё не проданы, а третий говорит о вашей покупке.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "clues": [
-            [
-              "quedar",
-              "оставаться"
-            ],
-            [
-              "vender",
-              "продавать"
-            ]
-          ]
-        },
-        {
-          "context": "Ана не может позвонить, потому что она потеряла телефон.",
-          "prompt": "Ana no puede llamar porque ___ el móvil.",
-          "answers": [
-            "ha perdido"
-          ],
-          "explain": "В причине действует Ana: ha perdido. У первой части и причины здесь одна героиня; perfecto называет событие с нынешним результатом.",
-          "sourceRef": "extra",
-          "learningAction": "применение данных",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "clues": [
-            [
-              "perder",
-              "терять"
-            ]
-          ]
-        },
-        {
-          "context": "Две подруги объясняют, почему не могут войти. Исправь выделение.",
-          "prompt": "No podemos entrar porque ___ las llaves.",
-          "answers": [
-            "hemos perdido"
-          ],
-          "explain": "О себе две подруги говорят hemos. Причастие perdido не согласуется ни с ними, ни с las llaves.",
-          "sourceRef": "extra",
           "learningAction": "исправление ошибки",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "mistakes": {
+            "han trabajado": {
+              "note": "Подруги говорят о себе, поэтому «мы»: hemos trabajado."
+            },
+            "hemos trabajados": {
+              "note": "После haber причастие не меняется ни по роду, ни по числу: hemos trabajado."
+            }
+          },
           "sourceLabel": "Фраза с ошибкой",
           "sourceParts": [
-            "No podemos entrar porque ",
-            "hemos perdidas",
-            " las llaves."
+            "Estamos agotadas porque ",
+            "hemos trabajadas",
+            " todo el día."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
-      ],
-      "preview": {
-        "source": "No puedo entrar en casa porque ___ las llaves.",
-        "sentenceParts": [
-          "No puedo entrar en casa porque ",
-          " las llaves."
-        ],
-        "answer": "he perdido",
-        "targetPrefix": "",
-        "translation": "Я не могу войти в дом, потому что потерял ключи."
-      },
-      "revision": 2
+      ]
     },
     {
       "id": "61.4",
-      "title": "61.4 · Обсуди приготовления: уже или ещё нет",
-      "instruction": "Заполни две связанные реплики: Габриэль спрашивает на tú, Лаура отвечает от себя. Во второй реплике замени предмет местоимением и сохрани значение «уже» или «ещё не».",
+      "title": "61.4 · Проверь список перед вылетом",
+      "instruction": "Завтра вы с Лаурой летите в Гавану: ответь ей, что уже готово, а что ещё нет.",
       "theorySections": [
         0,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Лаура",
+        "note": "Завтра вы вместе летите в Гавану"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма pretérito perfecto",
       "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
       },
+      "revision": 3,
       "questions": [
         {
-          "context": "Габриэль спрашивает Лауру о гостинице; она уже её забронировала.",
-          "prompt": "—¿___ ya el hotel? —Sí, ___.",
-          "translation": "— Ты уже забронировала гостиницу? — Да, я её уже забронировала.",
+          "context": "С гостиницей всё в порядке. Ответь, не повторяя слово hotel.",
+          "prompt": "Sí, ___.",
           "answers": [
-            "has reservado lo he reservado ya",
-            "has reservado ya lo he reservado"
+            "ya lo he reservado",
+            "lo he reservado ya",
+            "lo he reservado",
+            "ya he reservado el hotel",
+            "ya lo reservé"
           ],
-          "explain": "Габриэль обращается на tú: has reservado. Лаура отвечает о себе: lo he reservado; lo заменяет el hotel, а ya допускает оба положения.",
+          "explain": "Lo заменяет el hotel и стоит перед he. Ya ставят в начале или в конце: ya lo he reservado, lo he reservado ya.",
           "sourceRef": "61.4.2",
           "learningAction": "ответ на реплику",
-          "gapParts": [
-            "—¿",
-            " ya el hotel? —Sí, ",
-            "."
+          "mistakes": {
+            "ya he reservado": {
+              "note": "Непонятно, что готово. Нужно местоимение вместо el hotel.",
+              "reply": "¿Qué has reservado?"
+            },
+            "lo ya he reservado": {
+              "note": "Между местоимением и haber ничего не вставляют."
+            },
+            "lo he ya reservado": {
+              "note": "Между haber и причастием ya не вставляют."
+            },
+            "ya he lo reservado": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия."
+            },
+            "ya la he reservado": {
+              "note": "La заменяет женский род, а el hotel — мужской.",
+              "reply": "¿La? ¿Qué has reservado, la mesa?"
+            },
+            "la he reservado": {
+              "note": "La заменяет женский род, а el hotel — мужской.",
+              "reply": "¿La? ¿Qué has reservado, la mesa?"
+            }
+          },
+          "retryHint": "El hotel — мужской род. Местоимение стоит перед haber.",
+          "lines": [
+            {
+              "es": "¡Mañana volamos! A ver la lista. ¿Has reservado ya el hotel?"
+            }
           ],
-          "gapWordCounts": [
-            2,
-            4
-          ],
+          "answerWarnings": {
+            "ya he reservado el hotel": {
+              "preferred": "ya lo he reservado",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово hotel Лаура уже назвала, поэтому в ответе хватает lo: ya lo he reservado.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "ya lo reservé": {
+              "preferred": "ya lo he reservado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "На has reservado в Испании отвечают тем же временем: ya lo he reservado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "inputFormat": {
+            "instruction": "Ответь с местоимением, haber и причастием, можно добавить ya.",
+            "placeholder": "Короткий ответ"
+          },
           "clues": [
             [
               "reservar",
               "бронировать"
             ]
           ],
-          "inputFormat": {
-            "instruction": "Заполни вопрос Габриэля и короткий ответ Лауры. В ответе замени названный предмет местоимением. Сохрани смысл ситуации; ударения обязательны.",
-            "placeholder": "Часть реплики"
-          },
           "inputChars": [
             "á",
             "é",
@@ -767,118 +1447,180 @@
           ]
         },
         {
-          "context": "Габриэль спрашивает Лауру о визе; она уже подала заявление на неё.",
-          "prompt": "—¿___ ya el visado? —Sí, ___.",
-          "translation": "— Ты уже запросила визу? — Да, я её уже запросила.",
+          "context": "Заявление на визу тоже подано.",
+          "prompt": "___",
           "answers": [
-            "has pedido lo he pedido ya",
-            "has pedido ya lo he pedido"
+            "Sí, ya lo he pedido."
           ],
-          "explain": "В вопросе tú — has pedido, в ответе yo — he pedido. El visado заменяем на lo перед he.",
+          "explain": "Ya стоит перед местоимением или в самом конце. Внутрь lo he pedido оно не заходит.",
           "sourceRef": "61.4.3",
           "learningAction": "ответ на реплику",
-          "gapParts": [
-            "—¿",
-            " ya el visado? —Sí, ",
-            "."
-          ],
-          "gapWordCounts": [
-            2,
-            4
+          "mistakes": {
+            "Sí, lo ya he pedido.": {
+              "note": "Слово ya разорвало lo и he. Оно уходит в начало или в конец.",
+              "reply": "¿Cómo? No te entiendo bien."
+            },
+            "Sí, lo he ya pedido.": {
+              "note": "Слово ya разорвало he и pedido. Оно уходит в начало или в конец.",
+              "reply": "¿Cómo? No te entiendo bien."
+            }
+          },
+          "retryHint": "Местоимение, haber и причастие держатся вместе, внутрь ничего не вставляют.",
+          "lines": [
+            {
+              "es": "¡Genial! ¿Y has pedido el visado?"
+            }
           ],
           "clues": [
             [
-              "pedir",
-              "запрашивать, подавать заявление"
+              "pedir el visado",
+              "подавать на визу"
             ]
           ],
-          "inputFormat": {
-            "instruction": "Заполни вопрос Габриэля и короткий ответ Лауры. В ответе замени названный предмет местоимением. Сохрани смысл ситуации; ударения обязательны.",
-            "placeholder": "Часть реплики"
-          },
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
+          "options": [
+            "Sí, ya lo he pedido.",
+            "Sí, lo ya he pedido.",
+            "Sí, lo he ya pedido."
+          ],
+          "interaction": "choice"
         },
         {
-          "context": "Габриэль спрашивает об обмене денег. Лаура ещё их не поменяла.",
-          "prompt": "—¿___ ya dinero? —No, ___.",
-          "translation": "— Ты уже обменяла деньги? — Нет, я их ещё не обменяла.",
+          "context": "Посадочных талонов у вас пока нет.",
+          "prompt": "___.",
           "answers": [
-            "has cambiado todavía no lo he cambiado",
-            "has cambiado no lo he cambiado todavía"
+            "todavía no las he sacado",
+            "no las he sacado todavía"
           ],
-          "explain": "Вопрос о tú — has cambiado. Лаура отвечает yo с отрицанием и lo вместо dinero: todavía no lo he cambiado. Todavía можно поставить и в конце.",
-          "sourceRef": "61.4.4",
+          "explain": "Las заменяет las tarjetas и стоит вплотную перед he. Todavía бывает в начале или в конце.",
+          "sourceRef": "extra",
           "learningAction": "ответ на реплику",
-          "gapParts": [
-            "—¿",
-            " ya dinero? —No, ",
-            "."
-          ],
-          "gapWordCounts": [
-            2,
-            5
-          ],
-          "clues": [
-            [
-              "cambiar dinero",
-              "обменивать деньги"
-            ]
-          ],
-          "inputFormat": {
-            "instruction": "Заполни вопрос Габриэля и короткий ответ Лауры. В ответе замени названный предмет местоимением. Сохрани смысл ситуации; ударения обязательны.",
-            "placeholder": "Часть реплики"
+          "mistakes": {
+            "los": {
+              "note": "Los заменяет мужской род, а талоны по-испански женского.",
+              "reply": "¿Los? ¿Los billetes?"
+            },
+            "sacadas": {
+              "note": "После haber причастие не меняется, даже если талонов несколько."
+            },
+            "las no": {
+              "note": "Отрицание стоит раньше местоимения."
+            },
+            "he las": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия."
+            }
           },
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Габриэль спрашивает о посадочных талонах. Лаура ещё их не забрала.",
-          "prompt": "—¿___ ya las tarjetas de embarque? —No, todavía no ___.",
-          "translation": "— Ты уже забрала посадочные талоны? — Нет, я их ещё не забрала.",
-          "answers": [
-            "has recogido las he recogido"
-          ],
-          "explain": "Габриэль использует has recogido. В ответе Лауры las заменяет las tarjetas, затем стоит he recogido.",
-          "sourceRef": "61.4.5",
-          "learningAction": "ответ на реплику",
-          "gapParts": [
-            "—¿",
-            " ya las tarjetas de embarque? —No, todavía no ",
-            "."
-          ],
-          "gapWordCounts": [
-            2,
-            3
+          "retryHint": "Сначала отрицание, потом местоимение, потом haber с причастием. Талоны по-испански женского рода.",
+          "lines": [
+            {
+              "es": "¿Y las tarjetas de embarque? ¿Las has sacado?"
+            }
           ],
           "clues": [
-            [
-              "recoger",
-              "забирать"
-            ],
             [
               "tarjeta de embarque",
               "посадочный талон"
+            ],
+            [
+              "sacar",
+              "получать"
             ]
           ],
-          "inputFormat": {
-            "instruction": "Заполни вопрос Габриэля и короткий ответ Лауры. В ответе замени названный предмет местоимением. Сохрани смысл ситуации; ударения обязательны.",
-            "placeholder": "Часть реплики"
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "todavía",
+            "no",
+            "las",
+            "he",
+            "sacado",
+            "los",
+            "sacadas"
+          ]
+        },
+        {
+          "context": "Лаура прислала голосовое. Ответь ей по смыслу.",
+          "prompt": "___",
+          "answers": [
+            "Pues ven a casa y comemos algo."
+          ],
+          "explain": "Todavía no — «ещё не»: Лаура голодна, поэтому её зовут поесть.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "¡Qué bien! ¿Y qué has comido?": {
+              "note": "Лаура сказала todavía no — «ещё не». Поесть ей только предстоит.",
+              "reply": "¡Nada! Por eso te lo digo."
+            },
+            "Yo tampoco he dormido.": {
+              "note": "Dormido — от dormir, «спать». А Лаура говорит о еде.",
+              "reply": "¿Dormir? ¡Si son las tres de la tarde!"
+            }
           },
+          "retryHint": "Послушай ещё раз: Лаура говорит «уже» или «ещё не»?",
+          "lines": [
+            {
+              "es": "Vale, después te ayudo."
+            },
+            {
+              "es": "Todavía no he comido.",
+              "voice": true
+            }
+          ],
+          "options": [
+            "Pues ven a casa y comemos algo.",
+            "¡Qué bien! ¿Y qué has comido?",
+            "Yo tampoco he dormido."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Узнай, собран ли её чемодан.",
+          "prompt": "¿___ ya la maleta?",
+          "answers": [
+            "Has hecho",
+            "Hiciste"
+          ],
+          "explain": "Вопрос к Лауре на «ты», поэтому has. Причастие у hacer особое: hecho.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "ha hecho": {
+              "note": "Ha — это «он», «она» или «вы» на usted. С Лаурой вы на «ты».",
+              "reply": "¿Quién? ¿Mi hermana?"
+            },
+            "has hacido": {
+              "note": "Причастие у hacer особое, по правилу с -ido его не построить.",
+              "reply": "¿Hacido? Esa palabra no existe."
+            },
+            "he hecho": {
+              "note": "He говорят о себе, а вопрос — к Лауре.",
+              "reply": "¿Tú? No lo sé, dímelo tú."
+            },
+            "haces": {
+              "note": "Haces — это «собираешь». Спроси, готов ли чемодан.",
+              "reply": "¿Ahora? No, ahora voy a tu casa."
+            }
+          },
+          "retryHint": "Вопрос к Лауре на «ты». Причастие у hacer особое.",
+          "lines": [
+            {
+              "es": "¡Voy! Dame media hora."
+            }
+          ],
+          "answerWarnings": {
+            "Hiciste": {
+              "preferred": "Has hecho",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Hiciste ya la maleta? — норма во многих странах Америки. В Испании с ya спрашивают has hecho.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "hacer la maleta",
+              "собирать чемодан"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -888,48 +1630,184 @@
             "ü",
             "ñ"
           ]
+        },
+        {
+          "context": "До обмена денег дело пока не дошло. Ответь, не повторяя слово dinero.",
+          "prompt": "No, ___ todavía.",
+          "answers": [
+            "no lo he cambiado",
+            "no he cambiado el dinero"
+          ],
+          "explain": "Порядок такой: no, потом lo, потом he cambiado. Todavía здесь стоит в самом конце.",
+          "sourceRef": "61.4.4",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "no he cambiado": {
+              "note": "Непонятно, что именно. Нужно местоимение вместо el dinero.",
+              "reply": "¿Qué no has cambiado?"
+            },
+            "lo no he cambiado": {
+              "note": "Отрицание стоит раньше местоимения."
+            },
+            "no he lo cambiado": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия."
+            },
+            "no la he cambiado": {
+              "note": "La заменяет женский род, а el dinero — мужской.",
+              "reply": "¿La? ¿Qué es lo que no has cambiado?"
+            },
+            "lo he cambiado": {
+              "note": "Без отрицания получается, что деньги уже есть.",
+              "reply": "¿Todavía? ¿Lo has cambiado o no?"
+            }
+          },
+          "retryHint": "El dinero — мужской род. Отрицание стоит первым.",
+          "lines": [
+            {
+              "es": "Sí, ya está cerrada. ¿Y tú? ¿Has cambiado el dinero?"
+            }
+          ],
+          "answerWarnings": {
+            "no he cambiado el dinero": {
+              "preferred": "no lo he cambiado",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово dinero Лаура уже назвала, поэтому в ответе хватает lo: no lo he cambiado.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            }
+          },
+          "clues": [
+            [
+              "cambiar",
+              "менять"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Паспорт нашёлся только что, после долгих поисков.",
+          "prompt": "___.",
+          "answers": [
+            "por fin lo he encontrado",
+            "lo he encontrado por fin"
+          ],
+          "explain": "Por fin — «наконец-то»: этого момента ждали. Lo заменяет el pasaporte и стоит перед he.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "la": {
+              "note": "La заменяет женский род, а el pasaporte — мужской.",
+              "reply": "¿La? ¿Qué has encontrado, la maleta?"
+            },
+            "encontrada": {
+              "note": "После haber причастие не меняется."
+            },
+            "he lo": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия."
+            }
+          },
+          "retryHint": "Начни с «наконец-то». Паспорт по-испански мужского рода.",
+          "lines": [
+            {
+              "es": "No pasa nada, en el aeropuerto se puede. ¿Y tu pasaporte? Esta mañana no lo encontrabas."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Menos mal! Ya estoy en tu calle."
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "por",
+            "fin",
+            "lo",
+            "he",
+            "encontrado",
+            "la",
+            "encontrada"
+          ]
+        },
+        {
+          "context": "Лаура уже звонит в дверь. Подведи итог.",
+          "prompt": "Что осталось сделать до вылета?",
+          "answers": [
+            "Получить талоны и поменять деньги"
+          ],
+          "explain": "Todavía no стоит там, где речь о талонах и деньгах. С остальным было ya или por fin: это готово.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Забронировать гостиницу и подать на визу": {
+              "note": "Об этом сказано с ya: ya lo he reservado, ya lo he pedido. Значит, готово."
+            },
+            "Собрать чемодан Лауры и найти паспорт": {
+              "note": "Чемодан закрыт: ya está cerrada. Паспорт нашёлся: por fin lo he encontrado."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Получить талоны и поменять деньги",
+            "Забронировать гостиницу и подать на визу",
+            "Собрать чемодан Лауры и найти паспорт"
+          ],
+          "interaction": "choice"
         }
-      ],
-      "phraseInput": true,
-      "preview": {
-        "source": "¿Has recogido ya los billetes? —Sí, ___.",
-        "sentenceParts": [
-          "¿Has recogido ya los billetes? —Sí, ",
-          "."
-        ],
-        "answer": "los he recogido ya",
-        "targetPrefix": "",
-        "translation": "Ты уже забрала билеты? — Да, я их уже забрала."
-      },
-      "revision": 2
+      ]
     },
     {
       "id": "61.5",
-      "title": "61.5 · Подготовься к поездке с другом",
-      "instruction": "Узнай об опыте друга, объясни задержку и обсуди приготовления. Выбирай реплику по ситуации, исправляй ошибку и пиши короткие ответы.",
+      "title": "61.5 · Расскажи о своём опыте",
+      "instruction": "Расскажи о своей жизни: сначала по одной фразе, потом целым сообщением.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Скажи о себе"
+        }
+      ],
       "inlineAnswer": true,
-      "phraseInput": true,
       "accentPolicy": "strict",
-      "inputLabel": "Реплика в pretérito perfecto",
-      "inputFormat": {
-        "instruction": "Впиши пропущенную часть реплики. Знаки ударения обязательны.",
-        "placeholder": "Пропущенная часть"
-      },
+      "inputLabel": "Сообщение",
+      "revision": 2,
       "questions": [
         {
-          "context": "Ты когда-нибудь бывал в Испании?",
-          "prompt": "¿___ alguna vez en España?",
+          "context": "Ирене собирает истории о необычной еде.",
+          "prompt": "Ответь ей одной фразой.",
           "answers": [
-            "has estado"
+            "He comido hormigas en México."
           ],
-          "explain": "Друг — tú, поэтому has estado. Alguna vez спрашивает об опыте до настоящего момента.",
+          "explain": "Год здесь не нужен: важен сам опыт, поэтому he comido.",
           "sourceRef": "extra",
           "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Ирене",
+              "es": "¿Qué es lo más raro que has comido en tu vida?"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Форма perfecto о себе",
+                "tense": "perfecto",
+                "self": true
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -938,40 +1816,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "estar",
-              "бывать, находиться"
-            ]
           ]
         },
         {
-          "context": "Друг впервые едет в Испанию и говорит о своём опыте.",
-          "prompt": "Какая реплика соответствует ситуации?",
+          "context": "Пабло рассказал, чего в его жизни не было.",
+          "prompt": "Напиши ему, чего не было в твоей.",
           "answers": [
-            "Nunca he estado en España."
+            "Nunca he montado a caballo."
           ],
-          "options": [
-            "Nunca he estado en España.",
-            "Ya he estado en España.",
-            "He estado muchas veces en España."
-          ],
-          "interaction": "choice",
-          "explain": "Nunca сообщает об отсутствии опыта. Ya и muchas veces означают, что человек уже бывал в Испании.",
+          "explain": "Nunca перед глаголом обходится без no: nunca he montado. После глагола no возвращается: no he montado nunca.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту"
-        },
-        {
-          "context": "Я не могу оплатить билеты, потому что я оставил кошелёк дома.",
-          "prompt": "No puedo pagar los billetes porque ___ la cartera en casa.",
-          "answers": [
-            "he dejado",
-            "me he dejado"
+          "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Pablo",
+              "es": "Nunca he vivido en el extranjero.",
+              "voice": true
+            }
           ],
-          "explain": "Оставленный дома кошелёк объясняет нынешнюю невозможность заплатить. Подходят he dejado и me he dejado; местоименная форма подчёркивает, что вещь оставлена по забывчивости.",
-          "sourceRef": "extra",
-          "learningAction": "применение данных",
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Форма perfecto о себе",
+                "tense": "perfecto",
+                "self": true
+              },
+              {
+                "label": "Слово nunca",
+                "words": [
+                  "nunca"
+                ]
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -980,23 +1858,50 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "clues": [
-            [
-              "dejar",
-              "оставлять"
-            ]
           ]
         },
         {
-          "context": "Друг спрашивает: ¿Has comprado ya las entradas? Ты их ещё не купил.",
-          "prompt": "Начни ответ с Todavía no и замени las entradas местоимением.",
+          "context": "Лаура предлагает новую поездку, теперь в Испанию.",
+          "prompt": "Напиши ей три или четыре фразы.",
           "answers": [
-            "todavía no las he comprado"
+            "He estado en Madrid una vez, pero nunca he visto Granada. Ya he mirado los vuelos y todavía no he pedido las vacaciones. ¿Has encontrado hotel?"
           ],
-          "explain": "Las entradas заменяется на las перед he. Todavía no показывает, что покупка пока не состоялась.",
+          "explain": "Опыт без даты, ya и todavía no — всё это в Испании просит perfecto.",
           "sourceRef": "extra",
           "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Лаура",
+              "es": "¡Nos vamos a España! Yo ya he hecho una lista de ciudades, pero todavía no he comprado los billetes. ¿Y tú? ¿Has estado allí alguna vez? ¿Qué has hecho ya para el viaje?"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Три разные формы perfecto о себе",
+                "tense": "perfecto",
+                "count": 3,
+                "self": true
+              },
+              {
+                "label": "Слово ya",
+                "words": [
+                  "ya"
+                ]
+              },
+              {
+                "label": "Слово todavía",
+                "words": [
+                  "todavía"
+                ]
+              },
+              {
+                "label": "Вопрос Лауре",
+                "question": true
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -1005,36 +1910,6 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "normalize": "phrase",
-          "inputFormat": {
-            "instruction": "Напиши всю ответную реплику, начиная с Todavía no. Точку можно не ставить.",
-            "placeholder": "Ответ другу"
-          }
-        },
-        {
-          "context": "Исправь реплику подруги о готовом чемодане.",
-          "prompt": "La maleta, ya ___.",
-          "answers": [
-            "la he preparado"
-          ],
-          "explain": "La заменяет la maleta и стоит перед he. Местоимение не помещают между he и preparado.",
-          "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "La maleta, ya ",
-            "he la preparado",
-            "."
           ]
         }
       ]

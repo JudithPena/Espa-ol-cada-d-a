@@ -2772,7 +2772,7 @@ test('unit 54 separates verbs with and without se and follows unit 53 in course 
 
 test('perfecto practice accepts every allowed reply and rejects subject and clitic errors',()=>{
  const wrong={60:[['no las he visto','no he las visto'],['no las he visto','no las ha visto'],['fuimos','fuemos'],['he visto una serie con Marta','he viendo una serie con Marta'],['han chocado dos coches','ha chocado dos coches'],['habéis hecho','habeis hecho'],['Se ha acostado','Ha se acostado']],
-  61:[['has estado','ha estado'],['todavía no las he comprado','todavía no los he comprado'],['la he preparado','he la preparado']]};
+  61:[['Has vivido','Ha vivido'],['me he enamorado','he me enamorado'],['nunca he estado en Roma','nunca no he estado en Roma'],['ya lo he reservado','lo ya he reservado'],['todavía no las he sacado','todavía no los he sacado']]};
  for(const [n,file] of [[60,'060_he_trabajado'],[61,'061_he_viajado_mucho']]){
   const u=JSON.parse(fs.readFileSync('content/grammar/'+file+'.json','utf8')),r=context([u]);
   const good=(q,a,g)=>r('grammarResult('+JSON.stringify(q)+','+JSON.stringify(a)+','+JSON.stringify(g)+',true).good');
