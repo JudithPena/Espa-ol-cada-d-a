@@ -1004,6 +1004,8 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gstory .gthread { max-height:min(34dvh,280px); }
 .gstory .gthread p { max-width:68ch; font-size:17px; line-height:1.65; }
 .gstory .gthread b { font-weight:800; color:var(--accent); }
+/* Рядом с лентой подсказка со словом занимает одну строку: поле ответа остаётся на экране. */
+:is(.gchat,.gstory) ~ .gquestion-work .gclues > span { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:6px 12px; }
 .gmsg { align-self:flex-start; max-width:86%; padding:8px 12px; border-radius:12px 12px 12px 3px; background:var(--surface); font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
 .gmsg small { display:block; color:var(--muted); font-size:13px; }
 .gmsg-who { display:block; color:var(--accent); font-size:13px; }

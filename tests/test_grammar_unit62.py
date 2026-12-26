@@ -1,21 +1,14 @@
-"""Юнит NN: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
+"""Юнит 62: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
 import hashlib
 import json
-import re
 from pathlib import Path
 
-from espanol.grammar import GRAMMAR, load_grammar
+from espanol.grammar import GRAMMAR
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
 
 NUMBER = 62
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
 SOURCE_ITEMS = [12, 9, 5]
-# Пункты источника, которые не стали вопросами: причина из реестра в отчёте юнита.
-NOT_TRANSFERRED = {"62.1.1": "Заполненный образец источника сохранён в preview упражнения 62.1.", "62.2.1": "Заполненный образец источника сохранён в preview упражнения 62.4.", "62.3.1": "Заполненный образец источника сохранён в preview упражнения 62.5."}
-PLAIN_TEXT = ("prompt", "context", "explain", "translation", "answerHint")
-
-
-def unit():
-    return next(u for u in load_grammar() if u["number"] == NUMBER)
 
 
 def test_previous_units_are_untouched():
@@ -27,74 +20,60 @@ def test_previous_units_are_untouched():
 
 
 def test_every_source_item_is_accounted_for():
-    refs = [q["sourceRef"] for g in unit()["exercises"] for q in g["questions"]]
-    assert all(refs), "у каждого вопроса упражнения есть sourceRef"
-    used = [r for r in refs if r != "extra"]
-    assert len(used) == len(set(used)), "один пункт источника не переносится дважды"
-    covered = {re.sub(r"[a-z]$", "", r) for r in used}
-    expected = {f"{NUMBER}.{g}.{i}" for g, count in enumerate(SOURCE_ITEMS, 1) for i in range(1, count + 1)}
-    assert not covered & set(NOT_TRANSFERRED)
-    assert covered | set(NOT_TRANSFERRED) == expected
-    assert all(len(reason) >= 15 for reason in NOT_TRANSFERRED.values())
+    check_source(NUMBER, SOURCE_ITEMS)
 
 
 def test_unit_contract():
-    u = unit()
-    assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
-    assert u["learningOrder"][-1] == "summary"
-    assert all("check" not in section for section in u["sections"])
-    for group in u["exercises"]:
-        for q in group["questions"]:
-            assert q.get("context") and q.get("learningAction")
-            for field in PLAIN_TEXT:
-                assert "`" not in q.get(field, "") and "**" not in q.get(field, ""), (group["id"], field)
-            if q.get("options"):
-                assert 2 <= len(q["options"]) <= 6
-            typed = not q.get("options") and not q.get("tiles") and not q.get("guidedGaps")
-            if typed:
-                fmt = q.get("inputFormat") or group.get("inputFormat")
-                assert fmt and fmt["instruction"] and fmt["placeholder"], group["id"]
-                assert "".join(q["inputChars"]) == "áéíóúüñ"
-                assert q.get("accentPolicy") or group.get("accentPolicy"), "режим ударений задан явно"
-    for group in u["exercises"]:
-        assert group["theorySections"] and 3 <= len(group["questions"]) <= 15
-        assert group["title"].startswith(group["id"] + " · ")
+    check_contract(NUMBER)
 
 
-def test_report_exists():
-    assert Path(f"docs/grammar_units/{NUMBER:02d}.md").exists()
-def by_ref(ref):
-    return next(q for g in unit()["exercises"] for q in g["questions"] if q["sourceRef"] == ref)
+def test_same_sentence_changes_tense_with_the_situation():
+    q = by_answer(NUMBER, "he comido comí")
+    assert len(q["situations"]) == 2
+    rows = "___".join(q["gapParts"]).split("\n")
+    assert rows[0] == rows[1], "фраза одна, меняется только день"
+    assert q["answers"][0] == "he comido comí"
 
 
-def test_contrast_keys():
-    assert by_ref("62.1.2")["answers"] == ["he ido"]
-    assert by_ref("62.1.4")["answers"] == ["Estuvimos"]
-    assert by_ref("62.1.3")["answers"] == ["nació"]
-    assert by_ref("62.1.10")["answers"] == ["he visto"]
-    assert by_ref("62.2.4")["answers"] == ["ha habido"]
-    assert by_ref("62.2.5")["answers"] == ["hubo"]
+def test_haber_stays_singular():
+    q = by_ref(NUMBER, "62.2.4+5")
+    assert q["answers"][0] == "ha habido hubo" and {"han habido", "hubieron"} <= set(q["mistakes"])
+    assert by_answer(NUMBER, "ha habido")["answers"] == ["ha habido", "hubo"]
 
 
-def test_both_tenses_accepted_where_both_are_normative():
-    assert by_ref("62.2.2")["answers"] == ["ha tenido", "tuvo"]
-    assert by_ref("62.2.9b")["answers"] == ["pasamos", "hemos pasado"]
+def test_both_tenses_are_right_after_hace_poco():
+    q = by_ref(NUMBER, "62.2.2")
+    assert q["answers"] == ["Оба"] and {line["es"].split(" un ")[0] for line in q["quotes"]} == {"Mi vecina tuvo", "Mi vecina ha tenido"}
 
 
-def test_dialogue_gaps_and_builds():
-    for ref, answer in [("62.2.6", "Has visto vi"), ("62.2.7", "Habéis estado estuvimos"), ("62.2.8", "Has sacado compré"), ("62.2.9a", "han hecho estuvimos")]:
-        q = by_ref(ref)
-        assert q["answers"] == [answer] and len(q["gapParts"]) == 3
-        assert sum(q["gapWordCounts"]) == len(answer.split())
-    for ref in ("62.3.2a", "62.3.3a", "62.3.4a", "62.3.5a"):
-        q = by_ref(ref)
-        assert q["interaction"] == "build" and q["answers"][0].split() and set(q["answers"][0].split()) < set(q["tiles"])
-        assert len(q["tiles"]) - len(q["answers"][0].split()) == 2
+def test_dates_keep_indefinido_and_reject_perfecto():
+    for ref, answer, slip in (("62.1.3", "nació", "ha nacido"), ("62.2.6", "Has visto vi", "he visto"), ("62.2.8", "Has comprado compré", "he comprado")):
+        q = by_ref(NUMBER, ref)
+        assert q["answers"][0] == answer and slip in q["mistakes"]
+        # Вариант Латинской Америки не ошибка, но дата в ответе всё равно требует indefinido.
+        assert all(a.split()[-1] == answer.split()[-1] for a in q["answers"])
+    for answer in ("trabajé", "hice", "compró", "vinieron", "hicieron"):
+        assert by_answer(NUMBER, answer)["answers"] == [answer]
 
 
-def test_typed_groups_are_strict_and_varied():
-    u = unit()
-    assert all(g.get("accentPolicy") == "strict" for g in u["exercises"] if g.get("inlineAnswer"))
-    qs = [q for g in u["exercises"] for q in g["questions"]]
-    assert len(qs) == 36
-    assert len({q["learningAction"] for q in qs}) >= 4
+def test_american_norm_is_a_note_not_a_mistake():
+    soft = [q for q in questions(NUMBER) if q.get("answerWarnings")]
+    assert len(soft) >= 10
+    for q in soft:
+        for value, note in q["answerWarnings"].items():
+            assert value not in q.get("mistakes", {}) and note["source"].startswith("https://www.rae.es/")
+
+
+def test_letter_is_one_text():
+    group = next(g for g in raw_unit(NUMBER)["exercises"] if g["id"] == "62.4")
+    assert group["thread"]["kind"] == "story" and group["questions"][-1]["aside"]
+    tenses = [q["answers"][0].split()[0] in {"ha", "hemos"} for q in group["questions"][:-1]]
+    assert True in tenses and False in tenses
+
+
+def test_images():
+    from PIL import Image
+    for q in [q for g in raw_unit(NUMBER)["exercises"] for q in g["questions"] if q.get("image")]:
+        image = GRAMMAR / q["image"]
+        assert image.is_file() and Image.open(image).size == (384, 384)
+    assert all(q["image"].startswith("data:image/webp;base64,") for q in questions(NUMBER) if q.get("image"))

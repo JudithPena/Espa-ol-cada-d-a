@@ -174,12 +174,61 @@
   "exercises": [
     {
       "id": "62.1",
-      "title": "62.1 · Только что или давно, сегодня или вчера",
-      "instruction": "Выбери форму прошедшего времени по тому, когда случилось событие. Выбирай так, как говорят в большей части Испании.",
+      "title": "62.1 · Пойми, закончился ли период",
+      "instruction": "По форме глагола пойми, идёт ли ещё названный период, а потом выбирай время по ситуации.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Заметь"
+        },
+        {
+          "at": 5,
+          "name": "Собери"
+        }
+      ],
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Выбери время по ситуации и впиши форму глагола.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "comer",
+            "есть"
+          ],
+          [
+            "hacer",
+            "делать"
+          ],
+          [
+            "ir",
+            "идти, ехать"
+          ],
+          [
+            "oír",
+            "слышать"
+          ],
+          [
+            "ver",
+            "видеть, смотреть"
+          ]
+        ]
+      },
       "preview": {
         "source": "___ con Rosa hace poco.",
         "sentenceParts": [
@@ -190,463 +239,896 @@
         "targetPrefix": "",
         "translation": "Мы недавно виделись с Росой."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Вечером ты объясняешь коллеге по телефону, почему тебя не было.",
-          "prompt": "Hoy no ___ a trabajar.",
+          "context": "Расскажи о двух походах в кино.",
+          "prompt": "Hoy ___ al cine con Marta. Ayer ___ con mi hermano.",
           "answers": [
-            "he ido"
+            "he ido fui"
           ],
-          "options": [
-            "he ido",
-            "fui"
+          "explain": "У ir причастие ido, а в indefinido особая форма fui, без знака ударения.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "he ido": {
+              "note": "Вчерашний день закончился, поэтому fui."
+            },
+            "fue": {
+              "note": "Fue — это «он» или «она». О себе — fui."
+            },
+            "fuí": {
+              "note": "Fui пишется без знака ударения."
+            },
+            "iba": {
+              "note": "Iba — форма другого прошедшего времени, она встретится в юните 63. Здесь один поход: fui."
+            }
+          },
+          "answerWarnings": {
+            "fui": {
+              "preferred": "he ido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy fui al cine — норма во многих странах Америки. В Испании день ещё идёт, поэтому говорят he ido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "ir",
+              "идти"
+            ]
           ],
-          "interaction": "gap-choice",
-          "explain": "Hoy — день ещё идёт, поэтому perfecto: he ido. Fui подошло бы к вчерашнему дню.",
-          "sourceRef": "62.1.2",
-          "learningAction": "выбор по контексту",
-          "translation": "Сегодня я не ходил на работу."
+          "gapParts": [
+            "Hoy ",
+            " al cine con Marta. Ayer ",
+            " con mi hermano."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Супруги рассказывают друзьям о поездке.",
-          "prompt": "___ en México el verano de 1998.",
+          "context": "Подруга расспрашивает вас с братом о вчерашнем вечере.",
+          "prompt": "— ¿Qué ___ anoche? — Nada especial, ___ una película.",
           "answers": [
-            "Estuvimos"
+            "hicisteis vimos"
           ],
-          "options": [
-            "Estuvimos",
-            "Hemos estado"
+          "explain": "Вас двое: вопрос звучит с hicisteis, а ответ — с vimos. Вчерашний вечер закончился.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "habéis hecho": {
+              "note": "Anoche — «вчера вечером», этот вечер закончился: hicisteis."
+            },
+            "hemos visto": {
+              "note": "Вчерашний вечер закончился, поэтому vimos."
+            },
+            "hiciste": {
+              "note": "Hiciste — вопрос одному человеку. Вас двое: hicisteis."
+            },
+            "vímos": {
+              "note": "Vimos пишется без знака ударения."
+            }
+          },
+          "answerWarnings": {
+            "hicieron": {
+              "preferred": "hicisteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Qué hicieron anoche? — так спросят двух друзей в Америке. В Испании друзьям говорят hicisteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "translation": "— Что вы делали вчера вечером? — Ничего особенного, смотрели фильм.",
+          "clues": [
+            [
+              "hacer",
+              "делать"
+            ],
+            [
+              "ver",
+              "смотреть"
+            ]
           ],
-          "interaction": "gap-choice",
-          "explain": "Лето 1998 года — названный и давно закончившийся период, поэтому estuvimos.",
-          "sourceRef": "62.1.4",
-          "learningAction": "выбор по контексту",
-          "translation": "Летом 1998 года мы были в Мексике."
+          "gapParts": [
+            "— ¿Qué ",
+            " anoche? — Nada especial, ",
+            " una película."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Сейчас середина февраля.",
-          "prompt": "Este invierno no ___ mucho.",
+          "context": "Рауль прислал открытку, а даты на ней нет.",
+          "prompt": "Когда он это написал?",
           "answers": [
-            "ha nevado"
+            "Зимой"
           ],
-          "options": [
-            "ha nevado",
-            "nevó"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Зима ещё идёт, говорящий внутри этого периода: ha nevado. Nevó сказали бы о прошлой зиме.",
+          "explain": "Ha nevado говорит о периоде, который ещё идёт, значит, зима не закончилась. Летом Рауль написал бы nevó.",
           "sourceRef": "62.1.6",
-          "learningAction": "выбор по контексту",
-          "translation": "Этой зимой снега было немного."
-        },
-        {
-          "context": "Ты слышишь шум и сразу зовёшь соседа по квартире.",
-          "prompt": "¡Qué susto! Hace un momento ___ un ruido en la cocina.",
-          "answers": [
-            "he oído"
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Летом": {
+              "note": "Летом о зиме написали бы nevó: она уже закончилась. А здесь ha nevado."
+            },
+            "По открытке не понять": {
+              "note": "Время выдаёт глагол: ha nevado — это perfecto, зима ещё идёт."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Рауль",
+              "es": "Este invierno no ha nevado mucho."
+            }
+          ],
+          "clues": [
+            [
+              "nevar",
+              "идти (о снеге)"
+            ]
           ],
           "options": [
+            "Зимой",
+            "Летом",
+            "По открытке не понять"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Ты рассказываешь о встречах с Аной.",
+          "prompt": "Как закончить каждую фразу, если говоришь в Испании?",
+          "answers": [
+            "he visto a Ana · vi a Ana · he visto a Ana · vi a Ana · vi a Ana · he visto a Ana"
+          ],
+          "explain": "Слово hace само время не выбирает: минуты и часы сегодня ведут к perfecto, а дни, недели и годы — к indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "he visto a Ana",
+              "vi a Ana"
+            ],
+            "cards": [
+              {
+                "es": "Hace cinco minutos…",
+                "column": 0,
+                "note": "Пять минут назад — это сегодня, почти сейчас."
+              },
+              {
+                "es": "Hace una semana…",
+                "column": 1,
+                "note": "Неделя назад — тот день закончился."
+              },
+              {
+                "es": "Este mes…",
+                "column": 0,
+                "note": "Месяц ещё идёт."
+              },
+              {
+                "es": "El mes pasado…",
+                "column": 1,
+                "note": "Прошлый месяц закончился."
+              },
+              {
+                "es": "Anoche…",
+                "column": 1,
+                "note": "Вчерашний вечер закончился."
+              },
+              {
+                "es": "Esta semana…",
+                "column": 0,
+                "note": "Неделя ещё идёт."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Двое друзей сообщают одну и ту же новость.",
+          "prompt": "Кто сказал верно?",
+          "answers": [
+            "Оба"
+          ],
+          "explain": "Hace poco допускает оба времени: ha tenido звучит как свежая новость, tuvo — как закрытый факт.",
+          "sourceRef": "62.2.2",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Только Луис": {
+              "note": "Ha tenido тоже верно: Ана подаёт это как свежую новость."
+            },
+            "Только Ана": {
+              "note": "Tuvo тоже верно: Луис подаёт это как закрытый факт."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Луис",
+              "es": "Mi vecina tuvo un niño hace poco."
+            },
+            {
+              "who": "Ана",
+              "es": "Mi vecina ha tenido un niño hace poco."
+            }
+          ],
+          "clues": [
+            [
+              "hace poco",
+              "недавно"
+            ]
+          ],
+          "options": [
+            "Оба",
+            "Только Луис",
+            "Только Ана"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Одна и та же фраза, но сказана в разные дни.",
+          "prompt": "Estas Navidades ___ demasiado turrón. Estas Navidades ___ demasiado turrón.",
+          "answers": [
+            "he comido comí"
+          ],
+          "explain": "28 декабря праздники ещё идут, поэтому he comido. В конце января они позади, поэтому comí.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he comido": {
+              "note": "В конце января праздники уже закончились, поэтому comí."
+            },
+            "comió": {
+              "note": "Comió — это «он» или «она». О себе — comí."
+            }
+          },
+          "answerWarnings": {
+            "comí": {
+              "preferred": "he comido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Во многих странах Америки comí скажут и 28 декабря. В Испании праздники ещё идут, поэтому говорят he comido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "situations": [
+            "28 декабря. Впереди ещё Новый год.",
+            "Конец января. Ёлку давно убрали."
+          ],
+          "clues": [
+            [
+              "comer",
+              "есть"
+            ]
+          ],
+          "gapParts": [
+            "Estas Navidades ",
+            " demasiado turrón.\nEstas Navidades ",
+            " demasiado turrón."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Радио сравнивает этот год с прошлым.",
+          "prompt": "Este año ___ menos accidentes. El año pasado ___ más de mil.",
+          "answers": [
+            "ha habido hubo"
+          ],
+          "explain": "Когда haber значит «быть, случаться», форма всегда одна: ha habido и hubo, даже если аварий много.",
+          "sourceRef": "62.2.4+5",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "han habido": {
+              "note": "Haber в значении «быть» стоит только в единственном числе: ha habido."
+            },
+            "hubieron": {
+              "note": "Haber в значении «быть» стоит только в единственном числе: hubo."
+            },
+            "ha habido": {
+              "note": "Прошлый год закончился, поэтому hubo."
+            },
+            "hay": {
+              "note": "Hay — это «есть» сейчас. Прошедшее от hay — ha habido и hubo."
+            }
+          },
+          "answerWarnings": {
+            "hubo": {
+              "preferred": "ha habido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Este año hubo menos accidentes — норма во многих странах Америки. В Испании год ещё идёт, поэтому говорят ha habido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "haber (hay)",
+              "быть, случаться"
+            ]
+          ],
+          "gapParts": [
+            "Este año ",
+            " menos accidentes. El año pasado ",
+            " más de mil."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Шум на кухне! Зови соседа по квартире.",
+          "prompt": "¡Ven! Hace un momento ___ un ruido en la cocina.",
+          "answers": [
             "he oído",
             "oí"
           ],
-          "interaction": "gap-choice",
-          "explain": "Hace un momento — только что, событие связано с моментом речи: he oído.",
+          "explain": "Hace un momento — «только что», поэтому perfecto. В oído над í стоит ударение.",
           "sourceRef": "extra",
           "learningAction": "выбор по контексту",
-          "translation": "Как страшно! Только что я услышал шум на кухне."
-        },
-        {
-          "context": "Рассказ о семье Амалии.",
-          "prompt": "Amalia y sus padres ___ a España hace tres años.",
-          "answers": [
-            "vinieron"
+          "mistakes": {
+            "ha oído": {
+              "note": "Ha oído — это «он» или «она». О себе — he oído."
+            },
+            "oigo": {
+              "note": "Oigo — «слышу» сейчас. Шум был только что: he oído."
+            }
+          },
+          "answerWarnings": {
+            "oí": {
+              "preferred": "he oído",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hace un momento oí un ruido — норма во многих странах Америки. В Испании о том, что было только что, говорят he oído.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "oír",
+              "слышать"
+            ]
           ],
-          "options": [
-            "vinieron",
-            "han venido"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Hace tres años — далёкий для говорящего момент, поэтому vinieron. Han venido подошло бы к переезду, который случился только что.",
-          "sourceRef": "62.1.9",
-          "learningAction": "выбор по контексту",
-          "translation": "Амалия и её родители приехали в Испанию три года назад."
-        },
-        {
-          "context": "Ты рассказываешь о брате.",
-          "prompt": "Este mes mi hermano ___ dos veces al dentista.",
-          "answers": [
-            "ha ido"
-          ],
-          "options": [
-            "ha ido",
-            "fue"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Este mes ещё не закончился, поэтому ha ido. Fue подошло бы к прошлому месяцу.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "В этом месяце мой брат два раза ходил к зубному."
-        },
-        {
-          "context": "Супруги вспоминают свадьбу.",
-          "prompt": "Cuando nos casamos, ___ un viaje por América Central.",
-          "answers": [
-            "hicimos"
-          ],
-          "options": [
-            "hicimos",
-            "hemos hecho"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Cuando nos casamos называет закончившийся момент в прошлом, поэтому hicimos.",
-          "sourceRef": "62.1.12",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда мы поженились, мы съездили в путешествие по Центральной Америке."
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     },
     {
       "id": "62.2",
-      "title": "62.2 · Опыт без даты или событие с датой",
-      "instruction": "Реши, сообщают ли об опыте или называют момент события, и выбери форму. Выбирай так, как говорят в большей части Испании.",
+      "title": "62.2 · Пройди собеседование",
+      "instruction": "Расскажи Нурии об опыте работы: опыт без даты и случай с датой просят разного времени.",
       "theorySections": [
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Нурия",
+        "note": "Октябрь. Ресторан ищет официантов"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Выбери время по ситуации и впиши форму глагола.",
+        "placeholder": "Форма глагола"
+      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Ты на «Вы» спрашиваешь двух гостей из Испании о блюдах Перу.",
-          "prompt": "¿___ alguna vez ceviche?",
+          "context": "За плечами у тебя два ресторана.",
+          "prompt": "___",
           "answers": [
-            "Han comido"
+            "Sí, he trabajado en dos restaurantes."
+          ],
+          "explain": "Дата не названа, важен сам опыт, поэтому he trabajado.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, he trabajado en un restaurante en 2022.": {
+              "note": "Год закрывает период, и perfecto с ним не сочетается.",
+              "reply": "¿En 2022 o ahora? No te entiendo bien."
+            },
+            "Sí, nunca he trabajado en un restaurante.": {
+              "note": "Nunca — это «никогда», а начинается ответ с «да».",
+              "reply": "¿Sí o nunca? No te entiendo bien."
+            }
+          },
+          "retryHint": "Расскажи об опыте вообще, без года.",
+          "lines": [
+            {
+              "es": "Hola, soy Nuria, del restaurante El Faro. Buscamos camareros. ¿Has trabajado alguna vez en un restaurante?"
+            }
           ],
           "options": [
-            "Han comido",
-            "Comieron"
+            "Sí, he trabajado en dos restaurantes.",
+            "Sí, he trabajado en un restaurante en 2022.",
+            "Sí, nunca he trabajado en un restaurante."
           ],
-          "interaction": "gap-choice",
-          "explain": "Alguna vez спрашивает об опыте без даты, поэтому perfecto: han comido.",
-          "sourceRef": "62.1.5",
-          "learningAction": "выбор по контексту",
-          "translation": "Вы когда-нибудь ели севиче?",
+          "interaction": "choice"
+        },
+        {
+          "context": "Последний раз — прошлым летом, в Кадисе.",
+          "prompt": "El verano pasado ___ en un bar de la playa, en Cádiz.",
+          "answers": [
+            "trabajé"
+          ],
+          "explain": "El verano pasado — закрытый период, поэтому indefinido: trabajé, с ударением на é.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "he trabajado": {
+              "note": "Прошлое лето уже закончилось, perfecto здесь не подходит.",
+              "reply": "¿El verano pasado o este?"
+            },
+            "trabajo": {
+              "note": "Trabajo — «работаю» сейчас.",
+              "reply": "¿Todavía trabajas allí?"
+            },
+            "trabajó": {
+              "note": "Trabajó — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermano?"
+            },
+            "trabaje": {
+              "note": "Без знака ударения это уже другая форма глагола."
+            }
+          },
+          "retryHint": "Прошлое лето закончилось, период закрыт. Говори о себе.",
+          "lines": [
+            {
+              "es": "¿Cuándo fue la última vez?",
+              "voice": true
+            }
+          ],
           "clues": [
             [
-              "el ceviche",
-              "севиче, блюдо из сырой рыбы"
+              "trabajar",
+              "работать"
             ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         },
         {
-          "context": "Питер начинает курс испанского с нуля.",
-          "prompt": "Peter no ___ nunca español.",
+          "context": "Самым трудным был июльский вечер со свадьбой.",
+          "prompt": "___",
           "answers": [
-            "ha estudiado"
+            "Sí, en julio servimos a doscientas personas."
           ],
-          "options": [
-            "ha estudiado",
-            "estudió"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Nunca без названного момента — опыт до сегодняшнего дня: ha estudiado.",
-          "sourceRef": "62.1.8",
-          "learningAction": "выбор по контексту",
-          "translation": "Питер никогда не учил испанский."
-        },
-        {
-          "context": "Родители рассказывают о прошлой поездке.",
-          "prompt": "En 2018 mis padres ___ en Japón.",
-          "answers": [
-            "estuvieron"
-          ],
-          "options": [
-            "estuvieron",
-            "han estado"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Год назван, поэтому indefinido: estuvieron. Han estado сообщало бы об опыте без даты.",
+          "explain": "Июль назван и давно закончился, поэтому indefinido: servimos.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "В 2018 году мои родители были в Японии."
-        },
-        {
-          "context": "Журналист спрашивает молодого актёра о его опыте.",
-          "prompt": "¿___ alguna vez en una película?",
-          "answers": [
-            "Has trabajado"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, en julio hemos servido a doscientas personas.": {
+              "note": "Июль закончился, и perfecto с закрытым месяцем не сочетается.",
+              "reply": "¿En julio? Estamos en octubre."
+            },
+            "Sí, en julio sirvieron a doscientas personas.": {
+              "note": "Sirvieron — это «они», а работали там вы с коллегами.",
+              "reply": "¿Quiénes? ¿Y tú?"
+            }
+          },
+          "retryHint": "Сейчас октябрь, июль уже закончился. Говори о себе и коллегах.",
+          "lines": [
+            {
+              "es": "¡Muy bien! ¿Y has servido alguna vez a mucha gente?"
+            }
+          ],
+          "clues": [
+            [
+              "servir",
+              "обслуживать"
+            ]
           ],
           "options": [
-            "Has trabajado",
-            "Trabajaste"
+            "Sí, en julio servimos a doscientas personas.",
+            "Sí, en julio hemos servido a doscientas personas.",
+            "Sí, en julio sirvieron a doscientas personas."
           ],
-          "interaction": "gap-choice",
-          "explain": "Alguna vez — опыт без даты: has trabajado.",
-          "sourceRef": "62.1.11",
-          "learningAction": "выбор по контексту",
-          "translation": "Ты когда-нибудь работал в кино?"
+          "interaction": "choice"
         },
         {
-          "context": "Сестра рассказывает о полёте на воздушном шаре.",
-          "prompt": "El mes pasado mi hermana ___ en globo por primera vez.",
+          "context": "Теперь твой вопрос: были ли у неё раньше официанты-иностранцы?",
+          "prompt": "¿___ alguna vez un camarero extranjero?",
           "answers": [
-            "montó"
+            "Has tenido",
+            "Habéis tenido",
+            "Tuviste"
           ],
-          "options": [
-            "montó",
-            "ha montado"
-          ],
-          "interaction": "gap-choice",
-          "explain": "El mes pasado называет момент, даже если это первый такой опыт: montó.",
+          "explain": "Alguna vez спрашивает об опыте за всё время, поэтому perfecto: has tenido.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "В прошлом месяце моя сестра впервые полетела на воздушном шаре."
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "ha tenido": {
+              "note": "Ha — это «он», «она» или «вы» на usted. С Нурией вы на «ты».",
+              "reply": "¿Quién? ¿El jefe? El jefe soy yo."
+            },
+            "he tenido": {
+              "note": "He говорят о себе, а вопрос — к Нурии.",
+              "reply": "¿Tú? ¿Tienes un restaurante?"
+            },
+            "tienes": {
+              "note": "Tienes — «у тебя есть» сейчас. Спроси о том, что уже было.",
+              "reply": "¿Ahora? Ahora sí, uno."
+            }
+          },
+          "retryHint": "Вопрос к Нурии на «ты», об опыте без даты.",
+          "lines": [
+            {
+              "es": "¡Doscientas! Veo que no te da miedo el trabajo. ¿Tienes alguna pregunta?"
+            }
+          ],
+          "answerWarnings": {
+            "Tuviste": {
+              "preferred": "Has tenido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Tuviste alguna vez…? — так об опыте спрашивают во многих странах Америки. В Испании говорят has tenido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "tener",
+              "иметь"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "В 2023 году у тебя были курсы в Саламанке.",
+          "prompt": "En 2023 ___ un curso en Salamanca.",
+          "answers": [
+            "hice"
+          ],
+          "explain": "Год назван и закончился, поэтому indefinido. У hacer особая основа: hice.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "he hecho": {
+              "note": "2023 год закончился, и perfecto с датой не сочетается.",
+              "reply": "¿En 2023? ¿Y ahora también?"
+            },
+            "hize": {
+              "note": "Перед e здесь пишут другую букву."
+            },
+            "hizo": {
+              "note": "Hizo — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermana?"
+            },
+            "hago": {
+              "note": "Hago — «прохожу» сейчас.",
+              "reply": "¿En 2023? ¡Eso ya pasó!"
+            },
+            "hací": {
+              "note": "У hacer особая основа, по общему правилу эту форму не построить."
+            }
+          },
+          "retryHint": "Год назван, период закрыт. У hacer в этом времени особая основа.",
+          "lines": [
+            {
+              "es": "Sí, ahora trabaja aquí Peter, de Berlín. ¿Y tú? ¿Dónde has aprendido español?"
+            }
+          ],
+          "clues": [
+            [
+              "hacer un curso",
+              "пройти курс"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "С гостями у тебя ни разу не было проблем.",
+          "prompt": "No, ___.",
+          "answers": [
+            "nunca he tenido problemas",
+            "no he tenido nunca problemas",
+            "no he tenido problemas nunca"
+          ],
+          "explain": "Nunca без даты говорит об опыте за всю жизнь, поэтому he tenido. Перед глаголом оно обходится без no.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "nunca no": {
+              "note": "Nunca перед глаголом уже отрицает, второе отрицание лишнее.",
+              "reply": "¿Sí o no? No te entiendo."
+            },
+            "no nunca": {
+              "note": "Перед глаголом остаётся только одно отрицание.",
+              "reply": "¿Sí o no? No te entiendo."
+            },
+            "ha": {
+              "note": "Ha говорят о другом человеке, а Нурия спрашивает о тебе.",
+              "reply": "¿Quién? Yo pregunto por ti."
+            },
+            "tenidos": {
+              "note": "После haber причастие не меняется."
+            }
+          },
+          "retryHint": "Это опыт без даты. «Никогда» перед глаголом обходится без второго отрицания.",
+          "lines": [
+            {
+              "es": "¡Se nota! La última pregunta: ¿has tenido problemas con algún cliente?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Genial! Empiezas el viernes."
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "nunca",
+            "he",
+            "tenido",
+            "problemas",
+            "no",
+            "ha",
+            "tenidos"
+          ]
+        },
+        {
+          "context": "Петер учит испанский. Он записал для Нурии всё, что узнал о тебе.",
+          "prompt": "В какой строке ошибка?",
+          "answers": [
+            "En 2023 ha hecho un curso en Salamanca."
+          ],
+          "explain": "2023 год закончился, поэтому нужно hizo un curso. Закрытая дата и perfecto вместе не стоят.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "Ha trabajado en dos restaurantes.": {
+              "note": "Здесь всё верно: опыт без даты, поэтому ha trabajado."
+            },
+            "El verano pasado trabajó en Cádiz.": {
+              "note": "Здесь всё верно: прошлое лето закончилось, поэтому trabajó."
+            },
+            "Nunca ha tenido problemas.": {
+              "note": "Здесь всё верно: nunca говорит об опыте без даты, поэтому ha tenido."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Ha trabajado en dos restaurantes.",
+            "El verano pasado trabajó en Cádiz.",
+            "En 2023 ha hecho un curso en Salamanca.",
+            "Nunca ha tenido problemas."
+          ],
+          "interaction": "choice"
         }
       ]
     },
     {
       "id": "62.3",
-      "title": "62.3 · Уже сделано или когда это было",
-      "instruction": "Реши, спрашивают о результате к настоящему моменту или о моменте в прошлом, и выбери форму. Выбирай так, как говорят в большей части Испании.",
+      "title": "62.3 · Свяжи вопрос с ответом",
+      "instruction": "Пойми, спрашивают о результате или о дне, и отвечай в нужном времени.",
       "theorySections": [
         3
       ],
-      "questions": [
+      "stages": [
         {
-          "context": "Ты спрашиваешь соседку о её детях.",
-          "prompt": "¿Cuándo ___ tu hijo mayor?",
-          "answers": [
-            "nació"
-          ],
-          "options": [
-            "nació",
-            "ha nacido"
-          ],
-          "interaction": "gap-choice",
-          "explain": "¿Cuándo? спрашивает о моменте в прошлом, а рождение старшего сына давно закончилось: nació.",
-          "sourceRef": "62.1.3",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда родился твой старший сын?"
+          "at": 0,
+          "name": "Заметь"
         },
         {
-          "context": "Ты дал другу фильм и спрашиваешь о нём.",
-          "prompt": "¿___ ya el vídeo que te presté?",
-          "answers": [
-            "Has visto"
-          ],
-          "options": [
-            "Has visto",
-            "Viste"
-          ],
-          "interaction": "gap-choice",
-          "explain": "С ya спрашивают о результате к настоящему моменту: has visto. Presté — отдельное законченное действие.",
-          "sourceRef": "62.1.7",
-          "learningAction": "выбор по контексту",
-          "translation": "Ты уже посмотрел видео, которое я тебе одолжил?"
-        },
-        {
-          "context": "Друзья спрашивают, есть ли у вас диван.",
-          "prompt": "—¿Habéis comprado ya el sofá? —Sí, lo ___ el sábado.",
-          "answers": [
-            "compramos"
-          ],
-          "options": [
-            "compramos",
-            "hemos comprado"
-          ],
-          "interaction": "gap-choice",
-          "explain": "В ответе назван день, el sábado, поэтому indefinido: compramos. Без дня было бы ya lo hemos comprado.",
-          "sourceRef": "extra",
-          "learningAction": "ответ на реплику",
-          "translation": "—Вы уже купили диван? —Да, мы купили его в субботу."
-        },
-        {
-          "context": "В музее открылась новая выставка.",
-          "prompt": "Todavía no ___ la nueva exposición del museo.",
-          "answers": [
-            "he visto"
-          ],
-          "options": [
-            "he visto",
-            "vi"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Todavía no — действие пока не случилось к настоящему моменту: he visto.",
-          "sourceRef": "62.1.10",
-          "learningAction": "выбор по контексту",
-          "translation": "Я ещё не видел новую выставку в музее."
-        },
-        {
-          "context": "Друг уже несколько лет водит машину.",
-          "prompt": "¿Cuándo ___ el carné de conducir?",
-          "answers": [
-            "sacaste"
-          ],
-          "options": [
-            "sacaste",
-            "has sacado"
-          ],
-          "interaction": "gap-choice",
-          "explain": "¿Cuándo? ищет момент в прошлом, и права друг получил давно: sacaste.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда ты получил водительские права?"
+          "at": 2,
+          "name": "Собери"
         }
-      ]
-    },
-    {
-      "id": "62.4",
-      "title": "62.4 · Впиши perfecto или indefinido",
-      "instruction": "Поставь глагол с карточки в pretérito perfecto или pretérito indefinido. В репликах впиши по форме в каждый пропуск. В конце исправь две ошибки.",
-      "theorySections": [
-        0,
-        1,
-        2,
-        3
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму глагола: для perfecto — haber и причастие. Знак ударения обязателен.",
+        "instruction": "Выбери время по ситуации и впиши форму глагола.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "¿___ alguna vez en globo?",
-        "sentenceParts": [
-          "¿",
-          " alguna vez en globo?"
-        ],
-        "answer": "Han montado",
-        "targetPrefix": "",
-        "translation": "Вы когда-нибудь летали на воздушном шаре?"
-      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Ты рассказываешь новость о сестре.",
-          "prompt": "Mi hermana ___ un niño hace poco.",
+          "context": "Соседка видит у двери твой чемодан.",
+          "prompt": "Что она думает о твоём возвращении?",
           "answers": [
-            "ha tenido",
-            "tuvo"
+            "Оно было сегодня"
           ],
-          "explain": "С hace poco возможны оба времени: ha tenido подаёт рождение как свежую новость, tuvo — как событие, уже отделённое от сегодняшнего дня.",
+          "explain": "С cuándo обычно стоит indefinido. Has vuelto спрашивают, когда уверены, что всё случилось сегодня.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Оно было на прошлой неделе": {
+              "note": "О прошлой неделе она спросила бы cuándo volviste. Has vuelto — это о сегодняшнем дне."
+            },
+            "Оно будет завтра": {
+              "note": "Has vuelto — прошедшее время: чемодан уже стоит у двери."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Соседка",
+              "es": "¿Cuándo has vuelto?"
+            }
+          ],
           "clues": [
             [
-              "tener",
-              "иметь; tener un niño — родить ребёнка"
+              "volver",
+              "возвращаться"
             ]
           ],
-          "translation": "Моя сестра недавно родила мальчика.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
+          "options": [
+            "Оно было сегодня",
+            "Оно было на прошлой неделе",
+            "Оно будет завтра"
           ],
-          "sourceRef": "62.2.2",
-          "learningAction": "воспроизведение"
+          "interaction": "choice"
         },
         {
-          "context": "Ты рассказываешь о выходных у Росаны.",
-          "prompt": "Rosana nos ___ a su chalé el fin de semana pasado.",
+          "context": "Друзья говорят о новом фильме.",
+          "prompt": "На какой вопрос отвечает каждая реплика?",
           "answers": [
-            "invitó"
+            "¿Cuándo la viste? · ¿La has visto ya? · ¿Cuándo la viste? · ¿La has visto ya? · ¿Cuándo la viste? · ¿La has visto ya?"
           ],
-          "explain": "El fin de semana pasado — закончившийся период: invitó. Rosana — ella, окончание -ó со знаком ударения.",
-          "clues": [
-            [
-              "invitar",
-              "приглашать"
+          "explain": "Ya спрашивает о результате, поэтому perfecto. Cuándo ищет день в прошлом, поэтому indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "¿La has visto ya?",
+              "¿Cuándo la viste?"
+            ],
+            "cards": [
+              {
+                "es": "El martes por la tarde.",
+                "column": 1,
+                "note": "Назван день, значит, спросили когда."
+              },
+              {
+                "es": "No, todavía no.",
+                "column": 0,
+                "note": "Todavía no — «ещё не»: спросили о результате."
+              },
+              {
+                "es": "Hace dos semanas.",
+                "column": 1,
+                "note": "Назван срок, значит, спросили когда."
+              },
+              {
+                "es": "Sí, y me ha gustado mucho.",
+                "column": 0,
+                "note": "Да или нет — это ответ о результате."
+              },
+              {
+                "es": "En agosto, con mi hermana.",
+                "column": 1,
+                "note": "Назван месяц, значит, спросили когда."
+              },
+              {
+                "es": "No, pero he leído el libro.",
+                "column": 0,
+                "note": "Да или нет — это ответ о результате."
+              }
             ]
-          ],
-          "translation": "Росана пригласила нас на свою дачу в прошлые выходные.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.3",
-          "learningAction": "воспроизведение"
+          }
         },
         {
-          "context": "Сейчас ноябрь. Подводят итоги года на дорогах.",
-          "prompt": "Este año ___ menos accidentes en las carreteras.",
-          "answers": [
-            "ha habido"
-          ],
-          "explain": "Este año ещё идёт: perfecto от hay — ha habido. Форма не меняется по числу, даже если аварий много.",
-          "clues": [
-            [
-              "haber (hay)",
-              "быть, иметься"
-            ]
-          ],
-          "translation": "В этом году на дорогах было меньше аварий.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.4",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Урок истории.",
-          "prompt": "El siglo pasado ___ dos guerras mundiales.",
-          "answers": [
-            "hubo"
-          ],
-          "explain": "El siglo pasado — закончившийся период: indefinido от hay — hubo, тоже в единственном числе.",
-          "clues": [
-            [
-              "haber (hay)",
-              "быть, иметься"
-            ]
-          ],
-          "translation": "В прошлом веке было две мировые войны.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.5",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Ты спрашиваешь подругу об Ане, она отвечает.",
-          "prompt": "—¿___ a Ana? —Sí, la ___ el domingo.",
+          "context": "Марта ищет Ану и спрашивает подругу.",
+          "prompt": "— ¿___ a Ana? — Sí, la ___ el domingo.",
           "answers": [
             "Has visto vi"
           ],
-          "explain": "Вопрос без даты — о результате к сегодняшнему дню: has visto. В ответе назван день, el domingo: vi.",
+          "explain": "Вопрос без даты — perfecto. В ответе назван день, поэтому vi, без знака ударения.",
+          "sourceRef": "62.2.6",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he visto": {
+              "note": "He visto говорят о себе и без даты. Вопрос звучит с has visto, а с el domingo нужно vi."
+            },
+            "ha visto": {
+              "note": "Ha visto — это «он» или «она». Вопрос к собеседнику на «ты»: has visto."
+            },
+            "ví": {
+              "note": "Vi пишется без знака ударения."
+            },
+            "vio": {
+              "note": "Vio — это «он» или «она». О себе — vi."
+            }
+          },
+          "answerWarnings": {
+            "viste": {
+              "preferred": "Has visto",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Viste a Ana? — так спросят во многих странах Америки. В Испании без даты говорят has visto.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "translation": "— Ты видела Ану? — Да, я видела её в воскресенье.",
+          "clues": [
+            [
+              "ver",
+              "видеть"
+            ]
+          ],
           "gapParts": [
-            "—¿",
-            " a Ana? —Sí, la ",
+            "— ¿",
+            " a Ana? — Sí, la ",
             " el domingo."
           ],
           "gapWordCounts": [
             2,
             1
           ],
-          "clues": [
-            [
-              "ver",
-              "видеть: вопрос — tú, ответ — yo"
-            ]
-          ],
-          "translation": "—Ты видела Ану? —Да, я видела её в воскресенье.",
           "inputChars": [
             "á",
             "é",
@@ -655,72 +1137,52 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "62.2.6",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Ты спрашиваешь двух подруг о путешествиях.",
-          "prompt": "—¿___ alguna vez en América del Sur? —Sí, hace cuatro años ___ en Uruguay.",
+          "context": "Завтра матч. Два друга проверяют, всё ли готово.",
+          "prompt": "— ¿___ ya las entradas? — Claro, las ___ hace dos semanas.",
           "answers": [
-            "Habéis estado estuvimos"
+            "Has comprado compré"
           ],
-          "explain": "Alguna vez — опыт без даты: habéis estado. Hace cuatro años называет момент: estuvimos.",
-          "gapParts": [
-            "—¿",
-            " alguna vez en América del Sur? —Sí, hace cuatro años ",
-            " en Uruguay."
-          ],
-          "gapWordCounts": [
-            2,
-            1
-          ],
+          "explain": "Ya спрашивает о результате: has comprado. Две недели назад — закрытое время: compré.",
+          "sourceRef": "62.2.8",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he comprado": {
+              "note": "He comprado говорят о себе и без даты. Вопрос звучит с has comprado, а с hace dos semanas нужно compré."
+            },
+            "compró": {
+              "note": "Compró — это «он» или «она». О себе — compré."
+            },
+            "compre": {
+              "note": "Без знака ударения это другая форма. Здесь compré."
+            }
+          },
+          "answerWarnings": {
+            "compraste": {
+              "preferred": "Has comprado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Ya compraste las entradas? — так спросят во многих странах Америки. В Испании с ya говорят has comprado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "translation": "— Ты уже купил билеты? — Конечно, я купил их две недели назад.",
           "clues": [
             [
-              "estar",
-              "быть: вопрос — vosotras, ответ — nosotras"
+              "comprar",
+              "покупать"
             ]
           ],
-          "translation": "—Вы когда-нибудь бывали в Южной Америке? —Да, четыре года назад мы были в Уругвае.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.7",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Друзья собираются на футбольный матч.",
-          "prompt": "—¿___ las entradas para el partido? —Por supuesto. Las ___ hace dos semanas.",
-          "answers": [
-            "Has sacado compré"
-          ],
-          "explain": "Вопрос о результате к настоящему моменту — has sacado. Hace dos semanas называет момент покупки: compré.",
           "gapParts": [
-            "—¿",
-            " las entradas para el partido? —Por supuesto. Las ",
+            "— ¿",
+            " ya las entradas? — Claro, las ",
             " hace dos semanas."
           ],
           "gapWordCounts": [
             2,
             1
           ],
-          "clues": [
-            [
-              "sacar",
-              "здесь: купить (билеты) — tú"
-            ],
-            [
-              "comprar",
-              "покупать — yo"
-            ]
-          ],
-          "translation": "—Ты купил билеты на матч? —Конечно. Я купил их две недели назад.",
           "inputChars": [
             "á",
             "é",
@@ -729,93 +1191,34 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "62.2.8",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Сентябрь. Ты на «Вы» спрашиваешь пару о лете, они отвечают.",
-          "prompt": "—¿Qué ___ este verano? —En julio ___ en Cancún.",
+          "context": "Соседка рассказывает о своих взрослых детях.",
+          "prompt": "¿Cuándo ___ tu hijo mayor?",
           "answers": [
-            "han hecho estuvimos"
+            "nació"
           ],
-          "explain": "Este verano — период, который говорящий считает ещё своим, поэтому han hecho. En julio называет закончившийся месяц: estuvimos.",
-          "gapParts": [
-            "—¿Qué ",
-            " este verano? —En julio ",
-            " en Cancún."
-          ],
-          "gapWordCounts": [
-            2,
-            1
-          ],
-          "clues": [
-            [
-              "hacer",
-              "делать — ustedes"
-            ],
-            [
-              "estar",
-              "быть — nosotros"
-            ]
-          ],
-          "translation": "—Что вы делали этим летом? —В июле мы были в Канкуне.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.9a",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Пара продолжает рассказ о поездке в Канкун.",
-          "prompt": "En julio estuvimos en Cancún. Lo ___ estupendamente.",
-          "answers": [
-            "pasamos",
-            "hemos pasado"
-          ],
-          "explain": "Lo pasamos — оценка той поездки в июле, она уже закончилась. Lo hemos pasado тоже возможно, если пара оценивает всё лето, которое для неё ещё не кончилось.",
-          "clues": [
-            [
-              "pasarlo bien",
-              "хорошо провести время — nosotros"
-            ]
-          ],
-          "translation": "В июле мы были в Канкуне. Мы отлично провели время.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.2.9b",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Исправь выделенную форму глагола.",
-          "prompt": "Ayer ___ con mis abuelos.",
-          "answers": [
-            "comí"
-          ],
-          "explain": "Ayer — закончившийся день, perfecto с ним не ставят: comí.",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Ayer ",
-            "he comido",
-            " con mis abuelos."
-          ],
-          "inputFormat": {
-            "instruction": "Впиши только исправленную форму глагола. Знак ударения обязателен.",
-            "placeholder": "Форма глагола"
+          "explain": "Cuándo ищет день или год в прошлом, поэтому indefinido: nació, с ударением на ó.",
+          "sourceRef": "62.1.3",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "ha nacido": {
+              "note": "Ha nacido скажут о ребёнке, который родился сегодня. Старший сын соседки уже взрослый: nació."
+            },
+            "naciste": {
+              "note": "Naciste — вопрос о самой соседке. О её сыне — nació."
+            },
+            "nací": {
+              "note": "Nací говорят о себе. О сыне соседки — nació."
+            }
           },
+          "clues": [
+            [
+              "nacer",
+              "рождаться"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -824,28 +1227,32 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "extra",
-          "learningAction": "исправление ошибки"
+          ]
         },
         {
-          "context": "Исправь выделенную форму глагола в ответе.",
-          "prompt": "—¿Has hablado ya con la directora? —Sí, ___ con ella el lunes.",
-          "translation": "— Ты уже поговорил с директрисой? — Да, я поговорил с ней в понедельник.",
+          "context": "Коллега отвечает на вопрос. В ответе одна ошибка, исправь её.",
+          "prompt": "— ¿Has hablado ya con la directora? — Sí, ___ con ella el lunes.",
           "answers": [
             "hablé"
           ],
-          "explain": "Вопрос с ya стоит в perfecto, но ответ называет день, el lunes, поэтому indefinido: hablé.",
+          "explain": "Вопрос с ya — о результате, а в ответе назван день, поэтому hablé.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "habló": {
+              "note": "Habló — это «он» или «она». Коллега говорит о себе: hablé."
+            },
+            "hable": {
+              "note": "Без знака ударения это другая форма. Здесь hablé."
+            }
+          },
           "sourceLabel": "Фраза с ошибкой",
           "sourceParts": [
-            "—¿Has hablado ya con la directora? —Sí, ",
+            "— ¿Has hablado ya con la directora? — Sí, ",
             "he hablado",
             " con ella el lunes."
           ],
-          "inputFormat": {
-            "instruction": "Впиши только исправленную форму глагола. Знак ударения обязателен.",
-            "placeholder": "Форма глагола"
-          },
+          "translation": "— Ты уже поговорил с директором? — Да, я поговорил с ней в понедельник.",
           "inputChars": [
             "á",
             "é",
@@ -854,58 +1261,463 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "62.4",
+      "title": "62.4 · Допиши письмо Лусии",
+      "instruction": "Впиши глаголы в письмо: время подскажет не одно слово, а весь рассказ.",
+      "theorySections": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Собери"
+        },
+        {
+          "at": 7,
+          "name": "Заметь"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "Письмо Лусии",
+        "note": "Декабрь"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Выбери время по ситуации и впиши форму глагола.",
+        "placeholder": "Форма глагола"
+      },
+      "revision": 2,
+      "questions": [
+        {
+          "context": "Лусия начинает с главного.",
+          "prompt": "Este año mi vida ___ mucho.",
+          "answers": [
+            "ha cambiado",
+            "cambió"
           ],
+          "explain": "Год ещё идёт, и всё изменилось к сегодняшнему дню, поэтому ha cambiado.",
           "sourceRef": "extra",
-          "learningAction": "исправление ошибки"
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he cambiado": {
+              "note": "He cambiado — «я изменилась». Изменилась жизнь, поэтому ha cambiado."
+            },
+            "cambia": {
+              "note": "Cambia — «меняется» сейчас. Лусия подводит итог: ha cambiado."
+            }
+          },
+          "lines": [
+            {
+              "es": "¡Hola! ¿Qué tal todo? Yo tengo muchas noticias."
+            }
+          ],
+          "answerWarnings": {
+            "cambió": {
+              "preferred": "ha cambiado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Este año mi vida cambió — норма во многих странах Америки. В Испании год ещё идёт, поэтому говорят ha cambiado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "cambiar",
+              "меняться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Дальше — события по месяцам.",
+          "prompt": "En enero ___ la oficina y en marzo ___ una librería con mi hermana.",
+          "answers": [
+            "dejé abrimos",
+            "dejé abrí"
+          ],
+          "explain": "Январь и март закончились, поэтому indefinido: dejé, abrimos.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he dejado": {
+              "note": "Январь давно закончился, поэтому dejé."
+            },
+            "hemos abierto": {
+              "note": "Март давно закончился, поэтому abrimos."
+            },
+            "he abierto": {
+              "note": "Март давно закончился, поэтому abrimos или abrí."
+            },
+            "dejó": {
+              "note": "Dejó — это «он» или «она». Лусия пишет о себе: dejé."
+            }
+          },
+          "clues": [
+            [
+              "dejar",
+              "уходить, бросать"
+            ],
+            [
+              "abrir",
+              "открывать"
+            ]
+          ],
+          "gapParts": [
+            "En enero ",
+            " la oficina y en marzo ",
+            " una librería con mi hermana."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сколько книг сёстры продали к этому дню?",
+          "prompt": "Hasta ahora ___ más de tres mil libros.",
+          "answers": [
+            "hemos vendido",
+            "vendimos"
+          ],
+          "explain": "Hasta ahora — «до сих пор»: счёт ещё идёт, поэтому hemos vendido.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "han vendido": {
+              "note": "Han vendido — это «они». Лусия пишет о себе и сестре: hemos vendido."
+            },
+            "he vendido": {
+              "note": "Магазин у них с сестрой общий, поэтому hemos vendido."
+            }
+          },
+          "answerWarnings": {
+            "vendimos": {
+              "preferred": "hemos vendido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hasta ahora vendimos… — норма во многих странах Америки. В Испании счёт ещё идёт, поэтому говорят hemos vendido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "vender",
+              "продавать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Начало было скромным.",
+          "prompt": "El primer día solo ___ cuatro personas.",
+          "answers": [
+            "vinieron"
+          ],
+          "explain": "Первый день был в марте и закончился. У venir особая основа: vinieron.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "han venido": {
+              "note": "Первый день давно закончился, поэтому vinieron."
+            },
+            "vino": {
+              "note": "Vino — об одном человеке. Пришли четверо: vinieron."
+            },
+            "venieron": {
+              "note": "У venir в indefinido особая основа vin-: vinieron."
+            }
+          },
+          "clues": [
+            [
+              "venir",
+              "приходить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сейчас всё иначе.",
+          "prompt": "Pero esta semana ___ cola todos los días.",
+          "answers": [
+            "ha habido",
+            "hubo"
+          ],
+          "explain": "Неделя ещё идёт, поэтому perfecto. Haber в значении «быть» стоит только в единственном числе: ha habido.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "han habido": {
+              "note": "Haber в значении «быть» стоит только в единственном числе: ha habido."
+            },
+            "hay": {
+              "note": "Hay — «есть» сейчас. Лусия говорит о прошедших днях недели: ha habido."
+            },
+            "ha sido": {
+              "note": "«Быть, иметься» — это haber: ha habido cola."
+            }
+          },
+          "answerWarnings": {
+            "hubo": {
+              "preferred": "ha habido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Esta semana hubo cola — норма во многих странах Америки. В Испании неделя ещё идёт, поэтому говорят ha habido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "haber (hay)",
+              "быть"
+            ],
+            [
+              "cola",
+              "очередь"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "О магазине узнали на радио.",
+          "prompt": "Hace dos semanas nos ___ una entrevista.",
+          "answers": [
+            "hicieron"
+          ],
+          "explain": "Две недели назад — закрытое время. Кто брал интервью, не сказано, поэтому форма «они»: hicieron.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "han hecho": {
+              "note": "Две недели назад — закрытое время, поэтому hicieron."
+            },
+            "hicimos": {
+              "note": "Nos — «у нас». Интервью брали журналисты, поэтому hicieron."
+            },
+            "hizo": {
+              "note": "Кто именно брал интервью, не сказано, поэтому форма «они»: hicieron."
+            }
+          },
+          "clues": [
+            [
+              "hacer una entrevista",
+              "брать интервью"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "И самая свежая новость.",
+          "prompt": "Hoy nos ___ un periodista de la televisión, pero todavía no le ___.",
+          "answers": [
+            "ha escrito hemos contestado",
+            "ha escrito he contestado"
+          ],
+          "explain": "Hoy ещё идёт, а todavía no говорит о результате к этой минуте. Поэтому дважды perfecto.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "ha escribido": {
+              "note": "У escribir особое причастие: escrito."
+            },
+            "han escrito": {
+              "note": "Журналист один, поэтому ha escrito."
+            },
+            "ha contestado": {
+              "note": "Ответить должны Лусия с сестрой, поэтому hemos contestado."
+            }
+          },
+          "after": [
+            {
+              "es": "¿Y tú? Cuéntame tu año. Un abrazo, Lucía."
+            }
+          ],
+          "answerWarnings": {
+            "escribió": {
+              "preferred": "ha escrito",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy nos escribió un periodista — норма во многих странах Америки. В Испании день ещё идёт, поэтому говорят ha escrito.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "contestamos": {
+              "preferred": "hemos contestado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Todavía no le contestamos — так говорят во многих странах Америки. В Испании с todavía no говорят hemos contestado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "escribir",
+              "писать"
+            ],
+            [
+              "contestar",
+              "отвечать"
+            ]
+          ],
+          "gapParts": [
+            "Hoy nos ",
+            " un periodista de la televisión, pero todavía no le ",
+            "."
+          ],
+          "gapWordCounts": [
+            2,
+            2
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Письмо дочитано. Проверь, всё ли в нём ясно.",
+          "prompt": "Какая новость самая свежая?",
+          "answers": [
+            "Написал журналист с телевидения"
+          ],
+          "explain": "Журналист написал сегодня: ha escrito. Интервью было две недели назад, а магазин открылся в марте.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "На радио взяли интервью": {
+              "note": "Интервью было две недели назад: hicieron. Журналист написал сегодня."
+            },
+            "Сёстры открыли магазин": {
+              "note": "Магазин открылся в марте: abrimos. Журналист написал сегодня."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Написал журналист с телевидения",
+            "На радио взяли интервью",
+            "Сёстры открыли магазин"
+          ],
+          "interaction": "choice"
         }
       ]
     },
     {
       "id": "62.5",
-      "title": "62.5 · Расспроси Арнальдо и Майте об отпуске",
-      "instruction": "Арнальдо и Майте неделю отдыхают в Испании. Собери из слов вопрос друзей, затем впиши глагол в ответ пары.",
+      "title": "62.5 · Расспроси друзей об отпуске",
+      "instruction": "Узнай, что Арнальдо и Майте уже успели, а потом расскажи о себе.",
       "theorySections": [
         3
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        },
+        {
+          "at": 6,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Арнальдо и Майте",
+        "note": "Неделя в Испании, сегодня пятница"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только форму глагола в ответе Арнальдо и Майте. Знак ударения обязателен.",
+        "instruction": "Выбери время по ситуации и впиши форму глагола.",
         "placeholder": "Форма глагола"
       },
-      "preview": {
-        "source": "—¿Habéis estado ya en Barcelona? —Sí, ___ el miércoles.",
-        "sentenceParts": [
-          "—¿Habéis estado ya en Barcelona? —Sí, ",
-          " el miércoles."
-        ],
-        "answer": "estuvimos",
-        "targetPrefix": "",
-        "translation": "—Вы уже были в Барселоне? —Да, мы были там в среду."
-      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Друзья хотят узнать, пробовала ли пара кокидо.",
-          "prompt": "Собери вопрос о кокидо.",
+          "context": "Косидо — мадридское рагу с нутом. Узнай, пробовали ли они его.",
+          "prompt": "¿___?",
           "answers": [
             "habéis probado ya el cocido",
             "ya habéis probado el cocido",
             "habéis probado el cocido ya"
           ],
-          "interaction": "build",
-          "tiles": [
-            "habéis",
-            "probado",
-            "ya",
-            "el",
-            "cocido",
-            "probasteis",
-            "has"
-          ],
-          "explain": "Друзья спрашивают обоих — vosotros, о результате к настоящему моменту с ya: habéis probado. Probasteis подошло бы к вопросу о конкретном дне.",
-          "sourceRef": "62.3.2a",
+          "explain": "Ya спрашивает о результате, поэтому perfecto. Друзей двое: habéis probado.",
+          "sourceRef": "62.3.2",
           "learningAction": "построение фразы",
+          "mistakes": {
+            "has": {
+              "note": "Has — вопрос одному человеку, а друзей двое.",
+              "reply": "¿Quién? ¿Arnaldo o yo?"
+            },
+            "habéis ya": {
+              "note": "Слово ya не заходит внутрь пары haber и причастия."
+            },
+            "probados": {
+              "note": "После haber причастие не меняется, даже если друзей двое."
+            }
+          },
+          "retryHint": "Вопрос сразу двоим друзьям. «Уже» не заходит внутрь пары haber и причастия.",
+          "lines": [
+            {
+              "es": "¡Hola! Ya estamos en Madrid. ¡Cuánta comida rica!"
+            }
+          ],
           "clues": [
             [
               "probar",
@@ -913,74 +1725,66 @@
             ],
             [
               "el cocido",
-              "густое мясное рагу с нутом"
+              "косидо"
             ]
-          ]
-        },
-        {
-          "context": "Кокидо пара попробовала в понедельник.",
-          "prompt": "—Sí, lo ___ el lunes.",
-          "answers": [
-            "probamos"
-          ],
-          "explain": "Назван день, el lunes, поэтому indefinido. Отвечают двое о себе — nosotros: probamos.",
-          "translation": "—Да, мы попробовали его в понедельник.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.3.2b",
-          "learningAction": "ответ на реплику",
-          "clues": [
-            [
-              "probar",
-              "пробовать"
-            ]
-          ]
-        },
-        {
-          "context": "Друзья спрашивают о музее Прадо.",
-          "prompt": "Собери вопрос о музее Прадо.",
-          "answers": [
-            "habéis visitado ya el Museo del Prado",
-            "ya habéis visitado el Museo del Prado",
-            "habéis visitado el Museo del Prado ya"
           ],
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
             "habéis",
-            "visitado",
+            "probado",
             "ya",
             "el",
-            "Museo",
-            "del",
-            "Prado",
-            "visitasteis",
-            "hemos"
-          ],
-          "explain": "Вопрос к двоим о результате к настоящему моменту: habéis visitado. Hemos — форма для «мы», а спрашивают их.",
-          "sourceRef": "62.3.3a",
-          "learningAction": "построение фразы",
-          "clues": [
-            [
-              "visitar",
-              "посещать"
-            ]
+            "cocido",
+            "has",
+            "probados"
           ]
         },
         {
-          "context": "В музее пара была во вторник утром.",
-          "prompt": "—Sí, lo ___ el martes por la mañana.",
+          "context": "Спроси, где это было.",
+          "prompt": "¿Dónde lo ___?",
           "answers": [
-            "visitamos"
+            "comisteis",
+            "comieron",
+            "probasteis"
           ],
-          "explain": "El martes por la mañana — названный момент: visitamos. Lo заменяет el Museo del Prado.",
-          "translation": "—Да, мы побывали в нём во вторник утром.",
+          "explain": "Друзья назвали день, и он закончился, поэтому indefinido. Их двое: comisteis.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "habéis comido": {
+              "note": "Они назвали понедельник, и этот день закончился.",
+              "reply": "¿Hoy? Hoy hemos comido pizza."
+            },
+            "comiste": {
+              "note": "Comiste — вопрос одному человеку, а друзей двое.",
+              "reply": "¿Quién? ¿Arnaldo o yo?"
+            },
+            "coméis": {
+              "note": "Coméis — «едите» сейчас или обычно.",
+              "reply": "¿Todos los días? ¡No, qué va!"
+            }
+          },
+          "retryHint": "Понедельник закончился, период закрыт. Друзей двое, и вы на «ты».",
+          "lines": [
+            {
+              "es": "¡Sí! Lo probamos el lunes."
+            }
+          ],
+          "answerWarnings": {
+            "comieron": {
+              "preferred": "comisteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Dónde lo comieron? — так спросят друзей в Америке. В Испании друзьям говорят comisteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "clues": [
+            [
+              "comer",
+              "есть"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -989,106 +1793,136 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "62.3.3b",
-          "learningAction": "ответ на реплику",
-          "clues": [
-            [
-              "visitar",
-              "посещать"
-            ]
           ]
         },
         {
-          "context": "Друзья спрашивают о подарках для семьи.",
-          "prompt": "Собери вопрос о подарках.",
-          "answers": [
-            "habéis comprado ya los regalos",
-            "ya habéis comprado los regalos",
-            "habéis comprado los regalos ya"
-          ],
-          "interaction": "build",
-          "tiles": [
-            "habéis",
-            "comprado",
-            "ya",
-            "los",
-            "regalos",
-            "comprasteis",
-            "han"
-          ],
-          "explain": "Обращаются к двоим на «ты» — vosotros: habéis comprado. Han подошло бы к вопросу на «Вы» или о других людях.",
-          "sourceRef": "62.3.4a",
-          "learningAction": "построение фразы",
-          "clues": [
-            [
-              "comprar",
-              "покупать"
-            ]
-          ]
-        },
-        {
-          "context": "Подарков пара ещё не купила.",
-          "prompt": "—No, todavía no los ___.",
-          "answers": [
-            "hemos comprado"
-          ],
-          "explain": "Todavía no — действие пока не выполнено, поэтому perfecto: hemos comprado. Los заменяет los regalos.",
-          "translation": "—Нет, мы их ещё не купили.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "62.3.4b",
-          "learningAction": "ответ на реплику",
-          "clues": [
-            [
-              "comprar",
-              "покупать"
-            ]
-          ]
-        },
-        {
-          "context": "Друзья спрашивают о поездке в Севилью.",
-          "prompt": "Собери вопрос о Севилье.",
+          "context": "В Севилью ходит скоростной поезд. Узнай, успели ли они туда.",
+          "prompt": "¿___?",
           "answers": [
             "habéis ido ya a Sevilla",
             "ya habéis ido a Sevilla",
             "habéis ido a Sevilla ya"
           ],
+          "explain": "Куда? — a Sevilla. Вопрос о результате с ya, поэтому habéis ido.",
+          "sourceRef": "62.3.5",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "en": {
+              "note": "En отвечает на вопрос «где?», а здесь «куда?».",
+              "reply": "¿Cómo? No te entendemos."
+            },
+            "has": {
+              "note": "Has — вопрос одному человеку, а друзей двое.",
+              "reply": "¿Quién? ¿Arnaldo o yo?"
+            },
+            "habéis ya": {
+              "note": "Слово ya не заходит внутрь пары haber и причастия."
+            }
+          },
+          "retryHint": "Вопрос двоим друзьям. После ir нужен предлог направления.",
+          "lines": [
+            {
+              "es": "En una taberna del centro. El martes visitamos el Prado y el miércoles, Toledo."
+            }
+          ],
           "interaction": "build",
+          "normalize": "phrase",
           "tiles": [
             "habéis",
             "ido",
             "ya",
             "a",
             "Sevilla",
-            "fuisteis",
-            "en"
-          ],
-          "explain": "Ya — вопрос о результате: habéis ido. После ir нужен предлог a, а не en.",
-          "sourceRef": "62.3.5a",
-          "learningAction": "построение фразы",
-          "clues": [
-            [
-              "ir",
-              "ехать, идти"
-            ]
+            "en",
+            "has"
           ]
         },
         {
-          "context": "В Севилью пара ездила вчера.",
-          "prompt": "—Sí, ___ ayer.",
+          "context": "Твоя поездка в Севилью была в 2019 году.",
+          "prompt": "___",
           "answers": [
-            "fuimos"
+            "Sí, estuve en 2019."
           ],
-          "explain": "Ayer — закончившийся день: indefinido от ir — fuimos.",
-          "translation": "—Да, мы ездили туда вчера.",
+          "explain": "Спросили об опыте в perfecto, но год закрывает период, поэтому в ответе estuve.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, he estado en 2019.": {
+              "note": "Год закрывает период, и perfecto с ним не сочетается.",
+              "reply": "¿En 2019? ¿Y después también?"
+            },
+            "Sí, estuvo en 2019.": {
+              "note": "Estuvo — это «он» или «она».",
+              "reply": "¿Quién? ¿Tu hermana?"
+            }
+          },
+          "retryHint": "Год назван, период закрыт. Говори о себе.",
+          "lines": [
+            {
+              "es": "Sí, fuimos ayer. ¡Qué bonita es! ¿Tú has estado alguna vez?"
+            }
+          ],
+          "options": [
+            "Sí, estuve en 2019.",
+            "Sí, he estado en 2019.",
+            "Sí, estuvo en 2019."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Скоро им домой. Узнай, готовы ли подарки для семьи.",
+          "prompt": "¿___ ya los regalos?",
+          "answers": [
+            "Habéis comprado",
+            "Han comprado",
+            "Comprasteis",
+            "Compraron"
+          ],
+          "explain": "Ya спрашивает о результате к этой минуте, поэтому habéis comprado.",
+          "sourceRef": "62.3.4",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "has comprado": {
+              "note": "Has — вопрос одному человеку, а друзей двое.",
+              "reply": "¿Quién? ¿Arnaldo o yo?"
+            },
+            "hemos comprado": {
+              "note": "Hemos — это «мы». Получилось, что подарки покупали вы вместе.",
+              "reply": "¿Nosotros y tú? ¡Si estás en casa!"
+            }
+          },
+          "retryHint": "Спроси о результате к этой минуте. Друзей двое, и вы на «ты».",
+          "lines": [
+            {
+              "es": "¡Qué suerte! Nosotros volvemos a casa el domingo."
+            }
+          ],
+          "answerWarnings": {
+            "Comprasteis": {
+              "preferred": "Habéis comprado",
+              "message": "Так говорят не везде",
+              "explanation": "¿Comprasteis ya los regalos? — так говорят в Галисии и Астурии. В большей части Испании с ya спрашивают habéis comprado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "Compraron": {
+              "preferred": "Habéis comprado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Ya compraron los regalos? — так спросят друзей в Америке. В большей части Испании говорят habéis comprado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "Han comprado": {
+              "preferred": "Habéis comprado",
+              "message": "Так говорят на «вы»",
+              "explanation": "Han comprado — вопрос на ustedes. С друзьями в Испании говорят habéis comprado.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "clues": [
+            [
+              "comprar",
+              "покупать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1097,14 +1931,135 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Посоветуй туррон: его на прошлой неделе покупала твоя сестра.",
+          "prompt": "¡Turrón! Mi hermana lo ___ la semana pasada.",
+          "answers": [
+            "compró"
           ],
-          "sourceRef": "62.3.5b",
+          "explain": "Прошлая неделя закончилась, поэтому indefinido. О сестре — compró, с ударением на ó.",
+          "sourceRef": "extra",
           "learningAction": "ответ на реплику",
+          "mistakes": {
+            "ha comprado": {
+              "note": "Прошлая неделя закончилась, perfecto здесь не подходит.",
+              "reply": "¿Esta semana o la pasada?"
+            },
+            "compro": {
+              "note": "Без знака ударения это «я покупаю».",
+              "reply": "¿Tú? ¿Y tu hermana?"
+            },
+            "compré": {
+              "note": "Compré говорят о себе, а туррон покупала сестра.",
+              "reply": "¿Tú o tu hermana?"
+            }
+          },
+          "retryHint": "Прошлая неделя закончилась. Говори о сестре.",
+          "lines": [
+            {
+              "es": "No, todavía no los hemos comprado. ¿Alguna idea?"
+            }
+          ],
           "clues": [
             [
-              "ir",
-              "ездить, ходить"
+              "comprar",
+              "покупать"
             ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Майте прислала голосовое.",
+          "prompt": "Ответь одной или двумя фразами.",
+          "answers": [
+            "Ayer trabajé hasta las seis y después fui al gimnasio."
+          ],
+          "explain": "Вчерашний день закончился, поэтому все события — в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¡Buena idea! Gracias."
+            },
+            {
+              "es": "¿Qué hiciste ayer?",
+              "voice": true
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две разные формы indefinido о себе",
+                "tense": "indefinido",
+                "count": 2,
+                "self": true
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Арнальдо любит подробности.",
+          "prompt": "Расскажи об этой неделе и о прошлых выходных.",
+          "answers": [
+            "Esta semana he trabajado mucho y he visto dos películas. El domingo pasado comí con mis padres."
+          ],
+          "explain": "Неделя ещё идёт, поэтому perfecto. Прошлые выходные закончились, поэтому indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿Y esta semana? ¿Has hecho algo especial? ¿Y el fin de semana pasado?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué bien! Nos vemos pronto."
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две разные формы perfecto о себе",
+                "tense": "perfecto",
+                "count": 2,
+                "self": true
+              },
+              {
+                "label": "Форма indefinido о себе",
+                "tense": "indefinido",
+                "self": true
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
       ]

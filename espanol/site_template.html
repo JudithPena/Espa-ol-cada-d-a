@@ -2892,6 +2892,8 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gstory .gthread { max-height:min(34dvh,280px); }
 .gstory .gthread p { max-width:68ch; font-size:17px; line-height:1.65; }
 .gstory .gthread b { font-weight:800; color:var(--accent); }
+/* Рядом с лентой подсказка со словом занимает одну строку: поле ответа остаётся на экране. */
+:is(.gchat,.gstory) ~ .gquestion-work .gclues > span { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:6px 12px; }
 .gmsg { align-self:flex-start; max-width:86%; padding:8px 12px; border-radius:12px 12px 12px 3px; background:var(--surface); font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
 .gmsg small { display:block; color:var(--muted); font-size:13px; }
 .gmsg-who { display:block; color:var(--accent); font-size:13px; }
@@ -5979,6 +5981,14 @@ function gSpoken(q, value, gaps = null) {
   return text.replace(/^([¿¡«"\s]*)(\p{Ll})/u, (_, lead, letter) => lead + letter.toLocaleUpperCase('es'));
 }
 const gSaidRight = (q, given) => given?.value && (given.good || q.own) ? gSpoken(q, given.value, given.gapValues) : gSpoken(q, q.answers[0]);
+// В истории выделяем только то, что вписал ученик: целые предложения остаются обычным текстом.
+function gStoryPhrase(q, given) {
+  const right = given?.good ? given : {value: q.answers[0]}, mark = text => `<b>${esc(text)}</b>`, said = String(right.value).trim();
+  if (q.own || !/[\p{L}\d]/u.test(q.gapParts ? q.gapParts.join('') : q.prompt.replace('___', ''))) return esc(gSpoken(q, said));
+  const gaps = q.gapParts && (right.gapValues || gGapValues(q, said));
+  const html = gaps ? q.gapParts.map((part, i) => esc(part) + (i < gaps.length ? mark(gaps[i]) : '')).join('') : q.prompt.split('___').map(esc).join(mark(said));
+  return html.replace(/^((?:<b>|[¿¡«"\s])*)(\p{Ll})/u, (_, lead, letter) => lead + letter.toLocaleUpperCase('es'));
+}
 function gChatItems(group, qi, response, attempt) {
   const items = [];
   group.questions.slice(0, qi + 1).forEach((q, i) => {
@@ -6000,18 +6010,18 @@ function gChatItems(group, qi, response, attempt) {
 function gChat(group, qi, response, attempt) {
   const {name, note} = group.thread;
   const bubbles = gChatItems(group, qi, response, attempt).map(item => `<div class="gmsg${item.me ? ' is-me' : ''}${item.wrong ? ' is-wrong' : ''}">${item.who ? `<b class="gmsg-who">${esc(item.who)}</b>` : ''}${item.me ? '<span class="sr-only">Ты: </span>' : ''}${item.wrong ? `<p lang="es"><s>${esc(item.es)}</s></p>` : gLineText(item, item.open)}</div>`).join('');
-  return `<section class="gchat" aria-label="Переписка: ${esc(name)}"><header><span class="gchat-face" aria-hidden="true">${esc(name[0])}</span><span><b>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></header><div class="gthread" tabindex="0" role="log" aria-label="Сообщения">${bubbles || '<p class="muted">Начни разговор первым.</p>'}</div></section>`;
+  return `<section class="gchat" aria-label="Переписка: ${esc(name)}"><header><span class="gchat-face" aria-hidden="true">${esc(name[0])}</span><span><b>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></header><div class="gthread" tabindex="0" role="log" aria-label="Сообщения">${bubbles || '<p class="muted">Начни разговор.</p>'}</div></section>`;
 }
 // История складывается из прошлых предложений в верном виде, текущее предложение стоит в самом задании.
 function gStory(group, qi, response, attempt) {
   const {name, note} = group.thread, say = lines => (lines || []).map(line => esc(line.es));
-  const text = group.questions.slice(0, qi + 1).flatMap((q, i) => q.aside ? [] : [...say(q.lines), ...(i < qi ? [`<b>${esc(gSaidRight(q, attempt?.responses[i]))}</b>`, ...say(q.after)] : [])]).join(' ');
+  const text = group.questions.slice(0, qi + 1).flatMap((q, i) => q.aside ? [] : [...say(q.lines), ...(i < qi ? [gStoryPhrase(q, attempt?.responses[i]), ...say(q.after)] : [])]).join(' ');
   return text && `<section class="gstory" aria-label="История"><header><b${gLang(name)}>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</header><div class="gthread" tabindex="0" role="region" aria-label="Текст истории"><p lang="es">${text}</p></div></section>`;
 }
 function gThread(group, qi, response, attempt) {
   if (!group.thread) return '';
   const chat = group.thread.kind === 'chat', view = (chat ? gChat : gStory)(group, qi, response, attempt);
-  return group.questions[qi].aside && view ? `<details class="gthread-fold"><summary>${chat ? 'Перечитать переписку' : 'Перечитать историю'}</summary>${view}</details>` : view;
+  return group.questions[qi].aside && view ? `<details class="gthread-fold"><summary>${chat ? 'Перечитать переписку' : 'Перечитать текст'}</summary>${view}</details>` : view;
 }
 // Последнее сообщение всегда на виду: лента прокручивается сама, экран при этом стоит на месте.
 function gThreadToEnd() {
@@ -6044,10 +6054,12 @@ function gSortMarks(q, value) {   // какие карточки разложе�
 }
 
 /* ---------------------------------------------------------------- одна фраза, разные ситуации */
+// Ширина поля не должна подсказывать, простая форма в пропуске или составная: берём одну на весь вопрос.
+const gGapWidth = (q, group, i) => (gPractice(group) ? Math.max(...(q.gapWordCounts || [1])) : q.gapWordCounts?.[i]) || 1;
 function gSituationRows(q, response, group) {
   const values = response.gapValues || (response.value ? gGapValues(q, response.value) : []);
   const wrong = response.checked && !response.good ? gGapMistakes(q, response, group)?.wrong : null;
-  const field = i => `<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i] ? 'ggap-incorrect' : ''}" id="${i ? 'g-answer-' + i : 'g-answer'}" data-ggap="${i}" data-gwords="${q.gapWordCounts?.[i] || 1}" aria-label="Ситуация ${i + 1}${wrong?.[i] ? ', неверно' : ''}" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked ? 'disabled' : ''}></span>`;
+  const field = i => `<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i] ? 'ggap-incorrect' : ''}" id="${i ? 'g-answer-' + i : 'g-answer'}" data-ggap="${i}" data-gwords="${gGapWidth(q, group, i)}" aria-label="Ситуация ${i + 1}${wrong?.[i] ? ', неверно' : ''}" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked ? 'disabled' : ''}></span>`;
   const rows = q.gapParts.map((part, i) => esc(part) + (i < q.gapParts.length - 1 ? field(i) : '')).join('').split('\n');
   return `<div class="gfill-sentence gsituations">${rows.map((row, i) => `<div class="gsituation"><p class="gsituation-when">${esc(q.situations[i])}</p><p class="ggap-line" lang="es">${row}</p></div>`).join('')}${response.checked ? '' : gCharsPanel(q, 'g-answer')}</div>`;
 }
@@ -6100,7 +6112,7 @@ function gPracticeSentence(q, response, group, mode, options) {
 const gFirstCounts = '<p class="muted">В результат идёт первый ответ. Вопрос вернётся в работе над ошибками.</p>';
 function gOwnForms(text) {
   const forms = grammarForms(text).forms.map(f => f.text);
-  return forms.length ? `<p>Формы в твоём ответе: ${forms.map(f => `<b lang="es">${esc(f)}</b>`).join(', ')}.</p>` : '';
+  return forms.length ? `<span class="ex">Формы в твоём ответе: ${forms.map(f => `<b lang="es">${esc(f)}</b>`).join(', ')}.</span>` : '';
 }
 function gPracticeTitle(response) {
   if (response.second) return response.second.good ? 'Теперь верно' : 'Пока неверно';
@@ -6115,7 +6127,7 @@ function gPracticeMistake(q, response, group, accepted) {
 function gPracticeFeedback(q, response, group) {
   const last = response.second || response, counts = response.second ? gFirstCounts : '';
   if (q.own) {
-    const text = last.good ? `${gOwnForms(last.value)}<p>${esc(grammarFeedbackExplanation(q, last))}</p>` : `${gOwnMistakes(q, last.value)}<p>${esc(q.explain)}</p>`;
+    const text = last.good ? `${gOwnForms(last.value)}<span class="ex">${esc(grammarFeedbackExplanation(q, last))}</span>` : `${gOwnMistakes(q, last.value)}<p>${esc(q.explain)}</p>`;
     return `${text}<details class="gsample"><summary>Как мог бы звучать ответ</summary><p lang="es">${esc(q.answers[0])}</p></details>${counts}`;
   }
   if (last.good) return `${grammarAccentHint(last)}<span class="ex">${esc(gWhy(group, q, last))}</span>${counts}`;
