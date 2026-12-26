@@ -99,6 +99,12 @@ def practice_issues(group: dict) -> list[tuple[str, int | None, str]]:
             rows = "\0".join(q.get("gapParts") or []).split("\n")
             if len(rows) != len(q["situations"]) or any(row.count("\0") != 1 for row in rows):
                 issue("SITUATION_ARITY", "на каждую ситуацию приходится одна строка gapParts с одним пропуском")
+        noted = {norm(key): norm(w["preferred"]) for key, w in (q.get("answerWarnings") or {}).items()}
+        if noted and q.get("gapParts"):
+            rows = {a: [norm(v) for v in gap_values(q, a)] for a in answers}
+            for answer, row in rows.items():
+                if answer not in q["answerWarnings"] and any(v in noted and row[:i] + [noted[v]] + row[i + 1:] in rows.values() for i, v in enumerate(row)):
+                    issue("VARIANT_IS_GREEN", f"«{answer}» засчитается без пояснения: вариант с пометкой не пишут в answers целиком, хватит ключа answerWarnings")
         accepted = {norm(a) for a in answers}
         best = [a for a in answers if a not in (q.get("answerWarnings") or {})]   # без допустимых вариантов с пометкой
         inside = q.get("tiles") or q.get("normalize") == "phrase"   # ключ — часть ответа, а не весь ответ

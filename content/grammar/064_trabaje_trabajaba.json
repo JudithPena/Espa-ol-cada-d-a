@@ -132,12 +132,65 @@
   "exercises": [
     {
       "id": "64.1",
-      "title": "64.1 · Один раз, обычно или в тот момент",
-      "instruction": "Выбери время глагола. Где в фразе два пропуска, выбери пару форм.",
+      "title": "64.1 · Реши: событие, привычка или фон",
+      "instruction": "Реши, случилось ли это один раз, повторялось или уже шло в тот момент, и поставь глагол в нужное время.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 2,
+          "name": "Заметь"
+        },
+        {
+          "at": 4,
+          "name": "Собери"
+        }
+      ],
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Поставь глагол в indefinido или imperfecto.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "fregar los platos",
+            "мыть посуду"
+          ],
+          [
+            "soñar con",
+            "видеть во сне"
+          ],
+          [
+            "aplaudir",
+            "аплодировать"
+          ],
+          [
+            "en medio del campo",
+            "посреди поля"
+          ],
+          [
+            "el partido",
+            "матч"
+          ],
+          [
+            "llamar a la puerta",
+            "стучать, звонить в дверь"
+          ]
+        ]
+      },
       "preview": {
         "source": "Ayer no fui a trabajar. ___ enfermo.",
         "sentenceParts": [
@@ -148,254 +201,1540 @@
         "targetPrefix": "",
         "translation": "Вчера я не пошёл на работу. Я был болен."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Ты спрашиваешь друга о его жизни на Канарах.",
+          "context": "Инес продала машину.",
+          "prompt": "Ayer Inés ___ al trabajo en metro. Antes siempre ___ en coche.",
+          "answers": [
+            "fue iba"
+          ],
+          "explain": "Вчера — один раз, поэтому fue. Antes siempre — привычка, поэтому iba.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "iba": {
+              "note": "Вчера она поехала один раз: fue."
+            },
+            "fue": {
+              "note": "Antes siempre — так было обычно: iba."
+            },
+            "va": {
+              "note": "Va — «ездит» сейчас, а обе фразы о прошлом."
+            },
+            "fui": {
+              "note": "Fui — это «я». Об Инес — fue."
+            }
+          },
+          "clues": [
+            [
+              "ir",
+              "ездить"
+            ]
+          ],
+          "gapParts": [
+            "Ayer Inés ",
+            " al trabajo en metro. Antes siempre ",
+            " en coche."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Фразы отличаются только артиклем. Речь о тебе.",
+          "prompt": "El sábado ___ el fútbol con mi abuelo. Los sábados ___ el fútbol con mi abuelo.",
+          "answers": [
+            "vi veía"
+          ],
+          "explain": "El sábado — одна суббота, поэтому vi. Los sábados — каждая суббота, поэтому veía.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "veía": {
+              "note": "El sábado — один день: vi."
+            },
+            "vi": {
+              "note": "Los sábados — «по субботам», каждую неделю: veía."
+            },
+            "ví": {
+              "note": "Vi пишется без знака ударения."
+            },
+            "vía": {
+              "note": "Vía значит «путь». В форме от ver остаётся e: veía."
+            },
+            "vio": {
+              "note": "Vio — это «он» или «она». О себе — vi."
+            },
+            "veo": {
+              "note": "Veo — «смотрю» сейчас, а обе фразы о прошлом."
+            }
+          },
+          "situations": [
+            "Это было однажды.",
+            "Так было весь год."
+          ],
+          "clues": [
+            [
+              "ver",
+              "смотреть — yo"
+            ]
+          ],
+          "gapParts": [
+            "El sábado ",
+            " el fútbol con mi abuelo.\nLos sábados ",
+            " el fútbol con mi abuelo."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Фразы в парах отличаются только одним глаголом.",
+          "prompt": "К этому моменту действие уже шло или началось потом?",
+          "answers": [
+            "уже шло · началось потом · началось потом · уже шло · уже шло · началось потом"
+          ],
+          "explain": "После cuando возможны оба времени: imperfecto показывает, что действие уже шло, indefinido — что оно началось после.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "уже шло",
+              "началось потом"
+            ],
+            "cards": [
+              {
+                "es": "Cuando volvió Eva, fregábamos los platos.",
+                "column": 0,
+                "note": "Fregábamos: посуду уже мыли, когда вошла Ева."
+              },
+              {
+                "es": "Cuando volvió Eva, fregamos los platos.",
+                "column": 1,
+                "note": "Fregamos: сначала вернулась Ева, потом взялись за посуду."
+              },
+              {
+                "es": "Cuando sonó el despertador, me levanté.",
+                "column": 1,
+                "note": "Me levanté: сначала будильник, потом подъём."
+              },
+              {
+                "es": "Cuando sonó el despertador, soñaba con la playa.",
+                "column": 0,
+                "note": "Soñaba: сон уже шёл, и его прервал будильник."
+              },
+              {
+                "es": "Cuando terminó la película, todos dormían.",
+                "column": 0,
+                "note": "Dormían: к концу фильма все уже спали."
+              },
+              {
+                "es": "Cuando terminó la película, todos aplaudieron.",
+                "column": 1,
+                "note": "Aplaudieron: сначала закончился фильм, потом начались аплодисменты."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Ана ждала такси. Порядок событий виден только по глаголу.",
+          "prompt": "Cuando llegó el taxi, Ana ___ de casa. Cuando llegó el taxi, Ana ___ de casa.",
+          "answers": [
+            "salió salía"
+          ],
+          "explain": "Одно событие за другим — salió. Действие, которое в ту минуту уже шло, — salía.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "salía": {
+              "note": "Сначала подъехало такси, потом Ана вышла: salió."
+            },
+            "salió": {
+              "note": "Ана была уже в дверях, когда подъехала машина: salía."
+            },
+            "sale": {
+              "note": "Sale — «выходит» сейчас, а история о прошлом."
+            },
+            "salí": {
+              "note": "Salí — это «я». Об Ане — salió."
+            }
+          },
+          "situations": [
+            "Ана увидела машину в окно и только тогда вышла.",
+            "Ана уже закрывала дверь, и тут подъехала машина."
+          ],
+          "clues": [
+            [
+              "salir",
+              "выходить"
+            ]
+          ],
+          "gapParts": [
+            "Cuando llegó el taxi, Ana ",
+            " de casa.\nCuando llegó el taxi, Ana ",
+            " de casa."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Подруга три года провела на Канарах. Расспроси её о той жизни.",
           "prompt": "¿___ mucho a la playa cuando ___ en Las Palmas?",
           "answers": [
-            "Ibas — vivías"
+            "Ibas vivías"
           ],
-          "options": [
-            "Ibas — vivías",
-            "Ibas — viviste",
-            "Fuiste — vivías",
-            "Fuiste — viviste"
-          ],
-          "interaction": "choice",
-          "explain": "Речь о том, что бывало часто, пока друг жил в Лас-Пальмас: ibas. Жизнь там — фон этой привычки: vivías.",
+          "explain": "Ты спрашиваешь, как она обычно проводила время и где жила, поэтому оба глагола в imperfecto.",
           "sourceRef": "64.1.2",
-          "learningAction": "выбор по контексту",
-          "translation": "Ты часто ходил на пляж, когда жил в Лас-Пальмас?"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Vas": {
+              "note": "Vas — «ходишь» сейчас, а она уже уехала: ibas."
+            },
+            "Iba": {
+              "note": "Iba — это «я» или «она». На «ты» — ibas."
+            },
+            "vives": {
+              "note": "Vives — «живёшь» сейчас. О том времени — vivías."
+            },
+            "vivía": {
+              "note": "Vivía — это «я» или «она». На «ты» — vivías."
+            }
+          },
+          "answerWarnings": {
+            "Fuiste": {
+              "preferred": "Ibas",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Fuiste mucho спрашивает об итоге: много ли раз получилось. О привычке тех лет — ibas.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "viviste": {
+              "preferred": "vivías",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Viviste закрывает период целиком. Когда вспоминают ту жизнь изнутри, говорят vivías.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "ir",
+              "ходить"
+            ],
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "gapParts": [
+            "¿",
+            " mucho a la playa cuando ",
+            " en Las Palmas?"
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Рассказ о прошлых выходных.",
-          "prompt": "El domingo pasado ___ en la sierra.",
-          "answers": [
-            "estuvimos"
-          ],
-          "options": [
-            "estuvimos",
-            "estábamos"
-          ],
-          "interaction": "gap-choice",
-          "explain": "El domingo pasado — конкретный законченный день: estuvimos. Estábamos ждал бы события на этом фоне.",
-          "sourceRef": "64.1.3a",
-          "learningAction": "выбор по контексту",
-          "translation": "В прошлое воскресенье мы были в горах."
-        },
-        {
-          "context": "Пожилой мужчина вспоминает молодость.",
+          "context": "Дон Рамон вспоминает молодость.",
           "prompt": "Cuando ___ joven, ___ mucho al cine.",
           "answers": [
-            "era — iba"
+            "era iba"
           ],
-          "options": [
-            "era — iba",
-            "era — fui",
-            "fui — iba",
-            "fui — fui"
-          ],
-          "interaction": "choice",
-          "explain": "Молодость — период-фон: era. Ходил в кино часто, это привычка: iba.",
+          "explain": "Каким человек был и что делал обычно, описывают в imperfecto: era, iba.",
           "sourceRef": "64.1.4",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда я был молодым, я часто ходил в кино."
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "fui": {
+              "note": "Cuando здесь открывает целый период жизни: era."
+            },
+            "estaba": {
+              "note": "Каким человек был, говорит ser: era."
+            },
+            "soy": {
+              "note": "Soy — «я есть» сейчас. О молодости — era."
+            },
+            "voy": {
+              "note": "Voy — «хожу» сейчас. О молодости — iba."
+            },
+            "íbamos": {
+              "note": "Дон Рамон говорит о себе одном: iba."
+            }
+          },
+          "answerWarnings": {
+            "fui": {
+              "preferred": "iba",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Fui mucho al cine подводит итог: много раз. О привычке молодости говорят iba.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "ser",
+              "быть — yo"
+            ],
+            [
+              "ir",
+              "ходить — yo"
+            ]
+          ],
+          "gapParts": [
+            "Cuando ",
+            " joven, ",
+            " mucho al cine."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Каждое воскресенье детства семья ездила за город.",
-          "prompt": "De niños, los domingos ___ al campo con mis tíos.",
+          "context": "Каролина вернулась домой мокрая. Объясни почему.",
+          "prompt": "___.",
           "answers": [
-            "íbamos"
+            "Carolina estaba en medio del campo cuando empezó a llover",
+            "Cuando empezó a llover Carolina estaba en medio del campo"
           ],
-          "options": [
-            "íbamos",
-            "fuimos"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Los domingos — каждое воскресенье, привычка: íbamos.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "В детстве по воскресеньям мы ездили за город с дядей и тётей."
-        },
-        {
-          "context": "Дождь начался, когда Каролина была в поле.",
-          "prompt": "Carolina ___ en medio del campo cuando ___ a llover.",
-          "answers": [
-            "estaba — empezó"
-          ],
-          "options": [
-            "estaba — empezó",
-            "estaba — empezaba",
-            "estuvo — empezó",
-            "estuvo — empezaba"
-          ],
-          "interaction": "choice",
-          "explain": "Каролина уже была в поле — фон: estaba. Дождь начался — событие: empezó.",
+          "explain": "Каролина уже была в поле, поэтому estaba. Дождь начался внезапно, поэтому empezó.",
           "sourceRef": "64.1.5",
-          "learningAction": "выбор по контексту",
-          "translation": "Каролина была посреди поля, когда начался дождь."
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "estuvo": {
+              "note": "Дождь застал Каролину в поле: нужен фон, estaba."
+            },
+            "empezaba": {
+              "note": "Дождь начался в одну минуту: empezó."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "Carolina",
+            "estaba",
+            "en",
+            "medio",
+            "del",
+            "campo",
+            "cuando",
+            "empezó",
+            "a",
+            "llover",
+            "estuvo",
+            "empezaba"
+          ]
         },
         {
-          "context": "Ты спрашиваешь двух друзей о прошлой субботе.",
+          "context": "Двое друзей вернулись с выходных уставшие и счастливые. Спроси их.",
           "prompt": "¿Qué ___ el sábado pasado?",
           "answers": [
-            "hicisteis"
-          ],
-          "options": [
             "hicisteis",
-            "hacías"
+            "hicieron"
           ],
-          "interaction": "gap-choice",
-          "explain": "Спрашиваешь двоих о конкретном законченном дне: hicisteis. Hacías — форма для одного собеседника и для фона.",
+          "explain": "El sábado pasado — один законченный день, и друзей двое: hicisteis.",
           "sourceRef": "64.1.6",
-          "learningAction": "выбор по контексту",
-          "translation": "Что вы делали в прошлую субботу?"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "hacíais": {
+              "note": "El sábado pasado — один законченный день, а не привычка: hicisteis."
+            },
+            "hiciste": {
+              "note": "Друзей двое: hicisteis."
+            },
+            "habéis hecho": {
+              "note": "Прошлая суббота закончилась, поэтому нужен indefinido: hicisteis."
+            }
+          },
+          "answerWarnings": {
+            "hicieron": {
+              "preferred": "hicisteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Qué hicieron el sábado? — так спросят двух друзей в Америке. В Испании говорят hicisteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "clues": [
+            [
+              "hacer",
+              "делать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Ты спрашиваешь, где был собеседник в начале матча.",
+          "context": "Футбол начался в девять, а друга в баре ещё не было. Спроси его.",
           "prompt": "¿Dónde ___ cuando ___ el partido?",
           "answers": [
-            "estabas — empezó"
+            "estabas empezó"
           ],
-          "options": [
-            "estabas — empezó",
-            "estabas — empezaba",
-            "estuviste — empezó",
-            "estuviste — empezaba"
-          ],
-          "interaction": "choice",
-          "explain": "Где ты находился — фон: estabas. Матч начался — событие: empezó.",
+          "explain": "Матч начался в одну минуту: empezó. Где был друг в эту минуту, говорит imperfecto: estabas.",
           "sourceRef": "64.1.7",
-          "learningAction": "выбор по контексту",
-          "translation": "Где ты был, когда начался матч?"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estuviste": {
+              "note": "Начало матча застало друга в каком-то месте. Это фон: estabas."
+            },
+            "estaba": {
+              "note": "Estaba — это «я» или «он». Друга спрашивают на «ты»: estabas."
+            },
+            "estás": {
+              "note": "Estás — «ты» сейчас. О начале матча — estabas."
+            },
+            "empezaba": {
+              "note": "Матч начался в одну минуту: empezó."
+            },
+            "empieza": {
+              "note": "Empieza — «начинается» сейчас. О прошлом — empezó."
+            },
+            "empecé": {
+              "note": "Empecé — это «я». О матче — empezó."
+            }
+          },
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ],
+            [
+              "empezar",
+              "начинаться"
+            ]
+          ],
+          "gapParts": [
+            "¿Dónde ",
+            " cuando ",
+            " el partido?"
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "По-русски говорят «вчера ходил в кино», и это сбивает. Исправь глагол.",
+          "prompt": "Ayer ___ al cine y vi una película muy buena.",
+          "answers": [
+            "fui"
+          ],
+          "explain": "Русское «ходил» похоже на процесс, но поход был один и закончился: fui.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "fue": {
+              "note": "Vi — это «я», поэтому и здесь нужна форма для «я»: fui."
+            },
+            "voy": {
+              "note": "Voy — «иду» сейчас, а рассказ о вчерашнем дне: fui."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Ayer ",
+            "iba",
+            " al cine y vi una película muy buena."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ещё одна ловушка: русское «работал весь день». Исправь глагол.",
+          "prompt": "Ayer ___ todo el día y llegué a casa muy tarde.",
+          "answers": [
+            "trabajé"
+          ],
+          "explain": "Todo el día называет весь срок от начала до конца. Даже долгое дело с таким сроком стоит в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "trabajó": {
+              "note": "Trabajó — это «он» или «она». Llegué — это «я», поэтому trabajé."
+            },
+            "trabajo": {
+              "note": "Trabajo — «работаю» сейчас. О вчерашнем дне — trabajé."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Ayer ",
+            "trabajaba",
+            " todo el día y llegué a casa muy tarde."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "А здесь событие спутали с фоном. Исправь глагол.",
+          "prompt": "___ en la cama cuando llamaron a la puerta.",
+          "answers": [
+            "Estaba"
+          ],
+          "explain": "В дверь позвонили в одну минуту, а человек уже лежал в постели. Это фон, поэтому estaba.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "Era": {
+              "note": "Где человек был, говорит estar: estaba."
+            },
+            "Estoy": {
+              "note": "Estoy — «я» сейчас. О прошлом — estaba."
+            }
+          },
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "",
+            "Estuve",
+            " en la cama cuando llamaron a la puerta."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     },
     {
       "id": "64.2",
-      "title": "64.2 · Отличи событие от обстоятельств",
-      "instruction": "Выбери время глагола: событие или обстоятельство вокруг него. Где пропусков два, выбери пару форм.",
+      "title": "64.2 · Перескажи голосовые Диего",
+      "instruction": "Послушай Диего и перескажи всё подруге: события ставь в indefinido, а то, что было вокруг, — в imperfecto.",
       "theorySections": [
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Проживи"
+        },
+        {
+          "at": 11,
+          "name": "Собери"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Лусия",
+        "note": "Сидит в библиотеке без звука"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Поставь глагол в indefinido или imperfecto.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "robar",
+            "украсть"
+          ],
+          [
+            "la cartera",
+            "кошелёк"
+          ],
+          [
+            "el susto",
+            "испуг"
+          ],
+          [
+            "la niebla",
+            "туман"
+          ],
+          [
+            "tener prisa",
+            "спешить"
+          ],
+          [
+            "la sierra",
+            "горы"
+          ],
+          [
+            "precioso",
+            "очень красивый"
+          ],
+          [
+            "mientras",
+            "пока, в то время как"
+          ],
+          [
+            "al cabo de un rato",
+            "через некоторое время"
+          ],
+          [
+            "el pez",
+            "рыба"
+          ]
+        ]
+      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Лыжная поездка не удалась.",
-          "prompt": "No pudimos esquiar porque no ___ nieve.",
+          "context": "Вчера утром у вокзала столкнулись две машины. Послушай свидетелей.",
+          "prompt": "Это событие или обстановка вокруг него?",
           "answers": [
-            "había"
+            "обстановка · событие · обстановка · событие · обстановка · событие"
           ],
-          "options": [
-            "había",
-            "hubo"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Отсутствие снега — обстоятельство, причина, почему не получилось: había. Событие здесь — no pudimos esquiar.",
-          "sourceRef": "64.1.3b",
-          "learningAction": "выбор по контексту",
-          "translation": "Мы не смогли покататься на лыжах, потому что не было снега."
-        },
-        {
-          "context": "Ты рассказываешь о вчерашней встрече с Марисой.",
-          "prompt": "Anoche ___ a Marisa. ___ un vestido precioso.",
-          "answers": [
-            "vi — Llevaba"
-          ],
-          "options": [
-            "vi — Llevaba",
-            "vi — Llevó",
-            "veía — Llevaba",
-            "veía — Llevó"
-          ],
-          "interaction": "choice",
-          "explain": "Встреча — событие: vi. Во что она была одета — описание в тот момент: llevaba.",
-          "sourceRef": "64.1.8",
-          "learningAction": "выбор по контексту",
-          "translation": "Вчера вечером я видел Марису. На ней было чудесное платье."
-        },
-        {
-          "context": "Лукас видел тебя на улице.",
-          "prompt": "¿Qué ___ en la calle cuando te ___ Lucas?",
-          "answers": [
-            "hacías — vio"
-          ],
-          "options": [
-            "hacías — vio",
-            "hacías — veía",
-            "hiciste — vio",
-            "hiciste — veía"
-          ],
-          "interaction": "choice",
-          "explain": "Что ты делал — действие-фон: hacías. Лукас тебя увидел — событие: vio.",
-          "sourceRef": "64.1.9",
-          "learningAction": "выбор по контексту",
-          "translation": "Что ты делал на улице, когда тебя увидел Лукас?"
-        },
-        {
-          "context": "Рассказ о краже в доме.",
-          "prompt": "Los ladrones ___ por la ventana del baño.",
-          "answers": [
-            "entraron"
-          ],
-          "options": [
-            "entraron",
-            "entraban"
-          ],
-          "interaction": "gap-choice",
-          "explain": "Воры вошли — само событие рассказа: entraron.",
+          "explain": "Событие двигает рассказ вперёд и стоит в indefinido. Погода, люди вокруг и самочувствие стоят в imperfecto.",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Воры влезли через окно ванной."
+          "learningAction": "распознавание",
+          "aside": true,
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "событие",
+              "обстановка"
+            ],
+            "cards": [
+              {
+                "es": "Por la mañana había mucha niebla en la carretera.",
+                "voice": true,
+                "column": 1,
+                "note": "Había niebla — «был туман»: какой была погода."
+              },
+              {
+                "es": "Ayer hubo un accidente cerca de la estación.",
+                "voice": true,
+                "column": 0,
+                "note": "Hubo — «произошла»: это само событие."
+              },
+              {
+                "es": "Tenía mucha prisa porque el tren salía pronto.",
+                "voice": true,
+                "column": 1,
+                "note": "Tenía prisa — «спешил»: состояние свидетеля в ту минуту."
+              },
+              {
+                "es": "La ambulancia llegó en cinco minutos.",
+                "voice": true,
+                "column": 0,
+                "note": "Llegó — следующий шаг истории."
+              },
+              {
+                "es": "La calle estaba llena de gente.",
+                "voice": true,
+                "column": 1,
+                "note": "Estaba llena — какой была улица в тот момент."
+              },
+              {
+                "es": "De repente hubo un gran silencio en la calle.",
+                "voice": true,
+                "column": 0,
+                "note": "De repente — «вдруг»: стало тихо, и это событие."
+              }
+            ]
+          }
         },
         {
-          "context": "Биография бабушки.",
-          "prompt": "Mi abuela fue una gran cocinera. Su madre ___ panadera.",
+          "context": "Диего прислал голосовое. Послушай и ответь Лусии.",
+          "prompt": "___.",
           "answers": [
-            "era"
+            "Le robaron la cartera en el metro",
+            "En el metro le robaron la cartera"
           ],
-          "options": [
-            "era",
+          "explain": "Диего сказал о себе me robaron, а ты говоришь о нём: le robaron.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "me": {
+              "note": "Me сказал бы Диего о себе. Ты говоришь о нём.",
+              "reply": "¿A ti? ¿También?"
+            },
+            "robaban": {
+              "note": "Кошелёк украли один раз.",
+              "reply": "¿Cada día?"
+            }
+          },
+          "retryHint": "Кража была одна. И говоришь ты о Диего, а не о себе.",
+          "lines": [
+            {
+              "es": "¡Hola! Diego me ha mandado unos audios, pero estoy en la biblioteca."
+            },
+            {
+              "es": "¿Qué le pasa? ¿Está bien?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué horror!"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "¡Me robaron la cartera! Estaba en el metro, había mucha gente y yo escuchaba música.",
+              "voice": true
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "Le",
+            "robaron",
+            "la",
+            "cartera",
+            "en",
+            "el",
+            "metro",
+            "me",
+            "robaban"
+          ]
+        },
+        {
+          "context": "Лусия удивляется: как можно ничего не заметить?",
+          "prompt": "No. ___ mucha gente y él ___ música.",
+          "answers": [
+            "Había escuchaba"
+          ],
+          "explain": "Толпа и музыка — обстановка, на фоне которой украли кошелёк. Поэтому había и escuchaba.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Hubo": {
+              "note": "Hubo — о событии, а толпа в вагоне — обстановка.",
+              "reply": "¿Qué hubo? ¿Una fiesta?"
+            },
+            "Habían": {
+              "note": "У этого глагола одна форма и для одного человека, и для многих."
+            },
+            "Hay": {
+              "note": "Hay — «есть» сейчас.",
+              "reply": "¿Ahora? ¿Todavía está allí?"
+            },
+            "Estaba": {
+              "note": "О том, что где-то было много людей, говорит прошедшее от hay."
+            },
+            "escuchó": {
+              "note": "Escuchó — законченный шаг, а он был занят этим в ту самую минуту.",
+              "reply": "¿Una canción y ya?"
+            },
+            "escuchaban": {
+              "note": "Escuchaban — это «они», а Диего один.",
+              "reply": "¿Quiénes?"
+            },
+            "escucha": {
+              "note": "Escucha — «слушает» сейчас.",
+              "reply": "¿Ahora? ¿Y no está triste?"
+            }
+          },
+          "retryHint": "Опиши, что было вокруг и чем он был занят в ту минуту.",
+          "lines": [
+            {
+              "es": "¿Y no vio nada?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "¡Me robaron la cartera! Estaba en el metro, había mucha gente y yo escuchaba música.",
+              "voice": true
+            }
+          ],
+          "clues": [
+            [
+              "haber (hay)",
+              "быть, иметься"
+            ],
+            [
+              "escuchar",
+              "слушать"
+            ]
+          ],
+          "gapParts": [
+            "No. ",
+            " mucha gente y él ",
+            " música."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Второе голосовое: когда Диего понял, что произошло.",
+          "prompt": "No. Cuando ___ del metro, vio que no ___ la cartera.",
+          "answers": [
+            "salió tenía"
+          ],
+          "explain": "Диего вышел и увидел: два шага подряд. А отсутствие кошелька — положение дел в ту минуту, поэтому tenía.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "salí": {
+              "note": "Salí — это «я». Ты говоришь о Диего.",
+              "reply": "¿Tú también estabas allí?"
+            },
+            "sale": {
+              "note": "Sale — «выходит» сейчас.",
+              "reply": "¿Ahora?"
+            },
+            "tuvo": {
+              "note": "Tuvo — «получил». Кошелька у него уже не было, и это не шаг истории.",
+              "reply": "¿Qué no tuvo?"
+            },
+            "tiene": {
+              "note": "Tiene — сейчас. Сравни с голосовым.",
+              "reply": "¿Todavía no la tiene?"
+            }
+          },
+          "retryHint": "Сначала он оказался на улице, это шаг истории. Чего у него не было в ту минуту, это обстановка.",
+          "lines": [
+            {
+              "es": "¿Y en el metro no sintió nada?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "No. Cuando salí del metro, de repente vi que no tenía la cartera.",
+              "voice": true
+            }
+          ],
+          "answerWarnings": {
+            "salía": {
+              "preferred": "salió",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Cuando salía — «когда ещё выходил». Диего сказал salí: сначала вышел, потом увидел.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "salir",
+              "выходить"
+            ],
+            [
+              "tener",
+              "иметь"
+            ]
+          ],
+          "gapParts": [
+            "No. Cuando ",
+            " del metro, vio que no ",
+            " la cartera."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Третье голосовое: что было дальше.",
+          "prompt": "___ a la policía. Una señora ___ la cartera en la calle y la ___ allí.",
+          "answers": [
+            "Fue encontró llevó"
+          ],
+          "explain": "Три шага один за другим, и все в indefinido. О Диего говорят fue, а не fui.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "Fui": {
+              "note": "Fui — это «я». Ты говоришь о Диего.",
+              "reply": "¿Tú? ¿Y él?"
+            },
+            "Iba": {
+              "note": "Iba — «ходил» обычно или «шёл». Здесь законченный шаг.",
+              "reply": "¿Y llegó?"
+            },
+            "encontraba": {
+              "note": "Encontraba — «находила» обычно. А находка была одна.",
+              "reply": "¿Cada día?"
+            },
+            "llevaba": {
+              "note": "Llevaba — «носила» или «несла». Здесь законченный шаг.",
+              "reply": "¿Y llegó?"
+            }
+          },
+          "retryHint": "Это шаги истории, один за другим. Говори о третьем лице.",
+          "lines": [
+            {
+              "es": "¡Pobre! ¿Y qué hizo?"
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "Entonces fui a la policía. Por suerte, una señora encontró la cartera en la calle y la llevó allí.",
+              "voice": true
+            }
+          ],
+          "clues": [
+            [
+              "ir",
+              "идти"
+            ],
+            [
+              "encontrar",
+              "найти"
+            ],
+            [
+              "llevar",
+              "отнести"
+            ]
+          ],
+          "gapParts": [
+            "",
+            " a la policía. Una señora ",
+            " la cartera en la calle y la ",
+            " allí."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Последнее голосовое подводит итог.",
+          "prompt": "Estaba todo. Al final solo ___ un susto.",
+          "answers": [
             "fue"
           ],
-          "interaction": "gap-choice",
-          "explain": "Профессия матери — обстоятельство, фон биографии: era.",
+          "explain": "Итог всей истории стоит в indefinido: fue. Era описывало бы фон, за которым ждут продолжения.",
           "sourceRef": "extra",
           "learningAction": "выбор по контексту",
-          "translation": "Моя бабушка была прекрасной поварихой. Её мать была булочницей."
-        },
-        {
-          "context": "Почему в этой фразе два разных времени?",
-          "prompt": "Cuando salimos del cine, llovía muchísimo.",
-          "answers": [
-            "Salimos — событие, llovía — обстоятельство в тот момент."
+          "mistakes": {
+            "era": {
+              "note": "Era — фон, за которым ждут продолжения. А это итог.",
+              "reply": "¿Y después? ¿Qué pasó?"
+            },
+            "estuvo": {
+              "note": "«Быть чем-то» говорит ser, а не estar."
+            }
+          },
+          "retryHint": "Al final — «в итоге»: вся история закончилась.",
+          "lines": [
+            {
+              "es": "¡Qué suerte! ¿Y el dinero? ¿Y las tarjetas?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Uf! Luego lo llamo."
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "Sí, todo. Al final, solo fue un susto.",
+              "voice": true
+            }
           ],
           "options": [
-            "Salimos — событие, llovía — обстоятельство в тот момент.",
-            "Оба действия — привычки.",
-            "Дождь начался после выхода из кино."
+            "fue",
+            "era",
+            "estuvo"
           ],
-          "interaction": "choice",
-          "explain": "Выход из кино — событие, дождь уже шёл: это обстановка вокруг него.",
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Вы с друзьями взяли лыжи и поехали в горы.",
+          "prompt": "El domingo pasado ___ en la sierra, pero no pudimos esquiar porque no ___ nieve.",
+          "answers": [
+            "estuvimos había"
+          ],
+          "explain": "О поездке целиком — estuvimos. Чего вокруг не было в тот день, это обстановка: no había.",
+          "sourceRef": "64.1.3",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "estuve": {
+              "note": "Вы ездили вместе, говори о «нас».",
+              "reply": "¿Y tus amigos?"
+            },
+            "estuvieron": {
+              "note": "Estuvieron — это «они».",
+              "reply": "¿Ellos? ¿Y tú?"
+            },
+            "estamos": {
+              "note": "Estamos — «мы» сейчас.",
+              "reply": "¿Todavía?"
+            },
+            "hay": {
+              "note": "Hay — «есть» сейчас.",
+              "reply": "¿Ahora? ¿Y el domingo?"
+            },
+            "habían": {
+              "note": "У этого глагола одна форма и для одного предмета, и для многих."
+            }
+          },
+          "retryHint": "Поездка закончилась, её видно целиком. А погода и снег — обстановка.",
+          "lines": [
+            {
+              "es": "¿Y qué tal tu domingo?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué pena!"
+            }
+          ],
+          "answerWarnings": {
+            "estábamos": {
+              "preferred": "estuvimos",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Estábamos — фон, на котором ждут события. О поездке целиком говорят estuvimos.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "hubo": {
+              "preferred": "había",
+              "message": "Так можно, но смысл другой",
+              "explanation": "No hubo nieve — «снег так и не выпал». Каким было место в тот день, говорит había.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ],
+            [
+              "haber (hay)",
+              "быть, иметься"
+            ]
+          ],
+          "gapParts": [
+            "El domingo pasado ",
+            " en la sierra, pero no pudimos esquiar porque no ",
+            " nieve."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Вчера в театре была и Мариса. Расскажи, как она выглядела.",
+          "prompt": "Anoche ___ a Marisa. ___ un vestido precioso.",
+          "answers": [
+            "vi Llevaba"
+          ],
+          "explain": "Встреча — событие: vi. Одежда — описание: llevaba.",
+          "sourceRef": "64.1.8",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "veía": {
+              "note": "Встреча была одна, и она закончилась.",
+              "reply": "¿Cada noche?"
+            },
+            "vio": {
+              "note": "Vio — это «он» или «она». Ты говоришь о себе.",
+              "reply": "¿Quién la vio?"
+            },
+            "vía": {
+              "note": "Vía значит «путь»."
+            },
+            "Llevó": {
+              "note": "Llevó — законченный шаг: «отнесла». А здесь описание.",
+              "reply": "¿Adónde lo llevó?"
+            },
+            "Lleva": {
+              "note": "Lleva — «на ней» сейчас.",
+              "reply": "¿Ahora? ¿Está contigo?"
+            },
+            "Llevaban": {
+              "note": "Llevaban — это «они», а Мариса одна.",
+              "reply": "¿Quiénes?"
+            }
+          },
+          "retryHint": "Встреча была одна. Во что Мариса была одета, это описание.",
+          "lines": [
+            {
+              "es": "¿Y anoche saliste?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué elegante!"
+            }
+          ],
+          "clues": [
+            [
+              "ver",
+              "видеть"
+            ],
+            [
+              "llevar",
+              "носить (одежду)"
+            ]
+          ],
+          "gapParts": [
+            "Anoche ",
+            " a Marisa. ",
+            " un vestido precioso."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лусия признаётся, что и у неё была странная ночь. Расспроси её.",
+          "prompt": "¿Qué ___ en la calle cuando te ___ Lucas?",
+          "answers": [
+            "hacías vio"
+          ],
+          "explain": "Лукас увидел её один раз: vio. Чем она была занята в ту минуту, говорит imperfecto: hacías.",
+          "sourceRef": "64.1.9",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "haces": {
+              "note": "Haces — «делаешь» сейчас.",
+              "reply": "¿Ahora? Nada, estoy en la biblioteca."
+            },
+            "hacía": {
+              "note": "Hacía — «я» или «она». Лусию спрашивают на «ты».",
+              "reply": "¿Quién?"
+            },
+            "veía": {
+              "note": "Лукас проехал мимо один раз.",
+              "reply": "¿Cada noche? ¡No, por favor!"
+            },
+            "vi": {
+              "note": "Vi — это «я». Увидел её Лукас.",
+              "reply": "¿Tú también?"
+            },
+            "ve": {
+              "note": "Ve — «видит» сейчас.",
+              "reply": "¿Ahora?"
+            }
+          },
+          "retryHint": "Спроси, чем она была занята в ту минуту. А потом назови событие.",
+          "lines": [
+            {
+              "es": "Yo estaba en la calle a las tres de la mañana, en pijama. ¡Y pasó Lucas en su coche!"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Buscaba a mi gato!"
+            }
+          ],
+          "answerWarnings": {
+            "hiciste": {
+              "preferred": "hacías",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Hiciste спрашивает о реакции: что она сделала потом. Чем она была занята в ту минуту, спрашивают через hacías.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "hacer",
+              "делать"
+            ],
+            [
+              "ver",
+              "видеть"
+            ]
+          ],
+          "gapParts": [
+            "¿Qué ",
+            " en la calle cuando te ",
+            " Lucas?"
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ваш кот тоже ушёл через балкон, когда на кухне варили суп.",
+          "prompt": "Sí. Una vez ___ mientras ___ la cena.",
+          "answers": [
+            "se escapó preparábamos"
+          ],
+          "explain": "Кот сбежал однажды: se escapó. После mientras стоит фон: preparábamos.",
           "sourceRef": "extra",
-          "learningAction": "объяснение различия"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "escapó": {
+              "note": "Сбежать — глагол с местоимением."
+            },
+            "se escapaba": {
+              "note": "Una vez — «однажды», это один случай.",
+              "reply": "¿Una vez o siempre?"
+            },
+            "me escapé": {
+              "note": "Me escapé — это «я».",
+              "reply": "¿Tú? ¿Por el balcón?"
+            },
+            "se escapa": {
+              "note": "Se escapa — «сбегает» сейчас.",
+              "reply": "¿Ahora? ¡Corre!"
+            },
+            "preparamos": {
+              "note": "Ужин в это время ещё готовился. Это фон, а не шаг."
+            },
+            "preparaba": {
+              "note": "Preparaba — «я» или «она», а готовили вы вместе.",
+              "reply": "¿Quién? ¿El gato?"
+            }
+          },
+          "retryHint": "Кот сбежал однажды. Mientras открывает фон, и говори там о «нас».",
+          "lines": [
+            {
+              "es": "Siempre se va por el balcón. ¿Tu gato también se va?"
+            }
+          ],
+          "clues": [
+            [
+              "escaparse",
+              "сбегать"
+            ],
+            [
+              "preparar",
+              "готовить — nosotros"
+            ]
+          ],
+          "gapParts": [
+            "Sí. Una vez ",
+            " mientras ",
+            " la cena."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Кот вернулся сам, и не с пустыми лапами.",
+          "prompt": "No, ___.",
+          "answers": [
+            "al cabo de un rato volvió con un pez",
+            "volvió con un pez al cabo de un rato",
+            "volvió al cabo de un rato con un pez"
+          ],
+          "explain": "Al cabo de un rato — «через некоторое время», поэтому дальше идёт событие: volvió.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "volvía": {
+              "note": "Volvía — «возвращался» обычно, а это случилось однажды.",
+              "reply": "¿Cada día con un pez?"
+            },
+            "mientras": {
+              "note": "Mientras — «пока», оно открывает фон. А здесь следующий шаг."
+            }
+          },
+          "retryHint": "Это следующий шаг истории. Сначала можно сказать, через какое время.",
+          "lines": [
+            {
+              "es": "¡Ja, ja! ¿Y lo buscasteis mucho tiempo?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Un pez! ¡Qué listo!"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "al",
+            "cabo",
+            "de",
+            "un",
+            "rato",
+            "volvió",
+            "con",
+            "un",
+            "pez",
+            "volvía",
+            "mientras"
+          ]
+        },
+        {
+          "context": "Две фразы об одной актрисе.",
+          "prompt": "Lola Vega ___ una gran actriz. Cuando la conocí, Lola ___ camarera en un bar.",
+          "answers": [
+            "fue era"
+          ],
+          "explain": "О завершённой жизни целиком говорят fue. Кем человек был в то время, говорит era.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "fue": {
+              "note": "Кем она работала в ту пору, это фон знакомства: era."
+            },
+            "es": {
+              "note": "Es — «есть» сейчас. Обе фразы о прошлом."
+            },
+            "estaba": {
+              "note": "Кем человек был, говорит ser: era."
+            },
+            "estuvo": {
+              "note": "Кем человек был, говорит ser: fue."
+            }
+          },
+          "answerWarnings": {
+            "era": {
+              "preferred": "fue",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Era описывает её в какой-то период. О жизни целиком энциклопедии чаще пишут fue.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "aside": true,
+          "situations": [
+            "Энциклопедия пишет обо всей её жизни.",
+            "Старый друг рассказывает о дне знакомства."
+          ],
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
+          "gapParts": [
+            "Lola Vega ",
+            " una gran actriz.\nCuando la conocí, Lola ",
+            " camarera en un bar."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     },
     {
       "id": "64.3",
-      "title": "64.3 · Дополни диалоги",
-      "instruction": "Поставь глаголы с карточек в indefinido или imperfecto. Впиши форму в каждый пропуск реплики. В конце исправь две ошибки.",
+      "title": "64.3 · Обсуди ночь без света",
+      "instruction": "Познакомься с новой соседкой: ответь ей и расспроси её, выбирая для каждого глагола indefinido или imperfecto.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        },
+        {
+          "at": 9,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Елена",
+        "note": "Новая соседка с третьего этажа"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму indefinido или imperfecto, у глагола с se — вместе с местоимением. Знак ударения обязателен.",
+        "instruction": "Поставь глагол в indefinido или imperfecto.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "se fue la luz",
+            "погас свет"
+          ],
+          [
+            "el ascensor",
+            "лифт"
+          ],
+          [
+            "sacar",
+            "вытащить"
+          ],
+          [
+            "la vela",
+            "свеча"
+          ],
+          [
+            "dormido",
+            "спящий"
+          ],
+          [
+            "gritar",
+            "кричать"
+          ],
+          [
+            "venirse",
+            "переехать сюда"
+          ],
+          [
+            "la maestra",
+            "учительница"
+          ],
+          [
+            "ya no",
+            "больше не"
+          ]
+        ]
       },
       "preview": {
         "source": "¿Cuándo ___ a Maruja?",
@@ -407,23 +1746,564 @@
         "targetPrefix": "",
         "translation": "Когда ты познакомился с Марухой?"
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Друг отвечает, когда познакомился с Марухой.",
-          "prompt": "—¿Cuándo conociste a Maruja? —La ___ cuando ___ en Bogotá.",
+          "context": "Вчера во всём доме погас свет, и тебя это застало в лифте.",
+          "prompt": "___ en el ascensor.",
           "answers": [
-            "conocí vivía"
+            "Estaba"
           ],
-          "explain": "Знакомство — событие: conocí. Жизнь в Боготе — фон: vivía.",
+          "explain": "Свет погас в одну минуту, и она застала тебя в лифте. Это фон, поэтому estaba.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Estuve": {
+              "note": "Estuve — о сроке целиком. А Елена спрашивает о той минуте.",
+              "reply": "¿Mucho tiempo?"
+            },
+            "Estoy": {
+              "note": "Estoy — «я» сейчас.",
+              "reply": "¿Todavía? ¡Voy a llamar a alguien!"
+            },
+            "Estabas": {
+              "note": "Estabas — это «ты». Скажи о себе.",
+              "reply": "¿Yo? No, en mi casa. ¿Y tú?"
+            },
+            "Era": {
+              "note": "Где человек был, говорит estar, а не ser."
+            }
+          },
+          "retryHint": "Опиши, где тебя застала та минута.",
+          "lines": [
+            {
+              "es": "¡Hola! Soy Elena, la vecina nueva."
+            },
+            {
+              "es": "¡Qué noche! ¿Dónde estabas cuando se fue la luz?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡No me digas!"
+            }
+          ],
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лифт стоял с десяти вечера до полуночи.",
+          "prompt": "No. ___ allí dos horas.",
+          "answers": [
+            "Estuve"
+          ],
+          "explain": "Срок назван целиком: два часа, от начала до конца. Поэтому estuve, хотя это и долго.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Estaba": {
+              "note": "Срок назван целиком: два часа, и всё закончилось.",
+              "reply": "¿Y después?"
+            },
+            "Estuvo": {
+              "note": "Estuvo — это «он» или «она». Скажи о себе.",
+              "reply": "¿Quién?"
+            },
+            "Estube": {
+              "note": "Одна буква другая: в этой основе v, а не b."
+            },
+            "Estoy": {
+              "note": "Estoy — «я» сейчас.",
+              "reply": "¿Todavía?"
+            }
+          },
+          "retryHint": "Посмотри на два часа целиком: они начались и закончились.",
+          "lines": [
+            {
+              "es": "¿Y te sacaron pronto?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Uf! Yo bajé a la calle con una vela."
+            },
+            {
+              "es": "Había mucha gente."
+            }
+          ],
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Напиши пожилым соседям, донье Пилар и дону Луису. К ним — на «Вы».",
+          "prompt": "¿Dónde ___ ustedes cuando ___ anoche?",
+          "answers": [
+            "estaban llamé"
+          ],
+          "explain": "Звонок — событие: llamé. Где они были в ту минуту, это фон: estaban.",
+          "sourceRef": "64.2.2a",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "estabais": {
+              "note": "Estabais — это vosotros. С ustedes говорят estaban."
+            },
+            "estaba": {
+              "note": "Estaba — об одном человеке, а их двое: estaban."
+            },
+            "estuvieron": {
+              "note": "Звонок застал их в каком-то месте. Это фон: estaban."
+            },
+            "llamaba": {
+              "note": "Звонок был один: llamé."
+            },
+            "llamó": {
+              "note": "Llamó — это «он» или «она». О себе — llamé."
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ],
+            [
+              "llamar",
+              "звонить — yo"
+            ]
+          ],
           "gapParts": [
-            "—¿Cuándo conociste a Maruja? —La ",
-            " cuando ",
-            " en Bogotá."
+            "¿Dónde ",
+            " ustedes cuando ",
+            " anoche?"
           ],
           "gapWordCounts": [
             1,
             1
           ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Донья Пилар ответила. Успокой Елену.",
+          "prompt": "Están bien. ___ dormidos y no ___ el teléfono.",
+          "answers": [
+            "Estaban oyeron"
+          ],
+          "explain": "Сон — фон: estaban dormidos. Пропущенный звонок — событие: no oyeron. О них говорят estaban, а не estábamos.",
+          "sourceRef": "64.2.2b",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "Estábamos": {
+              "note": "Estábamos — это «мы», так пишет донья Пилар.",
+              "reply": "¿Tú también?"
+            },
+            "Estuvieron": {
+              "note": "Сон — фон, на котором звонил телефон.",
+              "reply": "¿Y después?"
+            },
+            "Están": {
+              "note": "Están — «они» сейчас.",
+              "reply": "¿Todavía? ¡Son las doce!"
+            },
+            "oímos": {
+              "note": "Oímos — это «мы», так пишет донья Пилар.",
+              "reply": "¿Quiénes?"
+            },
+            "oieron": {
+              "note": "Между двумя гласными вместо i появляется другая буква."
+            },
+            "oyó": {
+              "note": "Oyó — об одном человеке, а их двое.",
+              "reply": "¿Quién? ¿Ella o él?"
+            }
+          },
+          "retryHint": "Донья Пилар пишет «мы», а ты говоришь о «них». Времена оставь те же.",
+          "lines": [
+            {
+              "es": "¿Y los vecinos del quinto? Son muy mayores."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué suerte! Yo no dormí nada."
+            }
+          ],
+          "quotes": [
+            {
+              "who": "Донья Пилар",
+              "es": "Estábamos dormidos y no oímos el teléfono."
+            }
+          ],
+          "answerWarnings": {
+            "oían": {
+              "preferred": "oyeron",
+              "message": "Так можно, но смысл другой",
+              "explanation": "No oían — «не слышали, пока он звонил». Донья Пилар сказала oímos: звонок прошёл мимо, и это итог.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "estar",
+              "быть"
+            ],
+            [
+              "oír",
+              "слышать"
+            ]
+          ],
+          "gapParts": [
+            "Están bien. ",
+            " dormidos y no ",
+            " el teléfono."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Свет дали в три часа ночи, и вся улица закричала от радости.",
+          "prompt": "___",
+          "answers": [
+            "Cuando volvió la luz, todos gritamos."
+          ],
+          "explain": "Сначала появился свет, потом все закричали. Два шага подряд стоят в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Cuando volvió la luz, todos gritábamos.": {
+              "note": "Так выходит, что кричали ещё до света.",
+              "reply": "¿Antes de la luz? ¿Por qué?"
+            },
+            "Cuando volvía la luz, todos gritábamos.": {
+              "note": "Так звучит привычка: каждый раз.",
+              "reply": "¿Cada noche?"
+            }
+          },
+          "retryHint": "Это два шага подряд, и всё случилось один раз.",
+          "lines": [
+            {
+              "es": "A las dos subí a casa. ¿Qué pasó después?"
+            }
+          ],
+          "options": [
+            "Cuando volvió la luz, todos gritamos.",
+            "Cuando volvió la luz, todos gritábamos.",
+            "Cuando volvía la luz, todos gritábamos."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Спроси, чем Елена занималась в Эквадоре.",
+          "prompt": "¿Qué ___ cuando ___ en Ecuador?",
+          "answers": [
+            "hacías vivías"
+          ],
+          "explain": "Ты спрашиваешь о целом периоде: чем она занималась и где жила. Оба глагола в imperfecto.",
+          "sourceRef": "64.2.3a",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "haces": {
+              "note": "Haces — «делаешь» сейчас.",
+              "reply": "¿Ahora? Hablo contigo."
+            },
+            "hacía": {
+              "note": "Hacía — «я» или «она». Елену спрашивают на «ты».",
+              "reply": "¿Quién?"
+            },
+            "vives": {
+              "note": "Vives — «живёшь» сейчас.",
+              "reply": "¡Ahora vivo aquí!"
+            },
+            "vivía": {
+              "note": "Vivía — «я» или «она». Елену спрашивают на «ты».",
+              "reply": "¿Quién?"
+            }
+          },
+          "retryHint": "Спроси о жизни в те годы, на «ты». Это не один случай.",
+          "lines": [
+            {
+              "es": "¡Qué bonito! En Quito también se iba la luz."
+            }
+          ],
+          "after": [
+            {
+              "es": "Daba clases a niños de seis años."
+            }
+          ],
+          "answerWarnings": {
+            "hiciste": {
+              "preferred": "hacías",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Hiciste спрашивает о законченных делах. Чем человек занимался все те годы, говорит hacías.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "viviste": {
+              "preferred": "vivías",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Viviste закрывает период целиком. Когда вспоминают ту жизнь изнутри, говорят vivías.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "clues": [
+            [
+              "hacer",
+              "делать"
+            ],
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "gapParts": [
+            "¿Qué ",
+            " cuando ",
+            " en Ecuador?"
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Работа ей нравилась. Спроси, почему она переехала.",
+          "prompt": "¿Por qué ___ a España?",
+          "answers": [
+            "te viniste",
+            "viniste"
+          ],
+          "explain": "Переезд случился один раз, поэтому indefinido: te viniste.",
+          "sourceRef": "64.2.3b",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "te venías": {
+              "note": "Переезд был один, а не каждый год.",
+              "reply": "¿Cada año? No, solo una vez."
+            },
+            "venías": {
+              "note": "Переезд был один, а не каждый год.",
+              "reply": "¿Cada año? No, solo una vez."
+            },
+            "te vienes": {
+              "note": "Te vienes — «переезжаешь» сейчас.",
+              "reply": "¡Ya estoy aquí!"
+            },
+            "te vinistes": {
+              "note": "В форме для «ты» на конце нет s."
+            },
+            "se vino": {
+              "note": "Se vino — это «он» или «она».",
+              "reply": "¿Quién?"
+            },
+            "te veniste": {
+              "note": "Проверь гласную в основе."
+            }
+          },
+          "retryHint": "Переезд был один. Основа этого глагола в indefinido особая.",
+          "lines": [
+            {
+              "es": "Mi escuela era pequeña y muy alegre."
+            }
+          ],
+          "after": [
+            {
+              "es": "La escuela cerró."
+            },
+            {
+              "es": "Busqué trabajo seis meses, pero nada."
+            }
+          ],
+          "clues": [
+            [
+              "venirse",
+              "переехать сюда"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Сосед Пабло спрашивает о Елене. Расскажи ему.",
+          "prompt": "___ maestra. Cuando se vino a España, ya no ___ trabajo.",
+          "answers": [
+            "Era tenía"
+          ],
+          "explain": "Кем она была и чего у неё уже не было, это положение дел до переезда. Поэтому era и tenía.",
+          "sourceRef": "64.2.3c",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "Es": {
+              "note": "Es — «есть» сейчас. О жизни в Эквадоре — era."
+            },
+            "Estaba": {
+              "note": "Профессию называет ser: era."
+            },
+            "Eras": {
+              "note": "Eras — это «ты». О Елене — era."
+            },
+            "tuvo": {
+              "note": "К моменту переезда работы уже не было. Это фон: tenía."
+            },
+            "tiene": {
+              "note": "Tiene — сейчас. О том времени — tenía."
+            },
+            "tenías": {
+              "note": "Tenías — это «ты». О Елене — tenía."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Пабло",
+              "es": "¿Y qué hacía Elena en Ecuador?"
+            }
+          ],
+          "answerWarnings": {
+            "Fue": {
+              "preferred": "Era",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Fue maestra подводит итог: «поработала учительницей». Кем она была в то время, говорит era.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
+          "aside": true,
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ],
+            [
+              "tener",
+              "иметь"
+            ]
+          ],
+          "gapParts": [
+            "",
+            " maestra. Cuando se vino a España, ya no ",
+            " trabajo."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "С Марухой вы дружите давно: раньше вы были соседями в Боготе.",
+          "prompt": "La ___ cuando ___ en Bogotá.",
+          "answers": [
+            "conocí vivía"
+          ],
+          "explain": "Знакомство — один момент: conocí. Жизнь в Боготе — фон: vivía.",
+          "sourceRef": "64.2.1",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "conocía": {
+              "note": "Conocía — «мы были знакомы». А спрашивают о первой встрече.",
+              "reply": "¿Ya antes? ¿Desde cuándo?"
+            },
+            "conoció": {
+              "note": "Conoció — это «он» или «она». Скажи о себе.",
+              "reply": "¿Quién?"
+            },
+            "conozco": {
+              "note": "Conozco — «знаю» сейчас.",
+              "reply": "Ya, pero ¿desde cuándo?"
+            },
+            "vivo": {
+              "note": "Vivo — «живу» сейчас.",
+              "reply": "¿En Bogotá? ¿No en este edificio?"
+            },
+            "vivías": {
+              "note": "Vivías — это «ты». Скажи о себе.",
+              "reply": "¿Yo? No, yo soy de Quito."
+            }
+          },
+          "retryHint": "Знакомство случилось в один момент. Где тогда был твой дом, это фон.",
+          "lines": [
+            {
+              "es": "Ya conozco a casi todos. ¿Y cuándo conociste tú a Maruja, la del segundo?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué pequeño es el mundo!"
+            }
+          ],
+          "answerWarnings": {
+            "viví": {
+              "preferred": "vivía",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Viví закрывает период целиком. Знакомство произошло посреди той жизни, поэтому чаще говорят vivía.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "conocer",
@@ -434,46 +2314,15 @@
               "жить"
             ]
           ],
-          "translation": "—Когда ты познакомился с Марухой? —Я познакомился с ней, когда жил в Боготе.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "64.2.1",
-          "learningAction": "ответ на реплику"
-        },
-        {
-          "context": "Ты звонил соседям вчера вечером и спрашиваешь их.",
-          "prompt": "—¿Dónde ___ cuando ___ anoche?",
-          "answers": [
-            "estaban llamé"
-          ],
-          "explain": "Где они находились — фон: estaban (ustedes). Звонок — событие: llamé (yo).",
           "gapParts": [
-            "—¿Dónde ",
+            "La ",
             " cuando ",
-            " anoche?"
+            " en Bogotá."
           ],
           "gapWordCounts": [
             1,
             1
           ],
-          "clues": [
-            [
-              "estar",
-              "быть — ustedes"
-            ],
-            [
-              "llamar",
-              "звонить — yo"
-            ]
-          ],
-          "translation": "—Где вы были, когда я звонил вчера вечером?",
           "inputChars": [
             "á",
             "é",
@@ -482,195 +2331,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.2.2a",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Соседи отвечают.",
-          "prompt": "—___ dormidos y no ___ el teléfono.",
+          "context": "Елена спрашивает о твоей дружбе.",
+          "prompt": "Ответь одной или двумя фразами.",
           "answers": [
-            "Estábamos oímos"
+            "Conocí a Olga cuando estudiaba en la universidad."
           ],
-          "explain": "Состояние в тот момент — estábamos. Не услышали тот звонок — событие: oímos.",
-          "gapParts": [
-            "—",
-            " dormidos y no ",
-            " el teléfono."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "clues": [
-            [
-              "estar",
-              "быть — nosotros"
-            ],
-            [
-              "oír",
-              "слышать — nosotros"
-            ]
-          ],
-          "translation": "— Мы спали и не услышали телефон.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "64.2.2b",
-          "learningAction": "ответ на реплику"
-        },
-        {
-          "context": "Ты расспрашиваешь знакомую о жизни в Эквадоре.",
-          "prompt": "—¿Qué ___ cuando ___ en Ecuador?",
-          "answers": [
-            "hacías vivías"
-          ],
-          "explain": "Чем она обычно занималась в тот период — hacías; жизнь там — фон: vivías.",
-          "gapParts": [
-            "—¿Qué ",
-            " cuando ",
-            " en Ecuador?"
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "clues": [
-            [
-              "hacer",
-              "делать — tú"
-            ],
-            [
-              "vivir",
-              "жить — tú"
-            ]
-          ],
-          "translation": "—Чем ты занималась, когда жила в Эквадоре?",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "64.2.3a",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Ты продолжаешь расспрашивать.",
-          "prompt": "¿Por qué ___ a España?",
-          "answers": [
-            "te viniste"
-          ],
-          "explain": "Переезд — одно законченное событие: te viniste, местоимение te перед глаголом.",
-          "clues": [
-            [
-              "venirse",
-              "переехать сюда — tú"
-            ]
-          ],
-          "translation": "Почему ты переехала в Испанию?",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "64.2.3b",
-          "learningAction": "воспроизведение"
-        },
-        {
-          "context": "Знакомая отвечает.",
-          "prompt": "—___ maestra. No ___ trabajo allí.",
-          "answers": [
-            "Era tenía"
-          ],
-          "explain": "Профессия и положение в то время — обстоятельства: era, tenía.",
-          "gapParts": [
-            "—",
-            " maestra. No ",
-            " trabajo allí."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "clues": [
-            [
-              "ser",
-              "быть — yo"
-            ],
-            [
-              "tener",
-              "иметь — yo"
-            ]
-          ],
-          "translation": "—Я была учительницей. У меня не было там работы.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceRef": "64.2.3c",
-          "learningAction": "ответ на реплику"
-        },
-        {
-          "context": "Исправь выделенную форму глагола.",
-          "prompt": "Cuando era niño, ___ al colegio en bici todos los días.",
-          "answers": [
-            "iba"
-          ],
-          "explain": "Todos los días — привычка: iba, а не одно событие.",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Cuando era niño, ",
-            "fui",
-            " al colegio en bici todos los días."
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "Момент знакомства стоит в indefinido, а то, что тогда происходило, — в imperfecto.",
           "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "inputFormat": {
-            "instruction": "Впиши только исправленную форму глагола. Знак ударения обязателен.",
-            "placeholder": "Форма глагола"
-          }
-        },
-        {
-          "context": "Исправь выделенную форму глагола.",
-          "prompt": "___ en la ducha cuando sonó el teléfono.",
-          "answers": [
-            "Estaba"
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿Y dónde conociste a tu mejor amigo o amiga?"
+            }
           ],
-          "explain": "Нахождение в душе — фон, на котором раздался звонок: estaba.",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "",
-            "Estuve",
-            " en la ducha cuando sonó el teléfono."
+          "after": [
+            {
+              "es": "¡Qué bien! Oye, ¿tomamos un café esta tarde?"
+            }
           ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Как вы познакомились: форма indefinido",
+                "tense": "indefinido"
+              },
+              {
+                "label": "Что тогда происходило: форма imperfecto",
+                "tense": "imperfecto"
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -679,50 +2373,141 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "inputFormat": {
-            "instruction": "Впиши только исправленную форму глагола. Знак ударения обязателен.",
-            "placeholder": "Форма глагола"
-          }
+          ]
         }
       ]
     },
     {
       "id": "64.4",
       "title": "64.4 · Расскажи страшную историю",
-      "instruction": "Дополни рассказ: поставь глаголы с карточек в indefinido или imperfecto. Рассказывает мужчина о том, что случилось с ним в детстве.",
+      "instruction": "Помоги Хулиану записать историю из детства: сюжет ведёт indefinido, а декорации рисует imperfecto.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Собери"
+        },
+        {
+          "at": 11,
+          "name": "Заметь"
+        },
+        {
+          "at": 12,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "Una noche solo en casa",
+        "note": "Рассказывает Хулиан"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши форму indefinido или imperfecto, у глагола с se — вместе с местоимением. Знак ударения обязателен.",
+        "instruction": "Поставь глагол в indefinido или imperfecto.",
         "placeholder": "Форма глагола"
       },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "la luna",
+            "луна"
+          ],
+          [
+            "sobre las doce",
+            "около двенадцати"
+          ],
+          [
+            "el piso de abajo",
+            "нижний этаж"
+          ],
+          [
+            "cerrar con llave",
+            "запереть на ключ"
+          ],
+          [
+            "al cabo de un rato",
+            "через некоторое время"
+          ],
+          [
+            "las escaleras",
+            "лестница"
+          ],
+          [
+            "la sombra",
+            "тень"
+          ],
+          [
+            "tirado en el suelo",
+            "лежащий на полу"
+          ]
+        ]
+      },
       "preview": {
-        "source": "Una noche, cuando ___ once o doce años, mis padres salieron.",
+        "source": "Cuando ___ once o doce años, vivíamos en una casa vieja.",
         "sentenceParts": [
-          "Una noche, cuando ",
-          " once o doce años, mis padres salieron."
+          "Cuando ",
+          " once o doce años, vivíamos en una casa vieja."
         ],
         "answer": "tenía",
         "targetPrefix": "",
-        "translation": "Однажды ночью, когда мне было одиннадцать или двенадцать лет, родители ушли из дома."
+        "translation": "Когда мне было одиннадцать или двенадцать лет, мы жили в старом доме."
       },
+      "revision": 2,
       "questions": [
         {
-          "context": "Родители ушли вечером.",
+          "context": "Вечером родители ушли в гости.",
           "prompt": "Una noche mis padres ___ y me ___ solo.",
           "answers": [
             "salieron dejaron"
           ],
-          "explain": "Ушли и оставили — события, одно за другим: salieron, dejaron.",
+          "explain": "Una noche — «однажды вечером», и начинается сюжет: два шага подряд в indefinido.",
+          "sourceRef": "64.3.2+3",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "salían": {
+              "note": "Una noche — один вечер, а не привычка: salieron."
+            },
+            "salió": {
+              "note": "Родителей двое: salieron."
+            },
+            "dejaban": {
+              "note": "Одного его оставили в тот вечер: dejaron."
+            },
+            "dejó": {
+              "note": "Родителей двое: dejaron."
+            },
+            "salen": {
+              "note": "Salen — сейчас, а история о прошлом: salieron."
+            },
+            "dejan": {
+              "note": "Dejan — сейчас, а история о прошлом: dejaron."
+            }
+          },
+          "lines": [
+            {
+              "es": "Cuando tenía once o doce años, vivíamos en una casa vieja."
+            }
+          ],
+          "clues": [
+            [
+              "salir",
+              "уходить"
+            ],
+            [
+              "dejar",
+              "оставлять"
+            ]
+          ],
           "gapParts": [
             "Una noche mis padres ",
             " y me ",
@@ -732,17 +2517,6 @@
             1,
             1
           ],
-          "clues": [
-            [
-              "salir",
-              "выходить, уходить"
-            ],
-            [
-              "dejar",
-              "оставлять"
-            ]
-          ],
-          "translation": "Однажды вечером родители ушли и оставили меня одного.",
           "inputChars": [
             "á",
             "é",
@@ -751,26 +2525,71 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.2+3",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Как мальчик себя чувствовал.",
+          "context": "Настрой читателя на страшное: ветер и темнота.",
+          "prompt": "___.",
+          "answers": [
+            "Hacía mucho viento y no había luna",
+            "No había luna y hacía mucho viento"
+          ],
+          "explain": "Погода и темнота — декорации. Они были весь вечер, поэтому hacía и había.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "hizo": {
+              "note": "Ветер дул весь вечер. Это декорация: hacía."
+            },
+            "hubo": {
+              "note": "Луны не было весь вечер. Это декорация: había."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "Hacía",
+            "mucho",
+            "viento",
+            "y",
+            "no",
+            "había",
+            "luna",
+            "hizo",
+            "hubo"
+          ]
+        },
+        {
+          "context": "Но мальчику пока не страшно.",
           "prompt": "___ feliz porque ___ adulto.",
           "answers": [
             "Estaba me sentía"
           ],
-          "explain": "Чувства в тот момент — обстоятельства: estaba, me sentía.",
-          "gapParts": [
-            "",
-            " feliz porque ",
-            " adulto."
-          ],
-          "gapWordCounts": [
-            1,
-            2
-          ],
+          "explain": "Что герой чувствовал, тоже декорация рассказа: estaba, me sentía.",
+          "sourceRef": "64.3.4+5",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Estuve": {
+              "note": "Радость длилась и была фоном вечера: estaba."
+            },
+            "Era": {
+              "note": "О настроении говорит estar: estaba."
+            },
+            "sentía": {
+              "note": "Чувствовать себя — sentirse, с местоимением: me sentía."
+            },
+            "se sentía": {
+              "note": "Мальчик говорит о себе: me sentía."
+            }
+          },
+          "answerWarnings": {
+            "me sentí": {
+              "preferred": "me sentía",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Me sentí — «почувствовал в какой-то момент». Чувство, которое длилось весь вечер, — me sentía.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "estar",
@@ -781,7 +2600,15 @@
               "чувствовать себя"
             ]
           ],
-          "translation": "Я был счастлив, потому что чувствовал себя взрослым.",
+          "gapParts": [
+            "",
+            " feliz porque ",
+            " adulto."
+          ],
+          "gapWordCounts": [
+            1,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -790,28 +2617,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.4+5",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Что мальчик делал вечером.",
+          "context": "Вечер идёт, и мальчик всё делает сам.",
           "prompt": "Me ___ algo para cenar, ___ la tele y sobre las doce ___ a mi habitación.",
           "answers": [
             "preparé vi me fui"
           ],
-          "explain": "Цепочка законченных действий: preparé, vi, me fui.",
-          "gapParts": [
-            "Me ",
-            " algo para cenar, ",
-            " la tele y sobre las doce ",
-            " a mi habitación."
-          ],
-          "gapWordCounts": [
-            1,
-            1,
-            2
-          ],
+          "explain": "Три дела одно за другим — это сюжет, поэтому все в indefinido.",
+          "sourceRef": "64.3.6+7+8",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "preparaba": {
+              "note": "Это первый из трёх шагов: preparé."
+            },
+            "preparó": {
+              "note": "Preparó — это «он». Мальчик говорит о себе: preparé."
+            },
+            "veía": {
+              "note": "Это один из трёх шагов: vi."
+            },
+            "vio": {
+              "note": "Vio — это «он». Мальчик говорит о себе: vi."
+            },
+            "me iba": {
+              "note": "Sobre las doce — «около двенадцати», следующий шаг: me fui."
+            },
+            "fui": {
+              "note": "Уйти — irse, с местоимением: me fui."
+            },
+            "se fue": {
+              "note": "Se fue — это «он». Мальчик говорит о себе: me fui."
+            }
+          },
           "clues": [
             [
               "preparar",
@@ -823,10 +2662,20 @@
             ],
             [
               "irse",
-              "уходить"
+              "уйти"
             ]
           ],
-          "translation": "Я приготовил себе что-то на ужин, посмотрел телевизор и около двенадцати ушёл в свою комнату.",
+          "gapParts": [
+            "Me ",
+            " algo para cenar, ",
+            " la tele y sobre las doce ",
+            " a mi habitación."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -835,52 +2684,58 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.6+7+8",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Внезапный звук.",
-          "prompt": "De repente, ___ un ruido en el piso de abajo.",
+          "context": "Тишина. И вдруг…",
+          "prompt": "___",
           "answers": [
-            "oí"
+            "De repente, oí un ruido en el piso de abajo."
           ],
-          "explain": "De repente вводит событие: oí.",
-          "clues": [
-            [
-              "oír",
-              "слышать"
-            ]
-          ],
-          "translation": "Вдруг я услышал шум внизу.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
+          "explain": "De repente — «вдруг»: так вводят новое событие, поэтому oí.",
           "sourceRef": "64.3.9",
-          "learningAction": "воспроизведение"
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "De repente, oía un ruido en el piso de abajo.": {
+              "note": "Oía — «слышал» всё время. Вдруг можно только услышать: oí."
+            },
+            "De repente, había un ruido en el piso de abajo.": {
+              "note": "Había описывает обстановку, а de repente вводит событие: oí."
+            }
+          },
+          "options": [
+            "De repente, oí un ruido en el piso de abajo.",
+            "De repente, oía un ruido en el piso de abajo.",
+            "De repente, había un ruido en el piso de abajo."
+          ],
+          "interaction": "choice"
         },
         {
-          "context": "Как мальчик отреагировал.",
+          "context": "Что мальчик сделал сразу?",
           "prompt": "___ con llave la puerta de mi habitación y ___.",
           "answers": [
             "Cerré escuché"
           ],
-          "explain": "Два действия подряд: cerré, escuché.",
-          "gapParts": [
-            "",
-            " con llave la puerta de mi habitación y ",
-            "."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
+          "explain": "Два шага подряд: cerré и escuché.",
+          "sourceRef": "64.3.10+11",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Cerraba": {
+              "note": "Это следующий шаг истории: cerré."
+            },
+            "Cierré": {
+              "note": "Чередование ie бывает только в настоящем: cerré."
+            },
+            "Cerró": {
+              "note": "Cerró — это «он». Мальчик говорит о себе: cerré."
+            },
+            "escuchaba": {
+              "note": "Escuchaba здесь было бы фоном. Мальчик закрыл дверь и прислушался: escuché."
+            },
+            "escuchó": {
+              "note": "Escuchó — это «он». Мальчик говорит о себе: escuché."
+            }
+          },
           "clues": [
             [
               "cerrar",
@@ -891,7 +2746,15 @@
               "слушать"
             ]
           ],
-          "translation": "Я запер дверь своей комнаты на ключ и прислушался.",
+          "gapParts": [
+            "",
+            " con llave la puerta de mi habitación y ",
+            "."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -900,26 +2763,36 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.10+11",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Мальчик решился выйти.",
+          "context": "Наверху страшно, но и сидеть нельзя.",
           "prompt": "Al cabo de un rato ___ la puerta y ___ las escaleras con mucho miedo.",
           "answers": [
             "abrí bajé"
           ],
-          "explain": "Al cabo de un rato — следующие события: abrí, bajé.",
-          "gapParts": [
-            "Al cabo de un rato ",
-            " la puerta y ",
-            " las escaleras con mucho miedo."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
+          "explain": "Al cabo de un rato — «через некоторое время», поэтому идут новые шаги: abrí, bajé.",
+          "sourceRef": "64.3.12+13",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "abría": {
+              "note": "Al cabo de un rato вводит новый шаг: abrí."
+            },
+            "abrió": {
+              "note": "Abrió — это «он». Мальчик говорит о себе: abrí."
+            },
+            "bajó": {
+              "note": "Bajó — это «он». Мальчик говорит о себе: bajé."
+            }
+          },
+          "answerWarnings": {
+            "bajaba": {
+              "preferred": "bajé",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Bajaba — «ещё спускался», и читатель ждёт, что случится на лестнице. Как законченный шаг — bajé.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "abrir",
@@ -930,7 +2803,15 @@
               "спускаться"
             ]
           ],
-          "translation": "Через некоторое время я открыл дверь и с большим страхом спустился по лестнице.",
+          "gapParts": [
+            "Al cabo de un rato ",
+            " la puerta y ",
+            " las escaleras con mucho miedo."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -939,26 +2820,37 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.12+13",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Что мальчик увидел внизу.",
+          "context": "Внизу темно. Что мальчик видит?",
           "prompt": "___ algo que ___ cerca de una ventana.",
           "answers": [
             "Había se movía"
           ],
-          "explain": "Что было и что происходило в тот момент — обстановка: había, se movía.",
-          "gapParts": [
-            "",
-            " algo que ",
-            " cerca de una ventana."
-          ],
-          "gapWordCounts": [
-            1,
-            2
-          ],
+          "explain": "Сюжет замер, и мы видим картину: había, se movía.",
+          "sourceRef": "64.3.14+15",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Hubo": {
+              "note": "Hubo — «произошло». Это картина перед глазами: había."
+            },
+            "Estaba": {
+              "note": "О том, что где-то было, говорит прошедшее от hay: había."
+            },
+            "Hay": {
+              "note": "Hay — «есть» сейчас. О прошлом — había."
+            },
+            "se movió": {
+              "note": "Se movió — одно движение. Пока мальчик смотрел, это двигалось: se movía."
+            },
+            "movía": {
+              "note": "Двигаться — moverse, с местоимением: se movía."
+            },
+            "se muevía": {
+              "note": "Чередование ue бывает только в настоящем: se movía."
+            }
+          },
           "clues": [
             [
               "haber (hay)",
@@ -969,7 +2861,15 @@
               "двигаться"
             ]
           ],
-          "translation": "Было что-то, что двигалось возле окна.",
+          "gapParts": [
+            "",
+            " algo que ",
+            " cerca de una ventana."
+          ],
+          "gapWordCounts": [
+            1,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -978,24 +2878,34 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.14+15",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Неожиданное движение.",
+          "context": "Картина ожила.",
           "prompt": "De repente, una sombra negra ___ sobre mí.",
           "answers": [
             "saltó"
           ],
-          "explain": "De repente — событие: saltó.",
+          "explain": "De repente вводит событие: saltó. Тень — «она», поэтому окончание -ó.",
+          "sourceRef": "64.3.16",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "saltaba": {
+              "note": "Saltaba — «прыгала» снова и снова. Вдруг прыгают один раз: saltó."
+            },
+            "salté": {
+              "note": "Salté — это «я». О тени — saltó."
+            },
+            "salta": {
+              "note": "Salta — «прыгает» сейчас. О прошлом — saltó."
+            }
+          },
           "clues": [
             [
               "saltar",
               "прыгать"
             ]
           ],
-          "translation": "Вдруг на меня прыгнула чёрная тень.",
           "inputChars": [
             "á",
             "é",
@@ -1004,24 +2914,43 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.16",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Кем оказалась тень.",
+          "context": "Свет зажёгся, и всё стало ясно.",
           "prompt": "___ un gato.",
           "answers": [
-            "Era"
+            "Era",
+            "Fue"
           ],
-          "explain": "Кем было то, что прыгнуло, — описание: era.",
+          "explain": "Кто это был, описывают в imperfecto: era.",
+          "sourceRef": "64.3.17",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Estaba": {
+              "note": "Кто это был, говорит ser: era."
+            },
+            "Es": {
+              "note": "Es — «есть» сейчас. О прошлом — era."
+            },
+            "Había": {
+              "note": "Había — «там был». А здесь выяснили, кто это: era."
+            }
+          },
+          "answerWarnings": {
+            "Fue": {
+              "preferred": "Era",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Fue un gato отвечает на вопрос «кто это сделал?». Когда видно, кто перед тобой, говорят era.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "ser",
               "быть"
             ]
           ],
-          "translation": "Это была кошка.",
           "inputChars": [
             "á",
             "é",
@@ -1030,28 +2959,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.17",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Чем всё закончилось.",
+          "context": "Герой не выдержал.",
           "prompt": "___ y cuando ___ mis padres, me ___ tirado en el suelo.",
           "answers": [
             "Me desmayé regresaron encontraron"
           ],
-          "explain": "Цепочка событий: me desmayé, regresaron, encontraron.",
-          "gapParts": [
-            "",
-            " y cuando ",
-            " mis padres, me ",
-            " tirado en el suelo."
-          ],
-          "gapWordCounts": [
-            2,
-            1,
-            1
-          ],
+          "explain": "Три события подряд, все в indefinido. Когда после cuando стоит шаг истории, а не фон, время то же.",
+          "sourceRef": "64.3.18+19+20",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Desmayé": {
+              "note": "Упасть в обморок — desmayarse, с местоимением: me desmayé."
+            },
+            "Me desmayaba": {
+              "note": "Это случилось один раз: me desmayé."
+            },
+            "Se desmayó": {
+              "note": "Se desmayó — это «он». Мальчик говорит о себе: me desmayé."
+            },
+            "regresaban": {
+              "note": "Regresaban — «ещё шли домой». Нашли его, когда уже вошли: regresaron."
+            },
+            "regresó": {
+              "note": "Родителей двое: regresaron."
+            },
+            "encontraban": {
+              "note": "Нашли его один раз: encontraron."
+            },
+            "encontró": {
+              "note": "Родителей двое: encontraron."
+            }
+          },
           "clues": [
             [
               "desmayarse",
@@ -1066,7 +3007,17 @@
               "находить"
             ]
           ],
-          "translation": "Я упал в обморок, и когда родители вернулись, они нашли меня лежащим на полу.",
+          "gapParts": [
+            "",
+            " y cuando ",
+            " mis padres, me ",
+            " tirado en el suelo."
+          ],
+          "gapWordCounts": [
+            2,
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1075,25 +3026,67 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceRef": "64.3.18+19+20",
-          "learningAction": "воспроизведение"
+          ]
         },
         {
-          "context": "Почему в рассказе estaba и me sentía стоят в imperfecto?",
-          "prompt": "Estaba feliz porque me sentía adulto.",
+          "context": "Журнал просит сжать историю до одной фразы. В какой остался весь сюжет?",
+          "prompt": "___",
           "answers": [
-            "Это состояние мальчика в тот вечер, фон событий."
+            "Oí un ruido, bajé las escaleras y un gato saltó sobre mí."
           ],
-          "options": [
-            "Это состояние мальчика в тот вечер, фон событий.",
-            "Это события, которые шли одно за другим.",
-            "Это то, что мальчик делал каждый вечер."
-          ],
-          "interaction": "choice",
-          "explain": "Estaba и me sentía описывают, каким было настроение, а сюжет двигают preparé, vi, me fui.",
+          "explain": "Сюжет — это события в indefinido. Без декораций рассказ станет скучнее, но поймут его все.",
           "sourceRef": "extra",
-          "learningAction": "объяснение различия"
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Hacía viento, no había luna y yo estaba feliz.": {
+              "note": "Здесь одни декорации: читатель не узнает, что случилось."
+            },
+            "Tenía once años, vivía en una casa vieja y era de noche.": {
+              "note": "Здесь только герой, место и время. Событий нет."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Oí un ruido, bajé las escaleras y un gato saltó sobre mí.",
+            "Hacía viento, no había luna y yo estaba feliz.",
+            "Tenía once años, vivía en una casa vieja y era de noche."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Теперь твоя история: страшная, смешная или странная. Можно придумать.",
+          "prompt": "Напиши две или три фразы.",
+          "answers": [
+            "Una noche estaba en casa y hacía mucho viento. De repente, oí un ruido y encendí la luz."
+          ],
+          "explain": "Сначала декорации в imperfecto, потом de repente и сюжет в indefinido.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "aside": true,
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Что было вокруг: две формы imperfecto",
+                "tense": "imperfecto",
+                "count": 2
+              },
+              {
+                "label": "Что случилось: две формы indefinido",
+                "tense": "indefinido",
+                "count": 2
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     }
