@@ -83,8 +83,8 @@
 | 21 | I: ввод | — ¿Conoces a mis padres? — No, no ___ conozco. → los | — |
 | 22 | I: ввод | — ¿Conoces a Carmen? — Sí, ___ conozco. → la | — |
 | 23 | C: выбор | Какая фраза правильная? → No lo tengo. | — |
-| 24 | C~: выбор на слух | на слух «No la encuentro.» → Я не могу её найти. | — |
-| 25 | C: выбор | Вы видели его на диване. → Sí, lo he visto en el sofá. | — |
+| 24 | C: выбор | Вы видели его на диване. → Sí, lo he visto en el sofá. | — |
+| 25 | C~: выбор на слух | на слух «No la encuentro.» → Я не могу её найти. | — |
 | 26 | B: сборка | No encuentro mi pasaporte. | — |
 | 27 | B: сборка | ¿Dónde lo has dejado? | — |
 | 28 | I: ввод | О билетах: «Я купил их вчера». → Los compré ayer | — |
@@ -92,7 +92,7 @@
 | 30 | Q: тест | — ¿Tienes las llaves? — Sí, ___ tengo en el bolso. → las | — |
 | 31 | Q: тест | — ¿Has dejado el pasaporte en el hotel? — No, ___ en la mal… → lo tengo | — |
 
-Сигнатура: `T(text+dialogue) W×3 M W×2 M I×2 I~ I C@maletas×2 T(compare+more) S I×6 C C~ C B×2 I×2 Q×2`
+Сигнатура: `T(text+dialogue) W×3 M W×2 M I×2 I~ I C@maletas×2 T(compare+more) S I×6 C×2 C~ B×2 I×2 Q×2`
 
 ## Урок `de_viaje/aeropuerto` — «En el aeropuerto»
 
@@ -226,8 +226,8 @@
 | 16 | C: выбор | ¿Qué le piden a Irina? → El pasaporte. | `recepcion` |
 | 17 | T: note | Этажи считают порядковыми словами: la primera planta, la segunda, la tercera, la cuarta, … | — |
 | 18 | C: выбор | У вас бронь на имя Олега Коваля. → Sí, a nombre de Oleg Koval. | — |
-| 19 | C~: выбор на слух | на слух «Su habitación está en la segunda planta.» → Ваш номер на третьем этаже. | — |
-| 20 | C: выбор | Вас двое. Какой номер вы попросите? → Una habitación doble. | — |
+| 19 | C: выбор | Вас двое. Какой номер вы попросите? → Una habitación doble. | — |
+| 20 | C~: выбор на слух | на слух «Su habitación está en la segunda planta.» → Ваш номер на третьем этаже. | — |
 | 21 | T: text | Через час Ирина снова у стойки. | — |
 | 22 | T: dialogue | Проблема | — |
 | 23 | W | новое слово: funcionar — работать (о технике) | — |
@@ -246,7 +246,7 @@
 | 36 | Q: тест | Tengo una reserva ___ Carlos Ruiz. → a nombre de | — |
 | 37 | Q: тест | El ascensor no ___: tenemos que subir a pie. → funciona | — |
 
-Сигнатура: `T(text+dialogue) W×3 M×2 W×3 M B I C@recepcion×4 T(note) C C~ C T(text) T(dialogue) W×2 M I×3 C@problema×2 M B×2 I×2 Q×2`
+Сигнатура: `T(text+dialogue) W×3 M×2 W×3 M B I C@recepcion×4 T(note) C×2 C~ T(text) T(dialogue) W×2 M I×3 C@problema×2 M B×2 I×2 Q×2`
 
 ## Урок `de_viaje/repaso_una_vida_2` — «Вспоминаем · писать красками · двести»
 

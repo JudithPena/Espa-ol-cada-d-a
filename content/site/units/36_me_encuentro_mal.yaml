@@ -116,6 +116,12 @@ lessons:
               q: "Скажите, что вам нехорошо и болит голова."
               options: "Me encuentro mal y me duele la cabeza. | Me encuentro mal y me duelo la cabeza. | Me encuentro mal y tengo la cabeza."
               explain: "Болит — me duele la cabeza: doler работает как gustar."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: sintomas
+          rule: none
+          items:
             - say: "Tome este jarabe tres veces al día."
               options: "Принимайте этот сироп три раза в день. | Купите этот сироп в аптеке. | Этот сироп нужно пить раз в три дня."
               explain: "Tome — «принимайте»; tres veces al día — «три раза в день»."
@@ -199,6 +205,11 @@ lessons:
             - q: "Друг всё время устаёт. Как мягко посоветовать ему больше спать?"
               options: "Deberías dormir más. | Debes a dormir más. | Dormirías más."
               explain: "Мягкий совет — deberías + инфинитив."
+      - choose:
+          title: Послушайте и выберите перевод
+          skill: condicional
+          rule: usos
+          items:
             - say: "Deberías ir al médico: tienes muy mala cara."
               options: "Тебе стоило бы сходить к врачу: ты плохо выглядишь. | Тебе нужно было сходить к врачу вчера. | Ты ходил к врачу? Выглядишь лучше."
               explain: "Deberías ir — «тебе стоило бы пойти»; tener mala cara — «плохо выглядеть»."
@@ -317,6 +328,12 @@ lessons:
               q: "Скажите твёрдо, что ему нужно к врачу."
               options: "Tienes que ir al médico. | Podrías ir al cine. | Me gustaría ir al médico."
               explain: "Твёрдый совет — tienes que…"
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: consejos_salud
+          rule: aconsejar
+          items:
             - say: "Es importante comer sano y hacer ejercicio."
               options: "Важно правильно питаться и заниматься спортом. | Важно много есть и мало двигаться. | Здоровая еда важнее спорта."
               explain: "Comer sano — «правильно питаться»; hacer ejercicio — «заниматься спортом»."
@@ -431,7 +448,7 @@ lessons:
               also: "[Tome/Tómese] [una/1] [pastilla/tableta/píldora] cada [ocho/8] horas | Cada ocho horas, tómese una pastilla"
               explain: "Каждые восемь часов — cada ocho horas."
       - choose:
-          title: Послушайте
+          title: Вставьте слово
           free: true
           skill: farmacia
           rule: para
@@ -439,6 +456,12 @@ lessons:
             - q: "Tome diez ___ antes de dormir."
               options: "gotas | tiritas | cremas"
               explain: "Капли — las gotas."
+      - choose:
+          title: Послушайте
+          free: true
+          skill: farmacia
+          rule: para
+          items:
             - say: "Ponte esta crema dos veces al día."
               options: "Мажь этот крем два раза в день. | Купи этот крем через два дня. | Этот крем нужно мазать раз в два дня."
               explain: "Dos veces al día — «два раза в день»."

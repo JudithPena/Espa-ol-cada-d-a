@@ -260,14 +260,20 @@ lessons:
             - q: "Какая фраза правильная?"
               options: "No lo tengo. | No tengo lo. | Lo no tengo."
               explain: "Сначала no, потом lo, потом глагол: No lo tengo."
-            - say: "No la encuentro."
-              options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."
-              explain: "Encontrar — «находить»: no la encuentro."
-              noaudio: {q: "Что значит «No la encuentro»?", options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."}
             - lines: ["Lucía: ¿Has visto mi bolso?"]
               q: "Вы видели его на диване."
               options: "Sí, lo he visto en el sofá. | Sí, la he visto en el sofá. | Sí, he visto lo en el sofá."
               explain: "El bolso → lo; слово стоит перед he."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: lo_la
+          rule: lo_la
+          items:
+            - say: "No la encuentro."
+              options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."
+              explain: "Encontrar — «находить»: no la encuentro."
+              noaudio: {q: "Что значит «No la encuentro»?", options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."}
       - build:
           title: Соберите фразу
           free: true
@@ -599,6 +605,11 @@ lessons:
               options: "Они уехали вчера утром. | Они приехали вчера утром. | Они уезжают завтра утром."
               explain: "Se fueron — «они уехали» (irse в прошедшем времени)."
               noaudio: {q: "Что значит «Se fueron ayer por la mañana»?", options: "Они уехали вчера утром. | Они приехали вчера утром. | Они уезжают завтра утром."}
+      - choose:
+          title: Вставьте выражение
+          skill: ir_irse
+          rule: ir_irse
+          items:
             - q: "¿El vuelo es directo? — No, ___ Madrid."
               options: "pasa por | se va de | sale a"
               explain: "Не прямой — значит, идёт через Мадрид: pasa por Madrid."
@@ -732,13 +743,19 @@ lessons:
               q: "У вас бронь на имя Олега Коваля."
               options: "Sí, a nombre de Oleg Koval. | Sí, me llamo la reserva. | Sí, el nombre es reserva."
               explain: "Бронь «на имя» — a nombre de…"
+            - q: "Вас двое. Какой номер вы попросите?"
+              options: "Una habitación doble. | Una habitación individual. | Una planta doble."
+              explain: "Doble — на двоих, individual — на одного."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: hotel
+          rule: none
+          items:
             - say: "Su habitación está en la segunda planta."
               options: "Ваш номер на третьем этаже. | Ваш номер на втором этаже. | Ваш номер рядом с лифтом."
               explain: "La segunda planta — по-русски «третий этаж»: нижний, la planta baja, в счёт не идёт."
               noaudio: {q: "Что значит «Su habitación está en la segunda planta»?", options: "Ваш номер на третьем этаже. | Ваш номер на втором этаже. | Ваш номер рядом с лифтом."}
-            - q: "Вас двое. Какой номер вы попросите?"
-              options: "Una habitación doble. | Una habitación individual. | Una planta doble."
-              explain: "Doble — на двоих, individual — на одного."
       - "Через час Ирина снова у стойки."
       - dialogue:
           id: problema
@@ -987,6 +1004,11 @@ lessons:
               options: "Номер маленький, но очень чистый. | Номер большой, но очень грязный. | Номер маленький и очень шумный."
               explain: "Pequeña — «маленькая», limpia — «чистая»."
               noaudio: {q: "Что значит «La habitación es pequeña, pero muy limpia»?", options: "Номер маленький, но очень чистый. | Номер большой, но очень грязный. | Номер маленький и очень шумный."}
+      - choose:
+          title: Вставьте слово
+          free: true
+          rule: none
+          items:
             - q: "El baño está muy ___: quiero cambiar de habitación."
               options: "sucio | limpio | amable"
               explain: "Менять номер хочется, когда ванная грязная — sucio."
