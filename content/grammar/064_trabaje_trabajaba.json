@@ -385,6 +385,14 @@
             "Ана увидела машину в окно и только тогда вышла.",
             "Ана уже закрывала дверь, и тут подъехала машина."
           ],
+          "answerWarnings": {
+            "estaba saliendo": {
+              "preferred": "salía",
+              "message": "Так тоже можно",
+              "explanation": "Estaba saliendo тоже показывает действие, которое в ту минуту уже шло. Salía говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
           "clues": [
             [
               "salir",
@@ -714,7 +722,8 @@
           "context": "Ещё одна ловушка: русское «работал весь день». Исправь глагол.",
           "prompt": "Ayer ___ todo el día y llegué a casa muy tarde.",
           "answers": [
-            "trabajé"
+            "trabajé",
+            "estuve trabajando"
           ],
           "explain": "Todo el día называет весь срок от начала до конца. Даже долгое дело с таким сроком стоит в indefinido.",
           "sourceRef": "extra",
@@ -725,6 +734,14 @@
             },
             "trabajo": {
               "note": "Trabajo — «работаю» сейчас. О вчерашнем дне — trabajé."
+            }
+          },
+          "answerWarnings": {
+            "estuve trabajando": {
+              "preferred": "trabajé",
+              "message": "Так тоже можно",
+              "explanation": "Estuve trabajando todo el día тоже называет весь срок от начала до конца. Trabajé говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
             }
           },
           "sourceLabel": "Фраза с ошибкой",
@@ -1023,6 +1040,14 @@
               "voice": true
             }
           ],
+          "answerWarnings": {
+            "estaba escuchando": {
+              "preferred": "escuchaba",
+              "message": "Так тоже можно",
+              "explanation": "Estaba escuchando тоже показывает действие, которое в ту минуту уже шло. Escuchaba говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
           "clues": [
             [
               "haber (hay)",
@@ -1169,6 +1194,20 @@
               "voice": true
             }
           ],
+          "answerWarnings": {
+            "había encontrado": {
+              "preferred": "encontró",
+              "message": "Так тоже можно",
+              "explanation": "Había encontrado и había llevado показывают, что женщина успела ещё до прихода Диего. Здесь история идёт по порядку, поэтому хватает indefinido.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            },
+            "había llevado": {
+              "preferred": "llevó",
+              "message": "Так тоже можно",
+              "explanation": "Había encontrado и había llevado показывают, что женщина успела ещё до прихода Диего. Здесь история идёт по порядку, поэтому хватает indefinido.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            }
+          },
           "clues": [
             [
               "ir",
@@ -1453,6 +1492,12 @@
               "message": "Так можно, но смысл другой",
               "explanation": "Hiciste спрашивает о реакции: что она сделала потом. Чем она была занята в ту минуту, спрашивают через hacías.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "estabas haciendo": {
+              "preferred": "hacías",
+              "message": "Так тоже можно",
+              "explanation": "Estabas haciendo тоже показывает действие, которое в ту минуту уже шло. Hacías говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
             }
           },
           "clues": [
@@ -1523,6 +1568,14 @@
               "es": "Siempre se va por el balcón. ¿Tu gato también se va?"
             }
           ],
+          "answerWarnings": {
+            "estábamos preparando": {
+              "preferred": "preparábamos",
+              "message": "Так тоже можно",
+              "explanation": "Estábamos preparando тоже показывает действие, которое в ту минуту уже шло. Preparábamos говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            }
+          },
           "clues": [
             [
               "escaparse",
@@ -2123,7 +2176,9 @@
           "prompt": "¿Por qué ___ a España?",
           "answers": [
             "te viniste",
-            "viniste"
+            "viniste",
+            "te has venido",
+            "has venido"
           ],
           "explain": "Переезд случился один раз, поэтому indefinido: te viniste.",
           "sourceRef": "64.2.3b",
@@ -2166,6 +2221,20 @@
               "es": "Busqué trabajo seis meses, pero nada."
             }
           ],
+          "answerWarnings": {
+            "te has venido": {
+              "preferred": "te viniste",
+              "message": "Так тоже можно",
+              "explanation": "Te has venido подчёркивает, что теперь Елена живёт здесь. Сам переезд давно позади, поэтому чаще говорят te viniste.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "has venido": {
+              "preferred": "viniste",
+              "message": "Так тоже можно",
+              "explanation": "Has venido подчёркивает, что теперь Елена здесь. Сам переезд давно позади, поэтому чаще говорят viniste.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "clues": [
             [
               "venirse",
@@ -2259,9 +2328,10 @@
           "context": "С Марухой вы дружите давно: раньше вы были соседями в Боготе.",
           "prompt": "La ___ cuando ___ en Bogotá.",
           "answers": [
-            "conocí vivía"
+            "conocí vivía",
+            "conocí vivíamos"
           ],
-          "explain": "Знакомство — один момент: conocí. Жизнь в Боготе — фон: vivía.",
+          "explain": "Знакомство — один момент: conocí. Жизнь в Боготе — фон: vivía, а о вас двоих — vivíamos.",
           "sourceRef": "64.2.1",
           "learningAction": "ответ на реплику",
           "mistakes": {
@@ -2645,11 +2715,16 @@
             "me iba": {
               "note": "Sobre las doce — «около двенадцати», следующий шаг: me fui."
             },
-            "fui": {
-              "note": "Уйти — irse, с местоимением: me fui."
-            },
             "se fue": {
               "note": "Se fue — это «он». Мальчик говорит о себе: me fui."
+            }
+          },
+          "answerWarnings": {
+            "fui": {
+              "preferred": "me fui",
+              "message": "Так тоже можно",
+              "explanation": "Fui a mi habitación — «пошёл в свою комнату». Дан глагол irse: me fui добавляет, что мальчик ушёл от телевизора.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
             }
           },
           "clues": [
@@ -2850,6 +2925,20 @@
             },
             "se muevía": {
               "note": "Чередование ue бывает только в настоящем: se movía."
+            }
+          },
+          "answerWarnings": {
+            "se estaba moviendo": {
+              "preferred": "se movía",
+              "message": "Так тоже можно",
+              "explanation": "Se estaba moviendo тоже показывает действие, которое в ту минуту уже шло. Se movía говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
+            },
+            "estaba moviéndose": {
+              "preferred": "se movía",
+              "message": "Так тоже можно",
+              "explanation": "Estaba moviéndose тоже показывает действие, которое в ту минуту уже шло. Se movía говорит то же короче.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-gerundio-i-el-auxiliar-estar"
             }
           },
           "clues": [

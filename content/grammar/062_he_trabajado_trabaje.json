@@ -594,7 +594,7 @@
           ]
         },
         {
-          "context": "Шум на кухне! Зови соседа по квартире.",
+          "context": "На кухне шум. Зови соседа по квартире.",
           "prompt": "¡Ven! Hace un momento ___ un ruido en la cocina.",
           "answers": [
             "he oído",
@@ -1348,10 +1348,9 @@
         },
         {
           "context": "Дальше — события по месяцам.",
-          "prompt": "En enero ___ la oficina y en marzo ___ una librería con mi hermana.",
+          "prompt": "En enero ___ la oficina y en marzo mi hermana y yo ___ una librería.",
           "answers": [
-            "dejé abrimos",
-            "dejé abrí"
+            "dejé abrimos"
           ],
           "explain": "Январь и март закончились, поэтому indefinido: dejé, abrimos.",
           "sourceRef": "extra",
@@ -1364,10 +1363,16 @@
               "note": "Март давно закончился, поэтому abrimos."
             },
             "he abierto": {
-              "note": "Март давно закончился, поэтому abrimos или abrí."
+              "note": "Март давно закончился, и открывали вдвоём: abrimos."
             },
             "dejó": {
               "note": "Dejó — это «он» или «она». Лусия пишет о себе: dejé."
+            },
+            "abrí": {
+              "note": "Abrí — это «я». Mi hermana y yo — это «мы»: abrimos."
+            },
+            "abrieron": {
+              "note": "Abrieron — это «они». Mi hermana y yo — это «мы»: abrimos."
             }
           },
           "clues": [
@@ -1382,8 +1387,8 @@
           ],
           "gapParts": [
             "En enero ",
-            " la oficina y en marzo ",
-            " una librería con mi hermana."
+            " la oficina y en marzo mi hermana y yo ",
+            " una librería."
           ],
           "gapWordCounts": [
             1,
@@ -1482,7 +1487,8 @@
           "prompt": "Pero esta semana ___ cola todos los días.",
           "answers": [
             "ha habido",
-            "hubo"
+            "hubo",
+            "hay"
           ],
           "explain": "Неделя ещё идёт, поэтому perfecto. Haber в значении «быть» стоит только в единственном числе: ha habido.",
           "sourceRef": "extra",
@@ -1490,9 +1496,6 @@
           "mistakes": {
             "han habido": {
               "note": "Haber в значении «быть» стоит только в единственном числе: ha habido."
-            },
-            "hay": {
-              "note": "Hay — «есть» сейчас. Лусия говорит о прошедших днях недели: ha habido."
             },
             "ha sido": {
               "note": "«Быть, иметься» — это haber: ha habido cola."
@@ -1503,6 +1506,12 @@
               "preferred": "ha habido",
               "message": "Так говорят в Латинской Америке",
               "explanation": "Esta semana hubo cola — норма во многих странах Америки. В Испании неделя ещё идёт, поэтому говорят ha habido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "hay": {
+              "preferred": "ha habido",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Hay cola говорит о том, как дела обстоят сейчас. Лусия рассказывает о днях недели, которые уже прошли, поэтому ha habido.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
             }
           },
@@ -1599,6 +1608,12 @@
               "preferred": "hemos contestado",
               "message": "Так говорят в Латинской Америке",
               "explanation": "Todavía no le contestamos — так говорят во многих странах Америки. В Испании с todavía no говорят hemos contestado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "contesté": {
+              "preferred": "he contestado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Todavía no le contesté — так говорят во многих странах Америки. В Испании с todavía no говорят he contestado.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
             }
           },
@@ -1715,7 +1730,7 @@
           "retryHint": "Вопрос сразу двоим друзьям. «Уже» не заходит внутрь пары haber и причастия.",
           "lines": [
             {
-              "es": "¡Hola! Ya estamos en Madrid. ¡Cuánta comida rica!"
+              "es": "¡Hola! Saludos desde Madrid. ¡Cuánta comida rica!"
             }
           ],
           "clues": [
@@ -1746,7 +1761,8 @@
           "answers": [
             "comisteis",
             "comieron",
-            "probasteis"
+            "probasteis",
+            "probaron"
           ],
           "explain": "Друзья назвали день, и он закончился, поэтому indefinido. Их двое: comisteis.",
           "sourceRef": "extra",
@@ -1776,6 +1792,12 @@
               "preferred": "comisteis",
               "message": "Так говорят в Латинской Америке",
               "explanation": "¿Dónde lo comieron? — так спросят друзей в Америке. В Испании друзьям говорят comisteis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            },
+            "probaron": {
+              "preferred": "probasteis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Dónde lo probaron? — так спросят друзей в Америке. В Испании друзьям говорят probasteis.",
               "source": "https://www.rae.es/dpd/vosotros"
             }
           },

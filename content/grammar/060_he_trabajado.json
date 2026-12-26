@@ -709,6 +709,20 @@
               "es": "He ido al cine y he cenado con unos amigos."
             }
           ],
+          "answerWarnings": {
+            "fue": {
+              "preferred": "ha ido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy fue al cine y cenó con unos amigos — норма во многих странах Америки. В Испании о сегодняшнем дне говорят ha ido и ha cenado, как и сама Бетти.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "cenó": {
+              "preferred": "ha cenado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy fue al cine y cenó con unos amigos — норма во многих странах Америки. В Испании о сегодняшнем дне говорят ha ido и ha cenado, как и сама Бетти.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "gapParts": [
             "Betty ",
             " al cine y ",
@@ -732,7 +746,8 @@
           "context": "Бетти: как закончился её день?",
           "prompt": "___ a las doce.",
           "answers": [
-            "Se ha acostado"
+            "Se ha acostado",
+            "Se acostó"
           ],
           "explain": "Acostarse — возвратный глагол. О Бетти нужно se, и стоит оно перед ha acostado.",
           "sourceRef": "60.1.8",
@@ -746,6 +761,14 @@
             },
             "me he acostado": {
               "note": "Me he acostado говорят о себе. О Бетти — se ha acostado."
+            }
+          },
+          "answerWarnings": {
+            "Se acostó": {
+              "preferred": "Se ha acostado",
+              "message": "Так тоже можно",
+              "explanation": "Se acostó a las doce подходит, если тот день уже позади. О дне, который ещё идёт, в Испании говорят se ha acostado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
             }
           },
           "image": "art/060/sleep.webp",
@@ -1094,15 +1117,14 @@
           "prompt": "¿Qué ___ este verano?",
           "answers": [
             "habéis hecho",
-            "hicisteis"
+            "hicisteis",
+            "han hecho",
+            "hicieron"
           ],
           "explain": "Друзей двое, и вы на «ты», поэтому habéis, с ударением на é. Лето ещё идёт, поэтому perfecto.",
           "sourceRef": "60.2.7",
           "learningAction": "построение фразы",
           "mistakes": {
-            "han hecho": {
-              "note": "Han hecho — это «они» или «вы» на ustedes. Двум друзьям в Испании говорят habéis hecho."
-            },
             "has hecho": {
               "note": "Has hecho — это вопрос одному человеку. Друзей двое, поэтому habéis hecho."
             }
@@ -1113,6 +1135,18 @@
               "message": "Так спросят позже",
               "explanation": "Hicisteis подходит, когда лето уже закончилось. Сейчас август, поэтому habéis hecho.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "han hecho": {
+              "preferred": "habéis hecho",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Двум друзьям в Америке говорят ustedes: ¿Qué han hecho? В Испании друзьям говорят vosotros: habéis hecho.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            },
+            "hicieron": {
+              "preferred": "habéis hecho",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "¿Qué hicieron este verano? — так спросят двух друзей в Америке. В Испании говорят vosotros, а пока лето идёт, нужен perfecto: habéis hecho.",
+              "source": "https://www.rae.es/dpd/vosotros"
             }
           },
           "clues": [
@@ -1243,7 +1277,8 @@
             "ya lo he abierto",
             "lo he abierto ya",
             "he abierto el paquete",
-            "lo abrí"
+            "lo abrí",
+            "ya lo abrí"
           ],
           "explain": "Lo заменяет el paquete и стоит перед he. Причастие у abrir особое: abierto.",
           "sourceRef": "extra",
@@ -1295,6 +1330,12 @@
               "preferred": "lo he abierto",
               "message": "Так говорят в Латинской Америке",
               "explanation": "На has abierto в Испании отвечают тем же временем: lo he abierto.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "ya lo abrí": {
+              "preferred": "lo he abierto",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "На has abierto в Испании отвечают тем же временем: ya lo he abierto.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
             }
           },

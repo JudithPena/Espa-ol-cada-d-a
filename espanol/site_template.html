@@ -5916,7 +5916,10 @@ function gGapValues(q, text) {
   const usual = cut(words, counts), right = q.answers.map(a => cut(a.split(' '), counts));
   const known = parts => parts.filter((v, i) => v && (right.some(r => gSame(r[i], v)) || gMistakeEntry(q, v) || right.some(r => gSlotVariant(q, v, r[i])))).length;
   const splits = (left, slots) => slots === 1 ? [[left]] : Array.from({length: Math.max(0, left - slots + 1)}, (_, i) => splits(left - i - 1, slots - 1).map(rest => [i + 1, ...rest])).flat();
-  return splits(words.length, counts.length).filter(s => s.at(-1) > 0).map(s => cut(words, s)).reduce((best, parts) => known(parts) > known(best) ? parts : best, usual);
+  const rows = splits(words.length, counts.length).filter(s => s.at(-1) > 0).map(s => cut(words, s));
+  // Обычное разбиение годится, только если в него вошли все слова: «Había estaba escuchando» — это «Había» и «estaba escuchando».
+  if (!rows.length || usual.every(Boolean) && usual.join(' ') === words.join(' ')) rows.unshift(usual);
+  return rows.reduce((best, parts) => known(parts) > known(best) ? parts : best);
 }
 // Все пропуски верны или заполнены допустимыми вариантами: ответ принят с жёлтым пояснением.
 function gGapVariant(q, value) {

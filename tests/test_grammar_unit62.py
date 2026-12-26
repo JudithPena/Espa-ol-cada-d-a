@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from espanol.grammar import GRAMMAR
-from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, green, questions, raw_unit, unit
 
 NUMBER = 62
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
@@ -38,7 +38,7 @@ def test_same_sentence_changes_tense_with_the_situation():
 def test_haber_stays_singular():
     q = by_ref(NUMBER, "62.2.4+5")
     assert q["answers"][0] == "ha habido hubo" and {"han habido", "hubieron"} <= set(q["mistakes"])
-    assert by_answer(NUMBER, "ha habido")["answers"] == ["ha habido", "hubo"]
+    assert green(by_answer(NUMBER, "ha habido")) == ["ha habido"]
 
 
 def test_both_tenses_are_right_after_hace_poco():

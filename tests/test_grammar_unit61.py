@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from espanol.grammar import GRAMMAR
-from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, green, questions, raw_unit, unit
 
 NUMBER = 61
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
@@ -29,7 +29,7 @@ def test_unit_contract():
 
 def test_experience_and_negation():
     assert by_ref(NUMBER, "61.1.2")["answers"] == ["escrito"]
-    assert by_ref(NUMBER, "61.1.6")["answers"] == ["han tenido"]
+    assert green(by_ref(NUMBER, "61.1.6")) == ["han tenido"]
     # Никогда — одно отрицание перед глаголом: оба порядка верны, двойное отрицание объясняется отдельно.
     for ref in ("61.2.4", "61.2.5"):
         q = by_ref(NUMBER, ref)
@@ -38,9 +38,9 @@ def test_experience_and_negation():
 
 
 def test_normative_olvidar_variants_and_subjects():
-    assert by_ref(NUMBER, "61.3.2")["answers"] == ["se ha roto"]
-    assert set(by_ref(NUMBER, "61.3.3")["answers"]) >= {"he olvidado", "me he olvidado", "se me ha olvidado"}
-    assert by_ref(NUMBER, "61.3.4")["answers"] == ["hemos trabajado"]
+    assert green(by_ref(NUMBER, "61.3.2")) == ["se ha roto"]
+    assert set(green(by_ref(NUMBER, "61.3.3"))) == {"he olvidado", "me he olvidado", "se me ha olvidado"}
+    assert green(by_ref(NUMBER, "61.3.4")) == ["hemos trabajado"]
     assert set(by_ref(NUMBER, "61.2.3")["answers"]) == {"me he enamorado", "me enamoré"}
 
 

@@ -110,7 +110,7 @@ def test_museum_labels_keep_corrected_history():
     assert "siglo XV " in by_ref(NUMBER, "59.2.4")["prompt"] and by_ref(NUMBER, "59.2.4")["answers"] == ["construyeron"]
     assert "siglos IX y X" in by_ref(NUMBER, "59.2.7")["prompt"]
     assert by_ref(NUMBER, "59.2.5")["answers"] == ["trajeron"]
-    assert by_ref(NUMBER, "59.2.2")["after"][0]["es"] == "Cuba se independizó como república el 20 de mayo de 1902."
+    assert by_ref(NUMBER, "59.2.2")["after"][0]["es"] == "Cuba se convirtió en república independiente el 20 de mayo de 1902."
     maya = by_ref(NUMBER, "59.2.9")
     assert maya["answers"] == ["fueron", "eran"] and maya["answerWarnings"]["eran"]["preferred"] == "fueron"
 

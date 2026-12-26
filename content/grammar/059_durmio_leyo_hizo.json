@@ -848,7 +848,8 @@
           "context": "Марта выбрала воду.",
           "prompt": "No, Marta ___ agua.",
           "answers": [
-            "prefirió"
+            "prefirió",
+            "prefería"
           ],
           "explain": "Марта — это «она», поэтому вторая e меняется на i: prefirió.",
           "sourceRef": "extra",
@@ -872,6 +873,14 @@
               "es": "Vale. Aquí hay tres copas de vino. ¿Una es de Marta?"
             }
           ],
+          "answerWarnings": {
+            "prefería": {
+              "preferred": "prefirió",
+              "message": "Так тоже можно",
+              "explanation": "Marta prefería agua описывает её желание. Prefirió называет выбор, который она сделала в тот вечер.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "preferir",
@@ -939,7 +948,8 @@
           "context": "Теперь спроси Луиса о его ночи.",
           "prompt": "¿Y tú? ¿___ bien?",
           "answers": [
-            "Dormiste"
+            "Dormiste",
+            "Has dormido"
           ],
           "explain": "Вопрос на «ты»: dormiste. Гласная меняется только в третьем лице.",
           "sourceRef": "extra",
@@ -971,6 +981,14 @@
               "es": "¡Diez horas! Un abrazo."
             }
           ],
+          "answerWarnings": {
+            "Has dormido": {
+              "preferred": "Dormiste",
+              "message": "Так тоже можно",
+              "explanation": "Утром в Испании часто спрашивают ¿Has dormido bien? О прошедшей ночи говорят и dormiste.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "clues": [
             [
               "dormir",
@@ -1336,7 +1354,8 @@
           "context": "Журналист спросил Оскара о той ночи.",
           "prompt": "«Yo no ___ nada», contó Óscar.",
           "answers": [
-            "oí"
+            "oí",
+            "oía"
           ],
           "explain": "Оскар говорит о себе: oí. Буква y появляется только в третьем лице.",
           "sourceRef": "extra",
@@ -1350,6 +1369,14 @@
             },
             "oigo": {
               "note": "Oigo — «слышу» сейчас. О той ночи — oí."
+            }
+          },
+          "answerWarnings": {
+            "oía": {
+              "preferred": "oí",
+              "message": "Так можно, но смысл другой",
+              "explanation": "No oía nada говорит, что в ту минуту ничего не было слышно. Оскар подводит итог всей ночи, поэтому oí.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
             }
           },
           "clues": [
@@ -1545,7 +1572,8 @@
           "context": "Передай Росе слова Лусии.",
           "prompt": "Porque no ___ salir.",
           "answers": [
-            "quisieron"
+            "quisieron",
+            "querían"
           ],
           "explain": "Лусия пишет о «нас»: quisimos. Ты говоришь о «них»: quisieron. Основа quis- не меняется.",
           "sourceRef": "59.1.3",
@@ -1585,6 +1613,14 @@
               "es": "No quisimos salir. ¡Qué frío!"
             }
           ],
+          "answerWarnings": {
+            "querían": {
+              "preferred": "quisieron",
+              "message": "Так тоже можно",
+              "explanation": "No querían salir описывает настроение подруг. No quisieron говорит, что они так решили и остались дома. Лусия написала quisimos, поэтому в пересказе quisieron.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "querer",
@@ -1642,6 +1678,20 @@
               "es": "Perdimos las llaves. No pudimos entrar en casa y tuvimos que dormir en el coche."
             }
           ],
+          "answerWarnings": {
+            "podían": {
+              "preferred": "pudieron",
+              "message": "Так тоже можно",
+              "explanation": "No podían entrar описывает положение, а no pudieron говорит, что войти так и не вышло.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "tenían": {
+              "preferred": "tuvieron",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Tenían que dormir — «им надо было ночевать», а как вышло, неизвестно. Tuvieron que dormir говорит, что так и случилось.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "poder",
@@ -1855,7 +1905,9 @@
           "context": "Тебе рассказала её сестра.",
           "prompt": "Lo ___ por su hermana.",
           "answers": [
-            "supe"
+            "supe",
+            "sé",
+            "he sabido"
           ],
           "explain": "Узнать новость — одно событие, поэтому saber стоит в indefinido: supe, без знака ударения.",
           "sourceRef": "59.1.10",
@@ -1868,12 +1920,12 @@
               "note": "Supo — это «он» или «она».",
               "reply": "¿Quién? ¿Y tú?"
             },
-            "sé": {
-              "note": "Sé — «знаю» сейчас. Скажи, как новость до тебя дошла.",
-              "reply": "Ya, pero ¿cómo?"
-            },
             "supé": {
               "note": "Ударение падает на основу, знак не нужен."
+            },
+            "sabía": {
+              "note": "Sabía говорит, что новость уже была известна раньше. Скажи о минуте, когда она до тебя дошла.",
+              "reply": "¿Ya lo sabías? ¿Y no me dijiste nada?"
             }
           },
           "retryHint": "Говори о себе. У saber особая основа, а знак ударения не нужен.",
@@ -1885,6 +1937,20 @@
               "es": "¿Y tú cómo lo sabes?"
             }
           ],
+          "answerWarnings": {
+            "sé": {
+              "preferred": "supe",
+              "message": "Так тоже можно",
+              "explanation": "Lo sé por su hermana — «знаю от её сестры», это ответ в настоящем времени. О минуте, когда новость до тебя дошла, говорит supe.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "he sabido": {
+              "preferred": "supe",
+              "message": "Так тоже можно",
+              "explanation": "Lo he sabido por su hermana говорят о совсем свежей новости. Supe рассказывает о ней как о событии в прошлом.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "clues": [
             [
               "saber",
@@ -1977,7 +2043,8 @@
           "context": "Роса живёт в доме девять. Объясни ей, что произошло.",
           "prompt": "¡___ en la fiesta de los vecinos!",
           "answers": [
-            "Estuvo"
+            "Estuvo",
+            "Estaba"
           ],
           "explain": "Находиться где-то — estar, основа estuv-: estuvo. Карлос весь вечер провёл в гостях у соседей Росы.",
           "sourceRef": "extra",
@@ -2010,6 +2077,14 @@
               "es": "Estuve en el número siete hasta las tres. ¿No vives allí?"
             }
           ],
+          "answerWarnings": {
+            "Estaba": {
+              "preferred": "Estuvo",
+              "message": "Так тоже можно",
+              "explanation": "Estaba говорит, где Карлос был в ту минуту, а estuvo — где он провёл весь вечер. Карлос написал estuve, поэтому в пересказе estuvo.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "estar",
@@ -2270,7 +2345,7 @@
           ]
         },
         {
-          "context": "В кафе у дороги меню было только на английском. Ева знает язык.",
+          "context": "В кафе у дороги меню было только на английском. Ева знает английский.",
           "prompt": "Eva lo ___ para todos.",
           "answers": [
             "tradujo"
@@ -2711,7 +2786,7 @@
           ]
         },
         {
-          "context": "Последняя подпись — о Симоне Боливаре.",
+          "context": "Теперь о Симоне Боливаре.",
           "prompt": "Simón Bolívar ___ en 1830.",
           "answers": [
             "murió"
@@ -2735,7 +2810,7 @@
           },
           "after": [
             {
-              "es": "Cuba se independizó como república el 20 de mayo de 1902."
+              "es": "Cuba se convirtió en república independiente el 20 de mayo de 1902."
             }
           ],
           "clues": [
@@ -2758,7 +2833,9 @@
           "context": "Первый гость оставил отзыв и перепутал глагол. Исправь его.",
           "prompt": "___ en el museo dos horas.",
           "answers": [
-            "Estuvimos"
+            "Estuvimos",
+            "Pasamos",
+            "Nos quedamos"
           ],
           "explain": "En el museo отвечает на вопрос «где», это estar: estuvimos. Fuimos требует a: fuimos al museo.",
           "sourceRef": "extra",
@@ -2775,6 +2852,20 @@
             }
           },
           "aside": true,
+          "answerWarnings": {
+            "Pasamos": {
+              "preferred": "Estuvimos",
+              "message": "Так тоже можно",
+              "explanation": "Pasamos en el museo dos horas — «провели в музее два часа». Гость перепутал ir и estar, поэтому ближе всего к его фразе estuvimos.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            },
+            "Nos quedamos": {
+              "preferred": "Estuvimos",
+              "message": "Так тоже можно",
+              "explanation": "Nos quedamos en el museo dos horas — «остались в музее на два часа». Гость перепутал ir и estar, поэтому ближе всего к его фразе estuvimos.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "sourceLabel": "Книга отзывов",
           "sourceParts": [
             "",
@@ -3032,7 +3123,8 @@
           "context": "Почти всю дорогу машину вёл не друг, а ты.",
           "prompt": "Casi siempre ___ yo.",
           "answers": [
-            "conduje"
+            "conduje",
+            "conducía"
           ],
           "explain": "Conducir берёт основу conduj-. О себе — conduje, без знака ударения.",
           "sourceRef": "extra",
@@ -3059,6 +3151,14 @@
               "es": "¿Hasta el fin del mundo? ¿Quién condujo?"
             }
           ],
+          "answerWarnings": {
+            "conducía": {
+              "preferred": "conduje",
+              "message": "Так тоже можно",
+              "explanation": "С casi siempre подходит и conducía: так рассказывают о привычке в той поездке. Матео спросил condujo, то есть о поездке целиком, поэтому conduje.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "conducir",
@@ -3129,7 +3229,8 @@
           "context": "Однажды вечером все гостиницы оказались заняты.",
           "prompt": "Solo uno: una noche no ___ encontrar hotel.",
           "answers": [
-            "pudimos"
+            "pudimos",
+            "podíamos"
           ],
           "explain": "Искали вы вместе: pudimos. No pudimos — «пытались, но не смогли».",
           "sourceRef": "extra",
@@ -3157,6 +3258,14 @@
               "es": "¿Y no hubo problemas?"
             }
           ],
+          "answerWarnings": {
+            "podíamos": {
+              "preferred": "pudimos",
+              "message": "Так тоже можно",
+              "explanation": "No podíamos encontrar описывает, как шли поиски. No pudimos говорит, чем они кончились: места так и не нашлось.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "clues": [
             [
               "poder",
@@ -3177,7 +3286,8 @@
           "context": "Теперь твоя очередь спрашивать.",
           "prompt": "¿Y el fin de semana? ¿Adónde ___?",
           "answers": [
-            "fuiste"
+            "fuiste",
+            "has ido"
           ],
           "explain": "Adónde спрашивает о направлении, это ir. На «ты» — fuiste, без s на конце.",
           "sourceRef": "59.3.1b",
@@ -3204,6 +3314,14 @@
               "es": "¡Eso es una aventura! Yo me quedé en Madrid todo el verano."
             }
           ],
+          "answerWarnings": {
+            "has ido": {
+              "preferred": "fuiste",
+              "message": "Так тоже можно",
+              "explanation": "¿Adónde has ido? спросят в Испании, если выходные только что закончились. С днями, которые уже позади, говорят fuiste.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
           "clues": [
             [
               "ir",

@@ -154,6 +154,11 @@ test('допустимый вариант одного пропуска засч
   assert.deepEqual([r.response().status, r.response().good], ['almost', true]);
   assert.match(footer(html), /Так тоже говорят .*В Испании чаще he hecho\./);
   assert.match(footer(start([q]).answer('hice he hecho', ['hice', 'he hecho'])), /Верный ответ: he hecho … hice/);
+  // Лишнее слово не теряется, даже если его начало похоже на известную ошибку.
+  const long = ask('___ mucha gente y él ___ música.', ['Había escuchaba'], {gapParts: ['', ' mucha gente y él ', ' música.'], gapWordCounts: [1, 1],
+    mistakes: {'Estaba': {note: 'Здесь нужен глагол hay.'}}, answerWarnings: {'estaba escuchando': {...recommend, preferred: 'escuchaba'}}});
+  assert.match(footer(start([long]).answer('Había estaba escuchando', ['Había', 'estaba escuchando'])), /Так тоже говорят/);
+  assert.match(footer(start([long]).answer('Estaba estaba escuchando', ['Estaba', 'estaba escuchando'])), /Почему: Здесь нужен глагол hay\./);
   const single = ask('Hoy ___ la cama.', ['he hecho', 'hice'], {answerWarnings: {'hice': recommend}});
   assert.match(footer(start([single]).answer('hacía')), /Верный ответ: he hecho Твой ответ/, 'вариант с пометкой в разборе не назван верным');
 });
@@ -222,8 +227,8 @@ test('во всех юнитах верные ответы приняты, ош�
       }
       const right = q.gapParts && q.answers.map(a => gGapValues(q, a)), put = (row, i, v) => row.map((x, k) => k === i ? v : x).join(' ');
       for (const [key, w] of Object.entries(q.answerWarnings || {})) if (right && !q.answers.includes(key)) {
-        const at = right[0].findIndex(v => gSame(v, w.preferred));
-        if (at < 0 || check(put(right[0], at, key)).status !== 'almost') say('вариант пропуска не пожелтел', key);
+        const row = right.find(r => r.some(v => gSame(v, w.preferred))), at = row?.findIndex(v => gSame(v, w.preferred));
+        if (!row || check(put(row, at, key)).status !== 'almost') say('вариант пропуска не пожелтел', key);
       }
       for (const [key, m] of Object.entries(q.mistakes || {})) {
         const tries = right ? right[0].map((v, i) => gSame(v, key) ? '' : put(right[0], i, key)).filter(Boolean) : q.tiles ? [q.answers[0] + ' ' + key] : [key];

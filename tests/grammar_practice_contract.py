@@ -33,6 +33,11 @@ def by_answer(number, answer):
     return next(q for q in questions(number) if answer in q["answers"])
 
 
+def green(q):
+    """Ответы, которые приняты без пометки. Допустимые варианты с жёлтым пояснением стоят в answerWarnings."""
+    return [a for a in q["answers"] if a not in q.get("answerWarnings", {})]
+
+
 def source_items(ref):
     """Пункты учебника, на которых держится вопрос: '63.3.2+3' → 63.3.2 и 63.3.3, '60.2.2a' → 60.2.2."""
     if ref == "extra":

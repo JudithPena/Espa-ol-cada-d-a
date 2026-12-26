@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from espanol.grammar import GRAMMAR
-from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, green, questions, raw_unit, unit
 
 NUMBER = 60
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
@@ -38,7 +38,7 @@ def test_haber_paradigm_and_participles():
     # Причастие рядом с estar меняется, рядом с haber — нет: обе фразы стоят в одном вопросе.
     assert any({"La mesa está puesta.", "He puesto la mesa."} <= {line["es"] for line in q.get("quotes", [])}
                for q in questions(NUMBER))
-    assert by_ref(NUMBER, "60.1.8")["answers"] == ["Se ha acostado"]
+    assert green(by_ref(NUMBER, "60.1.8")) == ["Se ha acostado"]
 
 
 def test_order_of_pronoun_haber_and_subject():
