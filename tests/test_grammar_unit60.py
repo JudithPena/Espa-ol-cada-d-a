@@ -1,21 +1,14 @@
-"""Юнит NN: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
+"""Юнит 60: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
 import hashlib
 import json
-import re
 from pathlib import Path
 
-from espanol.grammar import GRAMMAR, load_grammar
+from espanol.grammar import GRAMMAR
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
 
 NUMBER = 60
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
-SOURCE_ITEMS = [8,10,8]
-# Пункты источника, которые не стали вопросами: причина из реестра в отчёте юнита.
-NOT_TRANSFERRED = {"60.1.1": "Заполненный образец источника сохранён в preview упражнения.", "60.2.1": "Заполненный образец источника сохранён в preview упражнения.", "60.3.1": "Заполненный образец источника сохранён в preview упражнения."}
-PLAIN_TEXT = ("prompt", "context", "explain", "translation", "answerHint")
-
-
-def unit():
-    return next(u for u in load_grammar() if u["number"] == NUMBER)
+SOURCE_ITEMS = [8, 10, 8]
 
 
 def test_previous_units_are_untouched():
@@ -27,70 +20,44 @@ def test_previous_units_are_untouched():
 
 
 def test_every_source_item_is_accounted_for():
-    refs = [q["sourceRef"] for g in unit()["exercises"] for q in g["questions"]]
-    assert all(refs), "у каждого вопроса упражнения есть sourceRef"
-    used = [r for r in refs if r != "extra"]
-    assert len(used) == len(set(used)), "один пункт источника не переносится дважды"
-    covered = {re.sub(r"[a-z]$", "", r) for r in used}
-    expected = {f"{NUMBER}.{g}.{i}" for g, count in enumerate(SOURCE_ITEMS, 1) for i in range(1, count + 1)}
-    assert not covered & set(NOT_TRANSFERRED)
-    assert covered | set(NOT_TRANSFERRED) == expected
-    assert all(len(reason) >= 15 for reason in NOT_TRANSFERRED.values())
+    check_source(NUMBER, SOURCE_ITEMS)
 
 
 def test_unit_contract():
-    u = unit()
-    assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
-    assert u["learningOrder"][-1] == "summary"
-    assert all("check" not in section for section in u["sections"])
-    for group in u["exercises"]:
-        for q in group["questions"]:
-            assert q.get("context") and q.get("learningAction")
-            for field in PLAIN_TEXT:
-                assert "`" not in q.get(field, "") and "**" not in q.get(field, ""), (group["id"], field)
-            if q.get("options"):
-                assert 2 <= len(q["options"]) <= 6
-            typed = not q.get("options") and not q.get("tiles") and not q.get("guidedGaps")
-            if typed:
-                fmt = q.get("inputFormat") or group.get("inputFormat")
-                assert fmt and fmt["instruction"] and fmt["placeholder"], group["id"]
-                assert "".join(q["inputChars"]) == "áéíóúüñ"
-                assert q.get("accentPolicy") or group.get("accentPolicy"), "режим ударений задан явно"
-    for group in u["exercises"]:
-        assert group["theorySections"] and 3 <= len(group["questions"]) <= 15
-        assert group["title"].startswith(group["id"] + " · ")
+    check_contract(NUMBER)
 
 
-def test_report_exists():
-    assert Path(f"docs/grammar_units/{NUMBER:02d}.md").exists()
-def by_ref(ref):
-    return next(q for g in unit()["exercises"] for q in g["questions"] if q["sourceRef"] == ref)
-
-
-def test_complete_haber_paradigm_and_invariable_participles():
-    rows = unit()["sections"][0]["table"]["rows"]
+def test_haber_paradigm_and_participles():
+    rows = unit(NUMBER)["sections"][0]["table"]["rows"]
     assert [r[1] for r in rows] == ["he", "has", "ha", "ha", "hemos", "habéis", "han", "han"]
-    assert "habéis hecho" in by_ref("60.2.7")["answers"]
-    assert "Has leído" in by_ref("60.2.8")["answers"]
-    assert "Se ha acostado" in by_ref("60.1.8")["answers"]
-    corrections = [q for q in unit()["exercises"][0]["questions"] if q["learningAction"] == "исправление ошибки"]
-    assert [q["answers"] for q in corrections] == [["hemos comido"], ["me he levantado"]]
+    answers = " ".join(q["answers"][0] for q in questions(NUMBER)).lower()
+    for form in ("he visto", "has leído", "ha ido", "hemos cenado", "habéis hecho", "han chocado"):
+        assert form in answers, form
+    for participle in ("hecho", "visto", "abierto", "vuelto", "dicho", "escrito"):
+        assert participle in answers, participle
+    # Причастие рядом с estar меняется, рядом с haber — нет: обе фразы стоят в одном вопросе.
+    assert any({"La mesa está puesta.", "He puesto la mesa."} <= {line["es"] for line in q.get("quotes", [])}
+               for q in questions(NUMBER))
+    assert by_ref(NUMBER, "60.1.8")["answers"] == ["Se ha acostado"]
 
 
-def test_news_subject_number_and_both_orders():
-    assert by_ref("60.3.5")["answers"] == ["han chocado"]
-    assert by_ref("60.3.7")["answers"] == ["han bajado los impuestos", "los impuestos han bajado"]
-    assert by_ref("60.3.2")["answers"] == ["ha muerto el presidente del club", "el presidente del club ha muerto"]
+def test_order_of_pronoun_haber_and_subject():
+    keys = by_answer(NUMBER, "no las he visto")
+    assert {"he no", "las no", "vistas"} <= set(keys["mistakes"])
+    news = by_ref(NUMBER, "60.3.5")
+    assert {"han chocado dos coches", "dos coches han chocado"} <= set(news["answers"])
 
 
-def test_source_splits_and_images():
-    qs = [q for g in unit()["exercises"] for q in g["questions"]]
-    assert len(qs) == 32
-    assert sum(bool(q.get("image")) for q in qs) == 8
-    raw = json.loads(next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).read_text(encoding="utf-8"))
+def test_open_and_closed_periods_meet_in_one_phrase():
+    pair = next(q for q in questions(NUMBER) if q.get("situations"))
+    assert pair["answers"] == ["He perdido Perdí"]
+    voices = next(q for q in questions(NUMBER) if q.get("sort"))
+    assert len(voices["sort"]["columns"]) == 2 and all(c["voice"] for c in voices["sort"]["cards"])
+
+
+def test_images():
     from PIL import Image
-    for q in [q for g in raw["exercises"] for q in g["questions"] if q.get("image")]:
+    for q in [q for g in raw_unit(NUMBER)["exercises"] for q in g["questions"] if q.get("image")]:
         image = GRAMMAR / q["image"]
         assert image.is_file() and Image.open(image).size == (384, 384)
-    assert all(q["image"].startswith("data:image/webp;base64,") for q in qs if q.get("image"))
-    assert {q["sourceRef"] for q in qs} >= {"60.2.2a", "60.2.2b", "60.2.10a", "60.2.10b"}
+    assert all(q["image"].startswith("data:image/webp;base64,") for q in questions(NUMBER) if q.get("image"))

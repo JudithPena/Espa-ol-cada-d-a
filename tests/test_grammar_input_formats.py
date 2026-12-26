@@ -13,7 +13,8 @@ def test_all_typing_questions_have_complete_format_guidance():
     for unit in units:
         for group in [s['check'] for s in unit['sections'] if s.get('check')] + unit['exercises']:
             for q in group['questions']:
-                if q.get('options'):
+                if q.get('options') or q.get('sort') or q.get('own'):
+                    # Выбор и сортировка — нажатием; у ответа своими словами вместо формата список требований own.needs.
                     continue
                 format = q.get('inputFormat', group.get('inputFormat'))
                 assert format and all(format.get(k, '').strip() for k in ('instruction', 'placeholder')), (unit['number'], group['id'], q['prompt'])

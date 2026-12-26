@@ -285,70 +285,167 @@
   "exercises": [
     {
       "id": "60.1",
-      "title": "60.1 · Расскажи, что Бетти сделала за день",
-      "instruction": "По рисункам выбирай или вписывай форму perfecto нужного глагола. В конце исправь две ошибки.",
+      "title": "60.1 · Разберись, кто и что сделал",
+      "instruction": "По форме глагола пойми, кто действует, и построй свои фразы в perfecto.",
       "theorySections": [
         0,
         1
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 3,
+          "name": "Заметь"
+        },
+        {
+          "at": 6,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма pretérito perfecto",
       "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
       },
+      "vocabulary": {
+        "heads": [
+          "Глагол",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "acostarse",
+            "ложиться спать"
+          ],
+          [
+            "cenar",
+            "ужинать"
+          ],
+          [
+            "cerrar",
+            "закрывать"
+          ],
+          [
+            "ir",
+            "идти, ехать"
+          ],
+          [
+            "levantarse",
+            "вставать"
+          ],
+          [
+            "llamar",
+            "звонить"
+          ],
+          [
+            "poner",
+            "класть, ставить"
+          ],
+          [
+            "traer",
+            "приносить"
+          ],
+          [
+            "ver",
+            "видеть"
+          ]
+        ]
+      },
+      "preview": {
+        "source": "Betty ___ a las diez.",
+        "sentenceParts": [
+          "Betty ",
+          " a las diez."
+        ],
+        "answer": "se ha levantado",
+        "targetPrefix": "",
+        "translation": "Бетти встала в десять."
+      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Бетти: какое занятие показано на рисунке?",
-          "prompt": "___ footing.",
+          "context": "Расскажи о своём вчерашнем звонке маме.",
+          "prompt": "Anoche ___ a mi madre.",
           "answers": [
-            "Ha hecho"
+            "llamé"
           ],
-          "explain": "Hacer footing означает бегать трусцой. Для Betty — ella ha; особое причастие hacer — hecho.",
-          "sourceRef": "60.1.2",
-          "learningAction": "применение данных",
-          "image": "art/060/jogging.webp",
-          "imageAlt": "Женщина в спортивной одежде бежит по парковой дорожке.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Бетти: что она сегодня сделала?",
-          "prompt": "___.",
-          "answers": [
-            "Se ha duchado"
-          ],
-          "explain": "У ducharse нужно сохранить возвратное se перед ha: se ha duchado.",
-          "sourceRef": "60.1.3",
+          "explain": "Вчерашний вечер закончился, поэтому нужно indefinido. О себе говорят llamé, с ударением на é.",
+          "sourceRef": "extra",
           "learningAction": "выбор по контексту",
-          "image": "art/060/shower.webp",
-          "imageAlt": "Женщина моет волосы под душем.",
+          "mistakes": {
+            "llamó": {
+              "note": "Llamó — это «он позвонил» или «она позвонила». О себе — llamé."
+            },
+            "llamo": {
+              "note": "Llamo — это «звоню», настоящее время. Вчерашний вечер уже закончился, поэтому llamé."
+            }
+          },
           "options": [
-            "Se ha duchado",
-            "Se han duchado",
-            "Me he duchado"
+            "llamé",
+            "llamó",
+            "llamo"
           ],
           "interaction": "gap-choice"
         },
         {
-          "context": "Бетти: что она отправила сегодня?",
-          "prompt": "___ unos correos electrónicos.",
+          "context": "Вчера приезжали дядя с тётей, и не с пустыми руками.",
+          "prompt": "Ayer mis tíos ___ fruta del pueblo.",
           "answers": [
-            "Ha enviado"
+            "trajeron"
           ],
-          "explain": "Betty — ella, поэтому ha; enviar образует причастие enviado, без чередования из presente.",
-          "sourceRef": "60.1.4",
-          "learningAction": "применение данных",
-          "image": "art/060/email.webp",
-          "imageAlt": "Женщина печатает за компьютером со значком конверта на экране.",
+          "explain": "У traer в indefinido основа traj-, а после j окончание теряет i: trajeron.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "trajieron": {
+              "note": "После j буква i выпадает, поэтому trajeron."
+            },
+            "trajo": {
+              "note": "Trajo — это один человек. Дядя и тётя вдвоём — trajeron."
+            }
+          },
+          "options": [
+            "trajeron",
+            "trajieron",
+            "trajo"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Расскажи, куда вы с Мартой ездили в воскресенье.",
+          "prompt": "El domingo Marta y yo ___ al campo.",
+          "answers": [
+            "fuimos"
+          ],
+          "explain": "Marta y yo — это «мы». У ir в indefinido особая форма: fuimos.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "fueron": {
+              "note": "Fueron — это «они поехали». Marta y yo — это «мы», поэтому fuimos."
+            },
+            "vamos": {
+              "note": "Vamos — это «едем», настоящее время. Воскресенье уже прошло, поэтому fuimos."
+            },
+            "fuemos": {
+              "note": "В форме «мы» после u пишется i: fuimos."
+            }
+          },
+          "inputFormat": {
+            "instruction": "Впиши форму indefinido.",
+            "placeholder": "Форма indefinido"
+          },
+          "clues": [
+            [
+              "ir",
+              "ехать"
+            ]
+          ],
           "inputChars": [
             "á",
             "é",
@@ -360,16 +457,222 @@
           ]
         },
         {
-          "context": "Бетти: куда она сегодня сходила?",
-          "prompt": "___ al cine con una amiga.",
+          "context": "Вы с другом снимаете квартиру. Пишет сосед снизу.",
+          "prompt": "Кого он спрашивает?",
           "answers": [
-            "Ha ido"
+            "Тебя и твоего друга"
           ],
-          "explain": "Ir образует причастие ido. Подлежащее Betty требует ha, хотя рядом упоминается подруга.",
-          "sourceRef": "60.1.5",
-          "learningAction": "применение данных",
-          "image": "art/060/cinema.webp",
-          "imageAlt": "Две подруги входят в кинотеатр через кассу.",
+          "explain": "Habéis — это «вы» для нескольких людей, с которыми на «ты». Одному человеку сосед написал бы has cerrado.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Только тебя": {
+              "note": "Одного человека на «ты» спросили бы с has: ¿Has cerrado la puerta? А здесь habéis."
+            },
+            "Никого: он сам закрыл дверь": {
+              "note": "О себе он написал бы he cerrado, и вопроса бы не было. Habéis — это «вы»."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Сосед",
+              "es": "¿Habéis cerrado la puerta?"
+            }
+          ],
+          "options": [
+            "Только тебя",
+            "Тебя и твоего друга",
+            "Никого: он сам закрыл дверь"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Вы с Мартой обсуждаете новых соседей, Хуана и Лауру.",
+          "prompt": "Кто кого видел?",
+          "answers": [
+            "Марта видела Лауру"
+          ],
+          "explain": "He — это «я», значит, видела сама Марта. La стоит перед he и заменяет Лауру.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Лаура видела Марту": {
+              "note": "Тогда Марта написала бы me ha visto: «она меня видела». А здесь he, то есть «я»."
+            },
+            "Марта видела Хуана": {
+              "note": "О Хуане было бы lo he visto. La — это «её»."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Марта",
+              "es": "La he visto en el mercado."
+            }
+          ],
+          "options": [
+            "Марта видела Лауру",
+            "Лаура видела Марту",
+            "Марта видела Хуана"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Скоро ужин. Соседи по квартире пишут в общий чат.",
+          "prompt": "Кто точно накрыл на стол?",
+          "answers": [
+            "Пабло"
+          ],
+          "explain": "He puesto — это действие, и Пабло говорит о себе. Está puesta только описывает стол, поэтому форма меняется вслед за mesa.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Ана": {
+              "note": "Ана описывает стол: он накрыт. Кто это сделал, из está puesta не узнать."
+            },
+            "Ана и Пабло вместе": {
+              "note": "О двоих было бы hemos puesto. Пабло говорит только о себе: he puesto."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Ана",
+              "es": "La mesa está puesta."
+            },
+            {
+              "who": "Пабло",
+              "es": "He puesto la mesa."
+            }
+          ],
+          "clues": [
+            [
+              "poner la mesa",
+              "накрывать на стол"
+            ]
+          ],
+          "options": [
+            "Ана",
+            "Пабло",
+            "Ана и Пабло вместе"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Одиннадцать утра, ты только входишь в офис. Причина простая: поздний подъём.",
+          "prompt": "Perdón, hoy ___ tarde.",
+          "answers": [
+            "me he levantado"
+          ],
+          "explain": "Me стоит перед he levantado и не разрывает пару. С me глагол значит «вставать», без me — «поднимать».",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he me levantado": {
+              "note": "Me не может стоять внутри пары he levantado. Местоимение уходит вперёд: me he levantado."
+            },
+            "he levantado": {
+              "note": "Без me это «поднять что-то»: levantar — поднимать, levantarse — вставать."
+            }
+          },
+          "options": [
+            "me he levantado",
+            "he me levantado",
+            "he levantado"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Соседка потеряла ключи. Тебе они не попадались.",
+          "prompt": "No, ___.",
+          "answers": [
+            "no las he visto"
+          ],
+          "explain": "Порядок такой: no, потом местоимение, потом haber с причастием. Las заменяет llaves, а visto не меняется.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "vistas": {
+              "note": "После haber причастие не меняется, даже если ключей несколько: visto."
+            },
+            "los": {
+              "note": "Las llaves — женский род, поэтому las."
+            },
+            "he no": {
+              "note": "No стоит в самом начале, перед местоимением и haber: no las he visto."
+            },
+            "las no": {
+              "note": "No стоит первым, а местоимение после него: no las he visto."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Соседка",
+              "es": "¿Has visto mis llaves?"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "no",
+            "las",
+            "he",
+            "visto",
+            "vistas",
+            "los"
+          ]
+        },
+        {
+          "context": "Марта и Пабло обсуждают Ану, она не отвечает на сообщения. Вставь причастия.",
+          "prompt": "— ¿Le has ___ a Ana? — Sí, pero no me ha ___ nada. — ¿Ha ___ de Madrid?",
+          "answers": [
+            "escrito dicho vuelto"
+          ],
+          "explain": "У escribir, decir и volver особые причастия: escrito, dicho, vuelto.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "escribido": {
+              "note": "Причастие у escribir особое: escrito."
+            },
+            "decido": {
+              "note": "Причастие у decir особое: dicho. Decido — это «решаю»."
+            },
+            "dicido": {
+              "note": "Причастие у decir особое: dicho."
+            },
+            "volvido": {
+              "note": "Причастие у volver особое: vuelto."
+            }
+          },
+          "inputFormat": {
+            "instruction": "Впиши причастия по порядку глаголов.",
+            "placeholder": "Причастие"
+          },
+          "translation": "— Ты писала Ане? — Да, но она мне ничего не сказала. — Она вернулась из Мадрида?",
+          "clues": [
+            [
+              "escribir",
+              "писать"
+            ],
+            [
+              "decir",
+              "говорить"
+            ],
+            [
+              "volver",
+              "возвращаться"
+            ]
+          ],
+          "gapParts": [
+            "— ¿Le has ",
+            " a Ana? — Sí, pero no me ha ",
+            " nada. — ¿Ha ",
+            " de Madrid?"
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -381,37 +684,40 @@
           ]
         },
         {
-          "context": "Бетти: во что она сегодня поиграла?",
-          "prompt": "___ a los bolos.",
+          "context": "Подруга спрашивает, чем сегодня занималась Бетти. Перескажи сообщение.",
+          "prompt": "Betty ___ al cine y ___ con unos amigos.",
           "answers": [
-            "Ha jugado"
+            "ha ido ha cenado"
           ],
-          "explain": "Jugar в perfecto имеет регулярное причастие jugado; jueg- из настоящего времени здесь не появляется.",
-          "sourceRef": "60.1.6",
-          "learningAction": "применение данных",
-          "image": "art/060/bowling.webp",
-          "imageAlt": "Женщина катит шар к кеглям на дорожке для боулинга.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Бетти: что она сегодня сделала с друзьями?",
-          "prompt": "___ con unos amigos.",
-          "answers": [
-            "Ha cenado"
+          "explain": "Бетти говорит о себе he, а ты о ней — ha. Причастия остаются прежними.",
+          "sourceRef": "60.1.5+7",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "he ido": {
+              "note": "He — это слова самой Бетти. Ты говоришь о ней: ha ido."
+            },
+            "he cenado": {
+              "note": "He — это слова самой Бетти. Ты говоришь о ней: ha cenado."
+            },
+            "han cenado": {
+              "note": "Рассказ о Бетти, а друзья стоят после con, поэтому ha cenado."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Бетти",
+              "es": "He ido al cine y he cenado con unos amigos."
+            }
           ],
-          "explain": "Речь о Betty, а не обо всей компании как подлежащем: ha cenado. Друзья — дополнение с con.",
-          "sourceRef": "60.1.7",
-          "learningAction": "применение данных",
-          "image": "art/060/dinner.webp",
-          "imageAlt": "Женщина и двое взрослых друзей за вечерним столом с едой.",
+          "gapParts": [
+            "Betty ",
+            " al cine y ",
+            " con unos amigos."
+          ],
+          "gapWordCounts": [
+            2,
+            2
+          ],
           "inputChars": [
             "á",
             "é",
@@ -428,60 +734,27 @@
           "answers": [
             "Se ha acostado"
           ],
-          "explain": "Acostarse: se ставится перед ha, причастие acostado не имеет чередования o → ue.",
+          "explain": "Acostarse — возвратный глагол. О Бетти нужно se, и стоит оно перед ha acostado.",
           "sourceRef": "60.1.8",
           "learningAction": "применение данных",
+          "mistakes": {
+            "ha acostado": {
+              "note": "Без se это «уложила спать кого-то». Бетти легла сама, поэтому se ha acostado."
+            },
+            "ha se acostado": {
+              "note": "Se не может стоять внутри пары ha acostado. Местоимение уходит вперёд: se ha acostado."
+            },
+            "me he acostado": {
+              "note": "Me he acostado говорят о себе. О Бетти — se ha acostado."
+            }
+          },
           "image": "art/060/sleep.webp",
           "imageAlt": "Женщина лежит в постели под одеялом; за окном луна.",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Две подруги рассказывают о своём обеде. Исправь выделенную часть.",
-          "prompt": "Nosotras ___ paella.",
-          "answers": [
-            "hemos comido"
-          ],
-          "explain": "С nosotras меняется haber: hemos. Причастие comido не получает окончание -as.",
-          "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Nosotras ",
-            "hemos comidas",
-            " paella."
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Исправь порядок слов в рассказе о себе.",
-          "prompt": "Hoy ___ temprano.",
-          "answers": [
-            "me he levantado"
-          ],
-          "explain": "Возвратное me ставится перед вспомогательным he, затем идёт причастие levantado.",
-          "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Hoy ",
-            "he me levantado",
-            " temprano."
+          "clues": [
+            [
+              "acostarse",
+              "ложиться спать"
+            ]
           ],
           "inputChars": [
             "á",
@@ -493,243 +766,216 @@
             "ñ"
           ]
         }
-      ],
-      "vocabulary": {
-        "heads": [
-          "Глагол",
-          "Значение"
-        ],
-        "rows": [
-          [
-            "acostarse",
-            "ложиться спать"
-          ],
-          [
-            "cenar",
-            "ужинать"
-          ],
-          [
-            "ducharse",
-            "принимать душ"
-          ],
-          [
-            "enviar",
-            "отправлять"
-          ],
-          [
-            "hacer",
-            "делать"
-          ],
-          [
-            "ir",
-            "идти, ехать"
-          ],
-          [
-            "jugar",
-            "играть"
-          ],
-          [
-            "levantarse",
-            "вставать"
-          ]
-        ]
-      },
-      "preview": {
-        "source": "Betty ___ a las diez.",
-        "sentenceParts": [
-          "Betty ",
-          " a las diez."
-        ],
-        "answer": "se ha levantado",
-        "targetPrefix": "",
-        "translation": "Бетти встала в десять."
-      }
+      ]
     },
     {
       "id": "60.2",
-      "title": "60.2 · Образуй perfecto для нужного лица",
-      "instruction": "Выбирай или вписывай форму perfecto глагола с карточки. Где нужен возвратный глагол, включи местоимение. Каждая реплика — отдельный вопрос.",
+      "title": "60.2 · Реши, сегодня это было или раньше",
+      "instruction": "По форме глагола пойми, о каком времени речь, а потом выбирай время по ситуации.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Собери"
+        }
+      ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма pretérito perfecto",
       "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
       },
+      "preview": {
+        "source": "Este verano nosotros ___ en Perú.",
+        "sentenceParts": [
+          "Este verano nosotros ",
+          " en Perú."
+        ],
+        "answer": "hemos estado",
+        "targetPrefix": "",
+        "translation": "Этим летом мы побывали в Перу."
+      },
+      "revision": 3,
       "questions": [
         {
-          "context": "Ты видел Кристину?",
-          "prompt": "¿___ a Cristina?",
+          "context": "Вечером на кухне тебя ждёт торт с запиской от соседей по квартире.",
+          "prompt": "Что следует из записки?",
           "answers": [
-            "Has visto"
+            "Торт купили вместе, сегодня"
           ],
-          "explain": "Ver имеет причастие visto; обращение на tú требует has.",
-          "sourceRef": "60.2.2a",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "ver",
-              "видеть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Да, я видел её только что.",
-          "prompt": "Sí, la ___ hace un momento.",
-          "answers": [
-            "he visto"
-          ],
-          "explain": "Отвечающий говорит о себе: he visto. Местоимение la уже стоит перед haber.",
-          "sourceRef": "60.2.2b",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "ver",
-              "видеть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Сегодня мы проработали около десяти часов.",
-          "prompt": "Hoy nosotros ___ cerca de diez horas.",
-          "answers": [
-            "hemos trabajado"
-          ],
-          "explain": "Nosotros требует hemos. Trabajado образуется с -ado и не меняется по числу людей.",
-          "sourceRef": "60.2.3",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "trabajar",
-              "работать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "В этом году шло много дождей.",
-          "prompt": "Este año ___ mucho.",
-          "answers": [
-            "ha llovido"
-          ],
-          "explain": "Llover в значении погоды безличен: ha llovido, третье лицо единственного числа.",
-          "sourceRef": "60.2.4",
-          "learningAction": "выбор по контексту",
-          "clues": [
-            [
-              "llover",
-              "идти — о дожде"
-            ]
+          "explain": "Hemos — это «мы», а hemos comprado говорит о сегодняшнем дне.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Торт купил один человек, сегодня": {
+              "note": "Один человек написал бы he comprado. А здесь hemos — «мы»."
+            },
+            "Торт купили вместе, несколько дней назад": {
+              "note": "О покупке несколько дней назад написали бы compramos. Hemos comprado — это сегодня."
+            }
+          },
+          "quotes": [
+            {
+              "es": "Hemos comprado una tarta. ¡Es para la fiesta!"
+            }
           ],
           "options": [
-            "ha llovido",
-            "han llovido",
-            "he llovido"
+            "Торт купил один человек, сегодня",
+            "Торт купили вместе, несколько дней назад",
+            "Торт купили вместе, сегодня"
           ],
-          "interaction": "gap-choice"
+          "interaction": "choice"
         },
         {
-          "context": "Исправь форму глагола в сообщении о новой программе.",
-          "prompt": "Yo ___ a usar este programa hace poco.",
+          "context": "Соседи по квартире прислали голосовые. Слов «сегодня» и «вчера» в них нет.",
+          "prompt": "Когда это было? Послушай и разложи сообщения.",
           "answers": [
-            "he empezado"
+            "Сегодня · Раньше · Сегодня · Раньше · Раньше · Сегодня"
           ],
-          "explain": "Говорящий — yo, поэтому he; у empezar здесь причастие empezado, а не форма с empi-.",
-          "sourceRef": "60.2.5",
-          "learningAction": "исправление ошибки",
-          "clues": [
-            [
-              "empezar",
-              "начинать"
+          "explain": "Haber с причастием говорит о сегодняшнем дне, а indefinido — о прошлом, которое уже закончилось.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "Сегодня",
+              "Раньше"
+            ],
+            "cards": [
+              {
+                "who": "Carmen",
+                "es": "He llenado la bañera de agua caliente.",
+                "voice": true,
+                "column": 0,
+                "note": "He llenado — это perfecto, день ещё идёт."
+              },
+              {
+                "who": "Carmen",
+                "es": "Hicimos una tarta de manzana para el cumpleaños.",
+                "voice": true,
+                "column": 1,
+                "note": "Hicimos — это indefinido, тот день закончился."
+              },
+              {
+                "who": "Pablo",
+                "es": "He roto un vaso.",
+                "voice": true,
+                "column": 0,
+                "note": "He roto — это perfecto, стакан разбит сегодня."
+              },
+              {
+                "who": "Carmen",
+                "es": "Fui a un concierto.",
+                "voice": true,
+                "column": 1,
+                "note": "Fui — это indefinido, концерт был не сегодня."
+              },
+              {
+                "who": "Pablo",
+                "es": "Hicimos un picnic cerca del parque.",
+                "voice": true,
+                "column": 1,
+                "note": "Hicimos — это indefinido, пикник был раньше."
+              },
+              {
+                "who": "Pablo",
+                "es": "He puesto el ordenador encima del escritorio.",
+                "voice": true,
+                "column": 0,
+                "note": "He puesto — это perfecto, компьютер стоит там с сегодняшнего дня."
+              }
             ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Yo ",
-            "he empezar",
-            " a usar este programa hace poco."
-          ]
+          }
         },
         {
-          "context": "Мои родители побывали на побережье этой зимой.",
-          "prompt": "Mis padres ___ en la costa este invierno.",
+          "context": "Вечером пишет друг из Мексики.",
+          "prompt": "Как понять его сообщение?",
           "answers": [
-            "han estado"
+            "Он завтракал сегодня: в Мексике так и говорят"
           ],
-          "explain": "Mis padres — ellos, поэтому han. Причастие estar — estado.",
-          "sourceRef": "60.2.6",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "estar",
-              "находиться"
-            ]
+          "explain": "День называет само слово hoy: «сегодня». В Мексике и о сегодняшнем дне обычно говорят в indefinido, а в Испании скажут hoy he desayunado.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Он завтракал вчера: desayuné — о закончившемся дне": {
+              "note": "День называет само слово hoy: «сегодня». В Мексике о сегодняшнем дне обычно говорят именно так."
+            },
+            "Он ошибся: с hoy так не говорят нигде": {
+              "note": "Это норма Мексики и многих других стран. В Испании скажут hoy he desayunado."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Диего",
+              "es": "Hoy desayuné tarde."
+            }
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
+          "options": [
+            "Он завтракал сегодня: в Мексике так и говорят",
+            "Он завтракал вчера: desayuné — о закончившемся дне",
+            "Он ошибся: с hoy так не говорят нигде"
+          ],
+          "interaction": "choice"
         },
         {
-          "context": "Что вы делали этим летом? (vosotros)",
-          "prompt": "¿Qué ___ este verano?",
+          "context": "Сегодняшний ужин — твоя работа, вчерашний — работа брата.",
+          "prompt": "Hoy ___ la cena yo. Ayer la ___ mi hermano.",
           "answers": [
-            "habéis hecho"
+            "he hecho hizo"
           ],
-          "explain": "Vosotros требует habéis с ударением; у hacer особое причастие hecho.",
-          "sourceRef": "60.2.7",
-          "learningAction": "воспроизведение",
+          "explain": "Сегодня ещё идёт, поэтому he hecho. Вчера закончилось, поэтому hizo.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "ha hecho": {
+              "note": "Ha hecho — это «он сделал» о сегодняшнем дне. О себе сегодня — he hecho, о брате вчера — hizo."
+            },
+            "hice": {
+              "note": "Hice говорят о себе. Вчера готовил брат, поэтому hizo."
+            },
+            "hizó": {
+              "note": "Hizo пишется без знака ударения."
+            },
+            "hico": {
+              "note": "Перед o здесь пишут z: hizo."
+            }
+          },
+          "answerWarnings": {
+            "hice": {
+              "preferred": "he hecho",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy hice la cena — норма во многих странах Америки. В Испании день ещё идёт, поэтому говорят he hecho.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            }
+          },
+          "inputFormat": {
+            "instruction": "Выбери время для каждого дня.",
+            "placeholder": "Форма глагола"
+          },
           "clues": [
             [
               "hacer",
               "делать"
             ]
           ],
+          "gapParts": [
+            "Hoy ",
+            " la cena yo. Ayer la ",
+            " mi hermano."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -741,14 +987,92 @@
           ]
         },
         {
-          "context": "Ты читал что-нибудь интересное в последнее время?",
+          "context": "Слов hoy и ayer здесь нет. Время подскажет сама ситуация.",
+          "prompt": "¡Vaya! ___ el móvil. ___ el móvil.",
+          "answers": [
+            "He perdido Perdí"
+          ],
+          "explain": "В автобусе телефона нет прямо сейчас, поэтому he perdido. Поездка в Рим давно закончилась, поэтому perdí.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "he perdido": {
+              "note": "He perdido звучит так, будто телефон пропал сегодня. Поездка давно закончилась, поэтому perdí."
+            }
+          },
+          "answerWarnings": {
+            "perdí": {
+              "preferred": "He perdido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "В автобусе perdí скажут во многих странах Америки. В Испании телефона нет прямо сейчас, поэтому говорят he perdido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            },
+            "había perdido": {
+              "preferred": "Perdí",
+              "message": "Так тоже можно",
+              "explanation": "Había perdido — форма из юнита 66, она говорит о более раннем событии. Здесь хватает perdí.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto-de-indicativo"
+            }
+          },
+          "situations": [
+            "Ты в автобусе. Хочешь позвонить, а карманы пустые.",
+            "Показываешь альбом о прошлогодней поездке в Рим. Друзья спрашивают, где фотографии последнего дня."
+          ],
+          "inputFormat": {
+            "instruction": "Выбери время для каждой ситуации.",
+            "placeholder": "Форма глагола"
+          },
+          "clues": [
+            [
+              "perder",
+              "терять"
+            ]
+          ],
+          "gapParts": [
+            "¡Vaya! ",
+            " el móvil.\n",
+            " el móvil."
+          ],
+          "gapWordCounts": [
+            2,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Хочется новую книгу. Узнай у подруги, что она читала.",
           "prompt": "¿___ algo interesante últimamente?",
           "answers": [
-            "Has leído"
+            "Has leído",
+            "Leíste"
           ],
-          "explain": "Tú требует has; у leer причастие leído со знаком над í, который разделяет гласные по слогам.",
+          "explain": "Últimamente — «в последнее время», этот период ещё идёт, поэтому perfecto. В leído над í стоит ударение.",
           "sourceRef": "60.2.8",
-          "learningAction": "преобразование",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "ha leído": {
+              "note": "Ha leído — это «она» или «вы» на usted. Подруге на «ты» — has leído."
+            },
+            "he leído": {
+              "note": "He leído говорят о себе. Вопрос к подруге — has leído."
+            }
+          },
+          "answerWarnings": {
+            "Leíste": {
+              "preferred": "Has leído",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Leíste algo últimamente — норма во многих странах Америки. В Испании с últimamente говорят has leído.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            }
+          },
           "clues": [
             [
               "leer",
@@ -763,76 +1087,40 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceLabel": "Исходный вопрос",
-          "sourceParts": [
-            "¿",
-            "Lees",
-            " algo interesante?"
           ]
         },
         {
-          "context": "Сегодня мы ели севиче из морепродуктов.",
-          "prompt": "Hoy nosotras ___ ceviche de marisco.",
+          "context": "Август, каникулы ещё не кончились. Расспроси двух друзей.",
+          "prompt": "¿Qué ___ este verano?",
           "answers": [
-            "hemos comido"
+            "habéis hecho",
+            "hicisteis"
           ],
-          "explain": "Nosotras требует hemos; comido остаётся на -o. Ceviche de marisco — блюдо из морепродуктов.",
-          "sourceRef": "60.2.9",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "comer",
-              "есть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Что делал Мартин этим летом?",
-          "prompt": "¿Qué ___ Martín este verano?",
-          "answers": [
-            "ha hecho"
-          ],
-          "explain": "Martín — él, поэтому ha. В вопросе форма hacer — hecho.",
-          "sourceRef": "60.2.10a",
-          "learningAction": "выбор по контексту",
+          "explain": "Друзей двое, и вы на «ты», поэтому habéis, с ударением на é. Лето ещё идёт, поэтому perfecto.",
+          "sourceRef": "60.2.7",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "han hecho": {
+              "note": "Han hecho — это «они» или «вы» на ustedes. Двум друзьям в Испании говорят habéis hecho."
+            },
+            "has hecho": {
+              "note": "Has hecho — это вопрос одному человеку. Друзей двое, поэтому habéis hecho."
+            }
+          },
+          "answerWarnings": {
+            "hicisteis": {
+              "preferred": "habéis hecho",
+              "message": "Так спросят позже",
+              "explanation": "Hicisteis подходит, когда лето уже закончилось. Сейчас август, поэтому habéis hecho.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            }
+          },
           "clues": [
             [
               "hacer",
               "делать"
             ]
           ],
-          "options": [
-            "ha hecho",
-            "has hecho",
-            "han hecho"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Мартин остался в Мадриде этим летом.",
-          "prompt": "Martín ___ en Madrid este verano.",
-          "answers": [
-            "se ha quedado"
-          ],
-          "explain": "Quedarse требует se перед ha. Оставался Мартин, поэтому единственное число.",
-          "sourceRef": "60.2.10b",
-          "learningAction": "воспроизведение",
-          "clues": [
-            [
-              "quedarse",
-              "оставаться"
-            ]
-          ],
           "inputChars": [
             "á",
             "é",
@@ -843,300 +1131,177 @@
             "ñ"
           ]
         }
-      ],
-      "preview": {
-        "source": "Este verano nosotros ___ en Perú.",
-        "sentenceParts": [
-          "Este verano nosotros ",
-          " en Perú."
-        ],
-        "answer": "hemos estado",
-        "targetPrefix": "",
-        "translation": "Этим летом мы побывали в Перу."
-      },
-      "revision": 2
+      ]
     },
     {
       "id": "60.3",
-      "title": "60.3 · Преврати заголовок в свежую новость",
-      "instruction": "По смыслу заголовка впиши форму указанного глагола; в заданиях со словами собери всю новость. События и действующие лица вымышлены.",
-      "theorySections": [
-        0,
-        1,
-        3
-      ],
-      "inlineAnswer": true,
-      "accentPolicy": "strict",
-      "inputLabel": "Форма pretérito perfecto",
-      "inputFormat": {
-        "instruction": "Впиши форму pretérito perfecto целиком: haber и причастие; у возвратного глагола добавь местоимение. Знак ударения обязателен.",
-        "placeholder": "Форма pretérito perfecto"
-      },
-      "questions": [
-        {
-          "context": "Вымышленная новость: умер президент клуба.",
-          "prompt": "Собери новость о президенте клуба.",
-          "answers": [
-            "ha muerto el presidente del club",
-            "el presidente del club ha muerto"
-          ],
-          "explain": "Один человек — ha; причастие morir — muerto. Подлежащее можно поставить перед формой или после неё.",
-          "sourceRef": "60.3.2",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "normalize": "phrase",
-          "tiles": [
-            "ha",
-            "muerto",
-            "el",
-            "presidente",
-            "del",
-            "club",
-            "han",
-            "muertos"
-          ]
-        },
-        {
-          "context": "Министр финансов подала в отставку.",
-          "prompt": "La ministra de Hacienda ___.",
-          "answers": [
-            "ha dimitido"
-          ],
-          "explain": "La ministra — единственное число, поэтому ha; dimitir → dimitido.",
-          "sourceRef": "60.3.3",
-          "learningAction": "преобразование",
-          "clues": [
-            [
-              "dimitir",
-              "уходить в отставку"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Вымышленная новость: закончилась забастовка транспорта.",
-          "prompt": "Собери новость о забастовке.",
-          "answers": [
-            "ha acabado la huelga del transporte",
-            "la huelga del transporte ha acabado"
-          ],
-          "explain": "La huelga требует ha; acabar сообщает о завершении. Оба положения подлежащего нормативны.",
-          "sourceRef": "60.3.4",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "normalize": "phrase",
-          "tiles": [
-            "ha",
-            "acabado",
-            "la",
-            "huelga",
-            "del",
-            "transporte",
-            "han",
-            "acabadas"
-          ]
-        },
-        {
-          "context": "Столкнулись два поезда.",
-          "prompt": "Dos trenes ___.",
-          "answers": [
-            "han chocado"
-          ],
-          "explain": "Два поезда — множественное число: han chocado. Причастие сохраняет окончание -o.",
-          "sourceRef": "60.3.5",
-          "learningAction": "преобразование",
-          "clues": [
-            [
-              "chocar",
-              "сталкиваться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Бензин подорожал.",
-          "prompt": "La gasolina ___.",
-          "answers": [
-            "ha subido"
-          ],
-          "explain": "Gasolina — единственное число, поэтому ha; subir → subido.",
-          "sourceRef": "60.3.6",
-          "learningAction": "преобразование",
-          "clues": [
-            [
-              "subir",
-              "повышаться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Вымышленная новость: налоги снизились.",
-          "prompt": "Собери сообщение о налогах.",
-          "answers": [
-            "han bajado los impuestos",
-            "los impuestos han bajado"
-          ],
-          "explain": "Los impuestos — множественное число: han bajado. Причастие bajado не согласуется с impuestos.",
-          "sourceRef": "60.3.7",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "normalize": "phrase",
-          "tiles": [
-            "han",
-            "bajado",
-            "los",
-            "impuestos",
-            "ha",
-            "bajados"
-          ]
-        },
-        {
-          "context": "Клуб «Соль» выиграл Лигу.",
-          "prompt": "El Club Sol ___ la Liga.",
-          "answers": [
-            "ha ganado"
-          ],
-          "explain": "Команда здесь названа существительным el club в единственном числе: ha ganado.",
-          "sourceRef": "60.3.8",
-          "learningAction": "преобразование",
-          "clues": [
-            [
-              "ganar",
-              "выигрывать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        }
-      ],
-      "preview": {
-        "source": "___ cincuenta presos.",
-        "sentenceParts": [
-          "",
-          " cincuenta presos."
-        ],
-        "answer": "se han escapado",
-        "targetPrefix": "",
-        "translation": "Сбежали пятьдесят заключённых."
-      }
-    },
-    {
-      "id": "60.4",
-      "title": "60.4 · Подведи итог субботы",
-      "instruction": "Сообщи о сделанных делах, задай вопрос друзьям, исправь реплику и передай новость. В конце напиши самостоятельный вопрос.",
+      "title": "60.3 · Ответь маме в переписке",
+      "instruction": "Расскажи маме о сегодняшнем дне и следи, о ком говорит глагол: она поймёт тебя буквально.",
       "theorySections": [
         0,
         1,
         2,
         3
       ],
-      "inlineAnswer": true,
-      "phraseInput": true,
-      "accentPolicy": "strict",
-      "inputLabel": "Ответ в pretérito perfecto",
-      "inputFormat": {
-        "instruction": "Впиши только пропущенную часть в pretérito perfecto. Знак ударения обязателен.",
-        "placeholder": "Пропущенная часть"
+      "stages": [
+        {
+          "at": 0,
+          "name": "Проживи"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Мама",
+        "note": "Воскресенье, десять вечера"
       },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма pretérito perfecto",
+      "inputFormat": {
+        "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
+        "placeholder": "Форма perfecto"
+      },
+      "revision": 2,
       "questions": [
         {
-          "context": "Сегодня я сходил за покупками.",
-          "prompt": "Hoy ___ la compra.",
+          "context": "Обед сегодня был отличный.",
+          "prompt": "___",
           "answers": [
-            "he hecho"
+            "Sí, mamá, he comido muy bien."
           ],
-          "explain": "О себе говорим he; hacer имеет причастие hecho. Покупки завершены, но сегодняшний день ещё идёт.",
+          "explain": "Мама спросила has comido, то есть о тебе. О себе отвечаешь he comido.",
           "sourceRef": "extra",
-          "learningAction": "применение данных",
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ],
-          "facts": {
-            "label": "Твой список дел",
-            "items": [
-              [
-                "Покупки",
-                "Выполнены сегодня"
-              ]
-            ]
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, mamá, ha comido muy bien.": {
+              "note": "Ha говорят о другом человеке: «он» или «она».",
+              "reply": "¿Quién ha comido bien? ¿El gato?"
+            },
+            "Sí, mamá, has comido muy bien.": {
+              "note": "Has — это «ты». Получилось, что речь о мамином обеде.",
+              "reply": "¿Yo? Yo solo he comido una ensalada."
+            }
           },
-          "clues": [
-            [
-              "hacer la compra",
-              "покупать продукты"
-            ]
-          ]
+          "retryHint": "Мама спрашивает о тебе. Подбери форму haber, которой говорят о себе.",
+          "lines": [
+            {
+              "es": "Hola, cariño. ¿Qué tal el día? ¿Has comido bien?"
+            }
+          ],
+          "options": [
+            "Sí, mamá, he comido muy bien.",
+            "Sí, mamá, ha comido muy bien.",
+            "Sí, mamá, has comido muy bien."
+          ],
+          "interaction": "choice"
         },
         {
-          "context": "Спроси двух друзей, бывали ли они в кино в этом месяце.",
-          "prompt": "Собери вопрос, начиная с глагола.",
+          "context": "После обеда был сериал вместе с Мартой.",
+          "prompt": "___.",
           "answers": [
-            "habéis ido al cine este mes",
-            "habéis ido este mes al cine"
+            "he visto una serie con Marta",
+            "he visto con Marta una serie",
+            "con Marta he visto una serie"
           ],
-          "explain": "К двум друзьям обращаемся на vosotros: habéis ido. Este mes обозначает текущий период; его можно поставить после ido или в конце.",
+          "explain": "О себе говорят he, даже если рядом была Марта. Причастие у ver особое: visto.",
           "sourceRef": "extra",
-          "learningAction": "построение фразы",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "veído": {
+              "note": "Причастие у ver особое, по правилу с -ido его не построить.",
+              "reply": "¿Veído? Se dice de otra manera, cariño."
+            },
+            "ha": {
+              "note": "Ha говорят о другом человеке. Марта была рядом, но рассказываешь ты о себе.",
+              "reply": "¿Quién? ¿Marta sola?"
+            }
+          },
+          "retryHint": "Сначала haber и причастие, потом что это было и с кем.",
+          "lines": [
+            {
+              "es": "Me alegro. ¿Y qué has hecho por la tarde?"
+            }
+          ],
           "interaction": "build",
           "normalize": "phrase",
           "tiles": [
-            "habéis",
-            "ido",
-            "al",
-            "cine",
-            "este",
-            "mes",
-            "han",
-            "vais"
+            "he",
+            "visto",
+            "una",
+            "serie",
+            "con",
+            "Marta",
+            "veído",
+            "ha"
           ]
         },
         {
-          "context": "Исправь порядок слов в сообщении о сестре.",
-          "prompt": "Mi hermana ___ temprano hoy.",
+          "context": "Посылка уже открыта. Ответь, не повторяя слово paquete.",
+          "prompt": "Sí, ___.",
           "answers": [
-            "se ha levantado"
+            "lo he abierto",
+            "ya lo he abierto",
+            "lo he abierto ya",
+            "he abierto el paquete",
+            "lo abrí"
           ],
-          "explain": "Se ставится перед ha; затем идёт причастие levantado. Меняется порядок слов, а не лицо говорящего.",
+          "explain": "Lo заменяет el paquete и стоит перед he. Причастие у abrir особое: abierto.",
           "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "he abierto": {
+              "note": "Непонятно, что открыто. Нужно местоимение вместо el paquete.",
+              "reply": "¿Qué has abierto?"
+            },
+            "he lo abierto": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия.",
+              "reply": "¿Cómo? No te entiendo, cariño."
+            },
+            "lo he abrido": {
+              "note": "Причастие у abrir особое, по правилу с -ido его не построить.",
+              "reply": "¿Abrido? Se dice de otra manera, cariño."
+            },
+            "la he abierto": {
+              "note": "La заменяет женский род, а el paquete — мужской.",
+              "reply": "¿La? ¿Qué has abierto, la ventana?"
+            },
+            "le he abierto": {
+              "note": "Le — это «ему» или «ей». А открыта здесь вещь, посылка.",
+              "reply": "¿A quién?"
+            },
+            "lo tengo abierto": {
+              "note": "Tengo — это «у меня есть». Прошлое строят с глаголом haber.",
+              "reply": "¿Y qué te parece?"
+            },
+            "lo ha abierto": {
+              "note": "Ha говорят о другом человеке, а посылка открыта тобой.",
+              "reply": "¿Quién lo ha abierto? ¿Tu hermano?"
+            }
+          },
+          "retryHint": "El paquete — мужской род. Местоимение стоит перед haber.",
+          "lines": [
+            {
+              "es": "¡Qué bien! ¿Y has abierto mi paquete? ¡Dentro hay un jersey!"
+            }
+          ],
+          "answerWarnings": {
+            "he abierto el paquete": {
+              "preferred": "lo he abierto",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово paquete мама уже назвала, поэтому в ответе хватает lo: lo he abierto.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "lo abrí": {
+              "preferred": "lo he abierto",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "На has abierto в Испании отвечают тем же временем: lo he abierto.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            }
+          },
+          "inputFormat": {
+            "instruction": "Ответь тремя словами: местоимение, haber, причастие.",
+            "placeholder": "Три слова"
+          },
           "inputChars": [
             "á",
             "é",
@@ -1145,23 +1310,115 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Mi hermana ",
-            "ha se levantado",
-            " temprano hoy."
           ]
         },
         {
-          "context": "Соседи открыли библиотеку.",
-          "prompt": "Los vecinos ___ una biblioteca.",
+          "context": "Свитер тебе очень понравился.",
+          "prompt": "___",
           "answers": [
-            "han abierto"
+            "Sí, me ha gustado mucho."
           ],
-          "explain": "Los vecinos — множественное число, поэтому han. Особое причастие abrir — abierto; новость сообщается как актуальная сейчас.",
+          "explain": "Понравился свитер, он один, поэтому ha gustado. Кому он понравился, показывает me.",
           "sourceRef": "extra",
-          "learningAction": "применение данных",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, me he gustado mucho.": {
+              "note": "Получилось, что ты нравишься себе. А глагол здесь говорит о свитере.",
+              "reply": "¿Te gustas tú o te gusta el jersey?"
+            },
+            "Sí, he gustado mucho.": {
+              "note": "Получилось, что кому-то нравишься ты. А глагол здесь говорит о свитере.",
+              "reply": "¿A quién le has gustado?"
+            }
+          },
+          "retryHint": "Понравился свитер, поэтому глагол говорит о нём, а не о тебе.",
+          "lines": [
+            {
+              "es": "¿Y te ha gustado?"
+            }
+          ],
+          "options": [
+            "Sí, me ha gustado mucho.",
+            "Sí, me he gustado mucho.",
+            "Sí, he gustado mucho."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Вчера в одиннадцать тебя ещё не было дома. Извинись и объясни.",
+          "prompt": "___",
+          "answers": [
+            "Perdona, mamá: llegué a casa muy tarde."
+          ],
+          "explain": "Вчерашний вечер закончился, поэтому indefinido. О себе говорят llegué.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Perdona, mamá: he llegado a casa muy tarde.": {
+              "note": "He llegado звучит как рассказ о сегодняшнем дне, а мама говорит о вчерашнем.",
+              "reply": "¿Hoy? Yo te hablo de ayer."
+            },
+            "Perdona, mamá: llegó a casa muy tarde.": {
+              "note": "Llegó говорят о другом человеке: «он» или «она».",
+              "reply": "¿Quién llegó tarde? ¿Tu hermano?"
+            }
+          },
+          "retryHint": "Мама говорит о вчерашнем вечере, и он уже закончился.",
+          "lines": [
+            {
+              "es": "¡Qué bien! Oye, ayer te llamé a las once de la noche y no contestaste."
+            }
+          ],
+          "options": [
+            "Perdona, mamá: llegué a casa muy tarde.",
+            "Perdona, mamá: he llegado a casa muy tarde.",
+            "Perdona, mamá: llegó a casa muy tarde."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "На ужин у вас с братом была тортилья. Глагол возьми из маминого вопроса.",
+          "prompt": "___ tortilla.",
+          "answers": [
+            "Hemos cenado",
+            "Hemos comido",
+            "Cenamos"
+          ],
+          "explain": "Мама спросила habéis, то есть «вы». Отвечаешь hemos, то есть «мы».",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "habéis cenado": {
+              "note": "Habéis — это «вы», так спрашивает мама. Вы с братом о себе говорите «мы».",
+              "reply": "¿Papá y yo? No, te pregunto por vosotros."
+            },
+            "he cenado": {
+              "note": "He говорят только о себе, а мама спрашивает и о брате.",
+              "reply": "¿Y tu hermano? ¿No ha cenado?"
+            },
+            "ha cenado": {
+              "note": "Ha говорят об одном человеке, а ужинали вы вдвоём.",
+              "reply": "¿Quién? Te pregunto por vosotros dos."
+            },
+            "han cenado": {
+              "note": "Han — это «они». Вы с братом о себе говорите «мы».",
+              "reply": "¿Quiénes? Te pregunto por vosotros dos."
+            }
+          },
+          "retryHint": "Мама спрашивает о вас двоих. Подбери форму haber, которой говорят «мы».",
+          "lines": [
+            {
+              "es": "Vale, vale. ¿Y qué habéis cenado hoy tu hermano y tú?"
+            }
+          ],
+          "answerWarnings": {
+            "Cenamos": {
+              "preferred": "Hemos cenado",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy cenamos tortilla — норма во многих странах Америки. В Испании о сегодняшнем ужине говорят hemos cenado.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto-de-indicativo"
+            }
+          },
           "inputChars": [
             "á",
             "é",
@@ -1170,27 +1427,172 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Под окном авария: столкнулись две машины.",
+          "prompt": "___.",
+          "answers": [
+            "han chocado dos coches",
+            "dos coches han chocado"
+          ],
+          "explain": "Машин две, поэтому han. Причастие не меняется: chocado. Подлежащее может стоять и после глагола.",
+          "sourceRef": "60.3.5",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "chocados": {
+              "note": "После haber причастие не меняется, даже если машин несколько.",
+              "reply": "¿Cómo? No te entiendo, cariño."
+            },
+            "ha": {
+              "note": "Ha говорят об одной машине, а их две.",
+              "reply": "¿Un coche solo? ¿Y con qué?"
+            }
+          },
+          "retryHint": "Сосчитай машины и подбери под них форму haber.",
+          "lines": [
+            {
+              "es": "¡Qué rico! Oye, ¿qué es ese ruido? ¿Qué ha pasado?"
+            }
           ],
           "clues": [
             [
-              "abrir",
-              "открывать"
+              "chocar",
+              "сталкиваться"
             ]
           ],
-          "image": "art/060/library-opening.webp",
-          "imageAlt": "Жители стоят у открытого входа в библиотеку; женщина перерезает праздничную ленту."
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "han",
+            "chocado",
+            "dos",
+            "coches",
+            "ha",
+            "chocados"
+          ]
         },
         {
-          "context": "Вечером спроси друга, что он сделал сегодня.",
-          "prompt": "Начни с Qué, используй hacer и обращайся на tú.",
+          "context": "Полицию вызвали, но кто именно, ты не знаешь.",
+          "prompt": "___",
           "answers": [
-            "qué has hecho hoy",
-            "qué has hecho tú hoy",
-            "qué has hecho hoy tú"
+            "Sí, han llamado a la policía."
           ],
-          "explain": "Вопрос о tú требует has hecho; hoy связывает сделанное с текущим днём. Подлежащее tú можно не произносить.",
+          "explain": "Когда неизвестно, кто это сделал, испанский берёт форму «они»: han llamado — «вызвали».",
           "sourceRef": "extra",
           "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Sí, ha llamado a la policía.": {
+              "note": "Ha говорят об одном человеке, и собеседник ждёт его имени. А кто звонил, ты не знаешь.",
+              "reply": "¿Quién ha llamado?"
+            },
+            "Sí, he llamado a la policía.": {
+              "note": "Получилось, что звонок был твой. А кто звонил на самом деле, неизвестно.",
+              "reply": "¿Tú? ¡Muy bien hecho!"
+            }
+          },
+          "retryHint": "По-русски здесь тоже форма «они»: «вызвали».",
+          "lines": [
+            {
+              "es": "¡Madre mía! ¿Y viene alguien?"
+            }
+          ],
+          "after": [
+            {
+              "es": "Menos mal. Bueno, buenas noches, cariño. Un beso."
+            }
+          ],
+          "options": [
+            "Sí, han llamado a la policía.",
+            "Sí, ha llamado a la policía.",
+            "Sí, he llamado a la policía."
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Мама пересказывает ваш разговор бабушке.",
+          "prompt": "Что она перепутала?",
+          "answers": [
+            "Ayer llegó a casa temprano."
+          ],
+          "explain": "Вчера всё было наоборот: llegué a casa muy tarde. Остальное верно, только теперь о тебе говорят в третьем лице.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Ha visto una serie con Marta.": {
+              "note": "Это правда: в переписке было he visto una serie con Marta. О тебе мама говорит ha visto."
+            },
+            "Le ha gustado el jersey.": {
+              "note": "Это правда: в переписке было me ha gustado mucho. О тебе мама говорит le ha gustado."
+            },
+            "Han cenado tortilla.": {
+              "note": "Это правда: в переписке было hemos cenado tortilla. О вас с братом мама говорит han cenado."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Мама",
+              "es": "He hablado con los niños. Están bien.",
+              "ru": "Я поговорила с детьми. У них всё хорошо."
+            }
+          ],
+          "aside": true,
+          "options": [
+            "Ha visto una serie con Marta.",
+            "Le ha gustado el jersey.",
+            "Ayer llegó a casa temprano.",
+            "Han cenado tortilla."
+          ],
+          "interaction": "choice"
+        }
+      ]
+    },
+    {
+      "id": "60.4",
+      "title": "60.4 · Расскажи о своём дне",
+      "instruction": "Расскажи о своём сегодняшнем дне: сначала по одной фразе, потом целым сообщением.",
+      "theorySections": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Скажи о себе"
+        }
+      ],
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Сообщение",
+      "revision": 2,
+      "questions": [
+        {
+          "context": "Лусия спрашивает о твоём утре.",
+          "prompt": "Ответь ей одной фразой.",
+          "answers": [
+            "Hoy me he levantado a las siete y media."
+          ],
+          "explain": "О своём сегодняшнем утре говорят me he levantado: сначала me, потом he и причастие.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Лусия",
+              "es": "¿A qué hora te has levantado hoy?"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Форма perfecto о себе",
+                "tense": "perfecto",
+                "self": true
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -1199,12 +1601,91 @@
             "ú",
             "ü",
             "ñ"
+          ]
+        },
+        {
+          "context": "Вы с Пабло учите испанский каждый день. Он прислал голосовое.",
+          "prompt": "Напиши ему, до чего сегодня не дошли руки у тебя.",
+          "answers": [
+            "Hoy no he hecho deporte."
           ],
-          "normalize": "phrase",
-          "inputFormat": {
-            "instruction": "Напиши весь вопрос по-испански. Знаки ¿ ? можно не ставить; ударения обязательны.",
-            "placeholder": "Вопрос другу"
-          }
+          "explain": "No стоит перед haber, а если есть местоимение, то и перед ним: no he hecho, no me he duchado.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Pablo",
+              "es": "Hoy no he tenido tiempo.",
+              "voice": true
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Форма perfecto о себе",
+                "tense": "perfecto",
+                "self": true
+              },
+              {
+                "label": "Слово no перед haber",
+                "no": true
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лусия рассказала о своём дне и спрашивает о твоём.",
+          "prompt": "Напиши ей три или четыре фразы.",
+          "answers": [
+            "Hoy me he levantado temprano y he desayunado en casa. Después he hecho la compra. Por la tarde no he salido. ¿Qué película habéis visto Marta y tú?"
+          ],
+          "explain": "О сегодняшнем дне в Испании рассказывают в perfecto: haber меняется по лицу, причастие остаётся на -o.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "quotes": [
+            {
+              "who": "Лусия",
+              "es": "Hoy me he levantado tarde y no he desayunado. Por la tarde he salido con Marta y hemos visto una película muy divertida. ¿Y tú? ¿Qué has hecho hoy?"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Три разные формы perfecto о себе",
+                "tense": "perfecto",
+                "count": 3,
+                "self": true
+              },
+              {
+                "label": "Одна из них с no",
+                "no": true
+              },
+              {
+                "label": "Вопрос Лусии",
+                "question": true
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
       ]
     }

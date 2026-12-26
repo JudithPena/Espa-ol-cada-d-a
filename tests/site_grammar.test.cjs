@@ -35,6 +35,20 @@ function context(grammar = [unit], storage = new Map(), handlers = {}) {
 function unlockUntil(run, route) {
  run(`(() => { const u=COURSE.grammar[0]; for(const r of gRoutes(u).slice(0,gRoutes(u).indexOf(${JSON.stringify(route)}))) { const g=u.exercises.find(g=>r==='exercise:'+g.id); if(g)P.grammar[grammarKey(u,g)]={correct:0,total:g.questions.length}; else P.grammarRead[u.id+'/'+r]=true; } })()`);
 }
+// Неверный ответ до конца. В переписке и в ответе своими словами есть вторая попытка: первая ответ ещё не раскрывает.
+function submitWrong(run, value = 'wrong') {
+ const question='gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group).questions[G.steps[G.at].qi]';
+ const text=run(`!!${question}.own`)?[value,value,value].join(' '):value;
+ run(`gResponse(G.steps[G.at]).value=${JSON.stringify(text)};gCheck();`);
+ if(!run('gResponse(G.steps[G.at]).checked')){
+  const html=run('gPlayerView()');
+  assert.ok(html.includes('Пока неверно. Попробуй ещё раз'));assert.ok(!html.includes('Верный ответ:'));assert.ok(!html.includes(run(`esc(${question}.explain)`)));
+  run(`gResponse(G.steps[G.at]).value=${JSON.stringify(text+' снова')};gCheck();`);
+ }
+ return text;
+}
+// Как экран раскрывает ответ: у сортировки — счёт карточек, у свободного ответа — образец.
+const revealed=q=>q.sort?'Верно: ':q.own?'Как мог бы звучать ответ':'Верный ответ:';
 
 test('all practice groups reveal answers immediately, allow finishing without lives, and keep error history',()=>{
  const units=allUnits;
@@ -42,21 +56,23 @@ test('all practice groups reveal answers immediately, allow finishing without li
  for(const u of units)for(const g of u.exercises){
   const storage=new Map();let r=context([u],storage);unlockUntil(r,'exercise:'+g.id);
   r(`save();gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+g.id)});gMove(1);`);
+  let last='';
   for(let i=0;i<3;i++){
-   r(`var s=G.steps[G.at];gResponse(s).value=${JSON.stringify('ошибка '+i)};gCheck();`);
+   last=submitWrong(r,'ошибка '+i);
    const html=r('gPlayerView()');
-   assert.ok(html.includes('Верный ответ:'));assert.ok(!html.includes('gerror-analysis'));
+   assert.ok(html.includes(revealed(g.questions[i])));assert.ok(!html.includes('gerror-analysis'));
    assert.ok(!html.includes('Осталось попыток:'));
    if(i<2) r('gMove(1);');
   }
   r(`var g=gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group),a=gAttempt(gUnit(),g),q=g.questions[a.lastError.qi];`);
-  assert.notEqual(r('a.status'),'failed');assert.equal(r('a.lastError.value'),'ошибка 2');
+  assert.notEqual(r('a.status'),'failed');assert.equal(r('a.lastError.value'),last);
   const html=r('gPlayerView()');
   assert.ok(html.includes(r('esc(q.explain)')));
   assert.ok(html.includes('data-gnext'));
-  for(const answer of r('(q.feedbackAnswers||q.answers).map(a=>esc(gOptionLabel(q,a)))'))assert.ok(html.includes(answer));
+  // В живых форматах показываем лучшие ответы: без вариантов с пометкой, у сортировки — разбор карточек.
+  for(const answer of r('gPractice(g)?q.sort?q.sort.cards.map(c=>esc(c.note)):gBestAnswers(q).map(a=>esc(gAnswerText(q,a,g))):(q.feedbackAnswers||q.answers).map(a=>esc(gOptionLabel(q,a)))'))assert.ok(html.includes(answer));
   r=context([u],storage);r(`gStart(COURSE.grammar[0].id,'all',true);`);
-  assert.ok(r('gPlayerView()').includes('Верный ответ:'));
+  assert.ok(r('gPlayerView()').includes(revealed(g.questions[2])));
   assert.notEqual(r(`gAttempt(gUnit(),gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group)).status`),'failed');
   checked++;
  }
@@ -1064,11 +1080,11 @@ test('all exercises reveal each wrong answer, allow three or more errors, and sh
   run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+group.id)});gMove(1);`);
   assert.ok(!run('gPlayerView()').includes('Осталось попыток:'));
   for(let error=1;error<=3;error++){
-   run(`var step=G.steps[G.at],q=gGroups(gUnit()).find(g=>g.id===step.group).questions[step.qi];
-    if(q.options)gPick(q.options.findIndex(v=>!grammarCorrect(q,v)));
-    else{gResponse(step).value='incorrecto';gCheck();}`);
+   run(`var step=G.steps[G.at],q=gGroups(gUnit()).find(g=>g.id===step.group).questions[step.qi];`);
+   if(run('!!q.options'))run(`for(const v of q.options.filter(v=>!grammarCorrect(q,v)))if(!gResponse(step).checked)gPick(q.options.indexOf(v));`);
+   else submitWrong(run,'incorrecto');
    assert.equal(run(`gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===${JSON.stringify(group.id)})).errors`),error);
-   assert.ok(run('gPlayerView()').includes('Верный ответ:'));
+   assert.ok(run('gPlayerView()').includes(revealed(run('q'))));
    if(error<3)run('gMove(1)');
   }
   assert.ok(!run('G.recovery'));
@@ -1219,7 +1235,8 @@ test('all grammar exercises finish with errors, record first-try score, and supp
   const run=context([u]);unlockUntil(run,'exercise:'+group.id);
   run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+group.id)});gMove(1);`);
   for(let i=0;i<group.questions.length;i++){
-   run(`gResponse(G.steps[G.at]).value=${JSON.stringify(i===0?'wrong':group.questions[i].answers[0])};gCheck();gMove(1);`);
+   if(i===0)submitWrong(run);else run(`gResponse(G.steps[G.at]).value=${JSON.stringify(group.questions[i].answers[0])};gCheck();`);
+   run('gMove(1);');
   }
   if(run('G.steps[G.at]?.type')==='summary')run('gMove(1);');
   assert.equal(run('G.ended'),true);
@@ -1228,7 +1245,7 @@ test('all grammar exercises finish with errors, record first-try score, and supp
   run('gRetry();');
   assert.equal(run('G.steps[G.at].correction'),true);
   assert.equal(run('G.steps[G.at].qi'),0);
-  run('gResponse(G.steps[G.at]).value="wrong";gCheck();');
+  submitWrong(run);
   assert.equal(run('gAttempt(gUnit(),gUnit().exercises.find(g=>g.id===G.steps[G.at].group)).errors'),2);
   run('gMove(1)');
   run('gResponse(G.steps[G.at]).value=gGroups(gUnit()).find(g=>g.id===G.steps[G.at].group).questions[0].answers[0];gCheck();gMove(1);');
@@ -1356,7 +1373,8 @@ test('all 17 final exercises open the recap automatically, including after corre
   unlockUntil(run,route);
   run(`save();gStart(COURSE.grammar[0].id,${JSON.stringify(route)});gMove(1);`);
   for(let qi=0;qi<group.questions.length;qi++){
-   run(`gResponse(G.steps[G.at]).value=${JSON.stringify(makeError&&qi===0?'wrong':group.questions[qi].answers[0])};gCheck();gMove(1);`);
+   if(makeError&&qi===0)submitWrong(run);else run(`gResponse(G.steps[G.at]).value=${JSON.stringify(group.questions[qi].answers[0])};gCheck();`);
+   run('gMove(1);');
   }
   assert.equal(run('G.steps[G.at].type'),'summary',u.id);
   assert.equal(run('G.ended'),false);
@@ -1512,7 +1530,7 @@ test('all manual screens include the six Spanish keys, with ü when needed',()=>
   for(const group of u.exercises){
    unlockUntil(run,'exercise:'+group.id);run(`gStart(COURSE.grammar[0].id,${JSON.stringify('exercise:'+group.id)});`);
    for(const [qi,q] of group.questions.entries()){
-    if(q.options)continue;
+    if(q.options||q.sort)continue;   // здесь ничего не вводят
     run(`G.at=G.steps.findIndex(s=>s.type==='question'&&s.qi===${qi});gResponse(G.steps[G.at]).value='draft';`);
     const html=run('gPlayerView()'),count=q.gapParts?q.gapParts.length-1:1;
     // A shared panel below a split sentence targets whichever gap has focus.
@@ -2752,31 +2770,35 @@ test('unit 54 separates verbs with and without se and follows unit 53 in course 
 });
 
 
-test('perfecto final scenarios accept all allowed replies and reject subject and clitic errors',()=>{
- for(const n of [60,61]){
-  const u=JSON.parse(fs.readFileSync('content/grammar/'+(n===60?'060_he_trabajado':'061_he_viajado_mucho')+'.json','utf8'));
-  const r=context([u]),g=u.exercises.at(-1);
-  for(const q of g.questions)for(const a of q.answers)
-   assert.equal(r('grammarResult('+JSON.stringify(q)+','+JSON.stringify(a)+','+JSON.stringify(g)+',true).good'),true,a);
-  const bad=n===60?[[0,'ha hecho'],[1,'han ido al cine este mes'],[2,'he se levantado'],[4,'qué ha hecho hoy']]:[[0,'ha estado'],[2,'ha dejado'],[3,'todavía no los he comprado'],[4,'he la preparado']];
-  for(const [i,a]of bad)assert.equal(r('grammarResult('+JSON.stringify(g.questions[i])+','+JSON.stringify(a)+','+JSON.stringify(g)+',true).good'),false,a);
+test('perfecto practice accepts every allowed reply and rejects subject and clitic errors',()=>{
+ const wrong={60:[['no las he visto','no he las visto'],['no las he visto','no las ha visto'],['fuimos','fuemos'],['he visto una serie con Marta','he viendo una serie con Marta'],['han chocado dos coches','ha chocado dos coches'],['habéis hecho','habeis hecho'],['Se ha acostado','Ha se acostado']],
+  61:[['has estado','ha estado'],['todavía no las he comprado','todavía no los he comprado'],['la he preparado','he la preparado']]};
+ for(const [n,file] of [[60,'060_he_trabajado'],[61,'061_he_viajado_mucho']]){
+  const u=JSON.parse(fs.readFileSync('content/grammar/'+file+'.json','utf8')),r=context([u]);
+  const good=(q,a,g)=>r('grammarResult('+JSON.stringify(q)+','+JSON.stringify(a)+','+JSON.stringify(g)+',true).good');
+  const all=u.exercises.flatMap(g=>g.questions.map(q=>[q,g]));
+  for(const [q,g] of all)for(const a of q.answers)assert.equal(good(q,a,g),true,a);
+  for(const [right,slip] of wrong[n]){
+   const [q,g]=all.find(([q])=>q.answers.includes(right));
+   assert.equal(good(q,slip,g),false,slip);
+  }
  }
 });
 
 
 test('perfecto revisions keep earned XP and best results while replacing stale attempts',()=>{
- for(const n of [60,61]){
-  const current=JSON.parse(fs.readFileSync('content/grammar/'+(n===60?'060_he_trabajado':'061_he_viajado_mucho')+'.json','utf8'));
-  const previous=structuredClone(current),id=n===60?'60.2':'61.4';
+ for(const [n,file,id] of [[60,'060_he_trabajado','60.2'],[61,'061_he_viajado_mucho','61.4']]){
+  const current=JSON.parse(fs.readFileSync('content/grammar/'+file+'.json','utf8'));
+  const previous=structuredClone(current),revision=current.exercises.find(g=>g.id===id).revision;
   previous.revision=1;previous.exercises.pop();previous.learningOrder=previous.learningOrder.filter(r=>r!=='exercise:'+n+'.'+(n===60?4:5));
-  previous.exercises.find(g=>g.id===id).revision=1;
+  previous.exercises.find(g=>g.id===id).revision=revision-1;
   const storage=new Map();let r=context([previous],storage);unlockUntil(r,'exercise:'+id);
   r('render=()=>{};var u=COURSE.grammar[0],g=u.exercises.find(g=>g.id==='+JSON.stringify(id)+');P.xp=41;P.grammar[grammarKey(u,g)]={correct:2,total:g.questions.length};save();gStart(u.id,"exercise:"+g.id);gMove(1);gResponse(G.steps[G.at]).value="incorrecto";gCheck();gExit();');
   const before=r('JSON.stringify(P)');
   r=context([current],storage);r('render=()=>{};gStart(COURSE.grammar[0].id,"all",true);');
   assert.equal(r('JSON.stringify(P)'),before);
   const after=JSON.parse(r('JSON.stringify((()=>{const u=gUnit(),g=u.exercises.find(g=>g.id==='+JSON.stringify(id)+'),a=gAttempt(u,g);return {revision:a.revision,errors:a.errors,responses:Object.keys(a.responses).length,xp:P.xp,hasFinal:gRoutes(u).includes("exercise:"+u.exercises.at(-1).id)};})())'));
-  assert.deepEqual(after,{revision:2,errors:0,responses:0,xp:41,hasFinal:true});
+  assert.deepEqual(after,{revision,errors:0,responses:0,xp:41,hasFinal:true});
  }
 });
 
