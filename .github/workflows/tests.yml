@@ -102,7 +102,7 @@ jobs:
       - name: Сайт — курс, грамматика, справочник, данные (файлы идут параллельно)
         run: |
           python -m espanol.site_budget site
-          node --test tests/site_grammar_policy.test.cjs tests/site_grammar.test.cjs tests/site_grammar_reference.test.cjs tests/grammar_stage3.test.cjs tests/site_static_data.test.cjs tests/site_course.test.cjs
+          node --test tests/site_grammar_policy.test.cjs tests/site_grammar.test.cjs tests/site_grammar_reference.test.cjs tests/grammar_stage3.test.cjs tests/grammar_forms.test.cjs tests/site_static_data.test.cjs tests/site_course.test.cjs
       - name: Тесты бота на Cloudflare
         run: |
           python -m espanol bot-data --no-audio
