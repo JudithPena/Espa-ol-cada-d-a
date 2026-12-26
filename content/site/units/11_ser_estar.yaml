@@ -352,6 +352,7 @@ lessons:
               explain: "Mi hija es muy inteligente. — Моя дочь очень умная."
             - q: "Какая твоя сестра? ¿___ tu hermana?"
               a: "Cómo es"
+              also: "qué tal es"
               format: "только пропущенное слово или выражение"
               explain: "¿Cómo es tu hermana? — Какая твоя сестра?"
             - q: "Какого цвета твой рюкзак? Красный. ¿___ tu mochila? Es roja."
@@ -451,8 +452,8 @@ lessons:
           skill: estar_state
           items:
             - "Я (мужчина) сижу на диване. => Estoy sentado en el sofá | Yo estoy sentado en el sofá"
-            - "с тобой => contigo"
-            - "бедный => pobre"
+            - {q: "с тобой", a: "contigo", also: "con vos"}
+            - {q: "бедный", a: "pobre", also: "humilde"}
     allow: [creo, que]
 
   - id: vocab_naturaleza
@@ -502,7 +503,7 @@ lessons:
             - {q: "слон", a: "el elefante", also: "la elefanta"}
             - {q: "лошадь", a: "el caballo", also: "la yegua"}
             - "корова => la vaca"
-            - {q: "место", a: "el lugar", also: "el sitio"}
+            - {q: "место", a: "el lugar", also: "el sitio | el puesto | el espacio | la plaza | el asiento"}
 
   - id: repaso_casa_1
     kind: practice
@@ -540,11 +541,12 @@ lessons:
               explain: "La cama es grande. — Кровать большая."
             - q: "На полке есть книги. En la ___ hay libros."
               a: "estantería"
+              also: "balda | repisa"
               format: "только пропущенное слово или выражение"
               explain: "En la estantería hay libros. — На полке есть книги."
             - q: "Книга на столе. El libro está ___ la mesa."
               a: "encima de"
-              also: "sobre | en"
+              also: "sobre | en | arriba de"
               format: "только пропущенное слово или выражение"
               explain: "El libro está encima de la mesa. — Книга на столе."
 
@@ -638,7 +640,7 @@ lessons:
               q: "Pues hoy estoy muy ___."
               a: "ocupado"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Pues hoy estoy muy ___. — Ну, сегодня я очень занят.", "a": "ocupado", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Pues hoy estoy muy ___. — Ну, сегодня я очень занят.", "a": "ocupado", also: "atareado | liado | ajetreado", "format": "Одно слово"}
               explain: "Pues hoy estoy muy ocupado. — Ну, сегодня я очень занят."
 
   - id: drill_ser_estar
@@ -816,6 +818,7 @@ lessons:
           items:
             - q: "La mochila está en el ___. (пол)"
               a: "suelo"
+              also: "piso"
               explain: "La mochila está en el suelo."
             - q: "Лампа на потолке. La luz está en el ___. (потолок; крыша)"
               a: "techo"
@@ -837,6 +840,7 @@ lessons:
               explain: "El coche está en el garaje."
             - q: "Мне нравится плавать в бассейне. Me gusta nadar en la ___. (бассейн)"
               a: "piscina"
+              also: "alberca | pileta"
               explain: "Me gusta nadar en la piscina."
 
   - id: reading_ser_estar

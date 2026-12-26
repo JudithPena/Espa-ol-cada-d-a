@@ -775,12 +775,14 @@ lessons:
               explain: "Vamos a la facultad de medicina."
             - q: "La ___ trabaja con dos idiomas. (переводчик / переводчица)"
               a: "traductora"
+              also: "intérprete"
               explain: "La traductora trabaja con dos idiomas."
             - q: "¿Puedes ___ esta frase? (переводить)"
               a: "traducir"
               explain: "¿Puedes traducir esta frase?"
             - q: "Я получил хорошую оценку по испанскому. Saqué buena ___ en español. (оценка; заметка, записка)"
               a: "nota"
+              also: "calificación | puntuación"
               explain: "Saqué buena nota en español."
             - q: "Escucha y escribe el ___. (диктант)"
               a: "dictado"
@@ -1058,6 +1060,7 @@ lessons:
               explain: "¿Cuánto tiempo hace que estudias español? — Как давно ты учишь испанский?"
             - q: "Какой язык ты учишь? ¿Qué ___ estudias?"
               a: "idioma"
+              also: "lengua"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué idioma estudias? — Какой язык ты учишь?"
             - q: "Произношение трудное. La ___ es difícil."
@@ -1116,7 +1119,7 @@ lessons:
           skill: fui_fue
           items:
             - {q: "Вчера мы ходили на фестиваль.", a: "Ayer fuimos a un festival | Fuimos a un festival ayer", also: "Ayer fuimos [al festival/de festival] | Ayer estuvimos en un festival"}
-            - "живопись => la pintura"
+            - {q: "живопись", a: "la pintura", also: "el cuadro"}
             - "искусство => el arte"
     allow: [Buenos, Aires, moderno, famosas]
 
@@ -1170,7 +1173,7 @@ lessons:
           items:
             - "роман => la novela"
             - {q: "комедия", a: "la comedia", also: "la película cómica"}
-            - "персонаж => el personaje"
+            - {q: "персонаж", a: "el personaje", also: "el protagonista | el héroe"}
             - {q: "Вчера я прочитал роман.", a: "Ayer leí una novela | Leí una novela ayer", also: "Ayer leí la novela | Ayer me leí una novela"}
     allow: [último, favorito, gran, acción, principal]
 
@@ -1233,7 +1236,7 @@ lessons:
               q: "Vimos una ___ de arte moderno."
               a: "exposición"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Vimos una ___ de arte moderno. — Мы посмотрели выставку современного искусства.", "a": "exposición", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Vimos una ___ de arte moderno. — Мы посмотрели выставку современного искусства.", "a": "exposición", also: "exhibición | muestra | expo", "format": "Одно слово"}
               explain: "Vimos una exposición de arte moderno. — Мы посмотрели выставку современного искусства."
       - choose:
           title: "Узнайте слово на слух"
@@ -1375,28 +1378,34 @@ lessons:
           items:
             - q: "Скажи точное число. Dime el número ___. (точный (exactamente — точно, ровно))"
               a: "exacto"
+              also: "preciso"
               explain: "Dime el número exacto."
             - q: "Эти данные ложные. Согласуйте прилагательное со словом dato. Este dato es ___. (ложный, неверный)"
               a: "falso"
+              also: "incorrecto | erróneo | equivocado"
               explain: "Este dato es falso."
             - q: "La primera tarea es ___. (простой, несложный)"
               a: "sencilla | simple"
               explain: "La primera tarea es sencilla."
             - q: "Es un ejemplo ___. (простой)"
               a: "simple | sencillo"
+              also: "fácil"
               explain: "Es un ejemplo simple."
             - q: "Este problema es ___. (сложный, запутанный)"
               a: "complicado"
+              also: "difícil | complejo"
               explain: "Este problema es complicado."
             - q: "Es un error ___ en español. (общий, распространённый)"
               a: "común"
+              also: "extendido | difundido | frecuente"
               explain: "Es un error común en español."
             - q: "Escribe «libros» en ___. (единственное число (грам.))"
               a: "singular"
+              also: "número singular"
               explain: "Escribe «libros» en singular."
             - q: "Para practicar más, tomo ___. (частные уроки)"
               a: "clases particulares"
-              also: "clases privadas | lecciones particulares | clases individuales"
+              also: "clases privadas | lecciones particulares | clases individuales | lecciones privadas"
               explain: "Para practicar más, tomo clases particulares."
 
   - id: vocab_diversion
@@ -1477,11 +1486,12 @@ lessons:
           items:
             - q: "Мне трудно даётся произношение. ___ la pronunciación."
               a: "Me cuesta"
-              also: "Me es difícil | Me resulta difícil | Me cuesta mucho"
+              also: "Me es difícil | Me resulta difícil | Me cuesta mucho | me cuesta trabajo | se me hace difícil"
               format: "только пропущенное слово или выражение"
               explain: "Me cuesta la pronunciación. — Мне трудно даётся произношение."
             - q: "Я не боюсь ошибок. No tengo miedo de los ___."
               a: "errores"
+              also: "fallos | equivocaciones"
               format: "только пропущенное слово или выражение"
               explain: "No tengo miedo de los errores. — Я не боюсь ошибок."
             - q: "У тебя есть совет? ¿Tienes un ___?"
@@ -1495,6 +1505,7 @@ lessons:
               explain: "Lo mejor es practicar todos los días. — Лучше всего практиковаться каждый день."
             - q: "Это очень полезный совет. Es un consejo muy ___."
               a: "útil"
+              also: "provechoso | práctico | beneficioso"
               format: "только пропущенное слово или выражение"
               explain: "Es un consejo muy útil. — Это очень полезный совет."
 
@@ -1543,9 +1554,9 @@ lessons:
           format: артикль + слово
           skill: pret_ar
           items:
-            - "премия => el premio"
-            - {q: "теленовости", a: "el telediario", also: "las noticias"}
-            - "сюрприз => la sorpresa"
+            - {q: "премия", a: "el premio", also: "el galardón | la recompensa | el trofeo"}
+            - {q: "теленовости", a: "el telediario", also: "las noticias | el noticiero | el informativo | el noticiario | el programa de noticias"}
+            - {q: "сюрприз", a: "la sorpresa", also: "el asombro"}
             - {q: "увлечение", a: "la afición", also: "el hobby | el pasatiempo | el interés"}
     allow: [ganó, importante, plato, rico, gran, organizamos, éxito]
 
@@ -1733,7 +1744,7 @@ lessons:
               q: "Vimos el ___ después de cenar."
               a: "telediario"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Vimos el ___ después de cenar. — После ужина мы посмотрели новости.", "a": "telediario", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Vimos el ___ después de cenar. — После ужина мы посмотрели новости.", "a": "telediario", also: "noticiero | informativo | noticiario | programa de noticias", "format": "Одно слово"}
               explain: "Vimos el telediario después de cenar. — После ужина мы посмотрели новости."
       - choose:
           title: "Узнайте слово на слух"
@@ -1856,7 +1867,7 @@ lessons:
               q: "Felicité a mi hermano por su ___."
               a: "cumpleaños"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Felicité a mi hermano por su ___. — Я поздравил брата с днём рождения.", "a": "cumpleaños", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Felicité a mi hermano por su ___. — Я поздравил брата с днём рождения.", "a": "cumpleaños", also: "cumple", "format": "Одно слово"}
               explain: "Felicité a mi hermano por su cumpleaños. — Я поздравил брата с днём рождения."
       - choose:
           title: "Узнайте слово на слух"

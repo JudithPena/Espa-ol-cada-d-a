@@ -581,12 +581,12 @@ lessons:
               explain: "Siempre estoy cansado. — Я всегда уставший."
             - q: "Что с тобой? Ты грустный. ¿___? Estás triste."
               a: "Qué te pasa | Qué te ocurre"
-              also: "Qué [tienes/pasa/te sucede] | Estás bien"
+              also: "Qué [tienes/pasa/te sucede] | Estás bien | qué te ha pasado | qué te pasó | qué ha pasado | qué pasó | qué ocurre | qué sucede | qué te ha ocurrido | qué ha ocurrido"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué te pasa? Estás triste. — Что с тобой? Ты грустный."
             - q: "Я доволен. Как здорово! Estoy contento. ¡___!"
               a: "Qué bien"
-              also: "Genial | Estupendo | Fenomenal | Qué [guay/maravilla/alegría/bueno/chulo] | Fantástico"
+              also: "Genial | Estupendo | Fenomenal | Qué [guay/maravilla/alegría/bueno/chulo] | Fantástico | qué genial | maravilloso | guay | qué estupendo"
               format: "только пропущенное слово или выражение"
               explain: "Estoy contento. ¡Qué bien! — Я доволен. Как здорово!"
 
@@ -609,7 +609,7 @@ lessons:
               explain: "Con mucho amor, Ana."
             - q: "У тебя сегодня день рождения. Поздравляю! Hoy es tu cumpleaños. ¡___! (Поздравляю! С праздником!)"
               a: "Felicidades"
-              also: "Muchas felicidades"
+              also: "Muchas felicidades | enhorabuena | felicitaciones | te felicito"
               explain: "Hoy es tu cumpleaños. ¡Felicidades!"
             - q: "Это моё любимое место. Este es mi ___ favorito. (место)"
               a: "lugar | sitio"
@@ -732,8 +732,8 @@ lessons:
           format: артикль + слово
           skill: food
           items:
-            - {q: "стейк", a: "el filete", also: "el bistec | el filete de carne"}
-            - "тунец => el atún"
+            - {q: "стейк", a: "el filete", also: "el bistec | el filete de carne | el solomillo | el bife | el lomo | el entrecot"}
+            - {q: "тунец", a: "el atún", also: "el bonito"}
             - {q: "сливочное масло", a: "la mantequilla", also: "la manteca"}
             - {q: "йогурт", a: "el yogur", also: "el yogurt"}
     allow: [domingos, caliente]
@@ -878,7 +878,7 @@ lessons:
           items:
             - "мороженое => el helado"
             - "чашка => la taza"
-            - "сладкий => dulce"
+            - {q: "сладкий", a: "dulce", also: "azucarado | azucarada"}
             - "ложка => la cuchara"
     allow: [plato, necesito]
 
@@ -988,7 +988,7 @@ lessons:
           items:
             - q: "Куда ты идёшь? В парк. ¿___? Voy al parque."
               a: "Adónde vas"
-              also: "Dónde vas | Hacia dónde vas"
+              also: "Dónde vas | Hacia dónde vas | a dónde vas | adónde te diriges | tú adónde vas"
               format: "только пропущенное слово или выражение"
               explain: "¿Adónde vas? Voy al parque. — Куда ты идёшь? В парк."
             - q: "Аэропорт далеко от города. El ___ está lejos de la ciudad."
@@ -1002,6 +1002,7 @@ lessons:
               explain: "Voy en bici. — Я еду на велосипеде."
             - q: "Бар на площади. El ___ está en la plaza."
               a: "bar"
+              also: "café"
               format: "только пропущенное слово или выражение"
               explain: "El bar está en la plaza. — Бар на площади."
             - q: "В центре много людей. En el centro hay mucha ___."
@@ -1088,7 +1089,7 @@ lessons:
               q: "El pastel está muy ___."
               a: "bueno"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: El pastel está muy ___. — Торт очень вкусный.", "a": "bueno", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: El pastel está muy ___. — Торт очень вкусный.", "a": "bueno", also: "rico | delicioso | sabroso | buenísimo", "format": "Одно слово"}
               explain: "El pastel está muy bueno. — Торт очень вкусный."
       - choose:
           title: "Узнайте слово на слух"

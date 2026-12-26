@@ -438,6 +438,7 @@ lessons:
           items:
             - q: "«Casa» es un ___. (имя существительное)"
               a: "sustantivo"
+              also: "nombre"
               explain: "«Casa» es un sustantivo."
             - q: "«Pequeña» es un ___. (имя прилагательное)"
               a: "adjetivo"
@@ -636,10 +637,12 @@ lessons:
           items:
             - q: "Вчера вечером я смотрел матч. Anoche vi el ___."
               a: "partido"
+              also: "juego | encuentro | match"
               format: "только пропущенное слово или выражение"
               explain: "Anoche vi el partido. — Вчера вечером я смотрел матч."
             - q: "Моя команда выиграла. Mi equipo ___."
               a: "ganó"
+              also: "venció | triunfó"
               format: "только пропущенное слово или выражение"
               explain: "Mi equipo ganó. — Моя команда выиграла."
             - q: "Это моя любимая команда. Es mi ___ favorito."
@@ -648,6 +651,7 @@ lessons:
               explain: "Es mi equipo favorito. — Это моя любимая команда."
             - q: "Я купил два билета на концерт. Compré dos ___ para el concierto."
               a: "entradas"
+              also: "billetes | boletos | tiques | tickets"
               format: "только пропущенное слово или выражение"
               explain: "Compré dos entradas para el concierto. — Я купил два билета на концерт."
 
@@ -775,6 +779,7 @@ lessons:
               explain: "¿Qué instrumento toca el personaje?"
             - q: "Я купил новый альбом группы. Compré el nuevo ___ del grupo. (альбом)"
               a: "álbum"
+              also: "disco"
               explain: "Compré el nuevo álbum del grupo."
             - q: "В романе десять глав. La ___ tiene diez capítulos. (роман (книга))"
               a: "novela"
@@ -790,6 +795,7 @@ lessons:
               explain: "¿Vemos una peli esta noche?"
             - q: "Mi ___ favorito vive en Madrid. (персонаж, герой)"
               a: "personaje"
+              also: "protagonista | héroe"
               explain: "Mi personaje favorito vive en Madrid."
             - q: "Es una historia ___. (романтичный)"
               a: "romántica"
@@ -945,9 +951,9 @@ lessons:
           skill: perf_indef
           items:
             - {q: "гостиная (sala)", a: "la sala de estar | la sala", also: "el salón"}
-            - {q: "прикроватная тумбочка", a: "la mesita de noche", also: "la mesilla (de noche) | la mesita"}
-            - {q: "кабинет", a: "el despacho", also: "la oficina | el estudio"}
-            - "подушка => la almohada"
+            - {q: "прикроватная тумбочка", a: "la mesita de noche", also: "la mesilla (de noche) | la mesita | la mesa de noche | el buró | el velador"}
+            - {q: "кабинет", a: "el despacho", also: "la oficina | el estudio | el gabinete"}
+            - {q: "подушка", a: "la almohada", also: "el cojín"}
     allow: [chalé, luz, reunido]
 
   - id: repaso_ayer_4
@@ -963,20 +969,22 @@ lessons:
           items:
             - q: "Толедо — очень древний город. Toledo es una ciudad muy ___."
               a: "antigua"
+              also: "vieja"
               format: "только пропущенное слово или выражение"
               explain: "Toledo es una ciudad muy antigua. — Толедо — очень древний город."
             - q: "Напоследок мы выпили кофе. ___ tomamos un café."
               a: "Por último"
-              also: "Al final | Para terminar | Para acabar | Finalmente"
+              also: "Al final | Para terminar | Para acabar | Finalmente | en último lugar"
               format: "только пропущенное слово или выражение"
               explain: "Por último tomamos un café. — Напоследок мы выпили кофе."
             - q: "По субботам я хожу за продуктами. Используйте выражение со словом compra. Los sábados voy a ___."
               a: "hacer la compra | hacer mi compra"
-              also: "la compra | hacer la compra semanal | hacer compra"
+              also: "la compra | hacer la compra semanal | hacer compra | hacer compras | hacer las compras"
               format: "только пропущенное слово или выражение"
               explain: "Los sábados voy a hacer la compra."
             - q: "Обнимаю, Ирина. Un ___, Irina."
               a: "abrazo"
+              also: "fuerte abrazo | abrazo fuerte | gran abrazo"
               format: "только пропущенное слово или выражение"
               explain: "Un abrazo, Irina. — Обнимаю, Ирина."
 
@@ -1025,7 +1033,7 @@ lessons:
           format: артикль + слово
           skill: participios
           items:
-            - {q: "штора", a: "la cortina", also: "las cortinas"}
+            - {q: "штора", a: "la cortina", also: "las cortinas | el visillo"}
             - "скатерть => el mantel"
             - "зеркало => el espejo"
             - "полотенце => la toalla"
@@ -1059,7 +1067,7 @@ lessons:
               q: "El ___ es largo y tiene mucha luz."
               a: "pasillo"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: El ___ es largo y tiene mucha luz. — Коридор длинный и светлый.", "a": "pasillo", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: El ___ es largo y tiene mucha luz. — Коридор длинный и светлый.", "a": "pasillo", also: "corredor", "format": "Одно слово"}
               explain: "El pasillo es largo y tiene mucha luz. — Коридор длинный и светлый."
       - choose:
           title: "Узнайте слово на слух"
@@ -1232,6 +1240,7 @@ lessons:
               explain: "Es la historia de su vida. — Это история его жизни."
             - q: "Пикассо умер в 1973 году. Picasso ___ en 1973."
               a: "murió"
+              also: "falleció"
               format: "только пропущенное слово или выражение"
               explain: "Picasso murió en 1973. — Пикассо умер в 1973 году."
             - q: "Он знаменит во всём мире. Es famoso en todo el ___."
@@ -1267,6 +1276,7 @@ lessons:
               explain: "La familia salió del país durante la guerra."
             - q: "Después llegó la ___. (мир, покой)"
               a: "paz"
+              also: "tranquilidad | calma"
               explain: "Después llegó la paz."
             - q: "Здесь жил король. El ___ vivía aquí. (король)"
               a: "rey"
@@ -1329,10 +1339,10 @@ lessons:
           format: артикль + слово
           skill: participios
           items:
-            - {q: "кондиционер", a: "el aire acondicionado", also: "el aire"}
+            - {q: "кондиционер", a: "el aire acondicionado", also: "el aire | el climatizador | el acondicionador de aire"}
             - {q: "утюг", a: "la plancha", also: "la plancha de vapor"}
             - "духовка => el horno"
-            - {q: "микроволновка", a: "el microondas", also: "el horno microondas"}
+            - {q: "микроволновка", a: "el microondas", also: "el horno microondas | el horno de microondas"}
     allow: [metido, lleno, encendemos, calentado, heladera, refrigerador]
 
   - id: vocab_tareas_casa
@@ -1380,8 +1390,8 @@ lessons:
           format: слово или фраза
           skill: perf_indef
           items:
-            - {q: "фен", a: "el secador de pelo", also: "el secador"}
-            - {q: "приводить в порядок", a: "ordenar | arreglar", also: "poner en orden | recoger | organizar"}
+            - {q: "фен", a: "el secador de pelo", also: "el secador | la secadora | la secadora de pelo | el secapelo"}
+            - {q: "приводить в порядок", a: "ordenar | arreglar", also: "poner en orden | recoger | organizar | mandar"}
             - {q: "Я уже погладил(а) рубашку.", a: "Ya he planchado la camisa | He planchado la camisa ya", also: "La camisa ya está planchada | La camisa ya la he planchado"}
     allow: [ducharme, distancia, platos]
 
@@ -1638,18 +1648,22 @@ lessons:
               explain: "El anciano nos contó su historia."
             - q: "Я собираюсь опустить письмо в почтовый ящик. Voy a ___ la carta al buzón. (бросать, опускать (в ящик), добавлять)"
               a: "echar"
+              also: "tirar"
               explain: "Voy a echar la carta al buzón."
             - q: "Nos vimos al día ___. (следующий (al día siguiente — на следующий день))"
               a: "siguiente"
               explain: "Nos vimos al día siguiente."
             - q: "Espero volver ___. (скоро, рано)"
               a: "pronto"
+              also: "temprano | dentro de poco | en breve"
               explain: "Espero volver pronto."
             - q: "Me llamó y fui ___. (сразу же, тотчас)"
               a: "enseguida | en seguida"
+              also: "inmediatamente | de inmediato | al instante | en el acto"
               explain: "Me llamó y fui enseguida."
             - q: "Hablamos un ___ en la plaza. (промежуток времени, немного времени)"
               a: "rato"
+              also: "momento"
               explain: "Hablamos un rato en la plaza."
             - q: "Soy hijo ___. (единственный, уникальный)"
               a: "único"
@@ -1706,7 +1720,7 @@ lessons:
           format: слово или фраза
           skill: participios
           items:
-            - "доставать, выносить => sacar"
+            - {q: "доставать, выносить", a: "sacar", also: "extraer | pasear | sacar a pasear"}
             - {q: "класть внутрь", a: "meter", also: "poner dentro | introducir"}
             - {q: "Я уже вынес(ла) мусор.", a: "Ya he sacado la basura | He sacado la basura ya", also: "Ya he tirado la basura | Ya he bajado la basura | La basura ya la he sacado"}
     allow: [luz]
@@ -1734,6 +1748,7 @@ lessons:
           items:
             - q: "Моя бабушка вышла на пенсию в 2010 году. Mi abuela se ___ en 2010."
               a: "jubiló"
+              also: "retiró"
               format: "только пропущенное слово или выражение"
               explain: "Mi abuela se jubiló en 2010. — Моя бабушка вышла на пенсию в 2010 году."
             - q: "Я начал читать в пять лет. Вставьте два слова перед возрастом. Empecé a leer ___ cinco años."
@@ -1743,12 +1758,12 @@ lessons:
               explain: "Empecé a leer a los cinco años."
             - q: "Я недавно переехал. Me mudé ___."
               a: "hace poco"
-              also: "hace poco tiempo | recientemente | no hace mucho"
+              also: "hace poco tiempo | recientemente | no hace mucho | el otro día"
               format: "только пропущенное слово или выражение"
               explain: "Me mudé hace poco. — Я недавно переехал."
             - q: "Я был в Мексике давно. Estuve en México ___."
               a: "hace mucho"
-              also: "hace mucho tiempo | hace tiempo | hace años"
+              also: "hace mucho tiempo | hace tiempo | hace años | mucho tiempo atrás | tiempo atrás"
               format: "только пропущенное слово или выражение"
               explain: "Estuve en México hace mucho. — Я был в Мексике давно."
 
@@ -1908,7 +1923,7 @@ lessons:
               q: "No hay jabón en el ___."
               a: "lavabo"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: No hay jabón en el ___. — У раковины нет мыла.", "a": "lavabo", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: No hay jabón en el ___. — У раковины нет мыла.", "a": "lavabo", also: "lavamanos | lavatorio", "format": "Одно слово"}
               explain: "No hay jabón en el lavabo. — У раковины нет мыла."
 
   - id: escucha_drill_hoy_ayer

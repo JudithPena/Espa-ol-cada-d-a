@@ -47,7 +47,7 @@ lessons:
               a: "el próximo viernes | el viernes próximo"
               also: "el viernes que viene | este viernes | el viernes siguiente"
               mistakes: {"en el próximo viernes": "Предлог не нужен: **el próximo viernes**.", "el próxima viernes": "viernes — мужского рода: el **próximo** viernes."}
-            - {q: "сегодня вечером", a: "esta noche", also: "esta tarde | hoy por la noche | hoy por la tarde"}
+            - {q: "сегодня вечером", a: "esta noche", also: "esta tarde | hoy por la noche | hoy por la tarde | hoy en la noche"}
       - note:
           id: para
           text: "**para** — «для» или «на»: _planes para el sábado_ — «планы на субботу». Вы знаете его по _para mí_ — «для меня»."
@@ -263,6 +263,7 @@ lessons:
           items:
             - q: "Escribo la dirección en un ___. (бумага, лист бумаги)"
               a: "papel"
+              also: "folio"
               explain: "Escribo la dirección en un papel."
             - q: "Я отправляю открытку из Мадрида. Mando una ___ desde Madrid. (почтовая открытка)"
               a: "tarjeta postal"
@@ -270,7 +271,7 @@ lessons:
               explain: "Mando una tarjeta postal desde Madrid."
             - q: "Я собираюсь отправить письмо. Voy a ___ una carta. (отправлять, посылать)"
               a: "enviar"
-              also: "mandar"
+              also: "mandar | despachar | remitir"
               explain: "Voy a enviar una carta."
             - q: "Можешь принести ручку? ¿Puedes ___ un boli? (приносить, привозить)"
               a: "traer"
@@ -278,7 +279,7 @@ lessons:
               explain: "¿Puedes traer un boli?"
             - q: "¿Puedo ___ tu teléfono? (использовать, пользоваться)"
               a: "usar"
-              also: "utilizar | coger"
+              also: "utilizar | coger | emplear"
               explain: "¿Puedo usar tu teléfono?"
 
   - id: invitacion
@@ -480,16 +481,17 @@ lessons:
               explain: "Llevo zapatillas para correr. — Я ношу кроссовки для бега."
             - q: "Твой телефон там (рядом с тобой). Tu móvil está ___."
               a: "ahí"
-              also: "allí"
+              also: "allí | allá"
               format: "только пропущенное слово или выражение"
               explain: "Tu móvil está ahí. — Твой телефон там (рядом с тобой)."
             - q: "Сколько стоит эта футболка? ¿___ esta camiseta?"
               a: "Cuánto cuesta"
-              also: "Cuánto [vale/es] | Qué precio tiene"
+              also: "Cuánto [vale/es] | Qué precio tiene | a cuánto está"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuánto cuesta esta camiseta? — Сколько стоит эта футболка?"
             - q: "Какая цена? ¿Cuál es el ___?"
               a: "precio"
+              also: "coste | costo"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuál es el precio? — Какая цена?"
 
@@ -547,8 +549,8 @@ lessons:
           items:
             - {q: "словарь", a: "el diccionario", also: "un diccionario"}
             - {q: "алфавит", a: "el abecedario", also: "el alfabeto"}
-            - {q: "знак ударения", a: "la tilde", also: "el acento"}
-            - "доска => la pizarra"
+            - {q: "знак ударения", a: "la tilde", also: "el acento | el acento gráfico | el acento ortográfico"}
+            - {q: "доска", a: "la pizarra", also: "el pizarrón | la pizarra de la escuela | el encerado | el tablero | la pizarra escolar"}
     allow: [fácil, palabras, palabra]
 
   - id: escucha_vocab_aula
@@ -579,7 +581,7 @@ lessons:
               q: "La ___ escribe en la pizarra."
               a: "profesora"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: La ___ escribe en la pizarra. — Преподавательница пишет на доске.", "a": "profesora", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: La ___ escribe en la pizarra. — Преподавательница пишет на доске.", "a": "profesora", also: "maestra | profe", "format": "Одно слово"}
               explain: "La profesora escribe en la pizarra. — Преподавательница пишет на доске."
       - choose:
           title: "Узнайте слово на слух"
@@ -610,7 +612,7 @@ lessons:
               q: "Vamos a aprender el ___ español."
               a: "abecedario"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Vamos a aprender el ___ español. — Мы выучим испанский алфавит.", "a": "abecedario", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Vamos a aprender el ___ español. — Мы выучим испанский алфавит.", "a": "abecedario", also: "alfabeto", "format": "Одно слово"}
               explain: "Vamos a aprender el abecedario español. — Мы выучим испанский алфавит."
       - choose:
           title: "Узнайте слово на слух"
@@ -662,6 +664,7 @@ lessons:
               explain: "Pongo la ropa en la bolsa."
             - q: "На встречу я надеваю костюм. Para la reunión llevo un ___. (костюм)"
               a: "traje"
+              also: "terno"
               explain: "Para la reunión llevo un traje."
             - q: "Я нахожу только один носок. Solo encuentro un ___. (носок)"
               a: "calcetín"
@@ -729,8 +732,8 @@ lessons:
           skill: ir_a_inf
           items:
             - {q: "например", a: "por ejemplo", also: "p. ej. | como por ejemplo"}
-            - {q: "правильный", a: "correcto", also: "verdadero"}
-            - "неправильный => incorrecto"
+            - {q: "правильный", a: "correcto", also: "verdadero | cierto | exacto | acertado"}
+            - {q: "неправильный", a: "incorrecto", also: "erróneo | equivocado | falso"}
             - {q: "ученица", a: "la alumna", also: "la estudiante"}
     allow: [explica, respuesta]
 
@@ -780,7 +783,7 @@ lessons:
           format: слово или фраза
           skill: ir_a_inf
           items:
-            - "объяснять => explicar"
+            - {q: "объяснять", a: "explicar", also: "aclarar"}
             - {q: "понимать", a: "comprender", also: "entender"}
             - {q: "Что значит это слово?", a: "¿Qué significa esta palabra? | ¿Qué significa la palabra?", also: "¿Qué quiere decir esta palabra? | ¿Esta palabra qué significa? | ¿Qué es esta palabra?"}
     allow: [preguntas, texto, correo, palabra]
@@ -813,7 +816,7 @@ lessons:
               q: "Hay quince ___ en el aula."
               a: "alumnos"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Hay quince ___ en el aula. — В классе пятнадцать учеников.", "a": "alumnos", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Hay quince ___ en el aula. — В классе пятнадцать учеников.", "a": "alumnos", also: "estudiantes", "format": "Одно слово"}
               explain: "Hay quince alumnos en el aula. — В классе пятнадцать учеников."
       - choose:
           title: "Узнайте слово на слух"
@@ -981,7 +984,7 @@ lessons:
               q: "Tenemos que ___ las frases."
               a: "completar"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Tenemos que ___ las frases. — Нам нужно дополнить фразы.", "a": "completar", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Tenemos que ___ las frases. — Нам нужно дополнить фразы.", "a": "completar", also: "rellenar | llenar", "format": "Одно слово"}
               explain: "Tenemos que completar las frases. — Нам нужно дополнить фразы."
       - choose:
           title: "Узнайте слово на слух"
@@ -1012,7 +1015,7 @@ lessons:
               q: "Voy a ___ a tu correo mañana."
               a: "responder"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Voy a ___ a tu correo mañana. — Я отвечу на твоё письмо завтра.", "a": "responder", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Voy a ___ a tu correo mañana. — Я отвечу на твоё письмо завтра.", "a": "responder", also: "responder a | contestar a", "format": "Одно слово"}
               explain: "Voy a responder a tu correo mañana. — Я отвечу на твоё письмо завтра."
       - choose:
           title: "Узнайте слово на слух"
@@ -1049,6 +1052,7 @@ lessons:
               explain: "Copenhague está en Dinamarca."
             - q: "Амстердам находится в Нидерландах. Ámsterdam está en ___. (Голландия)"
               a: "Holanda"
+              also: "los Países Bajos | Países Bajos"
               explain: "Ámsterdam está en Holanda."
             - q: "Осло находится в Норвегии. Oslo está en ___. (Норвегия)"
               a: "Noruega"

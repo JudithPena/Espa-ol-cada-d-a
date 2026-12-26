@@ -260,6 +260,7 @@ lessons:
               explain: "Vamos a la isla en barco."
             - q: "Mi padre va en ___. (мотоцикл)"
               a: "moto"
+              also: "motocicleta"
               explain: "Mi padre va en moto."
             - q: "¿Qué ___ usas? (транспорт)"
               a: "transporte"
@@ -278,7 +279,7 @@ lessons:
               explain: "La tienda queda al lado izquierdo."
             - q: "Vamos a ___ el metro. (брать, садиться (на транспорт))"
               a: "coger"
-              also: "tomar | usar"
+              also: "tomar | usar | agarrar"
               explain: "Vamos a coger el metro."
 
   - id: orden
@@ -443,11 +444,12 @@ lessons:
               explain: "No me gusta bailar. A mí sí. — Я не люблю танцевать. А я люблю."
             - q: "Я совсем не понимаю. Добавьте отрицательное слово в конце. No entiendo ___."
               a: "nada"
+              also: "en absoluto | para nada"
               format: "только пропущенное слово или выражение"
               explain: "No entiendo nada."
             - q: "Что ты любишь делать? Читать. ¿___? Me gusta leer."
               a: "Qué te gusta hacer | Qué te gusta hacer a ti"
-              also: "Qué te gusta | Qué es lo que te gusta (hacer)"
+              also: "Qué te gusta | Qué es lo que te gusta (hacer) | qué cosas te gusta hacer | a ti qué te gusta hacer | qué te encanta hacer"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué te gusta hacer? Me gusta leer. — Что ты любишь делать? Читать."
 
@@ -526,7 +528,7 @@ lessons:
           items:
             - q: "Quiero el ___ con ensalada. (стейк, филе)"
               a: "filete"
-              also: "bistec"
+              also: "bistec | bife | entrecot"
               explain: "Quiero el filete con ensalada."
             - q: "La ensalada lleva ___. (тунец)"
               a: "atún"
@@ -546,6 +548,7 @@ lessons:
               explain: "¿Me trae unas patatas fritas?"
             - q: "Para el pan quiero ___. (сливочное масло)"
               a: "mantequilla"
+              also: "manteca"
               explain: "Para el pan quiero mantequilla."
             - q: "De postre tomo un ___. (йогурт)"
               a: "yogur"
@@ -605,8 +608,8 @@ lessons:
           format: слово или фраза
           skill: reflexive
           items:
-            - {q: "помогать", a: "ayudar a | ayudar", also: "echar una mano"}
-            - "преподавать => enseñar"
+            - {q: "помогать", a: "ayudar a | ayudar", also: "echar una mano | echar una mano a"}
+            - {q: "преподавать", a: "enseñar", also: "mostrar | dar clases | impartir clases | dar clase | impartir"}
             - {q: "директор", a: "el director", also: "la directora | un director"}
             - {q: "Я принимаю ванну.", a: "Me baño | Yo me baño", also: "Me doy un baño | Tomo un baño | Me estoy bañando | Estoy bañándome"}
     allow: [abrigo, zapatos, reloj, llega, correos, cada, día, pongo, ayudo, ayuda, ayudar]
@@ -718,7 +721,7 @@ lessons:
               q: "Ayudo a mi madre a ___ la cena."
               a: "preparar"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Ayudo a mi madre a ___ la cena. — Я помогаю маме готовить ужин.", "a": "preparar", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Ayudo a mi madre a ___ la cena. — Я помогаю маме готовить ужин.", "a": "preparar", also: "cocinar | elaborar | hacer", "format": "Одно слово"}
               explain: "Ayudo a mi madre a preparar la cena. — Я помогаю маме готовить ужин."
       - choose:
           title: "Узнайте слово на слух"
@@ -749,7 +752,7 @@ lessons:
               q: "La ___ escribe los correos por la mañana."
               a: "secretaria"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: La ___ escribe los correos por la mañana. — Секретарь пишет письма утром.", "a": "secretaria", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: La ___ escribe los correos por la mañana. — Секретарь пишет письма утром.", "a": "secretaria", also: "administrativa", "format": "Одно слово"}
               explain: "La secretaria escribe los correos por la mañana. — Секретарь пишет письма утром."
 
   - id: repaso_hora_1
@@ -773,7 +776,7 @@ lessons:
               explain: "El jueves ceno con mis amigos. — В четверг я ужинаю с друзьями."
             - q: "Который час? Три часа. ¿___? Son las tres."
               a: "Qué hora es | Tienes hora"
-              also: "Qué hora tienes | Qué horas son | Me dices la hora"
+              also: "Qué hora tienes | Qué horas son | Me dices la hora | qué hora tiene | tiene hora"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué hora es? Son las tres. — Который час? Три часа."
 
@@ -850,6 +853,7 @@ lessons:
           items:
             - q: "Мы приезжаем в отель в полдень. Llegamos al hotel al ___. (полдень)"
               a: "mediodía"
+              also: "medio día"
               explain: "Llegamos al hotel al mediodía."
             - q: "Занятие начинается через десять минут. La clase empieza ___ diez minutos. (через (о времени))"
               a: "dentro de"
@@ -867,7 +871,7 @@ lessons:
               explain: "Suena el teléfono. ¿Dígame?"
             - q: "Я покупаю билеты через интернет. Compro los billetes ___. (по интернету, онлайн)"
               a: "por Internet"
-              also: "[en/a través de/vía] Internet | online | por la red"
+              also: "[en/a través de/vía] Internet | online | por la red | en línea"
               explain: "Compro los billetes por Internet."
 
   - id: chat_rutina

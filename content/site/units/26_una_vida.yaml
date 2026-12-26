@@ -652,6 +652,7 @@ lessons:
           items:
             - q: "Este ___ me ayuda a aprender. (метод, способ)"
               a: "método"
+              also: "modo"
               explain: "Este método me ayuda a aprender."
             - q: "Какой тип упражнения ты предпочитаешь? ¿Qué ___ de ejercicio prefieres? (тип, вид)"
               a: "tipo"
@@ -661,6 +662,7 @@ lessons:
               explain: "¿Me dejas tu boli azul?"
             - q: "Borro la palabra con la ___. (ластик, резинка)"
               a: "goma"
+              also: "goma de borrar"
               explain: "Borro la palabra con la goma."
             - q: "Я храню листы в папке. Guardo las hojas en la ___. (папка)"
               a: "carpeta"
@@ -673,6 +675,7 @@ lessons:
               explain: "De pequeño iba al cole a pie."
             - q: "Mi hija empieza la ___ en septiembre. (начальная школа)"
               a: "primaria"
+              also: "escuela primaria | educación primaria | escuela elemental | enseñanza primaria"
               explain: "Mi hija empieza la primaria en septiembre."
 
   - id: repaso_espanol_y_yo_2
@@ -726,6 +729,7 @@ lessons:
               explain: "Estudio para mi futuro. — Я учусь ради своего будущего."
             - q: "Я хочу улучшить свой испанский. Quiero ___ mi español."
               a: "mejorar"
+              also: "perfeccionar"
               format: "только пропущенное слово или выражение"
               explain: "Quiero mejorar mi español. — Я хочу улучшить свой испанский."
             - q: "Я умею играть на гитаре. Sé ___ la guitarra."
@@ -1163,6 +1167,7 @@ lessons:
               explain: "Me gusta bailar salsa."
             - q: "Моя группа играет рок. Mi grupo toca ___. (рок, рок-музыка)"
               a: "rock"
+              also: "rock and roll"
               explain: "Mi grupo toca rock."
             - q: "El museo de ___ cierra a las ocho. (искусство)"
               a: "arte"
@@ -1210,6 +1215,7 @@ lessons:
           items:
             - q: "Можете продиктовать фамилию по буквам? ¿Puede ___ su apellido?"
               a: "deletrear"
+              also: "decir letra por letra"
               format: "только пропущенное слово или выражение"
               explain: "¿Puede deletrear su apellido? — Можете продиктовать фамилию по буквам?"
             - q: "Буква h не читается. La ___ hache no se lee."
@@ -1218,11 +1224,12 @@ lessons:
               explain: "La letra hache no se lee. — Буква h не читается."
             - q: "Я слушаю песни на испанском. Escucho ___ en español."
               a: "canciones"
+              also: "temas"
               format: "только пропущенное слово или выражение"
               explain: "Escucho canciones en español. — Я слушаю песни на испанском."
             - q: "Я часто смотрю сериалы. Veo series ___."
               a: "a menudo"
-              also: "con frecuencia | muchas veces | frecuentemente | muy a menudo"
+              also: "con frecuencia | muchas veces | frecuentemente | muy a menudo | seguido"
               format: "только пропущенное слово или выражение"
               explain: "Veo series a menudo. — Я часто смотрю сериалы."
             - q: "Это очень красивая история. Es una ___ muy bonita."
@@ -1277,7 +1284,7 @@ lessons:
           skill: vida
           items:
             - {q: "рождение", a: "el nacimiento", also: "el parto"}
-            - "мир (покой) => la paz"
+            - {q: "мир (покой)", a: "la paz", also: "la tranquilidad | la calma"}
             - "королева => la reina"
             - {q: "дворец", a: "el palacio", also: "el palacio real"}
     allow: [pintor, famosos, famoso]
@@ -1330,8 +1337,8 @@ lessons:
           format: глагол или фраза
           skill: vida
           items:
-            - {q: "изобретать", a: "inventar", also: "inventarse"}
-            - {q: "происходить", a: "ocurrir", also: "pasar | suceder"}
+            - {q: "изобретать", a: "inventar", also: "inventarse | idear | crear"}
+            - {q: "происходить", a: "ocurrir", also: "pasar | suceder | tener lugar"}
             - {q: "Вчера мне исполнилось двадцать лет.", a: "Ayer cumplí veinte años | Ayer cumplí 20 años | Cumplí veinte años ayer", also: "Ayer hice veinte años | Ayer cumplí los veinte (años)"}
     allow: [Marie, Curie, Colón, América, importante, gran]
 
@@ -1474,8 +1481,8 @@ lessons:
           format: глагол или фраза
           skill: etapas
           items:
-            - {q: "пытаться", a: "intentar", also: "tratar de"}
-            - "выбирать => elegir | escoger"
+            - {q: "пытаться", a: "intentar", also: "tratar de | probar | tratar | procurar"}
+            - {q: "выбирать", a: "elegir | escoger", also: "seleccionar | optar por"}
             - {q: "Я решил(а) учить испанский.", a: "Decidí estudiar español | Yo decidí estudiar español", also: "[Decidí/He decidido] [estudiar/aprender] español | Tomé la decisión de [estudiar/aprender] español"}
     allow: [nivel, curso, quería, mudarme, dedicarme]
 
@@ -1507,6 +1514,7 @@ lessons:
           items:
             - q: "Позавчера я ходил к врачу. ___ fui al médico."
               a: "Anteayer"
+              also: "antes de ayer | antier"
               format: "только пропущенное слово или выражение"
               explain: "Anteayer fui al médico. — Позавчера я ходил к врачу."
             - q: "Что ты делал вчера? ¿___ ayer?"
@@ -1724,26 +1732,30 @@ lessons:
           items:
             - q: "Quiero ___ en el festival. (участвовать)"
               a: "participar"
+              also: "tomar parte"
               explain: "Quiero participar en el festival."
             - q: "No puedo ___ a la fiesta. (присутствовать (asistir a), посещать)"
               a: "asistir"
               explain: "No puedo asistir a la fiesta."
             - q: "Vamos a ___ una comida. (организовывать)"
               a: "organizar"
+              also: "montar"
               explain: "Vamos a organizar una comida."
             - q: "Hicimos un ___ en el parque. (пикник)"
               a: "picnic"
+              also: "día de campo"
               explain: "Hicimos un picnic en el parque."
             - q: "Llamo para ___ a Ana. (поздравлять)"
               a: "felicitar"
+              also: "dar la enhorabuena | congratular"
               explain: "Llamo para felicitar a Ana."
             - q: "A Pablo le gusta ___ con sus amigos. (отлично провести время)"
               a: "pasárselo bien"
-              also: "pasarlo bien | divertirse | pasárselo [genial/muy bien/estupendamente/de maravilla]"
+              also: "pasarlo bien | divertirse | pasárselo [genial/muy bien/estupendamente/de maravilla] | pasarlo genial | pasarlo de maravilla | pasarla bien | pasarlo muy bien"
               explain: "A Pablo le gusta pasárselo bien con sus amigos."
             - q: "Никто не хочет плохо провести отпуск. Nadie quiere ___ en vacaciones. (плохо провести время)"
               a: "pasárselo mal"
-              also: "pasarlo mal"
+              also: "pasarlo mal | pasarla mal | pasarlo muy mal | pasárselo muy mal"
               explain: "Nadie quiere pasárselo mal en vacaciones."
 
   - id: vocab_correo_etapas
@@ -1792,8 +1804,8 @@ lessons:
           skill: vida
           items:
             - "документ => el documento"
-            - {q: "ежедневник", a: "la agenda", also: "el diario"}
-            - "почтовый ящик => el buzón"
+            - {q: "ежедневник", a: "la agenda", also: "el diario | el planificador | la libreta"}
+            - {q: "почтовый ящик", a: "el buzón", also: "el buzón de correos | el buzón de correo"}
             - {q: "подросток", a: "el adolescente | la adolescente", also: "el joven"}
     allow: [cartas, carta, eché, importante, curso, libro, telefónico]
 
@@ -1818,6 +1830,7 @@ lessons:
               explain: "Vimos una exposición de fotos. — Мы посмотрели выставку фотографий."
             - q: "Концерт был потрясающий. El concierto fue ___."
               a: "increíble"
+              also: "impresionante | asombroso | alucinante | sorprendente"
               format: "только пропущенное слово или выражение"
               explain: "El concierto fue increíble. — Концерт был потрясающий."
             - q: "Как прошла вечеринка? ¿___ la fiesta?"

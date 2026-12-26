@@ -218,6 +218,10 @@ def _word(item: VocabItem, card: WordCard | None, unknown=lambda text: []) -> di
     }
     if item.reg:
         data["reg"] = item.reg
+    if item.synonyms:   # принимаются в шагах «напишите по-испански»; fit — подходят и в пропуск первого примера
+        data["also"] = list(item.synonyms)
+        if fit := [k for k, x in enumerate(item.synonyms) if x in item.synonyms_in_example]:
+            data["fit"] = fit
     if img := art_uri(data["es"]):
         data["img"] = img
         if ART_SLUGS.get(data["es"]) in ART_BIG:

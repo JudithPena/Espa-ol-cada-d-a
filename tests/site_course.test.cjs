@@ -1283,6 +1283,35 @@ test('Э5: A0 and A1 exams match the spec on every attempt and change on retake'
   }
 });
 
+// Ученик видит только перевод: принимается любой верный испанский ответ, а не одно слово урока (synonyms.yaml).
+test('карточки слов: верный синоним засчитан и в переводе, и в пропуске, чужое слово — нет', () => {
+  const run = context(site), i = run(`LESSONS.findIndex(L => L.words.some(w => w.es === "mucho gusto"))`);
+  const res = (es, variant, typed, recall) => J(run, `writeResult(practicePrompt(WORDS.get(${JSON.stringify(es)}), ${variant}, ${i}, ${recall}), ${JSON.stringify(typed)})`);
+  for (const typed of ['Mucho gusto', 'encantado', 'Encantada', 'Es un placer'])
+    for (const [variant, recall] of [[0, true], [0, false], [2, false]]) assert.equal(res('mucho gusto', variant, typed, recall).ok, true, typed);
+  assert.equal(res('mucho gusto', 0, 'igualmente', true).ok, false);
+  assert.equal(res('la cerveza', 0, 'el vino', true).ok, false);
+  // Диктант: засчитывается только услышанное слово, а его замена без звука — обычный перевод.
+  const dictation = J(run, `practicePrompt({...WORDS.get("mucho gusto"), say: "mucho gusto"}, 1, ${i})`);
+  if (dictation.say) {
+    assert.equal(J(run, `writeResult(${JSON.stringify(dictation)}, "encantado").ok`), false);
+    assert.equal(J(run, `writeResult(altStep(${JSON.stringify(dictation)}), "encantado").ok`), true);
+  }
+  // Другое выражение — это не потерянное слово: подсказка не советует искать недостающую часть.
+  assert.doesNotMatch(res('buenos días', 0, 'gracias', true).why, /Не хватает слов|лишние слова/);
+});
+
+// Все варианты карточек настоящего курса должны приниматься в шаге, который из этой карточки получается.
+test('карточки слов: каждый вариант из synonyms.yaml принимается', () => {
+  const bad = J(context(site), `(() => { const bad = [], seen = new Set();
+    LESSONS.forEach((L, i) => L.words.forEach(w => { if (!w.also || seen.has(w.es)) return; seen.add(w.es);
+      const recall = practicePrompt(w, 0, i, true), gap = practicePrompt(w, 0, i);
+      if (recall.type === "write") w.also.forEach(x => writeResult(recall, x).ok || bad.push(w.es + " / " + x));
+      if (gap.bare) gap.also.forEach(x => writeResult(gap, x).ok || bad.push("пропуск: " + w.es + " / " + x)); }));
+    return bad; })()`);
+  assert.deepEqual(bad, []);
+});
+
 test('word recall: a plain instruction, the translation and the picture (or a grey placeholder) in one row', () => {
   const run = context(site);
   const w = '{es: "el café", ru: "кофе; кафе", say: "el café", emoji: "", ex: []}';

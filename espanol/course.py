@@ -146,6 +146,8 @@ class VocabItem:
     note: str = ""
     example: Example | None = None
     extra_forms: list[str] = field(default_factory=list)
+    synonyms: list[str] = field(default_factory=list)   # content/site/synonyms.yaml: другие верные переводы карточки
+    synonyms_in_example: list[str] = field(default_factory=list)   # из них те, что подходят и в первый пример
     plural_override: str | None = None
     gender: str | None = None
     srs: bool = True
@@ -1033,6 +1035,29 @@ def load_skills(content_dir: Path) -> dict[str, dict]:
 
 import copy
 
+def _load_synonyms(content_dir: Path, by_es: dict[str, "VocabItem"]) -> None:
+    """synonyms.yaml: карточка → другие верные ответы на её перевод («очень приятно» — и encantado).
+    Звёздочка после варианта: он подходит и вместо слова в первом примере карточки."""
+    path = Path(content_dir) / "synonyms.yaml"
+    if not path.is_file():
+        return
+    for es, raw in (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).items():
+        if es not in by_es:
+            raise ContentError(f"synonyms.yaml: нет такого слова в курсе: {es}")
+        item, seen = by_es[es], {_answer_key(str(es))}
+        for part in str(raw).split(" | "):
+            text = part.strip()
+            word = text.rstrip("*").strip()
+            if not word or not re.search(r"[a-záéíóúüñ]", word, re.I) or re.search(r"[а-яё*()\[\]{}|]", word, re.I):
+                raise ContentError(f"synonyms.yaml: {es}: непонятный вариант «{part}»")
+            if _answer_key(word) in seen:
+                raise ContentError(f"synonyms.yaml: {es}: вариант «{word}» повторяется")
+            seen.add(_answer_key(word))
+            item.synonyms.append(word)
+            if text.endswith("*"):
+                item.synonyms_in_example.append(word)
+
+
 _COURSE_CACHE: dict[tuple, Course] = {}
 
 
@@ -1042,7 +1067,7 @@ def _course_dir_signature(content_dir: Path) -> tuple | None:
         if not resolved.is_dir():
             return None
         files = sorted([
-            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml") if p.is_file()),
+            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml", resolved / "synonyms.yaml") if p.is_file()),
             *resolved.glob("units/*.yaml"),
         ])
         sig = [(str(p.relative_to(resolved)), p.stat().st_mtime_ns, p.stat().st_size) for p in files]
@@ -1103,6 +1128,7 @@ def load_course(content_dir: str | Path) -> Course:
         if es not in by_es:
             raise ContentError(f"clues.yaml: нет такого слова в курсе: {es}")
         by_es[es].clue = _text(clue)
+    _load_synonyms(content_dir, by_es)
 
     course = Course(
         title=str(meta.get("title", "Español")),

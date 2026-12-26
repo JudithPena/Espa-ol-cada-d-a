@@ -282,6 +282,7 @@ lessons:
               explain: "Quieren bailar en la discoteca."
             - q: "Я покупаю книгу в книжном магазине. Compro un libro en la ___. (книжный магазин)"
               a: "librería"
+              also: "tienda de libros"
               explain: "Compro un libro en la librería."
             - q: "Mi hijo estudia en el ___. (школа)"
               a: "colegio"
@@ -296,7 +297,7 @@ lessons:
               explain: "Damos un paseo por el parque."
             - q: "Уже поздно. Пойдём! Ya es tarde. ¡___! (Пошли! Поехали!)"
               a: "Vámonos"
-              also: "Vamos | Venga | Vámonos ya"
+              also: "Vamos | Venga | Vámonos ya | en marcha | andando | vayamos | vayámonos | nos vamos | venga, vamos | vamos ya"
               explain: "Ya es tarde. ¡Vámonos!"
 
   - id: repaso_comida_2
@@ -513,7 +514,7 @@ lessons:
           items:
             - {q: "в полдень", a: "al mediodía", also: "a mediodía | a las doce"}
             - {q: "через пять минут", a: "dentro de cinco minutos | dentro de 5 minutos", also: "en cinco minutos | en 5 minutos"}
-            - {q: "по интернету", a: "por Internet", also: "en Internet | por la red | online | a través de Internet"}
+            - {q: "по интернету", a: "por Internet", also: "en Internet | por la red | online | a través de Internet | en línea"}
     allow: [sale, minutos, sobre, horarios, entradas, compro, necesito, abierta]
 
   - id: escucha_vocab_contacto
@@ -607,7 +608,7 @@ lessons:
               explain: "Prefiero andar a pie."
             - q: "Me gusta ___ por el centro. (идти пешком, гулять)"
               a: "caminar | andar"
-              also: "pasear"
+              also: "pasear | ir a pie | dar un paseo | ir andando | ir caminando | pasearse | dar una vuelta"
               explain: "Me gusta caminar por el centro."
 
   - id: repaso_gustos_1
@@ -637,6 +638,7 @@ lessons:
               explain: "En mi tiempo libre veo la tele. — В свободное время я смотрю телевизор."
             - q: "Ты любишь танцевать? ¿___ bailar?"
               a: "Te gusta"
+              also: "te encanta | adoras"
               format: "только пропущенное слово или выражение"
               explain: "¿Te gusta bailar? — Ты любишь танцевать?"
             - q: "Я смотрю испанский сериал. Veo una ___ española."
@@ -684,10 +686,10 @@ lessons:
           format: слово или фраза
           skill: days
           items:
-            - "бумага => el papel"
+            - {q: "бумага", a: "el papel", also: "la hoja | la hoja de papel | el folio"}
             - {q: "открытка", a: "la tarjeta postal", also: "la postal"}
-            - {q: "отправлять", a: "enviar", also: "mandar"}
-            - {q: "использовать", a: "usar", also: "utilizar"}
+            - {q: "отправлять", a: "enviar", also: "mandar | despachar | remitir"}
+            - {q: "использовать", a: "usar", also: "utilizar | emplear | aprovechar"}
     allow: [necesito, envío, mensaje, traigo, cada, día]
 
   - id: drill_hora
@@ -788,7 +790,7 @@ lessons:
               q: "Uso el ___ cada día."
               a: "teléfono"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Uso el ___ cada día. — Я пользуюсь телефоном каждый день.", "a": "teléfono", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Uso el ___ cada día. — Я пользуюсь телефоном каждый день.", "a": "teléfono", also: "móvil | celular", "format": "Одно слово"}
               explain: "Uso el teléfono cada día. — Я пользуюсь телефоном каждый день."
 
   - id: repaso_gustos_3
@@ -804,6 +806,7 @@ lessons:
           items:
             - q: "На выходных я еду на пляж. El ___ voy a la playa."
               a: "fin de semana"
+              also: "finde | sábado y el domingo"
               format: "только пропущенное слово или выражение"
               explain: "El fin de semana voy a la playa. — На выходных я еду на пляж."
             - q: "Ищу языковой обмен по испанскому. Busco un ___ de español."
@@ -837,15 +840,18 @@ lessons:
               explain: "Quiero un helado de limón."
             - q: "Это праздничный торт. Es un ___ de cumpleaños. (торт, пирожное)"
               a: "pastel"
+              also: "bizcocho"
               explain: "Es un pastel de cumpleaños."
             - q: "Tomo una ___ con el café. (печенье (мн. ч. las galletas))"
               a: "galleta"
+              also: "galletita"
               explain: "Tomo una galleta con el café."
             - q: "Нарезаем дыню на десерт. Cortamos el ___ para el postre. (дыня)"
               a: "melón"
               explain: "Cortamos el melón para el postre."
             - q: "El café está muy ___. (сладкий)"
               a: "dulce"
+              also: "azucarado"
               explain: "El café está muy dulce."
             - q: "Quiero una ___ de té. (чашка)"
               a: "taza"

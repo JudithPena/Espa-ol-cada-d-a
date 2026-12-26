@@ -99,6 +99,7 @@ lessons:
           items:
             - q: "Как сказать «Слушай!»?"
               a: "Escucha"
+              also: "oye | oiga | escuche | escuchad | escúchame | oíd"
             - q: "Скажите: «Повтори, пожалуйста»."
               a: "Repite, por favor | Por favor, repite"
               also: "¿Puedes repetir(lo)(, por favor)? | Repítelo, por favor | ¿Puede repetir(lo)(, por favor)?"
@@ -190,11 +191,11 @@ lessons:
           format: el или la + слово
           skill: class_words
           items:
-            - "вопрос => la pregunta"
+            - {q: "вопрос", a: "la pregunta", also: "la cuestión"}
             - "перевод => la traducción"
-            - {q: "задание", a: "la tarea", also: "el ejercicio | la actividad"}
+            - {q: "задание", a: "la tarea", also: "el ejercicio | la actividad | los deberes | las tareas | el deber"}
             - "текст => el texto"
-            - {q: "повторение", a: "el repaso", also: "la repetición"}
+            - {q: "повторение", a: "el repaso", also: "la repetición | la revisión"}
       - build:
           title: Соберите задание
           skill: class_commands
@@ -279,13 +280,13 @@ lessons:
           items:
             - say: "la palabra"
               a: "la palabra"
-              noaudio: {q: "Напишите с артиклем: «слово».", a: "la palabra"}
+              noaudio: {q: "Напишите с артиклем: «слово».", a: "la palabra", also: "el vocablo | el término"}
             - say: "la respuesta"
               a: "la respuesta"
-              noaudio: {q: "Напишите с артиклем: «ответ».", a: "la respuesta"}
+              noaudio: {q: "Напишите с артиклем: «ответ».", a: "la respuesta", also: "la contestación"}
             - say: "el repaso"
               a: "el repaso"
-              noaudio: {q: "Напишите с артиклем: «повторение».", a: "el repaso", also: "la repetición"}
+              noaudio: {q: "Напишите с артиклем: «повторение».", a: "el repaso", also: "la repetición | la revisión"}
       - write:
           title: "Переведите инструкции"
           format: фраза по-испански
@@ -464,7 +465,7 @@ lessons:
               noaudio: {q: "Напишите по-испански: «Помедленнее, пожалуйста».", a: "Más despacio, por favor | Por favor, más despacio", also: "[Habla/Hable] más despacio, por favor | Más [lento/lentamente], por favor | ¿[Puedes/Puede] hablar más despacio(, por favor)?"}
             - q: "Спросите: «Как это пишется?»"
               a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
-              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe?"
+              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe? | ¿cómo se deletrea? | ¿cómo lo escribes? | ¿cómo lo escribe? | ¿cómo escribo esto?"
       - build:
           title: "Соберите фразы"
           skill: ask_in_class
@@ -627,6 +628,7 @@ lessons:
           items:
             - q: "Кто это? Это Пабло? ¿___? ¿Es Pablo?"
               a: "Quién es"
+              also: "quién es este | quién es esta | quién es ese | quién es esa | quién es él | quién es ella"
               format: "только пропущенное слово или выражение"
               explain: "¿Quién es? ¿Es Pablo? — Кто это? Это Пабло?"
 
@@ -647,9 +649,11 @@ lessons:
               explain: "Hola, me llamo Ana."
             - q: "¿___? Soy Pablo. (как тебя зовут?)"
               a: "Cómo te llamas | Cómo te llamas tú"
+              also: "cuál es tu nombre | tú cómo te llamas"
               explain: "¿Cómo te llamas? Soy Pablo."
             - q: "Señora, ¿___? (как вас зовут?)"
               a: "cómo se llama usted | cómo se llama"
+              also: "cuál es su nombre | usted cómo se llama"
               explain: "Señora, ¿cómo se llama usted?"
             - q: "Soy Lucía. ___. (очень приятно (о себе: мужчина / женщина))"
               a: "Encantada"
@@ -939,7 +943,7 @@ lessons:
               also: "[Habla/Hable] más despacio, por favor | Más [lento/lentamente], por favor | ¿[Puedes/Puede] hablar más despacio(, por favor)?"
             - q: "Я не знаю."
               a: "No sé | Yo no sé"
-              also: "No lo sé"
+              also: "No lo sé | ni idea"
             - q: "Его зовут Пабло."
               a: "Se llama Pablo | Él se llama Pablo"
               skill: me_llamo
@@ -1006,7 +1010,7 @@ lessons:
               skill: class_commands
             - q: "Спросите: «Как это пишется?»"
               a: "¿Cómo se escribe? | Perdón, ¿cómo se escribe?"
-              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe?"
+              also: "¿Cómo se escribe [esto/eso/esta palabra/la palabra]? | ¿Esto cómo se escribe? | ¿cómo se deletrea? | ¿cómo lo escribes? | ¿cómo lo escribe? | ¿cómo escribo esto?"
               skill: ask_in_class
       - build:
           title: "Соберите фразы"

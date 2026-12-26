@@ -493,6 +493,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
     format:T.format, explain, mistakes:{}, ...more});
+  // Другие верные переводы карточки (content/site/synonyms.yaml): в примере — только те, что подходят к фразе.
+  const also = w.also || [], fit = (w.fit || []).map(k => also[k]);
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1 && !recall) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -500,7 +502,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at+lead) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es.slice(lead),
-        T.gap + " · " + esc(w.ru), {bare:true});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
+        T.gap + " · " + esc(w.ru), {bare:true, also:fit.map(x => lead ? x.replace(GAP_ARTICLE, "") : x)});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
@@ -510,8 +512,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
     const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
     if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img:w.es}});
-    return input(prompt,w.es,title,{img:w.es});
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],also,show:w.es,title,img:w.es}});
+    return input(prompt,w.es,title,{img:w.es,also});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -716,7 +718,10 @@ function writeWhy(st, typed) {
   }
   // Число слов называем, только если ни один допустимый ответ не совпадает по длине с ответом ученика.
   const lens = all.map(x => wNorm(x).split(" ").length);
-  if (!lens.includes(gw.length)) {
+  // …и только если слова ученика есть в верном ответе: иначе он написал другое выражение, а не потерял слово.
+  const flat = x => wNorm(x).split(" ").map(flatW), mine = new Set(gw.map(flatW)), theirs = new Set(all.flatMap(flat));
+  const related = [...mine].every(w => theirs.has(w)) || all.some(x => flat(x).every(w => mine.has(w)));
+  if (related && !lens.includes(gw.length)) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }

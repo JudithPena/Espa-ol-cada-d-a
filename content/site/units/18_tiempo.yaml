@@ -51,7 +51,7 @@ lessons:
               also: "Está lloviendo | Hay lluvia | Hoy está lloviendo"
               mistakes: {"hace lluvia": "Для дождя — свой глагол, без hace: **llueve**.", "hace llueve": "Для дождя hace не нужен: **llueve**."}
             - {q: "🌨🥶", a: "Nieva y hace frío | Hace frío y nieva", also: "Está nevando y hace (mucho )frío | Hace (mucho )frío y está nevando | Nieva y hace mucho frío | Hace mucho frío y nieva | Hay nieve y hace frío"}
-            - {q: "💨", a: "Hace viento | Hoy hace viento", also: "Hay (mucho )viento | Hace mucho viento", rule: hace}
+            - {q: "💨", a: "Hace viento | Hoy hace viento", also: "Hay (mucho )viento | Hace mucho viento | sopla el viento", rule: hace}
             - {q: "🌤 Хорошая погода", a: "Hace buen tiempo | Hoy hace buen tiempo", also: "Hace (muy )buen tiempo | Hace un buen tiempo | El tiempo es bueno | Hace bueno | Hace sol", rule: hace}
       - tip:
           id: mucho_calor
@@ -350,7 +350,7 @@ lessons:
           items:
             - q: "Я позвоню тебе позже. Te llamo ___."
               a: "más tarde"
-              also: "luego | después"
+              also: "luego | después | posteriormente"
               format: "только пропущенное слово или выражение"
               explain: "Te llamo más tarde. — Я позвоню тебе позже."
             - q: "перед сном ___ dormir"
@@ -502,7 +502,7 @@ lessons:
           format: слово с артиклем или название страны
           skill: weather
           items:
-            - "облако => la nube"
+            - {q: "облако", a: "la nube", also: "el nubarrón"}
             - "флаг => la bandera"
             - "Польша => Polonia"
             - "Россия => Rusia"
@@ -652,6 +652,7 @@ lessons:
               explain: "Mi programa favorito empieza a las ocho."
             - q: "Leo el ___ por la mañana. (газета)"
               a: "periódico"
+              also: "diario"
               explain: "Leo el periódico por la mañana."
             - q: "Я покупаю музыкальный журнал. Compro una ___ de música. (журнал)"
               a: "revista"
@@ -719,7 +720,7 @@ lessons:
           format: одно слово
           skill: weather
           items:
-            - "Япония => Japón"
+            - {q: "Япония", a: "Japón", also: "el Japón"}
             - "японка => japonesa"
             - "русская => rusa"
             - "европейский => europeo"
@@ -806,10 +807,12 @@ lessons:
               explain: "Es una camiseta barata. — Это дешёвая футболка."
             - q: "Стоит два евро пятьдесят центов. Cuesta dos euros y cincuenta ___."
               a: "céntimos"
+              also: "centavos"
               format: "только пропущенное слово или выражение"
               explain: "Cuesta dos euros y cincuenta céntimos. — Стоит два евро пятьдесят центов."
             - q: "Где примерочная? ¿Dónde está el ___?"
               a: "probador"
+              also: "vestidor | vestuario"
               format: "только пропущенное слово или выражение"
               explain: "¿Dónde está el probador? — Где примерочная?"
             - q: "Эта рубашка мне хорошо сидит. Esta camisa ___."
