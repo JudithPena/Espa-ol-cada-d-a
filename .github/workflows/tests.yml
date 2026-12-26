@@ -72,8 +72,7 @@ jobs:
           python -m espanol grammar-lint 13
           python -m espanol grammar-lint 56 --strict-warnings
           python -m espanol grammar-lint 57 --strict-warnings
-          python -m espanol grammar-lint 58 --strict-warnings
-          python -m espanol grammar-lint 59 --strict-warnings
+          for unit in 58 59 60 61 62 63 64 65 66; do python -m espanol grammar-lint "$unit" --strict-warnings; done
           python -m espanol grammar-lint 8
           python -m espanol grammar-lint 2 --report /tmp/unit2-lint-summary.md --json-out /tmp/unit2-lint-findings.json
           python -c "from pathlib import Path; print(Path('/tmp/unit2-lint-summary.md').read_text())"
@@ -102,7 +101,7 @@ jobs:
       - name: Сайт — курс, грамматика, справочник, данные (файлы идут параллельно)
         run: |
           python -m espanol.site_budget site
-          node --test tests/site_grammar_policy.test.cjs tests/site_grammar.test.cjs tests/site_grammar_reference.test.cjs tests/grammar_stage3.test.cjs tests/grammar_forms.test.cjs tests/site_static_data.test.cjs tests/site_course.test.cjs
+          node --test tests/site_grammar_policy.test.cjs tests/site_grammar.test.cjs tests/site_grammar_reference.test.cjs tests/grammar_stage3.test.cjs tests/grammar_forms.test.cjs tests/grammar_practice.test.cjs tests/site_static_data.test.cjs tests/site_course.test.cjs
       - name: Тесты бота на Cloudflare
         run: |
           python -m espanol bot-data --no-audio

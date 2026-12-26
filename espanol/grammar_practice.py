@@ -108,7 +108,11 @@ def practice_issues(group: dict) -> list[tuple[str, int | None, str]]:
         accepted = {norm(a) for a in answers}
         best = [a for a in answers if a not in (q.get("answerWarnings") or {})]   # без допустимых вариантов с пометкой
         inside = q.get("tiles") or q.get("normalize") == "phrase"   # ключ — часть ответа, а не весь ответ
+        seen: set[str] = set()
         for key, mistake in (q.get("mistakes") or {}).items():
+            if norm(key) in seen:
+                issue("MISTAKE_KEY", f"«{key}» записан дважды: регистр и знаки по краям не различаются, сработает только первое пояснение")
+            seen.add(norm(key))
             slots = [gap_values(q, a) for a in answers] if q.get("gapParts") else []
             if norm(key) in accepted:
                 issue("MISTAKE_KEY", f"«{key}» — верный ответ, пояснение об ошибке ему не нужно")

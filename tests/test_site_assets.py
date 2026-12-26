@@ -277,3 +277,24 @@ def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
         assert all(phrase is None or phrase in recordings for phrase in phrases)
         assert sum(phrase is not None for phrase in phrases) >= 5
     assert all((out / 'a' / f'{clip}.mp3').stat().st_size > 500 for clip in recordings.values())
+
+
+def test_grammar_voice_messages_prefer_a_live_recording(deployed, tmp_path):
+    from espanol.site_audio import grammar_voices
+    sample = copy.deepcopy(deployed[2])
+    for lesson in sample['lessons']:
+        lesson.pop('recordedAudio', None)
+    unit = next(u for u in sample['grammar'] if u['number'] == 66)
+    (nina, (own, _)), (pablo, (other, _)) = grammar_voices(unit).items()
+
+    def clips(recorded, neural=()):
+        sample['lessons'][0]['recordedAudio'], sample['audio'] = dict(recorded), dict(neural)
+        meta = next(u for u in split_site(copy.deepcopy(sample), tmp_path)['grammar'] if u['number'] == 66)
+        return read(tmp_path, meta['_data']).get('voiceAudio')
+
+    assert clips({own: 'nina', nina: 'anyone'}, {own: 'neural', other: 'neural'}) == {nina: 'nina', pablo: 'neural'}
+    assert clips({nina: 'anyone', '@es-MX|' + pablo: 'stranger'}) == {nina: 'anyone'}, 'у Пабло свой голос, чужой не подойдёт'
+    assert clips({}) is None
+    for quote in unit['exercises'][1]['questions'][1]['quotes']:
+        quote['who'] = 'Подруга'
+    assert clips({'@es-MX|' + pablo: 'stranger'}) == {pablo: 'stranger'}, 'имя кириллицей не привязано к голосу'
