@@ -354,6 +354,7 @@ function gRecoveryView(unit) {
   return gPlayerView({group,attempt,qi,response});
 }
 const gUnit = () => (COURSE.grammar || []).find(u => u.id === G?.unit);
+const gCurrentQuestion = () => { const s=G?.steps[G.at]; return s?.type==='question' ? gGroups(gUnit()).find(g=>g.id===s.group)?.questions[s.qi] : null; };
 function gSyncViewport() {
   const player=document.querySelector('.gplayer');
   if(!player?.style) return;
@@ -504,10 +505,11 @@ function gCheck() {
   if(!G || G.ended || G.recovery) return;
   const step = G.steps[G.at], response = gResponse(step);
   if (!response || response.checked || !response.value.trim()) return;
-  const unit = gUnit(), group = gGroups(unit).find(g => g.id === step.group);
+  const unit = gUnit(), group = gGroups(unit).find(g => g.id === step.group), q = group.questions[step.qi];
+  if (!gReady(q,response)) return;
   const attempt=gAttempt(unit,group);
   attempt.errorHistory ||= gAttemptErrors(attempt);
-  const assessment=grammarResult(group.questions[step.qi],response.value,group,gQuestionMode(group.questions[step.qi],response)==='input');
+  const assessment=grammarResult(q,response.value,group,gQuestionMode(q,response)==='input');
   if(step.correction) {
     if(!['correcting','passed'].includes(attempt.status)) return;
     if(attempt.responses[step.qi]?.correction?.checked) { G.responses[group.id]=attempt.responses; return; }
@@ -527,8 +529,13 @@ function gCheck() {
   if(attempt.responses[step.qi]?.checked) {
     G.responses[group.id]=attempt.responses; gSave(); render(); return;
   }
+  if(!assessment.good && !response.first && gSecondTry(group,q)) {
+    gKeepFirst(q,response,assessment);
+    gSave(); render(); sfx(false); return;
+  }
   response.checked = true;
-  Object.assign(response,assessment);
+  if(response.first) gKeepSecond(response,assessment);
+  else Object.assign(response,assessment);
   attempt.responses[step.qi]=response;
   if(!response.good) gRecordError(attempt,step.qi,response.value);
   if(group.questions.every((_,i)=>attempt.responses[i]?.checked)) attempt.status='passed';
@@ -537,7 +544,7 @@ function gCheck() {
   if (attempt.status==='passed') {
     gradeGrammar(unit, group, group.questions.map((_, i) => G.responses[group.id][i].value));
   }
-  gSave(); render(); sfx(response.status==='almost'?'almost':response.good);
+  gSave(); render(); sfx(response.status==='almost' || response.second?.good?'almost':response.good);
 }
 function gPick(index) {
   const step=G?.steps[G.at], q=step?.group && gGroups(gUnit()).find(g=>g.id===step.group)?.questions[step.qi];
@@ -548,11 +555,12 @@ function gPickValue(value) {
   const step = G.steps[G.at], response = gResponse(step);
   if (!response || response.checked) return;
   const options = gGroups(gUnit()).find(g => g.id === step.group).questions[step.qi].options;
-  if (!options?.includes(value)) return;
+  if (!options?.includes(value) || response.first?.value===value) return;
   response.value = value;
   gCheck();
 }
 function gQuestionMode(q, response) {
+  if (q.sort || q.own) return q.sort ? 'sort' : 'own';
   if (q.guidedGaps && (response.slotValues || !response.value)) return 'gaps';
   // An unfinished answer from the old typing interface remains editable after the update.
   if (q.tiles && !(response.value && !response.checked && !Array.isArray(response.chosen))) return 'build';
@@ -585,7 +593,7 @@ function gBuild(action, index) {
     area.innerHTML=gBuilderContents(q,response);
     area.querySelector(action==='add' ? `[data-gremove="${response.chosen.length-1}"]` : `[data-gremove="${Math.min(index,response.chosen.length-1)}"],[data-gadd]:not(:disabled)`)?.focus({preventScroll:true});
   }
-  const check=document.querySelector('[data-gcheck]'); if(check)check.disabled=!response.value.trim();
+  gTyped(q,response);
 }
 function gTileSeed(text) {
   let h = 2166136261;
@@ -688,7 +696,9 @@ function gMove(delta) {
   if(delta>0 && step.type==='question') {
     const group=gGroups(gUnit()).find(g=>g.id===step.group), attempt=gAttempt(gUnit(),group);
     if(step.correction && !gResponse(step).good) {
-      delete attempt.responses[step.qi].correction;
+      const {value}=gResponse(step);   // свой текст правят, а не пишут заново
+      if(group.questions[step.qi].own) attempt.responses[step.qi].correction={value,checked:false};
+      else delete attempt.responses[step.qi].correction;
       G.responses[group.id]=attempt.responses; gStoreAttempt(gUnit(),group,attempt);
       gSave(); render(); return;
     }
@@ -961,7 +971,7 @@ function gStageRow(unit, route, current) {
   const item = kind === 'theory' ? unit.sections[+route.split(":")[1]] : kind === 'practice' ? unit.exercises.find(g => route === `exercise:${g.id}`) : null;
   const group = kind === 'practice' ? item : null, best = group && P.grammar?.[grammarKey(unit, group)];
   const open = gRouteOpen(unit, route), done = gRouteDone(unit, route), n = item?.questions?.length;
-  const label = {theory: 'Теория', practice: 'Практика', recap: 'Памятка'}[kind];
+  const label = {theory: 'Теория', practice: 'Практика', recap: 'Памятка'}[kind] + (gPractice(group) ? `: ${gStageLabel(group)}` : '');
   const detail = best ? ` · ${best.correct} из ${best.total}` : kind === 'practice' ? ` · ${n} ${plural(n, "задание", "задания", "заданий")}` : '';
   return `<li><button class="gstage${done ? ' gcomplete' : ''}${current ? ' gcurrent' : ''}${open ? '' : ' glocked'}" data-gkind="${kind}" data-gstart="${esc(route)}"${current ? ' aria-current="step"' : ''}${open ? '' : ' disabled aria-disabled="true"'}><span class="gdot">${uiIcon(done ? 'check' : kind)}</span><span><small>${current ? 'Сейчас · ' : ''}${label}${detail}</small><b>${esc(item ? item.title : "Что запомнить")}</b>${done ? '<span class="gsr">Пройдено</span>' : open ? '' : '<span class="gsr">Сначала пройди предыдущий раздел</span>'}</span>${uiIcon(open ? 'next' : 'lock')}</button></li>`;
 }
@@ -1084,7 +1094,7 @@ function gFireworks() {
 function gFinalView(unit, tested, good) {
   const nextUnit=gNextUnit(unit), nextOpen=gCanStartUnit(nextUnit);
   const total = unit.exercises.reduce((n,g) => n+g.questions.length,0);
-  const correct = unit.exercises.reduce((n,g) => n+(P.grammar[grammarKey(unit,g)]?.correct||0),0);
+  const correct = unit.exercises.reduce((n,g) => n+Math.min(P.grammar[grammarKey(unit,g)]?.correct||0,g.questions.length),0);
   return `<div class="player gplayer gfinal"${gDesignAttrs(unit)}><div class="ptop"><div class="wrap"><button class="x" data-gmain aria-label="На главную">×</button>${gDesignHeader(unit)}<div class="bar"><i style="width:100%"></i></div><span class="pcount">✓</span></div></div>
     <div class="pbody"${gDesignBodyAttrs(unit)}>${gFireworks()}<div class="wrap gresult"><span class="gresult-icon" aria-hidden="true">🏆</span><span class="kicker" lang="es">¡Enhorabuena!</span><h2 id="g-title" tabindex="-1">Поздравляю! Урок пройден!</h2><p>${esc(unit.title)} · ${esc(unit.subtitle)}</p>
     <div class="gfinal-score"><b>${unit.exercises.length} ${plural(unit.exercises.length,'упражнение завершено','упражнения завершены','упражнений завершено')}</b><span>Лучший результат: ${correct} из ${total}</span></div>
@@ -1131,7 +1141,7 @@ function gGapMistakes(q,response,group={}) {
   if(!candidates.length)return null;
   // Compare every gap with the same accent policy as the whole answer. An omitted
   // acute accent in one gap must not make a different, grammatical error look red.
-  const assess=c=>c.map((expected,i)=>grammarResult({...q,answers:[expected]},values[i],group,true));
+  const assess=c=>c.map((expected,i)=>gSlotVariant(q,values[i],expected) ? {status:'correct',good:true} : grammarResult({...q,answers:[expected],answerWarnings:null},values[i],group,true));
   const penalty=results=>results.reduce((n,r)=>n+(r.good?(r.status==='almost'?0.1:0):1),0);
   const expected=candidates.reduce((best,c)=>penalty(assess(c))<penalty(assess(best))?c:best);
   const statuses=assess(expected);
@@ -1143,9 +1153,10 @@ function gMistakeAnalysis(q,response,group={}) {
   const gaps=gGapMistakes(q,response,group), wrong=gaps?.wrong.flatMap((bad,i)=>bad?[i]:[])||[];
   const details=wrong.map(i=>'<li>Пропуск '+(i+1)+': «'+esc(gaps.values[i])+'» → «'+esc(gaps.expected[i])+'»</li>').join('');
   const accentNotes=(gaps?.almost||[]).flatMap((ok,i)=>ok?['<li>Пропуск '+(i+1)+': ответ засчитан по форме, но напиши «'+esc(gaps.expected[i])+'» с ударением.</li>']:[]).join('');
-  const accepted=[...new Set(q.answers.map(a=>gOptionLabel(q,a)))];
+  const practice=gPractice(group), accepted=[...new Set((practice?gBestAnswers(q):q.answers).map(a=>gAnswerText(q,a,group)))];
+  if(practice)return gPracticeMistake(q,response,group,accepted);
   return '<span class="ans">Верный ответ: '+accepted.map(esc).join(' / ')+'</span>'
-    +'<p>Твой ответ: <b lang="es">'+esc(gOptionLabel(q,response.value))+'</b>.</p>'
+    +'<p>Твой ответ: <b lang="es">'+esc(gAnswerText(q,response.value,group,response.gapValues))+'</b>.</p>'
     +(details?'<ul class="gwrong-fields">'+details+'</ul>':'')
     +(accentNotes?'<ul class="gaccent-notes">'+accentNotes+'</ul>':'')
     +'<p>Почему: '+esc(grammarFeedbackExplanation(q,response)||'Сравни свою форму с правилом.')+'</p>';
@@ -1243,11 +1254,11 @@ function gShortInstruction(text) {
   return first;
 }
 function gIntro(group) {
-  const pictures = group.questions.filter(q => q.image).slice(0,3);
   const preview = group.preview;
+  const pictures = gPractice(group) && preview ? [] : group.questions.filter(q => q.image).slice(0,3);
   const visual = group.comicPreview ? `<div class="gcomic-preview"><span class="kicker">Образец из книги</span>${gComic(group.comicPreview.scene, group.comicPreview.speech, group.comicPreview.alt, true)}</div>` : pictures.length ? `<div class="gintro-art" aria-hidden="true">${pictures.map(q => `<img src="${esc(q.image)}" alt="" width="384" height="384">`).join("")}</div>` : preview ? `<div class="gintro-demo"><span class="kicker">Образец</span><div class="gintro-source" lang="es">${gUnit()?.recordedPreviews?.[group.id] ? playBtn(gUnit().recordedPreviews[group.id]) : ''}${gWorkedPreview(preview)}${preview.targetPrefix === "" ? "" : ` <span aria-hidden="true">→</span> ${esc(preview.targetPrefix ?? "la")}`}</div><div class="gintro-answer" lang="es">${esc(preview.answer)}<span aria-hidden="true">✓</span></div><span class="muted">${esc(preview.translation)}</span></div>` : group.introGroups ? grammarWordGroups(group.introGroups) : "";
   const tip = preview?.tip || '';
-  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span></div><p>${esc(gShortInstruction(group.instruction))}</p>${gComicVerbs(group)}${tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.referenceTable ? `<div class="gintro-table">${gReferenceTable(group.referenceTable)}</div>` : ""}${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
+  return `<div class="gintro ${visual ? "has-visual" : ""}">${visual}<div class="gintro-copy"><div class="gintro-tags"><span>${group.questions.length} ${plural(group.questions.length,"задание","задания","заданий")}</span>${gPractice(group) && group.stages.length>1 ? gStageSizes(group).map(([name,n])=>`<span>${esc(name)} · ${n}</span>`).join('') : ''}</div><p>${esc(gShortInstruction(group.instruction))}</p>${gComicVerbs(group)}${tip ? `<p class="muted gintro-tip">${esc(tip)}</p>` : ""}</div>${group.referenceTable ? `<div class="gintro-table">${gReferenceTable(group.referenceTable)}</div>` : ""}${group.family ? `<div class="gintro-family">${grammarFamily(group.family)}</div>` : ""}${group.example ? `<div class="gworked-example gintro-family"><small>${esc(group.example.label)}</small><b>${esc(group.example.es)}</b><small>${esc(group.example.ru)}</small></div>` : ""}</div>`;
 }
 function gRatings(ratings) {
   if (!ratings) return "";
@@ -1280,6 +1291,7 @@ function gPicture(q) {
 function gFailureAnalysis(attempt,unit,group) {
   const errors=gAttemptErrors(attempt).filter(e=>group.questions[e.qi]);
   return `<section class="gerror-analysis" aria-labelledby="g-error-title"><h3 id="g-error-title" role="status">Разбор ошибок</h3>${errors.map((error,i)=>{
+    if(gPractice(group)) return gErrorCard(group,error.qi,error,i+1);
     const q=group.questions[error.qi], answers=[...new Set(q.answers.map(a=>gOptionLabel(q,a)))];
     const assessment=grammarResult(q,error.value,group,gQuestionMode(q,{value:error.value})==='input');
     return `<article class="gerror-item"><h4>Ошибка ${i+1} · Вопрос ${error.qi+1}</h4>${q.context?`<p>${esc(q.context)}</p>`:''}<p lang="es">${esc(q.prompt)}</p><h4>Твой ответ</h4><p class="gerror-entered" lang="es">${esc(gOptionLabel(q,error.value))}</p><h4>${answers.length>1?'Правильные варианты':'Правильный ответ'}</h4><ul class="gerror-answers">${answers.map(a=>`<li lang="es">${esc(a)}</li>`).join('')}</ul><h4>Почему ответ не подходит</h4><p>${esc(grammarFeedbackExplanation(q,assessment))}</p></article>`;
@@ -1292,6 +1304,7 @@ function gEndedErrors(unit, tested) {
   return `<section class="gerror-analysis" aria-labelledby="g-error-title"><h3 id="g-error-title" role="status">Разбор ошибок</h3>${wrong.map((s,i)=>{
     const group=groups.find(g=>g.id===s.group), q=group?.questions[s.qi], resp=G.responses[s.group]?.[s.qi];
     if(!q) return '';
+    if(gPractice(group)) return gErrorCard(group,s.qi,resp,i+1);
     const answers=[...new Set(q.answers.map(a=>gOptionLabel(q,a)))];
     const assessment=grammarResult(q,resp?.value || '',group,gQuestionMode(q,{value:resp?.value || ''})==='input');
     return `<article class="gerror-item"><h4>Ошибка ${i+1} · Вопрос ${s.qi+1}</h4>${q.context?`<p>${esc(q.context)}</p>`:''}<p lang="es">${esc(q.prompt)}</p><h4>Твой ответ</h4><p class="gerror-entered" lang="es">${esc(gOptionLabel(q,resp?.value || ''))}</p><h4>${answers.length>1?'Правильные варианты':'Правильный ответ'}</h4><ul class="gerror-answers">${answers.map(a=>`<li lang="es">${esc(a)}</li>`).join('')}</ul><h4>Почему ответ не подходит</h4><p>${esc(grammarFeedbackExplanation(q,assessment))}</p></article>`;
@@ -1439,13 +1452,13 @@ function gPlayerView(failure=null) {
   }
   if (step.type === "question") {
     const q = group.questions[step.qi], block = (group.questionBlocks || []).filter(b => b.at <= step.qi).at(-1);
-    kicker = `Вопрос · ${step.qi + 1} из ${group.questions.length}`;
+    kicker = `${gPractice(group) ? gStageAt(group,step.qi)+' · вопрос' : 'Вопрос ·'} ${step.qi + 1} из ${group.questions.length}`;
     if(step.correction) kicker="Работа над ошибками";
     title = q.comicScene ? "Дополни реплику в облачке" : q.context || (group.inlineAnswer || q.interaction === 'gap-choice' ? "Дополни фразу" : q.image ? (group.pictureTitle || "Выбери название профессии") : q.prompt);
     const who = block ? `<div class="gwho"><img src="${esc(group.family.portraits[block.person])}" alt="" width="44" height="44"><b>Родственники ${esc(block.person)}</b></div>` : "";
     const mode=gQuestionMode(q,response);
     const showChoices=response.checked;
-    const options = mode==='gaps' ? gGuided(q,response,group,step.qi) : mode==='build' ? gBuilder(q,response) : q.options ? `<div class="${q.interaction==='gap-choice'?'gchoices':'opts'}${q.answerWarnings?' has-warnings':''}" role="group" aria-label="Варианты ответа">${gOrderedChoices(group,step.qi,null,attempt).map((o,position) => `<button class="opt ${grammarChoiceClass(q,o,response.value,showChoices,group)}" data-gpick="${q.options.indexOf(o)}" data-gvalue="${esc(o)}" data-gposition="${position}" aria-pressed="${response.value === o}" ${response.checked ? "disabled" : ""}><span class="k">${position + 1}</span><span class="goption-label"><span lang="es">${esc(gOptionLabel(q,o))}</span>${o === 'Без артикля'?'<span class="sr-only">Ничего не вставлять</span>':''}${grammarChoiceNote(q,o,showChoices)}</span></button>`).join("")}</div>`
+    const options = mode==='gaps' ? gGuided(q,response,group,step.qi) : mode==='build' ? gBuilder(q,response) : q.options ? `<div class="${q.interaction==='gap-choice'?'gchoices':'opts'}${q.answerWarnings?' has-warnings':''}" role="group" aria-label="Варианты ответа">${gOrderedChoices(group,step.qi,null,attempt).map((o,position) => `<button class="opt ${grammarChoiceClass(q,o,response.value,showChoices,group) || (gTried(response,o)?'wrong':'')}" data-gpick="${q.options.indexOf(o)}" data-gvalue="${esc(o)}" data-gposition="${position}" aria-pressed="${response.value === o}" ${response.checked || gTried(response,o) ? "disabled" : ""}><span class="k">${position + 1}</span><span class="goption-label"><span${gPractice(group)?gLang(gOptionLabel(q,o)):' lang="es"'}>${esc(gOptionLabel(q,o))}</span>${o === 'Без артикля'?'<span class="sr-only">Ничего не вставлять</span>':''}${grammarChoiceNote(q,o,showChoices)}</span></button>`).join("")}</div>`
       : `<div><label class="sr-only" for="g-answer">Ответ на испанском</label>${group.phraseInput && q.answers[0].split(' ').length>2 ? `<textarea class="ginput gphrase-input" id="g-answer" aria-label="Ответ на испанском" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" rows="2" placeholder="${esc(grammarInputPlaceholder(q,group))}" ${response.checked ? "disabled" : ""}>${esc(response.value)}</textarea>` : `<input class="ginput" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(grammarInputPlaceholder(q,group))}" value="${esc(response.value)}" ${response.checked ? "disabled" : ""}>`}${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>`;
     const source = q.sourceParts ? `<div class="gsource" lang="es"><span class="kicker">${esc(q.sourceLabel || 'Исходная фраза')}</span><p>${esc(q.sourceParts[0])}<strong>${esc(q.sourceParts[1])}</strong>${esc(q.sourceParts[2])}</p></div>` : "";
     const clues = q.clues ? `<div class="gclues" aria-label="Слова для ответа">${q.clues.map(([es,ru])=>`<span><b lang="es">${esc(es)}</b><small>${esc(ru)}</small></span>`).join("")}</div>` : "";
@@ -1453,10 +1466,11 @@ function gPlayerView(failure=null) {
     const inlinePlaceholder = grammarInputPlaceholder(q, group);
     const inlineInput = inline ? `<span class="ggap-control"><label class="sr-only" for="g-answer">Ответ на испанском</label><input class="ginput ggap-input ginline-input" id="g-answer" enterkeyhint="done" autocorrect="off" aria-label="Ответ на испанском" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${esc(inlinePlaceholder.length <= 16 ? inlinePlaceholder : '…')}" value="${esc(response.value)}" ${response.checked ? "disabled" : ""}></span>` : "";
     const [inlineBefore, ...inlineRest] = inline ? q.prompt.split("___") : ["", ""];
-    const sentence = mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${esc(inlineBefore)}${inlineInput}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${(q.context || group.inlineAnswer || q.interaction === 'gap-choice') && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
+    const practice = gPractice(group) ? gPracticeSentence(q,response,group,mode,options) : null;
+    const sentence = practice!==null ? practice : mode==='gaps' ? options : q.gapParts ? gGapSentence(q,response,group) : inline ? `<div class="gfill-sentence"><p class="ggap-line" lang="es">${esc(inlineBefore)}${inlineInput}${esc(inlineRest.join("___"))}</p>${response.checked ? "" : gCharsPanel(q)}${gNoArticleControl(group,response)}</div>` : `${(q.context || group.inlineAnswer || q.interaction === 'gap-choice') && !q.comicScene ? `<p class="gquestion-sentence" lang="es">${gBlank(q.prompt)}</p>` : ""}${options}`;
     const refTable = group.referenceTable ? gReferenceTable(group.referenceTable, q.tableGroup || null) : "";
     const pilotRef = gIsUnit48Pilot(unit) && group.id === '48.1' && q.tableGroup && group.referenceTable;
-    const question = `${who}${pilotRef?g48ActiveReference(group.referenceTable,q.tableGroup):refTable}${source}${pilotRef?'':clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
+    const question = `${who}${pilotRef?g48ActiveReference(group.referenceTable,q.tableGroup):refTable}${gQuotes(q,response)}${source}${pilotRef?'':clues}${gRatings(q.ratings)}${gFacts(q.facts)}${gClock(q.clock)}${gDistance(q.distance, gUnit()?.number === 12)}${q.translation ? `<p class="gquestion-translation">${esc(q.translation)}</p>` : ""}${['build','gaps'].includes(mode) || q.comicScene ? '' : gAnswerHint(q)}${sentence}`;
     content = group.family ? `<div class="gfamily-work"><details class="gplay-family" ${G.treeOpen === false ? "" : "open"}><summary>Семейное дерево</summary>${grammarFamily({...group.family, activeName:block?.person})}</details><div class="ganswer-area">${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова родства</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div></div>`
       : `<div class="gquestion-work ${q.image || q.comicScene ? "has-image" : ""}${q.comicScene ? " has-comic" : ""}${pilotRef?' g48-question-work':''}">${q.comicScene ? gComic(q.comicScene,q.prompt,q.comicAlt || q.context) : gPicture(q)}<div class="ganswer-area">${q.comicScene || q.comicVerb ? gComicVerbs(group) : ""}${question}${group.vocabulary ? `<details class="gvocab"><summary>Слова для упражнения</summary>${grammarTable(group.vocabulary)}</details>` : ""}</div>${pilotRef?`<aside class="g48-reference"><details class="g48-ref"${window.innerWidth>=740?' open':''}><summary>Полная таблица</summary>${refTable}</details>${clues}</aside>`:''}</div>`;
   }
@@ -1464,11 +1478,12 @@ function gPlayerView(failure=null) {
   const checked = response?.checked;
   const failed=step.type==='question'&&attempt?.status==='failed';
   const question=step.type==='question'?group.questions[step.qi]:null;
+  const practice=question && gPractice(group);
   const recordedPhrase = checked && unit.recordedQuestions?.[group?.id]?.[step.qi];
-  const feedback=checked ? `<div class="fb" tabindex="0" role="region" aria-label="Разбор ответа"><div class="gfeedback-head"><h3 role="status">${esc(grammarFeedbackTitle(response))}</h3><button class="btn ghost sm" data-gfeedback-toggle aria-expanded="${!response.feedbackHidden}" aria-controls="g-feedback-details" aria-label="${response.feedbackHidden?'Показать разбор ответа':'Свернуть разбор ответа'}">${response.feedbackHidden?'Показать':'Свернуть ×'}</button></div><div id="g-feedback-details" ${response.feedbackHidden?'hidden':''}>${recordedPhrase ? `<button class="btn ghost sm" data-say="${esc(recordedPhrase)}">▶ Послушать правильную фразу</button>` : ""}${response.good?`${grammarAccentHint(response)}<span class="ex">${esc(grammarFeedbackExplanation(question,response))}</span>`:gMistakeAnalysis(question,response,group)}</div></div>` : "";
+  const feedback=checked ? `<div class="fb" tabindex="0" role="region" aria-label="Разбор ответа"><div class="gfeedback-head"><h3 role="status">${esc(practice?gPracticeTitle(response):grammarFeedbackTitle(response))}</h3><button class="btn ghost sm" data-gfeedback-toggle aria-expanded="${!response.feedbackHidden}" aria-controls="g-feedback-details" aria-label="${response.feedbackHidden?'Показать разбор ответа':'Свернуть разбор ответа'}">${response.feedbackHidden?'Показать':'Свернуть ×'}</button></div><div id="g-feedback-details" ${response.feedbackHidden?'hidden':''}>${recordedPhrase ? `<button class="btn ghost sm" data-say="${esc(recordedPhrase)}">▶ Послушать правильную фразу</button>` : ""}${practice?gPracticeFeedback(question,response,group):response.good?`${grammarAccentHint(response)}<span class="ex">${esc(grammarFeedbackExplanation(question,response))}</span>`:gMistakeAnalysis(question,response,group)}</div></div>` : response?.first ? gTryNote(group,question,response) : "";
     const isContextTitle = step.type==="question" && !group.questions[step.qi].comicScene && !!group.questions[step.qi].context;
-    const bodyContent = `${step.type==="question"?`<span class="kicker">${esc(kicker)}</span><h2 id="g-title"${isContextTitle?' class="gquestion-context"':''} tabindex="-1">${esc(title)}</h2>`:""}${content}${failed ? gFailureAnalysis(attempt,unit,group) : ""}`;
+    const bodyContent = `${step.type==="question"?`<span class="kicker">${esc(kicker)}</span>${practice?gThread(group,step.qi,response,attempt):''}<h2 id="g-title"${isContextTitle?' class="gquestion-context"':''} tabindex="-1">${esc(title)}</h2>`:""}${content}${failed ? gFailureAnalysis(attempt,unit,group) : ""}`;
     return `<div class="player gplayer${step.type==='summary' && (unit.summary.topicMap || unit.summary.cheatSheet)?' gplayer-topic-map':''}" data-gunit="${unit.number}"${gDesignAttrs(unit)}><div class="ptop"><div class="wrap"><button class="x" data-gexit aria-label="Выйти из урока">×</button>${gDesignHeader(unit)}<div class="bar" role="progressbar" aria-label="Прогресс урока" aria-valuemin="0" aria-valuemax="${G.steps.length}" aria-valuenow="${G.at}"><i style="width:${Math.round(G.at / G.steps.length * 100)}%"></i></div>${attempt ? gHearts(attempt, group) : ''}</div>${gContext(unit,step,step.type!=="question")}</div>
     <div class="pbody"${gDesignBodyAttrs(unit)}><div class="wrap">${gDesignFrame(unit,step,bodyContent)}</div></div>
-    <div class="pfoot ${checked ? response.status==='almost'?'almost':response.good ? "good" : "bad" : ""}"><div class="wrap">${feedback}<div class="gplayer-actions">${failed ? '<button class="btn ghost" data-gexit>К разделам</button><button class="btn ghost" data-greview-theory>Повторить правило</button><button class="btn" data-grepeat-exercise>Попробовать заново</button>' : `${step.type==='question' && !checked ? '<button class="btn ghost ghide-keyboard" data-ghide-keyboard>Скрыть клавиатуру ↓</button>' : ''}<button class="btn ghost" data-gback${G.at ? "" : ' aria-label="Назад к разделам урока"'}>← Назад</button>${step.type === "question" && !checked ? gQuestionMode(group.questions[step.qi],response)==='choice' ? '<span class="muted gpick-hint">Нажми на вариант ответа</span>' : `<button class="btn" data-gcheck ${response.value.trim() ? "" : "disabled"}>Проверить</button>` : `<button class="btn" data-gnext>${step.correction && checked && !response.good ? "Попробовать ещё раз" : G.at===G.steps.length-1 && step.type==='question' && gNextRoute(unit,G.route)==='summary' ? "Что запомнить →" : G.at === G.steps.length - 1 ? "Завершить" : step.type === "intro" ? "Начать" : "Далее →"}</button>`}`}</div></div></div></div>`;
+    <div class="pfoot ${practice ? checked || response.first ? gPracticeTone(response) : "" : checked ? response.status==='almost'?'almost':response.good ? "good" : "bad" : ""}"><div class="wrap">${feedback}<div class="gplayer-actions">${failed ? '<button class="btn ghost" data-gexit>К разделам</button><button class="btn ghost" data-greview-theory>Повторить правило</button><button class="btn" data-grepeat-exercise>Попробовать заново</button>' : `${step.type==='question' && !checked ? '<button class="btn ghost ghide-keyboard" data-ghide-keyboard>Скрыть клавиатуру ↓</button>' : ''}<button class="btn ghost" data-gback${G.at ? "" : ' aria-label="Назад к разделам урока"'}>← Назад</button>${step.type === "question" && !checked ? gQuestionMode(group.questions[step.qi],response)==='choice' ? '<span class="muted gpick-hint">Нажми на вариант ответа</span>' : `<button class="btn" data-gcheck ${gReady(question,response) ? "" : "disabled"}>Проверить</button>` : `<button class="btn" data-gnext>${step.correction && checked && !response.good ? "Попробовать ещё раз" : G.at===G.steps.length-1 && step.type==='question' && gNextRoute(unit,G.route)==='summary' ? "Что запомнить →" : G.at === G.steps.length - 1 ? "Завершить" : step.type === "intro" ? "Начать" : "Далее →"}</button>`}`}</div></div></div></div>`;
 }

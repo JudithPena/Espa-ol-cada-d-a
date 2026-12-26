@@ -306,7 +306,10 @@ def test_site_template_modular_sources():
     assert len(CSS_MODULES) == 8
     assert CSS_MODULES.index("styles/lesson_stage.css") == CSS_MODULES.index("styles/lesson.css") + 1
     assert "styles/book_popover.css" in CSS_MODULES
-    assert len(JS_MODULES) == 8
+    assert len(JS_MODULES) == 10
+    # Живая практика грамматики: движку нужны ядро и разбор форм, а приложению — она сама.
+    order = [JS_MODULES.index(f"js/{name}.js") for name in ("grammar_core", "grammar_forms", "grammar_practice", "app")]
+    assert order == sorted(order)
     assert "styles/grammar_reference.css" in CSS_MODULES and "js/grammar_reference.js" in JS_MODULES
     for module_path in site_module_paths(SITE_SRC_DIR):
         assert module_path.is_file(), f"Отсутствует модуль шаблона: {module_path}"

@@ -9,6 +9,7 @@ from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
+from .grammar_practice import gap_values
 
 GRAMMAR = Path(__file__).resolve().parent.parent / "content" / "grammar"
 _GRAMMAR_CACHE: dict[tuple, list[dict]] = {}
@@ -221,10 +222,12 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     raise ValueError(f"{path}: correct answer missing from options")
                 if 'answerWarnings' in q:
                     warnings = q['answerWarnings']
+                    # В новых форматах допустимый вариант можно указать для одного пропуска: «hice» вместо «he hecho».
+                    slots = {v for a in q['answers'] for v in gap_values(q, a)} if group.get('stages') and q.get('gapParts') else None
                     if (not isinstance(warnings, dict) or not warnings
-                            or not set(warnings) <= set(q['answers'])
+                            or slots is None and not set(warnings) <= set(q['answers'])
                             or any(not isinstance(warning, dict)
-                                   or warning.get('preferred') not in q['answers']
+                                   or warning.get('preferred') not in (slots or q['answers'])
                                    or warning.get('preferred') in warnings
                                    or any(not isinstance(warning.get(key), str) or not warning[key].strip()
                                           for key in ('message', 'explanation', 'source'))

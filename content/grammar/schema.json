@@ -285,6 +285,18 @@
             "ru"
           ]
         },
+        "stages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stage"
+          },
+          "minItems": 1,
+          "description": "Шаги упражнения («Вспомни», «Заметь», «Собери», «Проживи», «Скажи о себе»). Включает новый вид упражнения: название шага над вопросом, повтор ошибки в переписке, пояснения под ошибку."
+        },
+        "thread": {
+          "$ref": "#/$defs/thread",
+          "description": "Переписка или связная история: вопросы группы складываются в одну ленту."
+        },
         "questionBlocks": {
           "type": "array",
           "items": {
@@ -474,7 +486,9 @@
             "gap-choice",
             "input",
             "article-input",
-            "build"
+            "build",
+            "sort",
+            "own"
           ]
         },
         "translation": {
@@ -677,6 +691,60 @@
           "type": "string",
           "minLength": 1,
           "description": "Исходный инфинитив, один экземпляр которого тратится после правильно решённой реплики комикса."
+        },
+        "mistakes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/mistake"
+          },
+          "minProperties": 1,
+          "description": "Пояснения под конкретную ошибку. Ключ — неверный вариант, ввод целиком, значение одного пропуска или лишняя плитка."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "minItems": 1,
+          "description": "Что в ленте стоит до ответа ученика: реплики собеседника или предложения истории."
+        },
+        "after": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "minItems": 1,
+          "description": "Что появляется в ленте после ответа."
+        },
+        "aside": {
+          "type": "boolean",
+          "description": "Вопрос о переписке: сам в ленту не попадает, лента над ним свёрнута."
+        },
+        "quotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "minItems": 1,
+          "description": "Записка, сообщение или голосовая фраза, о которой спрашивает prompt."
+        },
+        "sort": {
+          "$ref": "#/$defs/sort",
+          "description": "Карточки, которые ученик раскладывает по двум или трём столбцам (interaction: sort)."
+        },
+        "situations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 3,
+          "description": "По одной ситуации на строку; строки в gapParts разделены переводом строки, в каждой один пропуск."
+        },
+        "own": {
+          "$ref": "#/$defs/own",
+          "description": "Ответ своими словами (interaction: own): проверяются только формы времени, answers[0] — образец."
         }
       },
       "additionalProperties": false,
@@ -1101,6 +1169,230 @@
         "instruction",
         "placeholder"
       ]
+    },
+    "stage": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "name": {
+          "enum": [
+            "Вспомни",
+            "Заметь",
+            "Собери",
+            "Проживи",
+            "Скажи о себе"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "name"
+      ],
+      "description": "Шаг упражнения: at — индекс первого вопроса шага."
+    },
+    "thread": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "chat",
+            "story"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "name"
+      ],
+      "description": "chat — переписка с собеседником name (на ошибку он переспрашивает, вторая попытка сразу); story — история с заголовком name."
+    },
+    "line": {
+      "type": "object",
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice": {
+          "type": "boolean"
+        },
+        "me": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "es"
+      ],
+      "description": "Реплика: voice — голосовое сообщение (текст открывается по кнопке), me — реплика ученика."
+    },
+    "mistake": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reply": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "note"
+      ],
+      "description": "note — почему этот ответ не подходит, без готовой верной формы; reply — что на такой ответ отвечает собеседник."
+    },
+    "sort": {
+      "type": "object",
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 2,
+          "maxItems": 3,
+          "uniqueItems": true
+        },
+        "cards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sortCard"
+          },
+          "minItems": 3,
+          "maxItems": 8
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "columns",
+        "cards"
+      ]
+    },
+    "sortCard": {
+      "type": "object",
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1
+        },
+        "voice": {
+          "type": "boolean"
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "es",
+        "column",
+        "note"
+      ],
+      "description": "note — почему карточка относится к этому столбцу."
+    },
+    "own": {
+      "type": "object",
+      "properties": {
+        "needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ownNeed"
+          },
+          "minItems": 1,
+          "maxItems": 4
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "needs"
+      ]
+    },
+    "ownNeed": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tense": {
+          "enum": [
+            "perfecto",
+            "indefinido",
+            "imperfecto",
+            "estaba",
+            "pluscuamperfecto"
+          ]
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "self": {
+          "type": "boolean",
+          "const": true
+        },
+        "no": {
+          "type": "boolean",
+          "const": true
+        },
+        "question": {
+          "type": "boolean",
+          "const": true
+        },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "label"
+      ],
+      "description": "Одно требование к ответу: tense и count — сколько форм времени, self — считать только формы о себе (yo и nosotros); no — форма с отрицанием; question — вопрос собеседнику; words — любое из выражений."
     },
     "family": {
       "type": "object",

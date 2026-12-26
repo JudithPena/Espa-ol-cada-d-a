@@ -221,6 +221,8 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
     if reference_audio:   # странице до загрузки урока достаточно знать, что записи есть
         shell['resources']['recorded'] = True
+    from .site_audio import grammar_voices
+    lesson_audio, audio = dict(reference_audio), site.get('audio') or {}
     for unit in shell['grammar']:
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():
@@ -245,6 +247,11 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
             unit.update(recordedAudio=recordings, recordedQuestions=manifest['questions'],
                         recordedPreviews=manifest['previews'])
             reference_audio.update(recordings)
+        # Голосовые реплики упражнений: сначала готовая запись живого голоса из курса, потом нейроголос.
+        clips = {text: clip for text, (key, _) in grammar_voices(unit).items()
+                 if (clip := lesson_audio.get(key) or lesson_audio.get(text) or audio.get(key))}
+        if clips:
+            unit['voiceAudio'] = clips
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}

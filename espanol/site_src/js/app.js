@@ -252,7 +252,7 @@ function renderView() {
   document.documentElement.classList.toggle("grammar-playing", !!G);
   if (G) {
     app.innerHTML = gPlayerView();
-    gSyncViewport();
+    gSyncViewport(); gThreadToEnd();
     const input = $("#g-answer:not(:disabled)");
     if (input && !matchMedia("(pointer: coarse)").matches) input.focus({preventScroll:true});
     else $("#g-title")?.focus({preventScroll:true});
@@ -529,6 +529,7 @@ document.addEventListener("click", e => {
   if (d.gslotChoice != null) return gSelectGap(+d.slot,+d.gslotChoice);
   if (d.gadd != null) return gBuild('add',+d.gadd);
   if (d.gremove != null) return gBuild('remove',+d.gremove);
+  if (d.gsort != null) return gSortPick(+d.gsort,+d.gcolumn);
   if ("gart" in d) return gOpenArt();
   if ("gartClose" in d) return document.querySelector('#g-art-modal')?.close();
   if ("gback" in d) return gMove(-1);
@@ -647,13 +648,13 @@ document.addEventListener("input", e => {
     if (!response.checked) {
       response.gapValues = [...document.querySelectorAll('[data-ggap]')].map(input=>input.value.trim());
       response.value = response.gapValues.every(Boolean) ? response.gapValues.join(' ') : '';
-      gSave(); const check = $('[data-gcheck]'); if(check) check.disabled = !response.value;
+      gSave(); gTyped(null,response);
     }
     return;
   }
   if (e.target.id === "g-answer" && G) {
     const response = gResponse(G.steps[G.at]);
-    if (!response.checked) { response.value = e.target.value; gSave(); const check = $("[data-gcheck]"); if (check) check.disabled = !response.value.trim(); document.querySelector('[data-gno-article]')?.setAttribute('aria-pressed',String(grammarNormalize(response.value)==='без артикля')); }
+    if (!response.checked) { response.value = e.target.value; gSave(); gTyped(gCurrentQuestion(),response); document.querySelector('[data-gno-article]')?.setAttribute('aria-pressed',String(grammarNormalize(response.value)==='без артикля')); }
     if(e.target.tagName === 'TEXTAREA') gSyncViewport();
     return;
   }
@@ -708,7 +709,7 @@ document.addEventListener("keydown", e => {
       if(next) { e.preventDefault(); next.focus(); return; }
     }
     if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.gcheatMask) { e.preventDefault(); gCheatAction(e.target); return; }
-    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button,[data-gcheat-mask]")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
+    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button,[data-gcheat-mask],[data-gown]")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
     if (!["INPUT","TEXTAREA"].includes(e.target.tagName) && /^[1-9]$/.test(e.key)) { const option = $(`[data-gposition="${+e.key - 1}"]`); if (option && !option.disabled) option.click(); }
     return;
   }

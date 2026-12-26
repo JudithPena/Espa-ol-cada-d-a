@@ -15,6 +15,8 @@ from typing import Iterable
 
 from jsonschema import Draft202012Validator
 
+from .grammar_practice import practice_issues
+
 DIRECTORY = Path(__file__).resolve().parent.parent / 'content' / 'grammar'
 SCHEMA_FILE = DIRECTORY / 'schema.json'
 ALLOW_FILE = DIRECTORY / 'lint_allow.json'
@@ -79,10 +81,15 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
         return found
     sections = unit['sections']
     all_ids: set[str] = set()
+    schema_ok = not found
     for group in [g for g in unit['exercises'] if isinstance(g, dict)]:
         name = group.get('id')
         if not isinstance(name, str):
             continue
+        for rule, number, message in practice_issues(group) if schema_ok else []:
+            found.append(_issue('ERROR', rule, unit, file, message + '.',
+                                'Новый формат упражнения не сможет правильно показать или проверить ответ.',
+                                'Исправить данные по разделу «Живые форматы» в docs/grammar/GRAMMAR_UNIT_GUIDE.md.', name, number))
         if name in all_ids:
             found.append(_issue('ERROR', 'DUPLICATE_GROUP', unit, file, f'Повторяется id {name!r}.',
                                 'Прогресс двух групп будет использовать одинаковый ключ.',
@@ -305,6 +312,8 @@ def breaking_findings(findings: Iterable[Finding]) -> list[Finding]:
 
 
 def _mode(q: dict) -> str:
+    if q.get('sort'): return 'sort'
+    if q.get('own'): return 'own'
     if q.get('guidedGaps'): return 'guided-choice'
     if q.get('tiles'): return 'build'
     if q.get('options'): return 'choice'
@@ -370,7 +379,7 @@ def pedagogical_unit(unit: dict, file: str) -> list[Finding]:
             exp=q.get('explain','').strip()
             if exp:phrases[_norm(exp)].append(i)
             prompt=_norm(q.get('prompt',''))
-            if prompt:near[prompt].append(i)
+            if re.search(r'\w',prompt.replace('_','')):near[prompt].append(i)   # рамка «___» в переписке — не формулировка
             context=q.get('context','')
             if context and q.get('answers'):
                 contexts[_norm(context)].append((i,q['answers'][0]))

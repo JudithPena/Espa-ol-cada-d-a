@@ -21,6 +21,8 @@ const JS_MODULES = [
   'js/course_engine.js',
   'js/home.js',
   'js/grammar_core.js',
+  'js/grammar_forms.js',
+  'js/grammar_practice.js',
   'js/grammar_reference.js',
   'js/books_videos.js',
   'js/course_views.js',

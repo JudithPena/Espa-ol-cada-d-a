@@ -12,6 +12,8 @@
 - `js/course_engine.js`     — генерация шагов, сценарий урока, навыки SRS, звук в заданиях, ход урока
 - `js/home.js`              — шапка, панель вкладок, главный экран выбора разделов
 - `js/grammar_core.js`      — проверка ответов грамматики (`grammarResult`), политика диакритики, таблицы
+- `js/grammar_forms.js`     — поиск форм прошедших времён и ошибок в них в свободном тексте (`grammarForms`)
+- `js/grammar_practice.js`  — переписка, история, сортировка, ответ своими словами, пояснения под ошибку
 - `js/books_videos.js`      — каталог и чтение книг (`booksView`..`bookView`), раздел видео
 - `js/course_views.js`      — экраны курса, повторения, словаря, статистики и плеера урока
 - `js/app.js`               — подключение `grammar_player.js`, подгрузка статики, роутер, словарь по клику, события DOM
@@ -40,6 +42,8 @@ JS_MODULES: tuple[str, ...] = (
     "js/course_engine.js",
     "js/home.js",
     "js/grammar_core.js",
+    "js/grammar_forms.js",
+    "js/grammar_practice.js",
     "js/grammar_reference.js",
     "js/books_videos.js",
     "js/course_views.js",
