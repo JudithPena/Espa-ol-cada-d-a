@@ -201,6 +201,11 @@ const compareHTML = b => `<div class="cmp ${b.style === "small" ? "small" : "big
   ${b.note ? `<p class="cmp-note">${b.note}</p>` : ""}</div>`;
 // Пункты с эмодзи — шкала: значок на линии, мысль и плитки примеров рядом.
 const stepsHTML = st => `<ol class="tline">${st.map(c => `<li${c.icon ? "" : ' class="noicon"'}><span class="ti" aria-hidden="true">${c.icon ? esc(c.icon) : ""}</span><div class="tb">${c.html ? `<span>${c.html}</span>` : ""}${pairsHTML(c.pairs)}${exChips(c.ex)}</div></li>`).join("")}</ol>`;
+function readingTranslationHTML(translation) {
+  if (!translation) return "";
+  return `<details class="reading-translation"><summary>Перевод на русский</summary><div class="tr" lang="ru">${translation}</div></details>`;
+}
+
 function blockHTML(b) {
   // titled: подпись или название блока уже стоит в верхней части экрана (theoryStage).
   const lbl = text => b.titled ? "" : `<span class="lbl">${text}</span>`;
@@ -230,9 +235,9 @@ function blockHTML(b) {
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
-    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
-        <span class="row" style="gap:8px">${playBtn(b.say)}<button class="btn ghost sm" data-toggle-tr>Перевод</button></span></div>
-        <div class="text">${b.html}</div>${b.tr ? `<div class="tr">${b.tr}</div>` : ""}</div>`;
+    case "reading": return `<div class="reading"><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
+        ${playBtn(b.say)}</div>
+        <div class="text">${b.html}</div>${readingTranslationHTML(b.tr)}</div>`;
   }
   return "";
 }

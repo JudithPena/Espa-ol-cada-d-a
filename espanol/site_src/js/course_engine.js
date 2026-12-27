@@ -290,8 +290,9 @@ function composeHTML(st) {
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
   return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
-      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
+      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="Ваш ответ" aria-label="Ваш ответ на испанском">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
+    ${!done && st.format ? `<details class="compose-hint"><summary>Подсказка</summary><div>${esc(st.format)}</div></details>` : ""}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
     ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
@@ -901,7 +902,7 @@ function srcPanel(st) {
   // экран миссии, а задание должно помещаться без прокрутки.
   const open = s.srcOpen ?? ((b.t === "mission" && !SHORT?.matches) || WIDE?.matches);
   const body = b.t === "dialogue" ? dialogueHTML({ ...b, hidden }, false)
-    : b.t === "reading" ? `<div class="reading hide-tr"><div class="text">${b.html}</div>${b.tr && done ? `<div class="tr">${b.tr}</div>` : ""}</div>`
+    : b.t === "reading" ? `<div class="reading"><div class="text">${b.html}</div>${done ? readingTranslationHTML(b.tr) : ""}</div>`
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}

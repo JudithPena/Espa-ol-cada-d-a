@@ -184,7 +184,7 @@
 .lplay { grid-column: 2; grid-row: 1; width: 30px; height: 30px; margin: -2px -2px -4px 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: 11px; display: grid; place-items: center; }
 .msg.on .bubble { border-color: var(--accent); }
 .msg.on .lplay { background: var(--accent); color: var(--on-accent); }
-.hide-tr .bubble small, .hide-tr .reading .tr { display: none; }
+.hide-tr .bubble small { display: none; }
 .no-tts .lplay, .no-tts .dlg-play, .no-tts .dlg-speed { display: none; }
 @media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
 .spoiler { background: var(--ink); color: transparent; border-radius: 4px; cursor: pointer; transition: all .2s; }
@@ -192,6 +192,14 @@
 .reading { display: grid; gap: 10px; }
 .reading .text { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; font-size: 17px; }
 .reading .tr { color: var(--muted); font-size: 15px; }
+:is(.reading-translation, .compose-hint) { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+:is(.reading-translation, .compose-hint) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+:is(.reading-translation, .compose-hint) > summary::-webkit-details-marker { display: none; }
+:is(.reading-translation, .compose-hint) > summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:is(.reading-translation, .compose-hint)[open] > summary::after { transform: rotate(225deg); }
+:is(.reading-translation, .compose-hint) > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: inherit; }
+:is(.reading-translation, .compose-hint) > div { margin: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
 
 /* упражнения */
 .prompt { display: grid; gap: 8px; }

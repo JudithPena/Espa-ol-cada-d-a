@@ -1329,7 +1329,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .lplay { grid-column: 2; grid-row: 1; width: 30px; height: 30px; margin: -2px -2px -4px 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: 11px; display: grid; place-items: center; }
 .msg.on .bubble { border-color: var(--accent); }
 .msg.on .lplay { background: var(--accent); color: var(--on-accent); }
-.hide-tr .bubble small, .hide-tr .reading .tr { display: none; }
+.hide-tr .bubble small { display: none; }
 .no-tts .lplay, .no-tts .dlg-play, .no-tts .dlg-speed { display: none; }
 @media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
 .spoiler { background: var(--ink); color: transparent; border-radius: 4px; cursor: pointer; transition: all .2s; }
@@ -1337,6 +1337,14 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .reading { display: grid; gap: 10px; }
 .reading .text { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; font-size: 17px; }
 .reading .tr { color: var(--muted); font-size: 15px; }
+:is(.reading-translation, .compose-hint) { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+:is(.reading-translation, .compose-hint) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+:is(.reading-translation, .compose-hint) > summary::-webkit-details-marker { display: none; }
+:is(.reading-translation, .compose-hint) > summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:is(.reading-translation, .compose-hint)[open] > summary::after { transform: rotate(225deg); }
+:is(.reading-translation, .compose-hint) > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: inherit; }
+:is(.reading-translation, .compose-hint) > div { margin: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
 
 /* упражнения */
 .prompt { display: grid; gap: 8px; }
@@ -4168,8 +4176,9 @@ function composeHTML(st) {
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
   return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
-      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
+      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="Ваш ответ" aria-label="Ваш ответ на испанском">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
+    ${!done && st.format ? `<details class="compose-hint"><summary>Подсказка</summary><div>${esc(st.format)}</div></details>` : ""}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
     ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
@@ -4779,7 +4788,7 @@ function srcPanel(st) {
   // экран миссии, а задание должно помещаться без прокрутки.
   const open = s.srcOpen ?? ((b.t === "mission" && !SHORT?.matches) || WIDE?.matches);
   const body = b.t === "dialogue" ? dialogueHTML({ ...b, hidden }, false)
-    : b.t === "reading" ? `<div class="reading hide-tr"><div class="text">${b.html}</div>${b.tr && done ? `<div class="tr">${b.tr}</div>` : ""}</div>`
+    : b.t === "reading" ? `<div class="reading"><div class="text">${b.html}</div>${done ? readingTranslationHTML(b.tr) : ""}</div>`
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}
@@ -8185,6 +8194,11 @@ const compareHTML = b => `<div class="cmp ${b.style === "small" ? "small" : "big
   ${b.note ? `<p class="cmp-note">${b.note}</p>` : ""}</div>`;
 // Пункты с эмодзи — шкала: значок на линии, мысль и плитки примеров рядом.
 const stepsHTML = st => `<ol class="tline">${st.map(c => `<li${c.icon ? "" : ' class="noicon"'}><span class="ti" aria-hidden="true">${c.icon ? esc(c.icon) : ""}</span><div class="tb">${c.html ? `<span>${c.html}</span>` : ""}${pairsHTML(c.pairs)}${exChips(c.ex)}</div></li>`).join("")}</ol>`;
+function readingTranslationHTML(translation) {
+  if (!translation) return "";
+  return `<details class="reading-translation"><summary>Перевод на русский</summary><div class="tr" lang="ru">${translation}</div></details>`;
+}
+
 function blockHTML(b) {
   // titled: подпись или название блока уже стоит в верхней части экрана (theoryStage).
   const lbl = text => b.titled ? "" : `<span class="lbl">${text}</span>`;
@@ -8214,9 +8228,9 @@ function blockHTML(b) {
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
-    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
-        <span class="row" style="gap:8px">${playBtn(b.say)}<button class="btn ghost sm" data-toggle-tr>Перевод</button></span></div>
-        <div class="text">${b.html}</div>${b.tr ? `<div class="tr">${b.tr}</div>` : ""}</div>`;
+    case "reading": return `<div class="reading"><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
+        ${playBtn(b.say)}</div>
+        <div class="text">${b.html}</div>${readingTranslationHTML(b.tr)}</div>`;
   }
   return "";
 }
@@ -9158,12 +9172,6 @@ document.addEventListener("click", e => {
   if ("dlgTr" in d) return dlgTranslate(el);
   if (d.dlgRate) return dlgSetRate(+d.dlgRate);
   if (d.line != null) return dlgSolo(el.closest("[data-dlg]"), +d.line);
-  if ("toggleTr" in d) {
-    const box = el.closest("[data-dlg]"), hidden = box.querySelector("[data-hidden-text]");
-    if (hidden && hidden.hidden) { hidden.hidden = false; el.textContent = "Перевод"; return; }
-    el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
-    box.classList.toggle("hide-tr"); return;
-  }
   if ("extraPractice" in d) return startExtraPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);

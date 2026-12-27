@@ -2004,3 +2004,28 @@ test("Артикль виден в фразе, а не спрятан в про�
   assert.match(gap.q, /^Valencia está en la ___\./);
   assert.deepEqual(gap.a, ["costa"]);
 });
+
+test('перевод чтения свёрнут в уроке и при повторном показе источника', () => {
+  const run = context(site);
+  const li = idx(run, 'saludos/reading_saludos');
+  const src = run(`LESSONS[${li}].blocks.findIndex(b => b.t === 'reading')`);
+  const block = `LESSONS[${li}].blocks[${src}]`;
+  const closed = /<details class="reading-translation"><summary>Перевод на русский<\/summary>/;
+  assert.match(run(`blockHTML(${block})`), closed);
+  assert.doesNotMatch(run(`blockHTML({... ${block}, tr: ''})`), /reading-translation/);
+  run('S = {state: {}, noAudio: true}');
+  const panel = `srcPanel({li: ${li}, src: ${src}})`;
+  assert.doesNotMatch(run(panel), /reading-translation/);
+  run('S.state.result = true');
+  assert.match(run(panel), closed);
+});
+
+test('пример свободного ответа доступен только под свёрнутой подсказкой', () => {
+  const run = context(site);
+  run('S = {state: {value: "Hola"}}');
+  const html = run('composeHTML({format: "¡Buenos días, Pablo!"})');
+  assert.match(html, /placeholder="Ваш ответ" aria-label="Ваш ответ на испанском">Hola<\/textarea>/);
+  assert.match(html, /<details class="compose-hint"><summary>Подсказка<\/summary><div>¡Buenos días, Pablo!<\/div><\/details>/);
+  assert.equal(html.split('¡Buenos días, Pablo!').length, 2);
+  assert.doesNotMatch(run('composeHTML({})'), /compose-hint/);
+});
