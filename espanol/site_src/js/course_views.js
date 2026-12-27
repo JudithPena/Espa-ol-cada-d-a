@@ -173,12 +173,11 @@ function statsView() {
     <div class="st-tile st-words"><span><b>Слов встретилось</b><span><strong>${learned}</strong></span></span><span class="st-letter" lang="es" aria-hidden="true">ñ</span></div></div>
   <div class="st-main">${able}${training}${able || training ? "" : '<section class="panel"><h2>Что вы уже умеете</h2><p class="muted">Пройдите первый урок, и здесь появится, чему вы научились.</p></section>'}${reports}</div>
   <section class="panel settings"><h2>Аккаунт и настройки</h2>${accountPanel()}
-    ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
+    ${siteAccount ? `<form class="row" method="post" action="/english/">
       <span id="course-edition">Версия курса</span>
       <span class="seg edition-control" role="group" aria-labelledby="course-edition">
         <span aria-current="true">Испанский</span><button name="edition" value="english">Английский</button>
       </span>
-      <small class="edition-note muted">Английская версия пока доступна только вам.</small>
     </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>

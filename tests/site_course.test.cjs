@@ -1460,6 +1460,13 @@ test('A2: the first lesson of the level is open without A1, the rest go in order
   assert.equal(run('levelStats("A2").n > 0'), true);
 });
 
+test('approved students can switch editions without unlocking owner features', () => {
+  const run = context(site, new Map(), {siteAccount: '123'});
+  assert.equal(run('ownerAccess'), false);
+  assert.match(run('statsView()'), /action="\/english\/"[\s\S]*name="edition" value="english"/);
+  assert.doesNotMatch(context(site)('statsView()'), /name="edition"/);
+});
+
 test('owner-only unlock bypasses release gates while legacy openAll does not', () => {
   const run = context({...site, openUnits: [], preview: false});
   assert.equal(run('unitClosed(0)'), true);

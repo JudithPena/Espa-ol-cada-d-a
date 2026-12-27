@@ -18,17 +18,15 @@ const legacyScarlet = "/english/?section=books&level=C1&book=a-study-in-scarlet"
 const scarletCover = "/english/assets/sherlock-holmes/scarlet.webp";
 const readerScript = "/english/assets/book-popover.js";
 
-test("the English edition requires a verified owner and keeps its choice outside learning progress", async t => {
-  let owner = true;
-  let progressStatus = 200;
+test("the English edition is available to approved students and keeps its choice outside learning progress", async t => {
+  let status = "approved";
   const requests = [];
   t.mock.method(globalThis, "fetch", (url, options) => {
     const route = url.pathname;
     requests.push([route, options.method]);
     assert.match(options.headers.get("Cookie"), /__Host-ecd-session=test/);
-    if (route === "/site/access/status") return Response.json({status: "approved", id: "123"});
-    assert.equal(route, "/site/access/progress");
-    return Response.json({owner, progress: {xp: 83, words: {}}}, {status: progressStatus});
+    assert.equal(route, "/site/access/status");
+    return Response.json({status, id: "123"});
   });
 
   const next = () => new Response("Spanish site");
@@ -54,19 +52,11 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal((await get(readerScript, preference)).status, 401);
   assert.equal(requests.length, 0);
 
-  owner = false;
-  assert.equal((await get("/english/?section=books")).status, 403);
-  assert.equal((await get(englishBook + "&chapter=1")).status, 403);
-  assert.equal((await get(killingMoon + "&chapter=7")).status, 403);
-  assert.equal((await get(killingMoonCover)).status, 403);
-  assert.equal((await get(scarlet + "&chapter=1")).status, 403);
-  assert.equal((await get(scarletCover)).status, 403);
-  assert.equal((await get(coverPath)).status, 403);
-  assert.equal((await get(readerScript)).status, 403);
-  assert.equal((await select("english")).status, 403);
-  assert.equal(await (await get("/", `${session}; ${preference}`)).text(), "Spanish site");
-
-  owner = true;
+  status = "pending";
+  assert.equal((await get("/english/?section=books")).status, 401);
+  assert.equal((await get(coverPath)).status, 401);
+  assert.equal((await select("english")).status, 401);
+  status = "approved";
   assert.equal((await select("english", "https://example.com")).status, 403);
   assert.equal((await select("unknown")).status, 400);
   const entered = await select("english");
@@ -79,10 +69,7 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal(await (await get("/", session)).text(), "Spanish site");
 
   for (const [query, title] of [
-    ["", "English Every Day"], ["course&level=A0", "English course · A0"],
-    ["grammar", "English grammar"], ["books&level=C2", "English books · C2"],
-    ["videos&level=A0", "English videos · A0"], ["words", "English vocabulary"],
-    ["review", "English review"], ["progress", "English progress"],
+    ["", "Course levels"], ["books&level=C2", "English books · C2"], ["progress", "English progress"],
   ]) {
     const response = await get("/english/" + (query ? "?section=" + query : ""));
     assert.equal(response.status, 200);
@@ -94,10 +81,23 @@ test("the English edition requires a verified owner and keeps its choice outside
   }
   assert.equal(await (await get("/english/", session, env, "HEAD")).text(), "");
 
+  const home = await (await get("/english/")).text();
+  assert.equal([...home.matchAll(/<li aria-disabled="true">/g)].length, 6);
+  assert.match(home, /href="\/english\/\?section=books"/);
+  assert.match(home, /href="\/english\/\?section=progress"/);
+  for (const section of ["grammar", "videos", "course", "review", "words"]) {
+    assert.ok(!home.includes(`href="/english/?section=${section}`));
+    assert.equal(await (await get(`/english/?section=${section}&level=A0`)).text(), home);
+  }
   const library = await (await get("/english/?section=books&level=B2")).text();
   assert.match(library, /Jonathan Stroud · 26 chapters/);
   assert.doesNotMatch(library, /Killing Moon/);
   const levels = await (await get("/english/?section=books")).text();
+  for (const level of ["A1", "B1"]) {
+    assert.ok(!levels.includes(`&amp;level=${level}`));
+    assert.equal(await (await get(`/english/?section=books&level=${level}`)).text(), levels);
+  }
+  assert.match(levels, /<strong>A2<\/strong><small>8 books<\/small>/);
   assert.match(levels, /<strong>B2<\/strong><small>1 book<\/small>/);
   assert.match(levels, /<strong>C1<\/strong><small>1 book<\/small>/);
   assert.match(levels, /<strong>C2<\/strong><small>60 works<\/small>/);
@@ -285,10 +285,7 @@ test("the English edition requires a verified owner and keeps its choice outside
   assert.equal(exited.headers.get("Location"), "/");
   assert.match(exited.headers.get("Set-Cookie"), /Max-Age=0/);
 
-  progressStatus = 503;
-  assert.equal((await get("/english/")).status, 503);
-  assert.equal(await (await get("/", `${session}; ${preference}`)).text(), "Spanish site");
-  assert.ok(requests.every(([, method]) => method === "GET"));
+  assert.ok(requests.every(([route, method]) => route === "/site/access/status" && method === "GET"));
 });
 
 test("Killing Moon contains a continuous B2+ analysis from the prologue through chapter 54", () => {

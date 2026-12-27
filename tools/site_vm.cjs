@@ -60,7 +60,7 @@ function context(data, storage = new Map(), opts = {}) {
   const course = {grammar: [], ...structuredClone(data), ...(opts.audio ? {audio: opts.audio} : {})};
   const sandbox = {console, AbortController, __INIT_DATA__: course, ...(opts.fetch ? {fetch: opts.fetch} : {}), ...(opts.caches ? {caches: opts.caches} : {}), setTimeout: noop, clearTimeout: noop, addEventListener: noop,
     localStorage: {getItem: k => storage.get(k) || null, setItem: (k, v) => storage.set(k, v), removeItem: k => storage.delete(k)},
-    window: {addEventListener: noop, scrollTo: noop}, document: {documentElement: {classList: {toggle: noop}}, addEventListener: noop,
+    window: {addEventListener: noop, scrollTo: noop}, document: {documentElement: {dataset: {siteAccount: opts.siteAccount}, classList: {toggle: noop}}, addEventListener: noop,
       getElementById: () => null, querySelector: sel => sel === '#app' ? appNode : node, querySelectorAll: () => [], body: {appendChild: noop}},
     matchMedia: () => ({matches: false, addEventListener: noop}), navigator: {},
     location: {hostname: 'localhost'},
