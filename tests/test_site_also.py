@@ -1,4 +1,6 @@
 """also — дополнительные верные ответы заданий сайта: разбор, повторы, метки и запрет спорить с mistakes."""
+import re
+
 import pytest
 
 from espanol.course import MAX_ALSO, ContentError, VocabItem, _also, _load_synonyms, load_course
@@ -58,3 +60,25 @@ def test_synonyms_reject_unknown_cards_repeats_and_russian(tmp_path, text, messa
 def test_course_accepts_encantado_for_mucho_gusto():
     words = {w.es: w for lesson in load_course("content/site").lessons for w in lesson.vocab}
     assert {"encantado", "encantada"} <= set(words["mucho gusto"].synonyms_in_example)
+
+
+def _format_tasks(block):
+    if block.type == "write":
+        for it in block.data["items"]:
+            for x in filter(None, (it, it.get("noaudio"))):
+                yield x["format"] or block.data["format"], x["answers"]
+    elif block.type == "chat":
+        yield from ((it["format"], it["answers"]) for it in block.data["items"] if it["kind"] == "write")
+
+
+def test_input_hint_does_not_show_the_answer():
+    """Подсказка в поле ввода говорит, что писать, но не даёт готовый ответ («soy, eres или es»)."""
+    counting = re.compile(r"^(una?|dos|tres|cuatro|\d)( o (dos|más))?(, dos o tres)? (palabras?|frase|prefijo)")
+    words = lambda s: " ".join(re.findall(r"\w+", s.lower()))
+    bad = []
+    for lesson in load_course("content/site").lessons:
+        for block in lesson.blocks or []:
+            for hint, answers in _format_tasks(block):
+                shown = f" {words(counting.sub('', hint))} "
+                bad += [f"{lesson.id}: {hint} => {a}" for a in answers if words(a) and f" {words(a)} " in shown]
+    assert not bad, "\n".join(bad)
