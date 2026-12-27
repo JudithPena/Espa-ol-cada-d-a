@@ -48,6 +48,12 @@ def test_order_of_pronoun_haber_and_subject():
     assert {"han chocado dos coches", "dos coches han chocado"} <= set(news["answers"])
 
 
+def test_first_step_recalls_perfecto():
+    first = raw_unit(NUMBER)["exercises"][0]
+    recall = first["questions"][:first["stages"][1]["at"]]
+    assert [green(q) for q in recall] == [["he trabajado"], ["han traído"], ["hemos salido"]]
+
+
 def test_open_and_closed_periods_meet_in_one_phrase():
     pair = next(q for q in questions(NUMBER) if q.get("situations"))
     assert pair["answers"] == ["He perdido Perdí"]
