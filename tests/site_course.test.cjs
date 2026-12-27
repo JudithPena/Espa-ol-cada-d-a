@@ -661,6 +661,37 @@ test('listening step without its own question says what to do', () => {
   assert.doesNotMatch(body(5), /Выберите перевод\./);
 });
 
+test('the Spanish phrase and its Russian text stand on separate lines', () => {
+  const run = context(site);
+  const view = (q, explain = '') => run(`taskHTML(${JSON.stringify({q, explain})})`);
+  // Перевод — под фразой, в каком бы порядке их ни записали.
+  assert.equal(view('Как дела? Так себе. ¿Qué tal? ___.', '¿Qué tal? Regular. — Как дела? Так себе.'), '¿Qué tal? ___.<br><small>Как дела? Так себе.</small>');
+  assert.equal(view('Hola, ___ Lucía. — Привет, я Лусия.'), 'Hola, ___ Lucía.<br><small>Привет, я Лусия.</small>');
+  assert.equal(view('Чай или кофе? — Всё равно. ¿Té o café? — ___ lo mismo.'), '¿Té o café? — ___ lo mismo.<br><small>Чай или кофе? — Всё равно.</small>');
+  assert.equal(view('апельсиновый сок un zumo de ___'), 'un zumo de ___<br><small>апельсиновый сок</small>');
+  assert.equal(view('Гитара? Да! ¿La ___? ¡Sí!'), '¿La ___? ¡Sí!<br><small>Гитара? Да!</small>');
+  assert.equal(view('<b>Мой</b> дом. <b>Mi</b> ___.'), '<b>Mi</b> ___.<br><small><b>Мой</b> дом.</small>');
+  // Просьба или ситуация — над фразой; просьба к реплике без пропуска — с новой строки.
+  assert.equal(view('Я не понимаю. Добавьте отрицательное слово. No entiendo ___.'), '<small>Я не понимаю. Добавьте отрицательное слово.</small><br>No entiendo ___.');
+  assert.equal(view('Ana: ¿Adónde vas? — Ответьте: вы идёте в банк.'), 'Ana: ¿Adónde vas?<span class="qask">Ответьте: вы идёте в банк.</span>');
+  // Остаётся одной строкой: подсказка в скобках, слово внутри русского вопроса, переделка через стрелку, готовая разметка.
+  for (const q of ['Salgo ___ Madrid. (из Мадрида)', 'De ___ quiero fruta. (десерт (de postre — на десерт))', '___ (мои) padres viven en Madrid.',
+    'Что значит «el vino tinto»?', 'Nacionalidad: — вы украинка.', 'aparecer, но наоборот → ___', '¿___? Es Pablo.<br><small>Он? Это Пабло.</small>', 'Mi hermano ___ alto.'])
+    assert.equal(view(q), q);
+  // Во всём курсе после разделения в испанской строке нет русского (кроме скобок), а ключ задания прежний.
+  const split = run('splitTask'), plain = s => s.replace(/<[^>]*>/g, '').replace(/«[^«»]*»/g, '');
+  const noHints = s => s.replace(/\([^()]*\)/g, '').replace(/\([^()]*\)/g, '');
+  let n = 0;
+  for (const L of site.lessons) for (const b of L.blocks) if (['write', 'choose'].includes(b.t)) for (const it of b.items) {
+    const t = split(it.q, it.explain);
+    if (t) { n++; assert.doesNotMatch(noHints(plain(t.es)), /[а-яё]/i, `${L.id}: ${it.q}`); }
+    else if (it.q.includes('___') && !/→|<br/.test(it.q)) assert.doesNotMatch(noHints(plain(it.q)), /[а-яё]{3}.*[.?!…] .*[a-záéíóúñ]{3}/i, `${L.id}: не разделено «${it.q}»`);
+  }
+  assert.ok(n > 4000, `разделено ${n}`);
+  const i = idx(run, 'presentarse/repaso_saludos_1');
+  assert.ok(run(`(startLesson(${i}), S.steps.every(st => /^presentarse\\/repaso_saludos_1\\|/.test(st.key || 'presentarse/repaso_saludos_1|') && !/<small/.test(st.q || '')))`));
+});
+
 test('gap input without an instruction in its heading says to fill the gap', () => {
   // Просьба автора (27 декабря 2026): у карточки «¿___? Es Pablo.» не было ни заголовка, ни задания.
   const run = context(site);

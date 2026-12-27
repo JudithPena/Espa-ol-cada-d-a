@@ -322,9 +322,9 @@ function stepBody(st) {
       else if (st.mode === "rec") prompt = `<span class="kicker">Что значит</span><div class="q"><span>${esc(st.word.es)}</span>${playBtn(st.say)}</div>`;
       else if (st.mode === "prod") prompt = `<span class="kicker">Как по-испански</span><div class="q">${esc(st.word.ru)}</div>`;
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
-        ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
+        ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${taskHTML(st)}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
         ${st.say ? listenHTML(st.say) : ""}
-        ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и выберите")}`;
+        ${st.q && !st.lines?.length ? `<div class="q qtext">${taskHTML(st)}</div>` : listenTask(st, "Послушайте и выберите")}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
       if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return stage(prompt);   // без звука варианты не показываем: угадывать нечего
       // Колонки — только когда ряд выходит полным: три коротких варианта в ряд, два или четыре — парами.
@@ -351,7 +351,7 @@ function stepBody(st) {
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
-      const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и напишите");
+      const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${taskHTML(st)}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
       const gt = gapTitle(st), head = `${srcPanel(st)}${kickerOf(gt ? {...st, title: gt, bare: false} : st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}

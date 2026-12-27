@@ -43,6 +43,9 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .prompt { gap:14px; }
 [data-lesson-view] .prompt .q { font:750 22px/1.35 var(--body); text-wrap:pretty; }
 [data-lesson-view] .prompt .q.qtext { display:block; }
+/* Русский текст рядом с испанской фразой: своя строка, помельче и спокойнее. */
+[data-lesson-view] .prompt .q small { display:inline-block; margin-block:6px; font-size:.8em; font-weight:550; line-height:1.4; color:var(--l-soft,var(--muted)); }
+[data-lesson-view] .prompt .q .qask { display:block; margin-top:10px; }
 [data-lesson-view] .slead { font-size:20px; font-weight:700; line-height:1.4; }
 [data-lesson-view][data-lesson-view=theory] .prompt:not(:last-child) .slead { font-size:18px; }
 [data-lesson-view] .answers { display:grid; gap:16px; align-content:start; }

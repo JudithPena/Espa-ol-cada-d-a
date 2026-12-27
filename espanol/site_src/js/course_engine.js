@@ -1017,6 +1017,48 @@ function gapTitle(st) {
   const fill = (st.li != null && LESSONS[st.li] ? practiceTexts(st.li) : PRACTICE_RU).fill;
   return shown ? `${shown} · ${fill}` : fill;
 }
+// Испанская фраза и русский текст задания — на разных строках (просьба автора, 28 декабря 2026). В данных они идут подряд:
+// «Как дела? ¿Qué ___?» или «¿Qué ___? — Как дела?». Только показ: сам st.q остаётся ключом задания и прогресса.
+//   перевод            → испанская фраза крупно, под ней перевод помельче, как у пропуска из карточки слова;
+//   ситуация к пропуску → помельче над фразой: её читают первой («Пабло упал со стула. ¡Que no te ___ mucho!»);
+//   реплика и просьба  → просьба с новой строки («Ana: ¿Adónde vas? — Ответьте: …»).
+// Подсказка в скобках остаётся в строке: «Salgo ___ Madrid. (из Мадрида)».
+const CYR = /[а-яё]/i, LAT = /[a-záéíóúüñ]/i;
+const blank = (s, re, by = " ") => s.replace(re, x => by.repeat(x.length));
+const bareHints = s => blank(blank(s, /\([^()]*\)/g), /\([^()]*\)/g);   // скобка в скобке: «(человек (всегда женского рода))»
+const sentenceMarks = s => bareHints(s).replace(/…/g, ".").replace(/[^.?!:;]/g, "");
+const lettersOf = s => s.replace(/<[^>]*>/g, "").toLowerCase().replace(/[^a-zа-яё\d]/g, "");
+const wholeTags = s => (s.match(/<[a-z]/gi) || []).length === (s.match(/<\//g) || []).length;
+function splitTask(q, explain = "") {
+  const html = String(q || ""), text = blank(html, /<[^>]*>|&[#\w]+;/g, "\u0001"), bare = blank(bareHints(text), /«[^«»]*»(?= en español)/g), gap = text.includes("___");
+  if (/<br|<small|→/.test(html) || !CYR.test(bare) || !LAT.test(bare)) return null;
+  const cut = (at, skip = 0) => [html.slice(0, at).trim(), html.slice(at + skip).trim()];
+  const ok = parts => parts.every(x => x && wholeTags(x));
+  // «ES — RU»: слева нет русских слов, справа — русский текст без пропуска.
+  for (let at = text.indexOf(" — "); at >= 0; at = text.indexOf(" — ", at + 1)) {
+    if (CYR.test(blank(bare.slice(0, at), /«[^«»]*»/g))) break;
+    if (!LAT.test(text.slice(0, at)) || !/^[^\p{L}_]*[а-яё]/iu.test(text.slice(at + 3)) || text.slice(at).includes("___")) continue;
+    const [es, ru] = cut(at, 3);
+    // Без пропуска делим только реплику и просьбу, а не «Nacionalidad: — вы украинка».
+    if (ok([es, ru]) && (gap || /^[«А-ЯЁ]/.test(ru))) return {kind: gap ? "translation" : "reply", es, ru};
+  }
+  if (!gap) return null;
+  // «RU ES»: граница — конец предложения после последнего русского слова, а если его нет («апельсиновый сок un zumo de ___»), первая испанская буква.
+  const last = bare.search(/[а-яё][^а-яё]*$/i) + 1, rest = bare.slice(last);
+  const end = rest.match(/^[^¿¡_]*?[.?!…:][»”"\u0001]*\s+/), word = rest.search(/[¿¡«\u0001]*[a-záéíóúüñ_]/i);
+  const at = last + (end && (rest.slice(0, end[0].length).match(/[a-záéíóúüñ]+/gi) || []).length < 2 ? end[0].length : word);
+  if (word < 0 || !text.slice(at).includes("___") || text.slice(0, at).includes("___")) return null;
+  const [ru, es] = cut(at);
+  if (!ok([ru, es])) return null;
+  const same = lettersOf(explain).includes(lettersOf(ru)) || sentenceMarks(blank(ru, /<[^>]*>/g)) === sentenceMarks(blank(es, /<[^>]*>/g));
+  return {kind: same ? "translation" : "context", es, ru};
+}
+function taskHTML(st) {
+  const t = splitTask(st.q, st.explain);
+  if (!t) return st.q;
+  if (t.kind === "translation") return `${t.es}<br><small>${t.ru}</small>`;
+  return t.kind === "context" ? `<small>${t.ru}</small><br>${t.es}` : `${t.es}<span class="qask">${t.ru}</span>`;
+}
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
 const wordPic = es => { const w = WORDS.get(es); return !w ? "" : w.img ? `<img class="qpic" src="${w.img}" alt="">` : blankPic(w, "qpic"); };
