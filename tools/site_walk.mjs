@@ -83,7 +83,7 @@ async function act(page, mistakes) {
         click(`[data-sg="${want}"]`); return 'sort';
       }
       case 'build': {
-        const want = (s.cands || [st.es.split(' ')])[0][s.n], key = t => String(t).toLowerCase().replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, '');
+        const want = (s.cands || [st.es.split(' ')])[0][s.n], key = t => String(t).toLowerCase().replace(/^[¿¡"«—–]+|[.,;:!?"»…—–]+$/g, '');
         if (mistakes && !s.err) { const bad = s.tiles.findIndex((t, j) => !s.used[j] && key(t) !== key(want)); if (bad >= 0) { click(`[data-pick="${bad}"]`); return 'build-wrong'; } }
         click(`[data-pick="${s.tiles.findIndex((t, j) => !s.used[j] && key(t) === key(want))}"]`); return 'build';
       }

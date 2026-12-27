@@ -1827,6 +1827,87 @@ test('build tiles keep names capitalized even when the course has the same ordin
   assert.ok(tiles('¿Quién es? — Es Carlos.').every(t => t !== 'Es' && t !== 'Quién'));
 });
 
+// Просьба автора 27 декабря 2026: тире между репликами ученик не ставит — его показывает сама страница.
+test('сборка фразы: тире — не плитка, в готовой фразе оно стоит само, неверный порядок не принимается', () => {
+  const run = context(site);
+  run(`startLesson(${idx(run, 'saludos/repaso_saludos')}); S.at = S.steps.findIndex(s => s.type === "build" && /García/.test(s.es)); S.state = null; playerView()`);
+  const line = () => run('stepBody(S.steps[S.at])').match(/<div class="answer-line">([\s\S]*?)<\/div>/)[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).join(' ');
+  const pick = t => run(`buildPick(S.state.tiles.findIndex((x, j) => !S.state.used[j] && tileKey(x) === ${JSON.stringify(t)}))`);
+  assert.deepEqual(J(run, 'S.state.tiles.slice().sort()'), ['García', 'de', 'nada', 'no', 'pasa', 'perdón', 'señor']);
+  pick('perdón'); pick('señor'); pick('garcía');
+  assert.equal(line(), '¡Perdón, señor García! —', 'тире появилось само');
+  pick('pasa');
+  assert.deepEqual([run('S.state.n'), run('S.state.miss')], [3, 1], 'после García нужно no, а не pasa');
+  run('hint()');
+  assert.equal(run('S.state.tiles[S.state.hint]'), 'no', 'подсказка указывает на слово, а не на тире');
+  pick('no'); pick('pasa'); pick('nada');
+  assert.equal(line(), '¡Perdón, señor García! — No pasa nada.');
+  assert.equal(run('S.state.result'), 'helped');
+  assert.match(run('stepFoot(S.steps[S.at])'), /<span class="ans">¡Perdón, señor García! — No pasa nada\.<\/span>/);
+  assert.equal(run('solvedSay(S.steps[S.at])'), '¡Perdón, señor García! — No pasa nada.', 'озвучка — вся фраза, как записана');
+  // Тире, приклеенное к слову, на плитку тоже не попадает; в другом порядке знак встаёт на своё место.
+  assert.ok(J(run, 'buildTiles({es: "—Ya has fregado, ¿no? —De eso nada."}, [])').every(t => !/[—–]/.test(t)));
+  session(run, {type: 'build', es: 'Sí. — Vale, Ana.', alt: ['Vale, Ana. — Sí.'], extra: [], ru: 'x'}, null);
+  run('playerView()');
+  pick('vale'); pick('ana'); pick('sí');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('solvedSay(S.steps[0])'), 'Vale, Ana. — Sí.');
+  // «Мастер фраз»: тире видно сразу и пустой клеткой не выглядит.
+  const mf = run('mfSlots({es: "¿Qué tal? — Vamos tirando."}, {n: 0})');
+  assert.match(mf, /<span class="tok-mark">—<\/span>/);
+  assert.equal(mf.match(/class="slot/g).length, 4);
+});
+
+test('весь курс: в каждой сборке фразы плитки — только слова, и фраза собирается целиком', () => {
+  const run = context(site);
+  const res = J(run, `(() => {
+    const bad = [], phrases = new Set(), steps = [];
+    LESSONS.forEach((L, i) => {
+      for (const b of L.blocks) if (b.t === "build" || b.t === "chat") {
+        const groups = Math.max(1, ...(b.items || []).map(it => (b.items || []).filter(x => it.vg != null && x.vg === it.vg).length));
+        for (let n = 0; n < groups; n++) { P.ctl = {[L.id]: {n}}; steps.push(...blockSteps(b, i)); }   // и варианты для пересдачи
+      }
+      for (const w of L.words) for (const v of [1, 3, 5]) steps.push(practicePrompt(w, v, i));   // сборка из карточек слов
+      for (const [es, ru] of L.sentences) steps.push({ type: "build", es, ru });                 // урок без сценария
+    });
+    P.ctl = {};
+    for (const st of steps) {
+      if (st.type !== "build" || buildWords(st.es).length < 2) continue;
+      const id = st.es + "|" + (st.extra || []);
+      if (phrases.has(id)) continue;
+      phrases.add(id);
+      for (const want of buildPhrases(st)) {
+        S = newSession({ kind: "review", pool: [], steps: [st] }); playerView();
+        const s = S.state;
+        if (s.tiles.some(t => !/[\\p{L}\\p{N}]/u.test(t) || Array.isArray(st.alt) && /[—–]/.test(t))) bad.push("плитка: " + st.es);
+        const words = buildWords(want), wrong = s.tiles.findIndex(t => s.cands.every(c => tileKey(c[0]) !== tileKey(t)));
+        if (wrong >= 0) { buildPick(wrong); if (s.n || !s.miss) bad.push("принят неверный порядок: " + st.es); }
+        for (const w of words) buildPick(s.tiles.findIndex((t, j) => !s.used[j] && tileKey(t) === tileKey(w)));
+        if (!["good", "helped"].includes(s.result) || solvedSay(st) !== want) bad.push("не собирается: " + want);
+      }
+    }
+    return { bad, n: phrases.size };
+  })()`);
+  assert.deepEqual(res.bad, []);
+  assert.ok(res.n > 1800, `проверено фраз: ${res.n}`);
+});
+
+test('грамматика: плитка — слово, а не отдельный знак, и тире в ответе из плиток не требуется', () => {
+  const dir = path.join(ROOT, 'content/grammar');
+  let n = 0;
+  const walk = (o, file) => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o.tiles)) {
+      n++;
+      for (const t of o.tiles) assert.match(t, /[\p{L}\p{N}]/u, `${file}: ${o.tiles}`);
+      for (const a of o.answers) assert.doesNotMatch(a, /(^|\s)[^\p{L}\p{N}\s]+(\s|$)/u, `${file}: ${a}`);
+    }
+    Object.values(o).forEach(v => walk(v, file));
+  };
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')), file);
+  assert.ok(n > 300, `заданий с плитками: ${n}`);
+});
+
 test("Русская «с» вместо латинской «c» и невидимые знаки не делают верный ответ ошибкой", () => {
   const c = context(site);
   const res = (a, typed) => J(c, `writeResult({ type: "write", a: ${JSON.stringify(a)}, mistakes: {} }, ${JSON.stringify(typed)})`);

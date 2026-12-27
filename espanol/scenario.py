@@ -30,7 +30,12 @@ def _exact(text: str) -> str:
 
 def _tile(token: str) -> str:
     """Плитка «Соберите фразу» без регистра и знаков по краям: так её сравнивает страница."""
-    return re.sub(r"^[¿¡\"«]+|[.,;:!?\"»…]+$", "", token.lower())
+    return re.sub(r"^[¿¡\"«—–]+|[.,;:!?\"»…—–]+$", "", token.lower())
+
+
+def _tile_words(text: str) -> list[str]:
+    """Слова фразы, из которых страница делает плитки: тире и другие отдельные знаки она ставит сама."""
+    return [t for t in text.split() if any(ch.isalnum() for ch in t)]
 
 
 def _tokens(text: str) -> list[str]:
@@ -85,11 +90,11 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
             out.append("sort: карточка повторяется — у неё будет две верные группы")
     elif t == "build":
         for it in d["items"]:
-            words = it["es"].split()
+            words = _tile_words(it["es"])
             if not 2 <= len(words) <= 10:
                 out.append(f"build: во фразе нужно от 2 до 10 слов — {it['es']!r}")
             for alt in it["alt"]:
-                if sorted(map(_tile, alt.split())) != sorted(map(_tile, words)):
+                if sorted(map(_tile, _tile_words(alt))) != sorted(map(_tile, words)):
                     out.append(f"build: другой порядок должен состоять из тех же плиток — {alt!r}")
             if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                 out.append(f"build: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
@@ -104,11 +109,11 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
                 if not 2 <= len(keys) <= MAX_OPTIONS or len(set(keys)) != len(keys):
                     out.append(f"{where}: нужно от 2 до {MAX_OPTIONS} разных вариантов")
             elif it["kind"] == "build":
-                words = it["es"].split()
+                words = _tile_words(it["es"])
                 if not 2 <= len(words) <= 10:
                     out.append(f"{where}: во фразе нужно от 2 до 10 слов — {it['es']!r}")
                 for alt in it["alt"]:
-                    if sorted(map(_tile, alt.split())) != sorted(map(_tile, words)):
+                    if sorted(map(_tile, _tile_words(alt))) != sorted(map(_tile, words)):
                         out.append(f"{where}: другой порядок должен состоять из тех же плиток — {alt!r}")
                 if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                     out.append(f"{where}: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
