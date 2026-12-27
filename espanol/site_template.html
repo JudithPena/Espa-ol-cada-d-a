@@ -4385,7 +4385,9 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   // Другие верные переводы карточки (content/site/synonyms.yaml): в примере — только те, что подходят к фразе.
   const also = w.also || [], fit = (w.fit || []).map(k => also[k]);
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
-  if (simple && example && variant % 3 !== 1 && !recall) {
+  // «В Мексике официанта называют mesero»: перевод сам называет ответ — такой пропуск не строим.
+  const given = example && lettersOf(example[1]).includes(lettersOf(w.es.replace(GAP_ARTICLE, "")));
+  if (simple && example && variant % 3 !== 1 && !recall && !given) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
     const end = at + w.es.length, lead = w.es.match(GAP_ARTICLE)?.[0].length || 0;   // артикль остаётся в фразе
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
