@@ -344,7 +344,7 @@ function stepBody(st) {
         `${mfSlots(st, S.state)}
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
-      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
+      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : "";
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
@@ -450,21 +450,12 @@ function buildPick(k) {
   }
   render();
 }
-// Нейтральная пометка к итогу задания: сколько ошибок ученик исправил сам и сколько было подсказок.
-function fixNote(st, s) {
-  const parts = [];
-  const miss = st.type === "write" ? (s.tries > 1 ? 1 : 0) : s.miss || 0;
-  if (miss) parts.push(`${st.type === "mf" ? "исправлено букв" : "исправлено ошибок"}: ${miss}`);
-  if (s.helps) parts.push(`подсказок: ${s.helps}`);
-  if (s.peek) parts.push("текст открыт как подсказка");
-  return parts.length ? `<span class="fix">${parts.join(" · ").replace(/^./, c => c.toUpperCase())}</span>` : "";
-}
 function hint() {
   const st = S.steps[S.at], s = S.state;
   s.err++; s.helps++;
   if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [tokens(st)])[0][s.n]) && !s.used[j]); return render(); }
   s.n++; s.opened = (s.opened || 0) + 1; s.here = 0; s.flash = false; s.hint = false; mfSkip(st, s);   // мастер фраз: открыть слово
-  // Все слова открыла система — ответ показан; иначе фраза собрана с подсказкой.
+  // Все слова открыла система — ответ показан; иначе фразу собрал ученик.
   const words = tokens(st).filter(firstLetter).length;
   if (s.n >= tokens(st).length) return answer(false, st, { requeue: false, solved: true, helped: true, revealed: s.opened >= words });
   $(".mf").outerHTML = mfSlots(st, s); $("#letter")?.focus();
@@ -492,17 +483,17 @@ function stepFoot(st) {
     const ex = st.explain ? `<span class="ex">${st.explain}</span>` : "";
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";
-    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : st.type === "write" && s.tries > 1 ? "Верно со второй попытки" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
+    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
       : partial ? `Частично верно · ${s.helps ? "0,25 балла с подсказкой" : "0,5 балла"}`
-      : helped ? (co ? "Сравните с образцом" : "Готово с подсказкой")
+      : helped ? "Сравните с образцом"
       : shown ? (co ? "Образец" : "Ответ показан")
       : "Ошибка";
     const again = s.requeued === "near" ? `<span class="ex">Посмотрите ${srcOf(st)?.t === "reading" ? "текст" : "диалог"} ещё раз — вопрос повторится сразу.</span>`
       : s.requeued === "end" ? `<span class="ex">Это задание вернётся в конце урока.</span>` : "";
-    const rule = !good || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
+    const rule = !good || s.helps || s.peek || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
     const cls = good ? "good" : helped || partial ? "almost" : shown ? "shown" : "bad";
     return `<div class="pfoot ${cls}"><div class="wrap">
-      <div class="fb"><h3>${title}</h3>${solved && !co ? fixNote(st, s) : ""}${right}${ex}${again}${rule}</div>
+      <div class="fb"><h3>${title}</h3>${right}${ex}${again}${rule}</div>
       <button class="btn wide ${good ? "good" : ""}" data-next>Продолжить</button></div></div>`;
   }
   if (st.type === "build" || st.type === "mf") {
@@ -581,13 +572,13 @@ function resultView() {
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
     <div class="rtop"><span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
-    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
+    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}${r.reduced ? `<p class="muted">В итоговой проверке ответ с исправлением даёт половину балла, с подсказкой — четверть.</p>` : ""}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div></div>
+    ${control ? "" : `<div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>верных ответов</span></div></div>`}</div>
     <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
-    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
+    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить минимум на 70 % заданий и выполнить задания на слух."}</span>
       ${r.extra?.length ? `<button class="btn wide" data-extra-practice>Потренироваться · ${r.extra.length === 2 ? "2 задания" : "1 задание"}</button>` : ""}${again}</div>` : ""}
     ${L?.goal && lesson && r.passed && !failed && confirmed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}

@@ -145,7 +145,7 @@ for (const width of widths) {
     const ok = res && !errors.length && !wide && !bad;
     total.graded += ms.graded; total.scroll += ms.scroll;
     if (!ok) failures++;
-    console.log(`${ok ? '✓' : '✗'} ${width}px ${id}: ${n} действий, ${res ? `итог: ${res.passed ? 'засчитан' : 'не засчитан'}, оценено ${res.graded}, с первой попытки ${Math.round(res.acc * 100)} %${res.noaudio ? `, без звука ${res.noaudio}` : ''}` : 'не дошёл до итога'}${wide ? `, горизонтальная прокрутка на ${wide} шагах` : ''}`);
+    console.log(`${ok ? '✓' : '✗'} ${width}px ${id}: ${n} действий, ${res ? `итог: ${res.passed ? 'засчитан' : 'не засчитан'}, оценено ${res.graded}, верных ответов ${Math.round(res.acc * 100)} %${res.noaudio ? `, без звука ${res.noaudio}` : ''}` : 'не дошёл до итога'}${wide ? `, горизонтальная прокрутка на ${wide} шагах` : ''}`);
     errors.splice(0).forEach(e => console.log('   ошибка:', e));
     if (measure) {
       console.log(`   замеры: заданий ${ms.graded}, с прокруткой ${ms.scroll}`);
