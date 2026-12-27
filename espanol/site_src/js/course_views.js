@@ -319,7 +319,7 @@ function stepBody(st) {
       else if (st.mode === "choose") prompt = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и выберите" : st.lines?.length ? "Что ответить?" : "Выберите ответ")}
         ${st.img ? questionPic(st.img) : ""}${convHTML(st)}${st.q && st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}${st.lines?.length ? chatHTML(st) : ""}
         ${st.say ? listenHTML(st.say) : ""}
-        ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : ""}`;
+        ${st.q && !st.lines?.length ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и выберите")}`;
       else prompt = `<span class="kicker">Послушайте и выберите</span><div class="listen"><div class="row2">${playBtn(st.say, "big")}${slowBtn(st.say)}</div></div>`;
       if (st.mode === "choose" && st.say && !audioOK(st) && !s.result) return stage(prompt);   // без звука варианты не показываем: угадывать нечего
       // Колонки — только когда ряд выходит полным: три коротких варианта в ряд, два или четыре — парами.
@@ -340,13 +340,13 @@ function stepBody(st) {
     }
     case "mf":
       if (!st.noaudioUsed && !audioOK(st) && !S.state.result) return stage(`<span class="kicker">Мастер фраз</span>${listenHTML(st.es)}`);
-      return stage(`<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div>`}`,
+      return stage(`<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}Мастер фраз</span>${st.noaudioUsed ? `<div class="q qtext">Соберите по-испански: ${esc(st.ru)}</div>` : `<div class="listen"><div class="row2">${playBtn(st.es, "big")}${slowBtn(st.es)}</div></div><div class="q qtext">Соберите услышанную фразу: вводите первую букву каждого слова.</div>`}`,
         `${mfSlots(st, S.state)}
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
-      const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : "";
+      const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
       const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}

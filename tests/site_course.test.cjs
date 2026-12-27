@@ -635,6 +635,25 @@ test('приёмка 3: hidden listening dialogue — replay is free, the transc
   assert.equal(run('S.state.result'), 'helped');
 });
 
+test('listening step without its own question says what to do', () => {
+  // Просьба автора (27 декабря 2026): под заголовком «Диктант и перевод» не было сказано, что запись нужно записать.
+  const data = mini([{id: 'dict', kind: 'listening', version: 2, goal: 'g', blocks: [
+    {write: {title: 'Диктант и перевод', items: [{say: 'sí', a: 'sí'}, {q: 'Как по-испански «нет»?', a: 'no'}]}},
+    {write: {title: 'Послушайте и напишите', items: [{say: 'no', a: 'no'}]}},
+    {choose: {title: 'Повторение', items: [{say: 'Hola.', options: 'Hola. | Adiós.'}, {say: 'Adiós.', options: 'пока | привет'}]}},
+    {choose: {title: 'Послушайте и выберите перевод', items: [{say: 'Gracias.', options: 'спасибо | пока'}]}},
+  ]}]);
+  const run = context(data, new Map(), {audio: {'sí': 'a1', 'no': 'a2', 'Hola.': 'a3', 'Adiós.': 'a4', 'Gracias.': 'a5'}});
+  run('startLesson(1); playerView()');
+  const body = k => run(`stepBody(S.steps[${k}])`);
+  assert.match(body(0), /Напишите, что вы слышите\./);
+  assert.doesNotMatch(body(1), /что вы слышите/, 'у задания со своим вопросом инструкция своя');
+  assert.doesNotMatch(body(2), /что вы слышите/, 'заголовок уже говорит, что делать');
+  assert.match(body(3), /Выберите, что вы слышите\./);
+  assert.match(body(4), /Выберите перевод\./);
+  assert.doesNotMatch(body(5), /Выберите перевод\./);
+});
+
 test('приёмка 8: listening without any audio is never 100 % — status, alternative, deferred, retry', () => {
   const data = mini([{id: 'dict', kind: 'listening', version: 2, goal: 'g', blocks: [
     {write: {title: 'Диктант', items: [

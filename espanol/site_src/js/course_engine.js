@@ -992,6 +992,22 @@ function chatHTML(st) {
 const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.chat.title || "Разговор"} · ${Math.min(st.chat.k + 1, st.chat.n)} из ${st.chat.n}</span>`
   : st.bare && !st.review && !st.mission ? ""
   : `<span class="kicker">${st.noaudioUsed ? "🔇 Без звука · " : ""}${st.review ? `🔁 Повторим${SKILLS[st.reviewTag] ? ": " + esc(SKILLS[st.reviewTag].title) : ""} · ` : st.mission ? `🎯 ${st.mission} · ` : ""}${st.title || fallback}</span>`;
+// Задание на слух без своего вопроса получает явную инструкцию, если заголовок блока её не даёт: «Диктант и перевод»
+// не говорит, что делать с записью (просьба автора, 27 декабря 2026). Вариант «Нет возможности слушать» берёт свой вопрос.
+function listenTask(st, fallback) {
+  if (!st.say || st.q) return "";
+  const t = (st.chat ? "" : st.title || fallback || "").toLowerCase();
+  let text;
+  if (st.type === "write") {
+    if (/напишите|запишите/.test(t)) return "";
+    text = st.as ? "Запишите цифрами, что вы слышите." : "Напишите, что вы слышите.";
+  } else {
+    const ru = (st.plain || st.options || []).some(o => /[А-Яа-яЁё]/.test(o));
+    if (ru ? /перевод/.test(t) : /услыш|послушайте и выберите/.test(t)) return "";
+    text = ru ? "Выберите перевод." : "Выберите, что вы слышите.";
+  }
+  return `<div class="q qtext">${text}</div>`;
+}
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
 const wordPic = es => { const w = WORDS.get(es); return !w ? "" : w.img ? `<img class="qpic" src="${w.img}" alt="">` : blankPic(w, "qpic"); };
