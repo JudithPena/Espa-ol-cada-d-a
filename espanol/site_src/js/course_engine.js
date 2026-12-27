@@ -215,11 +215,11 @@ function openSteps(b, li, k) {
 // Лента разговора: реплики собеседника и ответы ученика (свой верный ответ или образец), по ходам.
 const chatVoice = st => st.chat?.cast?.[st.chat.who] || {};
 function chatRecord(st, s) {
-  const own = ["good", "helped"].includes(s.result);
+  const own = s.result === "good";
   let me = st.type === "build" ? st.es : st.type === "mc" ? st.plain[st.correct]
     : st.type === "write" ? (own && s.match ? s.match : st.a[0])
-    : own && s.passed ? String(s.value || "").trim() : st.sample;
-  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !(own && (st.type !== "compose" || s.passed)) };
+    : own ? String(s.value || "").trim() : st.sample;
+  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !own };
 }
 function convHTML(st, all = false) {
   if (!st.chat) return "";
@@ -290,8 +290,9 @@ function composeHTML(st) {
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
   return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
-      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
+      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="Ваш ответ" aria-label="Ваш ответ на испанском">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
+    ${!done && st.format ? `<details class="compose-hint"><summary>Подсказка</summary><div>${esc(st.format)}</div></details>` : ""}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
     ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
@@ -434,7 +435,7 @@ function saveLessonDraft() {
   try {
     localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify({
       id: L.id, v: L.version || 1, n: S.steps.length, at: S.at,
-      firstTry: S.firstTry, fixed: S.fixed, graded: S.graded,
+      graded: S.graded,
       noAudio: S.noAudio, noAudioUsed: S.noAudioUsed, outcomes: S.outcomes,
     }));
   } catch (e) {}
@@ -462,8 +463,6 @@ function applyLessonDraft(L, opts) {
   }
   if (d.at >= S.steps.length) return;
   S.at = d.at;
-  S.firstTry = d.firstTry || 0;
-  S.fixed = d.fixed || 0;
   S.graded = d.graded || 0;
   S.noAudio = !!d.noAudio;
   S.noAudioUsed = d.noAudioUsed || 0;
@@ -473,7 +472,7 @@ function applyLessonDraft(L, opts) {
 }
 // Новое занятие: счётчики результата. outcomes — исходы первых попыток (для итога, контроля и навыков).
 function newSession(props) {
-  return { at: 0, firstTry: 0, graded: 0, fixed: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
+  return { at: 0, graded: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
@@ -890,7 +889,7 @@ const ruleHTML = st => {
 };
 // Источник задания (диалог, текст или условие миссии) прямо в задании: «Слушать ещё раз» и «Показать диалог».
 // Повторное прослушивание ошибкой не считается. Текст скрытого (слухового) диалога до ответа — только явная
-// подсказка: задание засчитывается «с подсказкой». Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
+// подсказка (исход helped). Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
 const srcOf = st => st.src != null ? LESSONS[st.li]?.blocks[st.src] : null;
 function srcPanel(st) {
   const b = srcOf(st);
@@ -903,7 +902,7 @@ function srcPanel(st) {
   // экран миссии, а задание должно помещаться без прокрутки.
   const open = s.srcOpen ?? ((b.t === "mission" && !SHORT?.matches) || WIDE?.matches);
   const body = b.t === "dialogue" ? dialogueHTML({ ...b, hidden }, false)
-    : b.t === "reading" ? `<div class="reading hide-tr"><div class="text">${b.html}</div>${b.tr && done ? `<div class="tr">${b.tr}</div>` : ""}</div>`
+    : b.t === "reading" ? `<div class="reading"><div class="text">${b.html}</div>${done ? readingTranslationHTML(b.tr) : ""}</div>`
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}
@@ -1043,12 +1042,12 @@ const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"
 const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
 
 // Самостоятельная ошибка возвращается в конце урока в другом виде, как в Busuu: «Что значит» → «Как по-испански»
-// → на слух; у викторины перемешиваются варианты. Повтор в счёт «с первой попытки» не идёт.
+// → на слух; у викторины перемешиваются варианты. Верный ответ на повторе засчитывает задание (of — его исход).
 // Вопрос к источнику в конец урока не уходит: он повторяется сразу после своей группы, с открытым источником.
 function retryOf(st) {
   if (!st.practice && st.word && NEXT_MODE[st.mode]) {
     const q = wordQuestion(st.word, S.pool, NEXT_MODE[st.mode]);
-    if (q) return { ...q, retry: true };
+    if (q) return { ...q, retry: true, of: st.of };
   }
   if (st.type === "mc") {
     const order = shuffle(st.options.map((_, k) => k));
@@ -1058,29 +1057,32 @@ function retryOf(st) {
   return { ...st, retry: true };
 }
 // Итог задания — то, что ученик в итоге сделал, а не первая ошибка:
-//   good     — решил сам (в том числе исправив свою ошибку: зелёный, звук успеха, пометка «Исправлена 1 ошибка»);
-//   helped   — решил с подсказкой (плитка, первые буквы, текст скрытого аудио): жёлтый;
-//   revealed — ответ показала система: не засчитано как самостоятельное;
+//   good     — ответ верный, в том числе после своей ошибки или подсказки: зелёный, звук успеха, без счёта ошибок
+//              и подсказок (просьба автора 27 декабря 2026: случайное нажатие — не ошибка);
+//   helped   — письмо не выполнило условия и со второй попытки, показан образец: жёлтый;
+//   revealed — ответ показала система, ученик его не дал;
 //   bad      — ошибка.
-// ok — с первой попытки, без ошибок и подсказок: «с первой попытки» и звёзды считаются отдельно.
-// Исход первой попытки (first / fixed / helped / revealed / bad) идёт в итог контроля и в повторение навыков.
+// solved — ответ в итоге верный: по нему процент и звёзды урока и тестов тем. Исход первой попытки (first / fixed /
+// helped / revealed / bad) ученику в уроке не показываем: он нужен для балла контроля и повторения навыков.
 function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false, partial = false } = {}) {
   const s = S.state;
   helped = helped || !!s.peek || !!s.helps;
-  s.result = revealed ? "revealed" : partial ? "partial" : solved ? (helped ? "helped" : "good") : "bad";
+  s.result = revealed ? "revealed" : partial ? "partial" : !solved ? "bad" : st.type === "compose" && !s.passed ? "helped" : "good";
   if (ok && helped) ok = false;
   if (st.chat) { requeue = false; chatRecord(st, s); }
-  const outcome = ok ? "first" : s.result === "good" ? "fixed" : partial && helped ? "helped" : s.result;
+  const right = s.result === "good";
+  const outcome = ok ? "first" : right ? (helped ? "helped" : "fixed") : partial && helped ? "helped" : s.result;
+  if (st.of && right && !S.check) st.of.solved = true;   // в тестах неверный ответ остаётся неверным и после повтора
   if (!st.retry && !S.seen.has(st)) {
-    S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
+    S.seen.add(st); S.graded++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
     if (S.noAudio && srcOf(st)?.hidden) st.noaudioUsed = true;   // скрытый диалог прочитан, а не услышан
-    S.outcomes.push({ outcome, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
-
+    S.outcomes.push({ outcome, solved: right, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
+    st.of = S.outcomes.at(-1);
   }
   s.requeued = "";
   // Контроль — проверка, ошибки в нём не переспрашиваются; в тренировке ошибка возвращается один раз, не по кругу.
-  if (!ok && !["good", "helped"].includes(s.result) && requeue && !st.retry && S.check !== "control") {
+  if (!right && requeue && !st.retry && S.check !== "control") {
     const again = retryOf(st);
     if (isCtx(st)) {
       let at = S.at + 1;   // сразу после своей группы вопросов к тому же источнику
@@ -1090,15 +1092,15 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
       s.requeued = "near";
     } else { S.steps.push(again); s.requeued = "end"; }
   }
-  if (s.result === "good" || s.result === "helped") say(solvedSay(st));
+  if (right) say(solvedSay(st));
   render();
-  sfx(s.result === "good" ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
+  sfx(right ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
   // Автор просил без автоперехода: и после верного ответа — «Продолжить» и пояснение (пример, «На заметку»).
 }
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return (s.cands?.[0] || tokens(st)).join(" ");
+  if (st.type === "build") return builtPhrase(st, s);
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {
@@ -1172,17 +1174,21 @@ function enterStep() {
   if (st.type === "sort") saySortItem();
 }
 // Итог занятия. Ноль оценённых заданий — не 100 %, а «не засчитано» (например, урок только на слух без звука).
-// Контроль (check: control — итоги A0 и A1; soft — тесты тем): балл 1 / 0,5 / 0,25 / 0 за первую попытку
+// Контроль (check: control — итоги уровней): балл 1 / 0,5 / 0,25 / 0 за первую попытку
 // (с первого раза / исправил сам / с подсказкой / показан ответ или ошибка), порог PASS. Не сдан control — урок
-// не засчитан, следующий закрыт с объяснением; не сдан soft — честная оценка, но дальше пускаем.
+// не засчитан, следующий закрыт с объяснением. Уроки и тесты тем (soft) — по итоговому ответу: доля заданий, где
+// он верный (isSolved); не сдан soft — честная оценка, но дальше пускаем.
 const PASS = 0.8;
+const isSolved = o => o.solved ?? ["first", "fixed", "helped"].includes(o.outcome);   // черновики до 27 декабря — без solved
+const solvedShare = outcomes => outcomes.length ? outcomes.filter(isSolved).length / outcomes.length : 0;
 const scoreOf = outcomes => outcomes.length ? outcomes.reduce((a, o) => a + OUTCOME_SCORE[o.outcome], 0) / outcomes.length : 0;
 // «По темам» на экране итога: строка на навык. Навыки, которые проверены одними и теми же заданиями, — одна строка
-// (с двумя заголовками). Ошибка — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно); исправил сам —
-// верно. Тема слабая (красная, ✗), только когда ошибок в ней не меньше двух и верно не больше одного задания: одна
+// (с двумя заголовками). Ошибка в контроле — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно);
+// исправил сам — верно. В тесте темы ошибка — только ответ, который остался неверным. Тема слабая (красная, ✗), только
+// когда ошибок в ней не меньше двух и верно не больше одного задания: одна
 // случайная ошибка из двух — «повторить» (жёлтая, ↻), а не «слабо» (аудит MYTHOS, SYS-06). Без ошибок — ✓.
-const isWrong = o => OUTCOME_SCORE[o.outcome] < 0.5;
-function topics(outcomes) {
+function topics(outcomes, exam) {
+  const isWrong = o => exam ? OUTCOME_SCORE[o.outcome] < 0.5 : !isSolved(o);
   const by = {}, rows = new Map();
   outcomes.forEach((o, k) => { for (const tag of o.skill?.length ? o.skill : ["_"]) (by[tag] = by[tag] || []).push(k); });
   for (const [tag, ks] of Object.entries(by)) {
@@ -1190,7 +1196,7 @@ function topics(outcomes) {
     const key = ks.join(","), row = rows.get(key), li = skillLesson(tag);
     if (row) { row.tags.push(tag); row.title += " · " + SKILLS[tag].title; if (row.li < 0) row.li = li; continue; }
     const list = ks.map(k => outcomes[k]), wrong = list.filter(isWrong).length;
-    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: scoreOf(list), n: list.length, wrong,
+    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: exam ? scoreOf(list) : solvedShare(list), n: list.length, wrong,
                     weak: wrong >= 2 && list.length - wrong <= 1, li });
   }
   return [...rows.values()].sort((a, b) => b.weak - a.weak || !a.wrong - !b.wrong || a.score - b.score);
@@ -1270,7 +1276,7 @@ function finishPlacement() {
 
 function finish() {
   if (S.kind === "placement") return finishPlacement();
-  const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
+  const n = S.outcomes.length, exam = S.check === "control", acc = solvedShare(S.outcomes), score = exam ? scoreOf(S.outcomes) : acc;
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
@@ -1299,7 +1305,7 @@ function finish() {
   if (token && Date.now() - sync.last > 60e3) push(true);
   S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
-        topics: topics(S.outcomes), fixed: S.fixed };
+        topics: topics(S.outcomes, exam), reduced: exam && S.outcomes.some(o => ["fixed", "helped"].includes(o.outcome)) };
   render();
 }
 

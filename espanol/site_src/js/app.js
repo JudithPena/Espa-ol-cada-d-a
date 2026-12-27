@@ -562,12 +562,6 @@ document.addEventListener("click", e => {
   if ("dlgTr" in d) return dlgTranslate(el);
   if (d.dlgRate) return dlgSetRate(+d.dlgRate);
   if (d.line != null) return dlgSolo(el.closest("[data-dlg]"), +d.line);
-  if ("toggleTr" in d) {
-    const box = el.closest("[data-dlg]"), hidden = box.querySelector("[data-hidden-text]");
-    if (hidden && hidden.hidden) { hidden.hidden = false; el.textContent = "Перевод"; return; }
-    el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
-    box.classList.toggle("hide-tr"); return;
-  }
   if ("extraPractice" in d) return startExtraPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);

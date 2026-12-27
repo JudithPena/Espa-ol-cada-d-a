@@ -263,7 +263,7 @@ def test_unit63_recorded_audio_covers_theory_and_checked_questions(deployed):
     meta = next(u for u in shell['grammar'] if u['number'] == 63)
     unit = read(out, meta['_data'])
     recordings = unit['recordedAudio']
-    assert len(recordings) == 86
+    assert len(recordings) == 96
     for section in unit['sections']:
         for phrase, _ in section.get('examples', []):
             assert phrase in recordings

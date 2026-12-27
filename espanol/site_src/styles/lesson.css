@@ -184,7 +184,7 @@
 .lplay { grid-column: 2; grid-row: 1; width: 30px; height: 30px; margin: -2px -2px -4px 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: 11px; display: grid; place-items: center; }
 .msg.on .bubble { border-color: var(--accent); }
 .msg.on .lplay { background: var(--accent); color: var(--on-accent); }
-.hide-tr .bubble small, .hide-tr .reading .tr { display: none; }
+.hide-tr .bubble small { display: none; }
 .no-tts .lplay, .no-tts .dlg-play, .no-tts .dlg-speed { display: none; }
 @media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
 .spoiler { background: var(--ink); color: transparent; border-radius: 4px; cursor: pointer; transition: all .2s; }
@@ -192,6 +192,14 @@
 .reading { display: grid; gap: 10px; }
 .reading .text { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; font-size: 17px; }
 .reading .tr { color: var(--muted); font-size: 15px; }
+:is(.reading-translation, .compose-hint) { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+:is(.reading-translation, .compose-hint) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+:is(.reading-translation, .compose-hint) > summary::-webkit-details-marker { display: none; }
+:is(.reading-translation, .compose-hint) > summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:is(.reading-translation, .compose-hint)[open] > summary::after { transform: rotate(225deg); }
+:is(.reading-translation, .compose-hint) > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: inherit; }
+:is(.reading-translation, .compose-hint) > div { margin: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
 
 /* упражнения */
 .prompt { display: grid; gap: 8px; }
@@ -210,6 +218,7 @@
 .bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tok { border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 17px; box-shadow: 0 2px 0 var(--line); }
 .tok.used { visibility: hidden; }
+.tok-mark { align-self: center; font-weight: 700; }
 .tok.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
 .tok.hint { border-color: var(--good); background: var(--good-soft); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -305,7 +314,6 @@
 .result .rgoal { margin: -4px 0 0; }
 .panel.topics details summary { cursor: pointer; font-weight: 700; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); min-height: 40px; }
 .panel.topics details[open] summary { margin-bottom: 6px; }
-.fb .fix { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 .wfield.almost { border-color: var(--sun); background: var(--sun-soft); }
 /* A2: письмо по признакам и разговор по шагам */
 .cofield { font-size: 18px; line-height: 1.45; min-height: 112px; resize: vertical; width: 100%; font-family: inherit; }

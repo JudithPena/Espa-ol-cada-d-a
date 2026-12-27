@@ -1329,7 +1329,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .lplay { grid-column: 2; grid-row: 1; width: 30px; height: 30px; margin: -2px -2px -4px 0; border: 0; border-radius: 50%; background: none; color: var(--accent); font-size: 11px; display: grid; place-items: center; }
 .msg.on .bubble { border-color: var(--accent); }
 .msg.on .lplay { background: var(--accent); color: var(--on-accent); }
-.hide-tr .bubble small, .hide-tr .reading .tr { display: none; }
+.hide-tr .bubble small { display: none; }
 .no-tts .lplay, .no-tts .dlg-play, .no-tts .dlg-speed { display: none; }
 @media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }
 .spoiler { background: var(--ink); color: transparent; border-radius: 4px; cursor: pointer; transition: all .2s; }
@@ -1337,6 +1337,14 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .reading { display: grid; gap: 10px; }
 .reading .text { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; font-size: 17px; }
 .reading .tr { color: var(--muted); font-size: 15px; }
+:is(.reading-translation, .compose-hint) { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+:is(.reading-translation, .compose-hint) > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 8px 16px; cursor: pointer; color: var(--accent); font-weight: 700; list-style: none; }
+:is(.reading-translation, .compose-hint) > summary::-webkit-details-marker { display: none; }
+:is(.reading-translation, .compose-hint) > summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+:is(.reading-translation, .compose-hint)[open] > summary::after { transform: rotate(225deg); }
+:is(.reading-translation, .compose-hint) > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: inherit; }
+:is(.reading-translation, .compose-hint) > div { margin: 0 16px; padding: 12px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+
 
 /* упражнения */
 .prompt { display: grid; gap: 8px; }
@@ -1355,6 +1363,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tok { border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 17px; box-shadow: 0 2px 0 var(--line); }
 .tok.used { visibility: hidden; }
+.tok-mark { align-self: center; font-weight: 700; }
 .tok.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
 .tok.hint { border-color: var(--good); background: var(--good-soft); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -1450,7 +1459,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .result .rgoal { margin: -4px 0 0; }
 .panel.topics details summary { cursor: pointer; font-weight: 700; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); min-height: 40px; }
 .panel.topics details[open] summary { margin-bottom: 6px; }
-.fb .fix { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 .wfield.almost { border-color: var(--sun); background: var(--sun-soft); }
 /* A2: письмо по признакам и разговор по шагам */
 .cofield { font-size: 18px; line-height: 1.45; min-height: 112px; resize: vertical; width: 100%; font-family: inherit; }
@@ -4093,11 +4101,11 @@ function openSteps(b, li, k) {
 // Лента разговора: реплики собеседника и ответы ученика (свой верный ответ или образец), по ходам.
 const chatVoice = st => st.chat?.cast?.[st.chat.who] || {};
 function chatRecord(st, s) {
-  const own = ["good", "helped"].includes(s.result);
+  const own = s.result === "good";
   let me = st.type === "build" ? st.es : st.type === "mc" ? st.plain[st.correct]
     : st.type === "write" ? (own && s.match ? s.match : st.a[0])
-    : own && s.passed ? String(s.value || "").trim() : st.sample;
-  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !(own && (st.type !== "compose" || s.passed)) };
+    : own ? String(s.value || "").trim() : st.sample;
+  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !own };
 }
 function convHTML(st, all = false) {
   if (!st.chat) return "";
@@ -4168,8 +4176,9 @@ function composeHTML(st) {
   const list = s.fb ? `<ul class="cocheck" role="status">${s.fb.map(c => `<li class="${c.ok ? "ok" : "no"}">${c.ok ? "✓" : "○"} ${c.label}</li>`).join("")}</ul>` : "";
   const unk = done && wNorm(s.value) ? composeUnknown(s.value) : [];
   return `<div class="wbox"><small class="muted">Сначала скажите ответ вслух. Проверка учитывает отдельные признаки текста, а не всю грамматику.</small><textarea class="field cofield ${done ? (s.passed ? "right" : "") : s.flash ? "almost" : ""}" id="coans" rows="${st.words?.[0] >= 60 ? 10 : 4}" ${done ? "disabled" : ""}
-      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="${esc(st.format || "Напишите по-испански")}" aria-label="${esc(st.format || "Ваш текст")}">${esc(s.value || "")}</textarea>
+      autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" lang="es" placeholder="Ваш ответ" aria-label="Ваш ответ на испанском">${esc(s.value || "")}</textarea>
     ${done ? "" : `<div class="chars" role="group" aria-label="Испанские буквы и знаки">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
+    ${!done && st.format ? `<details class="compose-hint"><summary>Подсказка</summary><div>${esc(st.format)}</div></details>` : ""}
     ${s.fb && !done ? `<div class="wwhy" role="status">Почти готово. Дополните текст: не хватает отмеченного ○.</div>` : ""}${list}
     ${unk.length ? `<p class="counk">Этих слов нет в курсе — проверьте, что они написаны верно: <b>${unk.map(esc).join(", ")}</b></p>` : ""}
     ${done && st.simple ? sampleHTML("Образец попроще", st.simple, st.simpleRu) : ""}
@@ -4312,7 +4321,7 @@ function saveLessonDraft() {
   try {
     localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify({
       id: L.id, v: L.version || 1, n: S.steps.length, at: S.at,
-      firstTry: S.firstTry, fixed: S.fixed, graded: S.graded,
+      graded: S.graded,
       noAudio: S.noAudio, noAudioUsed: S.noAudioUsed, outcomes: S.outcomes,
     }));
   } catch (e) {}
@@ -4340,8 +4349,6 @@ function applyLessonDraft(L, opts) {
   }
   if (d.at >= S.steps.length) return;
   S.at = d.at;
-  S.firstTry = d.firstTry || 0;
-  S.fixed = d.fixed || 0;
   S.graded = d.graded || 0;
   S.noAudio = !!d.noAudio;
   S.noAudioUsed = d.noAudioUsed || 0;
@@ -4351,7 +4358,7 @@ function applyLessonDraft(L, opts) {
 }
 // Новое занятие: счётчики результата. outcomes — исходы первых попыток (для итога, контроля и навыков).
 function newSession(props) {
-  return { at: 0, firstTry: 0, graded: 0, fixed: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
+  return { at: 0, graded: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
@@ -4768,7 +4775,7 @@ const ruleHTML = st => {
 };
 // Источник задания (диалог, текст или условие миссии) прямо в задании: «Слушать ещё раз» и «Показать диалог».
 // Повторное прослушивание ошибкой не считается. Текст скрытого (слухового) диалога до ответа — только явная
-// подсказка: задание засчитывается «с подсказкой». Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
+// подсказка (исход helped). Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
 const srcOf = st => st.src != null ? LESSONS[st.li]?.blocks[st.src] : null;
 function srcPanel(st) {
   const b = srcOf(st);
@@ -4781,7 +4788,7 @@ function srcPanel(st) {
   // экран миссии, а задание должно помещаться без прокрутки.
   const open = s.srcOpen ?? ((b.t === "mission" && !SHORT?.matches) || WIDE?.matches);
   const body = b.t === "dialogue" ? dialogueHTML({ ...b, hidden }, false)
-    : b.t === "reading" ? `<div class="reading hide-tr"><div class="text">${b.html}</div>${b.tr && done ? `<div class="tr">${b.tr}</div>` : ""}</div>`
+    : b.t === "reading" ? `<div class="reading"><div class="text">${b.html}</div>${done ? readingTranslationHTML(b.tr) : ""}</div>`
     : `<p>${b.html}</p>`;
   return `<aside class="srcbox" aria-label="Источник задания">
     ${audible ? `<button class="btn ghost sm" data-src-play>▶ Слушать ещё раз</button>` : ""}
@@ -4921,12 +4928,12 @@ const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"
 const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
 
 // Самостоятельная ошибка возвращается в конце урока в другом виде, как в Busuu: «Что значит» → «Как по-испански»
-// → на слух; у викторины перемешиваются варианты. Повтор в счёт «с первой попытки» не идёт.
+// → на слух; у викторины перемешиваются варианты. Верный ответ на повторе засчитывает задание (of — его исход).
 // Вопрос к источнику в конец урока не уходит: он повторяется сразу после своей группы, с открытым источником.
 function retryOf(st) {
   if (!st.practice && st.word && NEXT_MODE[st.mode]) {
     const q = wordQuestion(st.word, S.pool, NEXT_MODE[st.mode]);
-    if (q) return { ...q, retry: true };
+    if (q) return { ...q, retry: true, of: st.of };
   }
   if (st.type === "mc") {
     const order = shuffle(st.options.map((_, k) => k));
@@ -4936,29 +4943,32 @@ function retryOf(st) {
   return { ...st, retry: true };
 }
 // Итог задания — то, что ученик в итоге сделал, а не первая ошибка:
-//   good     — решил сам (в том числе исправив свою ошибку: зелёный, звук успеха, пометка «Исправлена 1 ошибка»);
-//   helped   — решил с подсказкой (плитка, первые буквы, текст скрытого аудио): жёлтый;
-//   revealed — ответ показала система: не засчитано как самостоятельное;
+//   good     — ответ верный, в том числе после своей ошибки или подсказки: зелёный, звук успеха, без счёта ошибок
+//              и подсказок (просьба автора 27 декабря 2026: случайное нажатие — не ошибка);
+//   helped   — письмо не выполнило условия и со второй попытки, показан образец: жёлтый;
+//   revealed — ответ показала система, ученик его не дал;
 //   bad      — ошибка.
-// ok — с первой попытки, без ошибок и подсказок: «с первой попытки» и звёзды считаются отдельно.
-// Исход первой попытки (first / fixed / helped / revealed / bad) идёт в итог контроля и в повторение навыков.
+// solved — ответ в итоге верный: по нему процент и звёзды урока и тестов тем. Исход первой попытки (first / fixed /
+// helped / revealed / bad) ученику в уроке не показываем: он нужен для балла контроля и повторения навыков.
 function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false, partial = false } = {}) {
   const s = S.state;
   helped = helped || !!s.peek || !!s.helps;
-  s.result = revealed ? "revealed" : partial ? "partial" : solved ? (helped ? "helped" : "good") : "bad";
+  s.result = revealed ? "revealed" : partial ? "partial" : !solved ? "bad" : st.type === "compose" && !s.passed ? "helped" : "good";
   if (ok && helped) ok = false;
   if (st.chat) { requeue = false; chatRecord(st, s); }
-  const outcome = ok ? "first" : s.result === "good" ? "fixed" : partial && helped ? "helped" : s.result;
+  const right = s.result === "good";
+  const outcome = ok ? "first" : right ? (helped ? "helped" : "fixed") : partial && helped ? "helped" : s.result;
+  if (st.of && right && !S.check) st.of.solved = true;   // в тестах неверный ответ остаётся неверным и после повтора
   if (!st.retry && !S.seen.has(st)) {
-    S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
+    S.seen.add(st); S.graded++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
     if (S.noAudio && srcOf(st)?.hidden) st.noaudioUsed = true;   // скрытый диалог прочитан, а не услышан
-    S.outcomes.push({ outcome, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
-
+    S.outcomes.push({ outcome, solved: right, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
+    st.of = S.outcomes.at(-1);
   }
   s.requeued = "";
   // Контроль — проверка, ошибки в нём не переспрашиваются; в тренировке ошибка возвращается один раз, не по кругу.
-  if (!ok && !["good", "helped"].includes(s.result) && requeue && !st.retry && S.check !== "control") {
+  if (!right && requeue && !st.retry && S.check !== "control") {
     const again = retryOf(st);
     if (isCtx(st)) {
       let at = S.at + 1;   // сразу после своей группы вопросов к тому же источнику
@@ -4968,15 +4978,15 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
       s.requeued = "near";
     } else { S.steps.push(again); s.requeued = "end"; }
   }
-  if (s.result === "good" || s.result === "helped") say(solvedSay(st));
+  if (right) say(solvedSay(st));
   render();
-  sfx(s.result === "good" ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
+  sfx(right ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
   // Автор просил без автоперехода: и после верного ответа — «Продолжить» и пояснение (пример, «На заметку»).
 }
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return (s.cands?.[0] || tokens(st)).join(" ");
+  if (st.type === "build") return builtPhrase(st, s);
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {
@@ -5050,17 +5060,21 @@ function enterStep() {
   if (st.type === "sort") saySortItem();
 }
 // Итог занятия. Ноль оценённых заданий — не 100 %, а «не засчитано» (например, урок только на слух без звука).
-// Контроль (check: control — итоги A0 и A1; soft — тесты тем): балл 1 / 0,5 / 0,25 / 0 за первую попытку
+// Контроль (check: control — итоги уровней): балл 1 / 0,5 / 0,25 / 0 за первую попытку
 // (с первого раза / исправил сам / с подсказкой / показан ответ или ошибка), порог PASS. Не сдан control — урок
-// не засчитан, следующий закрыт с объяснением; не сдан soft — честная оценка, но дальше пускаем.
+// не засчитан, следующий закрыт с объяснением. Уроки и тесты тем (soft) — по итоговому ответу: доля заданий, где
+// он верный (isSolved); не сдан soft — честная оценка, но дальше пускаем.
 const PASS = 0.8;
+const isSolved = o => o.solved ?? ["first", "fixed", "helped"].includes(o.outcome);   // черновики до 27 декабря — без solved
+const solvedShare = outcomes => outcomes.length ? outcomes.filter(isSolved).length / outcomes.length : 0;
 const scoreOf = outcomes => outcomes.length ? outcomes.reduce((a, o) => a + OUTCOME_SCORE[o.outcome], 0) / outcomes.length : 0;
 // «По темам» на экране итога: строка на навык. Навыки, которые проверены одними и теми же заданиями, — одна строка
-// (с двумя заголовками). Ошибка — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно); исправил сам —
-// верно. Тема слабая (красная, ✗), только когда ошибок в ней не меньше двух и верно не больше одного задания: одна
+// (с двумя заголовками). Ошибка в контроле — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно);
+// исправил сам — верно. В тесте темы ошибка — только ответ, который остался неверным. Тема слабая (красная, ✗), только
+// когда ошибок в ней не меньше двух и верно не больше одного задания: одна
 // случайная ошибка из двух — «повторить» (жёлтая, ↻), а не «слабо» (аудит MYTHOS, SYS-06). Без ошибок — ✓.
-const isWrong = o => OUTCOME_SCORE[o.outcome] < 0.5;
-function topics(outcomes) {
+function topics(outcomes, exam) {
+  const isWrong = o => exam ? OUTCOME_SCORE[o.outcome] < 0.5 : !isSolved(o);
   const by = {}, rows = new Map();
   outcomes.forEach((o, k) => { for (const tag of o.skill?.length ? o.skill : ["_"]) (by[tag] = by[tag] || []).push(k); });
   for (const [tag, ks] of Object.entries(by)) {
@@ -5068,7 +5082,7 @@ function topics(outcomes) {
     const key = ks.join(","), row = rows.get(key), li = skillLesson(tag);
     if (row) { row.tags.push(tag); row.title += " · " + SKILLS[tag].title; if (row.li < 0) row.li = li; continue; }
     const list = ks.map(k => outcomes[k]), wrong = list.filter(isWrong).length;
-    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: scoreOf(list), n: list.length, wrong,
+    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: exam ? scoreOf(list) : solvedShare(list), n: list.length, wrong,
                     weak: wrong >= 2 && list.length - wrong <= 1, li });
   }
   return [...rows.values()].sort((a, b) => b.weak - a.weak || !a.wrong - !b.wrong || a.score - b.score);
@@ -5148,7 +5162,7 @@ function finishPlacement() {
 
 function finish() {
   if (S.kind === "placement") return finishPlacement();
-  const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
+  const n = S.outcomes.length, exam = S.check === "control", acc = solvedShare(S.outcomes), score = exam ? scoreOf(S.outcomes) : acc;
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
@@ -5177,7 +5191,7 @@ function finish() {
   if (token && Date.now() - sync.last > 60e3) push(true);
   S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
-        topics: topics(S.outcomes), fixed: S.fixed };
+        topics: topics(S.outcomes, exam), reduced: exam && S.outcomes.some(o => ["fixed", "helped"].includes(o.outcome)) };
   render();
 }
 
@@ -8196,6 +8210,11 @@ const compareHTML = b => `<div class="cmp ${b.style === "small" ? "small" : "big
   ${b.note ? `<p class="cmp-note">${b.note}</p>` : ""}</div>`;
 // Пункты с эмодзи — шкала: значок на линии, мысль и плитки примеров рядом.
 const stepsHTML = st => `<ol class="tline">${st.map(c => `<li${c.icon ? "" : ' class="noicon"'}><span class="ti" aria-hidden="true">${c.icon ? esc(c.icon) : ""}</span><div class="tb">${c.html ? `<span>${c.html}</span>` : ""}${pairsHTML(c.pairs)}${exChips(c.ex)}</div></li>`).join("")}</ol>`;
+function readingTranslationHTML(translation) {
+  if (!translation) return "";
+  return `<details class="reading-translation"><summary>Перевод на русский</summary><div class="tr" lang="ru">${translation}</div></details>`;
+}
+
 function blockHTML(b) {
   // titled: подпись или название блока уже стоит в верхней части экрана (theoryStage).
   const lbl = text => b.titled ? "" : `<span class="lbl">${text}</span>`;
@@ -8225,9 +8244,9 @@ function blockHTML(b) {
       return `<div class="tbl"><table><caption>${b.title || `${esc(b.verb)}${b.ru ? " — " + b.ru : ""}`}${practice ? '<button class="ac-practice" data-practice>Скрыть формы</button>' : ""}</caption>${b.forms.map((f, k) => `<tr><td class="muted">${who[k]}</td><td class="es">${form(f)}</td><td style="width:44px">${playBtn(f)}</td></tr>`).join("")}</table></div>`;
     }
     case "dialogue": return dialogueHTML(b);
-    case "reading": return `<div class="reading hide-tr" data-dlg><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
-        <span class="row" style="gap:8px">${playBtn(b.say)}<button class="btn ghost sm" data-toggle-tr>Перевод</button></span></div>
-        <div class="text">${b.html}</div>${b.tr ? `<div class="tr">${b.tr}</div>` : ""}</div>`;
+    case "reading": return `<div class="reading"><div class="row">${b.titled ? "" : `<span class="ttl es">${b.title || "Текст"}</span>`}
+        ${playBtn(b.say)}</div>
+        <div class="text">${b.html}</div>${readingTranslationHTML(b.tr)}</div>`;
   }
   return "";
 }
@@ -8330,7 +8349,7 @@ function stepBody(st) {
     case "build": {
       const s = S.state;
       return stage(`${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q qtext">${st.task || esc(st.ru)}</div>`,
-        `<div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
+        `<div class="answer-line">${builtHTML(st, s)}</div>
         <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`);
     }
     case "mf":
@@ -8339,7 +8358,7 @@ function stepBody(st) {
         `${mfSlots(st, S.state)}
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
-      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
+      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
@@ -8386,6 +8405,7 @@ function stepBody(st) {
 
 function mfSlots(st, s) {
   return `<div class="mf">${st.es.split(" ").map((t, k) => {
+    if (isMark(t)) return `<span class="tok-mark">${esc(t)}</span>`;
     if (k < s.n || s.result) return `<span class="slot open">${esc(t)}</span>`;
     const len = Math.max(2, t.replace(/[^\p{L}\d]/gu, "").length);
     const shown = k === s.n && s.hint ? firstLetter(t).toUpperCase() + "·".repeat(len - 1) : "·".repeat(len);
@@ -8393,6 +8413,26 @@ function mfSlots(st, s) {
   }).join("")}</div>`;
 }
 const tokens = st => st.es.split(" ");
+// «Слова» без букв и цифр (тире между репликами) — не плитки: ученик собирает только слова, а знаки страница ставит сама.
+const isMark = t => !/[\p{L}\p{N}]/u.test(t);
+const buildWords = text => text.split(" ").filter(t => !isMark(t));
+const buildPhrases = st => [st.es, ...(st.alt || [])];
+// Собранная фраза целиком, со знаками: она звучит и стоит в образце.
+function builtPhrase(st, s) {
+  const words = s.cands?.[0]?.join(" ");
+  return buildPhrases(st).find(x => buildWords(x).join(" ") === words) || st.es;
+}
+// Строка ответа: поставленные слова, а знак появляется сам сразу после слова перед ним.
+function builtHTML(st, s) {
+  let n = 0;
+  const out = [];
+  for (const t of builtPhrase(st, s).split(" ")) {
+    if (isMark(t)) out.push(`<span class="tok-mark">${esc(t)}</span>`);
+    else if (n++ < s.n) out.push(`<span class="tok">${esc(t)}</span>`);
+    else break;
+  }
+  return out.join("");
+}
 // Пропускаем «слова» без букв и цифр (тире): их угадывать не нужно.
 function mfSkip(st, s) { const t = tokens(st); while (s.n < t.length && !firstLetter(t[s.n])) s.n++; }
 function mfLetter(ch) {
@@ -8404,11 +8444,11 @@ function mfLetter(ch) {
   $(".mf").outerHTML = mfSlots(st, s);
 }
 // Плитка сравнивается без регистра и знаков по краям: «En» и «en», «mesa.» и «mesa» — одна плитка.
-const tileKey = t => String(t).toLowerCase().replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const tileKey = t => bareTok(t).toLowerCase();
 // Плитки задания сценария: без точек и заглавной буквы в начале, чтобы первое и последнее слово не выдавали
 // себя и любой допустимый порядок (alt) собирался из тех же плиток. Имена (Pablo, España) остаются с заглавной.
 const COMMON_WORDS = new Set("el la los las un una unos unas en de y o es son hay no sí está están qué cómo dónde".split(" "));
-const bareTok = t => String(t).replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const bareTok = t => String(t).replace(/^[¿¡"«—–]+|[.,;:!?"»…—–]+$/g, "");
 function shuffleBuildTiles(arr, cands) {
   const keys = (cands || []).map(c => c.map(tileKey)).filter(w => w.length >= 2 && new Set(w).size > 1);
   const isSubseq = (seq, ans) => { let k = 0; for (let i = 0; i < seq.length && k < ans.length; i++) if (tileKey(seq[i]) === ans[k]) k++; return k === ans.length; };
@@ -8425,13 +8465,14 @@ function tileText(tok, starts) {
   if (b === low || !starts || NAME_FORMS.has(low) || /^\p{Lu}/u.test(FORMS[low] || "")) return b;
   return FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low) ? low : b;
 }
-const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
+const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«—–]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
 function buildTiles(st, cands) {
   const toks = st.es.split(" ");
-  return shuffleBuildTiles(toks.map((t, k) => tileText(t, startsPhrase(toks, k))).concat((st.extra || []).map(t => tileText(t, true))), cands);
+  const words = toks.map((t, k) => isMark(t) ? null : tileText(t, startsPhrase(toks, k))).filter(t => t !== null);
+  return shuffleBuildTiles(words.concat((st.extra || []).filter(t => !isMark(t)).map(t => tileText(t, true))), cands);
 }
 function buildPick(k) {
-  const st = S.steps[S.at], s = S.state, cands = s.cands || [tokens(st)], want = cands[0][s.n];
+  const st = S.steps[S.at], s = S.state, cands = s.cands || [buildWords(st.es)], want = cands[0][s.n];
   if (s.used[k]) return;   // уже стоит во фразе: второе касание (двойной тап) ошибкой не считаем
   const fit = cands.filter(c => tileKey(c[s.n]) === tileKey(s.tiles[k]));
   if (fit.length) {
@@ -8445,21 +8486,12 @@ function buildPick(k) {
   }
   render();
 }
-// Нейтральная пометка к итогу задания: сколько ошибок ученик исправил сам и сколько было подсказок.
-function fixNote(st, s) {
-  const parts = [];
-  const miss = st.type === "write" ? (s.tries > 1 ? 1 : 0) : s.miss || 0;
-  if (miss) parts.push(`${st.type === "mf" ? "исправлено букв" : "исправлено ошибок"}: ${miss}`);
-  if (s.helps) parts.push(`подсказок: ${s.helps}`);
-  if (s.peek) parts.push("текст открыт как подсказка");
-  return parts.length ? `<span class="fix">${parts.join(" · ").replace(/^./, c => c.toUpperCase())}</span>` : "";
-}
 function hint() {
   const st = S.steps[S.at], s = S.state;
   s.err++; s.helps++;
-  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [tokens(st)])[0][s.n]) && !s.used[j]); return render(); }
+  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [buildWords(st.es)])[0][s.n]) && !s.used[j]); return render(); }
   s.n++; s.opened = (s.opened || 0) + 1; s.here = 0; s.flash = false; s.hint = false; mfSkip(st, s);   // мастер фраз: открыть слово
-  // Все слова открыла система — ответ показан; иначе фраза собрана с подсказкой.
+  // Все слова открыла система — ответ показан; иначе фразу собрал ученик.
   const words = tokens(st).filter(firstLetter).length;
   if (s.n >= tokens(st).length) return answer(false, st, { requeue: false, solved: true, helped: true, revealed: s.opened >= words });
   $(".mf").outerHTML = mfSlots(st, s); $("#letter")?.focus();
@@ -8472,7 +8504,7 @@ function stepFoot(st) {
     const solved = good || helped, partial = s.result === "partial";
     let right = "";
     if (st.type === "mc" && !solved) right = `<span class="ans">Верно: ${st.html ? st.options[st.correct] : esc(st.options[st.correct])}</span>`;
-    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? (s.cands?.[0] || tokens(st)).join(" ") : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
+    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? builtPhrase(st, s) : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
     if (st.type === "write" && (!good || s.almost)) {
       const label = solved ? "Правильно" : S.kind === "placement" ? "Правильный ответ" : "Верно";
       right = `<span class="ans">${label}: ${solved || partial ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
@@ -8487,17 +8519,17 @@ function stepFoot(st) {
     const ex = st.explain ? `<span class="ex">${st.explain}</span>` : "";
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";
-    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : st.type === "write" && s.tries > 1 ? "Верно со второй попытки" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
+    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
       : partial ? `Частично верно · ${s.helps ? "0,25 балла с подсказкой" : "0,5 балла"}`
-      : helped ? (co ? "Сравните с образцом" : "Готово с подсказкой")
+      : helped ? "Сравните с образцом"
       : shown ? (co ? "Образец" : "Ответ показан")
       : "Ошибка";
     const again = s.requeued === "near" ? `<span class="ex">Посмотрите ${srcOf(st)?.t === "reading" ? "текст" : "диалог"} ещё раз — вопрос повторится сразу.</span>`
       : s.requeued === "end" ? `<span class="ex">Это задание вернётся в конце урока.</span>` : "";
-    const rule = !good || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
+    const rule = !good || s.helps || s.peek || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
     const cls = good ? "good" : helped || partial ? "almost" : shown ? "shown" : "bad";
     return `<div class="pfoot ${cls}"><div class="wrap">
-      <div class="fb"><h3>${title}</h3>${solved && !co ? fixNote(st, s) : ""}${right}${ex}${again}${rule}</div>
+      <div class="fb"><h3>${title}</h3>${right}${ex}${again}${rule}</div>
       <button class="btn wide ${good ? "good" : ""}" data-next>Продолжить</button></div></div>`;
   }
   if (st.type === "build" || st.type === "mf") {
@@ -8522,7 +8554,7 @@ function playerView() {
   const st = S.steps[S.at];
   if (!S.state) {
     S.state = { n: 0, err: 0, miss: 0, helps: 0, here: 0 };
-    if (st.type === "build") { const cands = [st.es, ...(st.alt || [])].map(x => x.split(" ")); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(tokens(st), cands), used: [], cands }); }
+    if (st.type === "build") { const cands = buildPhrases(st).map(buildWords); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(buildWords(st.es), cands), used: [], cands }); }
     if (st.type === "mf") mfSkip(st, S.state);
     if (st.type === "write" || st.type === "compose") Object.assign(S.state, { value: "", tries: 0 });
     if (st.type === "match") Object.assign(S.state, { left: shuffle(st.pairs.map((_, k) => k)), done: [], sel: null, bad: null });
@@ -8576,13 +8608,13 @@ function resultView() {
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
     <div class="rtop"><span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
-    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
+    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}${r.reduced ? `<p class="muted">В итоговой проверке ответ с исправлением даёт половину балла, с подсказкой — четверть.</p>` : ""}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div></div>
+    ${control ? "" : `<div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>верных ответов</span></div></div>`}</div>
     <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
-    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
+    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить минимум на 70 % заданий и выполнить задания на слух."}</span>
       ${r.extra?.length ? `<button class="btn wide" data-extra-practice>Потренироваться · ${r.extra.length === 2 ? "2 задания" : "1 задание"}</button>` : ""}${again}</div>` : ""}
     ${L?.goal && lesson && r.passed && !failed && confirmed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
@@ -9156,12 +9188,6 @@ document.addEventListener("click", e => {
   if ("dlgTr" in d) return dlgTranslate(el);
   if (d.dlgRate) return dlgSetRate(+d.dlgRate);
   if (d.line != null) return dlgSolo(el.closest("[data-dlg]"), +d.line);
-  if ("toggleTr" in d) {
-    const box = el.closest("[data-dlg]"), hidden = box.querySelector("[data-hidden-text]");
-    if (hidden && hidden.hidden) { hidden.hidden = false; el.textContent = "Перевод"; return; }
-    el.setAttribute("aria-pressed", box.classList.contains("hide-tr"));
-    box.classList.toggle("hide-tr"); return;
-  }
   if ("extraPractice" in d) return startExtraPractice();
   if (d.level) { store.set(courseLevelKey,d.level); view.academyTopic = null; view.level = d.level; view.tab = "course"; render(); window.scrollTo(0, 0); return; }
   if (d.bookSeries) return bookSeriesGo(d.bookSeries);
