@@ -824,6 +824,11 @@ lessons:
             - q: "Apuntó la receta en ___ del periódico, al lado del crucigrama."
               options: "el margen | la margen | la coma"
               explain: "De la página → el margen."
+      - choose:
+          title: Elige
+          skill: dos_generos_b2
+          rule: genero_doble
+          items:
             - q: "«No quiero más» y «No, quiero más». ¿Qué lo cambia todo?"
               options: "La coma. | El coma. | El corte."
               explain: "Entre dos palabras → la coma."
@@ -2384,15 +2389,20 @@ lessons:
             - q: "Quieres saber por qué una mujer se fue de su pueblo."
               options: "¿Qué recuerda del día en que se fue? | ¿Por qué abandonó usted a su familia? | ¿Se fue porque tenía algo que esconder?"
               explain: "Una pregunta abierta no acusa."
-            - q: "El testigo se calla y mira por la ventana."
-              options: "No hay prisa. Aquí estamos. | ¿Me ha oído? Se lo repito más alto. | Bueno, pues siguiente pregunta."
-              explain: "El silencio también cuenta cosas."
             - q: "Quieres grabar la conversación."
               options: "¿Le importa que lo grabe? | Ya lo estoy grabando, tranquilo. | Hable más cerca del teléfono, por favor."
               explain: "Primero, el permiso."
             - q: "Al despedirte:"
               options: "¿Quiere que se lo lea antes de publicarlo? | Mañana sale en todos los periódicos. | Lo cambiaré un poco para que sea más triste."
               explain: "La historia es suya."
+      - choose:
+          title: ¿Y si se calla?
+          skill: testigo_b2
+          rule: testigo_90
+          items:
+            - q: "El testigo se calla y mira por la ventana."
+              options: "No hay prisa. Aquí estamos. | ¿Me ha oído? Se lo repito más alto. | Bueno, pues siguiente pregunta."
+              explain: "El silencio también cuenta cosas."
       - write:
           title: "Completa la pregunta"
           skill: testigo_b2
@@ -2408,6 +2418,12 @@ lessons:
             - q: "¿Qué recuerda ___ aquel invierno?"
               a: de
               explain: "Recordar algo de…"
+      - write:
+          title: Completa la frase
+          skill: testigo_b2
+          rule: testigo_90
+          format: "una palabra"
+          items:
             - q: "Si no quiere hablar de eso, lo (dejar, nosotros) ___."
               a: dejamos
               also: "dejaremos"

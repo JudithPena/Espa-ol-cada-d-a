@@ -435,10 +435,20 @@ lessons:
             - q: "Вы не расслышали продавца. Как попросить повторить, на «вы»?"
               options: "¿Puede repetir, por favor? | ¿Puedo repetir, por favor? | ¿Repito, por favor?"
               explain: "Просьба к другому на «вы» — ¿Puede…?"
+      - choose:
+          title: Что ответить?
+          skill: permiso
+          rule: pedir
+          items:
             - lines: ["Tom: ¿Puedo pasar?"]
               q: "Разрешите."
               options: "Por supuesto. | Está prohibido. | No, claro que no."
               explain: "Разрешить — Por supuesto или Sí, claro."
+      - choose:
+          title: Вставьте слово
+          skill: permiso
+          rule: pedir
+          items:
             - q: "¿Se puede aparcar aquí? — No, lo siento, está ___."
               options: "prohibido | importa | supuesto"
               explain: "Нельзя — está prohibido."

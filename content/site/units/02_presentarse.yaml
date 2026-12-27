@@ -78,6 +78,13 @@ lessons:
               mistakes:
                 "te llamas lucía": "Te llamas — «тебя зовут». О себе говорят **me llamo**: Me llamo Lucía."
                 "se llama lucía": "Se llama — «её (его) зовут». О себе говорят **me llamo**: Me llamo Lucía."
+      - write:
+          title: Спросите имя
+          format: вопрос по-испански
+          free: true
+          skill: me_llamo
+          rule: none
+          items:
             - q: "Спросите ровесника: «Как тебя зовут?»"
               a: "¿Cómo te llamas? | Hola, ¿cómo te llamas?"
               also: "¿Cuál es tu nombre? | ¿Tú cómo te llamas? | ¿Y tú, cómo te llamas? | ¿cómo es tu nombre? | ¿cómo te llamas tú?"
@@ -418,6 +425,11 @@ lessons:
             - q: "Él ___ llama Carlos."
               options: "se | te | me"
               explain: "«Он», «она», «вы» — se llama."
+      - choose:
+          title: Что ответить?
+          rule: llamarse
+          skill: me_llamo
+          items:
             - lines: ["Ana: ¿Quién es?"]
               q: "Ана показывает на фото Карлоса."
               options: "Es Carlos. | Soy Carlos. | Eres Carlos."
@@ -523,6 +535,11 @@ lessons:
             - q: "Меня зовут Елена."
               a: "Me llamo Elena | Yo me llamo Elena"
               explain: "О себе — me llamo."
+      - write:
+          title: Спросите по-испански
+          format: вопрос по-испански
+          skill: me_llamo
+          items:
             - q: "Спросите: «Кто это?»"
               a: "¿Quién es? | ¿Quién es él? | ¿Quién es ella?"
               also: "¿Quién es [este/esta/ese/esa]?"

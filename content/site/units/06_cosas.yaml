@@ -674,7 +674,7 @@ lessons:
             "el (мужской)": ["día", "mapa", "libro", "reloj", "bus"]
             "la (женский)": ["foto", "mesa", "silla", "llave", "mochila"]
       - choose:
-          title: "un/una или el/la?"
+          title: "Послушайте и выберите перевод"
           skill: el_vs_un
           items:
             - say: "Es un bus."
@@ -686,6 +686,10 @@ lessons:
               options: "Это фотография Мадрида. | Это карта Мадрида. | Это автобус в Мадрид."
               skill: gender
               noaudio: {q: "Что значит «Es una foto de Madrid.»?", options: "Это фотография Мадрида. | Это карта Мадрида. | Это автобус в Мадрид."}
+      - choose:
+          title: un/una или el/la?
+          skill: el_vs_un
+          items:
             - q: "— ¿Qué es esto? — Es ___ bus."
               options: "un | una | el"
               explain: "Называем предмет впервые: Es un bus (bus — мужского рода)."
