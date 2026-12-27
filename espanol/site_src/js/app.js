@@ -304,7 +304,8 @@ function primary() {
   if (st.type === "mc") { if (s.pick != null) answer(s.pick === st.correct, st); return; }
   if (st.type === "write") return writeCheck();
   if (st.type === "compose") return composeCheck();
-  if (["build", "mf", "match", "sort"].includes(st.type)) return;
+  if (st.type === "build") return buildFinish(st, s);
+  if (["mf", "match", "sort"].includes(st.type)) return;
   next();
 }
 

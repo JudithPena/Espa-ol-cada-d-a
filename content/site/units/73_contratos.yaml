@@ -113,6 +113,7 @@ lessons:
           items:
             - es: "Voy contigo con tal de que conduzcas tú."
               ru: "Я поеду с тобой, лишь бы вёл ты."
+              alt: ["Voy contigo con tal de que tú conduzcas.", "Con tal de que conduzcas tú, voy contigo.", "Con tal de que tú conduzcas, voy contigo."]
               extra: [conduces]
       - choose:
           title: "Escucha y elige"
@@ -239,9 +240,11 @@ lessons:
           items:
             - es: "Le presto dinero siempre que me lo devuelva en junio."
               ru: "Одолжу вам денег при условии, что вы вернёте их в июне."
+              alt: ["Siempre que me lo devuelva en junio, le presto dinero.", "Le presto dinero siempre que en junio me lo devuelva."]
               extra: [devuelve]
             - es: "Con tal de no madrugar, duerme en la oficina."
               ru: "Лишь бы не вставать рано, он спит в офисе."
+              alt: ["Duerme en la oficina con tal de no madrugar."]
               extra: [madrugue]
       - choose:
           title: "Escucha y elige la traducción"
@@ -476,6 +479,7 @@ lessons:
               ru: "Ему должны двенадцать сверхурочных часов и извинения."
             - es: "Cotizo desde los veinte años."
               ru: "Я плачу взносы с двадцати лет."
+              alt: ["Desde los veinte años cotizo."]
       - compose:
           title: "El día de cobro"
           free: true
@@ -783,9 +787,11 @@ lessons:
           items:
             - es: "No me despierten, salvo que se queme el hotel."
               ru: "Не будите меня, если только отель не загорится."
+              alt: ["Salvo que se queme el hotel, no me despierten.", "No me despierten, salvo que el hotel se queme."]
               extra: [quema]
             - es: "No pienso firmar a menos que me lo expliquen."
               ru: "Я не собираюсь подписывать, если только мне это не объяснят."
+              alt: ["A menos que me lo expliquen, no pienso firmar."]
               extra: [explican]
       - choose:
           title: "Escucha y elige la traducción"
@@ -1020,6 +1026,7 @@ lessons:
               ru: "У нас гибкий график."
             - es: "Toda la plantilla cabe en un taxi."
               ru: "Весь штат помещается в одно такси."
+              alt: ["En un taxi cabe toda la plantilla.", "Cabe toda la plantilla en un taxi.", "Cabe en un taxi toda la plantilla."]
       - compose:
           title: "Mis condiciones"
           free: true
@@ -1120,6 +1127,7 @@ lessons:
           items:
             - es: "El hotel está aislado desde el viernes."
               ru: "Отель отрезан с пятницы."
+              alt: ["Desde el viernes el hotel está aislado.", "Desde el viernes está aislado el hotel.", "El hotel desde el viernes está aislado.", "El hotel está desde el viernes aislado."]
       - write:
           title: "Recuerda la palabra"
           rule: none
@@ -1291,6 +1299,7 @@ lessons:
           items:
             - es: "No firmes nada a menos que lo hayas leído."
               ru: "Не подписывай ничего, если только ты этого не прочёл."
+              alt: ["A menos que lo hayas leído, no firmes nada."]
               extra: [has]
       - compose:
           title: "Una cláusula justa"
@@ -1529,6 +1538,7 @@ lessons:
               ru: "У неё задатки актрисы."
             - es: "Si todos arrimamos el hombro, acabamos antes de cenar."
               ru: "Если возьмёмся все вместе, закончим до ужина."
+              alt: ["Acabamos antes de cenar si todos arrimamos el hombro.", "Si arrimamos todos el hombro, acabamos antes de cenar.", "Si arrimamos el hombro todos, acabamos antes de cenar.", "Si todos arrimamos el hombro, antes de cenar acabamos."]
       - compose:
           title: "Mi gente del trabajo"
           free: true
@@ -1665,9 +1675,11 @@ lessons:
           items:
             - es: "En caso de que me retrase, empiecen sin mí."
               ru: "Если я задержусь, начинайте без меня."
+              alt: ["Empiecen sin mí en caso de que me retrase."]
               extra: [retraso]
             - es: "Siempre que hablo de dinero, Martín mira el horno."
               ru: "Каждый раз, когда я говорю о деньгах, Мартин смотрит на печь."
+              alt: ["Martín mira el horno siempre que hablo de dinero.", "Siempre que hablo de dinero, mira el horno Martín."]
               extra: [hable]
       - choose:
           title: "Escucha y elige la traducción"
@@ -1754,6 +1766,7 @@ lessons:
           items:
             - es: "El suministro de pan llega los lunes."
               ru: "Хлеб привозят по понедельникам."
+              alt: ["Los lunes llega el suministro de pan.", "Los lunes el suministro de pan llega.", "El suministro de pan los lunes llega.", "Llega los lunes el suministro de pan.", "Llega el suministro de pan los lunes."]
       - write:
           title: "Recuerda la palabra"
           rule: none
@@ -1963,7 +1976,7 @@ lessons:
                 sample: "En caso de que se caiga, el seguro paga el hospital y usted sigue cobrando."
                 sample_ru: "Если вы упадёте, больницу оплатит страховка, а вам продолжат платить."
             - say: "¿Y si nieva? | А если снег?"
-              build: "No sube al tejado a menos que usted quiera."
+              build: {es: "No sube al tejado a menos que usted quiera.", alt: ["No sube al tejado a menos que quiera.", "No sube al tejado a menos que quiera usted.", "A menos que usted quiera, no sube al tejado.", "A menos que quiera usted, no sube al tejado.", "A menos que quiera, no sube al tejado.", "Usted no sube al tejado a menos que quiera."]}
               ru: "На крышу вы не лезете, если только сами не захотите."
               extra: [quiere]
             - say: "Ya. ¿Y qué es lo malo? Siempre hay algo malo. | Так. А что плохого? Что-нибудь плохое всегда есть."
@@ -2255,6 +2268,7 @@ lessons:
           items:
             - es: "Trabajaría de pollo con tal de que me pagaran."
               ru: "Я бы поработал цыплёнком, лишь бы мне платили."
+              alt: ["Con tal de que me pagaran, trabajaría de pollo."]
               extra: [pagan]
       - compose:
           title: "Contesta tú también"
@@ -2828,6 +2842,7 @@ lessons:
           items:
             - es: "Escucha el parte meteorológico antes de salir."
               ru: "Послушай сводку погоды, прежде чем выходить."
+              alt: ["Antes de salir escucha el parte meteorológico.", "Escucha antes de salir el parte meteorológico."]
       - write:
           title: "Recuerda la palabra"
           rule: none
@@ -3018,9 +3033,11 @@ lessons:
           items:
             - es: "No pienso irme a menos que me lo pidas tú."
               ru: "Я не собираюсь уходить, если только ты сама не попросишь."
+              alt: ["No pienso irme a menos que tú me lo pidas.", "A menos que me lo pidas tú, no pienso irme.", "A menos que tú me lo pidas, no pienso irme."]
               extra: [pides]
             - es: "En caso de que venda el hotel, os avisaré primero."
               ru: "Если я продам отель, вас предупрежу первыми."
+              alt: ["Os avisaré primero en caso de que venda el hotel."]
               extra: [vendo]
       - write:
           title: "¿Qué palabra falta?"
@@ -3174,7 +3191,7 @@ lessons:
                 sample: "¿Son brutos o netos? ¿Y por cuántas horas a la semana?"
                 sample_ru: "Это до вычетов или на руки? И за сколько часов в неделю?"
             - say: "Brutos. Cuarenta horas, más o menos. Sobre todo, más. | До вычетов. Сорок часов, плюс-минус. В основном плюс."
-              build: "Acepto cuarenta horas siempre que las extra se paguen."
+              build: {es: "Acepto cuarenta horas siempre que las extra se paguen.", alt: ["Acepto cuarenta horas siempre que se paguen las extra.", "Siempre que las extra se paguen, acepto cuarenta horas.", "Siempre que se paguen las extra, acepto cuarenta horas."]}
               ru: "Согласен на сорок часов, при условии, что сверхурочные оплачиваются."
               extra: [pagan]
             - say: "Uf. ¿Y si te las pago en libros? | Ох. А если я заплачу книгами?"
@@ -3392,10 +3409,12 @@ lessons:
           items:
             - es: "No firmo a menos que me lo lean antes."
               ru: "Я не подпишу, если только мне это сначала не прочтут."
+              alt: ["A menos que me lo lean antes, no firmo.", "No firmo a menos que antes me lo lean.", "A menos que antes me lo lean, no firmo."]
               extra: [leen]
               skill: a_menos_b2
             - es: "Con tal de no discutir, siempre dice que sí."
               ru: "Лишь бы не спорить, он всегда соглашается."
+              alt: ["Siempre dice que sí con tal de no discutir.", "Con tal de no discutir, dice siempre que sí.", "Dice siempre que sí con tal de no discutir."]
               extra: [discuta]
               skill: con_tal_b2
     quiz:
@@ -3598,6 +3617,7 @@ lessons:
           items:
             - es: "A Mateo se le cayeron todas las maletas."
               ru: "У Матео упали все чемоданы."
+              alt: ["Se le cayeron todas las maletas a Mateo.", "Se le cayeron a Mateo todas las maletas.", "A Mateo todas las maletas se le cayeron.", "Todas las maletas se le cayeron a Mateo."]
               extra: ["cayó"]
               skill: se_me_b2
             - es: "Sería mejor que no se lo contaras a nadie."

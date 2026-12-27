@@ -477,6 +477,7 @@ lessons:
           items:
             - es: "No me gusta nada el fútbol."
               ru: "Скажите: «Мне совсем не нравится футбол»."
+              alt: ["El fútbol no me gusta nada."]
               extra: [gustan]
       - choose:
           title: Послушайте и выберите
@@ -1030,8 +1031,8 @@ lessons:
           title: "Соберите фразы"
           skill: gustar
           items:
-            - {es: "A mí me interesa el cine y la música.", ru: "Меня интересует кино и музыка.", extra: [yo]}
-            - {es: "El fin de semana juego al tenis con amigos.", ru: "На выходных я играю в теннис с друзьями.", extra: [la]}
+            - {es: "A mí me interesa el cine y la música.", ru: "Меня интересует кино и музыка.", alt: ["Me interesa el cine y la música."], extra: [yo]}
+            - {es: "El fin de semana juego al tenis con amigos.", ru: "На выходных я играю в теннис с друзьями.", alt: ["Juego al tenis con amigos el fin de semana.", "El fin de semana juego con amigos al tenis.", "Juego con amigos al tenis el fin de semana."], extra: [la]}
     allow: [favorito, esta, este, sus]
 
   - id: reading_gustos
@@ -1129,7 +1130,7 @@ lessons:
               skill: hobbies
             - say: "¡Qué bien! A mí me encanta la música y escucho la radio. ¿Y a ti? | Как здорово! Я обожаю музыку и слушаю радио. А ты?"
               task: "Ответьте: «Мне тоже нравится музыка»."
-              build: "A mí también me gusta la música."
+              build: {es: "A mí también me gusta la música.", alt: ["A mí me gusta la música también."]}
               ru: "Мне тоже нравится музыка."
               extra: [tampoco]
               skill: agree
@@ -1197,7 +1198,7 @@ lessons:
       - build:
           title: "Соберите фразу"
           items:
-            - {es: "Me encanta escuchar la radio por la mañana.", ru: "Я обожаю слушать радио по утрам.", extra: [encantan], skill: encanta}
+            - {es: "Me encanta escuchar la radio por la mañana.", ru: "Я обожаю слушать радио по утрам.", alt: ["Por la mañana me encanta escuchar la radio."], extra: [encantan], skill: encanta}
     quiz:
       - q: "Me ___ los perros."
         options: "gustan | gusta | gusto"

@@ -220,6 +220,7 @@ lessons:
           items:
             - es: "Mañana hará sol en toda España."
               ru: "Завтра во всей Испании будет солнечно."
+              alt: ["Mañana en toda España hará sol.", "Hará sol mañana en toda España.", "Hará sol en toda España mañana.", "En toda España hará sol mañana.", "En toda España mañana hará sol."]
               extra: [hace]
       - compose:
           title: "Через десять лет"
@@ -364,6 +365,7 @@ lessons:
           items:
             - es: "Después de la lluvia salió el arco iris."
               ru: "После дождя появилась радуга."
+              alt: ["El arco iris salió después de la lluvia.", "Salió el arco iris después de la lluvia.", "Después de la lluvia el arco iris salió."]
 
   - id: escucha_cielo
     kind: practice
@@ -562,9 +564,11 @@ lessons:
           items:
             - es: "Si hace sol, iremos a la playa."
               ru: "Если будет солнечно, пойдём на пляж."
+              alt: ["Iremos a la playa si hace sol."]
               extra: ["hará"]
             - es: "Te esperaré si llegas tarde."
               ru: "Я подожду тебя, если ты опоздаешь."
+              alt: ["Si llegas tarde, te esperaré."]
               extra: ["llegarás"]
       - match:
           title: "Соедините части"
@@ -810,6 +814,7 @@ lessons:
           items:
             - es: "Ayer hubo una tormenta muy fuerte."
               ru: "Вчера была очень сильная гроза."
+              alt: ["Hubo ayer una tormenta muy fuerte.", "Hubo una tormenta muy fuerte ayer."]
               extra: ["habrá"]
       - choose:
           title: "Hubo или estuvo?"
@@ -884,6 +889,7 @@ lessons:
           items:
             - es: "Pienso ir a Mallorca en verano."
               ru: "Летом я собираюсь на Майорку."
+              alt: ["En verano pienso ir a Mallorca.", "Pienso ir en verano a Mallorca."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1150,6 +1156,7 @@ lessons:
           items:
             - es: "Volvimos a las tres de la madrugada."
               ru: "Мы вернулись в три часа ночи."
+              alt: ["A las tres de la madrugada volvimos."]
 
   - id: repaso_2
     kind: practice
@@ -1197,6 +1204,7 @@ lessons:
           items:
             - es: "Hoy estás muy callado, qué raro."
               ru: "Сегодня ты очень молчаливый, как странно."
+              alt: ["Estás muy callado hoy, qué raro.", "Qué raro, hoy estás muy callado.", "Qué raro, estás muy callado hoy."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1467,6 +1475,7 @@ lessons:
           items:
             - es: "Aquí hay mucha humedad."
               ru: "Здесь высокая влажность."
+              alt: ["Hay mucha humedad aquí.", "Hay aquí mucha humedad."]
 
   - id: escucha_desastres
     kind: practice
@@ -1726,6 +1735,7 @@ lessons:
           items:
             - es: "¡Bienvenidos a nuestra casa! Pasad, por favor."
               ru: "Добро пожаловать в наш дом! Проходите, пожалуйста."
+              alt: ["¡Bienvenidos a nuestra casa! Por favor, pasad."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1795,9 +1805,11 @@ lessons:
           items:
             - es: "Os esperaré en la estación a las diez."
               ru: "Я буду ждать вас на вокзале в десять."
+              alt: ["Os esperaré a las diez en la estación.", "A las diez os esperaré en la estación."]
               extra: [espero]
             - es: "Si hace frío, encenderemos la calefacción."
               ru: "Если будет холодно, включим отопление."
+              alt: ["Encenderemos la calefacción si hace frío."]
               extra: ["hará"]
       - compose:
           title: "Ваше сообщение"
@@ -1912,6 +1924,7 @@ lessons:
           items:
             - es: "No sé si hará sol el domingo."
               ru: "Не знаю, будет ли в воскресенье солнце."
+              alt: ["No sé si el domingo hará sol."]
               extra: [hay]
 
   - id: repaso_4
@@ -1958,6 +1971,7 @@ lessons:
           items:
             - es: "Me molesta mucho el ruido por la noche."
               ru: "Мне очень мешает шум по ночам."
+              alt: ["Por la noche me molesta mucho el ruido.", "El ruido por la noche me molesta mucho."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -2013,7 +2027,7 @@ lessons:
               also: "(Sí, )por la mañana [el cielo va a estar despejado/va a estar despejado/estará despejado/habrá sol/el cielo estará claro/hará sol/va a hacer sol/habrá cielo despejado/tendremos cielo despejado] | (Sí, )[el cielo estará despejado/estará despejado/hará sol] por la mañana"
               format: "прогноз на утро"
             - say: "¿Y por la tarde? | А после обеда?"
-              build: "Por la tarde habrá una tormenta."
+              build: {es: "Por la tarde habrá una tormenta.", alt: ["Habrá una tormenta por la tarde.", "Habrá por la tarde una tormenta."]}
               ru: "После обеда будет гроза."
               extra: [hubo]
             - say: "¡Vaya, hombre! ¿Entonces no vamos? | Вот досада! Значит, не едем?"
@@ -2152,6 +2166,7 @@ lessons:
           items:
             - es: "Si tienes tiempo, te enseñaré la ciudad."
               ru: "Если у тебя есть время, я покажу тебе город."
+              alt: ["Te enseñaré la ciudad si tienes tiempo."]
               extra: ["tendrás"]
     quiz:
       - q: "¿Qué ___ mañana por la noche?"

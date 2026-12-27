@@ -1954,6 +1954,73 @@ test('сборка фразы: тире — не плитка, в готовой
   assert.equal(mf.match(/class="slot/g).length, 4);
 });
 
+// Просьбы автора 27–28 декабря 2026: «Hola, soy Ana, ¿y tú?» верно и без yo; él можно опустить в каждой из двух реплик.
+// Противопоставление («Él se llama Pablo y ella se llama Lucía») без местоимений не собирается — тоже его решение.
+test('сборка фразы: местоимение-подлежащее можно опустить, знаки встают на место, фразу можно закончить раньше', () => {
+  const run = context(site);
+  const open = (id, es) => run(`startLesson(${idx(run, id)}); S.at = S.steps.findIndex(s => s.type === "build" && s.es === ${JSON.stringify(es)}); S.state = null; playerView()`);
+  const line = () => run('stepBody(S.steps[S.at])').match(/<div class="answer-line">([\s\S]*?)<\/div>/)[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).join(' ');
+  const pick = t => run(`buildPick(S.state.tiles.findIndex((x, j) => !S.state.used[j] && tileKey(x) === ${JSON.stringify(t)}))`);
+  // Каждое нажатие проверяем отдельно: ошибок нет ни на одном шаге, строка ответа читается как записанная фраза.
+  const collect = (words, lines) => { words.forEach((w, k) => {
+    pick(w);
+    assert.deepEqual([run('S.state.n'), run('S.state.miss')], [k + 1, 0], `${words.slice(0, k + 1).join(' ')}: нажатие принято`);
+    assert.equal(line(), lines[k]);
+  }); };
+  const ana = () => open('presentarse/drill_ser', 'Hola, yo soy Ana, ¿y tú?');
+  ana(); collect(['hola', 'yo', 'soy', 'ana', 'y', 'tú'], ['Hola,', 'Hola, yo', 'Hola, yo soy', 'Hola, yo soy Ana,', 'Hola, yo soy Ana, ¿y', 'Hola, yo soy Ana, ¿y tú?']);
+  assert.equal(run('S.state.result'), 'good');
+  ana(); collect(['hola', 'soy', 'ana', 'y', 'tú'], ['Hola,', 'Hola, soy', 'Hola, soy Ana,', 'Hola, soy Ana, ¿y', 'Hola, soy Ana, ¿y tú?']);
+  assert.equal(run('S.state.result'), 'good');
+  assert.match(run('stepFoot(S.steps[S.at])'), /<span class="ans">Hola, soy Ana, ¿y tú\?<\/span>/);
+  assert.equal(run('solvedSay(S.steps[S.at])'), 'Hola, soy Ana, ¿y tú?');
+  ana(); pick('hola'); pick('es');
+  assert.equal(run('S.state.miss'), 1, 'лишняя плитка es остаётся ошибкой');
+  pick('soy'); pick('yo');
+  assert.equal(run('S.state.miss'), 2, 'после soy плитка yo не нужна');
+  run('hint()');
+  assert.equal(run('S.state.tiles[S.state.hint]'), 'Ana', 'подсказка ведёт по выбранной фразе');
+
+  const diego = () => open('presentarse/repaso_presentarse', '¿Quién es él? — Él es Diego.');
+  for (const [words, whole] of [
+    [['quién', 'es', 'él', 'él', 'es', 'diego'], '¿Quién es él? — Él es Diego.'],
+    [['quién', 'es', 'él', 'es', 'diego'], '¿Quién es él? — Es Diego.'],   // «¿Quién es? — Él es Diego» — те же плитки в том же порядке
+    [['quién', 'es', 'es', 'diego'], '¿Quién es? — Es Diego.']]) {
+    diego(); words.forEach(pick);
+    assert.deepEqual([run('S.state.result'), run('S.state.miss'), line()], ['good', 0, whole]);
+  }
+  diego(); pick('quién'); pick('es'); pick('es');
+  assert.equal(line(), '¿Quién es? — Es', 'знак вопроса и тире появились без él');
+
+  // Верная фраза — начало более длинной: ученик заканчивает её сам или продолжает.
+  const age = () => open('numeros/edad', '¿Cuántos años tiene usted?');
+  age(); ['cuántos', 'años'].forEach(pick);
+  assert.doesNotMatch(run('stepFoot(S.steps[S.at])'), /Готово/);
+  run('primary()');
+  assert.equal(run('S.state.result || ""'), '', 'недособранную фразу закончить нельзя');
+  pick('tiene');
+  assert.equal(run('S.state.result || ""'), '');
+  assert.match(run('stepFoot(S.steps[S.at])'), /data-primary>Готово</);
+  run('hint()');
+  assert.equal(run('S.state.tiles[S.state.hint]'), 'usted');
+  run('primary()');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('solvedSay(S.steps[S.at])'), '¿Cuántos años tiene?');
+  age(); ['cuántos', 'años', 'tiene', 'usted'].forEach(pick);
+  assert.deepEqual([run('S.state.result'), run('solvedSay(S.steps[S.at])')], ['good', '¿Cuántos años tiene usted?']);
+
+  open('presentarse/drill_ser', 'Él se llama Pablo y ella se llama Lucía.');
+  pick('se');
+  assert.deepEqual([run('S.state.n'), run('S.state.miss')], [0, 1], 'в противопоставлении él обязательно');
+  ['él', 'se', 'llama', 'pablo', 'y'].forEach(pick); pick('se');
+  assert.deepEqual([run('S.state.n'), run('S.state.miss')], [5, 2], 'и ella тоже');
+
+  // Карточка-фраза: вариант без usted приходит из других верных переводов карточки.
+  const card = J(run, 'practicePrompt(WORDS.get("¿Cómo está usted?"), 1, 0)');
+  assert.deepEqual([card.type, card.alt], ['build', ['¿Cómo está?']]);
+  assert.deepEqual(J(run, 'cardOrders({es: "gracias a Dios", also: ["menos mal", "a Dios gracias", "gracias"]})'), ['a Dios gracias']);
+});
+
 test('весь курс: в каждой сборке фразы плитки — только слова, и фраза собирается целиком', () => {
   const run = context(site);
   const res = J(run, `(() => {
@@ -1979,6 +2046,7 @@ test('весь курс: в каждой сборке фразы плитки �
         const words = buildWords(want), wrong = s.tiles.findIndex(t => s.cands.every(c => tileKey(c[0]) !== tileKey(t)));
         if (wrong >= 0) { buildPick(wrong); if (s.n || !s.miss) bad.push("принят неверный порядок: " + st.es); }
         for (const w of words) buildPick(s.tiles.findIndex((t, j) => !s.used[j] && tileKey(t) === tileKey(w)));
+        if (!s.result) primary();   // короткая верная фраза, у которой есть и более длинный вариант: «Готово»
         if (!["good", "helped"].includes(s.result) || solvedSay(st) !== want) bad.push("не собирается: " + want);
       }
     }

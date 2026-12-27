@@ -130,6 +130,7 @@ lessons:
               extra: [ir]
             - es: "No puedo: es que mañana tengo un examen."
               ru: "Не могу: у меня завтра экзамен."
+              alt: ["No puedo: es que tengo un examen mañana.", "No puedo: es que tengo mañana un examen."]
 
   - id: proponer
     kind: grammar
@@ -232,6 +233,7 @@ lessons:
           items:
             - es: "¿Qué tal si vamos a la playa el domingo?"
               ru: "Может, пойдём на пляж в воскресенье?"
+              alt: ["¿Qué tal si el domingo vamos a la playa?", "¿Qué tal si vamos el domingo a la playa?"]
               extra: [ir]
       - compose:
           title: Пригласите друга
@@ -399,9 +401,11 @@ lessons:
           items:
             - es: "Hoy he quedado con mis amigos en el centro."
               ru: "Сегодня я договорился встретиться с друзьями в центре."
+              alt: ["Hoy he quedado en el centro con mis amigos.", "He quedado hoy con mis amigos en el centro.", "He quedado con mis amigos hoy en el centro.", "He quedado con mis amigos en el centro hoy."]
               extra: [a]
             - es: "Lo siento, llego tarde. ¡Nos vemos en diez minutos!"
               ru: "Извини, я опаздываю. Увидимся через десять минут!"
+              alt: ["Llego tarde, lo siento. ¡Nos vemos en diez minutos!", "Lo siento, llego tarde. ¡En diez minutos nos vemos!"]
       - compose:
           title: Перенесите встречу
           skill: [quedar_cita, rechazar]
@@ -526,9 +530,11 @@ lessons:
           items:
             - es: "No te oigo bien: aquí no hay cobertura."
               ru: "Я тебя плохо слышу: здесь нет связи."
+              alt: ["No te oigo bien: no hay cobertura aquí."]
               extra: [soy]
             - es: "Ahora mismo me estoy duchando."
               ru: "Я сейчас в душе."
+              alt: ["Me estoy duchando ahora mismo."]
       - write:
           title: Скажите по-испански
           format: фраза по-испански
@@ -1537,8 +1543,8 @@ lessons:
           rule: none
           skill: quedar_cita
           items:
-            - "Nos reunimos el sábado para charlar y cenar. — Мы собираемся в субботу, чтобы поболтать и поужинать."
-            - "Gracias por la invitación, ya nos veremos pronto. — Спасибо за приглашение, ещё скоро увидимся."
+            - {es: "Nos reunimos el sábado para charlar y cenar.", ru: "Мы собираемся в субботу, чтобы поболтать и поужинать.", alt: ["El sábado nos reunimos para charlar y cenar."]}
+            - {es: "Gracias por la invitación, ya nos veremos pronto.", ru: "Спасибо за приглашение, ещё скоро увидимся.", alt: ["Gracias por la invitación, nos veremos ya pronto."]}
 
   - id: quiz
     kind: quiz
@@ -1621,6 +1627,7 @@ lessons:
           items:
             - es: "Lo siento, tengo que colgar: estoy en el trabajo."
               ru: "Извини, мне нужно заканчивать: я на работе."
+              alt: ["Tengo que colgar, lo siento: estoy en el trabajo."]
               extra: [soy]
     quiz:
       - q: "— ¿Vienes? — A lo ___: depende del trabajo."

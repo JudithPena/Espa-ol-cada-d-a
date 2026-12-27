@@ -338,6 +338,7 @@ lessons:
           items:
             - es: "Este año he estudiado mucho español."
               ru: "Ana: ¿Y el español? — «В этом году я много занимался испанским»."
+              alt: ["He estudiado mucho español este año."]
               extra: [estudiando]
       - choose:
           title: Послушайте и выберите
@@ -510,8 +511,8 @@ lessons:
           title: "Соберите фразы"
           skill: perfect
           items:
-            - {es: "Esta mañana hemos abierto las ventanas.", ru: "Этим утром мы открыли окна.", extra: [abrido]}
-            - {es: "¿Has probado alguna vez la paella?", ru: "Ты когда-нибудь пробовал паэлью?", extra: [eres]}
+            - {es: "Esta mañana hemos abierto las ventanas.", ru: "Этим утром мы открыли окна.", alt: ["Hemos abierto las ventanas esta mañana.", "Hemos abierto esta mañana las ventanas."], extra: [abrido]}
+            - {es: "¿Has probado alguna vez la paella?", ru: "Ты когда-нибудь пробовал паэлью?", alt: ["¿Alguna vez has probado la paella?", "¿Has probado la paella alguna vez?"], extra: [eres]}
     allow: [puesto, dicho, ejercicios, carta, correo]
 
   - id: repaso_ahora_1
@@ -631,7 +632,7 @@ lessons:
               skill: experience
             - say: "¿Y qué has hecho hoy? ¿Has estudiado español? | А что ты делал(а) сегодня? Учил(а) испанский?"
               task: "Скажите: «Да, сегодня я учил(а) испанский и прочитал(а) текст»."
-              build: "Sí, hoy he estudiado español y he leído un texto."
+              build: {es: "Sí, hoy he estudiado español y he leído un texto.", alt: ["Sí, he estudiado español y he leído un texto hoy."]}
               ru: "Да, сегодня я учил(а) испанский и прочитал(а) текст."
               extra: [has]
               skill: perfect
@@ -697,7 +698,7 @@ lessons:
       - build:
           title: "Соберите фразу"
           items:
-            - {es: "Este año he aprendido muchas palabras nuevas.", ru: "В этом году я выучил много новых слов.", extra: [aprendiendo], skill: perfect}
+            - {es: "Este año he aprendido muchas palabras nuevas.", ru: "В этом году я выучил много новых слов.", alt: ["He aprendido muchas palabras nuevas este año."], extra: [aprendiendo], skill: perfect}
     quiz:
       - q: "Hoy ___ mucho. (я работал)"
         options: "he trabajado | ha trabajado | he trabajando"

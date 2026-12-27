@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 from .course import FEATURES, GRADED_BLOCKS, OPEN_BLOCKS, RULE_TARGETS, SITE_ONLY_BLOCKS, SOURCE_BLOCKS, Course, Lesson
 from .lexicon import SCENARIO_TEXTS, Issue, Lexicon, generated_forms, lesson_texts
@@ -36,6 +37,20 @@ def _tile(token: str) -> str:
 def _tile_words(text: str) -> list[str]:
     """Слова фразы, из которых страница делает плитки: тире и другие отдельные знаки она ставит сама."""
     return [t for t in text.split() if any(ch.isalnum() for ch in t)]
+
+
+# Слова, без которых фраза остаётся верной: подлежащее-местоимение («(Yo) soy Ana») и «a mí» перед me interesa.
+# Плитка такого слова остаётся в наборе. Любое другое пропущенное слово — ошибка в alt.
+SUBJECTS = {"yo", "tú", "él", "ella", "usted", "nosotros", "nosotras", "vosotros", "vosotras", "ellos", "ellas", "ustedes"}
+
+
+def _alt_issue(es: str, alt: str) -> str:
+    """Чем вариант сборки `alt` не подходит к плиткам фразы; пустая строка — подходит."""
+    own, other = (Counter(map(_tile, _tile_words(t))) for t in (es, alt))
+    missing = own - other
+    if other - own or not (set(missing) <= SUBJECTS or missing == Counter(["a", "mí"])):
+        return f"другой порядок должен состоять из тех же плиток (без местоимения-подлежащего можно) — {alt!r}"
+    return ""
 
 
 def _tokens(text: str) -> list[str]:
@@ -94,8 +109,8 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
             if not 2 <= len(words) <= 10:
                 out.append(f"build: во фразе нужно от 2 до 10 слов — {it['es']!r}")
             for alt in it["alt"]:
-                if sorted(map(_tile, _tile_words(alt))) != sorted(map(_tile, words)):
-                    out.append(f"build: другой порядок должен состоять из тех же плиток — {alt!r}")
+                if issue := _alt_issue(it["es"], alt):
+                    out.append(f"build: {issue}")
             if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                 out.append(f"build: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
             if any("|" in x for x in it["extra"]):
@@ -115,8 +130,8 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
                 if not 2 <= len(words) <= 10:
                     out.append(f"{where}: во фразе нужно от 2 до 10 слов — {it['es']!r}")
                 for alt in it["alt"]:
-                    if sorted(map(_tile, _tile_words(alt))) != sorted(map(_tile, words)):
-                        out.append(f"{where}: другой порядок должен состоять из тех же плиток — {alt!r}")
+                    if issue := _alt_issue(it["es"], alt):
+                        out.append(f"{where}: {issue}")
                 if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                     out.append(f"{where}: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
                 if any("|" in x for x in it["extra"]):

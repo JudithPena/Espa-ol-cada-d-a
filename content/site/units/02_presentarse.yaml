@@ -170,7 +170,7 @@ lessons:
           rule: none
           items:
             - "Hola, me llamo Ana. ¿Y tú? — Привет, меня зовут Ана. А тебя?"
-            - {es: "Mucho gusto, señora López.", ru: "Очень приятно, сеньора Лопес.", extra: [encantado]}
+            - {es: "Mucho gusto, señora López.", ru: "Очень приятно, сеньора Лопес.", alt: ["Señora López, mucho gusto."], extra: [encantado]}
       - mission:
           id: meet
           title: Познакомьтесь на вечеринке
@@ -272,7 +272,7 @@ lessons:
           items:
             - {es: "Buenos días, me llamo Elena. Mucho gusto.", ru: "Доброе утро, меня зовут Елена. Очень приятно.", extra: [te]}
             - {es: "Hola, ¿cómo te llamas? — Me llamo Pablo.", ru: "Привет, как тебя зовут? — Меня зовут Пабло.", extra: [se]}
-            - {es: "Encantada, Carlos. — Igualmente, Lucía.", ru: "Очень приятно, Карлос. — Взаимно, Лусия.", extra: [encantado]}
+            - {es: "Encantada, Carlos. — Igualmente, Lucía.", ru: "Очень приятно, Карлос. — Взаимно, Лусия.", alt: ["Carlos, encantada. — Igualmente, Lucía."], extra: [encantado]}
 
   - id: escucha_vocab
     kind: practice
@@ -563,7 +563,7 @@ lessons:
           title: "Соберите фразы с ser и llamarse"
           skill: ser_forms
           items:
-            - {es: "Hola, yo soy Ana, ¿y tú?", ru: "Привет, я Ана, а ты?", extra: [es]}
+            - {es: "Hola, yo soy Ana, ¿y tú?", ru: "Привет, я Ана, а ты?", alt: ["Hola, soy Ana, ¿y tú?"], extra: [es]}
             - {es: "Él se llama Pablo y ella se llama Lucía.", ru: "Его зовут Пабло, а её зовут Лусия.", extra: [llamo]}
 
   - id: dialogue
@@ -637,6 +637,7 @@ lessons:
           items:
             - es: "Perdón, ¿cómo se llama usted?"
               ru: "К вам подошёл пожилой сосед. Спросите, как его зовут: «Извините, как вас зовут?»"
+              alt: ["Perdón, ¿cómo se llama?"]
               extra: [te]
 
   - id: repaso_saludos_1
@@ -837,7 +838,7 @@ lessons:
               skill: encantado
             - say: "Es Lucía. | Это Лусия."
               task: "Поздоровайтесь с Лусией и скажите, что вам очень приятно."
-              build: "¡Hola, Lucía! Mucho gusto."
+              build: {es: "¡Hola, Lucía! Mucho gusto.", alt: ["¡Hola! Mucho gusto, Lucía."]}
               ru: "Привет, Лусия! Очень приятно."
               extra: [encantada]
               skill: encantado
@@ -940,7 +941,7 @@ lessons:
           skill: me_llamo
           items:
             - {es: "Buenas tardes, me llamo Carlos. ¿Y usted?", ru: "Добрый день, меня зовут Карлос. А вас?", extra: [tú]}
-            - {es: "¿Quién es él? — Él es Diego.", ru: "Кто он? — Он Диего.", extra: [el, soy]}
+            - {es: "¿Quién es él? — Él es Diego.", ru: "Кто он? — Он Диего.", alt: ["¿Quién es él? — Es Diego.", "¿Quién es? — Es Diego."], extra: [el, soy]}
 
   - id: quiz
     kind: quiz

@@ -834,8 +834,8 @@ lessons:
           title: "Соберите фразы с hay"
           skill: hay
           items:
-            - {es: "En la mesa hay un ordenador y dos libros.", ru: "На столе есть компьютер и две книги.", extra: [el, son]}
-            - {es: "En mi mochila no hay gafas.", ru: "В моём рюкзаке нет очков.", extra: [unas]}
+            - {es: "En la mesa hay un ordenador y dos libros.", ru: "На столе есть компьютер и две книги.", alt: ["Hay un ordenador y dos libros en la mesa."], extra: [el, son]}
+            - {es: "En mi mochila no hay gafas.", ru: "В моём рюкзаке нет очков.", alt: ["No hay gafas en mi mochila."], extra: [unas]}
 
   - id: listening_cosas
     kind: dialogue
@@ -977,7 +977,7 @@ lessons:
               skill: que_es_esto
             - say: "¿Qué hay en la mesa? | Что есть на столе?"
               task: "Скажите, что на столе есть два карандаша и тетрадь."
-              build: "En la mesa hay dos lápices y un cuaderno."
+              build: {es: "En la mesa hay dos lápices y un cuaderno.", alt: ["Hay dos lápices y un cuaderno en la mesa."]}
               ru: "На столе есть два карандаша и тетрадь."
               extra: [el]
               skill: hay
@@ -1022,7 +1022,7 @@ lessons:
           title: "Соберите фразы"
           skill: plural
           items:
-            - {es: "En mi mochila hay dos libros y tres lápices.", ru: "В моём рюкзаке две книги и три карандаша.", extra: [son]}
+            - {es: "En mi mochila hay dos libros y tres lápices.", ru: "В моём рюкзаке две книги и три карандаша.", alt: ["Hay dos libros y tres lápices en mi mochila."], extra: [son]}
             - {es: "¿Qué es esto? — Son unas gafas.", ru: "Что это? — Это очки.", extra: [unos]}
 
   - id: quiz
@@ -1083,7 +1083,7 @@ lessons:
       - build:
           title: "Соберите фразы"
           items:
-            - {es: "En la mesa hay un mapa y una foto.", ru: "На столе есть карта и фотография.", extra: [el, son], skill: gender}
+            - {es: "En la mesa hay un mapa y una foto.", ru: "На столе есть карта и фотография.", alt: ["Hay un mapa y una foto en la mesa."], extra: [el, son], skill: gender}
     quiz:
       - q: Какой артикль у слова «día»?
         options: "el | la"
