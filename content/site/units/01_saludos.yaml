@@ -159,8 +159,8 @@ lessons:
           rule: none
           skill: farewell
           items:
-            - {es: "¡Hola, buenos días, María!", ru: "Привет, доброе утро, Мария!", extra: [tardes]}
-            - {es: "¡Adiós, Pablo! ¡Hasta mañana!", ru: "Пока, Пабло! До завтра!", extra: [luego]}
+            - {es: "¡Hola, buenos días, María!", ru: "Привет, доброе утро, Мария!", alt: ["¡Hola, María, buenos días!"], extra: [tardes]}
+            - {es: "¡Adiós, Pablo! ¡Hasta mañana!", ru: "Пока, Пабло! До завтра!", alt: ["¡Adiós! ¡Hasta mañana, Pablo!"], extra: [luego]}
       - dialogue:
           id: porch
           title: Вечером у подъезда
@@ -336,9 +336,9 @@ lessons:
           free: true
           skill: how_are_you
           items:
-            - {es: "¡Hola, Ana! ¿Qué tal?", ru: "Привет, Ана! Как дела?", rule: none}
+            - {es: "¡Hola, Ana! ¿Qué tal?", ru: "Привет, Ана! Как дела?", alt: ["¡Hola! ¿Qué tal, Ana?"], rule: none}
             - {es: "Muy bien, gracias. ¿Y tú?", ru: "Очень хорошо, спасибо. А ты?", rule: y_tu}
-            - {es: "¡Buenos días, Carlos! ¿Qué tal?", ru: "Доброе утро, Карлос! Как дела?", extra: [tardes], rule: none}
+            - {es: "¡Buenos días, Carlos! ¿Qué tal?", ru: "Доброе утро, Карлос! Как дела?", alt: ["¡Buenos días! ¿Qué tal, Carlos?"], extra: [tardes], rule: none}
 
   - id: escucha_vocab1
     kind: practice
@@ -465,9 +465,9 @@ lessons:
           title: Соберите мини-реплики
           skill: how_are_you
           items:
-            - {es: "¡Buenas tardes, Lucía! ¿Qué tal?", ru: "Добрый день, Лусия! Как дела?", extra: [buenos]}
+            - {es: "¡Buenas tardes, Lucía! ¿Qué tal?", ru: "Добрый день, Лусия! Как дела?", alt: ["¡Buenas tardes! ¿Qué tal, Lucía?"], extra: [buenos]}
             - {es: "Bien, gracias. ¿Y tú?", ru: "Хорошо, спасибо. А ты?", extra: [mal]}
-            - {es: "¡Adiós, María! ¡Hasta luego!", ru: "Пока, Мария! До встречи!", extra: [mañana]}
+            - {es: "¡Adiós, María! ¡Hasta luego!", ru: "Пока, Мария! До встречи!", alt: ["¡Adiós! ¡Hasta luego, María!"], extra: [mañana]}
 
   - id: grammar
     kind: grammar
@@ -652,9 +652,11 @@ lessons:
           items:
             - es: "¡Buenas tardes, señora! ¿Cómo está usted?"
               ru: "Добрый день, сеньора! Как вы поживаете?"
+              alt: ["¡Buenas tardes, señora! ¿Cómo está?", "¡Buenas tardes! ¿Cómo está usted, señora?", "¡Buenas tardes! ¿Cómo está, señora?"]
               extra: [estás]
             - es: "¡Hola, Pablo! ¿Cómo estás?"
               ru: "Привет, Пабло! Как ты?"
+              alt: ["¡Hola! ¿Cómo estás, Pablo?"]
               extra: [usted]
 
       - choose:
@@ -752,8 +754,8 @@ lessons:
           title: Соберите фразы без ловушек
           skill: tu_usted
           items:
-            - {es: "Buenos días, señor García. ¿Cómo está usted?", ru: "Доброе утро, сеньор Гарсия. Как вы поживаете?", extra: [estás, tú]}
-            - {es: "Muy bien, gracias. ¿Y usted, señora López?", ru: "Очень хорошо, спасибо. А вы, сеньора Лопес?", extra: [tú]}
+            - {es: "Buenos días, señor García. ¿Cómo está usted?", ru: "Доброе утро, сеньор Гарсия. Как вы поживаете?", alt: ["Buenos días, señor García. ¿Cómo está?", "Buenos días. ¿Cómo está usted, señor García?", "Buenos días. ¿Cómo está, señor García?"], extra: [estás, tú]}
+            - {es: "Muy bien, gracias. ¿Y usted, señora López?", ru: "Очень хорошо, спасибо. А вы, сеньора Лопес?", alt: ["Muy bien, gracias, señora López. ¿Y usted?"], extra: [tú]}
 
   - id: dialogue
     kind: dialogue
@@ -941,8 +943,8 @@ lessons:
           free: true
           skill: polite
           items:
-            - {es: "¡Perdón, señora López! ¡Buenas tardes!", ru: "Простите, сеньора Лопес! Добрый день!", extra: [nada]}
-            - {es: "Un vino, por favor. ¡Muchas gracias!", ru: "Один бокал вина, пожалуйста. Большое спасибо!", extra: [el]}
+            - {es: "¡Perdón, señora López! ¡Buenas tardes!", ru: "Простите, сеньора Лопес! Добрый день!", alt: ["¡Perdón! ¡Buenas tardes, señora López!"], extra: [nada]}
+            - {es: "Un vino, por favor. ¡Muchas gracias!", ru: "Один бокал вина, пожалуйста. Большое спасибо!", alt: ["Por favor, un vino. ¡Muchas gracias!"], extra: [el]}
 
       - write:
           title: Напишите по-испански
@@ -1299,9 +1301,11 @@ lessons:
           items:
             - es: "¡Hasta mañana, Pablo!"
               ru: "17:00. Попрощайтесь с Пабло до завтра."
+              alt: ["Pablo, ¡hasta mañana!"]
               extra: [luego]
             - es: "Buenas tardes, señora López. ¡Hasta mañana!"
               ru: "17:30. Пожелайте сеньоре Лопес доброго вечера и попрощайтесь до завтра."
+              alt: ["Buenas tardes. ¡Hasta mañana, señora López!"]
               extra: [buenos]
     quiz:
       - q: "Сейчас 22:30, и вы заходите к соседям. Как поздороваться?"
@@ -1382,8 +1386,8 @@ lessons:
           title: "Финальная сборка фраз"
           skill: tu_usted
           items:
-            - {es: "¡Hola, buenas tardes! Un café, por favor.", ru: "Привет, добрый день! Один кофе, пожалуйста.", extra: [el, buenos]}
-            - {es: "¡Perdón, señor García! — No pasa nada.", ru: "Простите, сеньор Гарсия! — Ничего страшного.", extra: [de]}
+            - {es: "¡Hola, buenas tardes! Un café, por favor.", ru: "Привет, добрый день! Один кофе, пожалуйста.", alt: ["¡Hola, buenas tardes! Por favor, un café."], extra: [el, buenos]}
+            - {es: "¡Perdón, señor García! — No pasa nada.", ru: "Простите, сеньор Гарсия! — Ничего страшного.", alt: ["¡Señor García, perdón! — No pasa nada."], extra: [de]}
             - {es: "Muy bien, gracias. ¿Y usted?", ru: "Очень хорошо, спасибо. А вы?", extra: [tú]}
 
   - id: quiz
@@ -1447,8 +1451,8 @@ lessons:
       - build:
           title: Соберите фразы
           items:
-            - {es: "¡Hola, Ana! ¿Cómo estás?", ru: "Привет, Ана! Как ты?", extra: [usted], skill: tu_usted}
-            - {es: "¡Buenas noches, señor García!", ru: "Добрый вечер, сеньор Гарсия!", extra: [buenos], skill: greeting_time}
+            - {es: "¡Hola, Ana! ¿Cómo estás?", ru: "Привет, Ана! Как ты?", alt: ["¡Hola! ¿Cómo estás, Ana?"], extra: [usted], skill: tu_usted}
+            - {es: "¡Buenas noches, señor García!", ru: "Добрый вечер, сеньор Гарсия!", alt: ["¡Señor García, buenas noches!"], extra: [buenos], skill: greeting_time}
     quiz:
       - q: Что сказать коллеге в 10 утра?
         options: "¡Buenos días! | ¡Buenas tardes! | ¡Buenas noches!"

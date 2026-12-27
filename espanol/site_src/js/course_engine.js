@@ -485,6 +485,16 @@ const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra 
 const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 // Артикль в пропуск не пишем: он стоит в фразе (решение автора), «La ___ es grande», а не «___ es grande».
 const GAP_ARTICLE = /^(?:el|la|los|las|un|una|unos|unas) (?=\S)/i;
+// Карточка-фраза в сборке: из её других верных переводов берём те, что складываются из тех же плиток
+// («mañana será martes» — «será martes mañana») или обходятся без местоимения-подлежащего («¿Cómo está (usted)?»).
+const SUBJECTS = new Set("yo tú él ella usted nosotros nosotras vosotros vosotras ellos ellas ustedes".split(" "));
+function cardOrders(w) {
+  const own = buildWords(w.es).map(tileKey);
+  return (w.also || []).filter(x => {
+    const rest = [...own], words = buildWords(x).map(tileKey);
+    return words.length > 1 && words.every(t => rest.includes(t) && rest.splice(rest.indexOf(t), 1)) && rest.every(t => SUBJECTS.has(t));
+  }).map(x => /^[¿¡]*\p{Lu}/u.test(w.es) ? x.replace(/\p{L}/u, c => c.toUpperCase()) : x);
+}
 function practicePrompt(w, variant, li, recall = false) {   // recall — только «Напишите по-испански»
   const T = practiceTexts(li);
   const example = w.ex?.[0], simple = /^[¡¿a-záéíóúüñ ,.?!…]+$/iu.test(w.es) && !/[.…]/.test(w.es);
@@ -496,7 +506,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   const also = w.also || [], fit = (w.fit || []).map(k => also[k]);
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   // «В Мексике официанта называют mesero»: перевод сам называет ответ — такой пропуск не строим.
-  const given = example && lettersOf(example[1]).includes(lettersOf(w.es.replace(GAP_ARTICLE, "")));
+  const given = example && lettersOf(example[1]).includes(lettersOf(w.es.replace(GAP_ARTICLE, "")) || "—");
   if (simple && example && variant % 3 !== 1 && !recall && !given) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
     const end = at + w.es.length, lead = w.es.match(GAP_ARTICLE)?.[0].length || 0;   // артикль остаётся в фразе
@@ -507,7 +517,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
-    return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:[]};
+    return {...info,type:"build",title:T.build,es:w.es,ru:w.ru,extra:[],alt:cardOrders(w)};
   if (simple) {
     // Перевод уже в условии, поэтому картинка слова (или заглушка) не выдаёт ответ.
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
@@ -1164,7 +1174,10 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return builtPhrase(st, s);
+  if (st.type === "build") {   // записи нет только у вариантов карточек слов: тогда звучит сама карточка
+    const made = builtPhrase(st, s);
+    return audioId(made) || !Object.keys(AUDIO).length ? made : st.es;
+  }
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {

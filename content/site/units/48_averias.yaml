@@ -141,6 +141,7 @@ lessons:
           items:
             - es: "Hay una avería en el edificio."
               ru: "В здании авария."
+              alt: ["En el edificio hay una avería."]
 
   - id: podria
     kind: grammar
@@ -387,6 +388,7 @@ lessons:
           items:
             - es: "La electricidad es cada vez más cara."
               ru: "Электричество всё дороже."
+              alt: ["La electricidad cada vez es más cara.", "Cada vez es más cara la electricidad.", "Es cada vez más cara la electricidad."]
 
   - id: escucha_averia
     kind: practice
@@ -582,6 +584,7 @@ lessons:
           items:
             - es: "Yo, en tu lugar, no esperaría hasta mañana."
               ru: "Я бы на твоём месте не ждал до завтра."
+              alt: ["En tu lugar, no esperaría hasta mañana.", "En tu lugar, yo no esperaría hasta mañana.", "Yo no esperaría hasta mañana en tu lugar.", "No esperaría hasta mañana en tu lugar."]
               extra: ["esperarías"]
             - es: "Deberías hablar con la dueña."
               ru: "Тебе стоило бы поговорить с хозяйкой."
@@ -781,6 +784,7 @@ lessons:
           items:
             - es: "La vivienda es muy cara en Madrid."
               ru: "Жильё в Мадриде очень дорогое."
+              alt: ["En Madrid la vivienda es muy cara.", "La vivienda en Madrid es muy cara.", "En Madrid es muy cara la vivienda.", "Es muy cara la vivienda en Madrid."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1177,9 +1181,11 @@ lessons:
           items:
             - es: "Los platos ya están lavados."
               ru: "Посуда уже вымыта."
+              alt: ["Ya están lavados los platos.", "Los platos están ya lavados.", "Los platos están lavados ya."]
               extra: [lavado]
             - es: "El enchufe está quemado."
               ru: "Розетка сгорела."
+              alt: ["Está quemado el enchufe."]
               extra: [quemada]
       - compose:
           title: "До прихода мастера"
@@ -1508,9 +1514,11 @@ lessons:
           items:
             - es: "Serían las doce cuando volvió la luz."
               ru: "Было около двенадцати, когда дали свет."
+              alt: ["Cuando volvió la luz, serían las doce.", "Serían las doce cuando la luz volvió."]
               extra: ["serán"]
             - es: "Pensaría que no había nadie en casa."
               ru: "Он, наверное, подумал, что дома никого нет."
+              alt: ["Pensaría que en casa no había nadie."]
               extra: ["pensará"]
       - compose:
           title: "Кто это был?"
@@ -1572,6 +1580,7 @@ lessons:
           items:
             - es: "Las habitaciones que dan al patio son tranquilas."
               ru: "Комнаты окнами во двор тихие."
+              alt: ["Son tranquilas las habitaciones que dan al patio."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1768,6 +1777,7 @@ lessons:
           items:
             - es: "El viaje fue un desastre."
               ru: "Поездка вышла катастрофой."
+              alt: ["Fue un desastre el viaje."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -1915,6 +1925,7 @@ lessons:
           items:
             - es: "El avión despegó a las seis."
               ru: "Самолёт взлетел в шесть."
+              alt: ["A las seis despegó el avión.", "A las seis el avión despegó.", "Despegó el avión a las seis."]
 
   - id: escucha_factura
     kind: practice
@@ -2087,6 +2098,7 @@ lessons:
           items:
             - es: "¿Podrían ustedes devolverme el dinero?"
               ru: "Не могли бы вы вернуть мне деньги?"
+              alt: ["¿Podrían devolverme el dinero?", "¿Ustedes podrían devolverme el dinero?", "¿Podrían devolverme ustedes el dinero?"]
               extra: [pueden]
       - compose:
           title: "Ваша жалоба"
@@ -2182,6 +2194,7 @@ lessons:
           items:
             - es: "El grifo lo habrá arreglado Paco."
               ru: "Кран, наверное, починил Пако."
+              alt: ["El grifo Paco lo habrá arreglado."]
               extra: [la]
       - choose:
           title: "Послушайте"
@@ -2242,6 +2255,7 @@ lessons:
           items:
             - es: "Van a rescatar a los turistas en barco."
               ru: "Туристов будут спасать на лодке."
+              alt: ["En barco van a rescatar a los turistas.", "Van a rescatar en barco a los turistas."]
       - write:
           title: "Вспомните слово"
           rule: none
@@ -2288,7 +2302,7 @@ lessons:
               also: "(Hola, )[tengo/hay/tenemos] [una avería/un problema/un fallo] en (mi/la) cocina | Se me ha [estropeado/roto] algo en la cocina"
               format: "Tengo una avería…"
             - say: "¿Qué ha pasado exactamente? | Что именно случилось?"
-              build: "El suelo está lleno de agua."
+              build: {es: "El suelo está lleno de agua.", alt: ["Está lleno de agua el suelo."]}
               ru: "Пол весь залит водой."
               extra: [llena]
             - say: "¿Ha desenchufado la máquina? | Вы отключили машину от сети?"

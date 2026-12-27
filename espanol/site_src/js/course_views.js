@@ -409,6 +409,10 @@ const tokens = st => st.es.split(" ");
 const isMark = t => !/[\p{L}\p{N}]/u.test(t);
 const buildWords = text => text.split(" ").filter(t => !isMark(t));
 const buildPhrases = st => [st.es, ...(st.alt || [])];
+// Верная фраза бывает короче образца: «Hola, soy Ana, ¿y tú?» собирается и без yo, а плитка yo остаётся в наборе.
+// Поэтому собранной считаем любую фразу, которая сложилась целиком, а подсказка ведёт по той, где слова ещё есть.
+const buildReady = s => s.cands?.find(c => s.n > 0 && c.length === s.n);
+const buildNext = s => (s.cands.find(c => c.length > s.n) || [])[s.n] || "";
 // Собранная фраза целиком, со знаками: она звучит и стоит в образце.
 function builtPhrase(st, s) {
   const words = s.cands?.[0]?.join(" ");
@@ -464,24 +468,30 @@ function buildTiles(st, cands) {
   return shuffleBuildTiles(words.concat((st.extra || []).filter(t => !isMark(t)).map(t => tileText(t, true))), cands);
 }
 function buildPick(k) {
-  const st = S.steps[S.at], s = S.state, cands = s.cands || [buildWords(st.es)], want = cands[0][s.n];
+  const st = S.steps[S.at], s = S.state, cands = s.cands || (s.cands = [buildWords(st.es)]), want = buildNext(s);
   if (s.used[k]) return;   // уже стоит во фразе: второе касание (двойной тап) ошибкой не считаем
-  const fit = cands.filter(c => tileKey(c[s.n]) === tileKey(s.tiles[k]));
+  const fit = cands.filter(c => s.n < c.length && tileKey(c[s.n]) === tileKey(s.tiles[k]));
   if (fit.length) {
     const raw = fit[0][s.n];
     s.cands = fit; s.used[k] = true; s.n++; s.here = 0; s.hint = null; s.flash = null;
     if (/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(raw)) say(raw);   // русскую плитку «пиво» испанским голосом не читаем
-    if (s.n >= fit[0].length) return answer(s.err === 0, st, { requeue: false, solved: true, helped: s.helps > 0 });
+    if (fit.every(c => s.n >= c.length)) return buildFinish(st, s);   // дальше ставить нечего; иначе решает ученик — «Готово»
   } else {
     s.err++; s.miss++; s.here++; s.flash = k;
     if (s.here >= 2 && s.hint == null) { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey(want) && !s.used[j]); s.helps++; }
   }
   render();
 }
+function buildFinish(st, s) {
+  const done = buildReady(s);
+  if (!done || s.result) return;
+  s.cands = [done];   // в ответе, образце и озвучке — та фраза, которую собрал ученик
+  answer(s.err === 0, st, { requeue: false, solved: true, helped: s.helps > 0 });
+}
 function hint() {
   const st = S.steps[S.at], s = S.state;
   s.err++; s.helps++;
-  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [buildWords(st.es)])[0][s.n]) && !s.used[j]); return render(); }
+  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey(buildNext(s)) && !s.used[j]); return render(); }
   s.n++; s.opened = (s.opened || 0) + 1; s.here = 0; s.flash = false; s.hint = false; mfSkip(st, s);   // мастер фраз: открыть слово
   // Все слова открыла система — ответ показан; иначе фразу собрал ученик.
   const words = tokens(st).filter(firstLetter).length;
@@ -523,6 +533,10 @@ function stepFoot(st) {
     return `<div class="pfoot ${cls}"><div class="wrap">
       <div class="fb"><h3>${title}</h3>${right}${ex}${again}${rule}</div>
       <button class="btn wide ${good ? "good" : ""}" data-next>Продолжить</button></div></div>`;
+  }
+  // Фраза уже верная, но её можно и продолжить («¿Cuántos años tiene?» — «… tiene usted?»): ученик заканчивает сам.
+  if (st.type === "build" && buildReady(s)) {
+    return `<div class="pfoot"><div class="wrap"><div class="two"><button class="btn ghost" data-hint>Подсказка</button><button class="btn" data-primary>Готово</button></div></div></div>`;
   }
   if (st.type === "build" || st.type === "mf") {
     return `<div class="pfoot"><div class="wrap"><button class="btn ghost wide" data-hint>${st.type === "mf" ? "Не знаю — открыть слово" : "Подсказка"}</button></div></div>`;

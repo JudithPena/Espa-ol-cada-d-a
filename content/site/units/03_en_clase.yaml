@@ -88,8 +88,8 @@ lessons:
           rule: none
           skill: class_commands
           items:
-            - {es: "Escucha y repite, por favor.", ru: "Послушай и повтори, пожалуйста.", extra: [lee]}
-            - {es: "Lee y responde, Pablo.", ru: "Прочитай и ответь, Пабло.", extra: [escribe]}
+            - {es: "Escucha y repite, por favor.", ru: "Послушай и повтори, пожалуйста.", alt: ["Por favor, escucha y repite."], extra: [lee]}
+            - {es: "Lee y responde, Pablo.", ru: "Прочитай и ответь, Пабло.", alt: ["Pablo, lee y responde."], extra: [escribe]}
 
       - write:
           title: Напишите по-испански
@@ -303,7 +303,7 @@ lessons:
           title: "Соберите длинные команды"
           skill: class_commands
           items:
-            - {es: "Escucha la pregunta y responde, por favor.", ru: "Послушай вопрос и ответь, пожалуйста.", extra: [el]}
+            - {es: "Escucha la pregunta y responde, por favor.", ru: "Послушай вопрос и ответь, пожалуйста.", alt: ["Por favor, escucha la pregunta y responde."], extra: [el]}
             - {es: "Escribe la traducción y repite la palabra.", ru: "Напиши перевод и повтори слово.", extra: [el]}
   - id: dialogue
     kind: dialogue
@@ -404,6 +404,7 @@ lessons:
           items:
             - es: "No entiendo. Otra vez, por favor."
               ru: "Я не понимаю. Ещё раз, пожалуйста."
+              alt: ["No entiendo. Por favor, otra vez."]
 
   - id: drill_preguntas
     kind: practice
@@ -470,7 +471,7 @@ lessons:
           title: "Соберите фразы"
           skill: ask_in_class
           items:
-            - {es: "Perdón, no entiendo. Más despacio, por favor.", ru: "Извините, я не понимаю. Помедленнее, пожалуйста.", extra: [otra]}
+            - {es: "Perdón, no entiendo. Más despacio, por favor.", ru: "Извините, я не понимаю. Помедленнее, пожалуйста.", alt: ["Perdón, no entiendo. Por favor, más despacio.", "No entiendo, perdón. Más despacio, por favor."], extra: [otra]}
             - {es: "¿Qué significa «casa»?", ru: "Что значит «casa»?", extra: [dice]}
 
   - id: alfabeto
@@ -762,6 +763,7 @@ lessons:
           items:
             - es: "¿Cómo se dice «пиво» en español?"
               ru: "Как сказать «пиво» по-испански?"
+              alt: ["¿Cómo se dice en español «пиво»?"]
       - learn: [practica]
       - choose:
           title: Что это значит?
@@ -892,7 +894,7 @@ lessons:
               skill: ask_in_class
             - say: "Vale: la tra-duc-ción. | Хорошо: la tra-duc-ción."
               task: "Поблагодарите преподавательницу."
-              build: "¡Muchas gracias, Elena!"
+              build: {es: "¡Muchas gracias, Elena!", alt: ["Elena, ¡muchas gracias!"]}
               ru: "Большое спасибо, Елена!"
               extra: [nada]
               skill: polite

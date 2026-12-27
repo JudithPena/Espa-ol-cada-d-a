@@ -340,3 +340,16 @@ def test_build_marks_are_not_tiles():
     assert any("из тех же плиток" in x for x in _block_issues(lesson, bad))
     joined = parse_block({"build": [{"es": "Sí, Ana.", "ru": "x", "extra": ["no | bien"]}]}, "t")
     assert any("списком" in x for x in _block_issues(lesson, joined))
+
+
+# Просьба автора 27–28 декабря 2026: «Hola, soy Ana, ¿y tú?» верно и без yo.
+def test_build_alt_may_drop_only_subject_pronoun():
+    def issues(es, alt):
+        return _block_issues(None, parse_block({"build": [{"es": es, "ru": "x", "alt": [alt]}]}, "t"))
+
+    assert issues("Hola, yo soy Ana, ¿y tú?", "Hola, soy Ana, ¿y tú?") == []
+    assert issues("¿Quién es él? — Él es Diego.", "¿Quién es? — Es Diego.") == []
+    assert issues("A mí me interesa el cine.", "Me interesa el cine.") == []
+    for es, alt in [("Yo no soy Ana.", "Soy Ana."), ("Yo soy Ana.", "Tú soy Ana."), ("El café es bueno.", "Es bueno."),
+                    ("Voy a mí casa a pie.", "Voy mí casa a pie."), ("Soy Ana.", "Yo soy Ana.")]:
+        assert any("тех же плиток" in x for x in issues(es, alt)), (es, alt)

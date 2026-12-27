@@ -410,6 +410,7 @@ lessons:
           items:
             - es: "¿Dónde trabajan ustedes?"
               ru: "¿Dónde trabajáis? → вежливо: «Где вы работаете?»"
+              alt: ["¿Ustedes dónde trabajan?"]
               extra: [trabajáis]
 
   - id: repaso_paises_2
@@ -582,7 +583,7 @@ lessons:
           skill: profession
           items:
             - {es: "El hombre es ingeniero y trabaja en una oficina.", ru: "Этот мужчина — инженер, и он работает в офисе.", extra: [un]}
-            - {es: "En el restaurante hay dos personas.", ru: "В ресторане есть два человека.", extra: [son]}
+            - {es: "En el restaurante hay dos personas.", ru: "В ресторане есть два человека.", alt: ["Hay dos personas en el restaurante."], extra: [son]}
 
   - id: escucha_drill_profesiones
     kind: practice
@@ -677,8 +678,8 @@ lessons:
           title: "Соберите фразы"
           skill: present_ar
           items:
-            - {es: "Nosotros trabajamos en una oficina y estudiamos español.", ru: "Мы работаем в офисе и учим испанский.", extra: [trabajan]}
-            - {es: "¿Vosotros escucháis música en casa?", ru: "Вы слушаете музыку дома?", extra: [escuchan]}
+            - {es: "Nosotros trabajamos en una oficina y estudiamos español.", ru: "Мы работаем в офисе и учим испанский.", alt: ["Trabajamos en una oficina y estudiamos español."], extra: [trabajan]}
+            - {es: "¿Vosotros escucháis música en casa?", ru: "Вы слушаете музыку дома?", alt: ["¿Escucháis música en casa?", "¿Escucháis vosotros música en casa?", "¿En casa escucháis música?"], extra: [escuchan]}
 
   - id: repaso_cosas_1
     kind: practice
@@ -827,7 +828,7 @@ lessons:
               skill: trabajar_en
             - say: "¿Y los amigos estudian español también? | А твои друзья тоже учат испанский?"
               task: "Скажите: «Да, мы учим испанский в школе»."
-              build: "Sí, nosotros estudiamos español en una escuela."
+              build: {es: "Sí, nosotros estudiamos español en una escuela.", alt: ["Sí, estudiamos español en una escuela."]}
               ru: "Да, мы учим испанский в школе."
               extra: [estudian]
               skill: present_ar
@@ -867,8 +868,8 @@ lessons:
           title: "Соберите фразы"
           skill: pronouns_plural
           items:
-            - {es: "Ellos son médicos y trabajan en un hospital.", ru: "Они врачи и работают в больнице.", extra: [unos]}
-            - {es: "En la oficina hay seis personas.", ru: "В офисе шесть человек.", extra: [son]}
+            - {es: "Ellos son médicos y trabajan en un hospital.", ru: "Они врачи и работают в больнице.", alt: ["Son médicos y trabajan en un hospital."], extra: [unos]}
+            - {es: "En la oficina hay seis personas.", ru: "В офисе шесть человек.", alt: ["Hay seis personas en la oficina."], extra: [son]}
 
   - id: quiz
     kind: quiz

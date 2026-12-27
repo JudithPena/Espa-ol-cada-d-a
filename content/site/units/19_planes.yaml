@@ -57,6 +57,7 @@ lessons:
           items:
             - es: "¿Qué planes tienes para el fin de semana?"
               ru: "Какие у тебя планы на выходные?"
+              alt: ["¿Para el fin de semana qué planes tienes?"]
               extra: [por]
       - choose:
           title: Послушайте и выберите
@@ -345,6 +346,7 @@ lessons:
           items:
             - es: "¿Quieres ir a la playa el domingo?"
               ru: "Пригласите Диего: «Хочешь пойти на пляж в воскресенье?»"
+              alt: ["¿Quieres ir el domingo a la playa?", "¿El domingo quieres ir a la playa?"]
               extra: [vas]
       - choose:
           source: beach
@@ -954,8 +956,8 @@ lessons:
           title: "Соберите фразы"
           skill: tener_que
           items:
-            - {es: "Esta noche tengo que completar las frases.", ru: "Сегодня вечером мне нужно дополнить фразы.", extra: [voy]}
-            - {es: "El lunes vamos a empezar a estudiar español.", ru: "В понедельник мы начнём учить испанский.", extra: [de]}
+            - {es: "Esta noche tengo que completar las frases.", ru: "Сегодня вечером мне нужно дополнить фразы.", alt: ["Tengo que completar las frases esta noche.", "Tengo que completar esta noche las frases."], extra: [voy]}
+            - {es: "El lunes vamos a empezar a estudiar español.", ru: "В понедельник мы начнём учить испанский.", alt: ["Vamos a empezar a estudiar español el lunes.", "Vamos a empezar el lunes a estudiar español."], extra: [de]}
     allow: [cada, día, correo]
 
   - id: escucha_vocab_verbos_clase
@@ -1133,7 +1135,7 @@ lessons:
               skill: ir_a_inf
             - say: "¿Quieres ir al teatro el sábado por la tarde? | Хочешь пойти в театр в субботу вечером?"
               task: "Скажите, что вам жаль, вы не можете: вам нужно работать (или учиться)."
-              build: "Lo siento, no puedo: tengo que trabajar."
+              build: {es: "Lo siento, no puedo: tengo que trabajar.", alt: ["No puedo, lo siento: tengo que trabajar."]}
               ru: "Мне жаль, я не могу: мне нужно работать."
               extra: [hay]
               skill: tener_que
@@ -1202,7 +1204,7 @@ lessons:
       - build:
           title: "Соберите фразу"
           items:
-            - {es: "El lunes empiezo a estudiar en un curso nuevo.", ru: "В понедельник я начинаю учиться на новом курсе.", extra: [de], skill: ir_a_inf}
+            - {es: "El lunes empiezo a estudiar en un curso nuevo.", ru: "В понедельник я начинаю учиться на новом курсе.", alt: ["Empiezo a estudiar en un curso nuevo el lunes.", "Empiezo el lunes a estudiar en un curso nuevo."], extra: [de], skill: ir_a_inf}
     quiz:
       - q: "Mañana ___ visitar a mis abuelos."
         options: "voy a | voy | voy de"

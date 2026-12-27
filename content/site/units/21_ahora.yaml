@@ -183,6 +183,7 @@ lessons:
           items:
             - es: "El gato está durmiendo en el sofá."
               ru: "Diego: ¿Y el gato? — «Кот спит на диване»."
+              alt: ["En el sofá está durmiendo el gato.", "El gato está en el sofá durmiendo."]
               extra: [dormiendo]
 
   - id: escucha_gerundio
@@ -434,8 +435,8 @@ lessons:
           title: "Соберите фразы"
           skill: estar_gerund
           items:
-            - {es: "Ahora mismo estoy estudiando para el examen.", ru: "Прямо сейчас я готовлюсь к экзамену.", extra: [soy]}
-            - {es: "Los niños están jugando en el jardín.", ru: "Дети сейчас играют в саду.", extra: [juegan]}
+            - {es: "Ahora mismo estoy estudiando para el examen.", ru: "Прямо сейчас я готовлюсь к экзамену.", alt: ["Estoy estudiando ahora mismo para el examen.", "Estoy estudiando para el examen ahora mismo."], extra: [soy]}
+            - {es: "Los niños están jugando en el jardín.", ru: "Дети сейчас играют в саду.", alt: ["En el jardín están jugando los niños.", "Los niños están en el jardín jugando."], extra: [juegan]}
 
   - id: reading_ahora
     kind: practice
@@ -576,7 +577,7 @@ lessons:
               skill: estar_gerund
             - say: "Oye, ¿puedes hablar cinco minutos? | Слушай, можешь поговорить пять минут?"
               task: "Скажите: «Извини, я сейчас занят, я готовлюсь к экзамену»."
-              build: "Lo siento, estoy ocupado: estoy estudiando para el examen."
+              build: {es: "Lo siento, estoy ocupado: estoy estudiando para el examen.", alt: ["Estoy ocupado, lo siento: estoy estudiando para el examen."]}
               ru: "Извини, я занят: я готовлюсь к экзамену."
               extra: [soy]
               skill: estar_gerund
@@ -644,7 +645,7 @@ lessons:
       - build:
           title: "Соберите фразу"
           items:
-            - {es: "El niño está durmiendo ahora mismo.", ru: "Ребёнок спит прямо сейчас.", extra: [dormiendo], skill: gerund}
+            - {es: "El niño está durmiendo ahora mismo.", ru: "Ребёнок спит прямо сейчас.", alt: ["Ahora mismo el niño está durmiendo.", "El niño ahora mismo está durmiendo.", "Ahora mismo está durmiendo el niño."], extra: [dormiendo], skill: gerund}
     quiz:
       - q: "Ahora mismo ___ un libro. (я читаю)"
         options: "estoy leyendo | estoy leendo | soy leyendo"
