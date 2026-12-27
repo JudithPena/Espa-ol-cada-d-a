@@ -335,7 +335,7 @@ function stepBody(st) {
     case "build": {
       const s = S.state;
       return stage(`${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q qtext">${st.task || esc(st.ru)}</div>`,
-        `<div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
+        `<div class="answer-line">${builtHTML(st, s)}</div>
         <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`);
     }
     case "mf":
@@ -391,6 +391,7 @@ function stepBody(st) {
 
 function mfSlots(st, s) {
   return `<div class="mf">${st.es.split(" ").map((t, k) => {
+    if (isMark(t)) return `<span class="tok-mark">${esc(t)}</span>`;
     if (k < s.n || s.result) return `<span class="slot open">${esc(t)}</span>`;
     const len = Math.max(2, t.replace(/[^\p{L}\d]/gu, "").length);
     const shown = k === s.n && s.hint ? firstLetter(t).toUpperCase() + "·".repeat(len - 1) : "·".repeat(len);
@@ -398,6 +399,26 @@ function mfSlots(st, s) {
   }).join("")}</div>`;
 }
 const tokens = st => st.es.split(" ");
+// «Слова» без букв и цифр (тире между репликами) — не плитки: ученик собирает только слова, а знаки страница ставит сама.
+const isMark = t => !/[\p{L}\p{N}]/u.test(t);
+const buildWords = text => text.split(" ").filter(t => !isMark(t));
+const buildPhrases = st => [st.es, ...(st.alt || [])];
+// Собранная фраза целиком, со знаками: она звучит и стоит в образце.
+function builtPhrase(st, s) {
+  const words = s.cands?.[0]?.join(" ");
+  return buildPhrases(st).find(x => buildWords(x).join(" ") === words) || st.es;
+}
+// Строка ответа: поставленные слова, а знак появляется сам сразу после слова перед ним.
+function builtHTML(st, s) {
+  let n = 0;
+  const out = [];
+  for (const t of builtPhrase(st, s).split(" ")) {
+    if (isMark(t)) out.push(`<span class="tok-mark">${esc(t)}</span>`);
+    else if (n++ < s.n) out.push(`<span class="tok">${esc(t)}</span>`);
+    else break;
+  }
+  return out.join("");
+}
 // Пропускаем «слова» без букв и цифр (тире): их угадывать не нужно.
 function mfSkip(st, s) { const t = tokens(st); while (s.n < t.length && !firstLetter(t[s.n])) s.n++; }
 function mfLetter(ch) {
@@ -409,11 +430,11 @@ function mfLetter(ch) {
   $(".mf").outerHTML = mfSlots(st, s);
 }
 // Плитка сравнивается без регистра и знаков по краям: «En» и «en», «mesa.» и «mesa» — одна плитка.
-const tileKey = t => String(t).toLowerCase().replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const tileKey = t => bareTok(t).toLowerCase();
 // Плитки задания сценария: без точек и заглавной буквы в начале, чтобы первое и последнее слово не выдавали
 // себя и любой допустимый порядок (alt) собирался из тех же плиток. Имена (Pablo, España) остаются с заглавной.
 const COMMON_WORDS = new Set("el la los las un una unos unas en de y o es son hay no sí está están qué cómo dónde".split(" "));
-const bareTok = t => String(t).replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const bareTok = t => String(t).replace(/^[¿¡"«—–]+|[.,;:!?"»…—–]+$/g, "");
 function shuffleBuildTiles(arr, cands) {
   const keys = (cands || []).map(c => c.map(tileKey)).filter(w => w.length >= 2 && new Set(w).size > 1);
   const isSubseq = (seq, ans) => { let k = 0; for (let i = 0; i < seq.length && k < ans.length; i++) if (tileKey(seq[i]) === ans[k]) k++; return k === ans.length; };
@@ -430,13 +451,14 @@ function tileText(tok, starts) {
   if (b === low || !starts || NAME_FORMS.has(low) || /^\p{Lu}/u.test(FORMS[low] || "")) return b;
   return FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low) ? low : b;
 }
-const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
+const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«—–]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
 function buildTiles(st, cands) {
   const toks = st.es.split(" ");
-  return shuffleBuildTiles(toks.map((t, k) => tileText(t, startsPhrase(toks, k))).concat((st.extra || []).map(t => tileText(t, true))), cands);
+  const words = toks.map((t, k) => isMark(t) ? null : tileText(t, startsPhrase(toks, k))).filter(t => t !== null);
+  return shuffleBuildTiles(words.concat((st.extra || []).filter(t => !isMark(t)).map(t => tileText(t, true))), cands);
 }
 function buildPick(k) {
-  const st = S.steps[S.at], s = S.state, cands = s.cands || [tokens(st)], want = cands[0][s.n];
+  const st = S.steps[S.at], s = S.state, cands = s.cands || [buildWords(st.es)], want = cands[0][s.n];
   if (s.used[k]) return;   // уже стоит во фразе: второе касание (двойной тап) ошибкой не считаем
   const fit = cands.filter(c => tileKey(c[s.n]) === tileKey(s.tiles[k]));
   if (fit.length) {
@@ -453,7 +475,7 @@ function buildPick(k) {
 function hint() {
   const st = S.steps[S.at], s = S.state;
   s.err++; s.helps++;
-  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [tokens(st)])[0][s.n]) && !s.used[j]); return render(); }
+  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [buildWords(st.es)])[0][s.n]) && !s.used[j]); return render(); }
   s.n++; s.opened = (s.opened || 0) + 1; s.here = 0; s.flash = false; s.hint = false; mfSkip(st, s);   // мастер фраз: открыть слово
   // Все слова открыла система — ответ показан; иначе фразу собрал ученик.
   const words = tokens(st).filter(firstLetter).length;
@@ -468,7 +490,7 @@ function stepFoot(st) {
     const solved = good || helped, partial = s.result === "partial";
     let right = "";
     if (st.type === "mc" && !solved) right = `<span class="ans">Верно: ${st.html ? st.options[st.correct] : esc(st.options[st.correct])}</span>`;
-    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? (s.cands?.[0] || tokens(st)).join(" ") : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
+    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? builtPhrase(st, s) : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
     if (st.type === "write" && (!good || s.almost)) {
       const label = solved ? "Правильно" : S.kind === "placement" ? "Правильный ответ" : "Верно";
       right = `<span class="ans">${label}: ${solved || partial ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
@@ -518,7 +540,7 @@ function playerView() {
   const st = S.steps[S.at];
   if (!S.state) {
     S.state = { n: 0, err: 0, miss: 0, helps: 0, here: 0 };
-    if (st.type === "build") { const cands = [st.es, ...(st.alt || [])].map(x => x.split(" ")); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(tokens(st), cands), used: [], cands }); }
+    if (st.type === "build") { const cands = buildPhrases(st).map(buildWords); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(buildWords(st.es), cands), used: [], cands }); }
     if (st.type === "mf") mfSkip(st, S.state);
     if (st.type === "write" || st.type === "compose") Object.assign(S.state, { value: "", tries: 0 });
     if (st.type === "match") Object.assign(S.state, { left: shuffle(st.pairs.map((_, k) => k)), done: [], sel: null, bad: null });

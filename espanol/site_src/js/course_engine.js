@@ -1083,7 +1083,7 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return (s.cands?.[0] || tokens(st)).join(" ");
+  if (st.type === "build") return builtPhrase(st, s);
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {

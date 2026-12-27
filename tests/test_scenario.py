@@ -8,7 +8,7 @@ import yaml
 
 from espanol.course import SITE_ONLY_BLOCKS, ContentError, load_course, parse_block, parse_lesson
 from espanol.lexicon import Lexicon
-from espanol.scenario import channel_issues, check
+from espanol.scenario import _block_issues, channel_issues, check
 from espanol.site import site_data
 from espanol.site_audio import _spoken, audio_texts
 from espanol.wordcards import load_cards
@@ -328,3 +328,15 @@ def test_review_bank_blocks_need_skill_and_no_source():
         parse_block({"choose": {"bank": True, "skill": "greet", "source": "d", "items": [{"q": "¿?", "options": "sí | no"}]}}, "t")
     with pytest.raises(ContentError, match="bank"):
         parse_block({"match": {"bank": True, "skill": "greet", "pairs": ["sí — да", "no — нет"]}}, "t")
+
+
+def test_build_marks_are_not_tiles():
+    """Тире между репликами — не слово: в пределе 2–10 слов и в другом порядке (alt) его не считаем."""
+    ten = "¿Uno dos tres cuatro cinco? — Seis siete ocho nueve diez."
+    lesson = type("L", (), {"version": 2})()
+    ok = parse_block({"build": [{"es": ten, "ru": "x"}, {"es": "Sí. — Vale, Ana.", "ru": "x", "alt": ["Vale, Ana, sí."]}]}, "t")
+    assert not _block_issues(lesson, ok)
+    bad = parse_block({"build": [{"es": "Sí. — Vale, Ana.", "ru": "x", "alt": ["Vale — Ana."]}]}, "t")
+    assert any("из тех же плиток" in x for x in _block_issues(lesson, bad))
+    joined = parse_block({"build": [{"es": "Sí, Ana.", "ru": "x", "extra": ["no | bien"]}]}, "t")
+    assert any("списком" in x for x in _block_issues(lesson, joined))
