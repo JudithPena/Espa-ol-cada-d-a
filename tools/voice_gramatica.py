@@ -3,9 +3,13 @@
 Берёт всё, у чего на экране теории и шпаргалки есть (или появится с записью) кнопка ▶, и аудиозадания без живой записи.
 Пишет docs/voice/gramatica/Gramatica-NN.txt и дополняет index.json: порция → голос, текст и ключи кнопок (`keys`);
 `reuse` — фразы, которые уже записаны для курса и в задание не входят. Не пересобирайте юнит, пока идёт запись.
+
+python tools/voice_gramatica.py 58 --montar ПАПКА — раскладывает нарезку voice_cut.py (clips.json, порции юнита по порядку)
+в content/grammar/audio/<юнит>/; прежние записи юнита остаются.
 """
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -91,7 +95,33 @@ def split(items):
     return parts
 
 
+def assemble(number, folder):
+    path = next((ROOT / "content/grammar").glob(f"{number:03d}_*.json"))
+    index = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
+    pairs = [(key, text) for e in index[path.stem] for key, text in zip(e["keys"], e["prompt"].split("\n\n"), strict=True)]
+    clips = json.loads((folder / "clips.json").read_text(encoding="utf-8"))
+    if [c["text"] for c in clips] != [text for _, text in pairs]:
+        raise SystemExit(f"юнит {number}: нарезка не совпала с заданием")
+    target = ROOT / "content/grammar/audio" / path.stem
+    target.mkdir(parents=True, exist_ok=True)
+    manifest_path = target / "index.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"phrases": {}, "questions": {}, "previews": {}}
+    sources = [(key, folder / clip["file"]) for (key, _), clip in zip(pairs, clips)]
+    sources += [(key, ROOT / clip) for key, clip in index.get("reuse", {}).get(path.stem, {}).items()]
+    last = max((int(p.stem) for p in target.glob("[0-9]*.mp3")), default=0)
+    for key, source in sources:
+        name = manifest["phrases"].get(key)
+        if not name:
+            last += 1
+            name = manifest["phrases"][key] = f"{last:03d}.mp3"
+        shutil.copyfile(source, target / name)
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(number, "записей", len(manifest["phrases"]))
+
+
 def main():
+    if "--montar" in sys.argv:
+        return assemble(int(sys.argv[1]), Path(sys.argv[sys.argv.index("--montar") + 1]))
     numbers, listing, clips = list(units(sys.argv[1])), "--list" in sys.argv, recorded()
     index_path = OUT / "index.json"
     index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
