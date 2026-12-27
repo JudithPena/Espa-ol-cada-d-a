@@ -98,6 +98,8 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
                     out.append(f"build: другой порядок должен состоять из тех же плиток — {alt!r}")
             if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                 out.append(f"build: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
+            if any("|" in x for x in it["extra"]):
+                out.append(f"build: две лишние плитки записываются списком, а не через «|» — {it['extra']!r}")
     elif t == "compose":
         for it in d["items"]:
             out += _compose_issues(it, "compose")
@@ -117,6 +119,8 @@ def _block_issues(lesson: Lesson, block) -> list[str]:
                         out.append(f"{where}: другой порядок должен состоять из тех же плиток — {alt!r}")
                 if {_tile(x) for x in it["extra"]} & {_tile(x) for x in words}:
                     out.append(f"{where}: лишняя плитка совпадает со словом фразы — {it['extra']!r}")
+                if any("|" in x for x in it["extra"]):
+                    out.append(f"{where}: две лишние плитки записываются списком, а не через «|» — {it['extra']!r}")
             elif it["kind"] == "compose":
                 out += _compose_issues(it, where)
             if it["kind"] != "build" and not it["task"]:

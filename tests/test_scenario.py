@@ -338,3 +338,5 @@ def test_build_marks_are_not_tiles():
     assert not _block_issues(lesson, ok)
     bad = parse_block({"build": [{"es": "Sí. — Vale, Ana.", "ru": "x", "alt": ["Vale — Ana."]}]}, "t")
     assert any("из тех же плиток" in x for x in _block_issues(lesson, bad))
+    joined = parse_block({"build": [{"es": "Sí, Ana.", "ru": "x", "extra": ["no | bien"]}]}, "t")
+    assert any("списком" in x for x in _block_issues(lesson, joined))
