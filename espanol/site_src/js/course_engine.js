@@ -1059,6 +1059,16 @@ function taskHTML(st) {
   if (t.kind === "translation") return `${t.es}<br><small>${t.ru}</small>`;
   return t.kind === "context" ? `<small>${t.ru}</small><br>${t.es}` : `${t.es}<span class="qask">${t.ru}</span>`;
 }
+// Серый текст поля должен помещаться целиком на телефоне 360 px (просьба автора, 28 декабря 2026). Частые подсказки сокращаем,
+// а длинную, которую сократить нельзя («me gustaría que + decir (usted)»), показываем полностью строкой под полем.
+// st.format остаётся прежним: по нему проверка подбирает пояснение, его же читает экранный диктор.
+const FIELD_FITS = 21;   // «слово или выражение» и всё, что не длиннее, помещается в поле
+function fieldHint(format) {
+  let text = (format || "Ответ").replace(/^только пропущенное (?=слово или выражение$)/, "")
+    .replace(/^(?:выражение: )?(.+), начинается на (?=«)/, "$1 на ").replace(/^(.+), empieza por (?=«)/, "$1 con ");
+  if (text.length > FIELD_FITS) text = text.replace(/ по-испански$/, "");
+  return {text, long: text.length > FIELD_FITS};
+}
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
 const wordPic = es => { const w = WORDS.get(es); return !w ? "" : w.img ? `<img class="qpic" src="${w.img}" alt="">` : blankPic(w, "qpic"); };

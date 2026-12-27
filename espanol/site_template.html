@@ -1602,6 +1602,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .wbox { gap:14px; }
 [data-lesson-view] .field { min-height:64px; padding:12px 20px; border:2px solid var(--line); border-radius:20px; font-size:20px; font-weight:700; }
 [data-lesson-view] .field::placeholder { font-weight:500; }
+[data-lesson-view] .wformat { padding-inline:4px; font-size:16px; line-height:1.4; color:var(--muted); }
 [data-lesson-view] .field:focus { border-color:var(--accent); outline:2px solid color-mix(in srgb,var(--accent) 35%,transparent); outline-offset:1px; }
 [data-lesson-view] .cofield { min-height:130px; font-size:18px; font-weight:600; }
 [data-lesson-view] .chars button { flex:1 1 40px; min-width:40px; max-width:56px; height:46px; border:0; border-radius:14px; background:var(--sunken); color:var(--ink); padding:0; }
@@ -4947,6 +4948,16 @@ function taskHTML(st) {
   if (!t) return st.q;
   if (t.kind === "translation") return `${t.es}<br><small>${t.ru}</small>`;
   return t.kind === "context" ? `<small>${t.ru}</small><br>${t.es}` : `${t.es}<span class="qask">${t.ru}</span>`;
+}
+// Серый текст поля должен помещаться целиком на телефоне 360 px (просьба автора, 28 декабря 2026). Частые подсказки сокращаем,
+// а длинную, которую сократить нельзя («me gustaría que + decir (usted)»), показываем полностью строкой под полем.
+// st.format остаётся прежним: по нему проверка подбирает пояснение, его же читает экранный диктор.
+const FIELD_FITS = 21;   // «слово или выражение» и всё, что не длиннее, помещается в поле
+function fieldHint(format) {
+  let text = (format || "Ответ").replace(/^только пропущенное (?=слово или выражение$)/, "")
+    .replace(/^(?:выражение: )?(.+), начинается на (?=«)/, "$1 на ").replace(/^(.+), empieza por (?=«)/, "$1 con ");
+  if (text.length > FIELD_FITS) text = text.replace(/ по-испански$/, "");
+  return {text, long: text.length > FIELD_FITS};
 }
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
@@ -8414,7 +8425,7 @@ function stepBody(st) {
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
-      const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
+      const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"], hint = fieldHint(st.format);
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${taskHTML(st)}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
       const gt = gapTitle(st), head = `${srcPanel(st)}${kickerOf(gt ? {...st, title: gt, bare: false} : st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
@@ -8424,7 +8435,8 @@ function stepBody(st) {
       return stage(head, `<div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" enterkeyhint="done"
             ${st.as ? `inputmode="${{ phone: "tel", number: "numeric" }[st.as] || "decimal"}"` : ""}
-            placeholder="${esc(st.format || "Ответ")}" aria-label="${esc(st.format || "Ответ")}">
+            placeholder="${hint.long ? "Ответ" : esc(hint.text)}" aria-label="${esc(st.format || "Ответ")}">
+          ${hint.long && !done ? `<div class="wformat" aria-hidden="true">${esc(st.format)}</div>` : ""}
           ${done || !st.chars ? "" : `<div class="chars" role="group" aria-label="Испанские буквы">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
           ${s.why && !done ? `<div class="wwhy" role="status">${whyHTML(s.why)} Попробуйте ещё раз.</div>${ruleHTML(st)}` : ""}
           ${done ? "" : writeHintHTML(st, s)}</div>`);

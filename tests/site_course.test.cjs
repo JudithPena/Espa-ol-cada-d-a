@@ -692,6 +692,21 @@ test('the Spanish phrase and its Russian text stand on separate lines', () => {
   assert.ok(run(`(startLesson(${i}), S.steps.every(st => /^presentarse\\/repaso_saludos_1\\|/.test(st.key || 'presentarse/repaso_saludos_1|') && !/<small/.test(st.q || '')))`));
 });
 
+test('grey text of the answer field fits a phone, a long format stands under the field in full', () => {
+  const run = context(site);
+  const hint = f => J(run, `fieldHint(${JSON.stringify(f)})`);
+  for (const [format, text] of [['только пропущенное слово или выражение', 'слово или выражение'], ['одно слово, начинается на «c…»', 'одно слово на «c…»'],
+    ['выражение: 2 слова, начинается на «s…»', '2 слова на «s…»'], ['una palabra, empieza por «p…»', 'una palabra con «p…»'],
+    ['слово или фраза по-испански', 'слово или фраза'], ['фраза по-испански', 'фраза по-испански'], ['', 'Ответ']])
+    assert.deepEqual(hint(format), {text, long: false}, format);
+  const step = format => ({type: 'write', q: 'Mi casa ___.', a: ['es'], show: 'es', chars: false, mistakes: {}, li: 0, title: 'Впишите', format});
+  session(run, step('me gustaría que + decir (usted)'), {tries: 0});
+  assert.match(run('stepBody(S.steps[0])'), /placeholder="Ответ" aria-label="me gustaría que \+ decir \(usted\)"[^]*class="wformat"[^>]*>me gustaría que \+ decir \(usted\)</);
+  session(run, step('только пропущенное слово или выражение'), {tries: 0});
+  assert.match(run('stepBody(S.steps[0])'), /placeholder="слово или выражение"/);
+  assert.doesNotMatch(run('stepBody(S.steps[0])'), /wformat/);
+});
+
 test('gap input without an instruction in its heading says to fill the gap', () => {
   // Просьба автора (27 декабря 2026): у карточки «¿___? Es Pablo.» не было ни заголовка, ни задания.
   const run = context(site);

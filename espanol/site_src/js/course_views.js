@@ -350,7 +350,7 @@ function stepBody(st) {
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
       const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
-      const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
+      const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"], hint = fieldHint(st.format);
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${taskHTML(st)}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
       const gt = gapTitle(st), head = `${srcPanel(st)}${kickerOf(gt ? {...st, title: gt, bare: false} : st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
@@ -360,7 +360,8 @@ function stepBody(st) {
       return stage(head, `<div class="wbox"><input class="field wfield ${cls}" id="wans" type="text" value="${esc(s.value || "")}" ${done ? "disabled" : ""}
             autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" lang="es" enterkeyhint="done"
             ${st.as ? `inputmode="${{ phone: "tel", number: "numeric" }[st.as] || "decimal"}"` : ""}
-            placeholder="${esc(st.format || "Ответ")}" aria-label="${esc(st.format || "Ответ")}">
+            placeholder="${hint.long ? "Ответ" : esc(hint.text)}" aria-label="${esc(st.format || "Ответ")}">
+          ${hint.long && !done ? `<div class="wformat" aria-hidden="true">${esc(st.format)}</div>` : ""}
           ${done || !st.chars ? "" : `<div class="chars" role="group" aria-label="Испанские буквы">${chars.map(c => `<button type="button" data-wchar="${c}" aria-label="Вставить ${c}">${c}</button>`).join("")}</div>`}
           ${s.why && !done ? `<div class="wwhy" role="status">${whyHTML(s.why)} Попробуйте ещё раз.</div>${ruleHTML(st)}` : ""}
           ${done ? "" : writeHintHTML(st, s)}</div>`);
