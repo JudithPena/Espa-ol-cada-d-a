@@ -353,7 +353,7 @@ function stepBody(st) {
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : listenTask(st, "Послушайте и напишите");
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
-      const head = `${srcPanel(st)}${kickerOf(st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
+      const gt = gapTitle(st), head = `${srcPanel(st)}${kickerOf(gt ? {...st, title: gt, bare: false} : st, st.say ? "Послушайте и напишите" : "Напишите")}${row ? `<div class="qrow">${pic}${q}</div>` : pic}${convHTML(st)}
           ${st.say ? listenHTML(st.say) : ""}
           ${row ? "" : q}`;
       if (st.say && !audioOK(st) && !done) return stage(head);

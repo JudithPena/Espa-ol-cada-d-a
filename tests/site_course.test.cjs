@@ -661,6 +661,20 @@ test('listening step without its own question says what to do', () => {
   assert.doesNotMatch(body(5), /Выберите перевод\./);
 });
 
+test('gap input without an instruction in its heading says to fill the gap', () => {
+  // Просьба автора (27 декабря 2026): у карточки «¿___? Es Pablo.» не было ни заголовка, ни задания.
+  const run = context(site);
+  const step = {type: 'write', q: '¿___? Es Pablo.<br><small>Он? Это Пабло.</small>', a: ['Él'], show: 'Él', chars: true, mistakes: {}, li: 0};
+  session(run, {...step, bare: true, title: 'Вставьте выражение из карточки · он'}, {});
+  let html = run('stepBody(S.steps[0])');
+  assert.match(html, /class="kicker">Заполните пропуск</);
+  assert.doesNotMatch(html, /· он/, 'перевод слова в заголовок не попадает');
+  session(run, {...step, title: 'La vida de don Anselmo'}, {});
+  assert.match(run('stepBody(S.steps[0])'), /La vida de don Anselmo · Заполните пропуск/);
+  session(run, {...step, title: 'Вставьте форму ser'}, {});
+  assert.doesNotMatch(run('stepBody(S.steps[0])'), /Заполните пропуск/, 'заголовок уже говорит, что делать');
+});
+
 test('приёмка 8: listening without any audio is never 100 % — status, alternative, deferred, retry', () => {
   const data = mini([{id: 'dict', kind: 'listening', version: 2, goal: 'g', blocks: [
     {write: {title: 'Диктант', items: [
@@ -1875,14 +1889,15 @@ test('a drill without a goal shows no goal line and stays in the practice list',
   assert.match(run('practicePanel()'), /На слух · Первые слова/);
 });
 
-test('a gap from a card shows only the sentence and its translation, without a heading', () => {
+test('a gap from a card shows the sentence, its translation and only the instruction as its heading', () => {
   const data = mini([{id: 'a', kind: 'vocab', version: 2, goal: 'g', vocab: ['buenas noches — доброй ночи :: Buenas noches, Ana. — Спокойной ночи, Ана.'], blocks: [{learn: ['buenas noches']}]}]);
   const run = context(data);
   run('startLesson(1); S.steps = [practicePrompt(WORDS.get("buenas noches"), 0, 1)]; S.at = 0; S.state = null');
   const html = run('playerView()');
   assert.match(html, /___, Ana\./);
   assert.match(html, /Спокойной ночи, Ана\./);
-  assert.doesNotMatch(html, /Вставьте выражение|class="kicker"/);
+  assert.doesNotMatch(html, /Вставьте выражение/, 'перевод слова в заголовок не попадает');
+  assert.match(html, /class="kicker">Заполните пропуск</, 'с 27 декабря 2026 автор просит явное задание');
 });
 
 test('sort speaks the card on the screen: the first one on entry, then each next one', () => {

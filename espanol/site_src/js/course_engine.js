@@ -479,9 +479,9 @@ function newSession(props) {
 // Мини-циклы привязаны к карточкам. Номера уроков и ссылки на авторские блоки не меняются.
 // С B2 задания по-испански (решение автора), перевод слова остаётся.
 const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"Вставьте выражение из карточки", build:"Соберите выражение", hear:"Запишите на слух",
-  recall:"Напишите по-испански", recallArticle:"Напишите по-испански с артиклем", ask:"{}", article:"", format:"По-испански"};
+  recall:"Напишите по-испански", recallArticle:"Напишите по-испански с артиклем", ask:"{}", article:"", format:"По-испански", fill:"Заполните пропуск"};
 const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
-  recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español"};
+  recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español", fill:"Completa la frase"};
 const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
 // Артикль в пропуск не пишем: он стоит в фразе (решение автора), «La ___ es grande», а не «___ es grande».
 const GAP_ARTICLE = /^(?:el|la|los|las|un|una|unos|unas) (?=\S)/i;
@@ -1006,6 +1006,16 @@ function listenTask(st, fallback) {
     text = ru ? "Выберите перевод." : "Выберите, что вы слышите.";
   }
   return `<div class="q qtext">${text}</div>`;
+}
+// Ввод с пропуском «___»: если заголовок не говорит, что делать, к нему добавляется «Заполните пропуск»
+// (у карточек слов заголовка нет вовсе — тогда это и есть заголовок). Просьба автора, 27 декабря 2026.
+const FILL_VERB = /вставьте|впишите|напишите|запишите|поставьте|дополните|допишите|заполните|восстановите|образуйте|согласуйте|completa|escribe|rellena|\bpon\b/i;
+function gapTitle(st) {
+  if (st.type !== "write" || st.say || !String(st.q || "").includes("___")) return null;
+  const shown = st.bare && !st.review && !st.mission ? "" : st.title || "";
+  if (FILL_VERB.test(shown)) return null;
+  const fill = (st.li != null && LESSONS[st.li] ? practiceTexts(st.li) : PRACTICE_RU).fill;
+  return shown ? `${shown} · ${fill}` : fill;
 }
 // Картинки ещё нет — серый квадрат (эмодзи у слов не показываем, решение автора); имя файла — в data-ph (content/art/zaglushki.json).
 const blankPic = (w, cls) => `<span class="${cls} qph" data-ph="${esc(w.ph || "")}" aria-hidden="true"></span>`;
