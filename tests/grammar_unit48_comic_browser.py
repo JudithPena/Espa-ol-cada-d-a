@@ -17,8 +17,7 @@ PREPARE = r"""async () => {
   const idx = gRoutes(u).indexOf(route);
   if (idx < 0) throw Error('Exercise 48.3 missing');
   for (const stage of gRoutes(u).slice(0, idx)) {
-    const g = stage.startsWith('section:') ? u.sections[+stage.split(':')[1]].check
-      : u.exercises.find(x => stage === 'exercise:' + x.id);
+    const g = u.exercises.find(x => stage === 'exercise:' + x.id);
     if (g) P.grammar[grammarKey(u, g)] = {correct: 1, total: g.questions.length};
     else P.grammarRead[u.id + '/' + stage] = true;
   }

@@ -8,6 +8,7 @@ from espanol.grammar import load_grammar
 
 def test_warning_scope_is_explicit_and_preserves_feminine_and_plural_contexts():
     units = load_grammar()
+    practice = {g['id'] for u in units for g in u['exercises'] if g.get('stages')}
     marked = [(u['number'], g['id'], i, q) for u in units
               for g in [*[s['check'] for s in u['sections'] if s.get('check')], *u['exercises']]
               for i, q in enumerate(g['questions']) if q.get('answerWarnings')]
@@ -17,20 +18,18 @@ def test_warning_scope_is_explicit_and_preserves_feminine_and_plural_contexts():
         ('35.1',0),('35.1',2),('35.1',5),
         ('35.2',1),('35.2',3),('35.2',4),('35.2',6),
         ('35.3',0),('35.3',6),('35.3',8),('35.4',4),('35.4',5)]
-    for _, _, _, q in marked:
+    for _, gid, _, q in marked:
         for value, warning in q['answerWarnings'].items():
-            assert value in q['answers']
-            assert warning['preferred'] in q['answers']
+            # В живой практике пометка может стоять у значения одного пропуска: «hice» при верном «he hecho».
+            slot = value not in q['answers']
+            assert not slot or (gid in practice and q.get('gapParts') and value.count(' ') <= max(q['gapWordCounts']))
+            assert warning['preferred'] in (' '.join(q['answers']) if slot else q['answers'])
             assert warning['preferred'] not in q['answerWarnings']
             assert warning['source'].startswith('https://www.rae.es/')
     for gid, word in [('4.1', 'aula'), ('4.3', 'hacha'), ('4.4', 'águila')]:
         q = next(q for g in units[3]['exercises'] if g['id'] == gid for q in g['questions'] if word in q['prompt'] and q['answers'] == ['un', 'una'])
         assert set(q['options']) == {'un', 'una', 'unos', 'unas'}
         assert q['answerWarnings']['una']['message'] == f'Допустимо, но лучше сказать un {word}.'
-    # Immediate adjacency and singular number matter; these are ordinary green answers.
-    checks = units[3]['sections'][2]['check']['questions']
-    assert checks[0]['answers'] == ['unas'] and not checks[0].get('answerWarnings')
-    assert checks[1]['answers'] == ['una'] and not checks[1].get('answerWarnings')
 
 
 @pytest.mark.parametrize('warnings', [
@@ -48,3 +47,19 @@ def test_warning_metadata_rejects_unaccepted_variants_and_unusable_feedback(tmp_
     (tmp_path / '001.json').write_text(json.dumps(u), encoding='utf-8')
     with pytest.raises(ValueError, match='answer warnings'):
         load_grammar(tmp_path)
+
+
+@pytest.mark.parametrize('number, forms', [
+    (59, 'prefería, Has dormido, querían, podían, sé, he sabido, Estaba, conducía, podíamos'),
+    (60, 'fue, cenó, Se acostó, han hecho, hicieron, ya lo abrí'),
+    (61, 'tuvieron, Saltasteis, Saltaron, se rompió, me olvidé, se me olvidó, trabajamos, lo reservé, no lo cambié'),
+    (62, 'hay, contesté, probaron'),
+    (64, 'estaba saliendo, estuve trabajando, estaba escuchando, había encontrado, te has venido, se estaba moviendo'),
+    (65, 'estuvieron, Estuvimos'),
+    (66, 'Habéis'),
+])
+def test_correct_spanish_is_marked_instead_of_rejected(number, forms):
+    """Другое время или американская форма, верные в этой фразе, засчитываются с пояснением, а не как ошибка."""
+    unit = next(u for u in load_grammar() if u['number'] == number)
+    marked = {form for g in unit['exercises'] for q in g['questions'] for form in q.get('answerWarnings', {})}
+    assert set(forms.split(', ')) <= marked

@@ -11,7 +11,8 @@ from playwright.sync_api import sync_playwright
 PREPARE = """async n => {
  const u=COURSE.grammar.find(u=>u.number===n); await dataLoad(u._data);
  P.grammar ||= {}; P.grammarRead ||= {};
- for(const g of [...u.sections.map(s=>s.check),...u.exercises])
+ for(let i=0;i<u.sections.length;i++)P.grammarRead[u.id+'/section:'+i]=true;
+ for(const g of u.exercises)
   P.grammar[grammarKey(u,g)]={correct:g.questions.length,total:g.questions.length};
  gStart(u.id,'summary');render();
 }"""

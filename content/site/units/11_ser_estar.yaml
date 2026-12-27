@@ -54,9 +54,10 @@ lessons:
           items:
             - q: "Я (женщина) сегодня устала."
               a: "Hoy estoy cansada | Estoy cansada hoy"
+              also: "Hoy me siento cansada | Hoy estoy muy cansada"
               mistakes: {"hoy soy cansada": "Состояние сейчас — **estar**: Hoy estoy cansada.", "hoy estoy cansado": "Говорит женщина — cansad**a**."}
-            - "Моя сестра болеет. => Mi hermana está enferma"
-            - "Мы очень заняты. => Estamos muy ocupados | Estamos muy ocupadas"
+            - {q: "Моя сестра болеет.", a: "Mi hermana está enferma", also: "Mi hermana está [mala/enfermita]"}
+            - {q: "Мы очень заняты.", a: "Estamos muy ocupados | Estamos muy ocupadas", also: "Estamos [bastante/muy] [ocupados/ocupadas]"}
           rule: agree
           skill: estar_state
       - choose:
@@ -255,6 +256,7 @@ lessons:
           items:
             - q: "Diego: ¿Por qué estudias español? — «Потому что моя подруга живёт в Испании»."
               a: "(Estudio español) porque mi amiga vive en España"
+              also: "(Estudio español) porque [mi amiga/una amiga/mi novia/una amiga mía] vive en España | Porque tengo una amiga en España"
               format: фраза по-испански
               mistakes: {"por qué mi amiga vive en españa": "В ответе — **porque** одним словом, без знака ´."}
     forms: [vaya]
@@ -282,7 +284,7 @@ lessons:
           items:
             - "`Soy` cansado. => Estoy cansado"
             - "Mi padre `está` ingeniero. => Mi padre es ingeniero"
-            - "¿Dónde `es` el baño? => ¿Dónde está el baño?"
+            - {q: "¿Dónde `es` el baño?", a: "¿Dónde está el baño?", also: "¿El baño dónde está?"}
       - mission:
           id: call
           title: Звонок маме
@@ -299,6 +301,7 @@ lessons:
           items:
             - q: "Madre: ¿Cómo estás? — Ответьте: вы устали, потому что много работаете."
               a: "Estoy cansada porque trabajo mucho | Estoy muy cansada porque trabajo mucho"
+              also: "Estoy muy cansado, porque trabajo mucho | Porque trabajo mucho, estoy cansada | Hola, mamá. Estoy cansado porque trabajo mucho | Cansada, porque trabajo mucho | Cansado, porque trabajo mucho"
               mistakes: {"estoy cansado porque trabajo mucho": "Вы — Лусия: cansad**a**.", "soy cansada porque trabajo mucho": "Состояние — **estar**: estoy cansada.", "estoy cansada por qué trabajo mucho": "«Потому что» — **porque**, слитно и без ударения."}
               format: ответ по-испански
       - choose:
@@ -339,14 +342,17 @@ lessons:
           items:
             - q: "Официант неприятный. El camarero es ___."
               a: "antipático"
+              also: "desagradable"
               format: "только пропущенное слово или выражение"
               explain: "El camarero es antipático. — Официант неприятный."
             - q: "Моя дочь очень умная. Mi hija es muy ___."
               a: "inteligente"
+              also: "lista"
               format: "только пропущенное слово или выражение"
               explain: "Mi hija es muy inteligente. — Моя дочь очень умная."
             - q: "Какая твоя сестра? ¿___ tu hermana?"
               a: "Cómo es"
+              also: "qué tal es"
               format: "только пропущенное слово или выражение"
               explain: "¿Cómo es tu hermana? — Какая твоя сестра?"
             - q: "Какого цвета твой рюкзак? Красный. ¿___ tu mochila? Es roja."
@@ -446,8 +452,8 @@ lessons:
           skill: estar_state
           items:
             - "Я (мужчина) сижу на диване. => Estoy sentado en el sofá | Yo estoy sentado en el sofá"
-            - "с тобой => contigo"
-            - "бедный => pobre"
+            - {q: "с тобой", a: "contigo", also: "con vos"}
+            - {q: "бедный", a: "pobre", also: "humilde"}
     allow: [creo, que]
 
   - id: vocab_naturaleza
@@ -494,10 +500,10 @@ lessons:
           format: артикль + слово
           skill: ser_estar
           items:
-            - "слон => el elefante"
-            - "лошадь => el caballo"
+            - {q: "слон", a: "el elefante", also: "la elefanta"}
+            - {q: "лошадь", a: "el caballo", also: "la yegua"}
             - "корова => la vaca"
-            - "место => el lugar"
+            - {q: "место", a: "el lugar", also: "el sitio | el puesto | el espacio | la plaza | el asiento"}
 
   - id: repaso_casa_1
     kind: practice
@@ -522,6 +528,7 @@ lessons:
           items:
             - q: "Спальня маленькая. El ___ es pequeño."
               a: "dormitorio"
+              also: "cuarto"
               format: "только пропущенное слово или выражение"
               explain: "El dormitorio es pequeño. — Спальня маленькая."
             - q: "В моей квартире есть балкон. Mi piso tiene un ___."
@@ -534,10 +541,12 @@ lessons:
               explain: "La cama es grande. — Кровать большая."
             - q: "На полке есть книги. En la ___ hay libros."
               a: "estantería"
+              also: "balda | repisa"
               format: "только пропущенное слово или выражение"
               explain: "En la estantería hay libros. — На полке есть книги."
             - q: "Книга на столе. El libro está ___ la mesa."
               a: "encima de"
+              also: "sobre | en | arriba de"
               format: "только пропущенное слово или выражение"
               explain: "El libro está encima de la mesa. — Книга на столе."
 
@@ -631,7 +640,7 @@ lessons:
               q: "Pues hoy estoy muy ___."
               a: "ocupado"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Pues hoy estoy muy ___. — Ну, сегодня я очень занят.", "a": "ocupado", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Pues hoy estoy muy ___. — Ну, сегодня я очень занят.", "a": "ocupado", also: "atareado | liado | ajetreado", "format": "Одно слово"}
               explain: "Pues hoy estoy muy ocupado. — Ну, сегодня я очень занят."
 
   - id: drill_ser_estar
@@ -668,8 +677,10 @@ lessons:
           items:
             - q: "Сегодня я (мужчина) доволен, потому что я дома."
               a: "Hoy estoy contento porque estoy en casa | Estoy contento hoy porque estoy en casa"
+              also: "Hoy estoy [contento/feliz/alegre] porque estoy en casa | Estoy [contento/feliz] porque hoy estoy en casa"
             - q: "Лошадь сильная, но сегодня она устала."
               a: "El caballo es fuerte, pero hoy está cansado | El caballo es fuerte pero hoy está cansado"
+              also: "El caballo es fuerte, pero está cansado hoy | La yegua es fuerte, pero hoy está cansada"
       - build:
           title: "Соберите фразы"
           skill: porque
@@ -775,6 +786,7 @@ lessons:
               explain: "¿Cuántas sillas hay? — Сколько стульев?"
             - q: "Напиши свой адрес электронной почты. Escribe tu ___."
               a: "correo electrónico"
+              also: "correo | email | e-mail | mail | dirección de correo( electrónico)"
               format: "только пропущенное слово или выражение"
               explain: "Escribe tu correo electrónico. — Напиши свой адрес электронной почты."
             - q: "Здесь не хватает знака @. Aquí falta la ___."
@@ -783,6 +795,7 @@ lessons:
               explain: "Aquí falta la arroba. — Здесь не хватает знака @."
             - q: "Укажите своё гражданство. Indique su ___."
               a: "nacionalidad"
+              also: "ciudadanía"
               format: "только пропущенное слово или выражение"
               explain: "Indique su nacionalidad. — Укажите своё гражданство."
             - q: "Напишите здесь свой возраст. Escriba aquí su ___."
@@ -805,6 +818,7 @@ lessons:
           items:
             - q: "La mochila está en el ___. (пол)"
               a: "suelo"
+              also: "piso"
               explain: "La mochila está en el suelo."
             - q: "Лампа на потолке. La luz está en el ___. (потолок; крыша)"
               a: "techo"
@@ -826,6 +840,7 @@ lessons:
               explain: "El coche está en el garaje."
             - q: "Мне нравится плавать в бассейне. Me gusta nadar en la ___. (бассейн)"
               a: "piscina"
+              also: "alberca | pileta"
               explain: "Me gusta nadar en la piscina."
 
   - id: reading_ser_estar
@@ -891,6 +906,7 @@ lessons:
               task: "Скажите, что вы устали или заняты (или довольны)."
               format: Hoy estoy ...
               write: "Hoy estoy cansado | Hoy estoy cansada | Hoy estoy ocupado | Hoy estoy ocupada | Hoy estoy contento | Hoy estoy contenta | Estoy cansado | Estoy cansada | Estoy contento | Estoy contenta"
+              also: "Hoy estoy muy cansado | Hoy estoy muy cansada | Hoy estoy muy ocupado | Hoy estoy muy ocupada | Hoy estoy muy contento | Hoy estoy muy contenta | Hoy estoy muy feliz | Hoy estoy muy bien | Hoy estoy un poco cansado | Hoy estoy un poco cansada | Hoy estoy un poco ocupado | Hoy estoy un poco ocupada | Hoy estoy un poco contento | Hoy estoy un poco contenta | Hoy estoy bastante cansado | Hoy estoy bastante cansada | Hoy estoy bastante ocupado | Hoy estoy bastante ocupada | Hoy estoy bastante contento | Hoy estoy bastante contenta | Hoy estoy bastante feliz | Hoy estoy bastante bien | Hoy estoy feliz | Hoy estoy bien | Estoy muy cansado | Estoy muy cansada | Estoy muy ocupado | Estoy muy ocupada | Estoy muy contento | Estoy muy contenta | Estoy muy feliz | Estoy muy bien | Estoy un poco cansado | Estoy un poco cansada | Estoy un poco ocupado | Estoy un poco ocupada | Estoy un poco contento | Estoy un poco contenta | Estoy bastante cansado | Estoy bastante cansada | Estoy bastante ocupado | Estoy bastante ocupada | Estoy bastante contento | Estoy bastante contenta | Estoy bastante feliz | Estoy bastante bien | Estoy ocupado | Estoy ocupada | Estoy feliz | Estoy bien | [Cansado/Cansada/Contento/Contenta/Ocupado/Ocupada] | Muy [cansado/cansada/contento/contenta]"
               skill: estar_state
             - say: "¿Por qué? ¿Qué te pasa? | Почему? Что с тобой?"
               task: "Объясните причину с porque: «Потому что много работаю»."
@@ -951,10 +967,12 @@ lessons:
               mistakes: {"hoy soy muy ocupado": "Состояние сейчас — **estoy**: Hoy estoy muy ocupado."}
             - q: "Спросите друга: «Почему ты грустный?»"
               a: "¿Por qué estás triste? | ¿Por qué tú estás triste?"
+              also: "¿Por qué estás (tan) triste? | ¿Y por qué estás triste?"
               skill: porque
               mistakes: {"porque estas triste": "Вопрос «почему?» — два слова со значком: **¿Por qué…?**", "por que eres triste": "Состояние сейчас — **estás** triste."}
             - q: "Скажите: «Я (мужчина) сижу в кресле»."
               a: "Estoy sentado en el sillón | Yo estoy sentado en el sillón"
+              also: "Estoy sentado en [un sillón/la butaca]"
               skill: estar_state
       - build:
           title: "Соберите фразу"

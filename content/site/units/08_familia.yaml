@@ -94,6 +94,7 @@ lessons:
           items:
             - q: "Как сказать «родители»?"
               a: "los padres"
+              also: "los papás | los progenitores"
               format: слово с артиклем
             - q: "Скажите: «У меня есть брат и сестра» — одним словом «двое…»."
               a: "(Yo) tengo dos hermanos"
@@ -421,6 +422,7 @@ lessons:
               explain: "Es un lápiz. — Это карандаш."
             - q: "Что в рюкзаке? ¿___ la mochila?"
               a: "Qué hay en | Qué tienes en"
+              also: "Qué [hay dentro de/tienes dentro de/llevas en]"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué hay en la mochila? — Что в рюкзаке?"
             - q: "На столе бутылка. Hay una ___ en la mesa."
@@ -429,6 +431,7 @@ lessons:
               explain: "Hay una botella en la mesa. — На столе бутылка."
             - q: "Нет денег. No hay ___."
               a: "dinero"
+              also: "plata"
               format: "слово без артикля"
               explain: "No hay dinero. — Нет денег."
 
@@ -620,9 +623,9 @@ lessons:
           format: артикль + слово
           skill: family
           items:
-            - "родители => los padres"
+            - {q: "родители", a: "los padres", also: "los papás | los progenitores"}
             - "бабушка => la abuela"
-            - "муж => el marido"
+            - {q: "муж", a: "el marido", also: "el esposo"}
             - "двоюродный брат => el primo"
       - build:
           title: "Соберите фразы о семье"
@@ -645,6 +648,7 @@ lessons:
           items:
             - q: "El ___ es Pablo. (мужчина; человек)"
               a: "hombre"
+              also: "varón"
               explain: "El hombre es Pablo."
             - q: "Hay una ___. (человек (всегда женского рода))"
               a: "persona"
@@ -729,10 +733,12 @@ lessons:
           items:
             - q: "Кем ты работаешь? Я учительница. ¿___? Soy profesora."
               a: "A qué te dedicas | En qué trabajas"
+              also: "[En qué/De qué/Dónde] trabajas | Cuál es tu [profesión/trabajo] | Qué haces | Qué eres | qué profesión tienes | tú a qué te dedicas | en qué trabajas tú | tú en qué trabajas | cuál es tu ocupación"
               format: "только пропущенное слово или выражение"
               explain: "¿A qué te dedicas? Soy profesora. — Кем ты работаешь? Я учительница."
             - q: "Я программист. Soy ___."
               a: "programador"
+              also: "programadora | informático | informática"
               format: "слово без артикля"
               explain: "Soy programador. — Я программист."
             - q: "Он журналист. Es ___."
@@ -976,7 +982,7 @@ lessons:
                   explain: "¿Cómo estás? — на «ты», как к подруге. Вежливо было бы ¿Cómo está usted?"
                   noaudio: {q: "«Hola, Ana. ¿Qué tal? ¿Cómo estás?» Как говорящий обращается к Ане?", options: "на «ты» | на «вы» | к нескольким людям сразу"}
       - write:
-          title: Ответьте по-испански
+          title: Скажите по-испански
           items:
             - q: "Утром вы встречаете соседку, сеньору Лопес. Поздоровайтесь и спросите на «вы», как у неё дела."
               a: "(Hola, )buenos días(, señora López). ¿Cómo está (usted)? | Hola(, señora López). ¿Cómo está (usted)?"

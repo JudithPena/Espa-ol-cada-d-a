@@ -10,26 +10,23 @@ def unit2():
 
 
 def groups(unit):
-    return [section["check"] for section in unit["sections"]] + unit["exercises"]
+    return unit["exercises"]
 
 
 def test_stage8_preserves_id_routes_and_invalidates_edited_groups():
     unit = unit2()
     assert unit["id"] == "002_el_libro_la_mesa"
     assert unit["revision"] == 2
-    assert [g["id"] for g in groups(unit)] == [
-        "check-a", "check-b", "check-c", "check-d", "check-e", "check-f", "check-g",
-        "2.1", "2.2", "2.3"
-    ]
-    assert [g["revision"] for g in groups(unit)] == [2, 2, 2, 2, 3, 2, 2, 2, 2, 2]
+    assert [g["id"] for g in groups(unit)] == ["2.1", "2.2", "2.3"]
+    assert [g["revision"] for g in groups(unit)] == [2, 2, 2]
     assert unit["learningOrder"] == [
         "section:0", "section:1", "section:2", "section:3", "section:4",
         "exercise:2.1", "section:5", "section:6", "exercise:2.2",
         "exercise:2.3", "summary"
     ]
-    assert [len(s["check"]["questions"]) for s in unit["sections"]] == [3] * 7
+    assert all("check" not in s for s in unit["sections"])
     assert [len(g["questions"]) for g in unit["exercises"]] == [15, 11, 10]
-    assert sum(len(g["questions"]) for g in groups(unit)) == 57
+    assert sum(len(g["questions"]) for g in groups(unit)) == 36
 
 
 def test_first_exercise_asks_for_reasons_and_independent_noun_phrases():
@@ -49,7 +46,6 @@ def test_first_exercise_asks_for_reasons_and_independent_noun_phrases():
     assert any(q["answers"] == ["la mano"] and "Исправь" in q["prompt"] for q in questions)
     assert any(q["interaction"] == "input" and q["answers"] == ["el teléfono"] for q in questions)
     assert any("la cama" in q["prompt"] and "el problema" in q["prompt"] for q in questions)
-    assert any("la leche" in q["prompt"] or "la leche" in q["explain"] for q in unit["sections"][3]["check"]["questions"])
     assert "обычно" in " ".join(unit["sections"][2]["paragraphs"]).lower() or "часто" in " ".join(unit["sections"][2]["paragraphs"]).lower()
 
 
@@ -62,7 +58,6 @@ def test_animals_are_gender_sex_and_species_not_six_word_pairs():
     assert any("jirafa macho" in q["prompt"] and "Род слова jirafa" in q["answers"][0] for q in exercise["questions"])
     assert any(q["answers"] == ["la perra"] and q["interaction"] == "input" for q in exercise["questions"])
     assert any(set(q["answers"]) == {"el gorila", "la gorila"} for q in exercise["questions"])
-    assert set(unit["sections"][5]["check"]["questions"][1]["answers"]) == {"el gorila hembra", "la gorila"}
     assert all("gorilo" not in q["answers"] for g in groups(unit) for q in g["questions"])
 
 

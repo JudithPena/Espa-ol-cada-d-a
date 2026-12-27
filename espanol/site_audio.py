@@ -223,6 +223,16 @@ def apply_learner_voices(lessons: list[dict], audio: dict[str, str]) -> None:
                 lesson.setdefault("recordedAudio", {})[text] = name
 
 
+def grammar_voices(unit: dict) -> dict[str, tuple[str, str]]:
+    """Голосовые реплики юнита грамматики: текст → (ключ записи, голос собеседника)."""
+    from .grammar_practice import voiced_lines
+    out = {}
+    for text, who in voiced_lines(unit).items():
+        voice = cast([who])[who]["v"] if who else _voice(text)
+        out[text] = (f"@{voice}|{text}" if who else text, voice)
+    return out
+
+
 def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
     """Ключ для страницы → (текст, голос). Ключ — сам текст; реплика диалога — «@голос|текст»."""
     out: dict[str, tuple[str, str]] = {}
@@ -332,6 +342,9 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
             add(seg.get("es"))
             for w in seg.get("words", []):
                 add(w.get("say"))
+    for unit in data.get("grammar") or []:
+        for text, (key, voice) in grammar_voices(unit).items():
+            add(text, voice, key=key)
     from .grammar_reference import reference_audio_texts
     for text in sorted(reference_audio_texts(data.get("grammarReference"))):
         if _spanish(text):

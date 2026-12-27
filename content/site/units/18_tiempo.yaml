@@ -48,10 +48,11 @@ lessons:
           items:
             - q: "🌧"
               a: "Llueve | Hoy llueve"
+              also: "Está lloviendo | Hay lluvia | Hoy está lloviendo"
               mistakes: {"hace lluvia": "Для дождя — свой глагол, без hace: **llueve**.", "hace llueve": "Для дождя hace не нужен: **llueve**."}
-            - "🌨🥶 => Nieva y hace frío | Hace frío y nieva"
-            - {q: "💨", a: "Hace viento | Hoy hace viento", rule: hace}
-            - {q: "🌤 Хорошая погода", a: "Hace buen tiempo | Hoy hace buen tiempo", rule: hace}
+            - {q: "🌨🥶", a: "Nieva y hace frío | Hace frío y nieva", also: "Está nevando y hace (mucho )frío | Hace (mucho )frío y está nevando | Nieva y hace mucho frío | Hace mucho frío y nieva | Hay nieve y hace frío"}
+            - {q: "💨", a: "Hace viento | Hoy hace viento", also: "Hay (mucho )viento | Hace mucho viento | sopla el viento", rule: hace}
+            - {q: "🌤 Хорошая погода", a: "Hace buen tiempo | Hoy hace buen tiempo", also: "Hace (muy )buen tiempo | Hace un buen tiempo | El tiempo es bueno | Hace bueno | Hace sol", rule: hace}
       - tip:
           id: mucho_calor
           text: "«Очень жарко» — **hace mucho calor**, а не `muy calor`: **calor** — существительное «жара», перед ним ставится **mucho**. Так же _hace mucho frío_, _hace mucho viento_."
@@ -62,6 +63,7 @@ lessons:
           items:
             - q: "Сегодня очень холодно."
               a: "Hoy hace mucho frío | Hace mucho frío hoy"
+              also: "Hoy hace muchísimo frío"
               mistakes: {"hoy hace muy frío": "frío — существительное, перед ним **mucho**: hace mucho frío."}
       - choose:
           title: Послушайте и выберите
@@ -123,12 +125,15 @@ lessons:
           items:
             - q: "Зимой идёт снег."
               a: "En invierno nieva | Nieva en invierno"
+              also: "En invierno [cae nieve/hay nieve/está nevando] | Nieva en el invierno"
               mistakes: {"en el invierno nieva": "«Когда» — **en** без артикля: en invierno."}
             - q: "Моё любимое время года — лето."
               a: "Mi estación (del año) favorita es el verano | El verano es mi estación (del año) favorita"
+              also: "Mi época del año favorita es el verano | Mi estación preferida (del año) es el verano | El verano es mi estación preferida"
               mistakes: {"mi estación favorita es verano": "О самом времени года — с артиклем: **el verano**."}
             - q: "Осенью пасмурно."
               a: "En otoño está nublado | Está nublado en otoño"
+              also: "En (el )otoño está nublado | En otoño [hay nubes/el cielo está nublado/el tiempo está nublado] | En otoño está nuboso"
               mistakes: {"en otoño es nublado": "Облачно — **está** nublado.", "en otoño hace nublado": "Облачно — **está** nublado."}
       - choose:
           title: Послушайте и выберите
@@ -199,6 +204,7 @@ lessons:
           items:
             - q: "Какой месяц идёт после marzo?"
               a: "abril"
+              also: "en abril | es abril"
               mistakes: {"febrero": "febrero — перед marzo, а после него — **abril**."}
       - choose:
           title: Послушайте и выберите
@@ -344,6 +350,7 @@ lessons:
           items:
             - q: "Я позвоню тебе позже. Te llamo ___."
               a: "más tarde"
+              also: "luego | después | posteriormente"
               format: "только пропущенное слово или выражение"
               explain: "Te llamo más tarde. — Я позвоню тебе позже."
             - q: "перед сном ___ dormir"
@@ -422,6 +429,7 @@ lessons:
           items:
             - q: "Pablo: ¿Cuándo es tu cumpleaños?"
               a: "Es el tres de mayo | El tres de mayo | Mi cumpleaños es el tres de mayo"
+              also: "(Mi cumpleaños )es el {fecha} | El {fecha} | {fecha}"
               format: ответ по-испански
       - build:
           source: kiev
@@ -494,7 +502,7 @@ lessons:
           format: слово с артиклем или название страны
           skill: weather
           items:
-            - "облако => la nube"
+            - {q: "облако", a: "la nube", also: "el nubarrón"}
             - "флаг => la bandera"
             - "Польша => Polonia"
             - "Россия => Rusia"
@@ -614,10 +622,12 @@ lessons:
               explain: "Llevo una falda azul. — На мне синяя юбка."
             - q: "На мне синий свитер. Llevo un ___ azul."
               a: "jersey"
+              also: "suéter"
               format: "только пропущенное слово или выражение"
               explain: "Llevo un jersey azul. — На мне синий свитер."
             - q: "На мне джинсы и футболка. Llevo ___ y una camiseta."
               a: "vaqueros"
+              also: "tejanos | jeans | pantalones vaqueros | unos vaqueros | unos tejanos"
               format: "слово без артикля"
               explain: "Llevo vaqueros y una camiseta. — На мне джинсы и футболка."
 
@@ -642,6 +652,7 @@ lessons:
               explain: "Mi programa favorito empieza a las ocho."
             - q: "Leo el ___ por la mañana. (газета)"
               a: "periódico"
+              also: "diario"
               explain: "Leo el periódico por la mañana."
             - q: "Я покупаю музыкальный журнал. Compro una ___ de música. (журнал)"
               a: "revista"
@@ -657,6 +668,7 @@ lessons:
               explain: "El deportista juega al tenis."
             - q: "Художница рисует дома. La ___ pinta en su casa. (артист, художник / артистка)"
               a: "artista"
+              also: "pintora"
               explain: "La artista pinta en su casa."
 
   - id: vocab_mundo_nac
@@ -708,7 +720,7 @@ lessons:
           format: одно слово
           skill: weather
           items:
-            - "Япония => Japón"
+            - {q: "Япония", a: "Japón", also: "el Japón"}
             - "японка => japonesa"
             - "русская => rusa"
             - "европейский => europeo"
@@ -748,8 +760,10 @@ lessons:
           items:
             - q: "Летом в Испании очень жарко."
               a: "En verano hace mucho calor en España | En verano en España hace mucho calor"
+              also: "Hace mucho calor en verano en España | Hace mucho calor en España en verano | En España hace mucho calor en verano | En España en verano hace mucho calor | En el verano hace mucho calor en España"
             - q: "Сегодня третье марта."
               a: "Hoy es el tres de marzo | Hoy es tres de marzo"
+              also: "Hoy estamos a tres de marzo | Es (el )tres de marzo | Estamos a tres de marzo"
               skill: dates
       - build:
           title: "Соберите фразы"
@@ -788,22 +802,27 @@ lessons:
           items:
             - q: "Это дешёвая футболка. Es una camiseta ___."
               a: "barata"
+              also: "económica"
               format: "только пропущенное слово или выражение"
               explain: "Es una camiseta barata. — Это дешёвая футболка."
             - q: "Стоит два евро пятьдесят центов. Cuesta dos euros y cincuenta ___."
               a: "céntimos"
+              also: "centavos"
               format: "только пропущенное слово или выражение"
               explain: "Cuesta dos euros y cincuenta céntimos. — Стоит два евро пятьдесят центов."
             - q: "Где примерочная? ¿Dónde está el ___?"
               a: "probador"
+              also: "vestidor | vestuario"
               format: "только пропущенное слово или выражение"
               explain: "¿Dónde está el probador? — Где примерочная?"
             - q: "Эта рубашка мне хорошо сидит. Esta camisa ___."
               a: "me queda bien | me sienta bien"
+              also: "me [está/va/queda muy/viene/sienta muy] bien"
               format: "только пропущенное слово или выражение"
               explain: "Esta camisa me queda bien. — Эта рубашка мне хорошо сидит."
             - q: "Беру её (футболку). ___."
               a: "Me la llevo | La compro"
+              also: "Me la quedo | La quiero | Me llevo [esta/esta camiseta]"
               format: "только пропущенное слово или выражение"
               explain: "Me la llevo. — Беру её (футболку)."
 
@@ -961,6 +980,7 @@ lessons:
               task: "Опишите погоду (Hace sol / Hace frío / Hace calor / Llueve / Está nublado)."
               format: Hoy hace ... / Llueve / Está ...
               write: "Hoy hace sol | Hace sol | Hoy hace frío | Hace frío | Hoy hace calor | Hace calor | Llueve | Hoy llueve | Está nublado | Hace buen tiempo"
+              also: "(Hoy) [hace/hay] [sol/mucho sol/viento/mucho viento] | (Hoy) hace (mucho/bastante/un poco de) [frío/calor/fresco] | (Hoy) hace (muy) [buen/mal] tiempo | (Hoy) [está nublado/está lloviendo/llueve mucho/nieva/está nevando/llueve/hay nubes] | (Hoy) hace sol y calor | (Hoy) llueve y hace frío | (Hoy) hace sol, pero hace frío | (Hoy) hace frío y nieva"
               skill: weather
             - say: "¿Qué estación te gusta más: el verano o el invierno? | Какое время года тебе нравится больше: лето или зима?"
               task: "Скажите: «Мне нравится лето, потому что светит солнце»."
@@ -1017,14 +1037,17 @@ lessons:
           items:
             - q: "Скажите: «Сегодня холодно и идёт дождь»."
               a: "Hoy hace frío y llueve | Hace frío y llueve hoy | Hoy llueve y hace frío"
+              also: "Hoy hace frío y está lloviendo | Hoy está lloviendo y hace frío | Hace frío hoy y llueve | Hoy hace frío y hay lluvia"
               skill: weather
               mistakes: {"hoy es frio y llueve": "О погоде — **hace** frío."}
             - q: "Спросите друга: «Когда у тебя день рождения?»"
               a: "¿Cuándo es tu cumpleaños? | ¿Tu cumpleaños cuándo es?"
+              also: "¿Qué día es tu cumpleaños? | ¿Cuándo cumples años?"
               skill: dates
               mistakes: {"cuando es tu cumpleano": "Пишется с `s`: **cumpleaños**."}
             - q: "Скажите: «Сегодня много облаков»."
               a: "Hoy hay muchas nubes | Hay muchas nubes hoy"
+              also: "Hoy está muy nublado | Hoy el cielo está muy nublado"
               skill: muy_mucho
       - build:
           title: "Соберите фразу"

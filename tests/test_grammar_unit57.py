@@ -56,10 +56,7 @@ def test_unit_contract_and_order():
     assert [len(g["questions"]) for g in u["exercises"]] == [10, 11, 11, 10]
     for s in u["sections"]:
         assert s["title"] and s["paragraphs"] and s["presentation"] in {"comparison", "examples", "paradigm"}
-        assert s["check"]["title"] == "Мини-проверка"
-        assert s["check"]["instruction"]
-        assert len(s["check"]["questions"]) == 3
-        assert all(q.get("options") and set(q["answers"]) <= set(q["options"]) for q in s["check"]["questions"])
+        assert "check" not in s
     for g in u["exercises"]:
         assert g["theorySections"] and g["accentPolicy"] == "strict"
         assert g["title"].startswith(g["id"] + " · ")

@@ -10,15 +10,13 @@ def unit13():
 
 
 def groups(u):
-    return [s["check"] for s in u["sections"]] + u["exercises"]
+    return u["exercises"]
 
 
 def test_unit13_preserves_ids_routes_and_revisions():
     u = unit13()
     assert u["id"] == "013_adjetivos" and u["revision"] == 2
-    assert [g["id"] for g in groups(u)] == [
-        "check-a", "check-b", "check-c", "13.1", "13.2", "13.3"
-    ]
+    assert [g["id"] for g in groups(u)] == ["13.1", "13.2", "13.3"]
     assert all(g["revision"] == 2 for g in groups(u))
     assert u["learningOrder"] == [
         "section:0", "exercise:13.1", "section:1", "exercise:13.2",
@@ -26,8 +24,8 @@ def test_unit13_preserves_ids_routes_and_revisions():
     ]
     assert [g["theorySections"] for g in u["exercises"]] == [[0], [1], [2]]
     assert [len(g["questions"]) for g in u["exercises"]] == [12, 13, 14]
-    assert [len(s["check"]["questions"]) for s in u["sections"]] == [3, 3, 3]
-    assert sum(len(g["questions"]) for g in groups(u)) == 48
+    assert all("check" not in s for s in u["sections"])
+    assert sum(len(g["questions"]) for g in groups(u)) == 39
 
 
 def test_unit13_every_question_scorable_clear_and_explained():

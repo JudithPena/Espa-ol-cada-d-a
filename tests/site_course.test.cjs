@@ -406,6 +406,73 @@ test('TST-02: правильные ответы из реестра аудита
   assert.deepEqual(bad, []);
 });
 
+// Равноценные ответы: автор пишет их в also, а общие правила — в answer_forms.js. Проверяем обе стороны: верное
+// в другой записи принимается, ошибка — нет.
+test('ввод: ответы из also и верные варианты настоящих уроков приняты, похожие ошибки — нет', () => {
+  const list = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/data/answer_variants.json'), 'utf8'));
+  const run = context(site), strip = x => String(x || '').replace(/<[^>]*>/g, ''), bad = [];
+  for (const {lesson, q, accept, reject} of list) {
+    const L = site.lessons.find(x => x.id === lesson);
+    assert.ok(L, `нет урока ${lesson}`);
+    const it = L.blocks.filter(b => b.t === 'write').flatMap(b => b.items.flatMap(x => [x, {...x.noaudio, mistakes: {}}].map(y => ({type: 'write', ...y, accents: b.accents}))))
+      .find(x => x.a && strip(x.q).includes(q));
+    assert.ok(it, `в ${lesson} нет задания «${q}»`);
+    const ok = a => J(run, `writeResult(${JSON.stringify(it)}, ${JSON.stringify(a)}).ok`);
+    for (const a of accept) if (!ok(a)) bad.push(`не принят ${lesson}: ${a}`);
+    for (const a of reject) if (ok(a)) bad.push(`принят с ошибкой ${lesson}: ${a}`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('ввод: та же фраза в другой записи верна, а ошибка и невыполненное условие — нет', () => {
+  const run = context(site), bad = [];
+  const cases = [
+    [{q:'Ana: ¿Dónde vives? — Ответьте: в Киеве.',a:['Vivo en Kiev']}, ['Yo vivo en Kiev','Hola, vivo en Kyiv','Ana, vivo en Kiev','Vivo en Kiev, gracias','Bueno, yo vivo en Kiev'], ['Tú vivo en Kiev','Vives en Kiev','Vivo a Kiev','No vivo en Kiev','Sí, vivo en Kiev','Él vivo en Kiev']],
+    [{q:'Я живу в Мадриде.',a:['Yo vivo en Madrid']}, ['Vivo en Madrid'], ['Vive en Madrid','Yo vive en Madrid']],
+    [{q:'Завтра я работаю.',a:['Mañana trabajo']}, ['Trabajo mañana','Yo trabajo mañana','Mañana yo trabajo'], ['Ayer trabajo','La mañana trabajo']],
+    [{q:'Он работает в банке.',a:['Trabaja en un banco']}, ['Él trabaja en un banco'], ['Ella trabaja en un banco','Yo trabaja en un banco','El trabaja en un banco','Trabaja en una banco']],
+    [{q:'Он жил в Мадриде.',a:['Vivía en Madrid']}, ['Él vivía en Madrid'], ['Yo vivía en Madrid','Tú vivía en Madrid']],
+    [{q:'Мне 32 года',a:['Tengo treinta y dos años']}, [], ['Tengo 32 años']],
+    [{q:'Lucía: ¿Cuántos años tienes? — Вам двадцать лет.',a:['Tengo veinte años']}, ['Tengo 20 años'], ['Tengo 21 años','Soy 20 años']],
+    [{q:'Напишите словами: у меня двадцать лет',a:['Tengo veinte años']}, [], ['Tengo 20 años']],
+    [{q:'Мне нравится кино.',a:['Me gusta el cine']}, ['A mí me gusta el cine'], ['Yo me gusta el cine','Me gusto el cine','Me gusta cine','A mi me gusta el cine']],
+    [{q:'Camarero: ¿Qué quiere tomar? — Попросите кофе.',a:['Un café, por favor']}, ['Por favor, un café'], ['Un café','Un cafe']],
+    [{q:'¿Tienes hermanos? — Ответьте, что у вас сестра.',a:['Tengo una hermana']}, ['Sí, tengo una hermana','Sí, yo tengo una hermana'], ['No, tengo una hermana','Tengo un hermana']],
+    [{q:'Ayer (llover) ___ toda la tarde.',a:['llovió']}, ['Ayer llovió toda la tarde','llovió toda la tarde','Ayer llovió'], ['Ayer llueve toda la tarde','Hoy llovió']],
+    [{q:'Если бы у меня было время, я бы пришёл.',a:['Si tuviera tiempo, iría']}, ['Si tuviese tiempo, iría','Si yo tuviera tiempo, iría'], ['Si tendría tiempo, iría']],
+    [{q:'Спросите сеньору, где вокзал.',a:['¿Dónde está la estación?']}, ['Perdone, ¿dónde está la estación?','Disculpe, señora, ¿dónde está la estación?','Hola, ¿dónde está la estación, por favor?','Buenos días, ¿dónde está la estación?'], ['¿Dónde es la estación?','¿Donde esta la estación?']],
+    [{q:'Послушайте и напишите.',say:'Vivo en Madrid.',a:['Vivo en Madrid']}, ['Vivo en Madrid'], ['Yo vivo en Madrid','Hola, vivo en Madrid']],
+    [{q:'Представьтесь.',a:['Me llamo Ana'],also:['Me llamo {nombre}','Soy de {lugar}']}, ['Me llamo Anton','Me llamo Oleg Koval','Soy de Nueva Zelanda','Yo me llamo Ana'], ['Me llamo bien','Me llama Oleg','Me llamo','Soy en Kiev']],
+    [{q:'Во сколько?',a:['A las siete'],also:['Me levanto {hora}','El {fecha}']}, ['Me levanto a las siete y media','Me levanto a las 7:30 de la mañana','Me levanto a la una','El 5 de mayo','El treinta y uno de diciembre'], ['Me levanto las siete','Me levanto a la siete y','Me levanto a la dos','El cinco mayo']],
+  ];
+  for (const [st, accept, reject] of cases) {
+    const ok = a => J(run, `writeResult(${JSON.stringify({type: 'write', mistakes: {}, accents: 'soft', ...st})}, ${JSON.stringify(a)}).ok`);
+    for (const a of accept) if (!ok(a)) bad.push(`не принят «${a}» (${st.q})`);
+    for (const a of reject) if (ok(a)) bad.push(`принят «${a}» (${st.q})`);
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('ввод: ошибка, которую описал автор (mistakes), не становится верной из-за общих правил', () => {
+  const run = context(site);
+  const bad = J(run, `LESSONS.flatMap(L => L.blocks.filter(b => b.t === "write").flatMap(b => b.items.flatMap(it => {
+    const st = { type: "write", accents: b.accents, ...it }, flat = x => wFlat(wNorm(x));
+    return Object.keys(it.mistakes || {}).filter(k => !it.a.some(a => flat(a) === flat(k)) && writeResult(st, k).ok).map(k => L.id + ": " + k);
+  })))`);
+  assert.deepEqual(bad, []);
+});
+
+test('also: своя ветка данных — образец, подсказка и запись берутся только из a', () => {
+  const data = mini([{id: 'a', kind: 'vocab', blocks: [{write: {items: [{q: 'Стол', a: 'la mesa', also: '[una/esa] mesa | la mesa'}]}}]}]);
+  const it = data.lessons.at(-1).blocks.find(b => b.t === 'write').items[0];
+  assert.deepEqual(it.a, ['la mesa']);
+  assert.deepEqual(it.also, ['una mesa', 'esa mesa']);
+  assert.equal(it.show, 'la mesa');
+  const run = context(data);
+  assert.equal(run(`writeResult(${JSON.stringify({type: 'write', ...it})}, "Esa mesa").ok`), true);
+  assert.throws(() => mini([{id: 'a', kind: 'vocab', blocks: [{write: {items: [{q: 'Стол', a: 'la mesa', also: 'el mesa', mistakes: {'el mesa': 'Род.'}}]}}]}]));
+});
+
 test('write: second attempt after a reason, answer shown after two misses, progressive hints', () => {
   const run = context(site);
   const step = {type: 'write', a: ['la mesa'], q: 'Стол', show: 'la mesa', key: 'k'};
@@ -415,22 +482,24 @@ test('write: second attempt after a reason, answer shown after two misses, progr
   assert.match(run('S.state.why'), /артикль/);
   run('S.state.value = "la mesa"; writeCheck()');
   assert.equal(run('S.state.result'), 'good');
-  assert.equal(run('S.firstTry'), 0);
-  assert.equal(run('S.fixed'), 1);
+  assert.equal(run('S.outcomes[0].outcome'), 'fixed');
+  assert.match(run('stepFoot(S.steps[0])'), /pfoot good/);
+  assert.doesNotMatch(run('stepFoot(S.steps[0])'), /попытк|справлен|одсказ/, 'счёта ошибок и попыток нет');
   assert.equal(run('S.steps.length'), 1, 'решённое со второй попытки задание не возвращается');
   session(run, step, {value: '', tries: 0, n: 0, err: 0, miss: 0, helps: 0, here: 0});
   run('S.state.value = "x"; writeCheck(); S.state.value = "y"; writeCheck()');
   assert.equal(run('S.state.result'), 'bad');
   assert.equal(run('S.steps.length'), 2, 'ошибка возвращается в конце урока один раз');
-  // Подсказка: сначала число слов, потом первые буквы, потом «Показать ответ» — это не «решил сам».
+  // Подсказка: сначала число слов, потом первые буквы, потом «Показать ответ». Верный ответ после подсказки — зелёный.
   session(run, {...step, a: ['Un café, por favor']}, {value: '', tries: 0, n: 0, err: 0, miss: 0, helps: 0, here: 0});
   run('writeHint()');
   assert.match(run('writeHintHTML(S.steps[0], S.state)'), /4 слова: <span class="mask">__ ____, ___ _____/);
   run('writeHint()');
   assert.match(run('writeHintHTML(S.steps[0], S.state)'), /U_ c___, p__ f____/);
   run('S.state.value = "un café por favor"; writeCheck()');
-  assert.equal(run('S.state.result'), 'helped');
-  assert.equal(run('S.outcomes[0].outcome'), 'helped');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('S.outcomes[0].outcome'), 'helped', 'подсказка учтена только для повторения навыков и контроля');
+  assert.match(run('stepBody(S.steps[0])'), /wfield right/);
   session(run, step, {value: '', tries: 0, n: 0, err: 0, miss: 0, helps: 0, here: 0});
   run('writeGive()');
   assert.equal(run('S.state.result'), 'revealed');
@@ -449,13 +518,14 @@ test('приёмка 7: match pairs by taps; a self-corrected match is green, ro
   assert.equal(run('S.state.err'), 1);
   run('matchPick("r", 0); matchPick("l", 0); matchPick("l", 1); matchPick("r", 1); matchPick("l", 2); matchPick("r", 2)');
   assert.equal(run('S.state.result'), 'good', 'ученик сам исправил пару — итог зелёный');
-  assert.equal(run('S.firstTry'), 0, 'ошибка учтена: не с первой попытки');
+  assert.equal(run('S.outcomes[0].outcome'), 'fixed', 'исправление видно только повторению навыков и контролю');
   assert.deepEqual(sfx().slice(-1), [true], 'звук успеха');
   assert.equal(run('S.steps.length'), 1);
-  assert.match(run('stepFoot(S.steps[0])'), /class="pfoot good".*Исправлено ошибок: 1/s);
+  assert.match(run('stepFoot(S.steps[0])'), /class="pfoot good"/);
+  assert.doesNotMatch(run('stepFoot(S.steps[0])'), /ошиб|справлен/i);
 });
 
-test('приёмка 7: sort — a highlighted group after two misses is a hint, not a solo solve', () => {
+test('приёмка 7: sort — solved after misses and a highlighted group is still green', () => {
   const run = context(site);
   const step = {type: 'sort', groups: [['el', [['libro', 'libro']]], ['la', [['mesa', 'mesa']]]]};
   const state = {order: [[['libro', 'libro'], 0], [['mesa', 'mesa'], 1]], k: 0, placed: [[], []], err: 0, miss: 0, helps: 0, here: 0};
@@ -463,7 +533,8 @@ test('приёмка 7: sort — a highlighted group after two misses is a hint,
   run('sortPick(1); sortPick(1)');
   assert.equal(run('S.state.hint'), 0);
   run('sortPick(0); sortPick(1)');
-  assert.equal(run('S.state.result'), 'helped');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('S.outcomes[0].outcome'), 'helped');
   assert.deepEqual(J(run, 'S.state.placed'), [['libro'], ['mesa']]);
   session(run, step, state);
   run('sortPick(1); sortPick(0); sortPick(1)');
@@ -490,16 +561,18 @@ test('приёмка 6: «¡Hasta mañana, Pablo!» — one wrong tile, then a c
   pick('hasta'); pick('luego'); pick('mañana,'); pick('Pablo!');
   assert.equal(run('S.state.result'), 'good');
   assert.deepEqual(sfx(), [true], 'один положительный звук, без звука ошибки в итоге');
-  assert.equal(run('S.firstTry'), 0);
-  assert.equal(run('S.outcomes[0].outcome'), 'fixed', 'исправление учтено в аналитике');
+  assert.equal(run('S.outcomes[0].outcome'), 'fixed', 'исправление учтено в повторении навыков');
   const foot = run('stepFoot(S.steps[0])');
   assert.match(foot, /pfoot good/);
   assert.doesNotMatch(foot, /Почти|Ошибка/);
-  // Подсказка — жёлтый «с подсказкой», а «Мастер фраз», открытый целиком, — «ответ показан».
+  // Подсказка — тоже зелёный и без счётчика, а «Мастер фраз», открытый целиком, — «ответ показан».
   session(run, step, null);
   run('S.state = {n: 0, err: 0, miss: 0, helps: 0, here: 0, tiles: ["hasta", "luego", "mañana,", "Pablo!"], used: [], cands: [S.steps[0].es.split(" ")]}');
   run('hint()'); pick('hasta'); pick('mañana,'); pick('Pablo!');
-  assert.equal(run('S.state.result'), 'helped');
+  assert.equal(run('S.state.result'), 'good');
+  assert.match(run('stepFoot(S.steps[0])'), /pfoot good/);
+  assert.doesNotMatch(run('stepFoot(S.steps[0])'), /одсказ|шиб/);
+  assert.deepEqual(sfx().slice(-1), [true]);
   session(run, {type: 'mf', es: 'Hola Ana', ru: 'Привет, Ана'}, {n: 0, err: 0, miss: 0, helps: 0, here: 0});
   run('hint(); hint()');
   assert.equal(run('S.state.result'), 'revealed');
@@ -565,7 +638,8 @@ test('приёмка 3: hidden listening dialogue — replay is free, the transc
   assert.match(html, /Показать текст \(подсказка\)/);
   assert.match(html, /hidden data-hidden-text/);
   run('S.state.peek = true; S.state.pick = S.steps[1].correct; answer(true, S.steps[1])');
-  assert.equal(run('S.state.result'), 'helped');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('S.outcomes.at(-1).outcome'), 'helped');
 });
 
 test('приёмка 8: listening without any audio is never 100 % — status, alternative, deferred, retry', () => {
@@ -641,7 +715,7 @@ test('приёмка 9: old completions stay, but goals of an updated lesson are
   assert.match(run('view.level = "A0"; courseView()'), /Урок обновлён — пройти новую версию/);
   assert.equal(run('P.xp'), 50);
   // Прохождение новой версии: P.ver, старые звёзды не теряются.
-  run('startLesson(1); S.outcomes = [{outcome: "first", skill: []}]; S.firstTry = 1; finish()');
+  run('startLesson(1); S.outcomes = [{outcome: "first", skill: []}]; finish()');
   assert.equal(run('P.ver["u/a"].v'), 2);
   assert.equal(run('P.done["u/a"].stars'), 3);
   assert.equal(run('isCurrent(1)'), true);
@@ -662,7 +736,7 @@ test('приёмка 10: control checks — under 80 % is not a pass and shows w
     {id: 't', kind: 'quiz', check: 'soft', quiz: [{q: '?', options: 'sí | no'}, {q: '??', options: 'sí | no'}]}],
     {greet: {title: 'приветствие', lesson: 'u/c'}, thanks: {title: 'спасибо', lesson: 'u/c'}});
   const run = context(data);
-  const play = outs => { run('startLesson(1)'); run(`S.outcomes = ${JSON.stringify(outs)}; S.firstTry = S.outcomes.filter(o => o.outcome === "first").length; finish()`); };
+  const play = outs => { run('startLesson(1)'); run(`S.outcomes = ${JSON.stringify(outs)}; finish()`); };
   // 1 + 0.5 + 0 + 1 + 1 = 3.5 из 5 = 70 % — не сдан.
   play([{outcome: 'first', skill: ['greet']}, {outcome: 'fixed', skill: ['greet']}, {outcome: 'bad', skill: ['thanks']},
         {outcome: 'first', skill: ['thanks']}, {outcome: 'first', skill: ['thanks']}]);
@@ -690,9 +764,63 @@ test('приёмка 10: control checks — under 80 % is not a pass and shows w
   assert.equal(run('!!P.done["u/c"]'), true);
   assert.equal(run('isOpen(2)'), true);
   // Тест темы (soft) ниже порога: честно «нужно повторить», но урок засчитан.
-  run('startLesson(3); S.outcomes = [{outcome: "first", skill: []}, {outcome: "bad", skill: []}]; S.firstTry = 1; finish()');
+  run('startLesson(3); S.outcomes = [{outcome: "first", skill: []}, {outcome: "bad", skill: []}]; finish()');
   assert.equal(run('!!P.done["u/t"]'), true);
   assert.match(run('resultView()'), /Нужно повторить/);
+});
+
+// Просьба автора 27 декабря 2026: если ответ в итоге верный, ошибки по дороге не считаются — ни в панели, ни в итоге
+// урока и теста темы. Ответ, который остался неверным или показан системой, верным не становится.
+test('corrected answers count as right in lessons and topic tests; exams keep their own score', () => {
+  const quiz = {items: [{q: '1', options: 'sí | no'}, {q: '2', options: 'sí | no'}]};
+  const data = mini([
+    {id: 'v', kind: 'vocab', version: 2, goal: 'цель', blocks: [{choose: {free: true, ...quiz}}]},
+    {id: 't', kind: 'quiz', version: 2, check: 'soft', goal: 'g', blocks: [{choose: {skill: 'greet', ...quiz}}]},
+    {id: 'c', kind: 'review', version: 2, check: 'control', goal: 'итог', blocks: [{choose: {skill: 'greet', ...quiz}}]}],
+    {greet: {title: 'приветствие', lesson: 'u/v'}});
+  const run = context(data);
+  run('P.openAll = true');
+  const pick = right => run(`S.state = null; playerView(); S.state.pick = ${right ? '' : '1 - '}S.steps[S.at].correct; answer(${right}, S.steps[S.at])`);
+  // Урок: промах в выборе красный, на повторе в конце урока ответ верный — урок без ошибок.
+  run('startLesson(1)');
+  pick(false);
+  assert.equal(run('S.state.result'), 'bad');
+  assert.match(run('stepFoot(S.steps[S.at])'), /pfoot bad.*Ошибка/s);
+  run('next()'); pick(true);
+  run('next()');
+  assert.equal(run('S.steps[S.at].retry'), true);
+  pick(true);
+  run('next()');
+  assert.equal(run('S.acc'), 1);
+  assert.equal(run('S.stars'), 3);
+  let html = run('resultView()');
+  assert.match(html, /100%<\/b><span>верных ответов/);
+  assert.doesNotMatch(html, /попытк/);
+  assert.equal(run('mastered(1)'), true);
+  // Повтор тоже неверный — ошибка остаётся ошибкой.
+  run('startLesson(1)');
+  pick(false); run('next()'); pick(true); run('next()'); pick(false); run('next()');
+  assert.equal(run('S.acc'), 0.5);
+  const outs = [{outcome: 'fixed', solved: true, skill: ['greet']}, {outcome: 'helped', solved: true, skill: ['greet']}];
+  // Тест темы: исправленные ответы и ответы с подсказкой — верные; неверный остаётся неверным и после повтора.
+  run(`startLesson(2); S.outcomes = ${JSON.stringify(outs)}; finish()`);
+  html = run('resultView()');
+  assert.match(html, /Результат 100&nbsp;%/);
+  assert.match(html, /✓ приветствие — верно 2 из 2/);
+  run('startLesson(2)');
+  pick(false); run('next()'); pick(true); run('next()'); pick(true); run('next()');
+  assert.equal(run('S.score'), 0.5);
+  // Итог уровня: прежний балл (0,5 и 0,25), и экран объясняет, почему он ниже.
+  run(`startLesson(3); S.outcomes = ${JSON.stringify(outs)}; finish()`);
+  assert.equal(run('S.score'), 0.375);
+  html = run('resultView()');
+  assert.match(html, /Нужно повторить/);
+  assert.match(html, /ответ с исправлением даёт половину балла, с подсказкой — четверть/);
+  run(`startLesson(3); S.outcomes = [{outcome: "first", solved: true, skill: []}]; finish()`);
+  assert.doesNotMatch(run('resultView()'), /половину балла/);
+  // Письмо, которое не выполнило условия, верным не считается; черновик старой записи (без solved) читается.
+  assert.deepEqual(J(run, '[{outcome: "helped", solved: false}, {outcome: "helped"}, {outcome: "fixed"}, {outcome: "bad"}, {outcome: "revealed"}].map(isSolved)'),
+    [false, true, true, false, false]);
 });
 
 // Аудит MYTHOS, этап 5: у задания итога — равноценные варианты (variants), при пересдаче берётся следующий;
@@ -709,7 +837,7 @@ test('Э5: exam variants rotate on retake, keep skills; skills of the same items
     {greet: {title: 'приветствие', lesson: 'u/c'}, thanks: {title: 'спасибо', lesson: 'u/c'}, polite: {title: 'вежливость', lesson: 'u/c'}});
   const run = context(data);
   const qs = () => J(run, 'S.steps.filter(isGraded).map(s => s.q)');
-  const attempt = () => { run('S.outcomes = S.steps.filter(isGraded).map(s => ({outcome: "first", skill: s.skill})); S.firstTry = S.outcomes.length; finish()'); };
+  const attempt = () => { run('S.outcomes = S.steps.filter(isGraded).map(s => ({outcome: "first", skill: s.skill})); finish()'); };
   run('startLesson(1)');
   assert.deepEqual(qs(), ['A1', 'B1', 'C', 'W1']);
   assert.deepEqual(J(run, 'S.steps.filter(isGraded)[1].skill'), ['thanks'], 'навык задания заменяет навык блока');
@@ -723,7 +851,7 @@ test('Э5: exam variants rotate on retake, keep skills; skills of the same items
   run('P.ctl["u/c"] = {best: 70}; startLesson(1)');
   assert.deepEqual(qs(), ['A1', 'B1', 'C', 'W1']);
   // «По темам»: у thanks есть ещё B, поэтому thanks и polite — разные строки.
-  run('S.outcomes = S.steps.filter(isGraded).map((s, k) => ({outcome: k === 3 ? "bad" : "first", skill: s.skill})); S.firstTry = 3; finish()');
+  run('S.outcomes = S.steps.filter(isGraded).map((s, k) => ({outcome: k === 3 ? "bad" : "first", skill: s.skill})); finish()');
   const rows = J(run, 'S.topics.map(t => t.title + ":" + (t.n - t.wrong) + "/" + t.n)');
   assert.deepEqual(rows.sort(), ['вежливость:0/1', 'приветствие:2/2', 'спасибо:1/2'].sort());
   // Навыки ровно одних заданий сливаются в строку «спасибо · вежливость».
@@ -731,7 +859,7 @@ test('Э5: exam variants rotate on retake, keep skills; skills of the same items
     {write: {skill: ['thanks', 'polite'], items: [{q: 'W1', a: 'gracias'}, {q: 'W2', a: 'adiós'}]}}]}],
     {thanks: {title: 'спасибо', lesson: 'u/c'}, polite: {title: 'вежливость', lesson: 'u/c'}});
   const r2 = context(merged);
-  r2('startLesson(1); S.outcomes = S.steps.filter(isGraded).map(s => ({outcome: "bad", skill: s.skill})); S.firstTry = 0; finish()');
+  r2('startLesson(1); S.outcomes = S.steps.filter(isGraded).map(s => ({outcome: "bad", skill: s.skill})); finish()');
   assert.deepEqual(J(r2, 'S.topics.map(t => [t.title, t.weak])'), [['спасибо · вежливость', true]]);
 });
 
@@ -814,7 +942,7 @@ test('приёмка 12: constructions are repeated by schedule — intervals gr
 test('finishing a scripted lesson saves the progress and adds the version record', () => {
   const storage = new Map(), run = context(site, storage);
   const i = idx(run, 'saludos/vocab1');
-  run(`startLesson(${i}); S.firstTry = 9; S.outcomes = Array.from({length: 10}, (_, k) => ({outcome: k < 9 ? "first" : "bad", skill: []})); finish()`);
+  run(`startLesson(${i}); S.outcomes = Array.from({length: 10}, (_, k) => ({outcome: k < 9 ? "first" : "bad", skill: []})); finish()`);
   const P = J(run, 'P');
   assert.equal(P.done['saludos/vocab1'].stars, 3);
   assert.ok(P.words['buenos días'] && P.words['hasta mañana']);
@@ -1172,7 +1300,7 @@ test('приёмка 10 на реальных итогах: familia/repaso, fina
     assert.ok(graded.length >= 8, `${id}: оцениваемых заданий ${graded.length}`);
     assert.ok(graded.every(s => s.skill.length), `${id}: у каждого задания итога есть навык`);
     // Половина ответов — с ошибкой: не сдан, следующий урок закрыт, слабые темы со ссылками на уроки.
-    run('S.outcomes = S.steps.filter(isGraded).map((s, k) => ({outcome: k % 2 ? "bad" : "first", skill: s.skill})); S.firstTry = Math.ceil(S.outcomes.length / 2); finish()');
+    run('S.outcomes = S.steps.filter(isGraded).map((s, k) => ({outcome: k % 2 ? "bad" : "first", skill: s.skill})); finish()');
     assert.equal(run(`!!P.done[${JSON.stringify(id)}]`), false);
     assert.equal(run(`isOpen(${i + 1})`), false, 'следующий урок закрыт до сдачи итога');
     const res = run('resultView()');
@@ -1214,6 +1342,35 @@ test('Э5: A0 and A1 exams match the spec on every attempt and change on retake'
     assert.equal(seen[0].filter((q, k) => q === seen[1][k]).length, 0, `${id}: у части заданий нет варианта`);
     assert.equal(seen[1].filter((q, k) => q === seen[2][k]).length, 0, `${id}: третья попытка повторяет вторую`);
   }
+});
+
+// Ученик видит только перевод: принимается любой верный испанский ответ, а не одно слово урока (synonyms.yaml).
+test('карточки слов: верный синоним засчитан и в переводе, и в пропуске, чужое слово — нет', () => {
+  const run = context(site), i = run(`LESSONS.findIndex(L => L.words.some(w => w.es === "mucho gusto"))`);
+  const res = (es, variant, typed, recall) => J(run, `writeResult(practicePrompt(WORDS.get(${JSON.stringify(es)}), ${variant}, ${i}, ${recall}), ${JSON.stringify(typed)})`);
+  for (const typed of ['Mucho gusto', 'encantado', 'Encantada', 'Es un placer'])
+    for (const [variant, recall] of [[0, true], [0, false], [2, false]]) assert.equal(res('mucho gusto', variant, typed, recall).ok, true, typed);
+  assert.equal(res('mucho gusto', 0, 'igualmente', true).ok, false);
+  assert.equal(res('la cerveza', 0, 'el vino', true).ok, false);
+  // Диктант: засчитывается только услышанное слово, а его замена без звука — обычный перевод.
+  const dictation = J(run, `practicePrompt({...WORDS.get("mucho gusto"), say: "mucho gusto"}, 1, ${i})`);
+  if (dictation.say) {
+    assert.equal(J(run, `writeResult(${JSON.stringify(dictation)}, "encantado").ok`), false);
+    assert.equal(J(run, `writeResult(altStep(${JSON.stringify(dictation)}), "encantado").ok`), true);
+  }
+  // Другое выражение — это не потерянное слово: подсказка не советует искать недостающую часть.
+  assert.doesNotMatch(res('buenos días', 0, 'gracias', true).why, /Не хватает слов|лишние слова/);
+});
+
+// Все варианты карточек настоящего курса должны приниматься в шаге, который из этой карточки получается.
+test('карточки слов: каждый вариант из synonyms.yaml принимается', () => {
+  const bad = J(context(site), `(() => { const bad = [], seen = new Set();
+    LESSONS.forEach((L, i) => L.words.forEach(w => { if (!w.also || seen.has(w.es)) return; seen.add(w.es);
+      const recall = practicePrompt(w, 0, i, true), gap = practicePrompt(w, 0, i);
+      if (recall.type === "write") w.also.forEach(x => writeResult(recall, x).ok || bad.push(w.es + " / " + x));
+      if (gap.bare) gap.also.forEach(x => writeResult(gap, x).ok || bad.push("пропуск: " + w.es + " / " + x)); }));
+    return bad; })()`);
+  assert.deepEqual(bad, []);
 });
 
 test('word recall: a plain instruction, the translation and the picture (or a grey placeholder) in one row', () => {
@@ -1295,7 +1452,8 @@ test('A2: compose checks the text by features and never marks it as an error', (
   assert.equal(run('S.state.result'), 'helped');
   assert.equal(run('S.steps.length'), n);
   assert.equal(J(run, 'S.outcomes.at(-1).outcome'), 'helped');
-  assert.match(run('stepFoot(S.steps[S.at])'), /Сравните с образцом/);
+  assert.equal(J(run, 'S.outcomes.at(-1).solved'), false);
+  assert.match(run('stepFoot(S.steps[S.at])'), /pfoot almost.*Сравните с образцом/s);
   assert.match(run('stepBody(S.steps[S.at])'), /Образец/);
 
   // Свой текст, который выполняет условия, засчитывается с первой попытки — и он не обязан совпадать с образцом.
@@ -1364,6 +1522,13 @@ test('A2: the first lesson of the level is open without A1, the rest go in order
   assert.equal(run('levelStats("A2").n > 0'), true);
 });
 
+test('approved students can switch editions without unlocking owner features', () => {
+  const run = context(site, new Map(), {siteAccount: '123'});
+  assert.equal(run('ownerAccess'), false);
+  assert.match(run('statsView()'), /action="\/english\/"[\s\S]*name="edition" value="english"/);
+  assert.doesNotMatch(context(site)('statsView()'), /name="edition"/);
+});
+
 test('owner-only unlock bypasses release gates while legacy openAll does not', () => {
   const run = context({...site, openUnits: [], preview: false});
   assert.equal(run('unitClosed(0)'), true);
@@ -1397,7 +1562,7 @@ test('lesson draft autosaves on next(), resumes on reopen, restarts with fresh, 
   assert.equal(run2('S.at'), 0);
   assert.equal(run2('!!S.resumed'), false);
   // Завершение урока очищает черновик.
-  run2(`next(); S.outcomes = [{outcome: "first", skill: []}]; S.firstTry = 1; finish()`);
+  run2(`next(); S.outcomes = [{outcome: "first", skill: []}]; finish()`);
   assert.equal(storage.has('espanol-cada-dia.v1.lesson'), false);
 });
 
@@ -1610,7 +1775,7 @@ test('progress page shows the route by level, grammar and a hint for a new stude
 test('points, day streaks and daily word review are gone, old records stay intact', () => {
   const run = context({...site, videos: []});
   run('P.xp = 120; P.days = {"2026-12-20": 40}; P.streak = {n: 3, best: 5, last: "2026-12-20"}; P.words.hola = {s: 2, due: 1, t: 1}');
-  run('startLesson(0); S.outcomes = [{outcome: "first", skill: []}]; S.firstTry = 1; finish()');
+  run('startLesson(0); S.outcomes = [{outcome: "first", skill: []}]; finish()');
   assert.equal(run('S.passed && S.learned.length > 0'), true);
   assert.deepEqual(J(run, '[P.xp, P.days, P.streak, P.words.hola]'), [120, {'2026-12-20': 40}, {n: 3, best: 5, last: '2026-12-20'}, {s: 2, due: 1, t: 1}]);
   for (const page of ['resultView()', 'topBar()', 'homeView()', 'courseView()', 'statsView()'])
@@ -1629,15 +1794,15 @@ test('No unsupported mastery claims, A1 gate and A2 return are explicit',()=>{
   run("startExtraPractice()");
   assert.equal(run("S.kind==='review' && S.steps.length===2 && S.steps.every(isGraded)"), true);
   assert.equal(run("mastered(0)"),false);
-  run("P=fresh();startLesson(390);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'first'}));S.firstTry=S.outcomes.length;finish();view.level=null");
+  run("P=fresh();startLesson(390);S.outcomes=S.steps.filter(isGraded).map(s=>({outcome:'first'}));finish();view.level=null");
   assert.match(run("courseView()"),/data-lesson="391"/);
   assert.match(run("courseView()"),/Тема 1 из 19 · Урок 2 из 23/);
   assert.match(run("startLesson(390);playerView()"), /<small>A2 · Тема 1 · Урок 1<\/small><b>Языковой обмен/);
-  run("S.outcomes=[{outcome:'bad'}];S.firstTry=0;finish()");
+  run("S.outcomes=[{outcome:'bad'}];finish()");
   assert.doesNotMatch(run("resultView()"), /Теперь вы можете/);
   assert.equal(run("mastered(390)"),true);
-  run("P=fresh();startLesson(390);S.noAudioUsed=1;S.outcomes=[{outcome:'first'}];S.firstTry=1;finish()");
-  run("startLesson(390);S.outcomes=[{outcome:'bad'}];S.firstTry=0;finish()");
+  run("P=fresh();startLesson(390);S.noAudioUsed=1;S.outcomes=[{outcome:'first'}];finish()");
+  run("startLesson(390);S.outcomes=[{outcome:'bad'}];finish()");
   assert.equal(run("mastered(390)"),false);
   run("P=fresh();startPlacement('A2');S.outcomes=S.steps.map(()=>({outcome:'first'}));finishPlacement()");
   assert.match(run("courseView()"),/Экзамен · Пройти/);
@@ -1722,6 +1887,87 @@ test('build tiles keep names capitalized even when the course has the same ordin
   assert.ok(tiles('Rosa no pudo identificar las voces.').includes('Rosa'));
   assert.ok(tiles('Yo soy de Ucrania, ¿y tú?').includes('Ucrania'));
   assert.ok(tiles('¿Quién es? — Es Carlos.').every(t => t !== 'Es' && t !== 'Quién'));
+});
+
+// Просьба автора 27 декабря 2026: тире между репликами ученик не ставит — его показывает сама страница.
+test('сборка фразы: тире — не плитка, в готовой фразе оно стоит само, неверный порядок не принимается', () => {
+  const run = context(site);
+  run(`startLesson(${idx(run, 'saludos/repaso_saludos')}); S.at = S.steps.findIndex(s => s.type === "build" && /García/.test(s.es)); S.state = null; playerView()`);
+  const line = () => run('stepBody(S.steps[S.at])').match(/<div class="answer-line">([\s\S]*?)<\/div>/)[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).join(' ');
+  const pick = t => run(`buildPick(S.state.tiles.findIndex((x, j) => !S.state.used[j] && tileKey(x) === ${JSON.stringify(t)}))`);
+  assert.deepEqual(J(run, 'S.state.tiles.slice().sort()'), ['García', 'de', 'nada', 'no', 'pasa', 'perdón', 'señor']);
+  pick('perdón'); pick('señor'); pick('garcía');
+  assert.equal(line(), '¡Perdón, señor García! —', 'тире появилось само');
+  pick('pasa');
+  assert.deepEqual([run('S.state.n'), run('S.state.miss')], [3, 1], 'после García нужно no, а не pasa');
+  run('hint()');
+  assert.equal(run('S.state.tiles[S.state.hint]'), 'no', 'подсказка указывает на слово, а не на тире');
+  pick('no'); pick('pasa'); pick('nada');
+  assert.equal(line(), '¡Perdón, señor García! — No pasa nada.');
+  assert.equal(run('S.state.result'), 'good');
+  assert.match(run('stepFoot(S.steps[S.at])'), /<span class="ans">¡Perdón, señor García! — No pasa nada\.<\/span>/);
+  assert.equal(run('solvedSay(S.steps[S.at])'), '¡Perdón, señor García! — No pasa nada.', 'озвучка — вся фраза, как записана');
+  // Тире, приклеенное к слову, на плитку тоже не попадает; в другом порядке знак встаёт на своё место.
+  assert.ok(J(run, 'buildTiles({es: "—Ya has fregado, ¿no? —De eso nada."}, [])').every(t => !/[—–]/.test(t)));
+  session(run, {type: 'build', es: 'Sí. — Vale, Ana.', alt: ['Vale, Ana. — Sí.'], extra: [], ru: 'x'}, null);
+  run('playerView()');
+  pick('vale'); pick('ana'); pick('sí');
+  assert.equal(run('S.state.result'), 'good');
+  assert.equal(run('solvedSay(S.steps[0])'), 'Vale, Ana. — Sí.');
+  // «Мастер фраз»: тире видно сразу и пустой клеткой не выглядит.
+  const mf = run('mfSlots({es: "¿Qué tal? — Vamos tirando."}, {n: 0})');
+  assert.match(mf, /<span class="tok-mark">—<\/span>/);
+  assert.equal(mf.match(/class="slot/g).length, 4);
+});
+
+test('весь курс: в каждой сборке фразы плитки — только слова, и фраза собирается целиком', () => {
+  const run = context(site);
+  const res = J(run, `(() => {
+    const bad = [], phrases = new Set(), steps = [];
+    LESSONS.forEach((L, i) => {
+      for (const b of L.blocks) if (b.t === "build" || b.t === "chat") {
+        const groups = Math.max(1, ...(b.items || []).map(it => (b.items || []).filter(x => it.vg != null && x.vg === it.vg).length));
+        for (let n = 0; n < groups; n++) { P.ctl = {[L.id]: {n}}; steps.push(...blockSteps(b, i)); }   // и варианты для пересдачи
+      }
+      for (const w of L.words) for (const v of [1, 3, 5]) steps.push(practicePrompt(w, v, i));   // сборка из карточек слов
+      for (const [es, ru] of L.sentences) steps.push({ type: "build", es, ru });                 // урок без сценария
+    });
+    P.ctl = {};
+    for (const st of steps) {
+      if (st.type !== "build" || buildWords(st.es).length < 2) continue;
+      const id = st.es + "|" + (st.extra || []);
+      if (phrases.has(id)) continue;
+      phrases.add(id);
+      for (const want of buildPhrases(st)) {
+        S = newSession({ kind: "review", pool: [], steps: [st] }); playerView();
+        const s = S.state;
+        if (s.tiles.some(t => !/[\\p{L}\\p{N}]/u.test(t) || Array.isArray(st.alt) && /[—–]/.test(t))) bad.push("плитка: " + st.es);
+        const words = buildWords(want), wrong = s.tiles.findIndex(t => s.cands.every(c => tileKey(c[0]) !== tileKey(t)));
+        if (wrong >= 0) { buildPick(wrong); if (s.n || !s.miss) bad.push("принят неверный порядок: " + st.es); }
+        for (const w of words) buildPick(s.tiles.findIndex((t, j) => !s.used[j] && tileKey(t) === tileKey(w)));
+        if (!["good", "helped"].includes(s.result) || solvedSay(st) !== want) bad.push("не собирается: " + want);
+      }
+    }
+    return { bad, n: phrases.size };
+  })()`);
+  assert.deepEqual(res.bad, []);
+  assert.ok(res.n > 1800, `проверено фраз: ${res.n}`);
+});
+
+test('грамматика: плитка — слово, а не отдельный знак, и тире в ответе из плиток не требуется', () => {
+  const dir = path.join(ROOT, 'content/grammar');
+  let n = 0;
+  const walk = (o, file) => {
+    if (!o || typeof o !== 'object') return;
+    if (Array.isArray(o.tiles)) {
+      n++;
+      for (const t of o.tiles) assert.match(t, /[\p{L}\p{N}]/u, `${file}: ${o.tiles}`);
+      for (const a of o.answers) assert.doesNotMatch(a, /(^|\s)[^\p{L}\p{N}\s]+(\s|$)/u, `${file}: ${a}`);
+    }
+    Object.values(o).forEach(v => walk(v, file));
+  };
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) walk(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')), file);
+  assert.ok(n > 300, `заданий с плитками: ${n}`);
 });
 
 test("Русская «с» вместо латинской «c» и невидимые знаки не делают верный ответ ошибкой", () => {

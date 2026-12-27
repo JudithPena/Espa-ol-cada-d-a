@@ -80,19 +80,8 @@ export async function onRequest(context) {
       return home && readPage
         ? loginPage(access.status, request.method === "HEAD") : json({status: "sign-in-required"}, 401);
     }
-    if (english || englishPreferred) {
-      // Reuse the verified owner flag from the progress endpoint without sending progress to the preview.
-      const progress = await requestAccess(request, env, "progress", "GET").catch(() => null);
-      const accessInfo = progress?.ok ? await progress.json().catch(() => null) : null;
-      const owner = accessInfo?.owner === true;
-      if (english) {
-        if (progress?.status === 401) return json({status: "sign-in-required"}, 401);
-        if (!accessInfo) return json({status: "unavailable"}, 503);
-        if (!owner) return json({status: "forbidden"}, 403);
-        if (englishPageRequest) return readPage ? await englishPage(url, request.method === "HEAD") : await selectEdition(request);
-      }
-      if (englishPreferred && owner) return editionRedirect(englishPath, 302);
-    }
+    if (englishPageRequest) return readPage ? await englishPage(url, request.method === "HEAD") : await selectEdition(request);
+    if (englishPreferred) return editionRedirect(englishPath, 302);
     const original = await siteAudio(request, env) || await context.next();
     const response = new Response(original.body, original);
     for (const [key, value] of Object.entries(privateHeaders)) response.headers.set(key, value);

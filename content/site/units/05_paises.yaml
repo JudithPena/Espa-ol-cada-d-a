@@ -153,8 +153,10 @@ lessons:
           items:
             - q: "Marco: Soy de Italia. — Ответьте: «Я тоже»."
               a: "Yo también"
+              also: "Yo también soy de Italia | Yo soy de Italia también"
             - q: "Скажите: «Я из Испании, и Пабло тоже»."
               a: "(Yo) soy de España y Pablo también"
+              also: "Soy de España y Pablo también es de España"
             - q: "Скажите: «Ана из Украины, и Ирина тоже»."
               a: "Ana es de Ucrania y Irina también"
 
@@ -382,7 +384,7 @@ lessons:
           rule: hablar
           skill: hablar_lang
           items:
-            - "Да, немного. => Sí, un poco | Un poco | Sí, hablo un poco"
+            - {q: "Да, немного.", a: "Sí, un poco | Un poco | Sí, hablo un poco", also: "(Sí, )un poquito | Sí, lo hablo un poco | Un poco, sí"}
             - q: "Я не говорю по-китайски."
               a: "No hablo chino | Yo no hablo chino"
               mistakes:
@@ -449,6 +451,7 @@ lessons:
           items:
             - q: "Спросите у учителя, как по-испански будет «дом». ¿___ «дом» en español?"
               a: "Cómo se dice | Cómo se puede decir"
+              also: "Cómo se llama | Cómo digo"
               format: "только пропущенное слово или выражение"
               explain: "¿Cómo se dice «дом» en español?"
             - q: "Как пишется «perro»? ¿___ «perro»?"
@@ -461,6 +464,7 @@ lessons:
               explain: "¿Y el apellido? — Vega. — А фамилия? — Вега."
             - q: "Читай, слушай и тренируйся. Lee, escucha y ___."
               a: "practica"
+              also: "entrena | practícalo | ejercita | ejercítate"
               format: "только пропущенное слово или выражение"
               explain: "Lee, escucha y practica. — Читай, слушай и тренируйся."
 
@@ -675,15 +679,17 @@ lessons:
               options: "inglés | inglesa | Inglaterra"
               explain: "Том — мужчина: inglés."
       - write:
-          title: "Ответьте о происхождении и национальности"
+          title: "Спросите и скажите, кто откуда"
           format: фраза по-испански
           skill: de_donde
           items:
             - q: "Спросите у друга: «Откуда ты?»"
               a: "¿De dónde eres? | ¿De dónde eres tú?"
+              also: "¿De qué país eres? | ¿de dónde vienes? | ¿tú de dónde eres?"
               explain: "На «ты» — ¿De dónde eres?"
             - q: "Спросите вежливо у сеньора: «Откуда вы?»"
               a: "¿De dónde es usted? | ¿De dónde es?"
+              also: "¿De qué país es (usted)?"
               explain: "На «вы» — ¿De dónde es usted?"
             - q: "Скажите о себе: «Я из Испании»."
               a: "Soy de España | Yo soy de España"
@@ -749,6 +755,7 @@ lessons:
           items:
             - q: "Сколько тебе лет? Мне десять. ¿___? Tengo diez años."
               a: "Cuántos años tienes | Qué edad tienes"
+              also: "Cuál es tu edad | tú cuántos años tienes | cuántos años tienes tú"
               format: "только пропущенное слово или выражение"
               explain: "¿Cuántos años tienes? Tengo diez años. — Сколько тебе лет? Мне десять."
             - q: "Двенадцать, тринадцать, четырнадцать. Doce, ___, catorce."
@@ -937,10 +944,12 @@ lessons:
               task: "Поздоровайтесь и скажите, что вы из Украины (или Испании / Германии)."
               format: Soy de ...
               write: "Hola, soy de Ucrania | Soy de Ucrania | Hola, soy de España | Soy de España | Hola, soy de Alemania | Soy de Alemania"
+              also: "(Yo) soy [ucraniano/ucraniana/español/española/alemán/alemana] | Soy de {lugar} | De [Ucrania/España/Alemania]"
               skill: de_donde
             - say: "¿Y dónde vives? | А где ты живёшь?"
               task: "Скажите, что вы живёте в Мадриде."
               write: "Vivo en Madrid | Yo vivo en Madrid"
+              also: "En Madrid | Vivo aquí, en Madrid"
               skill: vivir_en
             - say: "¡Yo también vivo en Madrid! ¿Hablas inglés? | Я тоже живу в Мадриде! Ты говоришь по-английски?"
               task: "Скажите: «Да, я говорю по-английски и немного по-испански»."
@@ -993,6 +1002,7 @@ lessons:
           items:
             - q: "Вы — Ольга. Скажите: «Я украинка, из Киева»."
               a: "Soy ucraniana, de Kiev | (Yo) soy ucraniana(,) de Kiev | Soy de Kiev, soy ucraniana"
+              also: "Soy ucraniana y soy de Kiev | Soy ucraniana, soy de Kiev | Soy de Kiev y soy ucraniana | Soy ucraniana. Vivo en Kiev"
               skill: nationality
               mistakes: {"soy ucraniano de kiev": "Ольга — женщина: **ucraniana**."}
             - q: "Спросите друга, говорит ли он по-английски."
@@ -1098,20 +1108,25 @@ lessons:
               skill: nationality
             - q: "Меня зовут Иван, я из Украины."
               a: "Me llamo Iván y soy de Ucrania | Me llamo Iván, soy de Ucrania | Me llamo Iván. Soy de Ucrania | Soy Iván, de Ucrania"
+              also: "[Soy/Mi nombre es] Iván y soy de Ucrania | [Soy/Mi nombre es] Iván, soy de Ucrania"
               skill: de_donde
             - q: "Вечером вы прощаетесь с соседом до завтра."
               a: "(Adiós, )hasta mañana | Buenas noches(, hasta mañana)"
+              also: "Nos vemos mañana | Hasta mañana, [vecino/buenas noches/adiós] | Hasta luego, hasta mañana"
               skill: farewell
               mistakes: {"buenos días, hasta mañana": "Вечером прощаются **buenas noches**; buenos días — утреннее приветствие."}
             - q: "Сеньор Гарсия спрашивает: ¿Quién es? — Ответьте: «Это моя подруга Ана»."
               a: "(Ella) es mi amiga Ana | Es Ana, mi amiga"
+              also: "(Es )mi amiga, Ana | Es mi amiga, se llama Ana | Es Ana, una amiga | Esta es mi amiga Ana"
               skill: ser_forms
               mistakes: {"soy mi amiga ana": "О подруге — **es**: Es mi amiga Ana.", "es mi amigo ana": "Ана — женщина: mi **amiga**."}
             - q: "Спросите, что значит слово «tarea»."
               a: "¿Qué significa «tarea»? | ¿Qué significa la palabra «tarea»?"
+              also: "¿Qué quiere decir (la palabra )«tarea»? | ¿Qué es «tarea»? | ¿Qué significa «tarea» en ruso?"
               skill: ask_in_class
             - q: "Señora López: ¿Cuántos años tiene usted? — Ответьте: вам тридцать два года."
               a: "(Yo) tengo [treinta y dos/32] (años)"
+              also: "[Treinta y dos/32]( años)"
               skill: tens
               mistakes: {"soy treinta y dos años": "Возраст «имеют»: **tengo** treinta y dos años.", "tengo treinta dos años": "Между десятками и единицами — **y**: treinta y dos."}
             - q: "Скажите: «Я говорю по-испански и по-английски»."

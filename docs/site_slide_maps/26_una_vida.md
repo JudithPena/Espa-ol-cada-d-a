@@ -166,8 +166,8 @@
 | 13 | I: ввод | Me mudé ___.Я недавно переехал. → hace poco | — |
 | 14 | I: ввод | давно → hace mucho | — |
 | 15 | C: выбор | Вы приехали три года назад. → Hace tres años. | — |
-| 16 | C~: выбор на слух | на слух «Estuve en México hace mucho.» → Я был в Мексике давно. | — |
-| 17 | C: выбор | Mi hermana se casó ___: la boda fue en septiembre. → hace poco | — |
+| 16 | C: выбор | Mi hermana se casó ___: la boda fue en septiembre. → hace poco | — |
+| 17 | C~: выбор на слух | на слух «Estuve en México hace mucho.» → Я был в Мексике давно. | — |
 | 18 | B: сборка | por primera vez | — |
 | 19 | C~: выбор на слух | на слух «¿Cuándo fuiste al cine por última vez?» → Когда ты в последний раз ходил в кино? | — |
 | 20 | B: сборка | En 2019 fui a España por primera vez. | — |
@@ -178,7 +178,7 @@
 | 25 | Q: тест | Llegué a Madrid ___ dos años. → hace | — |
 | 26 | Q: тест | Vivo en Madrid ___ dos años. → desde hace | — |
 
-Сигнатура: `T(text+compare) S I×4 W×2 M W×2 M I×2 C C~ C B C~ B×2 I×2 O Q×2`
+Сигнатура: `T(text+compare) S I×4 W×2 M W×2 M I×2 C×2 C~ B C~ B×2 I×2 O Q×2`
 
 ## Урок `una_vida/uso_espanol_y_yo_vocab_aula_a2` — «Что взять на занятия?»
 

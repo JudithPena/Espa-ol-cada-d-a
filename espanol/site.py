@@ -218,6 +218,10 @@ def _word(item: VocabItem, card: WordCard | None, unknown=lambda text: []) -> di
     }
     if item.reg:
         data["reg"] = item.reg
+    if item.synonyms:   # принимаются в шагах «напишите по-испански»; fit — подходят и в пропуск первого примера
+        data["also"] = list(item.synonyms)
+        if fit := [k for k, x in enumerate(item.synonyms) if x in item.synonyms_in_example]:
+            data["fit"] = fit
     if img := art_uri(data["es"]):
         data["img"] = img
         if ART_SLUGS.get(data["es"]) in ART_BIG:
@@ -607,9 +611,11 @@ def _write(d) -> dict:
     # Кнопки á é í ó ú ü ñ — в блоке, где такие буквы есть хотя бы в одном ответе (во всех его заданиях,
     # чтобы кнопки не выдавали, в каком ответе они нужны). Для артиклей кнопки не нужны.
     chars = any(_SPECIAL.search(a) for it in d["items"] for a in it["answers"])
+    # also — ещё принимаемые ответы: страница только сравнивает с ними, поэтому хранит отдельно от образцов.
+    also = lambda it: {"also": [plain(a) for a in it["also"]]} if it.get("also") else {}
     def noaudio(na, fmt):
         return {"q": _html(na["q"]), "a": [plain(a) for a in na["answers"]], "show": _html(na["answers"][0]),
-                "format": na["format"] or fmt, "explain": _html(na["explain"])}
+                "format": na["format"] or fmt, "explain": _html(na["explain"]), **also(na)}
     return {"t": "write", "title": _html(d["title"]), "accents": d["accents"], "chars": chars, "items": [{
         "q": _html(it["q"]), "a": [plain(a) for a in it["answers"]], "show": _html(it["answers"][0]),
         "explain": _html(it["explain"]), "say": plain(it["say"]), "format": it["format"] or d["format"],
@@ -617,7 +623,7 @@ def _write(d) -> dict:
         # пояснение к ожидаемой ошибке ввода: ключ — ответ ученика (страница сравнивает без регистра и ударений)
         "mistakes": {plain(k): _html(v) for k, v in (it.get("meta") or {}).get("mistakes", {}).items()},
         **({"noaudio": noaudio(it["noaudio"], it["format"] or d["format"])} if it.get("noaudio") else {}),
-        **({"vg": it["vg"]} if "vg" in it else {}),
+        **also(it), **({"vg": it["vg"]} if "vg" in it else {}),
     } for it in d["items"]]}
 
 
@@ -645,7 +651,8 @@ def _chat(d) -> dict:
             turn.update(es=plain(it["es"]), ru=plain(it["ru"]), alt=[plain(a) for a in it["alt"]], extra=[plain(x) for x in it["extra"]])
         elif it["kind"] == "write":
             turn.update(a=[plain(a) for a in it["answers"]], show=_html(it["answers"][0]), format=it["format"],
-                        chars=any(_SPECIAL.search(a) for a in it["answers"]))
+                        chars=any(_SPECIAL.search(a) for a in it["answers"]),
+                        **({"also": [plain(a) for a in it["also"]]} if it.get("also") else {}))
         elif it["kind"] == "choose":
             turn.update(o=[[_html(o), plain(o)] for o in it["options"]])
         else:

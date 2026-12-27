@@ -78,6 +78,7 @@ lessons:
           items:
             - q: "Дашь мне свои конспекты? ¿Me dejas tus ___?"
               a: apuntes
+              also: "notas"
               format: "одно слово"
               explain: "¿Me dejas tus apuntes? — Дашь мне свои конспекты?"
             - q: "Уровень воды в реке поднялся. El ___ del río ha subido."
@@ -86,10 +87,12 @@ lessons:
               explain: "El nivel del río ha subido. — Уровень воды в реке поднялся."
             - q: "Он выучил это наизусть за час. Lo ___ en una hora."
               a: "memorizó | aprendió de memoria"
+              also: "ha memorizado"
               format: "одно слово"
               explain: "Lo memorizó en una hora. — Он выучил это наизусть за час."
             - q: "Прочти инструкцию, прежде чем включать. Lee el ___ antes de encenderlo."
               a: manual
+              also: "manual de instrucciones"
               format: "одно слово"
               explain: "Lee el manual antes de encenderlo. — Прочти инструкцию, прежде чем включать."
       - choose:
@@ -203,10 +206,12 @@ lessons:
           items:
             - q: "Он умеет отличить хорошее вино. Sabe ___ un buen vino."
               a: distinguir
+              also: "reconocer | diferenciar"
               format: "одно слово"
               explain: "Sabe distinguir un buen vino. — Он умеет отличить хорошее вино."
             - q: "Я стараюсь владеть собой. Trato de ___ mis nervios."
               a: dominar
+              also: "controlar"
               format: "одно слово"
               explain: "Trato de dominar mis nervios. — Я стараюсь владеть собой."
       - build:
@@ -228,9 +233,11 @@ lessons:
           items:
             - q: "Я не знаю, где он живёт."
               a: "No sé dónde vive | Yo no sé dónde vive | No sé dónde vive él"
+              also: "No sé [en dónde vive/dónde está viviendo] | Desconozco dónde vive"
               explain: "Dónde с ударением."
             - q: "Я не знаю, придёт ли он."
               a: "No sé si viene | No sé si vendrá | No sé si va a venir | Yo no sé si viene"
+              also: "No sé si (él )[viene/vendrá/va a venir/llegará] | No sé si vendrá él"
               explain: "Si — «ли»."
       - compose:
           title: "Чего вы не знаете"
@@ -501,12 +508,14 @@ lessons:
               noaudio:
                 q: "Напишите по-испански: «Ошибка в расчётах»."
                 a: "Un error de cálculo"
+                also: "[Un/El/Hay un] error [de cálculo/en los cálculos/en el cálculo] | [Un/Hay un] fallo en los cálculos | Error de cálculo"
             - say: "He perdido los apuntes."
               a: "He perdido los apuntes"
               explain: "He perdido los apuntes. — Я потерял конспекты."
               noaudio:
                 q: "Напишите по-испански: «Я потерял конспекты»."
                 a: "He perdido los apuntes"
+                also: "[He perdido/Perdí] [los/mis] apuntes"
 
   - id: verbos_prep
     kind: grammar
@@ -594,10 +603,12 @@ lessons:
           items:
             - q: "Мне трудно его понять. Me ___ trabajo entenderlo."
               a: cuesta
+              also: "da | lleva"
               format: "одно слово"
               explain: "Me cuesta trabajo entenderlo. — Мне трудно его понять."
             - q: "С чем ты это связываешь? ¿Con qué lo ___?"
               a: relacionas
+              also: "asocias | vinculas | conectas"
               format: "одно слово"
               explain: "¿Con qué lo relacionas? — С чем ты это связываешь?"
       - table:
@@ -653,6 +664,7 @@ lessons:
               explain: "Pensar en."
             - q: "Это зависит от погоды."
               a: "Depende del tiempo | Eso depende del tiempo | Esto depende del tiempo"
+              also: "[Eso/Esto/Todo] depende del tiempo | Según el tiempo que haga | Depende del tiempo que haga"
               explain: "Depender de."
       - compose:
           title: "О чём вы думаете"
@@ -749,18 +761,22 @@ lessons:
           items:
             - q: "Он работает в сфере образования. Trabaja en ___."
               a: "educación"
+              also: "la educación | enseñanza"
               format: "одно слово"
               explain: "Trabaja en educación. — Он работает в сфере образования."
             - q: "В средней школе я завалил три предмета. En ___ suspendí tres."
               a: "Secundaria"
+              also: "ESO | educación secundaria | enseñanza secundaria"
               format: "одно слово"
               explain: "En Secundaria suspendí tres. — В средней школе я завалил три предмета."
             - q: "Он окончил старшие классы в Кадисе. Hizo el ___ en Cádiz."
               a: "Bachillerato"
+              also: "bachiller"
               format: "одно слово"
               explain: "Hizo el Bachillerato en Cádiz. — Он окончил старшие классы в Кадисе."
             - q: "Начальная буква выделена красным. La letra ___ va en rojo."
               a: inicial
+              also: "primera"
               format: "одно слово"
               explain: "La letra inicial va en rojo. — Начальная буква выделена красным."
       - write:
@@ -981,6 +997,7 @@ lessons:
               explain: "Tres notables y un nueve. — Три «хорошо» и девятка."
             - q: "По химии у меня «удовлетворительно». Tengo un ___ en Química."
               a: aprobado
+              also: "suficiente"
               format: "одно слово"
               explain: "Tengo un aprobado en Química. — По химии у меня «удовлетворительно»."
             - q: "Две двойки — не конец света. Dos ___ no son el fin del mundo."
@@ -989,6 +1006,7 @@ lessons:
               explain: "Dos suspensos no son el fin del mundo. — Две двойки — не конец света."
             - q: "Как считается итоговая оценка? ¿Cómo se calcula la ___?"
               a: "nota final"
+              also: "calificación final | nota global | nota media"
               format: "выражение: 2 слова"
               explain: "¿Cómo se calcula la nota final? — Как считается итоговая оценка?"
       - write:
@@ -1003,6 +1021,7 @@ lessons:
               explain: "7–8 — notable."
             - q: "Un tres en España es un ___."
               a: suspenso
+              also: "insuficiente"
               explain: "0–4 — suspenso."
       - choose:
           title: "Послушайте"
@@ -1084,6 +1103,7 @@ lessons:
               explain: "Recordar без se."
             - q: "¡___ de llamar a mamá! (не забудь, ты)"
               a: "Acuérdate"
+              also: "no te olvides | no olvides"
               explain: "Acordarse → acuérdate."
       - learn: ["la mente", "el sentido"]
       - match:
@@ -1135,9 +1155,11 @@ lessons:
           items:
             - q: "Ты меня помнишь?"
               a: "¿Te acuerdas de mí? | ¿Me recuerdas? | ¿Tú te acuerdas de mí?"
+              also: "¿Te acuerdas de mí todavía? | ¿(Tú )me recuerdas? | ¿Aún te acuerdas de mí?"
               explain: "Te acuerdas de mí."
             - q: "Я этого не помню."
               a: "No me acuerdo de eso | No recuerdo eso | No lo recuerdo | No me acuerdo de esto | No me acuerdo"
+              also: "[No me acuerdo de/No recuerdo] [eso/esto/ello] | Eso no lo recuerdo | De eso no me acuerdo | Yo eso no lo recuerdo"
               explain: "Me acuerdo de / recuerdo."
       - compose:
           title: "Первый день в школе"
@@ -1256,10 +1278,12 @@ lessons:
           items:
             - q: "Запись открывается в июле. Se abre la ___ en julio."
               a: "matrícula"
+              also: "inscripción"
               format: "одно слово"
               explain: "Se abre la matrícula en julio. — Запись открывается в июле."
             - q: "Можно записать двоих? ¿Puedo ___ a dos personas?"
               a: inscribir
+              also: "apuntar | matricular | anotar | registrar"
               format: "одно слово"
               explain: "¿Puedo inscribir a dos personas? — Можно записать двоих?"
             - q: "Он живёт на стипендию. Vive de la ___."
@@ -1268,6 +1292,7 @@ lessons:
               explain: "Vive de la beca. — Он живёт на стипендию."
             - q: "Ему дали грамоту за пунктуальность. Le dieron un ___ por llegar puntual."
               a: diploma
+              also: "certificado"
               format: "одно слово"
               explain: "Le dieron un diploma por llegar puntual. — Ему дали грамоту за пунктуальность."
       - build:
@@ -1381,10 +1406,12 @@ lessons:
               explain: "Han retrasado la boda. — Свадьбу отложили."
             - q: "Я готов учиться. Estoy ___ aprender."
               a: "dispuesto a"
+              also: "dispuesta a"
               format: "выражение: 2 слова, начинается на «d…»"
               explain: "Estoy dispuesto a aprender. — Я готов учиться."
             - q: "Он всю жизнь упорно трудился. Trabajó ___ toda su vida."
               a: duramente
+              also: "duro"
               format: "одно слово, начинается на «d…»"
               explain: "Trabajó duramente toda su vida. — Он всю жизнь упорно трудился."
 
@@ -1498,6 +1525,7 @@ lessons:
           items:
             - q: "Какой жанр кино тебе нравится? ¿Qué ___ de películas te gusta?"
               a: "género"
+              also: "tipo | clase"
               format: "одно слово"
               explain: "¿Qué género de películas te gusta? — Какой жанр кино тебе нравится?"
             - q: "Это хороший знак. Es un buen ___."
@@ -1627,6 +1655,7 @@ lessons:
               explain: "Tenía tiza en la chaqueta. — У него мел на пиджаке."
             - q: "Он прочёл лекцию о медведях. Dio una ___ sobre los osos."
               a: conferencia
+              also: "charla | ponencia"
               format: "одно слово"
               explain: "Dio una conferencia sobre los osos. — Он прочёл лекцию о медведях."
             - q: "Я не подготовился к контрольной. No preparé el ___."
@@ -1635,6 +1664,7 @@ lessons:
               explain: "No preparé el control. — Я не подготовился к контрольной."
             - q: "Он отсутствующе смотрел в окно. Estaba ___, mirando la ventana."
               a: ausente
+              also: "distraído"
               format: "одно слово"
               explain: "Estaba ausente, mirando la ventana. — Он отсутствующе смотрел в окно."
       - build:
@@ -1660,6 +1690,7 @@ lessons:
           items:
             - q: "No por escrito, sino hablando: ___."
               a: oralmente
+              also: "de forma oral | verbalmente | de viva voz | de palabra"
               explain: "Устно — oralmente."
             - q: "Lo que usa el profesor para escribir en la pizarra: la ___."
               a: tiza
@@ -1745,6 +1776,7 @@ lessons:
               explain: "No quiero broncearme. — Я не хочу загорать."
             - q: "Мы планируем поездку. Estamos ___ un viaje."
               a: "planeando | preparando"
+              also: "planificando | programando"
               format: "одно слово, начинается на «p…»"
               explain: "Estamos planeando un viaje. — Мы планируем поездку."
 
@@ -1783,6 +1815,7 @@ lessons:
               noaudio:
                 q: "В средней школе я завалил три предмета. En ___ suspendí tres."
                 a: "Secundaria"
+                also: "ESO | educación secundaria | enseñanza secundaria"
                 format: "одно слово"
               explain: "En Secundaria suspendí tres. — В средней школе я завалил три предмета."
             - say: "Es un problema secundario."
@@ -1848,6 +1881,7 @@ lessons:
               noaudio:
                 q: "Дистанционное обучение подходит не всем. La ___ no es para todos."
                 a: "enseñanza a distancia"
+                also: "educación a distancia | formación a distancia | enseñanza en línea | enseñanza online | educación en línea"
                 format: "выражение: 3 слова"
               explain: "La enseñanza a distancia no es para todos. — Дистанционное обучение подходит не всем."
       - write:
@@ -1861,12 +1895,14 @@ lessons:
               noaudio:
                 q: "Напишите по-испански: «Ему дали стипендию»."
                 a: "Le dieron una beca"
+                also: "[Le dieron/Le han dado/Le concedieron/Le han concedido] [una/la] beca | [Consiguió/Recibió] una beca"
             - say: "La conferencia dura una hora."
               a: "La conferencia dura una hora"
               explain: "La conferencia dura una hora. — Лекция длится час."
               noaudio:
                 q: "Напишите по-испански: «Лекция длится час»."
                 a: "La conferencia dura una hora"
+                also: "La [conferencia/clase/charla] dura una hora"
 
   - id: vocab_notas
     kind: vocab
@@ -1942,10 +1978,12 @@ lessons:
           items:
             - q: "Все мы совершаем ошибки. Todos ___ errores."
               a: "cometemos | hacemos"
+              also: "tenemos"
               format: "одно слово"
               explain: "Todos cometemos errores. — Все мы совершаем ошибки."
             - q: "Без разговора прогресса не будет. No ___ si no hablas."
               a: progresas
+              also: "avanzas | hay progreso | habrá progreso"
               format: "одно слово"
               explain: "No progresas si no hablas. — Без разговора прогресса не будет."
             - q: "Он улучшил оценки. Mejoró sus ___."
@@ -1954,6 +1992,7 @@ lessons:
               explain: "Mejoró sus calificaciones. — Он улучшил оценки."
             - q: "Ты продвинулась дальше меня. Estás más ___ que yo."
               a: avanzada
+              also: "adelantada"
               format: "одно слово"
               explain: "Estás más avanzada que yo. — Ты продвинулась дальше меня."
       - build:
@@ -1991,9 +2030,11 @@ lessons:
           items:
             - q: "Hice dos errores → ___ dos errores."
               a: "Cometí"
+              also: "He cometido"
               explain: "Cometer un error."
             - q: "Hablas mucho mejor que antes: has ___."
               a: "progresado | mejorado"
+              also: "avanzado"
               explain: "Успехи — progresar."
       - choose:
           title: "Послушайте"
@@ -2234,6 +2275,7 @@ lessons:
               noaudio:
                 q: "Когда окончу университет, поеду путешествовать. Cuando ___, viajaré."
                 a: "acabe la carrera | termine la carrera"
+                also: "acabe la universidad | termine la universidad | me gradúe | termine los estudios"
                 format: "выражение: 3 слова"
               explain: "Cuando acabe la carrera, viajaré. — Когда окончу университет, поеду путешествовать."
       - choose:
@@ -2303,12 +2345,14 @@ lessons:
               noaudio:
                 q: "Напишите по-испански: «Итоговая оценка — семь»."
                 a: "La nota final es un siete"
+                also: "La nota final es [un siete/siete/de siete/un 7/7/de un siete]"
             - say: "Me han puesto un suspenso."
               a: "Me han puesto un suspenso"
               explain: "Me han puesto un suspenso. — Мне поставили двойку."
               noaudio:
                 q: "Напишите по-испански: «Мне поставили двойку»."
                 a: "Me han puesto un suspenso"
+                also: "Me pusieron un suspenso | Me [han puesto/pusieron] un [dos/insuficiente] | He suspendido"
 
   - id: escribe
     kind: practice
@@ -2346,6 +2390,7 @@ lessons:
           items:
             - q: "___ cinco errores en una frase. (совершил)"
               a: "Cometí"
+              also: "hice"
               explain: "Cometer un error."
             - q: "Saqué un ___: un ocho."
               a: notable
@@ -2448,9 +2493,11 @@ lessons:
           items:
             - q: "Спроси его, сколько это стоит."
               a: "Pregúntale cuánto cuesta | Pregúntale cuánto es | Pregúntale cuánto vale | Pregúntale cuánto cuesta esto"
+              also: "[Pregúntale/Pregunta/Pregúntele] cuánto [cuesta/vale/es/vale esto/cuesta eso/cuesta esto] | Pregúntale el precio | Pregúntale qué precio tiene"
               explain: "Cuánto с ударением."
             - q: "Я решил(а) остаться."
               a: "Decidí quedarme | He decidido quedarme | Me decidí a quedarme"
+              also: "(Yo )[decidí/he decidido] [quedarme/que me quedo/permanecer] | Decidí que me quedaba | Tomé la decisión de quedarme | Me he decidido a quedarme"
               explain: "Decidir — без предлога."
       - build:
           title: "Соберите фразу"
@@ -2512,6 +2559,7 @@ lessons:
           items:
             - q: "Очередь была бесконечной. La cola era ___."
               a: "interminable | larguísima"
+              also: "inacabable | infinita"
               format: "одно слово, начинается на «i…»"
               explain: "La cola era interminable. — Очередь была бесконечной."
             - q: "Какова ваша профессиональная сфера? ¿Cuál es su ___?"
@@ -2599,6 +2647,7 @@ lessons:
             - say: "Muy bien. ¿Qué quiere saber? | Отлично. Что вы хотите узнать?"
               task: "Скажите, что хотите знать, сколько стоит запись."
               write: "Quiero saber cuánto cuesta la matrícula | Quería saber cuánto cuesta la matrícula | Quisiera saber cuánto cuesta la matrícula | Me gustaría saber cuánto cuesta la matrícula | ¿Cuánto cuesta la matrícula?"
+              also: "[Quiero/Quería/Quisiera/Querría/Me gustaría] saber [cuánto vale la matrícula/cuánto es la matrícula/cuál es el precio de la matrícula/cuánto cuesta matricularse/el precio de la matrícula/cuánto cuesta inscribirse/cuánto cuesta la inscripción] | ¿Cuánto [vale/es] la matrícula?"
               format: "Cuánto с ударением."
             - say: "Ochenta euros. El manual va aparte. | Восемьдесят евро. Учебник отдельно."
               task: "Спросите, дают ли сертификат."
@@ -2611,6 +2660,7 @@ lessons:
             - say: "Los viernes hay enseñanza a distancia: desde la playa, si quiere. | По пятницам — дистанционно: хоть с пляжа."
               task: "Скажите, что записываетесь."
               write: "Me apunto | Pues me apunto | Entonces me apunto | Vale, me apunto | Me matriculo | Perfecto, me apunto"
+              also: "[Pues/Entonces/Vale/Perfecto/Genial/Bien/Muy bien/Claro/Estupendo], me [apunto/matriculo/inscribo] | Me inscribo | Quiero [apuntarme/matricularme/inscribirme] | Me voy a apuntar | Voy a apuntarme"
               format: "Apuntarse: me apunto."
             - say: "¡Perfecto! ¿Cómo se escribe su nombre? | Отлично! Как пишется ваше имя?"
       - compose:
@@ -2661,6 +2711,7 @@ lessons:
               noaudio:
                 q: "Напишите по-испански: «Не знаю, куда я положил конспекты»."
                 a: "No sé dónde he puesto los apuntes"
+                also: "No sé [dónde/en dónde] [he puesto/puse/he dejado/dejé/tengo] [los/mis] apuntes"
       - choose:
           title: "Послушайте"
           rule: none
@@ -2710,10 +2761,12 @@ lessons:
           items:
             - q: "Я не знаю, что делать."
               a: "No sé qué hacer | Yo no sé qué hacer"
+              also: "No tengo ni idea de qué hacer | No sé qué debo hacer | No sé qué tengo que hacer | No sé lo que hacer | No sé qué puedo hacer"
               explain: "Qué + инфинитив."
               skill: no_se_si
             - q: "Я мечтаю о море."
               a: "Sueño con el mar | Yo sueño con el mar"
+              also: "Estoy soñando con el mar"
               explain: "Soñar con."
               skill: verbo_prep
       - build:
@@ -2849,6 +2902,7 @@ lessons:
               noaudio:
                 q: "Напишите по-испански: «Сообщи нам, пока мы не купили билеты»."
                 a: "Avísanos antes de que compremos los billetes"
+                also: "[Avísanos/Infórmanos/Dinos] antes de [que compremos los billetes/comprar los billetes/que compremos las entradas/que hayamos comprado los billetes] | Antes de que compremos los billetes, avísanos"
       - choose:
           title: "Послушайте"
           free: true
@@ -2898,10 +2952,12 @@ lessons:
           items:
             - q: "Спасибо, что пришли. (vosotros)"
               a: "Gracias por venir | Gracias por haber venido | Muchas gracias por venir"
+              also: "Muchas gracias por haber venido | Os agradezco que hayáis venido | Gracias a vosotros por venir"
               explain: "За что? — por."
               skill: por_para
             - q: "Я согласен (согласна) с тобой."
               a: "Estoy de acuerdo contigo | Yo estoy de acuerdo contigo"
+              also: "[Opino/Pienso] como tú | Comparto tu opinión | Estoy conforme contigo"
               explain: "Estar de acuerdo con."
               skill: debate_vocab
       - build:

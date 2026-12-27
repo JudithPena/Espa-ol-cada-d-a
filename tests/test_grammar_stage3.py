@@ -18,7 +18,7 @@ def test_sidecar_is_loaded_in_memory_without_modifying_any_lesson_bytes():
     assert set(catalog)=={u["id"] for u in units if u["id"] in catalog}
     count=0
     for u in units:
-        group_map={g["id"]:g for g in [s["check"] for s in u["sections"]]+u["exercises"]}
+        group_map={g["id"]:g for g in u["exercises"]}
         for group_id,question_map in catalog.get(u["id"],{}).items():
             assert group_id in group_map
             for index,p in question_map.items():

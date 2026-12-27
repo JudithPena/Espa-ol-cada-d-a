@@ -210,6 +210,7 @@
 .bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tok { border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 17px; box-shadow: 0 2px 0 var(--line); }
 .tok.used { visibility: hidden; }
+.tok-mark { align-self: center; font-weight: 700; }
 .tok.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
 .tok.hint { border-color: var(--good); background: var(--good-soft); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -305,7 +306,6 @@
 .result .rgoal { margin: -4px 0 0; }
 .panel.topics details summary { cursor: pointer; font-weight: 700; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); min-height: 40px; }
 .panel.topics details[open] summary { margin-bottom: 6px; }
-.fb .fix { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 .wfield.almost { border-color: var(--sun); background: var(--sun-soft); }
 /* A2: письмо по признакам и разговор по шагам */
 .cofield { font-size: 18px; line-height: 1.45; min-height: 112px; resize: vertical; width: 100%; font-family: inherit; }

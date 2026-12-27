@@ -9,6 +9,7 @@ from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
+from .grammar_practice import gap_values
 
 GRAMMAR = Path(__file__).resolve().parent.parent / "content" / "grammar"
 _GRAMMAR_CACHE: dict[tuple, list[dict]] = {}
@@ -16,7 +17,7 @@ _GRAMMAR_CACHE: dict[tuple, list[dict]] = {}
 
 def apply_accent_policies(unit: dict, unit_policies: dict, path: Path) -> None:
     """Apply question-specific rules in memory, preserving source JSON and progress keys."""
-    groups = {group['id']: group for group in [section['check'] for section in unit['sections'] if section.get('check')] + unit['exercises']}
+    groups = {group['id']: group for group in unit['exercises']}
     for group_id, overrides in unit_policies.items():
         if group_id not in groups:
             raise ValueError(f"{path}: accent policy refers to unknown group {group_id}")
@@ -162,7 +163,7 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     raise ValueError(f"{path}: dialogue requires at least two bilingual turns")
                 art["image"] = _image_uri(directory, art["image"])
         ids = set()
-        for group in [s["check"] for s in unit["sections"] if s.get("check")] + unit["exercises"]:
+        for group in unit["exercises"]:
             if 'revision' in group and (type(group['revision']) is not int or group['revision'] < 1):
                 raise ValueError(f"{path}: revision must be a positive integer")
             if group["id"] in ids:
@@ -221,10 +222,12 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     raise ValueError(f"{path}: correct answer missing from options")
                 if 'answerWarnings' in q:
                     warnings = q['answerWarnings']
+                    # В новых форматах допустимый вариант можно указать для одного пропуска: «hice» вместо «he hecho».
+                    slots = {v for a in q['answers'] for v in gap_values(q, a)} if group.get('stages') and q.get('gapParts') else None
                     if (not isinstance(warnings, dict) or not warnings
-                            or not set(warnings) <= set(q['answers'])
+                            or slots is None and not set(warnings) <= set(q['answers'])
                             or any(not isinstance(warning, dict)
-                                   or warning.get('preferred') not in q['answers']
+                                   or warning.get('preferred') not in (slots or q['answers'])
                                    or warning.get('preferred') in warnings
                                    or any(not isinstance(warning.get(key), str) or not warning[key].strip()
                                           for key in ('message', 'explanation', 'source'))
@@ -252,7 +255,7 @@ def load_grammar(directory: Path = GRAMMAR, *, schema_check: bool | None = None)
                     tiles = q["tiles"]
                     if (q.get("interaction") != "build" or q.get("options") or not isinstance(tiles, list)
                             or not all(isinstance(t, str) and t.strip() for t in tiles)
-                            or Counter(q["answers"][0].split()) - Counter(tiles)):
+                            or Counter(q["answers"][0].replace(",", "").split()) - Counter(t.replace(",", "") for t in tiles)):
                         raise ValueError(f"{path}: tiles must allow building the complete answer")
                 if "clock" in q:
                     clock = q["clock"]

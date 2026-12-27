@@ -50,7 +50,7 @@ lessons:
           skill: class_words
           items:
             - "урок грамматики => la lección de gramática | una lección de gramática"
-            - "тема урока => el tema de la lección"
+            - {q: "тема урока", a: "el tema de la lección", also: "el tema de la clase"}
       - build:
           title: Соберите фразу
           rule: none
@@ -123,7 +123,7 @@ lessons:
           items:
             - "Он высокий. => Es alto | Él es alto"
             - "Она блондинка. => Es rubia | Ella es rubia"
-            - "Девушка очень красивая. => La chica es muy guapa"
+            - {q: "Девушка очень красивая.", a: "La chica es muy guapa", also: "La [chica/muchacha] es muy [guapa/bonita]"}
           rule: adj_o_a
           skill: adj_gender
       - choose:
@@ -180,8 +180,8 @@ lessons:
           format: фраза по-испански
           items:
             - "Она очень умная. => Es muy inteligente | Ella es muy inteligente"
-            - "Лусия немного застенчивая. => Lucía es un poco tímida"
-            - "Мой отец серьёзный. => Mi padre es serio"
+            - {q: "Лусия немного застенчивая.", a: "Lucía es un poco tímida", also: "Lucía es algo tímida | Lucía es un poquito tímida"}
+            - {q: "Мой отец серьёзный.", a: "Mi padre es serio", also: "Mi padre es una persona seria | Mi papá es serio"}
           rule: none
           skill: adj_gender
 
@@ -284,11 +284,14 @@ lessons:
           items:
             - q: "Спросите Ану о её брате: «Какой он?»"
               a: "¿Cómo es tu hermano? | Ana, ¿cómo es tu hermano?"
+              also: "¿Cómo es él?"
             - q: "Ответьте: ваш друг высокий и очень весёлый."
               a: "(Mi amigo) es alto y muy divertido | (Mi amigo) es muy divertido y alto"
+              also: "(Mi amigo) es alto y muy [divertido/gracioso/simpático/alegre] | (Mi amigo) es muy [divertido/gracioso/simpático/alegre] y alto | (Mi amigo) es alto y es muy [divertido/gracioso/simpático/alegre]"
               mistakes: {"está alto y muy divertido": "Какой человек — **es**: es alto y muy divertido."}
             - q: "Спросите друга: «Какой у тебя преподаватель?»"
               a: "¿Cómo es tu profesor? | ¿Cómo es tu profesora?"
+              also: "¿Cómo es [tu profe/el profesor/la profesora]?"
 
   - id: colores
     kind: vocab
@@ -311,8 +314,8 @@ lessons:
           format: цвет по-испански
           skill: adj_agreement
           items:
-            - "🐸 => verde | es verde"
-            - "🍅 => rojo | es rojo"
+            - {q: "🐸", a: "verde | es verde", also: "es de color verde | la rana es verde | color verde"}
+            - {q: "🍅", a: "rojo | es rojo", also: "es de color rojo | el tomate es rojo | color rojo"}
       - learn: [amarillo/a, blanco/a, negro/a, marrón]
       - text:
           id: colors
@@ -396,8 +399,8 @@ lessons:
           title: Traduce
           format: фраза по-испански
           items:
-            - "У неё зелёные глаза. => Tiene los ojos verdes | Ella tiene los ojos verdes"
-            - "У меня короткие чёрные волосы. => Tengo el pelo corto y negro | Tengo el pelo negro y corto"
+            - {q: "У неё зелёные глаза.", a: "Tiene los ojos verdes | Ella tiene los ojos verdes", also: "Sus ojos son verdes | Es de ojos verdes"}
+            - {q: "У меня короткие чёрные волосы.", a: "Tengo el pelo corto y negro | Tengo el pelo negro y corto", also: "Tengo el pelo corto, negro | Mi pelo es [corto y negro/negro y corto] | Llevo el pelo corto y negro"}
           rule: ojos
           skill: appearance
 
@@ -422,6 +425,7 @@ lessons:
           items:
             - q: "Опишите себя в ответ (вы — Лусия): «Я невысокая, у меня длинные чёрные волосы»."
               a: "Soy baja y tengo el pelo largo y negro | (Yo) soy baja[ y/,] tengo el pelo [largo y negro/negro y largo]"
+              also: "No soy alta y tengo el pelo [largo y negro/negro y largo] | Soy bajita y tengo el pelo [largo y negro/negro y largo]"
               format: фраза по-испански
       - build:
           free: true
@@ -444,6 +448,7 @@ lessons:
           items:
             - q: "юрист. Mi amiga es ___. — Моя подруга"
               a: "abogada"
+              also: "jurista"
               format: "только пропущенное слово или выражение"
               explain: "Mi amiga es abogada. — Моя подруга — юрист."
             - q: "Она медсестра. Ella es ___."
@@ -452,6 +457,7 @@ lessons:
               explain: "Ella es enfermera. — Она медсестра."
             - q: "Он повар в ресторане. Es ___ en un restaurante."
               a: "cocinero"
+              also: "chef"
               format: "слово без артикля"
               explain: "Es cocinero en un restaurante. — Он повар в ресторане."
 
@@ -536,9 +542,11 @@ lessons:
               explain: "Esta es mi familia."
             - q: "Luis es el ___ de Ana. (отец)"
               a: "padre"
+              also: "papá"
               explain: "Luis es el padre de Ana."
             - q: "Elena es la ___ de Ana. (мать)"
               a: "madre"
+              also: "mamá"
               explain: "Elena es la madre de Ana."
             - q: "Ana es la ___ de Pablo. (брат / сестра)"
               a: "hermana"
@@ -646,7 +654,7 @@ lessons:
             - "нос => la nariz"
             - "рот => la boca"
             - "внук => el nieto"
-            - "племянница => la sobrina"
+            - {q: "племянница", a: "la sobrina", also: "la nieta"}
 
   - id: vocab_caracter
     kind: vocab
@@ -790,7 +798,7 @@ lessons:
               q: "¿Cómo ___ a tu amigo?"
               a: "describir"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: ¿Cómo ___ a tu amigo? — Как описать твоего друга?", "a": "describir", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: ¿Cómo ___ a tu amigo? — Как описать твоего друга?", "a": "describir", also: "hacer una descripción", "format": "Одно слово"}
               explain: "¿Cómo describir a tu amigo? — Как описать твоего друга?"
 
   - id: repaso_familia_1
@@ -810,6 +818,7 @@ lessons:
               explain: "Tengo dos hijos. — У меня двое детей."
             - q: "У тебя есть братья или сёстры? Да, сестра. ¿___? Sí, una hermana."
               a: "Tienes hermanos"
+              also: "tú tienes hermanos | tienes hermanos o hermanas | tienes hermanos y hermanas | tienes algún hermano | tienes hermanos tú | tienes algún hermano o hermana"
               format: "только пропущенное слово или выражение"
               explain: "¿Tienes hermanos? Sí, una hermana. — У тебя есть братья или сёстры? Да, сестра."
             - q: "Это ваш дом? ¿Es ___ casa?"
@@ -845,8 +854,10 @@ lessons:
           items:
             - q: "У неё короткие волосы и маленький нос."
               a: "Tiene el pelo corto y la nariz pequeña | Ella tiene el pelo corto y la nariz pequeña"
+              also: "Tiene el pelo corto y una nariz pequeña | Tiene la nariz pequeña y el pelo corto | Lleva el pelo corto y tiene la nariz pequeña"
             - q: "Мой дядя холост и очень весёлый (gracioso / divertido)."
               a: "Mi tío es soltero y muy gracioso | Mi tío es soltero y muy divertido"
+              also: "Mi tío [es/está] soltero y [es ]muy [divertido/gracioso/simpático/alegre]"
               skill: adj_gender
       - build:
           title: "Соберите описания"
@@ -943,7 +954,7 @@ lessons:
               q: "Es una persona ___."
               a: "normal"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Es una persona ___. — Это обычный человек.", "a": "normal", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Es una persona ___. — Это обычный человек.", "a": "normal", also: "común | corriente", "format": "Одно слово"}
               explain: "Es una persona normal. — Это обычный человек."
 
   - id: reading_descripcion
@@ -1007,6 +1018,7 @@ lessons:
               task: "Скажите, что он высокий, сильный и очень весёлый (simpático / gracioso / divertido)."
               format: Es ...
               write: "Es alto, fuerte y muy simpático | Es alto, fuerte y muy gracioso | Es alto, fuerte y muy divertido | Es alto y muy simpático | Es alto y gracioso"
+              also: "(Marco )[es alto, fuerte y/es alto y fuerte y/es fuerte, alto y] muy [divertido/gracioso/simpático/alegre]"
               skill: como_es
             - say: "¿Tiene el pelo corto o largo? | У него короткие или длинные волосы?"
               task: "Скажите, что у него короткие волосы и зелёные глаза."
@@ -1063,6 +1075,7 @@ lessons:
           items:
             - q: "Опишите Пабло: «Он высокий и темноволосый»."
               a: "Es alto y moreno | (Pablo) es alto y moreno | (Él) es alto y moreno"
+              also: "(Él) es moreno y alto"
               skill: appearance
               mistakes: {"es alta y morena": "Пабло — мужчина: **alto** y **moreno**."}
             - q: "Скажите, что у вас зелёные глаза."

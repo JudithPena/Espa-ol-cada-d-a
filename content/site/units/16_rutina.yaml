@@ -51,9 +51,11 @@ lessons:
           items:
             - q: "Я чищу зубы."
               a: "Me lavo los dientes | (Yo) me lavo los dientes"
+              also: "Me cepillo los dientes | Me limpio los dientes"
               mistakes: {"lavo los dientes": "Зубы чистят себе — нужно **me**: Me lavo los dientes.", "me lavo mis dientes": "О частях тела говорят с артиклем, а не с mi: me lavo **los** dientes."}
             - q: "Я выхожу из дома в восемь."
               a: "Salgo de casa a las ocho | (Yo) salgo de casa a las ocho | A las ocho salgo de casa"
+              also: "Salgo de mi casa a las ocho"
               rule: none
               mistakes: {"salo de casa a las ocho": "У salir форма «я» — **salgo**.", "me salgo de casa a las ocho": "salir не возвратный: **Salgo** de casa."}
       - build:
@@ -258,6 +260,7 @@ lessons:
               explain: "Vamos a la isla en barco."
             - q: "Mi padre va en ___. (мотоцикл)"
               a: "moto"
+              also: "motocicleta"
               explain: "Mi padre va en moto."
             - q: "¿Qué ___ usas? (транспорт)"
               a: "transporte"
@@ -276,6 +279,7 @@ lessons:
               explain: "La tienda queda al lado izquierdo."
             - q: "Vamos a ___ el metro. (брать, садиться (на транспорт))"
               a: "coger"
+              also: "tomar | usar | agarrar"
               explain: "Vamos a coger el metro."
 
   - id: orden
@@ -328,14 +332,16 @@ lessons:
           items:
             - q: "Я встаю рано."
               a: "Me levanto temprano | (Yo) me levanto temprano | Temprano me levanto"
+              also: "Me levanto pronto | Yo me levanto pronto"
               rule: none
               mistakes: {"levanto temprano": "levantarse — возвратный: **me** levanto."}
             - q: "После работы я иду в парк."
               a: "Después de trabajar, voy al parque | Después de trabajar voy al parque | Después del trabajo, voy al parque | Después del trabajo voy al parque | Voy al parque después de trabajar"
+              also: "Tras el trabajo voy al parque | Voy al parque después del trabajo | Al salir del trabajo voy al parque"
               rule: antes_de
               mistakes: {"después de trabajo voy al parque": "Можно **después de trabajar** (глагол в начальной форме) или **después del trabajo**."}
-            - "Иногда мы ужинаем поздно. => A veces cenamos tarde | (Nosotros) a veces cenamos tarde | Cenamos tarde a veces"
-            - {q: "Сегодня я ужинаю позже.", a: "Hoy ceno más tarde | Hoy (yo) ceno más tarde | Hoy [ceno más tarde/más tarde ceno]", rule: none}
+            - {q: "Иногда мы ужинаем поздно.", a: "A veces cenamos tarde | (Nosotros) a veces cenamos tarde | Cenamos tarde a veces", also: "Algunas veces cenamos tarde | De vez en cuando cenamos tarde | Cenamos a veces tarde"}
+            - {q: "Сегодня я ужинаю позже.", a: "Hoy ceno más tarde | Hoy (yo) ceno más tarde | Hoy [ceno más tarde/más tarde ceno]", also: "Hoy ceno [luego/después] | Ceno hoy más tarde | Hoy voy a cenar más tarde", rule: none}
       - choose:
           title: Послушайте и выберите
           skill: sequence
@@ -428,18 +434,22 @@ lessons:
           items:
             - q: "Мне нравится футбол. А тебе? Me gusta el fútbol. ¿___?"
               a: "Y a ti | A ti te gusta"
+              also: "Y a ti te gusta | A ti(, te gusta el fútbol)"
               format: "только пропущенное слово или выражение"
               explain: "Me gusta el fútbol. ¿Y a ti? — Мне нравится футбол. А тебе?"
             - q: "Я не люблю танцевать. А я люблю. No me gusta bailar. ___."
               a: "A mí sí | A mí sí me gusta"
+              also: "Yo sí | Pues a mí sí | A mí me gusta | Pues a mí me gusta | A mí sí que me gusta"
               format: "только пропущенное слово или выражение"
               explain: "No me gusta bailar. A mí sí. — Я не люблю танцевать. А я люблю."
             - q: "Я совсем не понимаю. Добавьте отрицательное слово в конце. No entiendo ___."
               a: "nada"
+              also: "en absoluto | para nada"
               format: "только пропущенное слово или выражение"
               explain: "No entiendo nada."
             - q: "Что ты любишь делать? Читать. ¿___? Me gusta leer."
               a: "Qué te gusta hacer | Qué te gusta hacer a ti"
+              also: "Qué te gusta | Qué es lo que te gusta (hacer) | qué cosas te gusta hacer | a ti qué te gusta hacer | qué te encanta hacer"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué te gusta hacer? Me gusta leer. — Что ты любишь делать? Читать."
 
@@ -485,6 +495,7 @@ lessons:
           items:
             - q: "Diego: ¿Qué haces por la mañana?"
               a: "Primero me ducho y luego desayuno | (Primero) me ducho[ y luego/ y después/, luego/, después/ y] desayuno"
+              also: "Primero desayuno y [luego/después] me ducho | Me levanto, me ducho y desayuno | Por la mañana me ducho y desayuno | Me ducho, desayuno y voy al trabajo"
               format: ответ по-испански
       - build:
           source: ana_day
@@ -499,6 +510,7 @@ lessons:
           items:
             - q: "Diego: ¿A qué hora te acuestas?"
               a: "Me acuesto a las once | A las once"
+              also: "(Normalmente )me acuesto {hora} | {hora}"
               format: ответ по-испански
 
   - id: uso_comida_vocab_platos
@@ -516,6 +528,7 @@ lessons:
           items:
             - q: "Quiero el ___ con ensalada. (стейк, филе)"
               a: "filete"
+              also: "bistec | bife | entrecot"
               explain: "Quiero el filete con ensalada."
             - q: "La ensalada lleva ___. (тунец)"
               a: "atún"
@@ -531,12 +544,15 @@ lessons:
               explain: "Para mí, una hamburguesa sin cebolla."
             - q: "¿Me trae unas ___? (картофель фри)"
               a: "patatas fritas"
+              also: "papas fritas"
               explain: "¿Me trae unas patatas fritas?"
             - q: "Para el pan quiero ___. (сливочное масло)"
               a: "mantequilla"
+              also: "manteca"
               explain: "Para el pan quiero mantequilla."
             - q: "De postre tomo un ___. (йогурт)"
               a: "yogur"
+              also: "yogurt"
               explain: "De postre tomo un yogur."
 
   - id: vocab_rutina_ext
@@ -592,10 +608,10 @@ lessons:
           format: слово или фраза
           skill: reflexive
           items:
-            - "помогать => ayudar a | ayudar"
-            - "преподавать => enseñar"
-            - "директор => el director"
-            - "Я принимаю ванну. => Me baño | Yo me baño"
+            - {q: "помогать", a: "ayudar a | ayudar", also: "echar una mano | echar una mano a"}
+            - {q: "преподавать", a: "enseñar", also: "mostrar | dar clases | impartir clases | dar clase | impartir"}
+            - {q: "директор", a: "el director", also: "la directora | un director"}
+            - {q: "Я принимаю ванну.", a: "Me baño | Yo me baño", also: "Me doy un baño | Tomo un baño | Me estoy bañando | Estoy bañándome"}
     allow: [abrigo, zapatos, reloj, llega, correos, cada, día, pongo, ayudo, ayuda, ayudar]
 
   - id: drill_rutina
@@ -634,8 +650,10 @@ lessons:
           items:
             - q: "Она просыпается в семь и принимает душ."
               a: "Se despierta a las siete y se ducha | Ella se despierta a las siete y se ducha"
+              also: "Se despierta a las siete y se da una ducha | Se despierta a las siete y toma una ducha"
             - q: "Я возвращаюсь домой в шесть."
               a: "Vuelvo a casa a las seis | Yo vuelvo a casa a las seis"
+              also: "Regreso a casa a las seis | Vuelvo a mi casa a las seis | A las seis vuelvo a casa | Llego a casa a las seis"
               skill: stem_change
       - build:
           title: "Соберите фразы"
@@ -703,7 +721,7 @@ lessons:
               q: "Ayudo a mi madre a ___ la cena."
               a: "preparar"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Ayudo a mi madre a ___ la cena. — Я помогаю маме готовить ужин.", "a": "preparar", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Ayudo a mi madre a ___ la cena. — Я помогаю маме готовить ужин.", "a": "preparar", also: "cocinar | elaborar | hacer", "format": "Одно слово"}
               explain: "Ayudo a mi madre a preparar la cena. — Я помогаю маме готовить ужин."
       - choose:
           title: "Узнайте слово на слух"
@@ -734,7 +752,7 @@ lessons:
               q: "La ___ escribe los correos por la mañana."
               a: "secretaria"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: La ___ escribe los correos por la mañana. — Секретарь пишет письма утром.", "a": "secretaria", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: La ___ escribe los correos por la mañana. — Секретарь пишет письма утром.", "a": "secretaria", also: "administrativa", "format": "Одно слово"}
               explain: "La secretaria escribe los correos por la mañana. — Секретарь пишет письма утром."
 
   - id: repaso_hora_1
@@ -758,6 +776,7 @@ lessons:
               explain: "El jueves ceno con mis amigos. — В четверг я ужинаю с друзьями."
             - q: "Который час? Три часа. ¿___? Son las tres."
               a: "Qué hora es | Tienes hora"
+              also: "Qué hora tienes | Qué horas son | Me dices la hora | qué hora tiene | tiene hora"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué hora es? Son las tres. — Который час? Три часа."
 
@@ -834,9 +853,11 @@ lessons:
           items:
             - q: "Мы приезжаем в отель в полдень. Llegamos al hotel al ___. (полдень)"
               a: "mediodía"
+              also: "medio día"
               explain: "Llegamos al hotel al mediodía."
             - q: "Занятие начинается через десять минут. La clase empieza ___ diez minutos. (через (о времени))"
               a: "dentro de"
+              also: "en"
               explain: "La clase empieza dentro de diez minutos."
             - q: "Мы оставляем ключ на стойке регистрации. Dejamos la llave en la ___. (ресепшн, стойка регистрации)"
               a: "recepción"
@@ -846,9 +867,11 @@ lessons:
               explain: "¿Me da información sobre los horarios?"
             - q: "Звонит телефон. Как по-испански ответить «Слушаю»? Suena el teléfono. ¿___? (Алло? Слушаю!)"
               a: "Dígame"
+              also: "Diga | Sí | Hola"
               explain: "Suena el teléfono. ¿Dígame?"
             - q: "Я покупаю билеты через интернет. Compro los billetes ___. (по интернету, онлайн)"
               a: "por Internet"
+              also: "[en/a través de/vía] Internet | online | por la red | en línea"
               explain: "Compro los billetes por Internet."
 
   - id: chat_rutina
@@ -871,6 +894,7 @@ lessons:
               task: "Ответьте, во сколько вы встаёте (Me levanto a las...)."
               format: Me levanto a las ...
               write: "Me levanto a las siete | Me levanto a las ocho | Me levanto a las seis | Me levanto a las siete y media | Normalmente me levanto a las siete | Normalmente me levanto a las ocho"
+              also: "(Normalmente )me levanto {hora} | {hora} | Me levanto normalmente {hora} | (Normalmente )me levanto (muy) [temprano/pronto/tarde], {hora}"
               skill: reflexive
             - say: "¿Y qué haces después de trabajar? | А что ты делаешь после работы?"
               task: "Скажите: «После работы я возвращаюсь домой и ужинаю»."
@@ -928,14 +952,17 @@ lessons:
           items:
             - q: "Скажите: «Я встаю в семь и принимаю душ»."
               a: "Me levanto a las siete y me ducho | (Yo) me levanto a las siete y me ducho | A las siete me levanto y me ducho"
+              also: "Me levanto a las siete y [luego/después] me ducho | Me levanto a las siete, me ducho | Me levanto a las siete y me doy una ducha"
               skill: reflexive
               mistakes: {"levanto a las siete y ducho": "Возвратные глаголы — с местоимением: **me** levanto, **me** ducho."}
             - q: "Скажите: «Мы ложимся поздно»."
               a: "Nos acostamos tarde | (Nosotros) nos acostamos tarde"
+              also: "Nos vamos a la cama tarde | Nos vamos a dormir tarde | Nos acostamos muy tarde"
               skill: stem_change
               mistakes: {"nos acuestamos tarde": "У nosotros корень не меняется: **acostamos**."}
             - q: "Скажите: «Я помогаю другу»."
               a: "Ayudo a mi amigo | Yo ayudo a mi amigo"
+              also: "Ayudo a un amigo | Le ayudo a mi amigo | Ayudo al amigo"
               skill: daily_routine
       - build:
           title: "Соберите фразу"
@@ -1000,9 +1027,10 @@ lessons:
           format: фраза по-испански
           rule: none
           items:
-            - {q: "Счёт, пожалуйста.", a: "La cuenta, por favor", skill: order_food}
+            - {q: "Счёт, пожалуйста.", a: "La cuenta, por favor", also: "¿Me trae la cuenta, por favor? | La cuenta por favor, camarero | ¿Nos trae la cuenta, por favor? | Tráigame la cuenta, por favor | ¿Me puede traer la cuenta, por favor?", skill: order_food}
             - q: "Сейчас без четверти три."
               a: "Son las tres menos cuarto | Ahora son las tres menos cuarto"
+              also: "Ahora son las tres menos quince | Son las tres menos quince | Son las dos y cuarenta y cinco | Es un cuarto para las tres | Falta un cuarto para las tres"
               skill: time
               mistakes: {"son las dos menos cuarto": "Dos menos cuarto — это 1:45. Без четверти три — **Son las tres menos cuarto**."}
       - build:

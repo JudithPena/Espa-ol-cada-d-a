@@ -385,7 +385,7 @@ function grammarRecordingId(text) {
 function audioId(text, voice) {
   const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
   const recorded = LESSONS[S?.li]?.recordedAudio;
-  const grammarRecording = grammarRecordingId(key);
+  const grammarRecording = grammarRecordingId(key) || (typeof gUnit === "function" ? gUnit()?.voiceAudio?.[key] : null);
   const referenceRecording = typeof view !== "undefined" && view.tab === "grammar-reference" ? COURSE.grammarReference?.audio?.[key] : null;
   return grammarRecording || referenceRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
 }

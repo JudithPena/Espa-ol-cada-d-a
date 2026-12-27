@@ -65,14 +65,17 @@ lessons:
           items:
             - q: "чай с молоком"
               a: "té con leche | un té con leche"
+              also: "el té con leche"
               rule: con_de
               mistakes: {"té de leche": "Молоко добавили в чай — через **con**: té con leche."}
             - q: "апельсиновый сок"
               a: "un zumo de naranja | zumo de naranja"
+              also: "jugo de naranja | un jugo de naranja | el zumo de naranja"
               rule: con_de
               mistakes: {"zumo con naranja": "Из чего сок — через **de**: zumo de naranja.", "un zumo con naranja": "Из чего сок — через **de**: un zumo de naranja."}
             - q: "Воду, пожалуйста."
               a: "Agua, por favor | Un agua, por favor"
+              also: "Una botella de agua, por favor | [Me pone/Quiero/Quisiera/Querría/Póngame/Me trae/Tráigame/Deme/¿Me trae] (un) agua, por favor | Un vaso de agua, por favor"
               rule: agua
               mistakes: {"una agua, por favor": "Перед ударным «а» и в единственном числе: **un agua**.", "la agua, por favor": "agua в единственном числе — с **el**, а для заказа хватит **Agua, por favor**."}
     forms: [jugo]
@@ -111,12 +114,13 @@ lessons:
           format: фраза по-испански
           skill: food
           items:
-            - "рыба с рисом => pescado con arroz | el pescado con arroz"
-            - "курица и салат => pollo y ensalada | el pollo y la ensalada"
-            - "суп и хлеб => sopa y pan | la sopa y el pan"
-            - "Хлеба нет. => No hay pan | No tenemos pan"
+            - {q: "рыба с рисом", a: "pescado con arroz | el pescado con arroz", also: "arroz con pescado"}
+            - {q: "курица и салат", a: "pollo y ensalada | el pollo y la ensalada", also: "[ensalada y pollo/pollo con ensalada]"}
+            - {q: "суп и хлеб", a: "sopa y pan | la sopa y el pan", also: "pan y sopa"}
+            - {q: "Хлеба нет.", a: "No hay pan | No tenemos pan", also: "No queda pan | No hay nada de pan"}
             - q: "Есть яйца?"
               a: "¿Hay huevos?"
+              also: "¿Tiene huevos? | ¿Tienen huevos? | ¿Tienes huevos?"
               mistakes: {"¿hay los huevos?": "После **hay** артикль не ставят: ¿Hay huevos?"}
       - choose:
           title: Послушайте и выберите
@@ -194,7 +198,7 @@ lessons:
           skill: food
           items:
             - "яблоко и банан => una manzana y un plátano | la manzana y el plátano | manzana y plátano"
-            - "овощной суп => sopa de verduras | una sopa de verduras | la sopa de verduras"
+            - {q: "овощной суп", a: "sopa de verduras | una sopa de verduras | la sopa de verduras", also: "la sopa de verdura | sopa de verdura | una sopa de verdura"}
     forms: [banana, papa]
 
   - id: er_ir
@@ -325,10 +329,12 @@ lessons:
           items:
             - q: "Ты обедаешь дома?"
               a: "¿Comes en casa? | ¿Tú comes en casa?"
+              also: "¿Almuerzas en casa? | ¿Comes en tu casa?"
               rule: comer
               skill: present_er_ir
             - q: "Обычно я ужинаю дома."
               a: "Normalmente ceno en casa | Ceno en casa normalmente"
+              also: "[Generalmente/Por lo general/Habitualmente] ceno en casa | Suelo cenar en casa"
               skill: food
       - learn: [bueno/a]
       - note:
@@ -349,6 +355,7 @@ lessons:
           items:
             - q: "Суп очень хороший."
               a: "La sopa es muy buena | La sopa está muy buena"
+              also: "La sopa está [muy rica/buenísima/riquísima]"
               explain: "О блюде вообще — **es** muy buena; о том, какой суп на вкус сейчас, говорят и **está** muy buena."
               mistakes: {"la sopa está muy bien": "«Хороший» — это **buena**: она согласуется с la sopa. bien — «хорошо», о том, как что-то делают.", "la sopa es muy bien": "«Хороший» — это **buena**: она согласуется с la sopa. bien — «хорошо», о том, как что-то делают.", "la sopa es muy bueno": "la sopa — женского рода: **buena**."}
 
@@ -370,6 +377,7 @@ lessons:
           items:
             - q: "Скажите: «Я хорошо готовлю»."
               a: "(Yo) cocino bien"
+              also: "Soy [buen cocinero/buena cocinera] | Cocino muy bien | Sé cocinar bien"
               format: фраза по-испански
               mistakes: {"cocino bueno": "Как готовите — **bien**: cocino bien."}
 
@@ -380,6 +388,7 @@ lessons:
           items:
             - q: "Скажите: «Паэлья очень вкусная»."
               a: "La paella está muy buena | La paella es muy buena"
+              also: "La paella está [muy rica/buenísima/riquísima/deliciosa]"
               format: фраза по-испански
               mistakes: {"la paella está muy bien": "Какая еда — **buena**; bien — «хорошо» (как?)."}
 
@@ -450,6 +459,7 @@ lessons:
           items:
             - q: "Camarero: ¿Algo más? ¿Quiere comer algo? — Попросите бутерброд с сыром."
               a: "Un bocadillo de queso, por favor | (Sí, )[un/quiero un/para mí, un] bocadillo de queso(, por favor)"
+              also: "Sí, un bocadillo con queso, por favor | (Sí, )[Me pone/Quiero/Quisiera/Querría/Póngame/Me trae/Tráigame/Deme/¿Me trae] un [bocadillo de queso/bocadillo con queso/sándwich de queso](, por favor) | [Un/Sí, un] [sándwich de queso/bocadillo con queso], por favor"
               format: фраза по-испански
       - build:
           source: breakfast
@@ -475,10 +485,13 @@ lessons:
           items:
             - q: "Camarero: ¿Qué quiere tomar? — «Мне, пожалуйста, чай с молоком»."
               a: "Para mí, un té con leche(, por favor) | Un té con leche, por favor | Quiero un té con leche(, por favor)"
+              also: "[Me pone/Quiero/Quisiera/Querría/Póngame/Me trae/Tráigame/Deme/¿Me trae] un té con leche(, por favor) | Yo quiero un té con leche(, por favor) | Yo, un té con leche(, por favor)"
             - q: "Попросите счёт и спросите, сколько с вас."
               a: "La cuenta, por favor. ¿Cuánto es? | ¿Cuánto es? La cuenta, por favor"
+              also: "[¿Me trae/¿Me puede traer/Tráigame/¿Nos trae] la cuenta, por favor? ¿Cuánto es? | La cuenta, por favor. ¿Cuánto [le debo/es todo/cuesta/le debemos/te debo]? | La cuenta, por favor, ¿y cuánto es?"
             - q: "Camarero: ¿Algo más? — «Ещё бутерброд с сыром, пожалуйста»."
               a: "(Y) un bocadillo de queso(, por favor)"
+              also: "Sí, un bocadillo de queso, por favor | [También/Sí, también] un bocadillo de queso, por favor | (Sí, )otro bocadillo de queso(, por favor) | (Sí, )[quiero/quisiera] un bocadillo de queso(, por favor) | Un bocadillo de queso también, por favor | Y también un bocadillo de queso, por favor | Sí, y un bocadillo de queso, por favor"
       - choose:
           title: Что ответить?
           bank: true
@@ -568,10 +581,12 @@ lessons:
               explain: "Siempre estoy cansado. — Я всегда уставший."
             - q: "Что с тобой? Ты грустный. ¿___? Estás triste."
               a: "Qué te pasa | Qué te ocurre"
+              also: "Qué [tienes/pasa/te sucede] | Estás bien | qué te ha pasado | qué te pasó | qué ha pasado | qué pasó | qué ocurre | qué sucede | qué te ha ocurrido | qué ha ocurrido"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué te pasa? Estás triste. — Что с тобой? Ты грустный."
             - q: "Я доволен. Как здорово! Estoy contento. ¡___!"
               a: "Qué bien"
+              also: "Genial | Estupendo | Fenomenal | Qué [guay/maravilla/alegría/bueno/chulo] | Fantástico | qué genial | maravilloso | guay | qué estupendo"
               format: "только пропущенное слово или выражение"
               explain: "Estoy contento. ¡Qué bien! — Я доволен. Как здорово!"
 
@@ -590,9 +605,11 @@ lessons:
           items:
             - q: "Con mucho ___, Ana. (любовь)"
               a: "amor"
+              also: "cariño"
               explain: "Con mucho amor, Ana."
             - q: "У тебя сегодня день рождения. Поздравляю! Hoy es tu cumpleaños. ¡___! (Поздравляю! С праздником!)"
               a: "Felicidades"
+              also: "Muchas felicidades | enhorabuena | felicitaciones | te felicito"
               explain: "Hoy es tu cumpleaños. ¡Felicidades!"
             - q: "Это моё любимое место. Este es mi ___ favorito. (место)"
               a: "lugar | sitio"
@@ -663,7 +680,7 @@ lessons:
           format: слово или фраза
           skill: order_food
           items:
-            - "напиток => la bebida"
+            - {q: "напиток", a: "la bebida", also: "el refresco"}
             - "десерт => el postre"
             - "минеральная вода => el agua mineral | agua mineral"
     allow: [sin, gas, barato, copa, día]
@@ -715,10 +732,10 @@ lessons:
           format: артикль + слово
           skill: food
           items:
-            - "стейк => el filete"
-            - "тунец => el atún"
-            - "сливочное масло => la mantequilla"
-            - "йогурт => el yogur"
+            - {q: "стейк", a: "el filete", also: "el bistec | el filete de carne | el solomillo | el bife | el lomo | el entrecot"}
+            - {q: "тунец", a: "el atún", also: "el bonito"}
+            - {q: "сливочное масло", a: "la mantequilla", also: "la manteca"}
+            - {q: "йогурт", a: "el yogur", also: "el yogurt"}
     allow: [domingos, caliente]
 
   - id: escucha_vocab_menu
@@ -861,7 +878,7 @@ lessons:
           items:
             - "мороженое => el helado"
             - "чашка => la taza"
-            - "сладкий => dulce"
+            - {q: "сладкий", a: "dulce", also: "azucarado | azucarada"}
             - "ложка => la cuchara"
     allow: [plato, necesito]
 
@@ -971,6 +988,7 @@ lessons:
           items:
             - q: "Куда ты идёшь? В парк. ¿___? Voy al parque."
               a: "Adónde vas"
+              also: "Dónde vas | Hacia dónde vas | a dónde vas | adónde te diriges | tú adónde vas"
               format: "только пропущенное слово или выражение"
               explain: "¿Adónde vas? Voy al parque. — Куда ты идёшь? В парк."
             - q: "Аэропорт далеко от города. El ___ está lejos de la ciudad."
@@ -979,10 +997,12 @@ lessons:
               explain: "El aeropuerto está lejos de la ciudad. — Аэропорт далеко от города."
             - q: "Я еду на велосипеде. Voy en ___."
               a: "bici"
+              also: "bicicleta"
               format: "слово без артикля"
               explain: "Voy en bici. — Я еду на велосипеде."
             - q: "Бар на площади. El ___ está en la plaza."
               a: "bar"
+              also: "café"
               format: "только пропущенное слово или выражение"
               explain: "El bar está en la plaza. — Бар на площади."
             - q: "В центре много людей. En el centro hay mucha ___."
@@ -1029,8 +1049,10 @@ lessons:
           items:
             - q: "Попросите: «Подайте мне минеральную воду, пожалуйста»."
               a: "¿Me pone un agua mineral, por favor? | Póngame un agua mineral, por favor | ¿Me pone agua mineral, por favor?"
+              also: "¿Me [trae/da/puede poner/puede traer] (un) agua mineral, por favor? | [Póngame/Tráigame/Deme] (un/una botella de) agua mineral, por favor"
             - q: "Скажите: «На десерт я хочу мороженое»."
               a: "De postre quiero un helado | Quiero un helado de postre"
+              also: "Para (el) postre quiero (un) helado | [De postre/Quiero de postre], (un) helado | Quiero helado de postre | De postre quiero helado | De postre, un helado(, por favor)"
       - build:
           title: "Соберите фразы"
           skill: order_food
@@ -1067,7 +1089,7 @@ lessons:
               q: "El pastel está muy ___."
               a: "bueno"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: El pastel está muy ___. — Торт очень вкусный.", "a": "bueno", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: El pastel está muy ___. — Торт очень вкусный.", "a": "bueno", also: "rico | delicioso | sabroso | buenísimo", "format": "Одно слово"}
               explain: "El pastel está muy bueno. — Торт очень вкусный."
       - choose:
           title: "Узнайте слово на слух"
@@ -1212,6 +1234,7 @@ lessons:
               task: "Закажите смешанный салат или суп (Para mí... / Quiero...)."
               format: Para mí, ... / Quiero ...
               write: "Para mí, una ensalada mixta | Quiero una ensalada mixta | Para mí, sopa | Quiero sopa | Una ensalada mixta, por favor"
+              also: "[Para mí, /Quiero/De primero, /De primero quiero/Yo quiero/Quisiera/Me pone] [una ensalada mixta/la ensalada mixta/ensalada mixta/sopa/una sopa/la sopa](, por favor) | [Una sopa/Sopa/La sopa/Ensalada mixta/La ensalada mixta], por favor"
               skill: order_food
             - say: "Muy bien. ¿Y de segundo y para beber? | Хорошо. А на второе и попить?"
               task: "Закажите стейк с картофелем фри и минеральную воду."
@@ -1268,13 +1291,16 @@ lessons:
           items:
             - q: "Скажите: «Обычно я завтракаю кофе с молоком»."
               a: "Normalmente desayuno café con leche | Normalmente desayuno un café con leche | (Yo) desayuno (un) café con leche"
+              also: "[Generalmente/Habitualmente/Por lo general] desayuno (un) café con leche | Suelo desayunar (un) café con leche | Normalmente tomo (un) café con leche para desayunar | Normalmente desayuno con (un) café con leche"
               skill: food
             - q: "Скажите: «Мы пьём воду»."
               a: "Bebemos agua | (Nosotros) bebemos agua"
+              also: "Tomamos agua | Estamos bebiendo agua"
               skill: present_er_ir
               mistakes: {"bebimos agua": "Сейчас, в настоящем: **bebemos**."}
             - q: "Скажите: «На десерт я хочу торт»."
               a: "De postre quiero un pastel | Quiero un pastel de postre"
+              also: "[De/Para] postre quiero [un pastel/pastel/una tarta/tarta/un trozo de tarta/torta/un pedazo de tarta] | Quiero [pastel/una tarta/tarta] de postre"
               skill: order_food
       - build:
           title: "Соберите фразу"

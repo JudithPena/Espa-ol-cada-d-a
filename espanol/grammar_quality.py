@@ -15,6 +15,8 @@ from typing import Iterable
 
 from jsonschema import Draft202012Validator
 
+from .grammar_practice import practice_issues
+
 DIRECTORY = Path(__file__).resolve().parent.parent / 'content' / 'grammar'
 SCHEMA_FILE = DIRECTORY / 'schema.json'
 ALLOW_FILE = DIRECTORY / 'lint_allow.json'
@@ -78,20 +80,23 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
     if not isinstance(unit, dict) or not isinstance(unit.get('sections'), list) or not isinstance(unit.get('exercises'), list):
         return found
     sections = unit['sections']
-    groups = [(s.get('check'), i, True) for i, s in enumerate(sections) if isinstance(s, dict) and isinstance(s.get('check'), dict)]
-    groups += [(g, None, False) for g in unit['exercises'] if isinstance(g, dict)]
     all_ids: set[str] = set()
-    for group, section_idx, is_check in groups:
+    schema_ok = not found
+    for group in [g for g in unit['exercises'] if isinstance(g, dict)]:
         name = group.get('id')
         if not isinstance(name, str):
             continue
+        for rule, number, message in practice_issues(group) if schema_ok else []:
+            found.append(_issue('ERROR', rule, unit, file, message + '.',
+                                'Новый формат упражнения не сможет правильно показать или проверить ответ.',
+                                'Исправить данные по разделу «Живые форматы» в docs/grammar/GRAMMAR_UNIT_GUIDE.md.', name, number))
         if name in all_ids:
             found.append(_issue('ERROR', 'DUPLICATE_GROUP', unit, file, f'Повторяется id {name!r}.',
                                 'Прогресс двух групп будет использовать одинаковый ключ.',
                                 'Сохранить существующий id и устранить конфликт только у новой группы.', name))
         all_ids.add(name)
         refs = group.get('theorySections')
-        if not is_check and not refs:
+        if not refs:
             found.append(_issue('ERROR', 'MISSING_THEORY_LINK', unit, file, 'Упражнение не связано с теорией.',
                                 'При ошибке неизвестно, к какому правилу направить ученика.',
                                 'Указать непустой theorySections с индексами подходящих разделов.', name))
@@ -100,10 +105,6 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
                 found.append(_issue('ERROR', 'BROKEN_THEORY_LINK', unit, file, 'Некорректные theorySections.',
                                     'Ссылка не указывает на существующие разные теоретические разделы.',
                                     'Исправить индексы в пределах sections; не изменять id.', name))
-        if is_check and section_idx is not None and refs is not None and section_idx not in refs:
-            found.append(_issue('WARNING', 'CHECK_THEORY_SCOPE', unit, file, 'Мини-проверка не связана со своим разделом.',
-                                'Связь указывает только на другие теоретические блоки.',
-                                'Проверить учебный замысел и добавить текущий раздел при необходимости.', name))
         for index, q in enumerate(group.get('questions', []) if isinstance(group.get('questions'), list) else [], 1):
             if not isinstance(q, dict):
                 continue
@@ -121,7 +122,7 @@ def structure_unit(unit: dict, file: str, validator: Draft202012Validator) -> li
                                     'Одновременно переданы options и составные элементы другого формата.',
                                     'Оставить один поддерживаемый формат задания.', name, index))
             if tiles is not None and (mode != 'build' or not isinstance(tiles, list) or not isinstance(answers, list)
-                                      or not answers or Counter(answers[0].split()) - Counter(tiles)):
+                                      or not answers or Counter(answers[0].replace(',','').split()) - Counter(t.replace(',','') for t in tiles)):
                 found.append(_issue('ERROR', 'UNBUILDABLE_ANSWER', unit, file, 'Сборка из плиток не позволяет получить первый правильный ответ.',
                                     'Банк tiles несовместим с interaction: build или не содержит необходимых слов.',
                                     'Проверить порядок и количество плиток без изменения существующих answers.', name, index))
@@ -311,6 +312,8 @@ def breaking_findings(findings: Iterable[Finding]) -> list[Finding]:
 
 
 def _mode(q: dict) -> str:
+    if q.get('sort'): return 'sort'
+    if q.get('own'): return 'own'
     if q.get('guidedGaps'): return 'guided-choice'
     if q.get('tiles'): return 'build'
     if q.get('options'): return 'choice'
@@ -328,20 +331,12 @@ def pedagogical_unit(unit: dict, file: str) -> list[Finding]:
     def note(level, rule, msg, reason, action, group=None, qi=None):
         out.append(_issue(level,rule,unit,file,msg,reason,action,group,qi))
     exercise_modes=[]
-    for group in [s['check'] for s in unit.get('sections',[]) if s.get('check')]+unit.get('exercises',[]):
+    for group in unit.get('exercises',[]):
         if not isinstance(group,dict):continue
         gid=group.get('id','?'); qs=group.get('questions',[])
-        check=gid.startswith('check') or group.get('title')=='Мини-проверка'
-        if check and (len(qs)<3 and all(_mode(q)=='choice' for q in qs)):
-            note('WARNING','SHORT_CHECK',f'Мини-проверка: {len(qs)} вопроса/вопросов только с выбором.',
-                 'Отгадывание не доказывает самостоятельное применение правила.',
-                 'Обсудить добавление короткого ввода или контрастной ситуации; два вопроса сами по себе не ошибка.',gid)
-        if check and not str(group.get('instruction','')).strip():
-            note('INFO','EMPTY_CHECK_INSTRUCTION','Мини-проверка без отдельной инструкции.',
-                 'Ученик получает меньше контекста о требуемом действии.','Добавить короткую понятную инструкцию.',gid)
         if not qs:continue
         modes=[_mode(q) for q in qs]
-        if not check:exercise_modes.extend(modes)
+        exercise_modes.extend(modes)
         run=max((sum(1 for _ in v) for _,v in __import__('itertools').groupby(modes)),default=0)
         if len(qs)>=8 and run>=8:
             note('WARNING','LONG_MODE_RUN',f'{run} последовательных вопросов в формате {Counter(modes).most_common(1)[0][0]}.',
@@ -384,7 +379,7 @@ def pedagogical_unit(unit: dict, file: str) -> list[Finding]:
             exp=q.get('explain','').strip()
             if exp:phrases[_norm(exp)].append(i)
             prompt=_norm(q.get('prompt',''))
-            if prompt:near[prompt].append(i)
+            if re.search(r'\w',prompt.replace('_','')):near[prompt].append(i)   # рамка «___» в переписке — не формулировка
             context=q.get('context','')
             if context and q.get('answers'):
                 contexts[_norm(context)].append((i,q['answers'][0]))
@@ -465,7 +460,7 @@ def summarize(findings: Iterable[Finding]) -> dict:
 def markdown_report(findings: list[Finding], checked_units: int, checked_questions: int) -> str:
     stats=summarize(findings)
     lines=['# Аудит JSON и педагогического качества грамматики','',
-           f'Проверено **{checked_units} юнитов**, **{checked_questions} вопросов** (включая мини-проверки).',
+           f'Проверено **{checked_units} юнитов**, **{checked_questions} вопросов**.',
            '',f"**ERROR: {stats['totals']['ERROR']} · WARNING: {stats['totals']['WARNING']} · INFO: {stats['totals']['INFO']}**",
            f"Известных ранее ошибок структуры с документированным исключением: {stats['baselineErrors']}; новых блокирующих: {stats['newErrors']}.",
            '', '## Частые сигналы', '', '| Правило | Количество |', '|---|---:|']
@@ -506,5 +501,4 @@ def count_content(directory: Path = DIRECTORY, only: set[int] | None = None) -> 
         if only and u.get('number') not in only:continue
         count+=1
         questions+=sum(len(g['questions']) for g in u.get('exercises',[]))
-        questions+=sum(len(s['check']['questions']) for s in u.get('sections',[]) if s.get('check'))
     return count,questions

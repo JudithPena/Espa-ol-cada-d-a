@@ -26,13 +26,13 @@ function context(grammar = [unit], storage = new Map(), handlers = {}) {
   return (code) => vm.runInContext(code,ctx);
 }
 function unlockUntil(run, route) {
- run(`(() => { const u=COURSE.grammar[0]; for(const r of gRoutes(u).slice(0,gRoutes(u).indexOf(${JSON.stringify(route)}))) { const g=r.startsWith('section:')?u.sections[+r.split(':')[1]].check:u.exercises.find(g=>r==='exercise:'+g.id); if(g)P.grammar[grammarKey(u,g)]={correct:0,total:g.questions.length}; else P.grammarRead[u.id+'/'+r]=true; } })()`);
+ run(`(() => { const u=COURSE.grammar[0]; for(const r of gRoutes(u).slice(0,gRoutes(u).indexOf(${JSON.stringify(route)}))) { const g=u.exercises.find(g=>r==='exercise:'+g.id); if(g)P.grammar[grammarKey(u,g)]={correct:0,total:g.questions.length}; else P.grammarRead[u.id+'/'+r]=true; } })()`);
 }
 
 
-test('each grammar exercise and mini-check runs in soft mode without lives or hearts',()=>{
+test('each grammar exercise runs in soft mode without lives or hearts',()=>{
   for(const size of [1,2,3,15,16,40]){
-    const g={id:'t',title:size===2?'Мини-проверка':'Упражнение',questions:Array.from({length:size},()=>({prompt:'',answers:['correct']}))};
+    const g={id:'t',title:'Упражнение',questions:Array.from({length:size},()=>({prompt:'',answers:['correct']}))};
     const run=context([unit]);
     assert.equal(run('gHasLives('+JSON.stringify(g)+')'),false);
     assert.equal(run('gOutOfLives('+JSON.stringify(g)+',10)'),false);

@@ -111,7 +111,7 @@ lessons:
             - say: "Cuando era pequeño, vivía en un pueblo."
               a: "Cuando era pequeño, vivía en un pueblo"
               explain: "Era — «я был», vivía — «я жил»."
-              noaudio: {q: "Напишите по-испански: «Когда я был маленьким, я жил в деревне». Начните с Cuando era.", a: "Cuando era pequeño, vivía en un pueblo | Cuando era pequeña, vivía en un pueblo"}
+              noaudio: {q: "Напишите по-испански: «Когда я был маленьким, я жил в деревне». Начните с Cuando era.", a: "Cuando era pequeño, vivía en un pueblo | Cuando era pequeña, vivía en un pueblo", also: "Cuando era [niño/niña/joven/chico/chica], vivía en [un pueblo/el pueblo/una aldea] | Cuando era [pequeño/pequeña], vivía en [el pueblo/una aldea/el campo]"}
       - choose:
           title: Что ответить?
           free: true
@@ -122,6 +122,12 @@ lessons:
               q: "Да, очень."
               options: "Sí, era muy feliz. | Sí, soy muy feliz de niño. | Sí, es muy feliz."
               explain: "О себе в детстве — era: «я был»."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: imperfecto_uso
+          rule: notice
+          items:
             - say: "Antes vivía cerca del mar."
               options: "Раньше я жил рядом с морем. | Сейчас я живу рядом с морем. | Вчера я был на море."
               explain: "Antes — «раньше»; vivía — «жил» (долго, обычно)."
@@ -247,11 +253,13 @@ lessons:
           items:
             - q: "В детстве я много рисовал."
               a: "De niño dibujaba mucho | De niña dibujaba mucho | Cuando era [pequeño/pequeña](,) dibujaba mucho | De [niño/niña] yo dibujaba mucho | Dibujaba mucho de [niño/niña]"
+              also: "[De pequeño/De pequeña/En la infancia/En mi infancia/Cuando era niño/Cuando era niña] dibujaba mucho | De [niño/niña/pequeño/pequeña] pintaba mucho | Dibujaba mucho cuando era [niño/niña/pequeño/pequeña]"
               explain: "Привычка в прошлом — dibujaba."
               mistakes:
                 "de niño dibujé mucho": "Dibujé — один раз. «В детстве, много» — привычка: **dibujaba**."
             - q: "Раньше мы работали вместе с Аной."
               a: "Antes trabajábamos con Ana | Antes Ana y yo trabajábamos (juntos) | (Nosotros) antes trabajábamos con Ana"
+              also: "Antes trabajábamos juntos con Ana | Ana y yo antes trabajábamos (juntos) | Antes trabajaba con Ana | Antes trabajábamos juntas con Ana | Antes yo trabajaba con Ana"
               explain: "Nosotros — trabajábamos."
               mistakes:
                 "antes trabajamos con ana": "Trabajamos — «работаем» или «поработали». «Раньше работали» — **trabajábamos**."
@@ -295,24 +303,29 @@ lessons:
           items:
             - q: "Nuestra película ganó un ___. (премия, награда)"
               a: "premio"
+              also: "galardón | trofeo"
               explain: "Nuestra película ganó un premio."
             - q: "Об этом рассказали в вечернем выпуске теленовостей. Lo contaron en el ___ de la noche. (программа новостей (ТВ))"
               a: "telediario"
+              also: "noticiero | informativo | noticiario | programa de noticias"
               explain: "Lo contaron en el telediario de la noche."
             - q: "Я записал новость в личный дневник. Escribí la noticia en mi ___ personal. (ежедневная газета; дневник)"
               a: "diario"
               explain: "Escribí la noticia en mi diario personal."
             - q: "Vi un ___ del concierto. (объявление, реклама)"
               a: "anuncio"
+              also: "cartel | comercial | aviso"
               explain: "Vi un anuncio del concierto."
             - q: "Это очень популярная группа. Es un grupo muy ___. (популярный, народный)"
               a: "popular"
               explain: "Es un grupo muy popular."
             - q: "Мы исполнили традиционный танец. Bailamos una danza ___. (традиционный)"
               a: "tradicional"
+              also: "típica"
               explain: "Bailamos una danza tradicional."
             - q: "Фотография — моё увлечение. La fotografía es mi ___. (увлечение, хобби)"
               a: "afición"
+              also: "hobby | pasatiempo"
               explain: "La fotografía es mi afición."
             - q: "Tu visita fue una ___. (сюрприз, удивление)"
               a: "sorpresa"
@@ -417,6 +430,11 @@ lessons:
               options: "В моём районе не было ни одного парка. | В моём районе нет ни одного парка. | В моём районе был один парк."
               explain: "No había ningún… — «не было ни одного»."
               noaudio: {q: "Что значит «En mi barrio no había ningún parque»?", options: "В моём районе не было ни одного парка. | В моём районе нет ни одного парка. | В моём районе был один парк."}
+      - choose:
+          title: Вставьте форму
+          skill: imperfecto_er_ir
+          rule: tres
+          items:
             - q: "Mi abuelo siempre me ___ caramelos después de la merienda."
               options: "compraba | compró | compra"
               explain: "Siempre, в детстве — привычка: compraba."
@@ -440,11 +458,13 @@ lessons:
           items:
             - q: "Я был очень застенчивым ребёнком. (говорит мужчина)"
               a: "Era un niño muy tímido | (Yo) era un niño muy tímido | De niño era muy tímido"
+              also: "De pequeño era muy tímido | Era un chico muy tímido | Cuando era [niño/pequeño] era muy tímido | Era muy tímido de [niño/pequeño] | Era un niño muy vergonzoso"
               explain: "Каким был — era."
               mistakes:
                 "fui un niño muy tímido": "Описание в прошлом — **era**, а не fui."
             - q: "Каждое лето мы ездили к морю."
               a: "Todos los veranos íbamos al mar | Íbamos al mar todos los veranos | Todos los veranos íbamos a la playa | Cada verano íbamos al mar"
+              also: "[Todos los veranos/Cada verano] [íbamos/viajábamos] [al mar/a la playa/a la costa]"
               explain: "Каждое лето — привычка: íbamos."
               mistakes:
                 "todos los veranos fuimos al mar": "Fuimos — один раз. «Каждое лето» — привычка: **íbamos**."
@@ -595,11 +615,13 @@ lessons:
           items:
             - q: "Раньше я много курил, а теперь хожу в спортзал."
               a: "Antes fumaba mucho y ahora voy al gimnasio | Antes fumaba mucho, pero ahora voy al gimnasio | Antes fumaba mucho, ahora voy al gimnasio | Yo antes fumaba mucho y ahora voy al gimnasio"
+              also: "Antes fumaba mucho, pero ahora [hago deporte en el gimnasio/voy a un gimnasio] | Fumaba mucho antes, pero ahora voy al gimnasio | Antes solía fumar mucho, pero ahora voy al gimnasio"
               explain: "Как было — fumaba, как есть — voy."
               mistakes:
                 "antes fumé mucho y ahora voy al gimnasio": "Как было раньше, обычно, — **fumaba**."
             - q: "Я больше не играю в видеоигры."
               a: "Ya no juego a (los) videojuegos | Ya no juego videojuegos | Yo ya no juego a los videojuegos"
+              also: "No juego más a (los )videojuegos | He dejado de jugar a (los )videojuegos | Dejé de jugar a (los )videojuegos"
               explain: "«Больше не» — ya no перед глаголом."
               mistakes:
                 "todavía no juego a los videojuegos": "Todavía no — «ещё не». «Больше не» — **ya no**."
@@ -663,14 +685,17 @@ lessons:
               explain: "el vuelo con destino a Madrid — рейс в Мадрид"
             - q: "У вас есть багаж? ¿Tiene ___?"
               a: "equipaje"
+              also: "maletas"
               format: "слово без артикля"
               explain: "¿Tiene equipaje? — У вас есть багаж?"
             - q: "Я хочу сдать чемодан. Quiero ___ una maleta."
               a: "facturar"
+              also: "registrar"
               format: "только пропущенное слово или выражение"
               explain: "Quiero facturar una maleta. — Я хочу сдать чемодан."
             - q: "Вот ваш посадочный талон. Aquí tiene su ___."
               a: "tarjeta de embarque | pase de abordar"
+              also: "tarjeta (de embarque) | tarjeta de abordaje"
               format: "только пропущенное слово или выражение"
               explain: "Aquí tiene su tarjeta de embarque. — Вот ваш посадочный талон."
 
@@ -695,18 +720,22 @@ lessons:
               explain: "Paso la aspiradora por la alfombra."
             - q: "Después de la ducha uso el ___. (фен)"
               a: "secador de pelo | secador"
+              also: "secapelo"
               explain: "Después de la ducha uso el secador de pelo."
             - q: "Я переключаю канал пультом. Cambio de canal con el ___. (пульт (el mando a distancia))"
               a: "mando"
+              also: "mando a distancia | control remoto | control"
               explain: "Cambio de canal con el mando."
             - q: "Necesito ___ la camisa. (гладить (одежду))"
               a: "planchar"
               explain: "Necesito planchar la camisa."
             - q: "Hoy me toca ___ el suelo. (мыть (посуду, пол))"
               a: "fregar"
+              also: "lavar | limpiar"
               explain: "Hoy me toca fregar el suelo."
             - q: "Vamos a ___ el escritorio. (приводить в порядок; приказывать)"
               a: "ordenar"
+              also: "poner en orden | arreglar | organizar | recoger"
               explain: "Vamos a ordenar el escritorio."
             - q: "¿Puedes ___ la puerta? (чинить, приводить в порядок)"
               a: "arreglar | reparar"
@@ -793,6 +822,7 @@ lessons:
           items:
             - q: "¿Dónde hacía Olga los deberes?"
               a: "En la cocina | Los hacía en la cocina | Hacía los deberes en la cocina"
+              also: "Olga hacía los deberes en la cocina | Olga los hacía en la cocina"
               explain: "…comía con mi abuela y hacía los deberes en la cocina."
             - q: "Как в тексте сказано «С Натальей я больше не вижусь»?"
               a: "Ya no veo a Natalia"
@@ -908,6 +938,7 @@ lessons:
               task: "Ответьте, что уже нет: теперь вы живёте в Мадриде."
               skill: ya_no_todavia
               write: "No, ya no. Ahora vivo en Madrid | Ya no. Ahora vivo en Madrid | No, ya no vivo con [ellos/mis padres]. Ahora vivo en Madrid | No, ahora vivo en Madrid"
+              also: "Ya no vivo con [ellos/mis padres], ahora vivo en Madrid | No, ya no: vivo en Madrid | No, ya vivo en Madrid | No, ahora vivo [solo/sola] en Madrid | No, ya no. Vivo en Madrid(, ahora)"
               format: ответ
               mistakes:
                 "no todavía no ahora vivo en madrid": "Todavía no — «ещё нет»: так говорят о том, что будет потом. Раньше да, сейчас нет — **ya no**."
@@ -915,6 +946,7 @@ lessons:
               task: "Спросите на «вы», нравилась ли ей школа."
               skill: imperfecto_uso
               write: "¿Le gustaba la escuela? | ¿(Y) a usted le gustaba la escuela? | ¿No le gustaba la escuela?"
+              also: "¿Le gustaba [el colegio/ir a la escuela/ir al colegio/la escuela a usted]? | ¿(Y )a usted le gustaba [el colegio/ir a la escuela/ir al colegio]? | ¿Y le gustaba [la escuela/el colegio]? | ¿A usted no le gustaba [la escuela/el colegio]?"
               format: вопрос
               mistakes:
                 "te gustaba la escuela": "К бабушке подруги обращаются на «вы»: **¿Le gustaba** la escuela?"
@@ -970,6 +1002,7 @@ lessons:
               explain: "Tengo una reserva. — У меня есть бронь."
             - q: "бронь на имя Аны Лопес una reserva ___ Ana López"
               a: "a nombre de | bajo el nombre de"
+              also: "al nombre de | para"
               format: "только пропущенное слово или выражение"
               explain: "una reserva a nombre de Ana López — бронь на имя Аны Лопес"
             - q: "Завтрак включён. El desayuno está ___."
@@ -1071,12 +1104,15 @@ lessons:
           items:
             - q: "домашний питомец"
               a: "la mascota | una mascota | mascota"
+              also: "el animal de compañía | el animal doméstico | un animal de compañía"
               explain: "La mascota — питомец."
             - q: "домашние животные"
               a: "los animales de compañía | animales de compañía"
+              also: "las mascotas | mascotas | los animales domésticos | animales domésticos"
               explain: "Los animales de compañía — домашние животные."
             - q: "На ферме были овцы и куры."
               a: "En la granja había ovejas y gallinas | Había ovejas y gallinas en la granja"
+              also: "En la granja había [gallinas y ovejas/ovejas y pollos] | Había gallinas y ovejas en la granja"
               explain: "В описании прошлого используем había."
 
   - id: vocab_animales_salvajes
@@ -1141,6 +1177,7 @@ lessons:
               explain: "La araña — паук."
             - q: "много рыб (живых)"
               a: "muchos peces | unos peces"
+              also: "un montón de peces"
               explain: "Множественное число от pez: z меняется на c → peces."
 
   - id: repaso_mercado_1
@@ -1189,10 +1226,12 @@ lessons:
               explain: "doscientos gramos de jamón — двести граммов хамона"
             - q: "Клубника очень вкусная. Las ___ están muy buenas."
               a: "fresas"
+              also: "frutillas"
               format: "только пропущенное слово или выражение"
               explain: "Las fresas están muy buenas. — Клубника очень вкусная."
             - q: "Что вам положить? ¿___?"
               a: "Qué le pongo | Qué le puedo poner"
+              also: "Qué desea | Qué te pongo | Qué quiere | Qué le doy | Qué les pongo | qué le sirvo"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué le pongo? — Что вам положить?"
 
@@ -1396,6 +1435,7 @@ lessons:
               explain: "Para compartir llevo una sandía grande."
             - q: "¿Quieres un ___ o una manzana? (персик)"
               a: "melocotón"
+              also: "durazno"
               explain: "¿Quieres un melocotón o una manzana?"
             - q: "Pelo una ___ para el niño. (мандарин)"
               a: "mandarina"
@@ -1405,6 +1445,7 @@ lessons:
               explain: "Corto la piña para el postre."
             - q: "El niño prueba una ___ verde. (оливка)"
               a: "aceituna"
+              also: "oliva"
               explain: "El niño prueba una aceituna verde."
             - q: "Para cuatro personas preparo ___. (макароны)"
               a: "macarrones"
@@ -1414,6 +1455,7 @@ lessons:
               explain: "Aliñamos la ensalada con aceite de oliva."
             - q: "¿Quieres ___ con las patatas? (майонез)"
               a: "mayonesa"
+              also: "mahonesa"
               explain: "¿Quieres mayonesa con las patatas?"
 
   - id: repaso_mercado_3
@@ -1504,12 +1546,15 @@ lessons:
           items:
             - q: "Я ездил на рыбалку."
               a: "Iba de pesca | Yo iba de pesca"
+              also: "Iba a pescar | Solía ir de pesca | Salía a pescar | Yo iba a pescar"
               explain: "Ir de pesca — ходить/ездить на рыбалку."
             - q: "фотографировать (выражение с sacar)"
               a: "sacar fotografías | sacar fotos"
+              also: "sacar [una foto/unas fotos/una fotografía] | hacer fotos | hacer fotografías | fotografiar | tomar fotos | tomar fotografías | tirar fotos | hacer una foto"
               explain: "Sacar fotografías — фотографировать."
             - q: "Обычно мы хорошо проводили время."
               a: "Generalmente lo pasábamos bien | En general lo pasábamos bien | Solíamos pasarlo bien"
+              also: "[Normalmente/Generalmente/Por lo general/Habitualmente/En general] (nos )lo pasábamos [bien/muy bien] | Lo pasábamos bien [generalmente/normalmente/en general] | Solíamos pasárnoslo bien | (Normalmente )nos divertíamos"
               explain: "Pasarlo bien — хорошо проводить время."
 
   - id: vocab_infancia_cosas
@@ -1568,12 +1613,15 @@ lessons:
           items:
             - q: "точно, ровно"
               a: "exactamente"
+              also: "justo | exacto | precisamente | en punto | justamente"
               explain: "Exactamente — точно, ровно."
             - q: "куча друзей"
               a: "un montón de amigos | muchos amigos"
+              also: "un montón de amigas | montones de amigos | muchísimos amigos"
               explain: "Un montón de amigos — куча друзей."
             - q: "в конце лета"
               a: "a finales de verano | a finales del verano"
+              also: "al final del verano | al fin del verano"
               explain: "A finales de... — в конце (месяца, сезона, года)."
 
   - id: escucha_vocab_insectos_ocio
@@ -1695,6 +1743,7 @@ lessons:
               explain: "pescado fresco — свежая рыба"
             - q: "Спросите продавца, почём сегодня лосось. ¿___ el salmón hoy?"
               a: "A cuánto está | Cuánto cuesta"
+              also: "A cómo está | Cuánto [vale/es] | Qué precio tiene | A cuánto sale"
               format: "только пропущенное слово или выражение"
               explain: "¿A cuánto está el salmón hoy?"
             - q: "У меня нет ни одного лимона. No tengo ___ limón."
@@ -1703,10 +1752,12 @@ lessons:
               explain: "No tengo ningún limón. — У меня нет ни одного лимона."
             - q: "Помоги поставить тарелки на стол. Ayúdame a ___ los platos en la mesa."
               a: "poner"
+              also: "colocar"
               format: "только пропущенное слово или выражение"
               explain: "Ayúdame a poner los platos en la mesa."
             - q: "Молока недостаточно. No hay ___ leche."
               a: "suficiente"
+              also: "bastante"
               format: "только пропущенное слово или выражение"
               explain: "No hay suficiente leche. — Молока недостаточно."
 
@@ -1736,7 +1787,7 @@ lessons:
               q: "Teníamos la ___ de comer juntos los domingos."
               a: "costumbre"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Teníamos la ___ de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям.", "a": "costumbre", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Teníamos la ___ de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям.", "a": "costumbre", also: "tradición", "format": "Одно слово"}
               explain: "Teníamos la costumbre de comer juntos los domingos. — У нас была привычка обедать вместе по воскресеньям."
       - choose:
           title: "Узнайте слово на слух"
@@ -1816,9 +1867,11 @@ lessons:
           items:
             - q: "Хлеб — основной продукт питания. El pan es un ___ básico. (продукт питания)"
               a: "alimento"
+              also: "producto alimenticio | producto"
               explain: "El pan es un alimento básico."
             - q: "Este ___ cuesta dos euros. (продукт, товар)"
               a: "producto"
+              also: "artículo"
               explain: "Este producto cuesta dos euros."
             - q: "Сколько весит коробка? Впишите существительное «вес». ¿Cuál es el ___ de la caja? (вес)"
               a: "peso"
@@ -1828,9 +1881,11 @@ lessons:
               explain: "¿Puede pesar las manzanas?"
             - q: "Tengo que cambiar mi ___. (диета)"
               a: "dieta"
+              also: "régimen | alimentación"
               explain: "Tengo que cambiar mi dieta."
             - q: "Caminar todos los días es ___. (полезный для здоровья)"
               a: "saludable"
+              also: "sano | bueno para la salud | beneficioso para la salud"
               explain: "Caminar todos los días es saludable."
             - q: "Mi amiga es ___ y no come carne. (вегетарианец, вегетарианский)"
               a: "vegetariana"
@@ -1885,10 +1940,12 @@ lessons:
               skill: imperfecto_uso
             - q: "Раньше у меня была куча игрушек."
               a: "Antes tenía un montón de juguetes | Yo antes tenía un montón de juguetes"
+              also: "Antes tenía [muchos/muchísimos/montones de] juguetes | Antes yo tenía un montón de juguetes"
               explain: "Un montón de juguetes — куча игрушек."
               skill: imperfecto_er_ir
             - q: "В детстве я обычно смотрел боевики."
               a: "De niño solía ver películas de acción | De pequeño solía ver películas de acción | Cuando era pequeño veía películas de acción"
+              also: "De [niño/niña/pequeño/pequeña] [solía ver/veía] (las )películas de acción | Cuando era [pequeño/pequeña/niño/niña] [solía ver/veía] películas de acción | De [niño/niña] normalmente veía películas de acción | [Solía ver/Veía] películas de acción de [niño/niña]"
               explain: "Solía ver / veía películas de acción."
               skill: imperfecto_uso
       - build:
@@ -1920,7 +1977,7 @@ lessons:
           items:
             - say: "De niña iba a la escuela a pie."
               a: "De niña iba a la escuela a pie"
-              noaudio: {q: "Напишите по-испански: «В детстве я ходила в школу пешком» (говорит женщина).", a: "De [niña/pequeña] iba a la escuela a pie | Cuando era pequeña(,) iba a la escuela a pie"}
+              noaudio: {q: "Напишите по-испански: «В детстве я ходила в школу пешком» (говорит женщина).", a: "De [niña/pequeña] iba a la escuela a pie | Cuando era pequeña(,) iba a la escuela a pie", also: "Cuando era niña(,) iba [a la escuela/al colegio] a pie | De [niña/pequeña] iba [al colegio a pie/andando a la escuela/caminando a la escuela/a pie a la escuela] | Cuando era pequeña iba [al colegio a pie/andando a la escuela]"}
       - choose:
           title: Послушайте
           rule: none
@@ -1964,16 +2021,19 @@ lessons:
           items:
             - q: "Я больше не курю."
               a: "Ya no fumo | Yo ya no fumo"
+              also: "He dejado de fumar | Dejé de fumar | No fumo más | Ya he dejado de fumar"
               skill: ya_no_todavia
               mistakes:
                 "todavía no fumo": "Todavía no — «ещё не». «Больше не» — **ya no**."
             - q: "В детстве я жил в деревне."
               a: "De [niño/niña/pequeño/pequeña] vivía en un pueblo | Cuando era [pequeño/pequeña/niño/niña](,) vivía en un pueblo | Vivía en un pueblo de [niño/niña/pequeño/pequeña]"
+              also: "De [niño/niña/pequeño/pequeña] vivía en [el pueblo/una aldea/el campo] | Cuando era [pequeño/pequeña/niño/niña] vivía en [el pueblo/una aldea/el campo]"
               skill: imperfecto_er_ir
               mistakes:
                 "de niño viví en un pueblo": "Как было в детстве, — **vivía**."
             - q: "У меня была куча игрушек."
               a: "Tenía un montón de juguetes | Yo tenía un montón de juguetes"
+              also: "Tenía [muchos/muchísimos/montones de] juguetes"
               skill: imperfecto_er_ir
       - build:
           title: Соберите фразу

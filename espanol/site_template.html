@@ -690,7 +690,6 @@ main > .wrap:has(> .course-folio-map) { max-width:872px; }
 .edition-control > * { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
 .edition-control > [aria-current="true"] { background: var(--accent); color: var(--on-accent); }
 .edition-control button:focus-visible { outline-offset: -4px; }
-.edition-note { width: 100%; }
 .row:has(> .switch) { flex-wrap: nowrap; }   /* длинная подпись переносится сама, переключатель остаётся справа */
 .switch { width: 46px; height: 28px; border-radius: 14px; border: 0; background: var(--line); position: relative; flex: none; }
 .switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--surface); transition: left .15s; }
@@ -1356,6 +1355,7 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .bank { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tok { border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 17px; box-shadow: 0 2px 0 var(--line); }
 .tok.used { visibility: hidden; }
+.tok-mark { align-self: center; font-weight: 700; }
 .tok.bad { border-color: var(--bad); background: var(--bad-soft); animation: shake .3s; }
 .tok.hint { border-color: var(--good); background: var(--good-soft); }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -1451,7 +1451,6 @@ button.st-tile:hover b { text-decoration: underline; text-decoration-thickness: 
 .result .rgoal { margin: -4px 0 0; }
 .panel.topics details summary { cursor: pointer; font-weight: 700; padding: 8px 10px; border-radius: 10px; background: var(--good-soft); min-height: 40px; }
 .panel.topics details[open] summary { margin-bottom: 6px; }
-.fb .fix { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
 .wfield.almost { border-color: var(--sun); background: var(--sun-soft); }
 /* A2: письмо по признакам и разговор по шагам */
 .cofield { font-size: 18px; line-height: 1.45; min-height: 112px; resize: vertical; width: 100%; font-family: inherit; }
@@ -2088,6 +2087,7 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
   .gplayer textarea.gphrase-input { field-sizing: content; min-height: 4em; max-height: 50vh; }
 }
 .gblank { display: inline-block; min-width: 8ch; padding: 0 12px; margin: 0 4px; border: 2px dashed var(--accent); border-radius: 7px; background: var(--accent-soft); color: var(--accent); text-align: center; vertical-align: baseline; }
+.gblank-quoted { white-space: nowrap; }
 .gpreview-insert { color: var(--accent); background: var(--surface); border-bottom: 3px solid var(--accent); border-radius: 4px; padding: 1px 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .gclues { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 .gclues > span { display: grid; gap: 3px; padding: 10px 16px; border-radius: 12px; background: var(--accent-soft); }
@@ -2122,7 +2122,13 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 .ggap-line { line-height: 2.8 !important; }
 .ggap-input { display: inline-block; width: 9ch; max-width: 100%; min-height: 42px; line-height: 1.4; padding: 4px 8px; margin: 0 4px; text-align: center; vertical-align: baseline; border-style: dashed; }
 .ggap-input[data-gwords="2"] { width: 13ch; max-width: 100%; }
-.ginline-input { width: 15ch; field-sizing: content; min-width: 14ch; max-width: min(30ch, 100%); padding: 4px 10px; }
+/* Длинный ответ («durmiendo», «estaba empezando») не обрезается: поле растёт вместе с ним. */
+.ginline-input { width: 15ch; min-width: 14ch; max-width: min(30ch, 100%); padding: 4px 10px; }
+@supports (field-sizing: content) {
+  .ggap-input { field-sizing: content; width: auto; min-width: 9ch; }
+  .ggap-input[data-gwords="2"] { width: auto; min-width: 13ch; }
+  .ginline-input { field-sizing: content; width: auto; min-width: 15ch; }
+}
 .gref { margin: 0; }
 .gref-caption { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .gref-wide { display: block; }
@@ -2220,6 +2226,7 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
 .gdialogue-es { margin: 0; font-weight: 700; line-height: 1.6; }
 .gdialogue-ru { margin: 4px 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 .gforms-mobile { display: none; }
+.gending, .gtheory code:not(.is-phrase) { white-space: nowrap; }
 .gexample { padding: 14px 16px; border-radius: 12px; background: var(--sunken); line-height: 1.6; }
 .gexample small { display: block; color: var(--muted); }
 .gchoices { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
@@ -2250,8 +2257,9 @@ html.grammar-playing, html.grammar-playing body { overflow: hidden; }
   .gtheory .tbl th, .gtheory .tbl td { padding: 8px; white-space: normal; overflow-wrap: normal; }
   .gforms-wide { display: none; }
   .gforms-mobile { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .gforms-mobile.is-wide { grid-template-columns: 1fr; }
   .gforms-mobile section { padding: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
-  .gforms-mobile h3 { margin: 0 0 12px; font-size: 17px; color: var(--accent); }
+  .gforms-mobile h3 { margin: 0 0 12px; font-size: 17px; color: var(--accent); overflow-wrap: break-word; }
   .gforms-mobile dl { margin: 0; display: grid; gap: 10px; }
   .gforms-mobile dt { font-size: 12px; color: var(--muted); }
   .gforms-mobile dd { margin: 3px 0 0; font-weight: 700; }
@@ -2874,6 +2882,97 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 .gplayer[data-gdesign="bc"].is-short .gcontext-title { font:700 14px/1.3 var(--body); }
 .gplayer[data-gdesign="bc"].is-short .ptop .gcontext { padding-block:4px; }
 .gplayer[data-gdesign="bc"].is-short .pbody .wrap { padding-block:8px; }
+
+/* Живые форматы (js/grammar_practice.js): переписка, история, голосовые, сортировка, ответ своими словами. */
+.gchat p, .gstory p, .gquote p, .gsort-card p, .gsituation p, .gown p, .gown-errors p { margin:0; }
+.gchat, .gstory { min-width:0; overflow:hidden; border:1px solid var(--gdesign-paper-line); border-radius:12px; background:var(--surface); }
+.gchat { background:color-mix(in srgb,var(--gdesign-paper-line) 34%,var(--gdesign-paper)); }
+.gchat > header, .gstory > header { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--surface); border-bottom:1px solid var(--gdesign-paper-line); font-size:15px; line-height:1.25; }
+.gstory > header { flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+.gchat > header b { display:block; }
+.gchat > header small, .gstory > header small { color:var(--muted); font-size:13px; font-weight:650; }
+.gchat-face { flex:none; display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:var(--accent); color:var(--on-accent); font:700 16px/1 var(--display); }
+.gthread { max-height:min(36dvh,320px); overflow-y:auto; overscroll-behavior:contain; padding:12px; }
+.gthread:focus-visible { outline-offset:-3px; }
+.gchat .gthread { display:flex; flex-direction:column; gap:8px; }
+.gstory .gthread { max-height:min(34dvh,280px); }
+.gstory .gthread p { max-width:68ch; font-size:17px; line-height:1.65; }
+.gstory .gthread b { font-weight:800; color:var(--accent); }
+/* Рядом с лентой подсказка со словом занимает одну строку: поле ответа остаётся на экране. */
+:is(.gchat,.gstory) ~ .gquestion-work .gclues > span { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; padding:6px 12px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts { display:grid; gap:4px; padding:8px 12px; margin-bottom:10px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts h3 { margin:0; font-size:13px; color:var(--muted); }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-grid { grid-template-columns:1fr; gap:2px; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-item { flex-direction:row; justify-content:flex-start; align-items:baseline; gap:10px; padding:0; background:none; text-align:left; }
+:is(.gchat,.gstory) ~ .gquestion-work .gfacts-item > b { font-size:16px; color:var(--ink); }
+.gmsg { align-self:flex-start; max-width:86%; padding:8px 12px; border-radius:12px 12px 12px 3px; background:var(--surface); font-size:16px; line-height:1.45; overflow-wrap:anywhere; }
+.gmsg small { display:block; color:var(--muted); font-size:13px; }
+.gmsg-who { display:block; color:var(--accent); font-size:13px; }
+.gmsg.is-me { align-self:flex-end; border-radius:12px 12px 3px 12px; background:var(--accent-soft); }
+.gmsg.is-wrong { background:var(--bad-soft); }
+.gmsg.is-wrong s { text-decoration-thickness:2px; text-decoration-color:var(--gdesign-bad-text); }
+.gthread-fold > summary, .gsample > summary, .gvoice-text > summary { display:flex; align-items:center; min-height:44px; color:var(--accent); font-weight:750; cursor:pointer; text-decoration:underline; text-underline-offset:3px; list-style:none; }
+.gthread-fold > summary::-webkit-details-marker, .gsample > summary::-webkit-details-marker, .gvoice-text > summary::-webkit-details-marker { display:none; }
+
+.gquotes { display:grid; gap:8px; }
+.gquote { justify-self:start; min-width:min(100%,240px); margin:0; padding:10px 14px; border:1px solid var(--gdesign-paper-line); border-radius:12px 12px 12px 3px; background:var(--surface); font-size:17px; line-height:1.5; overflow-wrap:anywhere; }
+.gquote figcaption, .gsort-who { display:block; color:var(--accent); font-size:14px; font-weight:750; }
+.gquote > small, .gsort-card > small { display:block; color:var(--muted); font-size:14px; }
+
+.gvoice { display:grid; grid-template-columns:44px minmax(60px,180px) auto; align-items:center; gap:4px 12px; }
+.gvoice-text { min-width:0; font-size:14px; }
+.gvoice-text:not([open]) { min-width:max-content; }
+.gvoice-text > summary { white-space:nowrap; }
+.gvoice-text[open] { grid-column:1/-1; }
+.gvoice-text[open] > summary { display:none; }
+.gvoice-text p { font-size:17px; font-weight:700; line-height:1.4; }
+.gmsg .gvoice { min-width:min(220px,60vw); }
+.gsort-card .gvoice { grid-template-columns:44px minmax(48px,1fr) auto; }
+.gmsg .gvoice { grid-template-columns:44px minmax(28px,1fr) auto; column-gap:8px; }
+.gwave { --bar:linear-gradient(90deg,var(--gdesign-control) 3px,#0000 0); height:22px; background:var(--bar) 0px center/42px 8px repeat-x,var(--bar) 7px center/42px 16px repeat-x,var(--bar) 14px center/42px 10px repeat-x,var(--bar) 21px center/42px 22px repeat-x,var(--bar) 28px center/42px 12px repeat-x,var(--bar) 35px center/42px 18px repeat-x; }
+
+.gsort { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.gsort-card { display:grid; gap:8px; min-width:0; padding:10px 12px; border:1px solid var(--gdesign-paper-line); border-radius:12px; background:var(--surface); overflow-wrap:anywhere; }
+.gsort-card > p[lang="es"] { font-size:17px; font-weight:700; line-height:1.4; }
+.gsort-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.gsort[data-gcolumns="3"] .gsort-columns { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.gsort[data-gcolumns="3"] .gsort-pick { padding-inline:4px; }
+.gsort-pick { min-height:44px; padding:6px 8px; border:1px solid var(--gdesign-control); border-radius:8px; background:var(--surface); color:var(--ink); font:inherit; font-weight:750; line-height:1.25; cursor:pointer; }
+.gsort-pick:hover:not(:disabled) { border-color:var(--accent); background:var(--accent-soft); }
+.gsort-pick[aria-pressed="true"] { border-color:var(--accent); background:var(--accent); color:var(--on-accent); }
+.gsort-pick:disabled { cursor:default; border-color:var(--gdesign-paper-line); background:none; color:var(--muted); opacity:1; }
+.gsort-pick[aria-pressed="true"]:disabled { border-color:var(--gdesign-bad-text); background:var(--bad-soft); color:var(--gdesign-bad-text); }
+.gsort-pick.is-answer:disabled { border-color:var(--gdesign-good-text); background:var(--good-soft); color:var(--gdesign-good-text); }
+.gsort-note { font-size:15px; }
+.gsort-card.is-right .gsort-note b { color:var(--gdesign-good-text); }
+.gsort-card.is-wrong .gsort-note b { color:var(--gdesign-bad-text); }
+.gsort-card.is-wrong { border-color:var(--gdesign-bad-text); }
+
+.gsituations { display:grid; gap:12px; }
+.gsituation { display:grid; gap:6px; }
+.gsituation + .gsituation { padding-top:12px; border-top:1px solid var(--gdesign-paper-line); }
+.gsituation .ggap-line { font-size:21px; font-weight:700; }
+.gplayer .gsituation-when { font-size:16px; font-weight:500; line-height:1.45; }
+
+.gown { display:grid; gap:10px; }
+.gplayer[data-gdesign="bc"] .gown-input { width:100%; min-height:128px; text-align:left; font-size:18px; line-height:1.5; resize:vertical; }
+.gown-scope { font-size:14px; }
+.gown-text { margin:0; padding:12px 14px; border-radius:10px; background:var(--surface); border:1px solid var(--gdesign-paper-line); font-size:17px; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.gneeds, .gown-errors { display:grid; gap:4px; margin:0; padding:0; list-style:none; font-size:15px; }
+.gneeds li { position:relative; padding-left:26px; }
+.gneeds li::before { content:""; position:absolute; left:2px; top:.24em; width:16px; height:16px; border:2px solid var(--gdesign-control); border-radius:50%; }
+.gneeds li.is-done { color:var(--gdesign-good-text); font-weight:750; }
+.gneeds li.is-done::before { border-color:var(--gdesign-good-text); background:radial-gradient(circle,var(--gdesign-good-text) 0 45%,transparent 50%); }
+.gneed-count { color:var(--muted); white-space:nowrap; }
+.pfoot .fb .gown-errors b:first-child { color:var(--gdesign-bad-text); }
+.pfoot.almost .gtry h3, .pfoot.bad .gtry h3 { margin-bottom:2px; }
+/* Разбор и подсказка занимают низ экрана: лента уступает место, чтобы ответ и поле остались на виду. */
+.gplayer[data-gdesign="bc"]:has(.pfoot .fb) .gthread { max-height:min(30dvh,300px); }
+.gplayer[data-gdesign="bc"].is-short .gthread { max-height:22dvh; }
+.gplayer[data-gdesign="bc"].is-short .gown-input { min-height:84px; }
+@media (max-width:380px) {
+  .gsort-pick { font-size:15px; padding-inline:4px; }
+}
 /* Справочник грамматики: темы, сравнения и страницы глаголов. Прогресс уроков сюда не относится. */
 main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 .ref-page { --ref-special: #8f4c00; --ref-t4: color-mix(in srgb, #ee7b3c 24%, var(--surface)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
@@ -3491,7 +3590,7 @@ function grammarRecordingId(text) {
 function audioId(text, voice) {
   const key = clean(text), spoken = voice ? `@${voice}|${key}` : null;
   const recorded = LESSONS[S?.li]?.recordedAudio;
-  const grammarRecording = grammarRecordingId(key);
+  const grammarRecording = grammarRecordingId(key) || (typeof gUnit === "function" ? gUnit()?.voiceAudio?.[key] : null);
   const referenceRecording = typeof view !== "undefined" && view.tab === "grammar-reference" ? COURSE.grammarReference?.audio?.[key] : null;
   return grammarRecording || referenceRecording || (spoken && (recorded?.[spoken] || AUDIO[spoken])) || recorded?.[key] || AUDIO[key] || null;
 }
@@ -3980,7 +4079,7 @@ function openSteps(b, li, k) {
     const chat = { id, k: t, n, who: b.who, cast: b.cast, title: b.title }, base = { chat, line: it.line, title: b.title, explain: it.explain, ...refsOf(it, li, b) };
     const key = `${id}|${t}`;
     if (it.kind === "build") return { ...base, type: "build", es: it.es, ru: it.ru, task: it.task, alt: it.alt, extra: it.extra, key };
-    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
+    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, also: it.also, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
     if (it.kind === "choose") {
       const order = shuffle(it.o.map((_, j) => j));
       return { ...base, type: "mc", mode: "choose", q: it.task, html: true, options: order.map(j => it.o[j][0]), plain: order.map(j => it.o[j][1]),
@@ -3994,11 +4093,11 @@ function openSteps(b, li, k) {
 // Лента разговора: реплики собеседника и ответы ученика (свой верный ответ или образец), по ходам.
 const chatVoice = st => st.chat?.cast?.[st.chat.who] || {};
 function chatRecord(st, s) {
-  const own = ["good", "helped"].includes(s.result);
+  const own = s.result === "good";
   let me = st.type === "build" ? st.es : st.type === "mc" ? st.plain[st.correct]
     : st.type === "write" ? (own && s.match ? s.match : st.a[0])
-    : own && s.passed ? String(s.value || "").trim() : st.sample;
-  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !(own && (st.type !== "compose" || s.passed)) };
+    : own ? String(s.value || "").trim() : st.sample;
+  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !own };
 }
 function convHTML(st, all = false) {
   if (!st.chat) return "";
@@ -4213,7 +4312,7 @@ function saveLessonDraft() {
   try {
     localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify({
       id: L.id, v: L.version || 1, n: S.steps.length, at: S.at,
-      firstTry: S.firstTry, fixed: S.fixed, graded: S.graded,
+      graded: S.graded,
       noAudio: S.noAudio, noAudioUsed: S.noAudioUsed, outcomes: S.outcomes,
     }));
   } catch (e) {}
@@ -4241,8 +4340,6 @@ function applyLessonDraft(L, opts) {
   }
   if (d.at >= S.steps.length) return;
   S.at = d.at;
-  S.firstTry = d.firstTry || 0;
-  S.fixed = d.fixed || 0;
   S.graded = d.graded || 0;
   S.noAudio = !!d.noAudio;
   S.noAudioUsed = d.noAudioUsed || 0;
@@ -4252,7 +4349,7 @@ function applyLessonDraft(L, opts) {
 }
 // Новое занятие: счётчики результата. outcomes — исходы первых попыток (для итога, контроля и навыков).
 function newSession(props) {
-  return { at: 0, firstTry: 0, graded: 0, fixed: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
+  return { at: 0, graded: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
@@ -4272,6 +4369,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
     format:T.format, explain, mistakes:{}, ...more});
+  // Другие верные переводы карточки (content/site/synonyms.yaml): в примере — только те, что подходят к фразе.
+  const also = w.also || [], fit = (w.fit || []).map(k => also[k]);
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1 && !recall) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -4279,7 +4378,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at+lead) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es.slice(lead),
-        T.gap + " · " + esc(w.ru), {bare:true});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
+        T.gap + " · " + esc(w.ru), {bare:true, also:fit.map(x => lead ? x.replace(GAP_ARTICLE, "") : x)});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
@@ -4289,8 +4388,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
     const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
     if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img:w.es}});
-    return input(prompt,w.es,title,{img:w.es});
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],also,show:w.es,title,img:w.es}});
+    return input(prompt,w.es,title,{img:w.es,also});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -4449,10 +4548,12 @@ function lev(a, b) {
   return d[b.length];
 }
 const flatW = w => wFlat(w);
+// Все принимаемые ответы: образцы автора (a — их показываем и озвучиваем) и ещё верные варианты (also — только сравниваем).
+const accepted = st => st.also?.length ? st.a.concat(st.also) : st.a.slice();
 function nearestAnswer(st, got) {
   const gw = got.split(" ");
   const cost = x => { const aw = wNorm(x).split(" "); return lev(aw.map(flatW).join(" "), gw.map(flatW).join(" ")) + Math.abs(aw.length - gw.length); };
-  return st.a.slice().sort((x, y) => cost(x) - cost(y))[0];
+  return accepted(st).filter(x => !x.includes("{")).sort((x, y) => cost(x) - cost(y))[0];
 }
 function articleWhy(aw, gw) {
   const want = aw[0], had = gw[0], many = /s$/.test(want);
@@ -4461,12 +4562,14 @@ function articleWhy(aw, gw) {
   return "Слово верное, а артикль другой: проверьте род и число слова.";
 }
 const whyHTML = w => w && typeof w === "object" ? w.html : esc(w || "");
+const knownMistake = (st, got) => Object.entries(st.mistakes || {}).find(([k]) => wFlat(wNorm(k)) === wFlat(got))?.[1] || "";
 function writeWhy(st, typed) {
-  const got = wNorm(typed), gw = got.split(" ");
-  for (const [k, msg] of Object.entries(st.mistakes || {})) if (wFlat(wNorm(k)) === wFlat(got)) return { html: msg };
-  if (st.a.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
-  if (st.a.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
-  if (st.a.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
+  const got = wNorm(typed), gw = got.split(" "), all = accepted(st);
+  const known = knownMistake(st, got);
+  if (known) return { html: known };
+  if (all.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
+  if (all.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
+  if (all.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
   const best = nearestAnswer(st, got), a = wNorm(best), aw = a.split(" ");
   const same = (x, y) => x.map(flatW).join(" ") === y.map(flatW).join(" ");
   const accentToo = (x, y) => x.join(" ") !== y.join(" ") ? " И проверьте знак ударения." : "";
@@ -4490,13 +4593,16 @@ function writeWhy(st, typed) {
     if ([...aw].map(flatW).sort().join(" ") === [...gw].map(flatW).sort().join(" ")) return "Все слова верные. Измените порядок слов.";
   }
   // Число слов называем, только если ни один допустимый ответ не совпадает по длине с ответом ученика.
-  const lens = st.a.map(x => wNorm(x).split(" ").length);
-  if (!lens.includes(gw.length)) {
+  const lens = all.map(x => wNorm(x).split(" ").length);
+  // …и только если слова ученика есть в верном ответе: иначе он написал другое выражение, а не потерял слово.
+  const flat = x => wNorm(x).split(" ").map(flatW), mine = new Set(gw.map(flatW)), theirs = new Set(all.flatMap(flat));
+  const related = [...mine].every(w => theirs.has(w)) || all.some(x => flat(x).every(w => mine.has(w)));
+  if (related && !lens.includes(gw.length)) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }
   if (/^(только пропущенное слово или выражение|(слово|выражение) без артикля)$/.test(st.format)) {
-    const initial = aw[0].match(/[a-záéíóúüñ]/i)?.[0];
+    const initial = wNorm(st.a[0]).match(/[a-záéíóúüñ]/i)?.[0];
     if (initial) return `Для этого пропуска подойдёт ответ на «${initial}». Перечитайте реплику с русской подсказкой.`;
   }
   return "Пока не так.";
@@ -4513,16 +4619,16 @@ const AS_NORM = {
 // Артикль, который стоит в фразе прямо перед пропуском: «¿La ___?» → «la».
 const shownArticle = q => String(q || "").replace(/<[^>]*>/g, " ").match(/(?:^|[^\p{L}])(el|la|los|las|un|una|unos|unas)\s+_{2,}/iu)?.[1].toLowerCase() || "";
 function writeResult(st, typed) {
-  const got = wNorm(typed);
-  const exact = st.a.find(x => wNorm(x) === got);
+  const got = wNorm(typed), all = accepted(st);
+  const exact = all.find(x => wNorm(x) === got);
   if (exact) return { ok: true, match: exact };
   const norm = AS_NORM[st.as];
   if (norm && /\d/.test(typed) && norm(typed)) {
-    const same = st.a.find(x => /\d/.test(x) && norm(x) === norm(typed));
+    const same = all.find(x => /\d/.test(x) && norm(x) === norm(typed));
     if (same) return { ok: true, match: same };
   }
   if (st.accents !== "strict") {
-    const near = st.a.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
+    const near = all.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
     if (near) return { ok: true, almost: true, match: near };
   }
   // Артикль уже стоит в фразе перед пропуском («¿La ___?»), а ученик написал его ещё раз: ответ верный.
@@ -4531,12 +4637,15 @@ function writeResult(st, typed) {
     const r = writeResult({ ...st, q: "" }, got.slice(shown.length + 1));
     if (r.ok) return { ...r, twice: shown };
   }
+  // Та же фраза, записанная иначе (answer_forms.js). Ошибку, которую предусмотрел автор, это не отменяет.
+  const loose = knownMistake(st, got) ? null : sameAnswer(st, typed, all);
+  if (loose) return loose;
   return { ok: false, why: writeWhy(st, typed) };
 }
 // Только одно пропущенное слово. Сначала writeResult проверяет все допустимые ответы.
 function missingArticle(st, typed) {
   const got = wNorm(typed).split(" ");
-  for (const match of st.a) {
+  for (const match of accepted(st)) {
     const words = wNorm(match).split(" ");
     if (words.length !== got.length + 1) continue;
     const i = words.findIndex((w, k) => w !== got[k]);
@@ -4657,7 +4766,7 @@ const ruleHTML = st => {
 };
 // Источник задания (диалог, текст или условие миссии) прямо в задании: «Слушать ещё раз» и «Показать диалог».
 // Повторное прослушивание ошибкой не считается. Текст скрытого (слухового) диалога до ответа — только явная
-// подсказка: задание засчитывается «с подсказкой». Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
+// подсказка (исход helped). Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
 const srcOf = st => st.src != null ? LESSONS[st.li]?.blocks[st.src] : null;
 function srcPanel(st) {
   const b = srcOf(st);
@@ -4711,7 +4820,7 @@ function altStep(st) {
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
              correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
-  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
+  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, also: na.also, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
 }
 function useNoAudio() {
@@ -4794,12 +4903,12 @@ const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"
 const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
 
 // Самостоятельная ошибка возвращается в конце урока в другом виде, как в Busuu: «Что значит» → «Как по-испански»
-// → на слух; у викторины перемешиваются варианты. Повтор в счёт «с первой попытки» не идёт.
+// → на слух; у викторины перемешиваются варианты. Верный ответ на повторе засчитывает задание (of — его исход).
 // Вопрос к источнику в конец урока не уходит: он повторяется сразу после своей группы, с открытым источником.
 function retryOf(st) {
   if (!st.practice && st.word && NEXT_MODE[st.mode]) {
     const q = wordQuestion(st.word, S.pool, NEXT_MODE[st.mode]);
-    if (q) return { ...q, retry: true };
+    if (q) return { ...q, retry: true, of: st.of };
   }
   if (st.type === "mc") {
     const order = shuffle(st.options.map((_, k) => k));
@@ -4809,29 +4918,32 @@ function retryOf(st) {
   return { ...st, retry: true };
 }
 // Итог задания — то, что ученик в итоге сделал, а не первая ошибка:
-//   good     — решил сам (в том числе исправив свою ошибку: зелёный, звук успеха, пометка «Исправлена 1 ошибка»);
-//   helped   — решил с подсказкой (плитка, первые буквы, текст скрытого аудио): жёлтый;
-//   revealed — ответ показала система: не засчитано как самостоятельное;
+//   good     — ответ верный, в том числе после своей ошибки или подсказки: зелёный, звук успеха, без счёта ошибок
+//              и подсказок (просьба автора 27 декабря 2026: случайное нажатие — не ошибка);
+//   helped   — письмо не выполнило условия и со второй попытки, показан образец: жёлтый;
+//   revealed — ответ показала система, ученик его не дал;
 //   bad      — ошибка.
-// ok — с первой попытки, без ошибок и подсказок: «с первой попытки» и звёзды считаются отдельно.
-// Исход первой попытки (first / fixed / helped / revealed / bad) идёт в итог контроля и в повторение навыков.
+// solved — ответ в итоге верный: по нему процент и звёзды урока и тестов тем. Исход первой попытки (first / fixed /
+// helped / revealed / bad) ученику в уроке не показываем: он нужен для балла контроля и повторения навыков.
 function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false, partial = false } = {}) {
   const s = S.state;
   helped = helped || !!s.peek || !!s.helps;
-  s.result = revealed ? "revealed" : partial ? "partial" : solved ? (helped ? "helped" : "good") : "bad";
+  s.result = revealed ? "revealed" : partial ? "partial" : !solved ? "bad" : st.type === "compose" && !s.passed ? "helped" : "good";
   if (ok && helped) ok = false;
   if (st.chat) { requeue = false; chatRecord(st, s); }
-  const outcome = ok ? "first" : s.result === "good" ? "fixed" : partial && helped ? "helped" : s.result;
+  const right = s.result === "good";
+  const outcome = ok ? "first" : right ? (helped ? "helped" : "fixed") : partial && helped ? "helped" : s.result;
+  if (st.of && right && !S.check) st.of.solved = true;   // в тестах неверный ответ остаётся неверным и после повтора
   if (!st.retry && !S.seen.has(st)) {
-    S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
+    S.seen.add(st); S.graded++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
     if (S.noAudio && srcOf(st)?.hidden) st.noaudioUsed = true;   // скрытый диалог прочитан, а не услышан
-    S.outcomes.push({ outcome, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
-
+    S.outcomes.push({ outcome, solved: right, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
+    st.of = S.outcomes.at(-1);
   }
   s.requeued = "";
   // Контроль — проверка, ошибки в нём не переспрашиваются; в тренировке ошибка возвращается один раз, не по кругу.
-  if (!ok && !["good", "helped"].includes(s.result) && requeue && !st.retry && S.check !== "control") {
+  if (!right && requeue && !st.retry && S.check !== "control") {
     const again = retryOf(st);
     if (isCtx(st)) {
       let at = S.at + 1;   // сразу после своей группы вопросов к тому же источнику
@@ -4841,15 +4953,15 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
       s.requeued = "near";
     } else { S.steps.push(again); s.requeued = "end"; }
   }
-  if (s.result === "good" || s.result === "helped") say(solvedSay(st));
+  if (right) say(solvedSay(st));
   render();
-  sfx(s.result === "good" ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
+  sfx(right ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
   // Автор просил без автоперехода: и после верного ответа — «Продолжить» и пояснение (пример, «На заметку»).
 }
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return (s.cands?.[0] || tokens(st)).join(" ");
+  if (st.type === "build") return builtPhrase(st, s);
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {
@@ -4923,17 +5035,21 @@ function enterStep() {
   if (st.type === "sort") saySortItem();
 }
 // Итог занятия. Ноль оценённых заданий — не 100 %, а «не засчитано» (например, урок только на слух без звука).
-// Контроль (check: control — итоги A0 и A1; soft — тесты тем): балл 1 / 0,5 / 0,25 / 0 за первую попытку
+// Контроль (check: control — итоги уровней): балл 1 / 0,5 / 0,25 / 0 за первую попытку
 // (с первого раза / исправил сам / с подсказкой / показан ответ или ошибка), порог PASS. Не сдан control — урок
-// не засчитан, следующий закрыт с объяснением; не сдан soft — честная оценка, но дальше пускаем.
+// не засчитан, следующий закрыт с объяснением. Уроки и тесты тем (soft) — по итоговому ответу: доля заданий, где
+// он верный (isSolved); не сдан soft — честная оценка, но дальше пускаем.
 const PASS = 0.8;
+const isSolved = o => o.solved ?? ["first", "fixed", "helped"].includes(o.outcome);   // черновики до 27 декабря — без solved
+const solvedShare = outcomes => outcomes.length ? outcomes.filter(isSolved).length / outcomes.length : 0;
 const scoreOf = outcomes => outcomes.length ? outcomes.reduce((a, o) => a + OUTCOME_SCORE[o.outcome], 0) / outcomes.length : 0;
 // «По темам» на экране итога: строка на навык. Навыки, которые проверены одними и теми же заданиями, — одна строка
-// (с двумя заголовками). Ошибка — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно); исправил сам —
-// верно. Тема слабая (красная, ✗), только когда ошибок в ней не меньше двух и верно не больше одного задания: одна
+// (с двумя заголовками). Ошибка в контроле — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно);
+// исправил сам — верно. В тесте темы ошибка — только ответ, который остался неверным. Тема слабая (красная, ✗), только
+// когда ошибок в ней не меньше двух и верно не больше одного задания: одна
 // случайная ошибка из двух — «повторить» (жёлтая, ↻), а не «слабо» (аудит MYTHOS, SYS-06). Без ошибок — ✓.
-const isWrong = o => OUTCOME_SCORE[o.outcome] < 0.5;
-function topics(outcomes) {
+function topics(outcomes, exam) {
+  const isWrong = o => exam ? OUTCOME_SCORE[o.outcome] < 0.5 : !isSolved(o);
   const by = {}, rows = new Map();
   outcomes.forEach((o, k) => { for (const tag of o.skill?.length ? o.skill : ["_"]) (by[tag] = by[tag] || []).push(k); });
   for (const [tag, ks] of Object.entries(by)) {
@@ -4941,7 +5057,7 @@ function topics(outcomes) {
     const key = ks.join(","), row = rows.get(key), li = skillLesson(tag);
     if (row) { row.tags.push(tag); row.title += " · " + SKILLS[tag].title; if (row.li < 0) row.li = li; continue; }
     const list = ks.map(k => outcomes[k]), wrong = list.filter(isWrong).length;
-    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: scoreOf(list), n: list.length, wrong,
+    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: exam ? scoreOf(list) : solvedShare(list), n: list.length, wrong,
                     weak: wrong >= 2 && list.length - wrong <= 1, li });
   }
   return [...rows.values()].sort((a, b) => b.weak - a.weak || !a.wrong - !b.wrong || a.score - b.score);
@@ -5021,7 +5137,7 @@ function finishPlacement() {
 
 function finish() {
   if (S.kind === "placement") return finishPlacement();
-  const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
+  const n = S.outcomes.length, exam = S.check === "control", acc = solvedShare(S.outcomes), score = exam ? scoreOf(S.outcomes) : acc;
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
@@ -5050,10 +5166,220 @@ function finish() {
   if (token && Date.now() - sync.last > 60e3) push(true);
   S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
-        topics: topics(S.outcomes), fixed: S.fixed };
+        topics: topics(S.outcomes, exam), reduced: exam && S.outcomes.some(o => ["fixed", "helped"].includes(o.outcome)) };
   render();
 }
 
+/* ================================================================ та же фраза в другой записи */
+// Ученик часто пишет верный ответ чуть иначе, чем автор: «Hola, …», «Yo vivo…» вместо «Vivo…», «…, por favor»,
+// «Mañana trabajo» вместо «Trabajo mañana», «32 años» вместо «treinta y dos años», всю фразу вместо пропуска.
+// Здесь это описано один раз для всего курса. Правило: разбирается только то, что не меняет ни смысл, ни
+// грамматику; слово, которого требует условие (gracias, por favor, артикль), остаётся обязательным.
+const AF = (() => {
+  const set = s => new Set(s.split(" "));
+  const NUM = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiuno veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve".split(" ");
+  const TENS = { 3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa" };
+  const HUND = ["", "ciento", "doscientos", "trescientos", "cuatrocientos", "quinientos", "seiscientos", "setecientos", "ochocientos", "novecientos"];
+  const words = n => n < 30 ? NUM[n] : n < 100 ? TENS[Math.floor(n / 10)] + (n % 10 ? " y " + NUM[n % 10] : "")
+    : n === 100 ? "cien" : n < 1000 ? HUND[Math.floor(n / 100)] + (n % 100 ? " " + words(n % 100) : "")
+    : (n < 2000 ? "mil" : words(Math.floor(n / 1000)) + " mil") + (n % 1000 ? " " + words(n % 1000) : "");
+  // Одно слово в двух написаниях.
+  const SAME = { ud: "usted", vd: "usted", uds: "ustedes", vds: "ustedes", sr: "señor", sra: "señora", srta: "señorita", dr: "doctor", dra: "doctora",
+                 quizás: "quizá", quizas: "quiza", kyiv: "kiev", kiiv: "kiev", quiosco: "kiosco", yogurt: "yogur" };
+  const canon = t => (" " + t.split(" ").map(w => SAME[w] || w).join(" ") + " ")
+    .replace(/ a (d[oó]nde) /g, " a$1 ").replace(/ en seguida /g, " enseguida ").replace(/ así que /g, " así que ").trim();
+  // hablara = hablase, tuviera = tuviese: обе формы Imperfecto de Subjuntivo верны всегда.
+  const NOT_VERB = set("para clara cara rara vara primera segunda espera manera madera cartera carretera camarera soltera frontera cualquiera afuera");
+  const toSe = t => t.split(" ").map(w => w.length < 5 || NOT_VERB.has(w) ? w
+    : w.replace(/^(.*(?:a|ie|[yjñ]e|u?e|[áé]))r(a|as|amos|ais|an)$/, (m, stem, end) => stem + "s" + end.replace(/^a/, "e"))).join(" ");
+
+  // Кто говорит и кому: слова, по которым видно «ты» или «вы».
+  const TU = /(^| )(tú|te|ti|tu|tus|contigo|puedes|podrías|tienes|quieres|sabes|eres|estás|vas|dime|dame|ponme|vives|haces|vienes|oye)( |$)/;
+  const USTED = /(^| )(usted|ustedes|señor|señora|puede|podría|pueden|podrían|tiene|tienen|sabe|quiere|deme|póngame|dígame|tráigame|le|su|sus)( |$)/;
+  const cyr = w => new RegExp(`(^|[^а-яё])(${w})(?![а-яё])`, "i");
+  const RU = { yo: cyr("я|меня|мне|мной|мой|моя|моё|мои|себе"), él: cyr("он|его|ему"), ella: cyr("она|её|ей"), ellos: cyr("они|их|им"),
+               usted: /«вы»|на вы(?![а-яё])|usted/i, formal: cyr("вы|вас|вам|ваш|ваша|ваше|ваши") };
+  const CLITIC = set("no ya también tampoco siempre nunca casi solo me te se lo la le los las les nos os normalmente hoy ahora aún todavía");
+  const YO_IRR = set("sé he hube fui vi di hice puse quise vine dije tuve estuve pude supe traje anduve conduje traduje");
+  const EL_IRR = set("puso hizo quiso vino dijo tuvo estuvo pudo supo trajo anduvo condujo tradujo hubo cupo produjo redujo propuso supuso mantuvo obtuvo detuvo contuvo deshizo impuso compuso expuso sostuvo distrajo introdujo contrajo");
+  const YO_OR_EL = /(aba|ía|iera|[yj]era|[^p]ara|iese|ase)$|^(iba|era|haya|esté|sea|vaya)$/;
+  const person = v => v === "es" || EL_IRR.has(v) ? "él" : YO_IRR.has(v) || /(o|oy|é|í)$/.test(v) && !/^(no|lo|yo|como|cuando|pero|aquí|allí|así|café|sí)$/.test(v) ? "yo"
+    : /(mos)$/.test(v) ? "nosotros" : /([áéí]is|ís|steis)$/.test(v) ? "vosotros" : /(as|es|ás|és|ste)$/.test(v) ? "tú"
+    : /n$/.test(v) ? "ellos" : /[aáeéó]$/.test(v) ? "él" : "";
+  // Не личная форма глагола: инфинитив, герундий, причастие, приказ со слитным местоимением, существительное.
+  const PRESENT_IDO = set("mido pido decido olvido coincido despido divido impido cuido descuido resido presido");
+  const NOT_PERSONAL = /[aeií]r(se|me|te|nos|os|lo|la|le|los|las|les)?$|(ando|iendo|yendo)$|[^n]ado$|(ada|id[oa]s?|ados|adas)$|[áéíóú][a-zñü]*(me|te|se|lo|la|le|nos|los|las|les)$/;
+  const isVerb = (v, sure) => {
+    if (YO_IRR.has(v) || PRESENT_IDO.has(v) || YO_OR_EL.test(v) && !sure) return true;
+    if (NOT_PERSONAL.test(v)) return false;
+    const pos = WORDS.get(FORMS[v])?.pos || WORDS.get(v)?.pos;
+    return pos ? pos === "verb" : !sure && !COMMON_ES.has(v);
+  };
+  const LIKE_VERB = /^(gust|encant|duel|dol|interes|parec|apetec|qued|import|molest|falt|cuest)/;
+  const PRON = { yo: "yo", tú: "tú", nosotros: "nosotros", nosotras: "nosotros", vosotros: "vosotros", vosotras: "vosotros",
+                 él: "él", ella: "él", usted: "él", ellos: "ellos", ellas: "ellos", ustedes: "ellos" };
+  // Подлежащее-местоимение согласовано с соседним глаголом: только тогда его можно и сказать, и опустить.
+  function agrees(ws, i, ru, sure) {
+    let j = i + 1;
+    while (j < ws.length - 1 && CLITIC.has(ws[j])) j++;
+    const want = PRON[ws[i]], next = ws[j] || "", prev = ws[i - 1] || "";
+    if (PRON[ws[i + 1]] || LIKE_VERB.test(next) && ws.slice(i + 1, j).some(w => /^(me|te|le|nos|os|les)$/.test(w))) return false;
+    const fits = v => v && isVerb(v, sure) && (person(v) === want && !(want === "yo" && ws[j - 1] === "se") || want === "él" && YO_OR_EL.test(v) || want === "yo" && YO_OR_EL.test(v) && RU.yo.test(ru));
+    return fits(next) || i > 0 && fits(prev);
+  }
+  const withoutPron = (t, ru, may, sure) => {
+    const ws = t.split(" "), out = [];
+    ws.forEach((w, i) => { if (PRON[w] && ws.length > 1 && may(w) && agrees(ws, i, ru, sure)) out.push(ws.filter((_, k) => k !== i).join(" ")); });
+    return out;
+  };
+  const LIKE = "(?:gust|encant|duel|dol|interes|parec|apetec|qued|import|molest|falt|cuest|da|cae|va)";
+  const MI = new RegExp(`^((?:s[ií]|no|pero|pues) )?a (?:mí|ti|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes) ((?:no |también |tampoco |ya )?(?:me|te|le|nos|os|les) ${LIKE})`);
+  const withoutMi = t => MI.test(t) ? [t.replace(MI, "$1$2")] : [];
+
+  // Обстоятельство времени свободно стоит в начале и в конце простой фразы.
+  const WHEN = ("hoy|ahora|ahora mismo|mañana|mañana por la mañana|mañana por la tarde|mañana por la noche|ayer|anoche|anteayer|normalmente|generalmente|a veces|"
+    + "a menudo|todos los días|cada día|cada semana|esta mañana|esta tarde|esta noche|esta semana|este mes|este año|este verano|este fin de semana|los fines de semana|"
+    + "la semana que viene|el año pasado|el mes pasado|la semana pasada|el mes que viene|el año que viene|en verano|en invierno|en otoño|en primavera|"
+    + "por la mañana|por la tarde|por la noche|después|luego|también|"
+    + ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"].map(d => `el ${d}|los ${/s$/.test(d) ? d : d + "s"}`).join("|")).split("|").sort((a, b) => b.length - a.length);
+  function moved(t) {
+    if (/(^| )(y|pero|porque|que|si|cuando|aunque|o|ni|sino|como)( |$)/.test(t)) return [];
+    const pre = t.match(/^(sí|no(?= no )) /)?.[0] || "", body = t.slice(pre.length), out = [];
+    for (const w of WHEN) {
+      if (body.startsWith(w + " ") && body.split(" ").length - w.split(" ").length >= 1) { out.push(pre + body.slice(w.length + 1) + " " + w); break; }
+    }
+    for (const w of WHEN) {
+      if (body.endsWith(" " + w)) { out.push(pre + w + " " + body.slice(0, -w.length - 1)); break; }
+    }
+    return out;
+  }
+  return { set, words, canon, toSe, TU, USTED, RU, PRON, agrees, withoutPron, withoutMi, moved };
+})();
+
+// Метки автора в also: {nombre}, {lugar}, {hora}, {fecha} — любое имя, место, время или дата в этой части ответа.
+const AF_MONTHS = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
+const AF_NUM = `(?:\\d{1,2}|${[...Array(60).keys()].slice(1).map(n => wFlat(AF.words(n))).sort((a, b) => b.length - a.length).join("|")}|una|veintiuna)`;
+const AF_MARK = {
+  nombre: "[a-zñü]+(?: [a-zñü]+)?", lugar: "(?:(?:el|la|los|las) )?[a-zñü]+(?: [a-zñü]+){0,2}",
+  hora: `(?:a la una|a la 1|a las ${AF_NUM})(?: (?:y|menos) (?:media|cuarto|${AF_NUM})| \\d{2})?(?: en punto)?(?: de la (?:manana|mañana|tarde|noche))?`,
+  fecha: `(?:primero|${AF_NUM}) de (?:${AF_MONTHS})`,
+};
+function matchesMark(pattern, typed) {
+  const marks = [];
+  const rx = wNormMarks(pattern).split(/\{(\w+)\}/).map((part, i) => i % 2 ? (marks.push(part), `(${AF_MARK[part]})`) : part.replace(/[.*+?^$()|[\]\\]/g, "\\$&")).join("");
+  const m = wFlat(wNorm(typed)).match(new RegExp(`^${rx}$`));
+  // Имя и место — слово, которого нет в курсе как обычного: «Me llamo bien» именем не считается.
+  return !!m && marks.every((k, i) => !["nombre", "lugar"].includes(k)
+    || m[i + 1].split(" ").some(w => !["de", "el", "la", "los", "las"].includes(w) && !(FORMS[w] || COMMON_ES.has(w) || WORDS.get(w)?.srs)));
+}
+const wNormMarks = p => wFlat(p.split(/(\{\w+\})/).map((x, i) => i % 2 ? x : (/^\s/.test(x) ? " " : "") + wNorm(x) + (/\s$/.test(x) ? " " : "")).join(""));
+
+// Пропуск: ученик написал слово вместе с соседними словами фразы или всю фразу целиком.
+function aroundGap(st, got, all) {
+  const text = String(st.q || "").replace(/<[^>]*>/g, " ").replace(/\([^)]*\)/g, " "), at = text.search(/_{2,}/);
+  if (at < 0) return null;
+  const latin = s => wNorm(s).split(" ").filter(Boolean);
+  const before = latin(text.slice(0, at).split(/[А-Яа-яЁё→=]/).pop()), after = latin(text.slice(at).replace(/^_+/, "").split(/[А-Яа-яЁё→=]|_{2,}/)[0]);
+  const gw = got.split(" ");
+  for (const x of all) {
+    const xw = wNorm(x).split(" "), extra = gw.length - xw.length;
+    if (extra < 1) continue;
+    for (let l = Math.min(extra, before.length); l >= 0; l--) {
+      const r = extra - l;
+      if (r > after.length) break;
+      const full = [...before.slice(before.length - l), ...xw, ...after.slice(0, r)].join(" ");
+      if (wFlat(full) === wFlat(got) && !accentChangesMeaning(full, got)) return { ok: true, almost: full !== got, match: x };
+    }
+  }
+  return null;
+}
+
+// Необязательные слова вокруг фразы. Каждое снимается, только если подходит и к вопросу, и к найденному ответу.
+function trims(raw, st, all) {
+  const strip = s => String(s || "").replace(/<[^>]*>/g, " ");
+  const line = st.line ? strip(st.line[1]) : "", q = strip(st.q), ru = q + " " + (st.line ? strip(st.line[2]) : ""), scene = line + " " + q;
+  const asked = scene.match(/¿[^?]*\?/g) || [], last = asked[asked.length - 1] || "";
+  const yesNo = !!last && !/^¿(?:[^,?]*, ?)?(?:a|de|con|en|por|para|desde|hasta)? ?(?:qué|quién|quiénes|cuál|cuáles|cómo|cuándo|cuánt[oa]s?|dónde|adónde)(?![a-záéíóúñ])/i.test(last);
+  const names = new Set((scene.match(/(?<![a-záéíóúñ])[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+/g) || []).map(wNorm));
+  const long = a => a.split(" ").length >= 3, isQ = a => /[¿?]/.test(a.raw);
+  const please = a => all.some(x => /por favor/i.test(x)) || /попрос|закаж|пожалуйст|просьб/i.test(ru) || /(camarer|dependient|vendedor)[oa]?:/i.test(scene)
+    || isQ(a) && /(^| )(puede|podría|puedes|podrías|pone|trae|da|dice|dónde|cuánto|hora|hay|tiene|nombre|teléfono|escribe|importa|importaría)( |$)/.test(a.t);
+  const talk = !!st.line || asked.length > 0 || /спрос|ответьте|попрос|позовите|обратитесь|привет|здравствуй|собеседник|прохож/i.test(ru);
+  const hello = a => long(a.t) && (talk || isQ(a)) && !/^(hola|adiós|hasta|buen[oa]s|chao|nos vemos|gracias|muchas|perdón)( |$)/.test(a.t);
+  const OPEN = [
+    [/^(?:hola|buenos días|buenas tardes|buenas noches|buenas|perdón|bueno|pues|vale|claro) /, hello],
+    [/^(?:perdone|disculpe|oiga) /, a => hello(a) && (isQ(a) || please(a)) && !AF.TU.test(a.t)],
+    [/^(?:perdona|disculpa|oye|mira) /, a => hello(a) && (isQ(a) || please(a)) && !AF.USTED.test(a.t) && !AF.RU.formal.test(ru)],
+    [/^(?:señor|señora|señorita) /, a => long(a.t) && !AF.TU.test(a.t)],
+    [/^sí /, a => yesNo && !/^(no|sí|hola|tampoco|nunca|nada|nadie|ningun[oa]|todavía no|aún no)( |$)/.test(a.t)],
+    [/^no (?=no )/, () => yesNo],
+    [/^por favor /, please],
+  ];
+  const CLOSE = [[/ por favor$/, please], [/ (?:muchas )?gracias$/, a => !!last && !isQ(a) && long(a.t)]];
+  // Обращение по имени из условия: «Ana, …», «…, Ana».
+  const call = raw.match(/^\s*[¿¡]?([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)\s*,/)?.[1], tail = raw.match(/,\s*([A-Za-zÁÉÍÓÚÑáéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)?)\s*[?!.]*\s*$/)?.[1];
+  const named = w => !!w && wNorm(w).split(" ").every(x => names.has(x) || ["señor", "señora", "don", "doña"].includes(x)) && wNorm(w).split(" ").some(x => names.has(x) || /^señora?$/.test(x));
+  const first = { t: wNorm(raw), need: [] }, out = [first];
+  if (named(call)) out.push({ t: first.t.slice(wNorm(call).length + 1), need: [a => long(a.t)] });
+  if (named(tail)) out.push({ t: first.t.slice(0, -wNorm(tail).length - 1), need: [a => long(a.t)] });
+  // por favor можно поставить в начало, в середину и в конец просьбы.
+  if (/(^| )por favor /.test(first.t)) out.push({ t: first.t.replace(/(^| )por favor /, "$1") + " por favor", need: [] });
+  for (let i = 0; i < out.length && out.length < 24; i++) {
+    const c = out[i];
+    for (const [rx, ok] of [...OPEN, ...CLOSE]) {
+      const t = c.t.replace(rx, "").trim();
+      if (t && t !== c.t) out.push({ t, need: [...c.need, ok] });
+    }
+  }
+  return { list: out, ru: q + " " + (st.line ? strip(st.line[2]) : "") };
+}
+
+// Ответ, равный одному из принимаемых: { ok, almost?, match } или null.
+function sameAnswer(st, typed, all) {
+  if (st.as || st.accents === "strict") return null;
+  const got = wNorm(typed), marks = all.filter(x => x.includes("{"));
+  const mark = marks.find(x => matchesMark(x, typed));
+  if (mark) return { ok: true, match: typed.trim() };
+  all = all.filter(x => !x.includes("{"));
+  const gap = /_{2,}/.test(String(st.q || ""));
+  if (gap) { const r = aroundGap(st, got, all); if (r) return r; }
+  const dictation = !!st.say && all.some(x => ` ${wNorm(st.say)} `.includes(` ${wNorm(x)} `));
+  const free = !gap && !dictation, q = String(st.q || "") + " " + (st.format || "");
+  const { list, ru } = free ? trims(typed, st, all) : { list: [{ t: got, need: [] }], ru: q };
+  // Все записи принимаемых ответов: ключ — без ударений, значение — запись и ответ, от которого она произошла.
+  const forms = new Map(), one = all.every(x => !wNorm(x).includes(" "));
+  const put = (t, a) => { const k = wFlat(t); if (!forms.has(k)) forms.set(k, { ...a, form: t }); };
+  for (const raw of all) {
+    const t = AF.canon(wNorm(raw)), a = { raw, t };
+    const own = [t];
+    if (free && !one) {
+      if (!/местоимен|pronombre|подлежащ|sujeto/i.test(q)) own.push(...AF.withoutPron(t, ru, w => /^(yo|tú|nosotr[oa]s|vosotr[oa]s)$/.test(w)));
+      own.push(...own.flatMap(AF.withoutMi));
+      own.push(...own.flatMap(AF.moved));
+    }
+    for (const f of own) { put(f, a); const s = AF.toSe(f); if (s !== f) put(s, a); }
+  }
+  const usted = w => !/^usted/.test(w) || AF.RU.usted.test(ru) || AF.RU.formal.test(ru) || all.some(x => AF.USTED.test(wNorm(x)));
+  const third = w => /^(él|ella|ellos|ellas)$/.test(w) ? AF.RU[w === "ellas" ? "ellos" : w].test(ru) || ` ${wNorm(q)} `.includes(` ${w} `) : true;
+  // В пропуске местоимение уместно, только если он открывает фразу или оно подсказано: «(yo) ___».
+  const opens = !gap || !/[a-záéíóúñ][^А-Яа-яЁё.!?…¿¡»→]*$/i.test(q.replace(/<[^>]*>/g, " ").split(/_{2,}/)[0].replace(/\([^)]*\)/g, " "));
+  const digits = /\d/.test(got) && !/\d/.test(String(st.q || "")) && !/словами|прописью|буквами|en letras|con letras/i.test(q) && all.some(x => wNorm(x).split(" ").length > 2);
+  for (const c of list) {
+    const base = AF.canon(c.t), tries = [base];
+    if (digits) tries.push(...tries.map(t => t.replace(/\d+/g, n => +n < 10000 ? AF.words(+n) : n)));
+    if (digits) tries.push(...tries.map(t => t.replace(/uno(?= [a-zñ])/g, "un").replace(/veintiun(?= )/g, "veintiún")), ...tries.map(t => t.replace(/uno(?= [a-zñ])/g, "una").replace(/cientos(?= )/g, "cientas")));
+    if (!dictation) {
+      if (opens) tries.push(...tries.flatMap(t => AF.withoutPron(t, ru, w => usted(w) && third(w), !free || one)));
+      if (free) { tries.push(...tries.flatMap(AF.withoutMi)); tries.push(...tries.flatMap(AF.moved)); }
+    }
+    for (const t of tries) {
+      const f = forms.get(wFlat(t));
+      if (!f || !c.need.every(ok => ok(f)) || accentChangesMeaning(f.form, t)) continue;
+      return { ok: true, ...(f.form === t ? {} : { almost: true }), match: f.raw };
+    }
+  }
+  return null;
+}
 /* ================================================================ отрисовка: главная */
 /* Значки интерфейса одной толщины: панели, списки и дорожки уроков. */
 const UI_ICONS = {
@@ -5178,8 +5504,8 @@ function grammarFeedbackTitle(result) {
   return result.status==='almost' ? (result.warning?.message || 'Почти правильно!') : result.good ? '✓ Верно' : 'Пока неверно';
 }
 function grammarFeedbackExplanation(q, result) {
-  if(result?.explanation)
-    return result.explanation+(q.explain ? ' '+q.explain : '');
+  if(result?.explanation)   // своё пояснение к ошибке (mistakes) заменяет общее
+    return result.reason==='mistake' ? result.explanation : result.explanation+(q.explain ? ' '+q.explain : '');
   return result?.warning?.explanation || q.explain;
 }
 function grammarChoiceClass(q, value, selected, checked, group={}) {
@@ -5210,8 +5536,9 @@ const G_ACCENT_EXPLANATIONS = {
 function grammarComparisonValue(q,value) {
   const normalized=grammarNormalize(value,q.caseSensitive);
   // Remove only framing punctuation; interior punctuation and all letters stay significant.
+  // Запятую из плиток не поставить, поэтому в сборке она не сравнивается: в answers фраза пишется как положено.
   return q.normalize==='phrase'
-    ? normalized.replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
+    ? (q.tiles ? normalized.replace(/,/g,'') : normalized).replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
     : normalized;
 }
 function grammarAccentPolicy(q,group={}) {
@@ -5255,11 +5582,14 @@ function grammarSemanticAccent(answer,missing) {
 }
 function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGaps) {
   group=group||{};
+  if(q.own)return grammarOwnResult(q,value);
   const entered=grammarComparisonValue(q,value);
   const accepted=q.answers.find(a=>grammarComparisonValue(q,a)===entered);
   if(accepted!==undefined)return grammarAcceptedResult(q,accepted);
-  const wrong={status:'wrong',good:false};
-  if(!manual)return wrong;
+  const variant=gPractice(group) && q.gapParts && gGapVariant(q,value);
+  if(variant)return variant;
+  const known=grammarMistake(q,value,group), wrong={status:'wrong',good:false};
+  if(!manual || known?.reason==='mistake')return {...wrong,...known};
   if(q.caseSensitive && q.answers.some(answer=>grammarComparisonValue(q,answer).toLocaleLowerCase('es')===entered.toLocaleLowerCase('es')))
     return {...wrong,reason:'case',explanation:'Проверь, какие буквы должны быть заглавными, а какие строчными.'};
   const policy=grammarAccentPolicy(q,group);
@@ -5289,7 +5619,7 @@ function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGa
     if(expected!==entered&&skeleton(expected)===skeleton(entered))
       return {...wrong,reason:'letter',explanation:'В испанском ñ отличается от n, а ü от u. Правильная форма: «'+answer+'».'};
   }
-  return wrong;
+  return {...wrong,...known};
 }
 function grammarAccentHint(result) {
   if(result.status!=='almost' || !result.missing?.length)return '';
@@ -5368,8 +5698,6 @@ function grammarForm(unit, group) {
   const optionAttempt=gAttempt(unit,group) || gNewAttempt(group);
   if(gEnsureChoiceOrders(group,optionAttempt) || !gAttempt(unit,group))gStoreAttempt(unit,group,optionAttempt);
   return `<form data-grammar-form="${esc(group.id)}" class="gform">
-    ${group.title === "Мини-проверка" ? "<h4>Мини-проверка</h4>" : ""}
-    ${group.title === "Мини-проверка" && group.instruction ? `<p class="ginstruction">${esc(group.instruction)}</p>` : ""}
     ${best ? `<p class="muted">Лучший результат: ${best.correct} из ${best.total}</p>` : ""}
     ${group.referenceTable ? gReferenceTable(group.referenceTable) : ""}
     ${group.questions.map((q, i) => {
@@ -5398,6 +5726,693 @@ function gradeGrammar(unit, group, values) {
   save();
 }
 
+/* ================================================================ формы прошедших времён в свободном ответе */
+// grammarForms(text) находит в испанском тексте формы пяти прошедших времён и ошибки в них. Нужна для заданий
+// «Скажи о себе» и для пояснений к ошибкам ввода (вопросы с `mistakes`). Оцениваются только формы: ошибкой
+// считается то, чего в испанском точно нет (*he escribido, *hació, *comia). Всё спорное функция не замечает.
+// Возвращает {forms: [{tense, text, at, neg, who}], errors: [{text, fix, note}], soft: [{text, note}]};
+// who — лица, которым подходит форма: 0 yo, 1 tú, 2 él, 3 nosotros, 4 vosotros, 5 ellos.
+const GF_AR = 'hablar trabajar estudiar comprar llamar mirar escuchar viajar visitar cenar desayunar cocinar limpiar lavar duchar levantar acostar despertar preparar tomar esperar entrar quedar pasar pasear bailar cantar nadar jugar llegar pagar apagar sacar buscar tocar aparcar practicar explicar empezar almorzar cruzar organizar comenzar terminar acabar regresar ganar gastar gustar encantar encontrar olvidar dejar llevar ayudar celebrar alquilar reservar contar pensar cerrar sentar casar enamorar mudar trasladar invitar charlar enviar mandar caminar montar descansar probar recordar usar cambiar arreglar necesitar intentar presentar dibujar pintar firmar ahorrar alojar bañar peinar afeitar cuidar cortar tardar tirar robar saltar soñar mostrar volar matricular aprobar faltar enfadar preocupar alegrar llorar gritar besar abrazar felicitar regalar cargar colgar navegar entregar secar pescar colocar equivocar acercar alcanzar lanzar utilizar realizar tropezar costar quemar aterrizar despegar planchar fregar ordenar guardar calentar refugiar divorciar jubilar instalar apuntar bajar subrayar criar plantar crear sonar contestar preguntar echar enseñar acordar quitar parar tratar funcionar disfrutar cansar saludar fumar madrugar dedicar enterar imaginar comprobar chocar prestar girar escapar marchar mejorar participar entrenar asustar tranquilizar desmayar mojar resbalar pelear desear odiar nevar regar empujar atravesar avisar conectar descargar grabar graduar silenciar ladrar merendar aceptar acompañar animar apoyar aprovechar inventar mezclar esquiar acampar continuar marear frenar vomitar engordar adelgazar molestar interesar ocupar señalar rezar negar apostar examinar emocionar'.split(' ');
+const GF_ER = 'comer beber correr aprender comprender vender entender perder volver nacer conocer parecer crecer meter coger recoger romper mover llover doler responder encender atender deber prometer esconder defender suspender devolver resolver ofrecer aparecer desaparecer soler convencer vencer escoger reconocer obedecer sorprender atrever morder recorrer agradecer merecer barrer coser toser depender proteger pertenecer permanecer amanecer anochecer torcer'.split(' ');
+const GF_IR = 'vivir escribir abrir salir recibir subir decidir descubrir asistir compartir ocurrir discutir cubrir sufrir permitir existir añadir aburrir unir reunir partir describir interrumpir dirigir cumplir insistir aplaudir confundir repartir dividir imprimir admitir transmitir surgir exigir acudir prohibir consumir coincidir parir hundir resistir resumir inscribir'.split(' ');
+// -ir с заменой гласной в 3-м лице: pedir → pidió, dormir → durmió.
+const GF_IR_CHANGE = {pedir:'pid',servir:'sirv',repetir:'repit',seguir:'sigu',conseguir:'consigu',vestir:'vist',sentir:'sint',preferir:'prefir',divertir:'divirt',mentir:'mint',despedir:'despid',elegir:'elig',corregir:'corrig',medir:'mid',sugerir:'sugir',convertir:'convirt',rendir:'rind',competir:'compit',hervir:'hirv',advertir:'advirt',arrepentir:'arrepint',perseguir:'persigu',dormir:'durm',morir:'mur'};
+const GF_Y = {leer:'le',creer:'cre',caer:'ca',oír:'o'};
+const GF_UIR = ['construir','destruir','incluir','huir','contribuir','concluir'];
+const GF_STRONG = {tener:'tuv',estar:'estuv',andar:'anduv',poder:'pud',poner:'pus',saber:'sup',haber:'hub',venir:'vin',querer:'quis',hacer:'hic',decir:'dij',traer:'traj',conducir:'conduj',traducir:'traduj',producir:'produj',obtener:'obtuv',mantener:'mantuv',proponer:'propus'};
+const GF_DIPHTHONG = {cerrar:'cierr',pensar:'piens',empezar:'empiez',comenzar:'comienz',despertar:'despiert',sentar:'sient',calentar:'calient',fregar:'frieg',encender:'enciend',perder:'pierd',entender:'entiend',contar:'cuent',encontrar:'encuentr',costar:'cuest',acostar:'acuest',volver:'vuelv',devolver:'devuelv',mover:'muev',doler:'duel',llover:'lluev',jugar:'jueg',recordar:'recuerd',probar:'prueb',soñar:'sueñ',almorzar:'almuerz',mostrar:'muestr',volar:'vuel',colgar:'cuelg',dormir:'duerm',morir:'muer',sentir:'sient',preferir:'prefier',sonar:'suen',acordar:'acuerd',comprobar:'comprueb',nevar:'niev',regar:'rieg',atravesar:'atravies',merendar:'meriend',negar:'nieg',apostar:'apuest',morder:'muerd',torcer:'tuerc'};
+// Другие чередования настоящего времени. В imperfecto основа та же, что в инфинитиве: *quierías, *juegaba, *pidía.
+const GF_PRESENT = {...GF_DIPHTHONG,querer:'quier',poder:'pued',tener:'tien',venir:'vien',soler:'suel',pedir:'pid',servir:'sirv',repetir:'repit',seguir:'sigu',conseguir:'consigu',vestir:'vist',decir:'dic',elegir:'elig'};
+const GF_PARTICIPLES = {hacer:'hecho',ver:'visto',escribir:'escrito',romper:'roto',morir:'muerto',abrir:'abierto',poner:'puesto',volver:'vuelto',decir:'dicho',cubrir:'cubierto',descubrir:'descubierto',resolver:'resuelto',devolver:'devuelto',describir:'descrito',inscribir:'inscrito',proponer:'propuesto'};
+const GF_FALSE_PARTICIPLES = {hacido:'hacer',veído:'ver',veido:'ver',escribido:'escribir',rompido:'romper',morido:'morir',abrido:'abrir',ponido:'poner',volvido:'volver',decido:'decir',dicido:'decir',cubrido:'cubrir',descubrido:'descubrir',resolvido:'resolver',devolvido:'devolver',describido:'describir',inscribido:'inscribir',proponido:'proponer'};
+const GF_FALSE_GERUNDS = {leiendo:['leyendo','leer'],oiendo:['oyendo','oír'],caiendo:['cayendo','caer'],creiendo:['creyendo','creer'],traiendo:['trayendo','traer'],construiendo:['construyendo','construir'],iendo:['yendo','ir'],dormiendo:['durmiendo','dormir'],moriendo:['muriendo','morir'],pediendo:['pidiendo','pedir'],deciendo:['diciendo','decir'],veniendo:['viniendo','venir'],sentiendo:['sintiendo','sentir'],serviendo:['sirviendo','servir'],seguiendo:['siguiendo','seguir'],vestiendo:['vistiendo','vestir'],repetiendo:['repitiendo','repetir'],divertiendo:['divirtiendo','divertir']};
+const GF_HABER = {he:[0],has:[1],ha:[2],hemos:[3],habéis:[4],han:[5]};
+const GF_HABIA = {había:[0,2],habías:[1],habíamos:[3],habíais:[4],habían:[5]};
+const GF_ESTABA = {estaba:[0,2],estabas:[1],estábamos:[3],estabais:[4],estaban:[5]};
+const GF_SUBJECT = {yo:0,tú:1,él:2,ella:2,usted:2,nosotros:3,nosotras:3,vosotros:4,vosotras:4,ellos:5,ellas:5,ustedes:5};
+const GF_MEANS = {yo:'«я»',tú:'«ты»',él:'«он»',ella:'«она»',usted:'вежливое «вы»',nosotros:'«мы»',nosotras:'«мы»',vosotros:'«вы» для друзей',vosotras:'«вы» для подруг',ellos:'«они»',ellas:'«они»',ustedes:'вежливое «вы» для нескольких людей'};
+// Слова, после которых местоимение начинает новую часть фразы. После «como» и «que» — нет: «alguien como yo ha visto…».
+const GF_CLAUSE = new Set('hoy ayer anoche pero porque cuando mientras entonces luego después también si'.split(' '));
+const GF_GUSTAR = new Set('gustar encantar doler parecer costar faltar'.split(' '));
+const GF_CLITICS = new Set('me te se nos os lo la los las le les'.split(' '));
+const GF_ADVERBS = new Set('ya todavía aún siempre nunca también tampoco hoy ayer'.split(' '));
+const GF_NEGATIVE = new Set('no nunca nadie nada tampoco jamás'.split(' '));
+const GF_NOT_ABA = new Set('acaba acabas acaban graba grabas graban traba trabas traban haba habas alaba alabas alaban baba sílaba sílabas'.split(' '));
+const GF_NOT_GERUND = new Set('cuando blando mando bando comando'.split(' '));
+// Формы без знака ударения, которые в испанском значат другое: их ошибкой не считаем.
+const GF_OTHER_WORDS = new Set('hacia sabia sabias seria serias medio media medias alegría alegrías presentía presentían venia tenias vistes bebé vení decí cree construyo destruyo incluyo huyo contribuyo concluyo cayo barrio'.split(' '));
+// «Yo» без знака совпадает с существительным или другой частью речи: ошибка, только если рядом yo, me или ayer.
+const GF_YO_WORDS = new Set('viaje tarde entre baile corte monte pase toque cruce firme peine alcance avance lance saque cante use tome deje cambie limpie robe salte falte grite bese cargue regale regrese compre presente alegre choque escape disfrute empuje acorde perdone'.split(' '));
+const GF_NOTES = {
+  accentAux: 'В этой форме haber нужен знак ударения.',
+  clitic: 'Местоимение ставят перед формой haber, а не между ней и причастием.',
+  no: 'No ставят перед формой haber, а не внутри пары.',
+  inside: 'Между формой haber и причастием другие слова не ставят.',
+  agree: 'После haber причастие не меняется: оно всегда оканчивается на -o.',
+  infinitive: 'После haber нужно причастие, а не инфинитив.',
+  finite: 'После haber нужно причастие, а не личная форма глагола.',
+  gerundAfterHaber: 'После haber нужно причастие, а не форма на -ando или -iendo.',
+  participleAccent: 'Причастия с гласной перед -ido пишутся с í.',
+  gerundClitic: 'Когда местоимение присоединено к этой форме, нужен знак ударения.',
+  estabaInfinitive: 'После estaba нужна форма на -ando или -iendo, а не инфинитив.',
+  eraGerund: 'Процесс выражают через estar: с era такая форма не сочетается.',
+  ia: 'В окончаниях -ía, -ías, -íamos, -ían знак ударения нужен во всех лицах.',
+  abamos: 'В форме для nosotros ударение падает на третий слог от конца, поэтому нужен знак.',
+  noAccentImperfecto: 'Здесь ударение и так падает на предпоследний слог, знак не нужен.',
+  aba: 'Окончания -aba, -abas, -aban пишутся через b.',
+  classIa: 'У глаголов на -er и -ir в imperfecto окончания -ía, -ías, -ían.',
+  classAba: 'У глаголов на -ar в imperfecto окончания -aba, -abas, -aban.',
+  iba: 'Imperfecto глагола ir пишется без h и через b.',
+  stem: 'В imperfecto гласная в корне не меняется: основа та же, что в инфинитиве.',
+  noHaber: 'Перед причастием нужна форма haber.',
+  impersonal: 'Когда haber значит «было», форма одна, даже если предметов много.',
+  accentEnding: 'В этой форме ударение падает на окончание, и его нужно отметить на письме.',
+  accentStrong: 'Глаголы с особой основой в indefinido пишутся без знака ударения.',
+  jota: 'После j в этой форме пишется -eron, без i.',
+  present: 'Чередование гласных из настоящего времени в indefinido не сохраняется.',
+  thirdOnly: 'Гласная в основе этого глагола меняется только в 3-м лице.',
+  hiatus: 'В этой форме над í нужен знак ударения.',
+  noHiatus: 'У глаголов на -uir в этой форме знак ударения не нужен.',
+  yod: 'Между двумя гласными i в 3-м лице переходит в y.',
+  car: 'Чтобы сохранить звук, в форме yo вместо c пишут qu.',
+  gar: 'Чтобы сохранить звук, в форме yo после g пишут u.',
+  zar: 'Перед e вместо z пишут c.',
+  tuS: 'В форме tú в indefinido нет -s на конце.',
+  classAr: 'У глаголов на -ar в indefinido окончания -é, -aste, -ó, -aron.',
+  classEr: 'У глаголов на -er и -ir в indefinido окончания -í, -iste, -ió, -ieron.',
+};
+let gfTables = null;
+const gfPlain = s => s.replace(/[áéíóú]/g, c => 'aeiou'['áéíóú'.indexOf(c)]);
+function gfBuild() {
+  const ok = new Map(), imperfect = new Map(), wrong = new Map(), who = new Map(), past = {};
+  const good = (form, inf, person) => { if (!ok.has(form)) ok.set(form, inf); (past[inf] ||= [])[person] ||= form; who.set(form, [...new Set([...(who.get(form) || []), person])]); };
+  const bad = (form, fix, note) => { if (form !== fix && !wrong.has(form)) wrong.set(form, {fix, note}); };
+  const later = [];   // неверные формы добавляем после всех верных: *sentó от sentir — верная форма от sentar
+  const arStems = {}, iaStems = {};
+  const yoOf = inf => {
+    const stem = inf.slice(0, -2);
+    return /car$/.test(inf) ? stem.slice(0, -1) + 'qué' : /gar$/.test(inf) ? stem + 'ué' : /zar$/.test(inf) ? stem.slice(0, -1) + 'cé' : stem + 'é';
+  };
+  for (const inf of GF_AR) {
+    const s = inf.slice(0, -2), yo = yoOf(inf), forms = [yo, s + 'aste', s + 'ó', s + 'amos', s + 'asteis', s + 'aron'];
+    arStems[s] = inf; forms.forEach((f, i) => good(f, inf, i));
+    later.push(() => {
+      bad(gfPlain(yo), yo, GF_NOTES.accentEnding);
+      if (yo !== s + 'é') bad(s + 'é', yo, GF_NOTES[inf.slice(-3)]);
+      bad(s + 'astes', s + 'aste', GF_NOTES.tuS);
+      bad(s + 'í', yo, GF_NOTES.classAr); bad(s + 'ió', s + 'ó', GF_NOTES.classAr);
+      bad(s + 'iste', s + 'aste', GF_NOTES.classAr); bad(s + 'ieron', s + 'aron', GF_NOTES.classAr);
+    });
+  }
+  for (const inf of [...GF_ER, ...GF_IR]) {
+    const s = inf.slice(0, -2), forms = [s + 'í', s + 'iste', s + 'ió', s + 'imos', s + 'isteis', s + 'ieron'];
+    iaStems[s] = inf; forms.forEach((f, i) => good(f, inf, i));
+    later.push(() => {
+      bad(s + 'i', s + 'í', GF_NOTES.accentEnding); bad(s + 'io', s + 'ió', GF_NOTES.accentEnding);
+      bad(s + 'istes', s + 'iste', GF_NOTES.tuS);
+      bad(s + 'é', s + 'í', GF_NOTES.classEr); bad(s + 'ó', s + 'ió', GF_NOTES.classEr);
+      bad(s + 'aste', s + 'iste', GF_NOTES.classEr); bad(s + 'aron', s + 'ieron', GF_NOTES.classEr);
+    });
+  }
+  for (const [inf, third] of Object.entries(GF_IR_CHANGE)) {
+    const s = inf.slice(0, -2);
+    iaStems[s] = inf;
+    [s + 'í', s + 'iste', third + 'ió', s + 'imos', s + 'isteis', third + 'ieron'].forEach((f, i) => good(f, inf, i));
+    const note = `В 3-м лице у глагола ${inf} меняется гласная в основе.`;
+    later.push(() => {
+      bad(s + 'i', s + 'í', GF_NOTES.accentEnding); bad(third + 'io', third + 'ió', GF_NOTES.accentEnding);
+      bad(s + 'istes', s + 'iste', GF_NOTES.tuS);
+      bad(s + 'ió', third + 'ió', note); bad(s + 'io', third + 'ió', note); bad(s + 'ieron', third + 'ieron', note);
+      ['í', 'iste', 'imos', 'isteis'].forEach(e => bad(third + e, s + e, GF_NOTES.thirdOnly));
+    });
+  }
+  for (const [inf, s] of Object.entries(GF_Y)) {
+    iaStems[s] = inf;
+    [s + 'í', s + 'íste', s + 'yó', s + 'ímos', s + 'ísteis', s + 'yeron'].forEach((f, i) => good(f, inf, i));
+    later.push(() => {
+      bad(s + 'i', s + 'í', GF_NOTES.accentEnding);
+      ['ste', 'mos', 'steis'].forEach(e => bad(s + 'i' + e, s + 'í' + e, GF_NOTES.hiatus));
+      bad(s + 'yo', s + 'yó', GF_NOTES.accentEnding); bad(s + 'ió', s + 'yó', GF_NOTES.yod); bad(s + 'ieron', s + 'yeron', GF_NOTES.yod);
+    });
+  }
+  // reír и sonreír: в 3-м лице rieron, sonrió. Форму rio («засмеялся») не берём: так же пишут río без знака.
+  for (const [inf, s] of [['reír', 're'], ['sonreír', 'sonre']]) {
+    iaStems[s] = inf;
+    [s + 'í', s + 'íste', inf === 'reír' ? '' : 'sonrió', s + 'ímos', s + 'ísteis', s.slice(0, -1) + 'ieron'].forEach((f, i) => f && good(f, inf, i));
+    later.push(() => ['ste', 'mos', 'steis'].forEach(e => bad(s + 'i' + e, s + 'í' + e, GF_NOTES.hiatus)));
+  }
+  for (const inf of GF_UIR) {
+    const s = inf.slice(0, -2);
+    iaStems[s] = inf;
+    [s + 'í', s + 'iste', s + 'yó', s + 'imos', s + 'isteis', s + 'yeron'].forEach((f, i) => good(f, inf, i));
+    later.push(() => {
+      ['ste', 'mos', 'steis'].forEach(e => bad(s + 'í' + e, s + 'i' + e, GF_NOTES.noHiatus));
+      bad(s + 'ió', s + 'yó', GF_NOTES.yod); bad(s + 'ieron', s + 'yeron', GF_NOTES.yod);
+    });
+  }
+  for (const [inf, stem] of Object.entries(GF_STRONG)) {
+    const s = inf.slice(0, -2), he = inf === 'hacer' ? 'hizo' : stem + 'o', they = stem + (/j$/.test(stem) ? 'eron' : 'ieron');
+    const forms = [stem + 'e', stem + 'iste', he, stem + 'imos', stem + 'isteis', they];
+    if (inf !== 'haber' && inf !== 'estar' && inf !== 'andar') iaStems[s] = inf;
+    if (inf === 'estar' || inf === 'andar') arStems[s] = inf;
+    forms.forEach((f, i) => good(f, inf, i));
+    const note = `У глагола ${inf} в indefinido особая основа.`;
+    later.push(() => {
+      bad(stem + 'é', forms[0], GF_NOTES.accentStrong); bad(stem + 'ó', he, GF_NOTES.accentStrong); bad(stem + 'í', forms[0], GF_NOTES.accentStrong);
+      bad(stem + 'istes', forms[1], GF_NOTES.tuS);
+      if (/j$/.test(stem)) bad(stem + 'ieron', they, GF_NOTES.jota);
+      if (inf === 'hacer') { bad('hizó', 'hizo', GF_NOTES.accentStrong); bad('hico', 'hizo', 'В форме él, ella перед o пишется z, а не c.'); bad('hició', 'hizo', note); }
+      if (inf === 'haber') return;
+      const regular = /ar$/.test(inf) ? ['é', 'aste', 'ó', null, 'asteis', 'aron'] : ['í', 'iste', 'ió', /er$/.test(inf) ? 'imos' : null, 'isteis', 'ieron'];
+      regular.forEach((e, i) => { if (e && s + e !== 'esté') bad(s + e, forms[i], note); });
+    });
+  }
+  for (const [inf, stem] of Object.entries(GF_DIPHTHONG)) {
+    const own = [...ok].filter(([, v]) => v === inf).map(([f]) => f);
+    later.push(() => {
+      const [yo, tu, el, , , ellos] = own;
+      const ends = /ar$/.test(inf) ? ['é', 'aste', 'ó', 'aron'] : ['í', 'iste', 'ió', 'ieron'];
+      const soft = /gar$/.test(inf) ? stem + 'ué' : /zar$/.test(inf) ? stem.slice(0, -1) + 'cé' : null;
+      [yo, tu, el, ellos].forEach((fix, i) => bad(stem + ends[i], fix, GF_NOTES.present));
+      if (soft) bad(soft, yo, GF_NOTES.present);
+    });
+  }
+  const fixed = {ir: ['fui', 'fuiste', 'fue', 'fuimos', 'fuisteis', 'fueron'], dar: ['di', 'diste', 'dio', 'dimos', 'disteis', 'dieron'], ver: ['vi', 'viste', 'vio', 'vimos', 'visteis', 'vieron']};
+  Object.entries(fixed).forEach(([inf, forms]) => forms.forEach((f, i) => good(f, inf, i)));
+  later.push(() => {
+    Object.entries({fuí: 'fui', fué: 'fue', dió: 'dio', vió: 'vio', ví: 'vi'}).forEach(([w, fix]) => bad(w, fix, 'Эта форма односложная и пишется без знака ударения.'));
+    ['fuistes', 'distes', 'vistes'].forEach(w => bad(w, w.slice(0, -1), GF_NOTES.tuS));
+    Object.entries({dé: 'di', dó: 'dio', daron: 'dieron', daste: 'diste'}).forEach(([w, fix]) => { if (w !== 'dé') bad(w, fix, 'Глагол dar в indefinido получает окончания глаголов на -er и -ir.'); });
+  });
+  // imperfecto
+  for (const [s, inf] of Object.entries(iaStems)) {
+    ['ía', 'ías', 'íamos', 'íais', 'ían'].forEach(e => imperfect.set(s + e, inf));
+    later.push(() => {
+      ['ía', 'ías', 'íamos', 'ían'].forEach(e => bad(s + gfPlain(e), s + e, GF_NOTES.ia));
+      ['aba', 'abas', 'ábamos', 'aban'].forEach((e, i) => bad(s + e, s + ['ía', 'ías', 'íamos', 'ían'][i], GF_NOTES.classIa));
+      ['iaba', 'iabas', 'iaban'].forEach((e, i) => bad(s + e, s + ['ía', 'ías', 'ían'][i], GF_NOTES.classIa));
+    });
+  }
+  for (const s of Object.keys(arStems)) {
+    ['aba', 'abas', 'ábamos', 'abais', 'aban'].forEach(e => imperfect.set(s + e, arStems[s]));
+    later.push(() => {
+      bad(s + 'abamos', s + 'ábamos', GF_NOTES.abamos);
+      ['ava', 'avas', 'ávamos', 'avan'].forEach((e, i) => bad(s + e, s + ['aba', 'abas', 'ábamos', 'aban'][i], GF_NOTES.aba));
+      bad(s + 'avamos', s + 'ábamos', GF_NOTES.aba);
+      ['ába', 'ábas', 'ábais', 'ában'].forEach(e => bad(s + e, s + gfPlain(e), GF_NOTES.noAccentImperfecto));
+      ['ía', 'ías', 'íamos', 'ían'].forEach((e, i) => bad(s + e, s + ['aba', 'abas', 'ábamos', 'aban'][i], GF_NOTES.classAba));
+    });
+  }
+  for (const [inf, stem] of Object.entries(GF_PRESENT)) {
+    const s = inf.slice(0, -2), ends = /ar$/.test(inf) ? ['aba', 'abas', 'ábamos', 'aban'] : ['ía', 'ías', 'íamos', 'ían'];
+    later.push(() => ends.forEach(e => { bad(stem + e, s + e, GF_NOTES.stem); if (/^í/.test(e)) bad(stem + gfPlain(e), s + e, GF_NOTES.stem); }));
+  }
+  ['era', 'eras', 'éramos', 'erais', 'eran'].forEach(f => imperfect.set(f, 'ser'));
+  ['iba', 'ibas', 'íbamos', 'ibais', 'iban'].forEach(f => imperfect.set(f, 'ir'));
+  ['veía', 'veías', 'veíamos', 'veíais', 'veían'].forEach(f => imperfect.set(f, 'ver'));
+  later.push(() => {
+    bad('eramos', 'éramos', GF_NOTES.abamos); bad('ibamos', 'íbamos', GF_NOTES.abamos);
+    Object.entries({éra: 'era', érais: 'erais', éran: 'eran', íba: 'iba', íbais: 'ibais', íban: 'iban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.noAccentImperfecto));
+    ['hiba', 'hibas', 'hiban'].forEach(w => bad(w, w.slice(1), GF_NOTES.iba));
+    Object.entries({ivas: 'ibas', ivamos: 'íbamos', ivan: 'iban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.iba));
+    ['veia', 'veias', 'veiamos', 'veian'].forEach(w => bad(w, w.replace('i', 'í'), GF_NOTES.ia));
+    Object.entries({havía: 'había', havia: 'había', havían: 'habían', havian: 'habían'}).forEach(([w, fix]) => bad(w, fix, 'Глагол haber пишется через b.'));
+    Object.entries({estava: 'estaba', estavas: 'estabas', estavan: 'estaban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.aba));
+  });
+  later.forEach(add => add());
+  for (const form of [...wrong.keys()]) if (ok.has(form) || imperfect.has(form) || GF_OTHER_WORDS.has(form)) wrong.delete(form);
+  const verbs = new Set([...ok.values(), ...imperfect.values(), 'ser', 'ir']), irregular = new Map(Object.entries(GF_PARTICIPLES).map(([inf, p]) => [p, inf]));
+  // Причастия знакомых глаголов: «yo comido» — пропущен haber, а «yo cuido» и «yo visto» — настоящее время.
+  const participles = new Map([...irregular].filter(([p]) => p !== 'visto'));
+  Object.entries(arStems).forEach(([s, inf]) => participles.set(s + 'ado', inf));
+  Object.entries(iaStems).forEach(([s, inf]) => { const p = s + (/[aeo]$/.test(s) ? 'ído' : 'ido'); if (!GF_PARTICIPLES[inf] && !GF_FALSE_PARTICIPLES[p]) participles.set(p, inf); });
+  return {ok, imperfect, wrong, verbs, who, past, irregular, participles};
+}
+// Причастие: {ok:true} либо {fix, note}; null — это не причастие и не попытка его образовать.
+function gfParticiple(word) {
+  const {irregular} = gfTables;
+  if (GF_FALSE_PARTICIPLES[word]) return {fix: GF_PARTICIPLES[GF_FALSE_PARTICIPLES[word]], note: `У глагола ${GF_FALSE_PARTICIPLES[word]} особое причастие, по общему правилу оно не образуется.`};
+  const special = w => irregular.has(w) || /(?:scrito|hecho|puesto|vuelto|suelto|visto|bierto|frito|impreso)$/.test(w);
+  if (special(word)) return {ok: true};
+  const base = word.replace(/(?:a|os|as)$/, 'o');
+  if (base !== word && special(base)) return {fix: base, note: GF_NOTES.agree};
+  if (/^(?:le|o|ca|cre|tra|re|sonre)ido$/.test(word)) return {fix: word.replace(/ido$/, 'ído'), note: GF_NOTES.participleAccent};
+  if (/(?:ado|ido|ído)$/.test(word) && word.length > 3 && word !== 'ruido' || word === 'ido') return {ok: true};
+  if (/(?:ad|id|íd)(?:a|os|as)$/.test(word) && word.length > 4) return {fix: base, note: GF_NOTES.agree};
+  return null;
+}
+function gfFromInfinitive(inf) {
+  return GF_PARTICIPLES[inf] || (/ar$/.test(inf) ? inf.slice(0, -2) + 'ado' : /[aeo][eí]r$/.test(inf) ? inf.slice(0, -2) + 'ído' : inf.slice(0, -2) + 'ido');
+}
+const gfInfinitive = word => gfTables.verbs.has(word.replace(/(?<=r)(?:me|te|se|nos)$/, ''));
+// Герундий: {ok:true}, {fix, note} или null.
+function gfGerund(word) {
+  if (GF_NOT_GERUND.has(word)) return null;
+  if (GF_FALSE_GERUNDS[word]) return {fix: GF_FALSE_GERUNDS[word][0], note: `У глагола ${GF_FALSE_GERUNDS[word][1]} в форме на -iendo меняется основа.`};
+  if (/(?:ando|iendo|yendo)$/.test(word) && word.length > 4 || word === 'yendo') return {ok: true};
+  if (/(?:ándo|iéndo|yéndo)(?:me|te|se|nos|os|lo|la|los|las|le|les){1,2}$/.test(word)) return {ok: true};
+  const bare = word.match(/^(\p{L}*?)(ando|iendo|yendo)((?:me|te|se|nos|os|lo|la|los|las|le|les){1,2})$/u);
+  if (bare) return {fix: bare[1] + {ando: 'ándo', iendo: 'iéndo', yendo: 'yéndo'}[bare[2]] + bare[3], note: GF_NOTES.gerundClitic};
+  return null;
+}
+function grammarForms(text) {
+  gfTables ||= gfBuild();
+  const {ok, imperfect, wrong, who, past, participles} = gfTables, source = String(text || '').normalize('NFC');
+  const tokens = [...source.matchAll(/[\p{L}\p{M}]+/gu)].map(m => ({w: m[0].toLocaleLowerCase('es'), raw: m[0], at: m.index, end: m.index + m[0].length}));
+  const forms = [], errors = [], soft = [];
+  const joined = i => i < tokens.length && i > 0 && /^\s+$/.test(source.slice(tokens[i - 1].end, tokens[i].at));
+  const slice = (a, b) => source.slice(tokens[a].at, tokens[b].end);
+  const negated = i => { for (let k = i - 1; k >= 0 && k >= i - 3 && joined(k + 1); k--) if (GF_NEGATIVE.has(tokens[k].w)) return true; return false; };
+  const error = (a, b, fix, note) => errors.push({text: slice(a, b), fix, note});
+  const small = w => GF_CLITICS.has(w) || w === 'no' || GF_ADVERBS.has(w);
+  // Местоимение-подлежащее в начале фразы перед глаголом i: {k, person, also}. Во всех спорных случаях — null.
+  const subject = i => {
+    let k = i - 1;
+    while (k >= 0 && joined(k + 1) && small(tokens[k].w)) k--;
+    if (k < 0 || !joined(k + 1) || GF_SUBJECT[tokens[k].w] === undefined) return null;
+    const pronoun = tokens[k].w, before = k && joined(k) ? tokens[k - 1].w : '';
+    const mine = before === 'y' && pronoun === 'yo' && !tokens.slice(Math.max(0, k - 5), k).some(t => t.w === 'entre');   // Marta y yo hemos…
+    return !before || GF_CLAUSE.has(before) || mine ? {k, pronoun, person: GF_SUBJECT[pronoun], also: mine ? [3] : []} : null;
+  };
+  const inPerson = (verb, person) => {
+    for (const set of [GF_HABER, GF_HABIA, GF_ESTABA]) if (set[verb]) return Object.keys(set).find(f => set[f].includes(person));
+    if (past[ok.get(verb)]) return past[ok.get(verb)][person];
+    const irregular = [['era', 'eras', 'era', 'éramos', 'erais', 'eran'], ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban']].find(f => f.includes(verb));
+    return irregular ? irregular[person] : /aba|ába/.test(verb) ? verb.replace(/(?:aba[sn]?|ábamos|abais)$/, ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'][person]) : verb.replace(/ía(?:s|n|mos|is)?$/, ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][person]);
+  };
+  // «Yo fue», «ella he comido»: лицо глагола спорит с местоимением. «Yo me gustó» — особый случай.
+  const agrees = (a, b, verb, persons, inf) => {
+    const s = subject(a);
+    if (!s || persons.includes(s.person) || s.also.some(p => persons.includes(p))) return true;
+    const middle = source.slice(tokens[s.k].end, tokens[a].at), rest = source.slice(tokens[a].end, tokens[b].end);
+    if (GF_GUSTAR.has(inf) && middle.trim().split(/\s+/).includes(['me', 'te', 'le', 'nos', 'os', 'les'][s.person])) {
+      const to = {yo: 'a mí', tú: 'a ti'}[s.pronoun] || `a ${s.pronoun}`;
+      error(s.k, b, to + source.slice(tokens[s.k].end, tokens[b].end), `Глагол ${inf} говорит о предмете, а человека называют через a.`);
+    } else error(s.k, b, tokens[s.k].raw + middle + inPerson(verb, s.person) + rest, `${tokens[s.k].raw} — это ${GF_MEANS[s.pronoun]}, а форма говорит о другом лице.`);
+    return false;
+  };
+  const personsOf = w => GF_HABER[w] || GF_HABIA[w] || GF_ESTABA[w] || who.get(w) || (/(?:aba|ía|era|iba)$/.test(w) ? [0, 2] : /s$/.test(w) ? /mos$/.test(w) ? [3] : /is$/.test(w) ? [4] : [1] : [5]);
+  const form = (tense, a, b = a) => {
+    const verb = tokens[a].w, persons = personsOf(verb), last = tokens[b].w, inf = ok.get(verb) || imperfect.get(verb) || participles.get(last);
+    if (!(a === b && /^hab/.test(verb)) && !agrees(a, b, verb, persons, inf)) return;
+    forms.push({tense, text: slice(a, b), at: tokens[a].at, neg: negated(a), who: persons});
+  };
+  for (let i = 0; i < tokens.length; i++) {
+    const {w} = tokens[i], accentless = {habeis: 'habéis', habia: 'había', habias: 'habías', habiamos: 'habíamos', habian: 'habían', hé: 'he', há: 'ha', hás: 'has', hán: 'han'}[w];
+    const aux = accentless || w, haber = GF_HABER[aux] ? 'perfecto' : GF_HABIA[aux] ? 'pluscuamperfecto' : null;
+    if (haber) {
+      const between = [];
+      let j = i + 1;
+      while (joined(j) && (GF_CLITICS.has(tokens[j].w) || tokens[j].w === 'no' || GF_ADVERBS.has(tokens[j].w))) between.push(tokens[j++]);
+      const target = joined(j) ? tokens[j].w : '', participle = target && gfParticiple(target), infinitive = target && gfInfinitive(target);
+      const things = participle?.note === GF_NOTES.agree && ['había', 'habían'].includes(aux) && !between.length;   // había comida — «была еда»
+      if (participle && !things && (participle.ok || between.length === 0 || between.every(t => t.w !== 'la' && t.w !== 'las' && t.w !== 'los'))) {
+        const right = participle.fix || target;
+        if (between.length) {
+          const words = between.map(t => t.w), note = words.every(x => GF_CLITICS.has(x)) ? 'clitic' : words.every(x => x === 'no') ? 'no' : 'inside';
+          error(i, j, `${words.join(' ')} ${aux} ${right}`, GF_NOTES[note]);
+        } else if (participle.fix) error(i, j, `${aux} ${right}`, participle.note);
+        else if (accentless) error(i, j, `${aux} ${right}`, /^h[éá]/.test(w) ? 'Эта форма haber односложная и пишется без знака ударения.' : GF_NOTES.accentAux);
+        else if (target === 'habido' && ['han', 'habían'].includes(aux)) error(i, j, `${aux.slice(0, -1)} habido`, GF_NOTES.impersonal);
+        else form(haber, i, j);
+        i = j; continue;
+      }
+      if (!between.length && target && target !== 'de') {
+        const bare = target.replace(/(?<=r)(?:me|te|se|nos)$/, '');
+        if (infinitive) { error(i, j, `${aux} ${gfFromInfinitive(bare)}`, GF_NOTES.infinitive); i = j; continue; }
+        if (gfGerund(target)?.ok) { error(i, j, `${aux} + причастие`, GF_NOTES.gerundAfterHaber); i = j; continue; }
+        if (haber === 'perfecto' && (ok.has(target) && !/(?:amos|imos)$/.test(target) || wrong.has(target))) {
+          const inf = ok.get(target) || ok.get(wrong.get(target).fix);
+          error(i, j, `${aux} ${inf ? gfFromInfinitive(inf) : '+ причастие'}`, GF_NOTES.finite); i = j; continue;
+        }
+      }
+      if (haber === 'pluscuamperfecto') {
+        if (accentless) error(i, i, aux, GF_NOTES.ia);
+        else if (aux === 'habían' && target && target !== 'de' && !things) error(i, i, 'había', GF_NOTES.impersonal);
+        else form('imperfecto', i);
+      } else if (w === 'habeis') error(i, i, 'habéis', GF_NOTES.accentAux);
+      continue;
+    }
+    if (GF_ESTABA[w] || w === 'estabamos') {
+      let j = i + 1;
+      while (joined(j) && GF_ADVERBS.has(tokens[j].w)) j++;
+      const target = joined(j) ? tokens[j].w : '', gerund = target && gfGerund(target), right = w === 'estabamos' ? 'estábamos' : w;
+      if (gerund) {
+        if (gerund.fix) error(i, j, `${right} ${gerund.fix}`, gerund.note);
+        else if (right !== w) error(i, j, `${right} ${target}`, GF_NOTES.abamos);
+        else form('estaba', i, j);
+        i = j; continue;
+      }
+      if (j === i + 1 && target && gfInfinitive(target)) {
+        const inf = target.replace(/(?:me|te|se|nos)$/, ''), stem = inf.slice(0, -2);
+        const known = Object.values(GF_FALSE_GERUNDS).find(([, v]) => v === inf)?.[0];
+        error(i, j, `${right} ${known || stem + (/ar$/.test(inf) ? 'ando' : 'iendo')}`, GF_NOTES.estabaInfinitive); i = j; continue;
+      }
+      if (right !== w) error(i, i, right, GF_NOTES.abamos); else form('imperfecto', i);
+      continue;
+    }
+    if (['era', 'eras', 'éramos', 'eran'].includes(w) && joined(i + 1) && gfGerund(tokens[i + 1].w)?.ok) {
+      error(i, i + 1, `${{era: 'estaba', eras: 'estabas', éramos: 'estábamos', eran: 'estaban'}[w]} ${tokens[i + 1].w}`, GF_NOTES.eraGerund); i++; continue;
+    }
+    if (w === 'hubieron') { error(i, i, 'hubo', GF_NOTES.impersonal); continue; }
+    const before = i && joined(i) ? tokens[i - 1].w : '';
+    if (participles.has(w)) {   // «yo comido», «me levantado», «hoy trabajado»: пропущен haber
+      const s = subject(i);
+      if (s) error(s.k, i, `${source.slice(tokens[s.k].at, tokens[i].at)}${Object.keys(GF_HABER)[s.person]} ${w}`, GF_NOTES.noHaber);
+      else if (['me', 'te', 'se', 'nos', 'os'].includes(before) || before === 'hoy' && !(i > 1 && joined(i - 1))) error(i - 1, i, `${before} + haber + ${w}`, GF_NOTES.noHaber);
+      continue;
+    }
+    if (w === 'hacia' && joined(i + 1) && ['frío', 'frio', 'calor', 'viento', 'buen', 'mal'].includes(tokens[i + 1].w)) { error(i, i, 'hacía', GF_NOTES.ia); continue; }
+    if (w === 'iva' && joined(i + 1) && ['a', 'al'].includes(tokens[i + 1].w)) { error(i, i, 'iba', GF_NOTES.iba); continue; }
+    if (imperfect.has(w) || /^\p{L}{2,}(?:aba|abas|ábamos|abais|aban)$/u.test(w) && !GF_NOT_ABA.has(w) && !wrong.has(w)) { form('imperfecto', i); continue; }
+    if (ok.has(w)) {
+      // «Вино» и «костюм» — не глаголы: перед ними артикль или предлог.
+      if (['vino', 'traje'].includes(w) && ['el', 'un', 'de', 'del', 'con', 'mi', 'tu', 'su', 'este', 'ese'].includes(before)) continue;
+      form('indefinido', i); continue;
+    }
+    if (!wrong.has(w)) continue;
+    const {fix, note} = wrong.get(w);
+    if (/e$/.test(w) && fix === w.slice(0, -1) + 'é') {   // *trabaje: это и сослагательное, и существительное вроде viaje
+      const near = tokens.slice(Math.max(0, i - 5), i).map(t => t.w), next = tokens[i + 1]?.w;
+      // «Ayer entre las ocho y las nueve», «ayer tarde» — обычные слова, а не формы entrar и tardar.
+      if (GF_YO_WORDS.has(w) && !(w === 'entre' || w === 'tarde' ? ['yo', 'me'] : ['yo', 'me', 'ayer', 'anoche']).includes(before)) continue;
+      if (next === 'usted' || near.some(x => ['que', 'ojalá', 'quizá', 'quizás', 'cuando'].includes(x))) continue;
+    }
+    error(i, i, fix, note);
+  }
+  for (const m of source.matchAll(/[^.!?\n]+/g)) {   // ayer и другие закрытые отрезки: в Испании с ними indefinido
+    const inside = forms.filter(f => f.at >= m.index && f.at < m.index + m[0].length);
+    const marker = m[0].match(/(?<!que |desde )(?<![\p{L}])(ayer|anteayer|anoche|la semana pasada|el (?:mes|año|verano|fin de semana) pasado|en (?:19|20)\d\d|hace (?:un|una|dos|tres|cuatro|cinco|diez|muchos|\d+) (?:día|semana|mes|año)(?:s|es)?)(?![\p{L}])/iu);
+    const perfect = inside.find(f => f.tense === 'perfecto');
+    if (marker && perfect && !inside.some(f => f.tense === 'indefinido')) soft.push({text: perfect.text, note: `С «${marker[1].toLowerCase()}» в Испании обычно говорят в indefinido: этот отрезок времени уже закончился.`});
+  }
+  return {forms, errors, soft};
+}
+/* ================================================================ живые форматы упражнений грамматики */
+// Работают в группах со `stages`: переписка и история (`thread`), голосовые и записки (`quotes`), сортировка (`sort`),
+// одна фраза в разных ситуациях (`situations`), ответ своими словами (`own`), пояснения под конкретную ошибку (`mistakes`).
+// Остальные группы рисует прежний код grammar_player.js. Описание полей — docs/grammar/GRAMMAR_UNIT_GUIDE.md.
+const G_SORT_JOIN = ' · ';
+const gPractice = group => Array.isArray(group?.stages);
+const gStageAt = (group, qi) => (group.stages || []).filter(s => s.at <= qi).at(-1)?.name || '';
+const gStageSizes = group => group.stages.map((s, i) => [s.name, (group.stages[i + 1]?.at ?? group.questions.length) - s.at]);
+const gLower = text => text[0].toLowerCase() + text.slice(1);
+const gStageLabel = group => [...new Set(group.stages.map(s => gLower(s.name)))].join(', ');
+const gLang = text => /[а-яё]/i.test(text) ? '' : ' lang="es"';
+const gInChat = (group, q) => group?.thread?.kind === 'chat' && !q.aside;
+// Собеседник переспрашивает, а в свободном ответе видно ошибку: можно сразу попробовать ещё раз. В счёт идёт первый ответ.
+const gSecondTry = (group, q) => gPractice(group) && (gInChat(group, q) || !!q.own);
+const gPlainWords = text => ` ${grammarNormalize(text).replace(/[^\p{L}\p{M}\d]+/gu, ' ').trim()} `;
+const gHasPhrase = (text, phrase) => gPlainWords(text).includes(gPlainWords(phrase));
+
+/* ---------------------------------------------------------------- что именно не так в ответе */
+// Ключ mistakes совпадает с ответом целиком; в сборке и в целой фразе достаточно, чтобы он встретился внутри.
+function gMistakeEntry(q, text) {
+  const inside = q.tiles || q.normalize === 'phrase', entered = grammarComparisonValue(q, text);
+  return Object.entries(q.mistakes || {}).find(([key]) => inside ? gHasPhrase(text, key) : grammarComparisonValue(q, key) === entered)?.[1] || null;
+}
+const gSame = (a, b) => grammarNormalize(a) === grammarNormalize(b);
+// Допустимый вариант одного пропуска («hice» вместо «he hecho»): ключ answerWarnings — значение пропуска, preferred — нужная форма.
+const gSlotVariant = (q, value, expected) => Object.entries(q.answerWarnings || {}).find(([key, w]) => gSame(key, value) && gSame(w.preferred, expected))?.[1] || null;
+// Значения пропусков внутри строки ответа. Ученик мог написать другое число слов, поэтому из всех разбиений берём то,
+// где больше знакомых значений, а при равенстве — обычное, по gapWordCounts.
+function gGapValues(q, text) {
+  const words = String(text).trim().split(/\s+/), counts = q.gapWordCounts || Array(q.gapParts.length - 1).fill(1);
+  const cut = (list, sizes) => { let at = 0; return sizes.map(n => list.slice(at, at += n).join(' ')); };
+  const usual = cut(words, counts), right = q.answers.map(a => cut(a.split(' '), counts));
+  const known = parts => parts.filter((v, i) => v && (right.some(r => gSame(r[i], v)) || gMistakeEntry(q, v) || right.some(r => gSlotVariant(q, v, r[i])))).length;
+  const splits = (left, slots) => slots === 1 ? [[left]] : Array.from({length: Math.max(0, left - slots + 1)}, (_, i) => splits(left - i - 1, slots - 1).map(rest => [i + 1, ...rest])).flat();
+  const rows = splits(words.length, counts.length).filter(s => s.at(-1) > 0).map(s => cut(words, s));
+  // Обычное разбиение годится, только если в него вошли все слова: «Había estaba escuchando» — это «Había» и «estaba escuchando».
+  if (!rows.length || usual.every(Boolean) && usual.join(' ') === words.join(' ')) rows.unshift(usual);
+  return rows.reduce((best, parts) => known(parts) > known(best) ? parts : best);
+}
+// Все пропуски верны или заполнены допустимыми вариантами: ответ принят с жёлтым пояснением.
+function gGapVariant(q, value) {
+  if (!q.answerWarnings) return null;
+  const values = gGapValues(q, value);
+  for (const answer of q.answers) {
+    const notes = gGapValues(q, answer).map((right, i) => gSame(right, values[i]) ? '' : gSlotVariant(q, values[i], right));
+    if (notes.every(note => note !== null)) {
+      const used = notes.filter(Boolean);
+      return {status: 'almost', good: true, reason: 'variant', warning: {...used[0], explanation: [...new Set(used.map(w => w.explanation))].join(' ')}};
+    }
+  }
+  return null;
+}
+// Ответ с несколькими пропусками читается по частям: «he hecho … hizo».
+const gAnswerText = (q, value, group, gaps = null) => gPractice(group) && q.gapParts && value ? (gaps || gGapValues(q, value)).join(' … ') : gOptionLabel(q, value);
+// Показываем не больше двух верных ответов и без вариантов, которые приняты только с пометкой.
+const gBestAnswers = q => q.answers.filter(a => !q.answerWarnings?.[a]).slice(0, 2);
+const gFormNote = text => grammarForms(text).errors[0]?.note || '';
+function gGapNotes(q, values) {
+  const fits = (v, r) => gSame(v, r) || !!gSlotVariant(q, v, r), hits = row => row.filter((r, i) => fits(values[i], r)).length;
+  const best = q.answers.map(a => gGapValues(q, a)).reduce((a, b) => hits(b) > hits(a) ? b : a);
+  const wrong = values.map((v, i) => [v, best[i], gMistakeEntry(q, v)]).filter(([v, r]) => !fits(v, r));
+  const notes = wrong.map(([v, r, entry]) => entry?.note
+    || (grammarMissingAccents(grammarNormalize(r), grammarNormalize(v)) ? `Не хватает знака ударения: ${r}.` : gFormNote(v)));
+  const known = [...new Set(notes.filter(Boolean))], reply = wrong.map(([, , entry]) => entry?.reply).find(Boolean);
+  return known.length ? {reason: notes.every(Boolean) ? 'mistake' : 'part', explanation: known.join(' '), ...(reply && {reply})} : null;
+}
+// Пояснение к ошибке {reason, explanation, reply}. С reason "mistake" оно стоит вместо общего explain, иначе — перед ним.
+function grammarMistake(q, value, group, gaps = null) {
+  if (!gPractice(group) || q.own || q.sort) return null;
+  if (q.gapParts) return gGapNotes(q, gaps || gGapValues(q, value));
+  const entry = gMistakeEntry(q, value);
+  if (entry) return {reason: 'mistake', explanation: entry.note, reply: entry.reply};
+  if (q.tiles) {
+    const cut = text => grammarComparisonValue(q, text).split(' '), words = cut(value), known = q.answers.map(cut);
+    if (known.some(k => [...k].sort().join(' ') === [...words].sort().join(' '))) return {reason: 'order', explanation: 'Слова выбраны верно, но порядок другой.'};
+    if (words.length < Math.min(...known.map(k => k.length))) return {reason: 'missing', explanation: 'Во фразе не хватает слов.'};
+    return null;
+  }
+  const note = !q.options && gFormNote(value);
+  return note ? {reason: 'form', explanation: note} : null;
+}
+const gChatReply = (group, q, given) => grammarMistake(q, given.value, group, given.gapValues)?.reply || '¿Cómo? No entiendo.';
+// Подсказка перед второй попыткой называет признак, но не верную форму.
+function gTryHint(group, q, {value, gapValues}) {
+  const known = grammarMistake(q, value, group, gapValues);
+  if (['mistake', 'form'].includes(known?.reason)) return known.explanation;
+  const result = grammarResult(q, value, group, !q.options && !q.tiles);
+  if (/^accent/.test(result.reason || '')) return 'Буквы верные, проверь знак ударения.';
+  if (result.reason === 'letter') return 'Проверь буквы ñ и ü.';
+  return `${known ? known.explanation + ' ' : ''}${q.retryHint || 'Сравни форму с правилом.'}`;
+}
+// В переписке note — только подсказка, поэтому к ней добавляем общее объяснение.
+const gWhy = (group, q, result) => grammarFeedbackExplanation(q, gInChat(group, q) ? {...result, reason: ''} : result);
+
+/* ---------------------------------------------------------------- вторая попытка */
+// Первый неверный ответ остаётся в счёте: value возвращается к нему, а второй ответ хранится отдельно.
+function gKeepFirst(q, response, assessment) {
+  response.first = {value: response.value, gapValues: response.gapValues, ...assessment};
+  if (q.options) response.value = '';
+}
+function gKeepSecond(response, assessment) {
+  response.second = {value: response.value, gapValues: response.gapValues, ...assessment};
+  Object.assign(response, response.first);
+}
+const gWords = text => (String(text).match(/[\p{L}\p{M}]+/gu) || []).length;
+// Проверять можно, когда ответ набран и отличается от неудачной попытки.
+const gReady = (q, response) => !!response.value.trim() && response.value.trim() !== response.first?.value.trim() && (!q?.own || gWords(response.value) >= 3);
+const gTried = (response, value) => response.checked ? response.second?.value === value && !response.second.good : response.first?.value === value;
+function gTryNote(group, q, response) {
+  return `<div class="fb gtry" tabindex="0" role="region" aria-label="Подсказка"><h3 role="status">Пока неверно. Попробуй ещё раз</h3>${q.own ? gOwnMistakes(q, response.first.value) : `<p>${esc(gTryHint(group, q, response.first))}</p>`}</div>`;
+}
+
+/* ---------------------------------------------------------------- голос и цитаты */
+const gCanHear = line => !!line.voice && canSay(line.es);
+function gVoiceBubble(line, open) {
+  return `<div class="gvoice"><button type="button" class="play" data-say="${esc(line.es)}" aria-label="Послушать${line.who ? ': ' + esc(line.who) : ''}">▶</button><span class="gwave" aria-hidden="true"></span><details class="gvoice-text"${open ? ' open' : ''}><summary>${open ? 'Текст' : 'Показать текст'}</summary><p lang="es">${esc(line.es)}</p></details></div>`;
+}
+const gLineText = (line, open) => `${gCanHear(line) ? gVoiceBubble(line, open) : `<p lang="es">${esc(line.es)}</p>`}${line.ru ? `<small>${esc(line.ru)}</small>` : ''}`;
+function gQuotes(q, response) {
+  if (!q.quotes) return '';
+  return `<div class="gquotes">${q.quotes.map(line => `<figure class="gquote">${line.who ? `<figcaption>${esc(line.who)}</figcaption>` : ''}${gLineText(line, !!response.checked)}</figure>`).join('')}</div>`;
+}
+
+/* ---------------------------------------------------------------- переписка и история */
+// Первая буква предложения заглавная, даже если ученик вписал её строчной; теги <b> пропускаем.
+const gCapital = text => text.replace(/(^|[.!?]\s+)((?:<b>|[¿¡«"\s])*)(\p{Ll})/gu, (_, end, lead, letter) => end + lead + letter.toLocaleUpperCase('es'));
+// Готовая фраза с ответом ученика: ответ стоит в пропуске.
+function gSpoken(q, value, gaps = null) {
+  const said = String(value).trim();
+  if (q.own) return said;
+  const text = q.gapParts ? gComposeGaps(q.gapParts, gaps || gGapValues(q, value)) : q.prompt.includes('___') ? q.prompt.replace('___', () => said) : said;
+  return gCapital(text);
+}
+// Собранная из плиток фраза показывается со знаками препинания, как в answers.
+const gWritten = (q, value) => q.tiles && q.answers.find(a => grammarComparisonValue(q, a) === grammarComparisonValue(q, value)) || value;
+const gSaidRight = (q, given) => given?.value && (given.good || q.own) ? gSpoken(q, gWritten(q, given.value), given.gapValues) : gSpoken(q, q.answers[0]);
+// В истории выделяем только то, что вписал ученик: целые предложения остаются обычным текстом.
+function gStoryPhrase(q, given) {
+  const right = given?.good ? given : {value: q.answers[0]}, mark = text => `<b>${esc(text)}</b>`, said = String(gWritten(q, right.value)).trim();
+  if (q.own || !/[\p{L}\d]/u.test(q.gapParts ? q.gapParts.join('') : q.prompt.replace('___', ''))) return esc(gSpoken(q, said));
+  const gaps = q.gapParts && (right.gapValues || gGapValues(q, said));
+  const html = gaps ? q.gapParts.map((part, i) => esc(part) + (i < gaps.length ? mark(gaps[i]) : '')).join('') : q.prompt.split('___').map(esc).join(mark(said));
+  return gCapital(html);
+}
+function gChatItems(group, qi, response, attempt) {
+  const items = [];
+  group.questions.slice(0, qi + 1).forEach((q, i) => {
+    if (q.aside) return;
+    const given = i < qi ? attempt?.responses[i] : response, open = i < qi || !!response.checked;
+    const add = (lines, extra) => (lines || []).forEach(line => items.push({...line, ...extra, open}));
+    add(q.lines);
+    const failed = given?.first || (given?.checked && !given.good ? given : null);
+    if (failed?.value && !q.own) {
+      add([{es: gSpoken(q, failed.value, failed.gapValues)}], {me: true, wrong: true});
+      add([{es: gChatReply(group, q, failed)}]);
+    }
+    if (!open) return;
+    add([{es: gSaidRight(q, given?.second || given)}], {me: true});
+    add(q.after);
+  });
+  return items;
+}
+function gChat(group, qi, response, attempt) {
+  const {name, note} = group.thread;
+  const bubbles = gChatItems(group, qi, response, attempt).map(item => `<div class="gmsg${item.me ? ' is-me' : ''}${item.wrong ? ' is-wrong' : ''}">${item.who ? `<b class="gmsg-who">${esc(item.who)}</b>` : ''}${item.me ? '<span class="sr-only">Ты: </span>' : ''}${item.wrong ? `<p lang="es"><s>${esc(item.es)}</s></p>` : gLineText(item, item.open)}</div>`).join('');
+  return `<section class="gchat" aria-label="Переписка: ${esc(name)}"><header><span class="gchat-face" aria-hidden="true">${esc(name[0])}</span><span><b>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</span></header><div class="gthread" tabindex="0" role="log" aria-label="Сообщения">${bubbles || '<p class="muted">Начни разговор.</p>'}</div></section>`;
+}
+// История складывается из прошлых предложений в верном виде, текущее предложение стоит в самом задании.
+function gStory(group, qi, response, attempt) {
+  const {name, note} = group.thread, say = lines => (lines || []).map(line => esc(line.es));
+  const text = group.questions.slice(0, qi + 1).flatMap((q, i) => q.aside ? [] : [...say(q.lines), ...(i < qi ? [gStoryPhrase(q, attempt?.responses[i]), ...say(q.after)] : [])]).join(' ');
+  return text && `<section class="gstory" aria-label="История"><header><b${gLang(name)}>${esc(name)}</b>${note ? `<small>${esc(note)}</small>` : ''}</header><div class="gthread" tabindex="0" role="region" aria-label="Текст истории"><p lang="es">${text}</p></div></section>`;
+}
+function gThread(group, qi, response, attempt) {
+  if (!group.thread || group.questions[qi].aside && group.questions.slice(0, qi).every(q => q.aside)) return '';   // разговор ещё не начался
+  const chat = group.thread.kind === 'chat', view = (chat ? gChat : gStory)(group, qi, response, attempt);
+  return group.questions[qi].aside && view ? `<details class="gthread-fold"><summary>${chat ? 'Перечитать переписку' : 'Перечитать текст'}</summary>${view}</details>` : view;
+}
+// Последнее сообщение всегда на виду: лента прокручивается сама, экран при этом стоит на месте.
+function gThreadToEnd() {
+  document.querySelectorAll?.('.gthread')?.forEach?.(box => { box.scrollTop = box.scrollHeight; });
+}
+
+/* ---------------------------------------------------------------- сортировка */
+function gSortView(q, response) {
+  const {columns, cards} = q.sort, placed = response.placed || {}, named = new Set(cards.map(card => card.who)).size > 1;   // одно имя на всех не повторяем
+  return `<ol class="gsort" data-gcolumns="${columns.length}">${cards.map((card, i) => {
+    const right = card.column === placed[i], state = response.checked ? right ? ' is-right' : ' is-wrong' : '';
+    const buttons = columns.map((name, k) => `<button type="button" class="gsort-pick${response.checked && k === card.column ? ' is-answer' : ''}" data-gsort="${i}" data-gcolumn="${k}" aria-pressed="${placed[i] === k}" ${response.checked ? 'disabled' : ''}>${esc(name)}</button>`).join('');
+    return `<li class="gsort-card${state}">${card.who && named ? `<b class="gsort-who">${esc(card.who)}</b>` : ''}${gLineText(card, !!response.checked)}<div class="gsort-columns" role="group" aria-label="Карточка ${i + 1}: куда отнести">${buttons}</div>${response.checked ? `<p class="gsort-note"><b>${right ? 'Верно.' : 'Неверно.'}</b> ${esc(card.note)}</p>` : ''}</li>`;
+  }).join('')}</ol>`;
+}
+function gSortPick(index, column) {
+  if (!G || G.ended || G.recovery) return;
+  const step = G.steps[G.at], response = gResponse(step), q = gGroups(gUnit()).find(g => g.id === step.group)?.questions[step.qi];
+  if (!q?.sort?.cards[index] || !q.sort.columns[column] || !response || response.checked) return;
+  response.placed ||= {}; response.placed[index] = column;
+  const all = q.sort.cards.every((_, i) => response.placed[i] !== undefined);
+  response.value = all ? q.sort.cards.map((_, i) => q.sort.columns[response.placed[i]]).join(G_SORT_JOIN) : '';
+  gSave();
+  document.querySelectorAll?.(`[data-gsort="${index}"]`)?.forEach?.(b => b.setAttribute('aria-pressed', String(+b.dataset.gcolumn === column)));
+  gTyped(q, response);
+}
+function gSortMarks(q, value) {   // какие карточки разложены верно: по сохранённой строке ответа
+  const names = String(value).split(G_SORT_JOIN);
+  return q.sort.cards.map((card, i) => q.sort.columns[card.column] === names[i]);
+}
+
+/* ---------------------------------------------------------------- одна фраза, разные ситуации */
+// Ширина поля не должна подсказывать, простая форма в пропуске или составная: берём одну на весь вопрос.
+const gGapWidth = (q, group, i) => (gPractice(group) ? Math.max(...(q.gapWordCounts || [1])) : q.gapWordCounts?.[i]) || 1;
+function gSituationRows(q, response, group) {
+  const values = response.gapValues || (response.value ? gGapValues(q, response.value) : []);
+  const wrong = response.checked && !response.good ? gGapMistakes(q, response, group)?.wrong : null;
+  const field = i => `<span class="ggap-control"><input class="ginput ggap-input ${wrong?.[i] ? 'ggap-incorrect' : ''}" id="${i ? 'g-answer-' + i : 'g-answer'}" data-ggap="${i}" data-gwords="${gGapWidth(q, group, i)}" aria-label="Ситуация ${i + 1}${wrong?.[i] ? ', неверно' : ''}" lang="es" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="…" value="${esc(values[i] || '')}" ${response.checked ? 'disabled' : ''}></span>`;
+  const rows = gStickMark(q.gapParts.map((part, i) => esc(part) + (i < q.gapParts.length - 1 ? field(i) : '')).join('')).split('\n');
+  return `<div class="gfill-sentence gsituations">${rows.map((row, i) => `<div class="gsituation"><p class="gsituation-when">${esc(q.situations[i])}</p><p class="ggap-line" lang="es">${row}</p></div>`).join('')}${response.checked ? '' : gCharsPanel(q, 'g-answer')}</div>`;
+}
+
+/* ---------------------------------------------------------------- ответ своими словами */
+function gOwnNeeds(q, text, scan = grammarForms(text)) {
+  return q.own.needs.map(need => {
+    const count = need.count || 1, fits = f => f.tense === need.tense && (!need.self || f.who.includes(0) || f.who.includes(3));
+    const have = need.tense ? new Set(scan.forms.filter(fits).map(f => f.text.toLowerCase())).size : 0;
+    const done = need.tense ? have >= count : need.no ? scan.forms.some(f => f.neg) : need.question ? /\?/.test(text) : need.words.some(w => gHasPhrase(text, w));
+    return {...need, done, have, count};
+  });
+}
+function grammarOwnResult(q, value) {
+  const scan = grammarForms(value), needs = gOwnNeeds(q, value, scan), tenses = needs.filter(n => n.tense), left = needs.filter(n => !n.done), soft = scan.soft[0];
+  if (scan.errors.length) return {status: 'wrong', good: false, reason: 'own-errors'};
+  if (tenses.length && tenses.every(n => !n.have)) return {status: 'wrong', good: false, reason: 'own-none'};
+  const almost = (reason, message, explanation) => ({status: 'almost', good: true, reason, warning: {message, explanation}});
+  if (left.length) return almost('own-left', 'Формы верные, но выполнено не всё', `Не хватает: ${left.map(n => gLower(n.label)).join('; ')}.`);
+  if (soft) return almost('own-soft', 'Почти правильно!', `«${soft.text}»: ${gLower(soft.note)}`);
+  return {status: 'correct', good: true};
+}
+const gNeedList = (q, text) => gOwnNeeds(q, text).map(n => `<li class="${n.done ? 'is-done' : ''}">${esc(n.label)}${n.count > 1 ? ` <span class="gneed-count">${Math.min(n.have, n.count)} из ${n.count}</span>` : ''}${n.done ? '<span class="sr-only">, выполнено</span>' : ''}</li>`).join('');
+function gOwnMistakes(q, text) {
+  const {errors} = grammarForms(text);
+  return errors.length ? `<ul class="gown-errors">${errors.map(e => `<li><b lang="es">${esc(e.text)}</b> → <b lang="es">${esc(e.fix)}</b>. ${esc(e.note)}</li>`).join('')}</ul>` : '<p>В ответе пока нет ни одной нужной формы.</p>';
+}
+function gOwnView(q, response, group) {
+  if (response.checked) return gInChat(group, q) ? '' : `<p class="gown-text" lang="es">${esc((response.second || response).value)}</p>`;
+  return `<div class="gown"><ul class="gneeds" aria-label="Что должно быть в ответе">${gNeedList(q, response.value)}</ul><label class="sr-only" for="g-answer">Ответ на испанском</label><textarea class="ginput gphrase-input gown-input" id="g-answer" data-gown lang="es" autocomplete="off" autocapitalize="sentences" spellcheck="false" rows="4" placeholder="Пиши по-испански">${esc(response.value)}</textarea>${gCharsPanel(q)}<p class="muted gown-scope">Проверяются только формы глаголов. Остальной текст страница не оценивает.</p></div>`;
+}
+// Ответ меняется: кнопка «Проверить» и список требований обновляются без перерисовки экрана.
+function gTyped(q, response) {
+  const check = document.querySelector('[data-gcheck]'); if (check) check.disabled = !gReady(q, response);
+  const list = q?.own && document.querySelector('.gneeds'); if (list) list.innerHTML = gNeedList(q, response.value);
+}
+
+/* ---------------------------------------------------------------- экран вопроса */
+// Кусок экрана вместо обычного поля ответа; null — вопрос рисует прежний код.
+function gPracticeSentence(q, response, group, mode, options) {
+  const prompt = /[\p{L}¿¡]/u.test(q.prompt.replace('___', '')) ? `<p class="gquestion-sentence"${gLang(q.prompt)}>${gBlank(q.prompt)}</p>` : '';
+  if (mode === 'sort') return prompt + gSortView(q, response);
+  if (mode === 'own') return prompt + gOwnView(q, response, group);
+  if (q.situations) return gSituationRows(q, response, group);
+  if (gInChat(group, q) && response.checked && !q.options) return '';   // ответ уже стоит в ленте
+  return q.options || mode === 'build' ? prompt + options : null;
+}
+
+/* ---------------------------------------------------------------- разбор */
+const gFirstCounts = '<p class="muted">В результат идёт первый ответ. Вопрос вернётся в работе над ошибками.</p>';
+function gOwnForms(text) {
+  const forms = grammarForms(text).forms.map(f => gLower(f.text));
+  return forms.length ? `<span class="ex">Формы в твоём ответе: ${forms.map(f => `<b lang="es">${esc(f)}</b>`).join(', ')}.</span>` : '';
+}
+function gPracticeTitle(response) {
+  if (response.second) return response.second.good ? 'Теперь верно' : 'Пока неверно';
+  return grammarFeedbackTitle(response);
+}
+// Цвет подвала: исправленный со второй попытки ответ — жёлтый.
+const gPracticeTone = ({second, status, good}) => (second ? second.good : status === 'almost') ? 'almost' : good ? 'good' : 'bad';
+function gPracticeMistake(q, response, group, accepted) {
+  const said = gAnswerText(q, response.value, group, response.gapValues), why = grammarFeedbackExplanation(q, response) || 'Сравни свою форму с правилом.';
+  return `<span class="ans">Верный ответ: ${accepted.map(esc).join(' / ')}</span><p>Твой ответ: <b${gLang(said)}>${esc(said)}</b>${/[.!?]$/.test(said) ? '' : '.'}</p><p>Почему: ${esc(why)}</p>`;
+}
+function gPracticeFeedback(q, response, group) {
+  const last = response.second || response, counts = response.second ? gFirstCounts : '';
+  if (q.own) {
+    const text = last.good ? `${gOwnForms(last.value)}<span class="ex">${esc(grammarFeedbackExplanation(q, last))}</span>` : `${gOwnMistakes(q, last.value)}<p>${esc(q.explain)}</p>`;
+    return `${text}<details class="gsample"><summary>Как мог бы звучать ответ</summary><p lang="es">${esc(q.answers[0])}</p></details>${counts}`;
+  }
+  if (last.good) return `${grammarAccentHint(last)}<span class="ex">${esc(gWhy(group, q, last))}</span>${counts}`;
+  if (q.sort) {
+    const marks = gSortMarks(q, response.value);
+    return `<span class="ans">Верно: ${marks.filter(Boolean).length} из ${marks.length}</span><p>${esc(q.explain)}</p>`;
+  }
+  const result = {...response, ...last, ...(q.gapParts ? grammarMistake(q, last.value, group, last.gapValues) : null)};
+  if (response.second && result.explanation === response.first.explanation) result.explanation = '';   // эту подсказку ученик уже видел
+  return gMistakeAnalysis(q, gInChat(group, q) ? {...result, reason: ''} : result, group);
+}
+// Один вопрос в списке «Разбор ошибок»: показываем то, что ученик видел, а не служебную строку ответа.
+function gErrorCard(group, qi, response, number) {
+  const q = group.questions[qi], value = response?.value || '';
+  const quotes = (q.quotes || []).map(line => `<p lang="es">«${esc(line.es)}»</p>`).join('');
+  const rows = q.situations ? q.gapParts.join('…').split('\n').map((row, i) => `<p>${esc(q.situations[i])} <span lang="es">${esc(row)}</span></p>`).join('') : /\p{L}/u.test(q.prompt.replace('___', '')) ? `<p${gLang(q.prompt)}>${gBlank(q.prompt)}</p>` : '';
+  const list = items => `<ul class="gerror-answers">${items.join('')}</ul>`, marks = q.sort && gSortMarks(q, value);
+  const answers = q.sort ? `<h4>Эти карточки стоят иначе</h4>${list(q.sort.cards.map((card, i) => marks[i] ? '' : `<li><span lang="es">${esc(card.es)}</span> — ${esc(q.sort.columns[card.column])}</li>`))}`
+    : `<h4>Твой ответ</h4><p class="gerror-entered"${gLang(value)}>${esc(gAnswerText(q, value, group, response?.gapValues))}</p><h4>${q.own ? 'Пример ответа' : gBestAnswers(q).length > 1 ? 'Правильные варианты' : 'Правильный ответ'}</h4>${list(gBestAnswers(q).map(a => `<li${gLang(a)}>${esc(gAnswerText(q, a, group))}</li>`))}`;
+  const result = grammarResult(q, value, group, gQuestionMode(q, {value}) === 'input');
+  return `<article class="gerror-item"><h4>Ошибка ${number} · Вопрос ${qi + 1}</h4><p>${esc(q.context)}</p>${quotes}${rows}${answers}<h4>Почему ответ не подходит</h4>${q.own ? gOwnMistakes(q, value) : `<p>${esc(gWhy(group, q, result))}</p>`}</article>`;
+}
 /* Справочник грамматики: только чтение. Прогресс, замки и оценки сюда не входят.
    Адреса: #grammar-reference, /presente (время), /ser-o-estar (сравнение), /articulos, /pronombres и /preposiciones (темы), /verbos (все глаголы), /verbo-querer. */
 const refData = () => COURSE.grammarReference || {};
@@ -7142,12 +8157,11 @@ function statsView() {
     <div class="st-tile st-words"><span><b>Слов встретилось</b><span><strong>${learned}</strong></span></span><span class="st-letter" lang="es" aria-hidden="true">ñ</span></div></div>
   <div class="st-main">${able}${training}${able || training ? "" : '<section class="panel"><h2>Что вы уже умеете</h2><p class="muted">Пройдите первый урок, и здесь появится, чему вы научились.</p></section>'}${reports}</div>
   <section class="panel settings"><h2>Аккаунт и настройки</h2>${accountPanel()}
-    ${siteAccount && ownerAccess ? `<form class="row" method="post" action="/english/">
+    ${siteAccount ? `<form class="row" method="post" action="/english/">
       <span id="course-edition">Версия курса</span>
       <span class="seg edition-control" role="group" aria-labelledby="course-edition">
         <span aria-current="true">Испанский</span><button name="edition" value="english">Английский</button>
       </span>
-      <small class="edition-note muted">Английская версия пока доступна только вам.</small>
     </form>` : ""}
     <div class="row"><span>Звуки ответов</span><button class="switch" data-sound aria-pressed="${P.sound !== false}" aria-label="Звуки ответов"></button></div>
     <div class="row"><span>Автовоспроизведение диалогов</span><button class="switch" data-auto-dlg aria-pressed="${P.autoDlg !== false}" aria-label="Автовоспроизведение диалогов"></button></div>
@@ -7305,7 +8319,7 @@ function stepBody(st) {
     case "build": {
       const s = S.state;
       return stage(`${srcPanel(st)}${kickerOf(st, "Соберите фразу")}${convHTML(st)}<div class="q qtext">${st.task || esc(st.ru)}</div>`,
-        `<div class="answer-line">${(s.cands?.[0] || tokens(st)).slice(0, s.n).map(w => `<span class="tok">${esc(w)}</span>`).join("")}</div>
+        `<div class="answer-line">${builtHTML(st, s)}</div>
         <div class="bank">${s.tiles.map((t, k) => `<button class="tok ${s.used[k] ? "used" : ""} ${s.flash === k ? "bad" : ""} ${s.hint === k ? "hint" : ""}" data-pick="${k}" ${s.result || s.used[k] ? "disabled" : ""}>${esc(t)}</button>`).join("")}</div>`);
     }
     case "mf":
@@ -7314,7 +8328,7 @@ function stepBody(st) {
         `${mfSlots(st, S.state)}
         ${S.state.result ? "" : `<input class="field letter" id="letter" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Первая буква слова" aria-label="Первая буква следующего слова">`}`);
     case "write": {
-      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : ["helped", "partial"].includes(s.result) ? "almost" : "wrong") : s.flash ? "wrong" : "";
+      const s = S.state, done = !!s.result, cls = done ? (s.result === "good" ? "right" : s.result === "partial" ? "almost" : "wrong") : s.flash ? "wrong" : "";
       const chars = ["á", "é", "í", "ó", "ú", "ü", "ñ"];
       const pic = st.img ? questionPic(st.img) : "", q = st.q ? `<div class="q qtext">${st.q}</div>` : "";
       const row = st.practice && pic && q;   // слово из карточки: картинка слева, перевод справа
@@ -7361,6 +8375,7 @@ function stepBody(st) {
 
 function mfSlots(st, s) {
   return `<div class="mf">${st.es.split(" ").map((t, k) => {
+    if (isMark(t)) return `<span class="tok-mark">${esc(t)}</span>`;
     if (k < s.n || s.result) return `<span class="slot open">${esc(t)}</span>`;
     const len = Math.max(2, t.replace(/[^\p{L}\d]/gu, "").length);
     const shown = k === s.n && s.hint ? firstLetter(t).toUpperCase() + "·".repeat(len - 1) : "·".repeat(len);
@@ -7368,6 +8383,26 @@ function mfSlots(st, s) {
   }).join("")}</div>`;
 }
 const tokens = st => st.es.split(" ");
+// «Слова» без букв и цифр (тире между репликами) — не плитки: ученик собирает только слова, а знаки страница ставит сама.
+const isMark = t => !/[\p{L}\p{N}]/u.test(t);
+const buildWords = text => text.split(" ").filter(t => !isMark(t));
+const buildPhrases = st => [st.es, ...(st.alt || [])];
+// Собранная фраза целиком, со знаками: она звучит и стоит в образце.
+function builtPhrase(st, s) {
+  const words = s.cands?.[0]?.join(" ");
+  return buildPhrases(st).find(x => buildWords(x).join(" ") === words) || st.es;
+}
+// Строка ответа: поставленные слова, а знак появляется сам сразу после слова перед ним.
+function builtHTML(st, s) {
+  let n = 0;
+  const out = [];
+  for (const t of builtPhrase(st, s).split(" ")) {
+    if (isMark(t)) out.push(`<span class="tok-mark">${esc(t)}</span>`);
+    else if (n++ < s.n) out.push(`<span class="tok">${esc(t)}</span>`);
+    else break;
+  }
+  return out.join("");
+}
 // Пропускаем «слова» без букв и цифр (тире): их угадывать не нужно.
 function mfSkip(st, s) { const t = tokens(st); while (s.n < t.length && !firstLetter(t[s.n])) s.n++; }
 function mfLetter(ch) {
@@ -7379,11 +8414,11 @@ function mfLetter(ch) {
   $(".mf").outerHTML = mfSlots(st, s);
 }
 // Плитка сравнивается без регистра и знаков по краям: «En» и «en», «mesa.» и «mesa» — одна плитка.
-const tileKey = t => String(t).toLowerCase().replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const tileKey = t => bareTok(t).toLowerCase();
 // Плитки задания сценария: без точек и заглавной буквы в начале, чтобы первое и последнее слово не выдавали
 // себя и любой допустимый порядок (alt) собирался из тех же плиток. Имена (Pablo, España) остаются с заглавной.
 const COMMON_WORDS = new Set("el la los las un una unos unas en de y o es son hay no sí está están qué cómo dónde".split(" "));
-const bareTok = t => String(t).replace(/^[¿¡"«]+|[.,;:!?"»…]+$/g, "");
+const bareTok = t => String(t).replace(/^[¿¡"«—–]+|[.,;:!?"»…—–]+$/g, "");
 function shuffleBuildTiles(arr, cands) {
   const keys = (cands || []).map(c => c.map(tileKey)).filter(w => w.length >= 2 && new Set(w).size > 1);
   const isSubseq = (seq, ans) => { let k = 0; for (let i = 0; i < seq.length && k < ans.length; i++) if (tileKey(seq[i]) === ans[k]) k++; return k === ans.length; };
@@ -7400,13 +8435,14 @@ function tileText(tok, starts) {
   if (b === low || !starts || NAME_FORMS.has(low) || /^\p{Lu}/u.test(FORMS[low] || "")) return b;
   return FORMS[low] || COMMON_WORDS.has(low) || WORDS.has(low) ? low : b;
 }
-const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
+const startsPhrase = (toks, k) => k === 0 || /^[¿¡"«—–]/.test(toks[k]) || /[.!?…:]["»]?$/.test(toks[k - 1]) || /^[—–-]$/.test(toks[k - 1]);
 function buildTiles(st, cands) {
   const toks = st.es.split(" ");
-  return shuffleBuildTiles(toks.map((t, k) => tileText(t, startsPhrase(toks, k))).concat((st.extra || []).map(t => tileText(t, true))), cands);
+  const words = toks.map((t, k) => isMark(t) ? null : tileText(t, startsPhrase(toks, k))).filter(t => t !== null);
+  return shuffleBuildTiles(words.concat((st.extra || []).filter(t => !isMark(t)).map(t => tileText(t, true))), cands);
 }
 function buildPick(k) {
-  const st = S.steps[S.at], s = S.state, cands = s.cands || [tokens(st)], want = cands[0][s.n];
+  const st = S.steps[S.at], s = S.state, cands = s.cands || [buildWords(st.es)], want = cands[0][s.n];
   if (s.used[k]) return;   // уже стоит во фразе: второе касание (двойной тап) ошибкой не считаем
   const fit = cands.filter(c => tileKey(c[s.n]) === tileKey(s.tiles[k]));
   if (fit.length) {
@@ -7420,21 +8456,12 @@ function buildPick(k) {
   }
   render();
 }
-// Нейтральная пометка к итогу задания: сколько ошибок ученик исправил сам и сколько было подсказок.
-function fixNote(st, s) {
-  const parts = [];
-  const miss = st.type === "write" ? (s.tries > 1 ? 1 : 0) : s.miss || 0;
-  if (miss) parts.push(`${st.type === "mf" ? "исправлено букв" : "исправлено ошибок"}: ${miss}`);
-  if (s.helps) parts.push(`подсказок: ${s.helps}`);
-  if (s.peek) parts.push("текст открыт как подсказка");
-  return parts.length ? `<span class="fix">${parts.join(" · ").replace(/^./, c => c.toUpperCase())}</span>` : "";
-}
 function hint() {
   const st = S.steps[S.at], s = S.state;
   s.err++; s.helps++;
-  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [tokens(st)])[0][s.n]) && !s.used[j]); return render(); }
+  if (st.type === "build") { s.hint = s.tiles.findIndex((w, j) => tileKey(w) === tileKey((s.cands || [buildWords(st.es)])[0][s.n]) && !s.used[j]); return render(); }
   s.n++; s.opened = (s.opened || 0) + 1; s.here = 0; s.flash = false; s.hint = false; mfSkip(st, s);   // мастер фраз: открыть слово
-  // Все слова открыла система — ответ показан; иначе фраза собрана с подсказкой.
+  // Все слова открыла система — ответ показан; иначе фразу собрал ученик.
   const words = tokens(st).filter(firstLetter).length;
   if (s.n >= tokens(st).length) return answer(false, st, { requeue: false, solved: true, helped: true, revealed: s.opened >= words });
   $(".mf").outerHTML = mfSlots(st, s); $("#letter")?.focus();
@@ -7447,7 +8474,7 @@ function stepFoot(st) {
     const solved = good || helped, partial = s.result === "partial";
     let right = "";
     if (st.type === "mc" && !solved) right = `<span class="ans">Верно: ${st.html ? st.options[st.correct] : esc(st.options[st.correct])}</span>`;
-    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? (s.cands?.[0] || tokens(st)).join(" ") : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
+    if (["build", "mf"].includes(st.type)) right = `<span class="ans">${esc(st.type === "build" ? builtPhrase(st, s) : st.es)}</span><span class="ex">${esc(st.ru)}</span>`;
     if (st.type === "write" && (!good || s.almost)) {
       const label = solved ? "Правильно" : S.kind === "placement" ? "Правильный ответ" : "Верно";
       right = `<span class="ans">${label}: ${solved || partial ? esc(s.match) : st.show}</span>${!solved && s.why && !s.gave ? `<span class="ex">${whyHTML(s.why)}</span>` : ""}`;
@@ -7462,17 +8489,17 @@ function stepFoot(st) {
     const ex = st.explain ? `<span class="ex">${st.explain}</span>` : "";
     const praise = ["Отлично!", "Верно!", "¡Muy bien!", "¡Perfecto!"][Math.floor(Math.random() * 4)];
     const co = st.type === "compose";
-    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : st.type === "write" && s.tries > 1 ? "Верно со второй попытки" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
+    const title = good ? (s.almost ? "Почти! Не хватает знака ударения" : co && s.tries > 1 ? "Готово: все условия выполнены" : praise)
       : partial ? `Частично верно · ${s.helps ? "0,25 балла с подсказкой" : "0,5 балла"}`
-      : helped ? (co ? "Сравните с образцом" : "Готово с подсказкой")
+      : helped ? "Сравните с образцом"
       : shown ? (co ? "Образец" : "Ответ показан")
       : "Ошибка";
     const again = s.requeued === "near" ? `<span class="ex">Посмотрите ${srcOf(st)?.t === "reading" ? "текст" : "диалог"} ещё раз — вопрос повторится сразу.</span>`
       : s.requeued === "end" ? `<span class="ex">Это задание вернётся в конце урока.</span>` : "";
-    const rule = !good || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
+    const rule = !good || s.helps || s.peek || (["write", "compose"].includes(st.type) && s.tries > 1) ? ruleHTML(st) : "";
     const cls = good ? "good" : helped || partial ? "almost" : shown ? "shown" : "bad";
     return `<div class="pfoot ${cls}"><div class="wrap">
-      <div class="fb"><h3>${title}</h3>${solved && !co ? fixNote(st, s) : ""}${right}${ex}${again}${rule}</div>
+      <div class="fb"><h3>${title}</h3>${right}${ex}${again}${rule}</div>
       <button class="btn wide ${good ? "good" : ""}" data-next>Продолжить</button></div></div>`;
   }
   if (st.type === "build" || st.type === "mf") {
@@ -7497,7 +8524,7 @@ function playerView() {
   const st = S.steps[S.at];
   if (!S.state) {
     S.state = { n: 0, err: 0, miss: 0, helps: 0, here: 0 };
-    if (st.type === "build") { const cands = [st.es, ...(st.alt || [])].map(x => x.split(" ")); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(tokens(st), cands), used: [], cands }); }
+    if (st.type === "build") { const cands = buildPhrases(st).map(buildWords); Object.assign(S.state, { tiles: Array.isArray(st.alt) ? buildTiles(st, cands) : shuffleBuildTiles(buildWords(st.es), cands), used: [], cands }); }
     if (st.type === "mf") mfSkip(st, S.state);
     if (st.type === "write" || st.type === "compose") Object.assign(S.state, { value: "", tries: 0 });
     if (st.type === "match") Object.assign(S.state, { left: shuffle(st.pairs.map((_, k) => k)), done: [], sel: null, bad: null });
@@ -7551,13 +8578,13 @@ function resultView() {
     : control ? `<p class="verdict">Результат ${pct}&nbsp;% (нужно ${PASS * 100}&nbsp;%).</p>` : "";
   return `<div class="wrap result${failed ? " retry" : ""}${pilotClass}">
     <div class="rtop"><span class="medal">${failed ? "💪" : r.stars === 3 ? "🏆" : r.stars === 2 ? "🎉" : "💪"}</span>
-    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}
+    <h2>${title}</h2>${lesson && L.goal && !(r.passed && !failed) ? `<p class="muted rgoal">🎯 ${esc(L.goal)}</p>` : ""}${lead}${r.reduced ? `<p class="muted">В итоговой проверке ответ с исправлением даёт половину балла, с подсказкой — четверть.</p>` : ""}
     ${failed || !r.acc ? "" : `<span class="stars-big" aria-label="${r.stars} из 3">${"★".repeat(r.stars)}${"☆".repeat(3 - r.stars)}</span>`}
-    <div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>с первой попытки</span></div></div></div>
+    ${control ? "" : `<div class="cells"><div class="cell"><b>${Math.round(r.acc * 100)}%</b><span>верных ответов</span></div></div>`}</div>
     <div class="rbody">
     ${r.noaudio && lesson && r.passed ? `<div class="panel noaudio"><b>🔇 Пройдено без звука</b><span class="muted">Задания на слух не проверены: пройдите урок со звуком, чтобы подтвердить аудирование.</span></div>` : ""}
     ${topicsHTML}
-    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить с первой попытки минимум на 70 % заданий и выполнить задания на слух."}</span>
+    ${lesson && r.passed && !failed && !confirmed ? `<div class="panel goal"><b>${r.acc?"Тренирую":"Вы познакомились с темой"}</b><span>${esc(L.goal || L.title)}</span><span>${mastered(r.li) ? "Ранее подтверждённый результат сохранён." : (L.goal ? "Для подтверждения цели" : "Чтобы подтвердить результат,") + " нужно верно ответить минимум на 70 % заданий и выполнить задания на слух."}</span>
       ${r.extra?.length ? `<button class="btn wide" data-extra-practice>Потренироваться · ${r.extra.length === 2 ? "2 задания" : "1 задание"}</button>` : ""}${again}</div>` : ""}
     ${L?.goal && lesson && r.passed && !failed && confirmed ? `<div class="panel goal"><b>✅ Теперь вы можете</b><span>${esc(L.goal)}</span>${L.blocks.filter(b => b.t === "mission").map(b => `<span>🎯 Миссия «${b.title}» выполнена</span>`).join("")}</div>` : ""}
     ${r.learned.length ? `<div class="panel learned"><b>Новые слова урока</b><span class="muted">${r.learned.map(w => esc(w.es)).join(", ")}</span></div>` : ""}
@@ -7821,7 +8848,7 @@ function renderView() {
   document.documentElement.classList.toggle("grammar-playing", !!G);
   if (G) {
     app.innerHTML = gPlayerView();
-    gSyncViewport();
+    gSyncViewport(); gThreadToEnd();
     const input = $("#g-answer:not(:disabled)");
     if (input && !matchMedia("(pointer: coarse)").matches) input.focus({preventScroll:true});
     else $("#g-title")?.focus({preventScroll:true});
@@ -7946,8 +8973,8 @@ document.addEventListener("submit", e => {
   if (!form) return;
   e.preventDefault();
   const unit = COURSE.grammar.find(u => u.id === view.grammar);
-  const group = [...unit.sections.map(s => s.check).filter(Boolean), ...unit.exercises].find(g => g.id === form.dataset.grammarForm);
-  if (grammarAttempts.has(grammarKey(unit, group))) return;
+  const group = unit.exercises.find(g => g.id === form.dataset.grammarForm);
+  if (!group || grammarAttempts.has(grammarKey(unit, group))) return;
   const data = new FormData(form);
   gSubmitGrammarForm(unit,group,group.questions.map((_,i)=>data.get(`q${i}`) || ''));
 });
@@ -8098,6 +9125,7 @@ document.addEventListener("click", e => {
   if (d.gslotChoice != null) return gSelectGap(+d.slot,+d.gslotChoice);
   if (d.gadd != null) return gBuild('add',+d.gadd);
   if (d.gremove != null) return gBuild('remove',+d.gremove);
+  if (d.gsort != null) return gSortPick(+d.gsort,+d.gcolumn);
   if ("gart" in d) return gOpenArt();
   if ("gartClose" in d) return document.querySelector('#g-art-modal')?.close();
   if ("gback" in d) return gMove(-1);
@@ -8216,13 +9244,13 @@ document.addEventListener("input", e => {
     if (!response.checked) {
       response.gapValues = [...document.querySelectorAll('[data-ggap]')].map(input=>input.value.trim());
       response.value = response.gapValues.every(Boolean) ? response.gapValues.join(' ') : '';
-      gSave(); const check = $('[data-gcheck]'); if(check) check.disabled = !response.value;
+      gSave(); gTyped(null,response);
     }
     return;
   }
   if (e.target.id === "g-answer" && G) {
     const response = gResponse(G.steps[G.at]);
-    if (!response.checked) { response.value = e.target.value; gSave(); const check = $("[data-gcheck]"); if (check) check.disabled = !response.value.trim(); document.querySelector('[data-gno-article]')?.setAttribute('aria-pressed',String(grammarNormalize(response.value)==='без артикля')); }
+    if (!response.checked) { response.value = e.target.value; gSave(); gTyped(gCurrentQuestion(),response); document.querySelector('[data-gno-article]')?.setAttribute('aria-pressed',String(grammarNormalize(response.value)==='без артикля')); }
     if(e.target.tagName === 'TEXTAREA') gSyncViewport();
     return;
   }
@@ -8277,7 +9305,7 @@ document.addEventListener("keydown", e => {
       if(next) { e.preventDefault(); next.focus(); return; }
     }
     if ((e.key === "Enter" || e.key === " ") && e.target.dataset?.gcheatMask) { e.preventDefault(); gCheatAction(e.target); return; }
-    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button,[data-gcheat-mask]")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
+    if (e.key === "Enter" && !e.shiftKey && !e.target.closest("summary,button,[data-gcheat-mask],[data-gown]")) { e.preventDefault(); const s = G.steps[G.at]; return s.type === "question" && !gResponse(s).checked ? gCheck() : gMove(1); }
     if (!["INPUT","TEXTAREA"].includes(e.target.tagName) && /^[1-9]$/.test(e.key)) { const option = $(`[data-gposition="${+e.key - 1}"]`); if (option && !option.disabled) option.click(); }
     return;
   }

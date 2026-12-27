@@ -106,7 +106,7 @@ lessons:
             - say: "Hace un año que estudio español."
               a: "Hace un año que estudio español"
               explain: "Hace un año que… — «уже год, как…»."
-              noaudio: {q: "Напишите по-испански: «Я учу испанский уже год». Начните с Hace.", a: "Hace un año que estudio español"}
+              noaudio: {q: "Напишите по-испански: «Я учу испанский уже год». Начните с Hace.", a: "Hace un año que estudio español", also: "Hace ya un año que estudio español | Hace un año que [aprendo/estoy estudiando] español | Ya hace un año que estudio español"}
               mistakes:
                 "hace un ano que estudio español": "Посмотрите на букву `ñ`: **año** — «год»."
                 "hace un año estudio español": "Не хватает слова **que**: Hace un año **que** estudio español."
@@ -216,6 +216,10 @@ lessons:
               q: "Вы живёте здесь два года."
               options: "Hace dos años. | Desde dos años. | Hace dos años que."
               explain: "Короткий ответ о сроке — Hace dos años. Desde без hace нужен перед моментом: desde enero."
+      - choose:
+          title: Послушайте и выберите перевод
+          skill: desde_hace
+          items:
             - say: "Vivo aquí desde hace tres meses."
               options: "Я живу здесь уже три месяца. | Я жил здесь три месяца. | Я приеду сюда через три месяца."
               explain: "Desde hace tres meses — «уже три месяца»; глагол vivo — в настоящем времени."
@@ -237,11 +241,13 @@ lessons:
           items:
             - q: "Estudio inglés desde hace dos años."
               a: "Hace dos años que estudio inglés"
+              also: "Ya hace dos años que estudio inglés | Hace 2 años que estudio inglés"
               explain: "Срок переходит в начало: Hace dos años que…"
               mistakes:
                 "hace dos años estudio inglés": "После срока нужно **que**: Hace dos años **que** estudio inglés."
             - q: "Trabajo en un hospital desde hace un mes."
               a: "Hace un mes que trabajo en un hospital"
+              also: "Hace 1 mes que trabajo en un hospital | Ya hace un mes que trabajo en un hospital"
               explain: "Hace un mes que… — «уже месяц, как…»."
               mistakes:
                 "hace un mes trabajo en un hospital": "После срока нужно **que**: Hace un mes **que** trabajo en un hospital."
@@ -252,9 +258,11 @@ lessons:
           items:
             - q: "Vivo en Madrid `desde hace` enero."
               a: "Vivo en Madrid desde enero"
+              also: "Desde enero vivo en Madrid | Vivo en Madrid desde el mes de enero"
               explain: "Январь — момент начала, поэтому просто desde."
             - q: "Estudio español `desde` un año."
               a: "Estudio español desde hace un año | Hace un año que estudio español"
+              also: "Desde hace un año estudio español | Hace un año que estoy estudiando español"
               explain: "Год — это срок: desde hace un año."
       - compose:
           title: О себе
@@ -350,6 +358,7 @@ lessons:
           items:
             - q: "Estudio español para `viajo` por España."
               a: "Estudio español para viajar por España"
+              also: "Estudio español porque viajo por España | Para viajar por España estudio español"
               explain: "После para — инфинитив: para viajar."
       - choose:
           title: Послушайте
@@ -522,6 +531,11 @@ lessons:
               q: "Вы не знаете."
               options: "No, no sé. Lo siento. | No, no conozco. Lo siento. | No, no puedo. Lo siento."
               explain: "На вопрос ¿Sabes…? о факте отвечают No sé."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: saber_conocer
+          items:
             - say: "¿Conoces a mi hermana?"
               options: "Ты знаком с моей сестрой? | Ты знаешь, где моя сестра? | Ты умеешь, как моя сестра?"
               explain: "Conocer a + человек — «быть знакомым»."
@@ -677,11 +691,13 @@ lessons:
           items:
             - q: "Мне трудно понимать фильмы."
               a: "Me cuesta entender las películas | (A mí) me cuesta entender (las) películas"
+              also: "Me [cuesta/cuesta trabajo/cuesta mucho] [entender/comprender] (las )películas | Me resulta difícil [entender/comprender] (las )películas | Es difícil para mí entender (las )películas | (A mí )me cuesta comprender (las )películas"
               explain: "Me cuesta + инфинитив: me cuesta entender."
               mistakes:
                 "me cuestan entender las películas": "Перед действием (entender) — **cuesta**: me cuesta entender."
             - q: "Тебе нужно больше читать."
               a: "Tienes que leer más | (Tú) tienes que leer más"
+              also: "[Necesitas/Debes] leer más | Tienes que leer mucho más | Hay que leer más"
               skill: consejo
               rule: consejo
               explain: "Tienes que + инфинитив: tienes que leer."
@@ -853,11 +869,13 @@ lessons:
           items:
             - q: "¿Cómo se escribe «Torres»? Deletrea la palabra."
               a: "te, o, erre, erre, e, ese | te, o, doble erre, e, ese"
+              also: "te, o, [dos erres/erre doble], e, ese"
               explain: "T — te, O — o, R — erre, E — e, S — ese."
               mistakes:
                 "te o ere ere e ese": "Буква R называется **erre**, с двумя r."
             - q: "Вас зовут Олег Коваль. Secretaria: ¿Puede deletrear su apellido?"
               a: "ka, o, uve, a, ele | (Sí,) ka, o, uve, a, ele"
+              also: "(Sí, claro: )ka, o, uve, a, ele | ka, o, ve, a, ele | (Sí, )mi apellido es ka, o, uve, a, ele"
               explain: "Koval: ka, o, uve, a, ele."
               mistakes:
                 "ka o be a ele": "Буква V называется **uve**; **be** — это B."
@@ -960,10 +978,12 @@ lessons:
           items:
             - q: "¿Desde cuándo vive Li en Madrid?"
               a: "Desde septiembre | (Li) vive en Madrid desde septiembre | Vive (en Madrid) desde septiembre"
+              also: "Desde el mes de septiembre | Vive allí desde septiembre | Vive aquí desde septiembre"
               explain: "Li … vive en Madrid desde septiembre."
               skill: desde_hace
             - q: "Как в тексте сказано «не бояться ошибок»?"
               a: "no tener miedo de los errores"
+              also: "sin tener miedo de los errores | no tener miedo a los errores"
               explain: "Lo mejor es hablar mucho y no tener miedo de los errores."
       - choose:
           title: Новые слова
@@ -1023,10 +1043,12 @@ lessons:
             - say: "Muy bien. ¿Cómo se llama? | Очень хорошо. Как вас зовут?"
               task: "Назовите имя и фамилию: Олег Коваль."
               write: "Me llamo Oleg Koval | (Yo) soy Oleg Koval | Oleg Koval | Mi nombre es Oleg Koval"
+              also: "Me llamo Oleg | Soy Oleg"
               format: имя и фамилия
             - say: "¿Puede deletrear su apellido? | Можете продиктовать фамилию по буквам?"
               task: "Продиктуйте по буквам: Koval."
               write: "ka, o, uve, a, ele | (Sí, claro:) ka, o, uve, a, ele"
+              also: "(Sí, )ka, o, ve, a, ele | (Sí, por supuesto: )ka, o, uve, a, ele | (Sí, )es ka, o, uve, a, ele"
               format: названия букв
               skill: deletrear
               mistakes:
@@ -1040,10 +1062,12 @@ lessons:
             - say: "¿De dónde es? | Откуда вы?"
               task: "Вы из Украины."
               write: "Soy de Ucrania | (Yo) soy [ucraniano/ucraniana] | De Ucrania"
+              also: "Vengo de Ucrania"
               format: откуда вы
             - say: "¿Cuánto tiempo hace que estudia español? | Как давно вы учите испанский?"
               task: "Вы учите испанский год."
               write: "Hace un año | Hace un año que estudio español | Estudio español desde hace un año | Desde hace un año | Un año"
+              also: "Estudio español hace un año | Hace un año, más o menos | Llevo un año (estudiando español) | Desde hace un año estudio español | Hace un año que lo estudio | Lo estudio desde hace un año | Un año, más o menos"
               format: срок
               skill: desde_hace
               mistakes:
@@ -1165,6 +1189,7 @@ lessons:
               explain: "Quiero decirte una cosa."
             - q: "¿Salimos a ___ por el parque? (гулять)"
               a: "pasear"
+              also: "caminar | dar un paseo | dar una vuelta"
               explain: "¿Salimos a pasear por el parque?"
 
   - id: vocab_estudios_a2
@@ -1219,7 +1244,7 @@ lessons:
           format: слово или фраза
           skill: me_cuesta
           items:
-            - "Я перевожу статью. => Traduzco un artículo | Yo traduzco un artículo"
+            - {q: "Я перевожу статью.", a: "Traduzco un artículo | Yo traduzco un artículo", also: "Estoy traduciendo un artículo | Traduzco el artículo"}
             - "чтение => la lectura"
             - "факультет => la facultad"
     allow: [saca, interesante]
@@ -1275,7 +1300,7 @@ lessons:
           format: слово с артиклем или слово
           skill: me_cuesta
           items:
-            - "существительное => el sustantivo"
+            - {q: "существительное", a: "el sustantivo", also: "el nombre"}
             - "прилагательное => el adjetivo"
             - "мужской (род) => masculino"
             - "женский (род) => femenino"
@@ -1388,10 +1413,12 @@ lessons:
           items:
             - q: "Поздравляю! Ты закончил тест. ¡___! Has terminado el test."
               a: "Enhorabuena"
+              also: "felicidades | felicitaciones | te felicito | te felicitamos | muchas felicidades | le felicito | os felicito | le felicitamos"
               format: "только пропущенное слово или выражение"
               explain: "¡Enhorabuena! Has terminado el test. — Поздравляю! Ты закончил тест."
             - q: "Завтра у меня экзамен. Удачи! Mañana tengo un examen. ¡___!"
               a: "Mucha suerte"
+              also: "Suerte | Buena suerte | Que tengas suerte | Que tengas mucha suerte | Que te vaya bien | éxito | éxitos | que tenga suerte | que vaya bien | te deseo suerte | mucho éxito"
               format: "только пропущенное слово или выражение"
               explain: "Mañana tengo un examen. ¡Mucha suerte! — Завтра у меня экзамен. Удачи!"
 
@@ -1440,10 +1467,10 @@ lessons:
           format: артикль + слово
           skill: me_cuesta
           items:
-            - "папка => la carpeta"
-            - "ластик => la goma"
-            - "начальная школа => la primaria"
-            - "метод => el método"
+            - {q: "папка", a: "la carpeta", also: "el archivador | el fólder"}
+            - {q: "ластик", a: "la goma", also: "la goma de borrar | el borrador | la goma elástica"}
+            - {q: "начальная школа", a: "la primaria", also: "la escuela primaria | la educación primaria | el colegio de primaria | la escuela elemental | la enseñanza primaria"}
+            - {q: "метод", a: "el método", also: "la forma | la manera | el modo | el medio"}
     allow: [ejercicios, prefieres, guardo, apuntes, particulares]
 
   - id: escucha_vocab_gramatica_a2
@@ -1474,7 +1501,7 @@ lessons:
               q: "El adjetivo ___ con el sustantivo."
               a: "concuerda"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: El adjetivo ___ con el sustantivo. — Прилагательное согласуется с существительным.", "a": "concuerda", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: El adjetivo ___ con el sustantivo. — Прилагательное согласуется с существительным.", "a": "concuerda", also: "coincide", "format": "Одно слово"}
               explain: "El adjetivo concuerda con el sustantivo. — Прилагательное согласуется с существительным."
       - choose:
           title: "Узнайте слово на слух"
@@ -1536,7 +1563,7 @@ lessons:
               q: "«Palabra» es un ___ femenino."
               a: "sustantivo"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: «Palabra» es un ___ femenino. — «Palabra» — существительное женского рода.", "a": "sustantivo", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: «Palabra» es un ___ femenino. — «Palabra» — существительное женского рода.", "a": "sustantivo", also: "nombre", "format": "Одно слово"}
               explain: "«Palabra» es un sustantivo femenino. — «Palabra» — существительное женского рода."
 
   - id: vocab_acciones_estudio
@@ -1589,10 +1616,10 @@ lessons:
           format: глагол или фраза
           skill: consejo
           items:
-            - "повторять => repasar"
-            - "копировать => copiar"
-            - "указывать => indicar"
-            - "стирать => borrar"
+            - {q: "повторять", a: "repasar", also: "repetir | revisar | comprobar | hacer un repaso"}
+            - {q: "копировать", a: "copiar", also: "copiarse | reproducir"}
+            - {q: "указывать", a: "indicar", also: "señalar | mostrar | enseñar | apuntar | marcar"}
+            - {q: "стирать", a: "borrar", also: "eliminar | quitar | suprimir"}
     allow: [cada, día]
 
   - id: escucha_vocab_aula_a2
@@ -1654,7 +1681,7 @@ lessons:
               q: "Guardo mis ___ en una carpeta."
               a: "apuntes"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Guardo mis ___ en una carpeta. — Я храню записи в папке.", "a": "apuntes", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Guardo mis ___ en una carpeta. — Я храню записи в папке.", "a": "apuntes", also: "notas", "format": "Одно слово"}
               explain: "Guardo mis apuntes en una carpeta. — Я храню записи в папке."
       - choose:
           title: "Узнайте слово на слух"
@@ -1738,9 +1765,9 @@ lessons:
           format: слово или фраза
           skill: consejo
           items:
-            - "удостоверение => el carnet | carnet"
-            - "продолжать => continuar"
-            - "Я только что закончил. => Acabo de terminar | Acabo de acabar"
+            - {q: "удостоверение", a: "el carnet | carnet", also: "el carné | carné | el documento de identidad | el DNI | la identificación | la credencial"}
+            - {q: "продолжать", a: "continuar", also: "seguir | proseguir"}
+            - {q: "Я только что закончил.", a: "Acabo de terminar | Acabo de acabar", also: "He terminado ahora mismo | Acabo de [terminarlo/acabarlo/finalizar] | Justo he terminado"}
     allow: [ejercicio, mejores, mejor, particulares, clases]
 
   - id: escucha_vocab_acciones_estudio
@@ -1885,9 +1912,9 @@ lessons:
           format: слово или фраза
           skill: me_cuesta
           items:
-            - "точно, ровно => exactamente"
-            - "Это очень частая ошибка. => Es un error muy común | Es un error común"
-            - "Эта тема сложная. => Este tema es complicado | El tema es complicado"
+            - {q: "точно, ровно", a: "exactamente", also: "justo | exacto | precisamente | en punto | justamente"}
+            - {q: "Это очень частая ошибка.", a: "Es un error muy común | Es un error común", also: "Es un error muy [frecuente/habitual] | Este es un error muy [común/frecuente] | Es un fallo muy [común/frecuente] | Esto es un error muy común"}
+            - {q: "Эта тема сложная.", a: "Este tema es complicado | El tema es complicado", also: "[Este tema/El tema/Este] es [difícil/complejo/un tema difícil/un tema complicado]"}
       - build:
           title: "Соберите фразу"
           skill: desde_hace
@@ -2013,7 +2040,7 @@ lessons:
               q: "Esta ___ es falsa."
               a: "frase"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Esta ___ es falsa. — Эта фраза неверная.", "a": "frase", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Esta ___ es falsa. — Эта фраза неверная.", "a": "frase", also: "oración", "format": "Одно слово"}
               explain: "Esta frase es falsa. — Эта фраза неверная."
       - choose:
           title: "Узнайте слово на слух"
@@ -2044,7 +2071,7 @@ lessons:
               q: "Este tema es un poco ___."
               a: "complicado"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Este tema es un poco ___. — Эта тема немного сложная.", "a": "complicado", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Este tema es un poco ___. — Эта тема немного сложная.", "a": "complicado", also: "difícil | complejo", "format": "Одно слово"}
               explain: "Este tema es un poco complicado. — Эта тема немного сложная."
       - choose:
           title: "Узнайте слово на слух"
@@ -2101,7 +2128,7 @@ lessons:
           items:
             - say: "Vivo en Madrid desde enero."
               a: "Vivo en Madrid desde enero"
-              noaudio: {q: "Напишите по-испански: «Я живу в Мадриде с января».", a: "Vivo en Madrid desde enero"}
+              noaudio: {q: "Напишите по-испански: «Я живу в Мадриде с января».", a: "Vivo en Madrid desde enero", also: "Desde enero vivo en Madrid | Vivo en Madrid desde el mes de enero"}
       - choose:
           title: Послушайте
           rule: none
@@ -2145,6 +2172,7 @@ lessons:
           items:
             - q: "Vivo aquí desde hace un año."
               a: "Hace un año que vivo aquí"
+              also: "Hace 1 año que vivo aquí | Ya hace un año que vivo aquí"
       - write:
           title: Дайте совет
           format: фраза по-испански
@@ -2153,6 +2181,7 @@ lessons:
           items:
             - q: "Скажите по-испански: «Лучше всего — много говорить»."
               a: "Lo mejor es hablar mucho | Hablar mucho es lo mejor"
+              also: "Lo mejor (de todo) es hablar mucho | Es mejor hablar mucho | Hablar mucho es lo mejor de todo"
       - build:
           title: Соберите вопрос
           rule: none

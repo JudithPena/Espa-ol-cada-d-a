@@ -44,7 +44,7 @@ def test_all_supplied_tasks_survive_adaptation_and_have_clear_gaps():
             assert coverage[ex] == set(range(1, count + 1)), (u['number'], ex)
         assert u['learningOrder'][0] == 'section:0'
         assert u['learningOrder'][-1] == 'summary'
-        assert all(s['check']['questions'] for s in u['sections'])
+        assert all('check' not in s for s in u['sections'])
 
 
 def test_valid_variants_are_not_rejected_as_wrong():

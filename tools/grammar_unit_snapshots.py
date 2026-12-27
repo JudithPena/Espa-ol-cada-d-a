@@ -35,7 +35,7 @@ def snapshots(number: int) -> dict:
     unit = next((u for u in load_grammar() if u["number"] == number), None)
     if unit is None:
         raise SystemExit(f"В content/grammar нет юнита {number}.")
-    groups = [*[s["check"] for s in unit["sections"]], *unit["exercises"]]
+    groups = list(unit["exercises"])
     questions = digest({"id": unit["id"], "groups": [
         {"id": g["id"], "questions": [[q["prompt"], q["answers"], q.get("sourceRef")] for q in g["questions"]]}
         for g in groups]})
@@ -43,7 +43,6 @@ def snapshots(number: int) -> dict:
     theory = digest({
         "titles": [s["title"] for s in raw["sections"]],
         "notes": [s.get("notes", []) for s in raw["sections"]],
-        "checks": [s.get("check") for s in raw["sections"]],
         "exercises": raw["exercises"],
         "learningOrder": raw["learningOrder"],
         "summary": raw["summary"],

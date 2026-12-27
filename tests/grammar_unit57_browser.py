@@ -11,15 +11,18 @@ from playwright.sync_api import sync_playwright
 PREPARE = r"""async ({route,qi=0}) => {
   const u=COURSE.grammar.find(u=>u.number===57);
   if(!u)throw Error('Unit 57 missing');
-  if(u._data && (!u.sections?.[0]?.check?.questions || !u.exercises?.[0]?.questions))await dataLoad(u._data);
+  if(u._data && !u.exercises?.[0]?.questions)await dataLoad(u._data);
   P.grammar ||= {};P.grammarRead ||= {};
   const idx=gRoutes(u).indexOf(route);if(idx<0)throw Error('No route '+route);
   for(const stage of gRoutes(u).slice(0,idx)){
-    const g=stage.startsWith('section:')?u.sections[+stage.split(':')[1]].check:u.exercises.find(x=>stage==='exercise:'+x.id);
+    const g=u.exercises.find(x=>stage==='exercise:'+x.id);
     if(g)P.grammar[grammarKey(u,g)]={correct:1,total:g.questions.length};
     else P.grammarRead[u.id+'/'+stage]=true;
   }
-  const g=route.startsWith('section:')?u.sections[+route.split(':')[1]].check:u.exercises.find(x=>route==='exercise:'+x.id);
+  if(route.startsWith('section:')){
+    save();gStart(u.id,route);gSave();render();return;
+  }
+  const g=u.exercises.find(x=>route==='exercise:'+x.id);
   const records=gAttempts();delete records[grammarKey(u,g)];store.set(G_ATTEMPTS_KEY,JSON.stringify(records));
   save();gStart(u.id,route);gMove(1);
   G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===g.id&&s.qi===qi);
@@ -73,11 +76,12 @@ def main():
                     assert img.get_attribute('alt'),(width,qi,'alt')
                     layout(page,f'{width}:57.1:{qi}')
                     page.screenshot(path=str(screenshots/f'unit57-{width}-picture-{qi}.png'),animations='disabled')
-                # All theory/mini-checks render without horizontal clipping.
+                # All theory sections render without horizontal clipping or mini-checks.
                 for i in range(4):
-                    page.evaluate(PREPARE,{'route':f'section:{i}','qi':1})
+                    page.evaluate(PREPARE,{'route':f'section:{i}'})
                     layout(page,f'{width}:section:{i}')
-                    assert page.locator('[data-gpick]').count()>=2
+                    assert page.locator('.gtheory').count()==1
+                    assert page.evaluate('G.steps.length')==1
                 # Multiple gaps: accept the correct two-person response.
                 page.evaluate(PREPARE,{'route':'exercise:57.1','qi':0})
                 gaps=page.locator('[data-ggap]');assert gaps.count()==2

@@ -49,7 +49,7 @@ def test_source_items_and_study_flow(units, number):
                 assert question["comicVerb"] in group["comicVerbs"]
     assert unit["learningOrder"][-1] == "summary"
     assert 3 <= len(unit["summary"]["topicMap"]["cards"]) <= 8
-    assert all(len(section["check"]["questions"]) == 3 for section in unit["sections"])
+    assert all("check" not in section for section in unit["sections"])
 
 
 @pytest.mark.parametrize("number", SOURCE_COUNTS)

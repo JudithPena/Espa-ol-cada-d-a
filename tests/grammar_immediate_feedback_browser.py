@@ -11,28 +11,15 @@ from playwright.sync_api import sync_playwright
 WIDTHS = (320, 390, 768, 1280)
 CASES = (
     (1, "exercise:1.1", "choice"),
-    (5, "section:0", "choice"),
-    (5, "section:1", "choice"),
-    (5, "section:2", "choice"),
     (5, "exercise:5.1", "choice"),
     (5, "exercise:5.2", "input"),
     (5, "exercise:5.3", "choice"),
-    (2,"section:0","choice"), (2,"section:1","choice"),
-    (2,"section:2","choice"), (2,"section:3","choice"),
-    (2,"section:4","choice"), (2,"section:5","choice"),
-    (2,"section:6","choice"), (2,"exercise:2.1","choice"),
+    (2,"exercise:2.1","choice"),
     (2,"exercise:2.2","input"), (2,"exercise:2.3","input"),
-    (8, "section:0", "choice"),
-    (8, "section:1", "choice"),
-    (8, "section:2", "choice"),
-    (8, "section:3", "choice"),
     (8, "exercise:8.1", "choice"),
     (8, "exercise:8.2", "choice"),
     (8, "exercise:8.3", "choice"),
     (8, "exercise:8.4", "choice"),
-    (13, "section:0", "choice"),
-    (13, "section:1", "choice"),
-    (13, "section:2", "choice"),
     (13, "exercise:13.1", "input"),
     (13, "exercise:13.2", "choice"),
     (13, "exercise:13.3", "choice"),
@@ -44,61 +31,42 @@ CASES = (
     (15, "exercise:15.2", "build"),
     (38, "exercise:38.1b", "gaps"),
     (45, "exercise:45.2", "gaps"),
-    (48, "section:0", "choice"), (48, "section:1", "choice"),
-    (48, "section:2", "choice"), (48, "section:3", "choice"),
     (48, "exercise:48.1", "gaps", 0), (48, "exercise:48.1", "gaps", 1),
     (48, "exercise:48.2", "input"),
     (48, "exercise:48.2", "gaps", 1), (48, "exercise:48.3", "choice"),
-    (49, "section:0", "choice"), (49, "section:1", "choice"),
-    (49, "section:2", "choice"), (49, "section:3", "choice"),
     (49, "exercise:49.1", "choice"), (49, "exercise:49.1", "gaps", 3),
     (49, "exercise:49.2", "choice"),
     (49, "exercise:49.3", "input"), (49, "exercise:49.4", "choice"),
     (49, "exercise:49.4", "gaps", 1),
-    (50, "section:0", "choice"), (50, "section:1", "choice"), (50, "section:2", "choice"),
-    (50, "section:3", "choice"), (50, "section:4", "choice"),
     (50, "exercise:50.1", "choice"), (50, "exercise:50.1", "gaps", 7),
     (50, "exercise:50.2", "input"), (50, "exercise:50.3", "input"),
     (50, "exercise:50.4", "choice"), (50, "exercise:50.5", "choice"),
     (50, "exercise:50.5", "gaps", 2),
-    (53, "section:0", "choice"), (53, "section:1", "choice"), (53, "section:2", "choice"),
     (53, "exercise:53.1", "choice"), (53, "exercise:53.1", "input", 1),
     (53, "exercise:53.2", "input", 1), (53, "exercise:53.3", "input"),
     (53, "exercise:53.4", "input"), (53, "exercise:53.4", "gaps", 1),
-    (54, "section:0", "choice"), (54, "section:1", "choice"), (54, "section:2", "choice"),
     (54, "exercise:54.1", "input"), (54, "exercise:54.1", "choice", 2),
     (54, "exercise:54.2", "gaps", 1), (54, "exercise:54.2", "input", 3),
     (54, "exercise:54.3", "choice"), (54, "exercise:54.3", "input", 2),
     (54, "exercise:54.4", "choice"), (54, "exercise:54.4", "input", 2),
-    (51, "section:0", "choice"), (51, "section:1", "choice"), (51, "section:2", "choice"),
-    (51, "section:3", "choice"), (51, "section:4", "choice"),
     (51, "exercise:51.1", "input"), (51, "exercise:51.2", "input"), (51, "exercise:51.2", "gaps", 3),
     (51, "exercise:51.3", "input"), (51, "exercise:51.4", "input"), (51, "exercise:51.5", "gaps", 2),
-    (52, "section:0", "choice"), (52, "section:1", "choice"), (52, "section:2", "choice"),
     (52, "exercise:52.1", "input"), (52, "exercise:52.1", "input", 3), (52, "exercise:52.2", "input"),
     (52, "exercise:52.3", "gaps", 2), (52, "exercise:52.3", "input", 6),
-    (55, "section:0", "choice"), (55, "section:1", "choice"), (55, "section:2", "choice"),
-    (55, "section:3", "choice"),
     (55, "exercise:55.1", "input"), (55, "exercise:55.1", "choice", 2), (55, "exercise:55.1", "gaps", 3),
     (55, "exercise:55.2", "gaps"), (55, "exercise:55.2", "gaps", 2), (55, "exercise:55.3", "input"),
     (55, "exercise:55.3", "input", 5), (55, "exercise:55.4", "input"), (55, "exercise:55.4", "choice", 2),
     (55, "exercise:55.4", "gaps", 3),
-    (62, "section:0", "choice"), (62, "section:1", "choice"), (62, "section:2", "choice"),
-    (62, "section:3", "choice"), (62, "exercise:62.1", "choice"), (62, "exercise:62.2", "choice"),
+    (62, "exercise:62.1", "choice"), (62, "exercise:62.2", "choice"),
     (62, "exercise:62.3", "choice"), (62, "exercise:62.4", "input"), (62, "exercise:62.4", "gaps", 4),
     (62, "exercise:62.5", "build"), (62, "exercise:62.5", "input", 1),
-    (63, "section:0", "choice"), (63, "section:1", "choice"), (63, "section:2", "choice"),
-    (63, "section:3", "choice"), (63, "exercise:63.1", "gaps"), (63, "exercise:63.1", "input", 2),
+    (63, "exercise:63.1", "gaps"), (63, "exercise:63.1", "input", 2),
     (63, "exercise:63.2", "input"), (63, "exercise:63.2", "build", 6), (63, "exercise:63.3", "gaps"),
     (63, "exercise:63.3", "input", 1), (63, "exercise:63.4", "input"), (63, "exercise:63.4", "choice", 8),
-    (64, "section:0", "choice"), (64, "section:1", "choice"), (64, "section:2", "choice"),
     (64, "exercise:64.1", "choice"), (64, "exercise:64.2", "choice"), (64, "exercise:64.3", "gaps"),
     (64, "exercise:64.3", "input", 4), (64, "exercise:64.4", "gaps"), (64, "exercise:64.4", "input", 3),
-    (65, "section:0", "choice"), (65, "section:1", "choice"), (65, "section:2", "choice"),
     (65, "exercise:65.1", "input"), (65, "exercise:65.1", "gaps", 1), (65, "exercise:65.2", "input"),
     (65, "exercise:65.2", "gaps", 4), (65, "exercise:65.2", "build", 6), (65, "exercise:65.3", "choice"),
-    (66, "section:0", "choice"), (66, "section:1", "choice"),
-    (66, "section:2", "choice"), (66, "section:3", "choice"),
     (66, "exercise:66.1", "input"), (66, "exercise:66.1", "build", 5),
     (66, "exercise:66.2", "input"), (66, "exercise:66.2", "choice", 1),
     (66, "exercise:66.2", "build", 2),
@@ -124,7 +92,6 @@ SUCCESS2 = (
     ("exercise:2.1",3,"el","correct"), ("exercise:2.1",14,"el teléfono","correct"),
     ("exercise:2.2",5,"la","correct"), ("exercise:2.2",6,"el","correct"),
     ("exercise:2.2",9,"la perra","correct"),
-    ("section:5",1,"la gorila","correct"), ("section:5",1,"el gorila hembra","correct"),
     ("exercise:2.3",0,"el árbol","correct"), ("exercise:2.3",0,"el arbol","almost"),
     ("exercise:2.3",0,"la árbol","wrong"), ("exercise:2.3",1,"el tren","correct"),
     ("exercise:2.3",2,"el diccionario","correct"), ("exercise:2.3",3,"la mariposa","correct"),
@@ -142,19 +109,21 @@ REPORT = {"browser": "Chromium via Playwright", "widths": WIDTHS, "cases": [], "
 
 PREPARE = r"""async ({number,route,qi=0}) => {
   const u=COURSE.grammar.find(u=>u.number===number);
-  if(u?._data && (!u.exercises?.[0]?.questions || !u.sections?.[0]?.check?.questions)) await dataLoad(u._data);
+  if(u?._data && !u.exercises?.[0]?.questions) await dataLoad(u._data);
   if(!u) throw Error('Unit '+number+' not found');
   P.grammar ||= {}; P.grammarRead ||= {};
   const routes=gRoutes(u), idx=routes.indexOf(route);
   if(idx<0) throw Error('Missing route '+route);
   for(const r of routes.slice(0,idx)){
-    const group=r.startsWith('section:') ? u.sections[+r.split(':')[1]].check
-      :u.exercises.find(g=>r==='exercise:'+g.id);
+    const group=u.exercises.find(g=>r==='exercise:'+g.id);
     if(group) P.grammar[grammarKey(u,group)]={correct:1,total:group.questions.length};
     else P.grammarRead[u.id+'/'+r]=true;
   }
-  const group=route.startsWith('section:') ? u.sections[+route.split(':')[1]].check
-    : u.exercises.find(g=>route==='exercise:'+g.id);
+  if(route.startsWith('section:')){
+    save(); gStart(u.id,route); gSave(); render();
+    return {score:null,group:null,questions:0};
+  }
+  const group=u.exercises.find(g=>route==='exercise:'+g.id);
   if(!group)throw Error('Group absent');
   P.grammar[grammarKey(u,group)]={correct:1,total:group.questions.length};
   const score=JSON.stringify(P.grammar[grammarKey(u,group)]);
@@ -459,7 +428,7 @@ def run_unit02_correct_case(browser,width,route,qi,answer,expected):
         page.evaluate(PREPARE,{"number":2,"route":route,"qi":qi})
         assert_true(page.evaluate("gUnit().number")==2,"Unit 2 navigation lost")
         active=page.evaluate("""() => ({group:G.steps[G.at].group,qi:G.steps[G.at].qi})""")
-        assert_true(active=={"group":("check-f" if route=="section:5" else route.split(":")[1]),"qi":qi},"Wrong question route: "+str(active))
+        assert_true(active=={"group":route.split(":")[1],"qi":qi},"Wrong question route: "+str(active))
         item["before"]=check_layout(page,"unit2 before "+route)
         q=page.evaluate(QUESTION)
         if route=="exercise:2.3":
@@ -515,8 +484,7 @@ def run_unit02_correct_case(browser,width,route,qi,answer,expected):
                 assert_true(page.locator(".pfoot.almost").count()==1,
                             "Omitted accent was not shown as yellow")
         item["after"]=check_layout(page,"unit2 after "+route)
-        if width==390 and (route=="section:5" or
-                          route=="exercise:2.3" and qi in (0,1,4,7)):
+        if width==390 and route=="exercise:2.3" and qi in (0,1,4,7):
             name=f"stage8_{route.replace(':','_').replace('.','_')}_{qi}_{expected}_{answer.replace(' ','_')}"
             item["screenshots"].append(picture(page,width,2,name))
         assert_true(not errors,"Unit 2 JavaScript errors "+str(errors))

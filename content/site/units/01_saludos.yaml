@@ -72,12 +72,13 @@ lessons:
               options: "¡Buenas noches! | ¡Buenas tardes! | ¡Buenos días!"
               explain: "Поздно вечером и перед сном говорят buenas noches."
       - write:
-          title: Поздоровайтесь
+          title: Что сказать по времени суток?
           format: приветствие по-испански
           skill: greeting_time
           items:
             - q: "☀️ 9:00. Вы входите в офис. Поздоровайтесь по времени суток."
               a: "Buenos días | Hola, buenos días"
+              also: "Muy buenos días | Buenos días[, ¿qué tal?/, ¿cómo están?/ a todos/, compañeros] | buen día"
               explain: "До обеда здороваются словами buenos días."
               mistakes:
                 "hola": "_Hola_ здесь уместно. В этом задании назовите утреннее приветствие."
@@ -86,6 +87,7 @@ lessons:
                 "buenas tardes": "Buenas tardes говорят после обеда. А в 9:00 обед ещё не наступил."
             - q: "🌇 17:00. Вы встречаете соседа. Поздоровайтесь по времени суток."
               a: "Buenas tardes | Hola, buenas tardes"
+              also: "Muy buenas tardes | Buenas tardes[, ¿qué tal?/, ¿cómo está?/, ¿cómo estás?/, vecino]"
               explain: "После обеда и до темноты здороваются словами buenas tardes."
               mistakes:
                 "hola": "_Hola_ здесь уместно. В этом задании назовите приветствие для времени после обеда."
@@ -93,6 +95,7 @@ lessons:
                 "buenos días": "Buenos días говорят до обеда, около 14:00 в Испании обедают. В 17:00 — buenas tardes."
             - q: "🌙 23:00. Вы желаете семье спокойной ночи. Напишите фразу по-испански."
               a: "Buenas noches"
+              also: "Buenas noches[ a todos/, familia/, hasta mañana] | Hasta mañana, buenas noches"
               explain: "Поздно вечером и перед сном говорят buenas noches."
               mistakes:
                 "buenos noches": "Почти: noches — слово женского рода, поэтому **buenas** noches."
@@ -112,6 +115,10 @@ lessons:
             - q: "Вы уходите на обед и вернётесь через час."
               options: "¡Hasta luego! | ¡Hasta mañana! | ¡Buenas noches!"
               explain: "Hasta luego значит «до встречи»: вы увидитесь сегодня же."
+      - choose:
+          title: Послушайте и выберите
+          skill: farewell
+          items:
             - say: "¡Adiós, Carlos!"
               options: "¡Adiós, Carlos! | ¡Hola, Carlos! | ¡Hasta luego, Carlos!"
               noaudio: {q: "Какая фраза значит «До свидания, Карлос!»?", options: "¡Adiós, Carlos! | ¡Hola, Carlos! | ¡Hasta luego, Carlos!"}
@@ -193,6 +200,7 @@ lessons:
           items:
             - q: "Утром поздоровайтесь с соседкой."
               a: "(Hola, )buenos días"
+              also: "Muy buenos días | Buenos días[, ¿qué tal?/, ¿cómo está?/, ¿cómo estás?/, vecina]"
               mistakes: {"buenas noches": "Утром — **buenos días**; buenas noches — поздно вечером."}
 
   - id: vocab2
@@ -296,7 +304,8 @@ lessons:
           skill: how_are_you
           items:
             - q: "Друг спрашивает: ¿Qué tal? У вас всё хорошо."
-              a: "Bien, gracias. ¿Y tú? | Bien, ¿y tú? | Bien, gracias, ¿y tú? | Muy bien, gracias. ¿Y tú? | Muy bien, ¿y tú?"
+              a: "Bien, ¿y tú? | Bien, gracias. ¿Y tú? | Bien, gracias, ¿y tú? | Muy bien, gracias. ¿Y tú? | Muy bien, ¿y tú?"
+              also: "[Bien/Muy bien/Todo bien/Todo muy bien/Estoy bien/Estoy muy bien/Fenomenal/Genial](, [gracias/muchas gracias]), ¿y tú(, [qué tal/cómo estás])? | [Bien/Muy bien/Todo bien/Todo muy bien/Estoy bien/Estoy muy bien/Fenomenal/Genial], ¿qué tal tú?"
               explain: "Ответ — bien, а вопрос в ответ — ¿Y tú?"
               mistakes:
                 "bien gracias": "Ответ верный, а вопрос в ответ забыли: добавьте **¿y tú?** — «а ты?»."
@@ -308,6 +317,7 @@ lessons:
                 "Muy bien, gracias. ¿Y tú?": "Почти! Слово **tú** — «ты» — пишется со знаком ударения: **¿Y tú?** Без знака это другое слово."
             - q: "Спросите у друга по-испански: «Как дела?»"
               a: "¿Qué tal? | Hola, ¿qué tal?"
+              also: "¿Cómo estás? | ¿Qué tal [estás/todo/te va/va todo]? | ¿Cómo [te va/va todo/va/andas]?"
               explain: "«Как дела?» — ¿Qué tal?"
               mistakes:
                 "que tal": "Почти! В слове **qué** в вопросе ставится знак ударения: ¿Qué tal?"
@@ -427,13 +437,13 @@ lessons:
             - say: "Hasta luego"
               a: "Hasta luego"
               explain: "Hasta luego — «до встречи». Первая буква в слове hasta не читается."
-              noaudio: {q: "Напишите по-испански: «До встречи».", a: "Hasta luego"}
+              noaudio: {q: "Напишите по-испански: «До встречи».", a: "Hasta luego", also: "Hasta [la vista/pronto] | Nos vemos | hasta la próxima | adiós, hasta luego | hasta otra | hasta el próximo encuentro"}
               mistakes:
                 "asta luego": "В слове **hasta** в начале пишется немая буква."
             - say: "Hasta mañana"
               a: "Hasta mañana"
               explain: "Hasta mañana — «до завтра». Обратите внимание на тильду в слове mañana."
-              noaudio: {q: "Напишите по-испански: «До завтра».", a: "Hasta mañana"}
+              noaudio: {q: "Напишите по-испански: «До завтра».", a: "Hasta mañana", also: "Nos vemos mañana | te veo mañana"}
               mistakes:
                 "hasta manana": "В слове ma**ñ**ana нужна буква с волнистым знаком."
             - say: "Buenas noches"
@@ -549,6 +559,12 @@ lessons:
             - lines: ["Pablo: ¡Hola! ¿Cómo estás?"]
               options: "Bien, gracias. ¿Y tú? | Bien, gracias. ¿Y usted? | ¿Cómo está usted?"
               explain: "Пабло — друг, с ним говорят на «ты»: ¿Y tú?"
+      - choose:
+          title: Как поздороваться?
+          free: true
+          rule: tu_usted
+          skill: tu_usted
+          items:
             - q: "Вы здороваетесь с пожилым соседом. Его фамилия — Гарсия."
               options: "Buenos días, señor García. | Buenos días, señora García. | ¡Hola, García! ¿Qué tal?"
               explain: "К мужчине обращаются señor, к женщине — señora. С пожилым соседом говорят вежливо и называют его по фамилии с señor."
@@ -623,6 +639,7 @@ lessons:
           items:
             - q: "Спросите у сеньора Гарсии в ответ: «А вы?»"
               a: "¿Y usted? | ¿Y usted, señor García?"
+              also: "¿Y usted, [cómo está/qué tal/qué tal está]? | ¿Y usted, señor? | ¿Y cómo está usted? | ¿Cómo está usted?"
               explain: "На «вы» вопрос в ответ звучит ¿Y usted?"
               mistakes:
                 "y tu": "С сеньором Гарсией говорят на «вы» — **¿Y usted?**"
@@ -712,18 +729,21 @@ lessons:
           items:
             - q: "Спросите у друга: «Как ты?»"
               a: "¿Cómo estás? | Hola, ¿cómo estás?"
+              also: "¿Qué tal (estás)? | ¿Cómo te va? | ¿cómo andas? | ¿cómo va todo?"
               explain: "На «ты» — ¿Cómo estás? (с окончанием -s)."
               mistakes:
                 "como esta usted": "Это вежливое «как вы?». Другу говорят **¿Cómo estás?**"
                 "cómo está usted": "Это вежливое «как вы?». Другу говорят **¿Cómo estás?**"
             - q: "Спросите у сеньоры Лопес: «Как вы поживаете?»"
               a: "¿Cómo está usted? | ¿Cómo está usted, señora López?"
+              also: "¿Qué tal está (usted)? | ¿Cómo le va? | ¿cómo está? | ¿cómo le va a usted?"
               explain: "На «вы» — ¿Cómo está usted? (без -s на конце глагола)."
               mistakes:
                 "como estas": "Это на «ты». Вежливо на «вы» — **¿Cómo está usted?**"
                 "cómo estás": "Это на «ты». Вежливо на «вы» — **¿Cómo está usted?**"
             - q: "«Доброе утро, сеньор Гарсия!» Напишите приветствие с обращением. Фамилию можно опустить."
               a: "Buenos días, señor García | Buenos días, señor"
+              also: "Muy buenos días, señor (García)"
               explain: "Buenos días — «доброе утро», señor García — обращение. Отделите обращение запятой."
               mistakes:
                 "buenas días": "Утреннее приветствие — **buenos días**. После него добавьте обращение «сеньор»."
@@ -867,6 +887,7 @@ lessons:
           items:
             - q: "Напишите по-испански: «Один кофе, пожалуйста»."
               a: "Un café, por favor | Por favor, un café | Hola, un café, por favor | Buenos días, un café, por favor | Buenas tardes, un café, por favor"
+              also: "Un cafecito, por favor | Solo un café, por favor"
               explain: "Un café, por favor — «Один кофе, пожалуйста»: так просят одну чашку кофе."
               mistakes:
                 "el cafe por favor": "В готовой фразе — **un** café: un значит «один», так просят одну чашку. И в слове caf**é** есть знак ударения."
@@ -876,6 +897,7 @@ lessons:
                 "café por favor": "Добавьте слово **un** — «один»: un café, por favor."
             - q: "Напишите по-испански: «Один шоколад, пожалуйста»."
               a: "Un chocolate, por favor | Por favor, un chocolate"
+              also: "Solo un chocolate, por favor"
               explain: "По той же модели: Un chocolate, por favor."
       - dialogue:
           id: evening
@@ -929,9 +951,11 @@ lessons:
           items:
             - q: "Скажите: «Большое спасибо!»"
               a: "Muchas gracias"
+              also: "Muchísimas gracias | Mil gracias | un millón de gracias | muy agradecido | muy agradecida | te lo agradezco mucho | se lo agradezco mucho"
               format: фраза по-испански
             - q: "Вам сказали «Gracias». Ответьте: «Не за что»."
               a: "De nada"
+              also: "No hay de qué | No es nada | A ti | A usted | por nada | con gusto | con mucho gusto"
               format: фраза по-испански
 
   - id: repaso_start_1
@@ -1060,11 +1084,11 @@ lessons:
             - say: "Muchas gracias"
               a: "Muchas gracias"
               explain: "Muchas gracias — «большое спасибо»."
-              noaudio: {q: "Напишите по-испански: «Большое спасибо».", a: "Muchas gracias"}
+              noaudio: {q: "Напишите по-испански: «Большое спасибо».", a: "Muchas gracias", also: "Muchísimas gracias | Mil gracias | un millón de gracias | muy agradecido | muy agradecida | te lo agradezco mucho | se lo agradezco mucho"}
             - say: "No pasa nada"
               a: "No pasa nada"
               explain: "No pasa nada — «ничего страшного»."
-              noaudio: {q: "Напишите по-испански: «Ничего страшного».", a: "No pasa nada"}
+              noaudio: {q: "Напишите по-испански: «Ничего страшного».", a: "No pasa nada", also: "No [importa/es nada/te preocupes/se preocupe/hay problema] | tranquilo | tranquila | nada, nada | sin problema"}
             - say: "Por favor"
               a: "Por favor"
               explain: "Por favor — «пожалуйста» (при просьбе)."
@@ -1182,14 +1206,16 @@ lessons:
           skill: polite
           turns:
             - say: "¡Buenos días! ¿Qué tal? | Доброе утро! Как дела?"
-              task: "Поздоровайтесь по времени суток и скажите, что всё хорошо."
+              task: "Поздоровайтесь по времени суток, скажите, что всё хорошо, и поблагодарите."
               format: приветствие и ответ
-              write: "Buenos días, bien, gracias | Buenos días, muy bien, gracias | Hola, buenos días. Bien, gracias | Hola, buenos días. Muy bien, gracias | Bien, gracias. ¿Y tú? | Muy bien, gracias. ¿Y tú?"
+              write: "Buenos días, muy bien, gracias | (Hola, )buenos días, [muy bien/bien], gracias(, ¿y [tú/usted]?)"
+              also: "Buenos días, gracias, [muy bien/bien/todo bien] | Buenos días, [todo bien/todo muy bien/estoy bien/estoy muy bien/fenomenal], [gracias/muchas gracias](, ¿y [tú/usted]?) | Muy buenos días, [bien/muy bien/todo bien], gracias | Buenos días, [bien/muy bien], muchas gracias(, ¿y [tú/usted]?)"
               skill: greeting_time
             - say: "Muy bien, gracias. ¿Café? | Очень хорошо, спасибо. Кофе?"
               task: "Попросите один кофе, пожалуйста."
               format: заказ по-испански
-              write: "Un café, por favor | Por favor, un café | Café, por favor"
+              write: "Un café, por favor | (Sí, )[un café/café], por favor | Sí, por favor | (Sí, )por favor, un café"
+              also: "(Sí, )[quiero/quisiera/querría/me pone/póngame/ponme/para mí] un café, por favor | Sí, uno, por favor | Uno, por favor | Sí, claro, un café, por favor | Sí, por favor, uno | (Sí, )solo un café, por favor"
               skill: polite
             - say: "¡Vale! Un café. | Хорошо! Один кофе."
               task: "Поблагодарите официанта."
@@ -1245,6 +1271,7 @@ lessons:
           items:
             - q: "Лусия приносит вам кофе. Поблагодарите её."
               a: "Muchas gracias | Gracias | Muchas gracias, Lucía | Gracias, Lucía"
+              also: "Muchísimas gracias | Mil gracias | (Muchas )gracias por el café | un millón de gracias | muy agradecido | muy agradecida | te lo agradezco mucho | se lo agradezco mucho"
               format: «спасибо» по-испански
       - choose:
           source: office
@@ -1260,9 +1287,11 @@ lessons:
           items:
             - q: "Вы случайно толкнули сеньору у лифта. Извинитесь."
               a: "Perdón | Perdón, señora | ¡Perdón!"
+              also: "[Perdone/Disculpe/Perdóneme/Discúlpeme/Lo siento/Lo siento mucho/Perdón, lo siento/Ay, perdón/Mil perdones](, señora) | disculpas | mis disculpas"
               format: одно слово по-испански
             - q: "Коллега извинился перед вами: «¡Perdón!». Ответьте: «Ничего страшного»."
               a: "No pasa nada | Vale, no pasa nada"
+              also: "No [importa/es nada/te preocupes/hay problema] | [Tranquilo/Tranquila](, no pasa nada) | Nada, [tranquilo/tranquila] | No pasa nada, [tranquilo/tranquila] | Nada, no pasa nada | no se preocupe | nada, nada | sin problema"
               format: фраза по-испански
       - build:
           free: true
@@ -1335,15 +1364,18 @@ lessons:
           items:
             - q: "«Не за что» (ответ на спасибо)"
               a: "De nada"
+              also: "No hay de qué | No es nada | A ti | A usted | por nada | con gusto | con mucho gusto"
               explain: "De nada — «не за что»."
             - q: "«Ничего страшного» (ответ на извинение)"
               a: "No pasa nada | Vale, no pasa nada"
+              also: "No [importa/es nada/te preocupes/se preocupe/hay problema] | [Tranquilo/Tranquila](, no pasa nada) | nada, nada | sin problema"
               explain: "No pasa nada — «ничего страшного»."
             - q: "«Хорошо / договорились» (одно слово в Испании)"
               a: "Vale"
               explain: "Vale — любимое слово испанцев для согласия."
             - q: "«Как дела?»"
               a: "¿Qué tal?"
+              also: "¿Cómo estás? | ¿Cómo está (usted)? | ¿Qué tal [estás/está/todo/te va/va todo]? | ¿Cómo [te va/va todo/va]? | ¿cómo le va? | ¿cómo están? | ¿cómo estáis?"
               explain: "¿Qué tal? подходит и на «ты», и на «вы»."
               skill: how_are_you
       - build:
@@ -1392,21 +1424,25 @@ lessons:
               skill: farewell
               noaudio: {q: "«¡Hasta mañana, Pablo!» — когда собеседники увидятся снова?", options: "завтра | через час | неизвестно"}
       - write:
-          title: Ответьте письменно
+          title: Напишите по-испански
           format: фраза по-испански
           items:
-            - q: "Сеньор Гарсия: Buenos días. ¿Cómo está usted? — У вас всё хорошо. Ответьте и спросите в ответ."
+            - q: "Сеньор Гарсия: Buenos días. ¿Cómo está usted? — У вас всё хорошо. Ответьте, поблагодарите и спросите в ответ."
               a: "Muy bien, gracias. ¿Y usted? | [Muy bien/Bien], gracias. ¿Y usted?"
+              also: "(Buenos días. )[Bien/Muy bien/Todo bien/Todo muy bien/Estoy bien/Estoy muy bien/Fenomenal/Genial], [gracias/muchas gracias], ¿y usted(, [cómo está/qué tal])?"
               skill: tu_usted
               mistakes: {"bien gracias y tu": "С сеньором Гарсией — на «вы»: **¿Y usted?**", "muy bien gracias y tu": "С сеньором Гарсией — на «вы»: **¿Y usted?**"}
             - q: "17:00. Вы уходите с работы, завтра снова придёте. Попрощайтесь с Лусией."
               a: "Hasta mañana, Lucía | Hasta mañana | Adiós, Lucía. Hasta mañana | Adiós, hasta mañana"
+              also: "Nos vemos mañana | [Chao/Bueno/Hasta luego/Venga], hasta mañana | Hasta mañana, adiós | Adiós, nos vemos mañana"
               skill: farewell
             - q: "Попросите в кафе: «Один кофе, пожалуйста»."
               a: "Un café, por favor | Por favor, un café"
+              also: "[Quiero/Quisiera/Querría/¿Me pone/Póngame/Me pone/Ponme/Deme/Para mí,] un café, por favor"
               skill: polite
             - q: "Вам сказали «¡Perdón!». Ответьте: «Ничего страшного»."
               a: "No pasa nada | Vale, no pasa nada"
+              also: "No [importa/es nada/te preocupes/se preocupe/hay problema] | [Tranquilo/Tranquila](, no pasa nada) | nada, nada | sin problema"
               skill: polite
       - build:
           title: Соберите фразы

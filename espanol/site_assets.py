@@ -221,6 +221,12 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
     if reference_audio:   # странице до загрузки урока достаточно знать, что записи есть
         shell['resources']['recorded'] = True
+    from .site_audio import grammar_voices
+    lesson_audio, audio = dict(reference_audio), site.get('audio') or {}
+    any_voice = {}   # та же фраза у любого персонажа курса: ключ «@голос|текст» → текст
+    for key, clip in lesson_audio.items():
+        if key.startswith('@'):
+            any_voice.setdefault(key.split('|', 1)[1], clip)
     for unit in shell['grammar']:
         recording = grammar_audio / f'{unit["id"]}.mp3'
         if recording.is_file():
@@ -239,16 +245,22 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
                 relative = resources.write('a', source.read_bytes(), 'mp3')
                 recordings[phrase] = Path(relative).stem
             for mapping in (manifest['questions'], manifest['previews']):
-                for value in mapping.values():
-                    if any(phrase not in recordings for phrase in (value if isinstance(value, list) else [value])):
+                for value in mapping.values():   # None — у вопроса нет записи диктора
+                    if any(phrase is not None and phrase not in recordings for phrase in (value if isinstance(value, list) else [value])):
                         raise ValueError(f'{index}: отсутствует запись для задания')
             unit.update(recordedAudio=recordings, recordedQuestions=manifest['questions'],
                         recordedPreviews=manifest['previews'])
             reference_audio.update(recordings)
+        # Голосовые реплики упражнений: сначала готовая запись живого голоса из курса, потом нейроголос.
+        # Имя кириллицей не привязано к голосу, поэтому подойдёт запись любого персонажа.
+        clips = {text: clip for text, (key, _) in grammar_voices(unit).items()
+                 if (clip := lesson_audio.get(key) or lesson_audio.get(text) or (key == text and any_voice.get(text)) or audio.get(key))}
+        if clips:
+            unit['voiceAudio'] = clips
         ref = resources.json(f'd/grammar/{unit["id"]}', unit, 'grammar')
         # Completion badges use only routes and group IDs, never question content.
         meta = {k: unit[k] for k in ('id', 'number', 'title', 'subtitle', 'learningOrder', 'revision') if k in unit}
-        meta['sections'] = [{'check': {'id': s['check']['id']}} if s.get('check') else {} for s in unit['sections']]
+        meta['sections'] = [{} for _ in unit['sections']]
         meta['exercises'] = [{'id': g['id']} for g in unit['exercises']]
         unit.clear()
         unit.update(meta, _data=ref)

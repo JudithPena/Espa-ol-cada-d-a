@@ -9,26 +9,23 @@ def unit8():
 
 
 def groups(u):
-    return [s["check"] for s in u["sections"]] + u["exercises"]
+    return u["exercises"]
 
 
 def test_id_routes_group_revisions_and_balanced_length():
     u = unit8()
     assert u["id"] == "008_nombres_propios"
     assert u["revision"] == 2
-    assert [g["id"] for g in groups(u)] == [
-        "check-a", "check-b", "check-c", "check-d", "8.1", "8.2", "8.3", "8.4"
-    ]
-    assert [g["revision"] for g in groups(u)] == [2, 2, 2, 2, 3, 3, 2, 2]
+    assert [g["id"] for g in groups(u)] == ["8.1", "8.2", "8.3", "8.4"]
+    assert [g["revision"] for g in groups(u)] == [3, 3, 2, 2]
     assert u["learningOrder"] == [
         "section:0", "exercise:8.1", "section:1", "exercise:8.2",
         "section:2", "exercise:8.3", "section:3", "exercise:8.4", "summary"
     ]
     assert [g["theorySections"] for g in u["exercises"]] == [[0], [1], [2], [3]]
     assert [len(g["questions"]) for g in u["exercises"]] == [9, 10, 15, 12]
-    assert [len(s["check"]["questions"]) for s in u["sections"]] == [3, 3, 3, 3]
-    assert sum(len(g["questions"]) for g in groups(u)) == 58
-    assert all(s["check"]["instruction"] for s in u["sections"])
+    assert all("check" not in s for s in u["sections"])
+    assert sum(len(g["questions"]) for g in groups(u)) == 46
 
 
 def test_every_answer_is_reachable_in_existing_formats():

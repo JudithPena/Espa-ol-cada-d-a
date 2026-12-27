@@ -115,7 +115,7 @@ lessons:
           items:
             - say: "Un billete de ida y vuelta, por favor."
               a: "Un billete de ida y vuelta, por favor"
-              noaudio: {q: "Напишите по-испански: «Один билет туда и обратно, пожалуйста».", a: "Un billete de ida y vuelta, por favor | Por favor, un billete de ida y vuelta"}
+              noaudio: {q: "Напишите по-испански: «Один билет туда и обратно, пожалуйста».", a: "Un billete de ida y vuelta, por favor | Por favor, un billete de ida y vuelta", also: "Un billete ida y vuelta, por favor | Uno de ida y vuelta, por favor | [¿Me pone/Quiero/Quisiera/Póngame/Deme/¿Me da] un billete de ida y vuelta, por favor | Un billete de ida y vuelta para mí, por favor"}
       - choose:
           title: Что ответить?
           free: true
@@ -146,6 +146,7 @@ lessons:
           items:
             - q: "Во сколько отправляется поезд на Валенсию?"
               a: "¿A qué hora sale el tren para Valencia? | ¿A qué hora sale el tren a Valencia? | ¿A qué hora sale el tren de Valencia?"
+              also: "¿A qué hora sale el tren [hacia/con destino a] Valencia? | ¿Cuándo sale el tren [a/para] Valencia? | ¿A qué hora sale el tren que va a Valencia? | ¿El tren [a/para] Valencia a qué hora sale?"
               explain: "¿A qué hora sale…? — «во сколько отправляется?»; el tren para Valencia — «поезд на Валенсию»."
               mistakes:
                 "qué hora sale el tren para valencia": "«Во сколько» — **¿A qué hora…?**, с предлогом a."
@@ -259,14 +260,20 @@ lessons:
             - q: "Какая фраза правильная?"
               options: "No lo tengo. | No tengo lo. | Lo no tengo."
               explain: "Сначала no, потом lo, потом глагол: No lo tengo."
-            - say: "No la encuentro."
-              options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."
-              explain: "Encontrar — «находить»: no la encuentro."
-              noaudio: {q: "Что значит «No la encuentro»?", options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."}
             - lines: ["Lucía: ¿Has visto mi bolso?"]
               q: "Вы видели его на диване."
               options: "Sí, lo he visto en el sofá. | Sí, la he visto en el sofá. | Sí, he visto lo en el sofá."
               explain: "El bolso → lo; слово стоит перед he."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: lo_la
+          rule: lo_la
+          items:
+            - say: "No la encuentro."
+              options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."
+              explain: "Encontrar — «находить»: no la encuentro."
+              noaudio: {q: "Что значит «No la encuentro»?", options: "Я не могу её найти. | Я не хочу её искать. | Я её не жду."}
       - build:
           title: Соберите фразу
           free: true
@@ -288,12 +295,14 @@ lessons:
           items:
             - q: "О билетах: «Я купил их вчера»."
               a: "Los compré ayer | Ayer los compré | (Yo) los compré ayer"
+              also: "Yo ayer los compré"
               explain: "Los billetes → los; слово стоит перед глаголом."
               mistakes:
                 "compré los ayer": "Слово стоит перед глаголом: **Los compré** ayer."
                 "lo compré ayer": "Билетов несколько: **los** compré."
             - q: "О чемодане (la maleta): «Я его не вижу»."
               a: "No la veo | (Yo) no la veo"
+              also: "No puedo verla | No la puedo ver"
               explain: "La maleta → la; no — перед la."
               mistakes:
                 "no lo veo": "La maleta — женского рода: no **la** veo."
@@ -444,9 +453,11 @@ lessons:
           items:
             - q: "Я хочу сдать в багаж один чемодан."
               a: "Quiero facturar una maleta | (Yo) quiero facturar una maleta | Quiero facturar [la/esta/mi] maleta"
+              also: "[Quisiera/Quería/Me gustaría/Querría/Voy a/Necesito] facturar una maleta | Quiero facturar 1 maleta"
               explain: "Facturar una maleta — «сдать чемодан в багаж»."
             - q: "Спросите: «Какой выход на посадку?»"
               a: "¿Cuál es la puerta de embarque? | ¿Qué puerta de embarque es? | ¿De qué puerta sale (el vuelo)?"
+              also: "¿Cuál es [mi/nuestra/su] puerta de embarque? | ¿Qué puerta (de embarque) tenemos? | ¿Qué puerta es? | ¿Por qué puerta se embarca? | ¿Dónde está la puerta de embarque? | ¿Por qué puerta embarcamos?"
               explain: "¿Cuál es…? — «какой?»: ¿Cuál es la puerta de embarque?"
     forms: [conmigo, solo]
     quiz:
@@ -476,24 +487,30 @@ lessons:
           items:
             - q: "Voy a ___ el teléfono. (записывать, помечать)"
               a: "apuntar"
+              also: "anotar | escribir"
               explain: "Voy a apuntar el teléfono."
             - q: "Tengo que ___ los verbos. (повторять, проверять)"
               a: "repasar"
+              also: "repetir | revisar | comprobar"
               explain: "Tengo que repasar los verbos."
             - q: "¿Puedes ___ mi texto? (исправлять)"
               a: "corregir"
+              also: "rectificar | arreglar | enmendar"
               explain: "¿Puedes corregir mi texto?"
             - q: "Quiero ___ esta palabra. (стирать, удалять)"
               a: "borrar"
+              also: "eliminar | quitar | suprimir"
               explain: "Quiero borrar esta palabra."
             - q: "Hay que ___ la frase en la libreta. (копировать, списывать)"
               a: "copiar"
               explain: "Hay que copiar la frase en la libreta."
             - q: "¿Puede ___ la página? (указывать, показывать)"
               a: "indicar"
+              also: "señalar | mostrar | enseñar"
               explain: "¿Puede indicar la página?"
             - q: "Я покажу тебе мой рисунок. Te voy a ___ mi dibujo. (показывать)"
               a: "mostrar"
+              also: "enseñar"
               explain: "Te voy a mostrar mi dibujo."
             - q: "No quiero ___ a clase. (отсутствовать (faltar a); не хватать)"
               a: "faltar"
@@ -594,6 +611,11 @@ lessons:
               options: "Они уехали вчера утром. | Они приехали вчера утром. | Они уезжают завтра утром."
               explain: "Se fueron — «они уехали» (irse в прошедшем времени)."
               noaudio: {q: "Что значит «Se fueron ayer por la mañana»?", options: "Они уехали вчера утром. | Они приехали вчера утром. | Они уезжают завтра утром."}
+      - choose:
+          title: Вставьте выражение
+          skill: ir_irse
+          rule: ir_irse
+          items:
             - q: "¿El vuelo es directo? — No, ___ Madrid."
               options: "pasa por | se va de | sale a"
               explain: "Не прямой — значит, идёт через Мадрид: pasa por Madrid."
@@ -618,11 +640,13 @@ lessons:
           items:
             - q: "Я уезжаю завтра."
               a: "Me voy mañana | Mañana me voy | (Yo) me voy mañana"
+              also: "[Me marcho/Me iré/Me voy a ir] mañana | Mañana [me marcho/me iré/me voy de viaje]"
               explain: "Уезжать — irse: me voy."
               mistakes:
                 "voy mañana": "«Уезжаю» (отсюда) — **me voy**: без me получается «еду завтра» — и хочется спросить, куда."
             - q: "Мы едем в Валенсию на машине."
               a: "Vamos a Valencia en coche | (Nosotros) vamos a Valencia en coche | Vamos en coche a Valencia"
+              also: "Viajamos a Valencia en coche | [Vamos a ir/Iremos] a Valencia en coche"
               explain: "Куда — a, на чём — en."
               skill: preposiciones_viaje
               rule: preposiciones
@@ -725,13 +749,19 @@ lessons:
               q: "У вас бронь на имя Олега Коваля."
               options: "Sí, a nombre de Oleg Koval. | Sí, me llamo la reserva. | Sí, el nombre es reserva."
               explain: "Бронь «на имя» — a nombre de…"
+            - q: "Вас двое. Какой номер вы попросите?"
+              options: "Una habitación doble. | Una habitación individual. | Una planta doble."
+              explain: "Doble — на двоих, individual — на одного."
+      - choose:
+          title: Послушайте и выберите перевод
+          free: true
+          skill: hotel
+          rule: none
+          items:
             - say: "Su habitación está en la segunda planta."
               options: "Ваш номер на третьем этаже. | Ваш номер на втором этаже. | Ваш номер рядом с лифтом."
               explain: "La segunda planta — по-русски «третий этаж»: нижний, la planta baja, в счёт не идёт."
               noaudio: {q: "Что значит «Su habitación está en la segunda planta»?", options: "Ваш номер на третьем этаже. | Ваш номер на втором этаже. | Ваш номер рядом с лифтом."}
-            - q: "Вас двое. Какой номер вы попросите?"
-              options: "Una habitación doble. | Una habitación individual. | Una planta doble."
-              explain: "Doble — на двоих, individual — на одного."
       - "Через час Ирина снова у стойки."
       - dialogue:
           id: problema
@@ -784,11 +814,13 @@ lessons:
           items:
             - q: "Телевизор не работает."
               a: "La tele no funciona | No funciona la tele | La televisión no funciona | No funciona la televisión"
+              also: "El televisor no funciona | No funciona el televisor | La [tele/televisión] no [va/marcha] | La [tele/televisión] está [rota/estropeada]"
               explain: "О технике — funcionar: no funciona."
               mistakes:
                 "la tele no trabaja": "Trabajar — о людях. О технике — **funcionar**: la tele no funciona."
             - q: "Спросите: «Можно поменять номер?»"
               a: "¿Puedo cambiar de habitación? | ¿Puedo cambiar la habitación? | ¿Podemos cambiar de habitación?"
+              also: "¿Se puede cambiar [de/la] habitación? | ¿Es posible cambiar [de/la] habitación? | ¿Podría cambiar de habitación? | ¿Podemos cambiar la habitación? | ¿Me puede cambiar [de/la] habitación? | ¿Puede cambiarme [de/la] habitación?"
               explain: "Cambiar de habitación — «поменять номер»."
     quiz:
       - q: "Tengo una reserva ___ Carlos Ruiz."
@@ -830,6 +862,7 @@ lessons:
           items:
             - q: "Он написал много картин. ___ muchos cuadros."
               a: "Pintó"
+              also: "hizo"
               format: "только пропущенное слово или выражение"
               explain: "Pintó muchos cuadros. — Он написал много картин."
             - q: "Это картина Пикассо. Es un ___ de Picasso."
@@ -838,6 +871,7 @@ lessons:
               explain: "Es un cuadro de Picasso. — Это картина Пикассо."
             - q: "Это очень известная художница. Es una pintora muy ___."
               a: "famosa"
+              also: "conocida"
               format: "только пропущенное слово или выражение"
               explain: "Es una pintora muy famosa. — Это очень известная художница."
             - q: "сто двадцать ___ veinte"
@@ -869,6 +903,7 @@ lessons:
               explain: "Oí su risa desde la cocina."
             - q: "С ним невозможно не смеяться. Es imposible no ___ con él. (смеяться)"
               a: "reírse"
+              also: "reír"
               explain: "Es imposible no reírse con él."
             - q: "La foto me hace ___. (улыбаться)"
               a: "sonreír"
@@ -878,6 +913,7 @@ lessons:
               explain: "Tiene una sonrisa muy bonita."
             - q: "Los niños vienen para ___. (веселиться, хорошо проводить время)"
               a: "divertirse"
+              also: "pasarlo bien | pasárselo bien | entretenerse | disfrutar | pasarla bien"
               explain: "Los niños vienen para divertirse."
             - q: "¡Una tarde de ___ para todos! (развлечение, веселье)"
               a: "diversión"
@@ -963,6 +999,7 @@ lessons:
           items:
             - q: "¿Cuánto cuesta el desayuno en el Hotel Luna?"
               a: "Ocho euros | Cuesta ocho euros | 8 euros | Cuesta 8 euros"
+              also: "El desayuno cuesta [ocho/8] euros | Son ocho euros | Vale ocho euros | Ocho"
               explain: "El desayuno no está incluido: cuesta ocho euros."
             - q: "Как Ольга пишет «Рекомендую (эту гостиницу)!»?"
               a: "Lo recomiendo"
@@ -977,6 +1014,11 @@ lessons:
               options: "Номер маленький, но очень чистый. | Номер большой, но очень грязный. | Номер маленький и очень шумный."
               explain: "Pequeña — «маленькая», limpia — «чистая»."
               noaudio: {q: "Что значит «La habitación es pequeña, pero muy limpia»?", options: "Номер маленький, но очень чистый. | Номер большой, но очень грязный. | Номер маленький и очень шумный."}
+      - choose:
+          title: Вставьте слово
+          free: true
+          rule: none
+          items:
             - q: "El baño está muy ___: quiero cambiar de habitación."
               options: "sucio | limpio | amable"
               explain: "Менять номер хочется, когда ванная грязная — sucio."
@@ -1024,12 +1066,14 @@ lessons:
             - say: "Buenos días. ¿Adónde viaja? | Добрый день. Куда едете?"
               task: "Вам нужно в Валенсию."
               write: "A Valencia | A Valencia, por favor | Voy a Valencia | (Quiero) un billete para Valencia(, por favor) | Un billete a Valencia(, por favor)"
+              also: "[Voy/Viajo] a Valencia | Quiero [ir/viajar] a Valencia | [Necesito/Quisiera] un billete [a/para] Valencia(, por favor) | Tengo que ir a Valencia | Necesito ir a Valencia | Para Valencia"
               format: куда
               mistakes:
                 "en valencia": "Куда — с предлогом **a**: a Valencia."
             - say: "¿Para cuándo? | На когда?"
               task: "На завтра, на утро."
               write: "Para mañana por la mañana | Mañana por la mañana | Para mañana"
+              also: "Para la mañana de mañana | Es para mañana por la mañana"
               format: когда
             - say: "Hay un tren a las nueve y cuarto y otro a las once. ¿Cuál prefiere? | Есть поезд в девять пятнадцать и ещё один в одиннадцать. Какой предпочитаете?"
               task: "Вы выбираете поезд в девять пятнадцать."
@@ -1042,6 +1086,7 @@ lessons:
             - say: "Son cuarenta y dos euros. | С вас сорок два евро."
               task: "Спросите, с какой платформы отправляется поезд."
               write: "¿De qué andén sale (el tren)? | ¿De qué andén sale el tren para Valencia?"
+              also: "¿[Desde/De] qué [andén/vía/plataforma] sale (el tren)(, por favor)? | ¿En qué [andén/vía] está el tren? | ¿Cuál es el andén? | ¿De qué andén sale mi tren? | (Aquí tiene. )¿De qué andén sale (el tren)? | ¿Qué andén es?"
               format: вопрос
               mistakes:
                 "qué andén sale el tren": "«С какой платформы» — **¿De qué andén…?**, с предлогом de."
@@ -1077,10 +1122,12 @@ lessons:
             - say: "Buenas noches. ¿Tiene una reserva? | Добрый вечер. У вас есть бронь?"
               task: "Да, на имя Олега Коваля."
               write: "Sí, a nombre de Oleg Koval | Sí, tengo una reserva a nombre de Oleg Koval | A nombre de Oleg Koval | Tengo una reserva a nombre de Oleg Koval"
+              also: "(Buenas noches. )Sí, [a nombre de/está a nombre de/hay una reserva a nombre de/la tengo a nombre de/tengo una a nombre de/tenemos una reserva a nombre de] Oleg Koval | Sí, a nombre de Koval | Sí, Oleg Koval"
               format: на чьё имя
             - say: "Una habitación doble para tres noches, ¿verdad? | Двухместный номер на три ночи, верно?"
               task: "Нет: одноместный номер на две ночи."
               write: "No, individual para dos noches | No, una habitación individual para dos noches | No, una individual para dos noches | No, (es) individual(,) para dos noches"
+              also: "No, [una individual/es una individual/una habitación individual/una simple/una habitación simple/quiero una habitación individual/he reservado una habitación individual/reservé una habitación individual/tengo una habitación individual/es una habitación individual] para [dos/2] noches | No, (es) una habitación individual, dos noches | No, individual, dos noches | No, una habitación individual por dos noches"
               format: какой номер и на сколько
               mistakes:
                 "no doble para dos noches": "Номер на одного — **individual**."
@@ -1092,6 +1139,7 @@ lessons:
             - say: "Gracias. Su habitación es la 412, en la cuarta planta. | Спасибо. Ваш номер 412, на пятом этаже."
               task: "Спросите, включён ли завтрак."
               write: "¿El desayuno está incluido? | ¿Está incluido el desayuno?"
+              also: "¿El precio incluye el desayuno? | ¿Está el desayuno incluido? | ¿El desayuno viene incluido? | ¿Incluye (el) desayuno? | ¿Con desayuno? | ¿Tiene (el) desayuno incluido? | ¿Tengo el desayuno incluido? | ¿El desayuno está incluido en el precio?"
               format: вопрос
             - say: "Sí, es de siete a diez, en la planta baja. | Да, с семи до десяти, на первом этаже."
               task: "Задайте ещё один вопрос о гостинице — любой: ¿Hay…? ¿Dónde está…? ¿A qué hora…?"
@@ -1122,10 +1170,12 @@ lessons:
               explain: "Picasso es un pintor del siglo veinte. — Пикассо — художник двадцатого века."
             - q: "Я вырос в деревне. ___ en un pueblo."
               a: "Crecí"
+              also: "me crié | me he criado"
               format: "только пропущенное слово или выражение"
               explain: "Crecí en un pueblo. — Я вырос в деревне."
             - q: "Я переехал в Мадрид в 2020 году. Me ___ a Madrid en 2020."
               a: "mudé"
+              also: "trasladé | fui"
               format: "только пропущенное слово или выражение"
               explain: "Me mudé a Madrid en 2020. — Я переехал в Мадрид в 2020 году."
             - q: "Мои родители поженились в 1988 году. Mis padres se ___ en 1988."
@@ -1155,24 +1205,31 @@ lessons:
               explain: "Hoy tengo que decidir qué estudiar."
             - q: "Espero ___ el trabajo. (добиваться, получать)"
               a: "conseguir"
+              also: "lograr | obtener"
               explain: "Espero conseguir el trabajo."
             - q: "Я могу выбрать один из двух курсов. Puedo ___ entre dos cursos. (выбирать)"
               a: "elegir | escoger"
+              also: "seleccionar"
               explain: "Puedo elegir entre dos cursos."
             - q: "Я выберу дату собеседования. Voy a ___ la fecha de la entrevista. (выбирать)"
               a: "escoger | elegir"
+              also: "seleccionar"
               explain: "Voy a escoger la fecha de la entrevista."
             - q: "Voy a ___ aprender otro idioma. (пытаться, пробовать)"
               a: "intentar"
+              also: "tratar de | procurar"
               explain: "Voy a intentar aprender otro idioma."
             - q: "Quiere ___ a la música. (заниматься (профессией), посвящать себя)"
               a: "dedicarse"
+              also: "consagrarse"
               explain: "Quiere dedicarse a la música."
             - q: "Hay que ___ a las nueve. (являться (на экзамен), представляться)"
               a: "presentarse"
+              also: "comparecer"
               explain: "Hay que presentarse a las nueve."
             - q: "Мне нужно послать письмо сегодня. Tengo que ___ mi carta hoy. (посылать, отправлять; отдавать (в школу))"
               a: "mandar"
+              also: "enviar | despachar | remitir"
               explain: "Tengo que mandar mi carta hoy."
 
   - id: vocab_alojamiento
@@ -1224,9 +1281,9 @@ lessons:
           format: слово или фраза
           skill: hotel
           items:
-            - "кемпинг => el camping"
-            - "доступный, свободный => disponible"
-            - "виза => el visado"
+            - {q: "кемпинг", a: "el camping", also: "el cámping | el campamento | la zona de acampada"}
+            - {q: "доступный, свободный", a: "disponible", also: "libre | accesible"}
+            - {q: "виза", a: "el visado", also: "la visa"}
     allow: [Camino, costa, estaba]
 
   - id: vocab_carretera
@@ -1274,9 +1331,9 @@ lessons:
           format: артикль + слово
           skill: preposiciones_viaje
           items:
-            - "бензин => la gasolina"
+            - {q: "бензин", a: "la gasolina", also: "la bencina | la nafta | el combustible"}
             - "скорость => la velocidad"
-            - "шоссе => la carretera"
+            - {q: "шоссе", a: "la carretera", also: "la vía | la autopista | la autovía | la ruta"}
             - "трамвай => el tranvía"
     allow: [gratuito, suficiente, paramos, baja, Lisboa, poner]
 
@@ -1400,6 +1457,7 @@ lessons:
               explain: "¿Cuándo fue la última vez? — Когда это было в последний раз?"
             - q: "В 2019 году я впервые съездил в Испанию. En 2019 fui a España ___."
               a: "por primera vez | por vez primera"
+              also: "por primera vez en mi vida | la primera vez"
               format: "только пропущенное слово или выражение"
               explain: "En 2019 fui a España por primera vez. — В 2019 году я впервые съездил в Испанию."
             - q: "У меня есть новость. Tengo una ___."
@@ -1526,9 +1584,11 @@ lessons:
               explain: "Alquilamos un chalet cerca del mar."
             - q: "Ванная находится в конце коридора. El baño está al final del ___. (коридор)"
               a: "pasillo"
+              also: "corredor"
               explain: "El baño está al final del pasillo."
             - q: "Trabajo desde mi ___. (кабинет)"
               a: "despacho"
+              also: "gabinete | oficina"
               explain: "Trabajo desde mi despacho."
             - q: "Esperamos en la ___ de estar. (зал (la sala de estar — гостиная))"
               a: "sala"
@@ -1538,6 +1598,7 @@ lessons:
               explain: "Las llaves están en el escritorio."
             - q: "Dejo el libro en la ___. (прикроватная тумбочка)"
               a: "mesita de noche | mesa de noche"
+              also: "mesilla de noche | mesilla | mesita"
               explain: "Dejo el libro en la mesita de noche."
             - q: "Quitamos la ___ para limpiar el suelo. (ковёр)"
               a: "alfombra"
@@ -1593,7 +1654,7 @@ lessons:
           items:
             - "небо => el cielo"
             - "луна => la luna"
-            - "лес => el bosque"
+            - {q: "лес", a: "el bosque", also: "la selva | la arboleda | el monte"}
             - "озеро => el lago"
     allow: [disfrutar, fina, cruzó, Atlántico, llena]
 
@@ -1628,10 +1689,12 @@ lessons:
               explain: "Hay muchos turistas. — Здесь много туристов."
             - q: "Сегодня у меня есть время погулять. Hoy ___ para pasear."
               a: "tengo tiempo | tengo tiempo libre"
+              also: "sí tengo tiempo | hay tiempo | dispongo de tiempo"
               format: "только пропущенное слово или выражение"
               explain: "Hoy tengo tiempo para pasear."
             - q: "В последнее время я много работаю. ___ he trabajado mucho."
               a: "Últimamente"
+              also: "en los últimos tiempos | en el último tiempo"
               format: "только пропущенное слово или выражение"
               explain: "Últimamente he trabajado mucho. — В последнее время я много работаю."
 
@@ -1680,9 +1743,9 @@ lessons:
           format: артикль + слово
           skill: hotel
           items:
-            - "регион => la región"
-            - "сезон => la temporada"
-            - "место => el sitio"
+            - {q: "регион", a: "la región", also: "la zona | la comarca | el área | la provincia"}
+            - {q: "сезон", a: "la temporada", also: "la estación"}
+            - {q: "место", a: "el sitio", also: "el lugar | el puesto | el espacio | la plaza | el asiento"}
             - "планета => el planeta"
     allow: [cuidar, Europa, América]
 
@@ -1776,7 +1839,7 @@ lessons:
               q: "Es un pueblo ___ con casas de piedra."
               a: "antiguo"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Es un pueblo ___ con casas de piedra. — Это старинный городок с каменными домами.", "a": "antiguo", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Es un pueblo ___ con casas de piedra. — Это старинный городок с каменными домами.", "a": "antiguo", also: "viejo", "format": "Одно слово"}
               explain: "Es un pueblo antiguo con casas de piedra. — Это старинный городок с каменными домами."
 
   - id: escucha_vocab_mundo_a2
@@ -1807,7 +1870,7 @@ lessons:
               q: "Hicimos fuego en el ___."
               a: "camping"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Hicimos fuego en el ___. — Мы развели костёр в кемпинге.", "a": "camping", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Hicimos fuego en el ___. — Мы развели костёр в кемпинге.", "a": "camping", also: "campamento", "format": "Одно слово"}
               explain: "Hicimos fuego en el camping. — Мы развели костёр в кемпинге."
       - choose:
           title: "Узнайте слово на слух"
@@ -1901,6 +1964,7 @@ lessons:
               explain: "Me encanta el flamenco. — Я обожаю фламенко."
             - q: "Севилья — прекрасный город. Sevilla es una ciudad ___."
               a: "preciosa"
+              also: "bonita | hermosa | maravillosa | bella | linda | estupenda"
               format: "только пропущенное слово или выражение"
               explain: "Sevilla es una ciudad preciosa. — Севилья — прекрасный город."
 
@@ -1918,12 +1982,14 @@ lessons:
           items:
             - q: "Hay que ___ la botella con agua. (наполнять)"
               a: "llenar"
+              also: "rellenar"
               explain: "Hay que llenar la botella con agua."
             - q: "Me peino con el ___. (щётка (el cepillo de dientes — зубная щётка))"
               a: "cepillo"
               explain: "Me peino con el cepillo."
             - q: "Mi gato está ___ en el sillón. (лежащий, лёжа)"
               a: "tumbado"
+              also: "acostado | echado"
               explain: "Mi gato está tumbado en el sillón."
             - q: "El vaso está ___. (пустой)"
               a: "vacío"
@@ -1933,6 +1999,7 @@ lessons:
               explain: "Quita el polvo de la mesa."
             - q: "Hay que ___ la lavadora. (чинить, ремонтировать)"
               a: "reparar | arreglar"
+              also: "componer"
               explain: "Hay que reparar la lavadora."
 
   - id: drill_viaje
@@ -1986,8 +2053,8 @@ lessons:
           skill: lo_la
           items:
             - "туристический => turístico | turística"
-            - "фотоаппарат => la cámara fotográfica"
-            - "Пойдёшь со мной на вокзал? => ¿Me acompañas a la estación? | ¿Vienes conmigo a la estación?"
+            - {q: "фотоаппарат", a: "la cámara fotográfica", also: "la cámara (de fotos) | el aparato de fotos | la máquina de fotos | la máquina fotográfica"}
+            - {q: "Пойдёшь со мной на вокзал?", a: "¿Me acompañas a la estación? | ¿Vienes conmigo a la estación?", also: "¿Vienes a la estación conmigo? | ¿Te vienes conmigo a la estación? | ¿[Vas a venir/Quieres venir/Quieres ir/Vendrás/Irás] conmigo a la estación? | ¿Vas conmigo a la estación?"}
       - build:
           title: "Соберите фразу"
           skill: horario
@@ -2082,7 +2149,7 @@ lessons:
               q: "El ___ está en las afueras."
               a: "camping"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: El ___ está en las afueras. — Кемпинг находится на окраине.", "a": "camping", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: El ___ está en las afueras. — Кемпинг находится на окраине.", "a": "camping", also: "campamento", "format": "Одно слово"}
               explain: "El camping está en las afueras. — Кемпинг находится на окраине."
 
   - id: quiz
@@ -2107,7 +2174,7 @@ lessons:
           items:
             - say: "El tren sale del andén cinco."
               a: "El tren sale del andén cinco | El tren sale del andén 5"
-              noaudio: {q: "Напишите по-испански: «Поезд отправляется с пятой платформы» (с платформы пять).", a: "El tren sale del andén cinco | El tren sale del andén 5"}
+              noaudio: {q: "Напишите по-испански: «Поезд отправляется с пятой платформы» (с платформы пять).", a: "El tren sale del andén cinco | El tren sale del andén 5", also: "El tren sale [del/desde el] andén (número) [cinco/5] | El tren sale de la vía [cinco/5]"}
       - choose:
           title: Послушайте
           rule: none
@@ -2152,9 +2219,11 @@ lessons:
           items:
             - q: "Душ не работает."
               a: "La ducha no funciona | No funciona la ducha"
+              also: "La ducha está [rota/estropeada] | La ducha no [va/marcha]"
               skill: hotel
             - q: "Я уезжаю завтра."
               a: "Me voy mañana | Mañana me voy | (Yo) me voy mañana"
+              also: "[Me marcho/Me iré/Me voy a ir] mañana | Mañana [me marcho/me iré/me voy de viaje]"
               skill: ir_irse
       - build:
           title: Соберите фразу

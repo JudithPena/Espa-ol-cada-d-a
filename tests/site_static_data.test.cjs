@@ -225,7 +225,7 @@ test('finishing a grammar summary can open the next catalog-only unit without lo
  const unit=shell.grammar.find(u=>u.number===60),next=shell.grammar.find(u=>u.number===61);
  await run('dataLoad('+JSON.stringify(unit._data)+')');
  assert.equal(run('Array.isArray(COURSE.grammar.find(u=>u.number===61).exercises[0].questions)'),false);
- run('var u=COURSE.grammar.find(u=>u.number===60);P.grammar||={};P.grammarRead||={};for(const g of [...u.sections.map(s=>s.check),...u.exercises])P.grammar[grammarKey(u,g)]={correct:g.questions.length,total:g.questions.length};gStart(u.id,"summary");gMove(1);');
+ run('var u=COURSE.grammar.find(u=>u.number===60);P.grammar||={};P.grammarRead||={};u.sections.forEach((_,i)=>P.grammarRead[u.id+"/section:"+i]=true);for(const g of u.exercises)P.grammar[grammarKey(u,g)]={correct:g.questions.length,total:g.questions.length};gStart(u.id,"summary");gMove(1);');
  assert.ok(run('gPlayerView()').includes('data-gnext-unit'));
  const best=run('JSON.stringify(P.grammar)');
  run('gStartNextUnit('+JSON.stringify(next.id)+')');await drain(run);

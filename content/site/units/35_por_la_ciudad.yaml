@@ -105,7 +105,7 @@ lessons:
             - say: "Siga todo recto hasta el semáforo."
               a: "Siga todo recto hasta el semáforo"
               explain: "Siga — «идите» на «вы»."
-              noaudio: {q: "Напишите по-испански на «вы»: «Идите прямо до светофора».", a: "Siga todo recto hasta el semáforo | Siga recto hasta el semáforo"}
+              noaudio: {q: "Напишите по-испански на «вы»: «Идите прямо до светофора».", a: "Siga todo recto hasta el semáforo | Siga recto hasta el semáforo", also: "[Vaya/Camine/Continúe] [recto/todo recto/derecho] hasta el semáforo | Siga (todo )derecho hasta el semáforo"}
       - choose:
           title: Послушайте
           free: true
@@ -219,6 +219,7 @@ lessons:
           items:
             - q: "Банк напротив гостиницы."
               a: "El banco está enfrente del hotel"
+              also: "El banco está [frente al/en frente del] hotel | Enfrente del hotel está el banco"
               explain: "De + el = del."
               mistakes:
                 "el banco está enfrente de el hotel": "De + el сливаются: **del** hotel."
@@ -304,11 +305,13 @@ lessons:
           items:
             - q: "Выходи на Соль. (на «ты»)"
               a: "Bájate en Sol | Baja en Sol | Bájate en la estación de Sol"
+              also: "Baja en la [estación/parada] de Sol | Bájate en la parada de Sol | Sal en Sol | Tienes que bajar en Sol | Te bajas en Sol"
               explain: "Bajarse → bájate."
               mistakes:
                 "bajate en sol": "Почти: в bájate нужен знак ударения — b**á**jate."
             - q: "Это в десяти минутах пешком."
               a: "Está a diez minutos a pie | Está a diez minutos andando"
+              also: "[Está/Queda] a [diez/10] minutos [a pie/andando/caminando] | Son diez minutos [a pie/andando/caminando]"
               explain: "Расстояние — estar a…"
               mistakes:
                 "es a diez minutos a pie": "Расстояние — с **estar**: está a diez minutos."
@@ -376,6 +379,7 @@ lessons:
               explain: "Esta caja es de madera."
             - q: "La copa es de ___. (стекло)"
               a: "cristal"
+              also: "vidrio"
               explain: "La copa es de cristal."
             - q: "La silla es de ___. (металл)"
               a: "metal"
@@ -388,9 +392,11 @@ lessons:
               explain: "La pulsera es de plata."
             - q: "El bolso es de ___. (кожа)"
               a: "piel"
+              also: "cuero"
               explain: "El bolso es de piel."
             - q: "Pasaron el verano en un ___. (коттедж, загородный дом)"
               a: "chalé | chalet"
+              also: "chalecito"
               explain: "Pasaron el verano en un chalé."
             - q: "Leo la ___ del producto. (описание)"
               a: "descripción"
@@ -429,10 +435,20 @@ lessons:
             - q: "Вы не расслышали продавца. Как попросить повторить, на «вы»?"
               options: "¿Puede repetir, por favor? | ¿Puedo repetir, por favor? | ¿Repito, por favor?"
               explain: "Просьба к другому на «вы» — ¿Puede…?"
+      - choose:
+          title: Что ответить?
+          skill: permiso
+          rule: pedir
+          items:
             - lines: ["Tom: ¿Puedo pasar?"]
               q: "Разрешите."
               options: "Por supuesto. | Está prohibido. | No, claro que no."
               explain: "Разрешить — Por supuesto или Sí, claro."
+      - choose:
+          title: Вставьте слово
+          skill: permiso
+          rule: pedir
+          items:
             - q: "¿Se puede aparcar aquí? — No, lo siento, está ___."
               options: "prohibido | importa | supuesto"
               explain: "Нельзя — está prohibido."
@@ -456,6 +472,11 @@ lessons:
               q: "Согласитесь."
               options: "No, claro que no. | Sí, me importa. | No puedo, lo siento."
               explain: "Согласие на ¿Te importa…? — No, claro que no."
+      - choose:
+          title: Послушайте и выберите перевод
+          skill: permiso
+          rule: importa
+          items:
             - say: "¿Te importa hablar más despacio?"
               options: "Тебе не трудно говорить помедленнее? | Ты можешь говорить быстрее? | Мне не важно, как ты говоришь."
               explain: "¿Te importa…? — «тебе не трудно…?»"
@@ -468,14 +489,17 @@ lessons:
           items:
             - q: "Можно мне заплатить картой?"
               a: "¿Puedo pagar con tarjeta? | ¿Se puede pagar con tarjeta?"
+              also: "¿Puedo pagar con [la tarjeta/tarjeta de crédito/mi tarjeta]? | ¿Es posible pagar con tarjeta? | ¿Podría pagar con tarjeta? | ¿Puedo pagar en tarjeta? | ¿Me deja pagar con tarjeta?"
               explain: "Разрешение — ¿Puedo…? или ¿Se puede…?"
             - q: "Вы можете мне помочь? (на «вы»)"
               a: "¿Me puede ayudar? | ¿Puede ayudarme? | ¿Me puede ayudar, por favor? | ¿Puede ayudarme, por favor?"
+              also: "¿[Podría ayudarme/Me podría ayudar] (usted)(, por favor)? | ¿Puede (usted) ayudarme? | ¿Me puede echar una mano? | ¿Usted me puede ayudar? | ¿Me ayuda, por favor?"
               explain: "Просьба на «вы» — ¿Puede…?"
               mistakes:
                 "me puedes ayudar": "Puedes — на «ты». На «вы» — **¿Me puede ayudar?**"
             - q: "Тебе не трудно повторить?"
               a: "¿Te importa repetir? | ¿Te importa repetir, por favor?"
+              also: "¿Te importa [repetirlo/repetir eso/repetírmelo/decirlo otra vez] (, por favor)? | ¿Te importaría repetir(lo)? | ¿No te importa repetir(lo)?"
               explain: "¿Te importa + инфинитив?"
       - build:
           title: Соберите фразу
@@ -535,10 +559,12 @@ lessons:
           items:
             - q: "Может, пойдём на пляж? ¿___ vamos a la playa?"
               a: "Qué tal si | Y si"
+              also: "Por qué no | Qué te parece si"
               format: "только пропущенное слово или выражение"
               explain: "¿Qué tal si vamos a la playa? — Может, пойдём на пляж?"
             - q: "Может, и пойду. ___ voy."
               a: "A lo mejor | Quizá"
+              also: "Tal vez | Quizás | A lo mejor sí | posiblemente"
               format: "только пропущенное слово или выражение"
               explain: "A lo mejor voy. — Может, и пойду."
             - q: "Друг спрашивает, пойдёте ли вы пешком. Ответьте «Зависит от погоды». ¿Vamos a pie? — ___ del tiempo."
@@ -547,10 +573,12 @@ lessons:
               explain: "¿Vamos a pie? — Depende del tiempo."
             - q: "Тебе удобно в восемь? ¿___ a las ocho?"
               a: "Te viene bien | Te va bien"
+              also: "Te parece bien | Te viene bien quedar | Te conviene"
               format: "только пропущенное слово или выражение"
               explain: "¿Te viene bien a las ocho? — Тебе удобно в восемь?"
             - q: "Увидимся завтра. ___ mañana."
               a: "Nos vemos"
+              also: "Hasta | Nos veremos | Te veo"
               format: "только пропущенное слово или выражение"
               explain: "Nos vemos mañana. — Увидимся завтра."
 
@@ -616,14 +644,17 @@ lessons:
           items:
             - q: "Здесь говорят по-испански."
               a: "Aquí se habla español | Se habla español aquí | Se habla español"
+              also: "Aquí se habla castellano | Aquí hablamos español | Aquí hablan español | En este lugar se habla español"
               explain: "Se + habla."
             - q: "Продаётся машина."
               a: "Se vende coche | Se vende un coche"
+              also: "[Se vende/Vendo/En venta:] [coche/un coche/un auto/auto/carro] | Coche en venta | Se vende este coche | Coche se vende"
               explain: "Se + vende."
               mistakes:
                 "se venden coche": "Машина одна — глагол в единственном числе: **se vende**."
             - q: "Как пройти к вокзалу?"
               a: "¿Cómo se va a la estación? | ¿Cómo llego a la estación? | ¿Cómo se llega a la estación?"
+              also: "¿Cómo [puedo llegar/puedo ir/voy/se puede llegar/se puede ir] a la estación? | ¿Para ir a la estación? | ¿Por dónde [voy/se va] a la estación? | ¿Me puede decir cómo se va a la estación? | ¿Cómo se va a la estación de tren?"
               explain: "¿Cómo se va a…?"
       - build:
           title: Соберите фразу
@@ -673,15 +704,18 @@ lessons:
           items:
             - q: "Hubo un ___ en la carretera. (несчастный случай, авария)"
               a: "accidente"
+              also: "siniestro"
               explain: "Hubo un accidente en la carretera."
             - q: "Voy a la ___ a contar lo ocurrido. (полицейский участок)"
               a: "comisaría"
+              also: "estación de policía | policía | comisaría de policía"
               explain: "Voy a la comisaría a contar lo ocurrido."
             - q: "El ___ apagó el fuego. (пожарный)"
               a: "bombero"
               explain: "El bombero apagó el fuego."
             - q: "El hombre viajaba en ___. (мотоцикл)"
               a: "motocicleta"
+              also: "moto"
               explain: "El hombre viajaba en motocicleta."
             - q: "El fuego puede ___ la madera. (сжигать, обжигать)"
               a: "quemar"
@@ -691,9 +725,11 @@ lessons:
               explain: "El humo puede matar a una persona."
             - q: "Al ver el fuego, Ana gritó: «¡___!» (На помощь!)"
               a: "Socorro"
+              also: "Ayuda | Auxilio | Ayúdenme | Ayudadme"
               explain: "Al ver el fuego, Ana gritó: «¡Socorro!»"
             - q: "Estamos todos bien, ___. (слава Богу)"
               a: "gracias a Dios | por suerte"
+              also: "a Dios gracias"
               explain: "Estamos todos bien, gracias a Dios."
 
   - id: lectura
@@ -769,6 +805,7 @@ lessons:
               explain: "…toca el timbre del tercero B."
             - q: "Как в письме сказано «поднимись на лифте»?"
               a: "sube en el ascensor"
+              also: "coge el ascensor | sube en ascensor"
               explain: "Sube — инструкция на «ты» от subir."
               skill: imperativo_tu
       - choose:
@@ -833,10 +870,12 @@ lessons:
           items:
             - q: "Здесь нет связи. Aquí no hay ___."
               a: "cobertura"
+              also: "señal | conexión | línea"
               format: "слово без артикля"
               explain: "Aquí no hay cobertura. — Здесь нет связи."
             - q: "Мне нужно заканчивать: я на работе. Tengo que ___: estoy en el trabajo."
               a: "colgar"
+              also: "terminar | acabar | dejarte | irme | colgar el teléfono | cortar | colgar la llamada"
               format: "только пропущенное слово или выражение"
               explain: "Tengo que colgar: estoy en el trabajo. — Мне нужно заканчивать: я на работе."
             - q: "Я пишу в чат группы. Escribo en el ___ de clase."
@@ -845,10 +884,12 @@ lessons:
               explain: "Escribo en el grupo de clase. — Я пишу в чат группы."
             - q: "Концерт бесплатный. El concierto es ___."
               a: "gratis"
+              also: "gratuito"
               format: "только пропущенное слово или выражение"
               explain: "El concierto es gratis. — Концерт бесплатный."
             - q: "Диего предлагает пойти на концерт. Diego ___ ir a un concierto."
               a: "propone"
+              also: "sugiere"
               format: "только пропущенное слово или выражение"
               explain: "Diego propone ir a un concierto. — Диего предлагает пойти на концерт."
 
@@ -896,6 +937,7 @@ lessons:
               task: "Скажите, что да: на углу, рядом с банком."
               skill: direcciones
               write: "Sí, en la esquina(,) al lado del banco | Sí, hay una en la esquina(,) al lado del banco | Sí, está en la esquina(,) al lado del banco"
+              also: "(Sí, )[hay una/hay una farmacia/está/tiene una] en la esquina(,) [junto al/cerca del/al lado del] banco | Sí, (en la esquina,) hay una al lado del banco | (Sí, )en la esquina(,) [junto al/al lado del] banco | Sí, claro, en la esquina, al lado del banco | (Sí, )[al lado del/junto al] banco, en la esquina | (Sí, )hay una al lado del banco, en la esquina"
               format: где
               mistakes:
                 "sí en la esquina al lado de el banco": "De + el сливаются: al lado **del** banco."
@@ -903,6 +945,7 @@ lessons:
               task: "Объясните на «вы»: идите прямо до светофора."
               skill: direcciones
               write: "Siga todo recto hasta el semáforo | Siga recto hasta el semáforo"
+              also: "[Vaya/Camine/Continúe/Tiene que ir/Tiene que seguir/Siga usted] [recto/todo recto/derecho] hasta el semáforo | [Todo recto/Recto] hasta el semáforo | Siga (todo )derecho hasta el semáforo"
               format: инструкция на «вы»
               mistakes:
                 "sigue todo recto hasta el semáforo": "Туристу — на «вы»: **siga**."
@@ -910,6 +953,7 @@ lessons:
               task: "Скажите: перейдите улицу и поверните налево."
               skill: imperativo_usted
               write: "Cruce la calle y gire a la izquierda | Después(,) cruce la calle y gire a la izquierda | Luego(,) cruce la calle y gire a la izquierda"
+              also: "(Después )[cruce/atraviese] la calle y [gire/doble/tuerza/luego gire/después gire/vaya] a la izquierda | [Tiene que/Después tiene que] cruzar la calle y girar a la izquierda | Cruce usted la calle y gire a la izquierda | Cruce la calle, luego gire a la izquierda"
               format: инструкция на «вы»
               mistakes:
                 "cruza la calle y gira a la izquierda": "Туристу — на «вы»: **cruce**, **gire**."
@@ -1006,12 +1050,15 @@ lessons:
           items:
             - q: "банкомат"
               a: "el cajero automático | un cajero automático | cajero automático"
+              also: "el cajero | un cajero"
               explain: "El cajero automático — банкомат."
             - q: "помещение"
               a: "el local | un local | local"
+              also: "el establecimiento | el lugar | la sala | el recinto"
               explain: "El local — помещение."
             - q: "универмаг"
               a: "los grandes almacenes | grandes almacenes"
+              also: "un centro comercial | el centro comercial | los almacenes | el almacén | la tienda por departamentos | la tienda departamental | el gran almacén"
               explain: "Los grandes almacenes — универмаг."
 
   - id: escucha_vocab_servicios_ciudad
@@ -1119,14 +1166,17 @@ lessons:
           items:
             - q: "Почисти картошку. ___ las patatas."
               a: "Pela"
+              also: "monda | limpia"
               format: "только пропущенное слово или выражение"
               explain: "Pela las patatas. — Почисти картошку."
             - q: "Нужно нарезать хлеб для ужина. Hay que ___ el pan para la cena."
               a: "cortar"
+              also: "partir"
               format: "только пропущенное слово или выражение"
               explain: "Hay que cortar el pan para la cena."
             - q: "Обжарь картошку. ___ las patatas."
               a: "Fríe"
+              also: "sofríe | dora"
               format: "только пропущенное слово или выражение"
               explain: "Fríe las patatas. — Обжарь картошку."
             - q: "Налей масла на сковороду. Pon aceite en la ___."
@@ -1149,9 +1199,11 @@ lessons:
           items:
             - q: "La ___ empieza a las nueve. (собрание, встреча)"
               a: "reunión"
+              also: "junta | asamblea"
               explain: "La reunión empieza a las nueve."
             - q: "El grupo quiere ___ el jueves. (собираться, встречаться)"
               a: "reunirse"
+              also: "quedar | verse | encontrarse | juntarse | congregarse"
               explain: "El grupo quiere reunirse el jueves."
             - q: "Gracias por la ___ a cenar. (приглашение)"
               a: "invitación"
@@ -1164,12 +1216,15 @@ lessons:
               explain: "¿Qué les podemos ofrecer para beber?"
             - q: "Tenemos tiempo para ___ un poco. (болтать, непринуждённо беседовать)"
               a: "charlar"
+              also: "hablar | conversar | platicar | parlotear"
               explain: "Tenemos tiempo para charlar un poco."
             - q: "Ana vino a ___ antes del viaje. (прощаться)"
               a: "despedirse"
+              also: "decir adiós"
               explain: "Ana vino a despedirse antes del viaje."
             - q: "Мы можем разделить расходы. Podemos ___ los gastos. (делиться, разделять)"
               a: "compartir"
+              also: "dividir | repartir"
               explain: "Podemos compartir los gastos."
 
   - id: vocab_peluqueria_ciudad
@@ -1228,12 +1283,15 @@ lessons:
           items:
             - q: "обслуживание, сервис"
               a: "el servicio | servicio"
+              also: "la atención al cliente | la atención | el trato | la asistencia"
               explain: "El servicio — обслуживание."
             - q: "обслуживать, принимать (инфинитив)"
               a: "atender"
+              also: "recibir | servir | despachar"
               explain: "Atender — обслуживать, принимать."
             - q: "подстричься (инфинитив)"
               a: "cortarse el pelo | cortarme el pelo"
+              also: "cortarse el cabello | hacerse un corte de pelo"
               explain: "Cortarse el pelo — стричься."
 
   - id: vocab_lugares_direcciones
@@ -1292,12 +1350,15 @@ lessons:
           items:
             - q: "разрешение"
               a: "el permiso | un permiso | permiso"
+              also: "la autorización | la licencia"
               explain: "El permiso — разрешение."
             - q: "руководить, направлять (инфинитив)"
               a: "dirigir"
+              also: "guiar | conducir | encabezar | liderar | administrar | gestionar | orientar"
               explain: "Dirigir — руководить, направлять."
             - q: "стоять в очереди (инфинитив)"
               a: "hacer cola"
+              also: "hacer (la )cola | guardar cola | esperar en la cola | esperar la cola | hacer fila | estar en la cola | estar en cola | estar en la fila"
               explain: "Hacer cola — стоять в очереди."
 
   - id: repaso_recomiendo_3
@@ -1328,18 +1389,22 @@ lessons:
               explain: "Hay mucha luz en el salón. — В гостиной много света."
             - q: "Подпишите здесь, пожалуйста. ___ aquí, por favor."
               a: "Firme"
+              also: "Firme usted | firmen"
               format: "только пропущенное слово или выражение"
               explain: "Firme aquí, por favor. — Подпишите здесь, пожалуйста."
             - q: "Бланк есть в интернете. El ___ está en internet."
               a: "formulario"
+              also: "impreso"
               format: "только пропущенное слово или выражение"
               explain: "El formulario está en internet. — Бланк есть в интернете."
             - q: "На день рождения я хочу подарить сестре книгу. Quiero ___ un libro a mi hermana."
               a: "regalar"
+              also: "regalarle | obsequiar"
               format: "только пропущенное слово или выражение"
               explain: "Quiero regalar un libro a mi hermana."
             - q: "Одолжишь мне велосипед? ¿Me ___ tu bici?"
               a: "prestas"
+              also: "dejas | puedes prestar | puedes dejar | prestarías | dejarías"
               format: "только пропущенное слово или выражение"
               explain: "¿Me prestas tu bici? — Одолжишь мне велосипед?"
 
@@ -1491,7 +1556,7 @@ lessons:
               q: "Había una cola enorme en la ___ del museo."
               a: "taquilla"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Había una cola enorme en la ___ del museo. — В кассе музея была огромная очередь.", "a": "taquilla", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Había una cola enorme en la ___ del museo. — В кассе музея была огромная очередь.", "a": "taquilla", also: "ventanilla | boletería | caja", "format": "Одно слово"}
               explain: "Había una cola enorme en la taquilla del museo. — В кассе музея была огромная очередь."
       - choose:
           title: "Узнайте слово на слух"
@@ -1546,9 +1611,11 @@ lessons:
               explain: "Es mejor evitar el ruido por la noche."
             - q: "Quiero ___ a mi amigo. (прощать)"
               a: "perdonar"
+              also: "disculpar"
               explain: "Quiero perdonar a mi amigo."
             - q: "Para entrar es ___ llamar. (необходимый, обязательный)"
               a: "necesario"
+              also: "obligatorio | preciso"
               explain: "Para entrar es necesario llamar."
             - q: "¿Es ___ cambiar de mesa? (возможный)"
               a: "posible"
@@ -1558,9 +1625,11 @@ lessons:
               explain: "Sin llave es imposible entrar."
             - q: "Hay que ___ cerrar la ventana. (помнить, вспоминать (о))"
               a: "acordarse de"
+              also: "recordar | acordarse siempre de"
               explain: "Hay que acordarse de cerrar la ventana."
             - q: "Es fácil ___ la cita. (забывать (о))"
               a: "olvidarse de"
+              also: "olvidar"
               explain: "Es fácil olvidarse de la cita."
 
   - id: repaso_recomiendo_5
@@ -1595,10 +1664,12 @@ lessons:
               explain: "Añade un poco de vinagre. — Добавь немного уксуса."
             - q: "Положи всё в блендер. Pon todo en la ___."
               a: "batidora"
+              also: "licuadora | batidora de vaso | minipimer"
               format: "только пропущенное слово или выражение"
               explain: "Pon todo en la batidora. — Положи всё в блендер."
             - q: "Взбей всё две минуты. ___ todo dos minutos."
               a: "Bate"
+              also: "mezcla"
               format: "только пропущенное слово или выражение"
               explain: "Bate todo dos minutos. — Взбей всё две минуты."
             - q: "Можно подавать суп. Ya podemos ___ la sopa."
@@ -1664,12 +1735,15 @@ lessons:
           items:
             - q: "рядом с фонтаном"
               a: "junto a la fuente | cerca de la fuente"
+              also: "al lado de la fuente"
               explain: "Junto a — рядом с."
             - q: "в глубине справа"
               a: "al fondo a la derecha | al fondo, a la derecha"
+              also: "en el fondo a la derecha"
               explain: "Al fondo — в глубине, в конце."
             - q: "использовать (инфинитив)"
               a: "utilizar | usar"
+              also: "emplear | aprovechar | hacer uso de"
               explain: "Utilizar — использовать."
 
   - id: drill_ciudad
@@ -1718,10 +1792,12 @@ lessons:
               skill: se_impersonal
             - q: "Парикмахерская находится рядом с фонтаном."
               a: "La peluquería está junto a la fuente | La peluquería está al lado de la fuente"
+              also: "La peluquería [está/queda/se encuentra] [junto a/al lado de/cerca de] la fuente"
               explain: "Junto a la fuente — рядом с фонтаном."
               skill: direcciones
             - q: "Можно воспользоваться этим банкоматом?"
               a: "¿Puedo utilizar este cajero automático? | ¿Se puede utilizar este cajero automático?"
+              also: "¿[Puedo/Se puede/Podría] [usar/utilizar] [este/el] cajero (automático)? | ¿Es posible utilizar este cajero automático?"
               explain: "¿Puedo / Se puede utilizar...?"
               skill: permiso
       - build:
@@ -1823,7 +1899,7 @@ lessons:
           items:
             - say: "Toma la segunda calle a la derecha."
               a: "Toma la segunda calle a la derecha"
-              noaudio: {q: "Напишите по-испански на «ты»: «Сверни на вторую улицу направо».", a: "Toma la segunda calle a la derecha"}
+              noaudio: {q: "Напишите по-испански на «ты»: «Сверни на вторую улицу направо».", a: "Toma la segunda calle a la derecha", also: "Coge la segunda (calle )a la derecha | Toma la segunda a la derecha | Gira [por/en] la segunda calle a la derecha | Gira a la derecha en la segunda calle | Gira en la segunda a la derecha"}
       - choose:
           title: Послушайте
           rule: none
@@ -1864,14 +1940,17 @@ lessons:
           items:
             - q: "Можно мне открыть окно?"
               a: "¿Puedo abrir la ventana? | ¿Se puede abrir la ventana?"
+              also: "¿[Podría/Me deja/Me dejas] abrir la ventana? | ¿[Te/Le] importa si abro la ventana? | ¿Puedo abrir una ventana? | ¿Abro la ventana?"
               skill: permiso
             - q: "Выходи на третьей остановке. (на «ты»)"
               a: "Bájate en la tercera parada | Baja en la tercera parada"
+              also: "Tienes que bajar en la tercera parada | Te bajas en la tercera parada | Sal en la tercera parada"
               skill: metro
               mistakes:
                 "bajate en la tercera parada": "Почти: в bájate нужен знак ударения — b**á**jate."
             - q: "В глубине справа."
               a: "Al fondo a la derecha | Al fondo, a la derecha"
+              also: "En el fondo a la derecha | Al final a la derecha | A la derecha, al fondo"
               skill: direcciones
       - build:
           title: Соберите фразу
@@ -1956,11 +2035,11 @@ lessons:
             - say: "Antes había menos coches que ahora."
               a: "Antes había menos coches que ahora"
               skill: comparar
-              noaudio: {q: "Напишите по-испански: «Раньше машин было меньше, чем сейчас».", a: "Antes había menos coches que ahora | Antes había menos coches"}
+              noaudio: {q: "Напишите по-испански: «Раньше машин было меньше, чем сейчас».", a: "Antes había menos coches que ahora | Antes había menos coches", also: "Antes no había tantos coches como ahora | Había menos coches antes que ahora"}
             - say: "Gire a la derecha en el semáforo."
               a: "Gire a la derecha en el semáforo"
               skill: direcciones
-              noaudio: {q: "Напишите по-испански на «вы»: «Поверните направо у светофора».", a: "Gire a la derecha en el semáforo"}
+              noaudio: {q: "Напишите по-испански на «вы»: «Поверните направо у светофора».", a: "Gire a la derecha en el semáforo", also: "[Gire/Doble/Tuerza] a la derecha en el semáforo | En el semáforo(,) [gire/doble/tuerza] a la derecha | Al llegar al semáforo, gire a la derecha"}
       - write:
           title: Вставьте слово или форму
           format: одно или два слова
@@ -2045,12 +2124,15 @@ lessons:
           items:
             - q: "Раньше я жил в Киеве, а сейчас живу в Мадриде."
               a: "Antes vivía en Kiev y ahora vivo en Madrid | Antes vivía en Kiev, pero ahora vivo en Madrid | Antes vivía en Kiev, ahora vivo en Madrid"
+              also: "Antes vivía en Kiev(,) [y/pero] ahora estoy viviendo en Madrid | Vivía antes en Kiev, pero ahora vivo en Madrid | Antes yo vivía en Kiev, y ahora vivo en Madrid"
               skill: ya_no_todavia
             - q: "Хочешь пойти в кино в субботу?"
               a: "¿Te apetece ir al cine el sábado? | ¿Quieres ir al cine el sábado?"
+              also: "¿[Quieres/Te apetece/Te gustaría] [ir/venir] al cine (conmigo) [el sábado/este sábado]? | ¿Vamos al cine el sábado? | ¿(El sábado )quieres ir al cine? | ¿Vienes al cine el sábado?"
               skill: proponer
             - q: "Идите прямо и поверните налево. (на «вы»)"
               a: "Siga todo recto y gire a la izquierda | Siga recto y gire a la izquierda"
+              also: "[Vaya/Camine/Continúe] [recto/todo recto] y [gire/doble/tuerza/luego gire/después gire] a la izquierda | Siga (todo )[recto/derecho] y [doble/tuerza/luego gire/después gire] a la izquierda"
               skill: direcciones
       - compose:
           title: Место из детства

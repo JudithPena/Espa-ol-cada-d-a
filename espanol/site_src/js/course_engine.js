@@ -201,7 +201,7 @@ function openSteps(b, li, k) {
     const chat = { id, k: t, n, who: b.who, cast: b.cast, title: b.title }, base = { chat, line: it.line, title: b.title, explain: it.explain, ...refsOf(it, li, b) };
     const key = `${id}|${t}`;
     if (it.kind === "build") return { ...base, type: "build", es: it.es, ru: it.ru, task: it.task, alt: it.alt, extra: it.extra, key };
-    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
+    if (it.kind === "write") return { ...base, type: "write", accents: "soft", chars: it.chars, q: it.task, a: it.a, also: it.also, show: it.show, format: it.format, mistakes: it.mistakes || {}, key };
     if (it.kind === "choose") {
       const order = shuffle(it.o.map((_, j) => j));
       return { ...base, type: "mc", mode: "choose", q: it.task, html: true, options: order.map(j => it.o[j][0]), plain: order.map(j => it.o[j][1]),
@@ -215,11 +215,11 @@ function openSteps(b, li, k) {
 // Лента разговора: реплики собеседника и ответы ученика (свой верный ответ или образец), по ходам.
 const chatVoice = st => st.chat?.cast?.[st.chat.who] || {};
 function chatRecord(st, s) {
-  const own = ["good", "helped"].includes(s.result);
+  const own = s.result === "good";
   let me = st.type === "build" ? st.es : st.type === "mc" ? st.plain[st.correct]
     : st.type === "write" ? (own && s.match ? s.match : st.a[0])
-    : own && s.passed ? String(s.value || "").trim() : st.sample;
-  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !(own && (st.type !== "compose" || s.passed)) };
+    : own ? String(s.value || "").trim() : st.sample;
+  ((S.chats ||= {})[st.chat.id] ||= [])[st.chat.k] = { line: st.line, me, model: !own };
 }
 function convHTML(st, all = false) {
   if (!st.chat) return "";
@@ -434,7 +434,7 @@ function saveLessonDraft() {
   try {
     localStorage.setItem(LESSON_DRAFT_KEY, JSON.stringify({
       id: L.id, v: L.version || 1, n: S.steps.length, at: S.at,
-      firstTry: S.firstTry, fixed: S.fixed, graded: S.graded,
+      graded: S.graded,
       noAudio: S.noAudio, noAudioUsed: S.noAudioUsed, outcomes: S.outcomes,
     }));
   } catch (e) {}
@@ -462,8 +462,6 @@ function applyLessonDraft(L, opts) {
   }
   if (d.at >= S.steps.length) return;
   S.at = d.at;
-  S.firstTry = d.firstTry || 0;
-  S.fixed = d.fixed || 0;
   S.graded = d.graded || 0;
   S.noAudio = !!d.noAudio;
   S.noAudioUsed = d.noAudioUsed || 0;
@@ -473,7 +471,7 @@ function applyLessonDraft(L, opts) {
 }
 // Новое занятие: счётчики результата. outcomes — исходы первых попыток (для итога, контроля и навыков).
 function newSession(props) {
-  return { at: 0, firstTry: 0, graded: 0, fixed: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
+  return { at: 0, graded: 0, seen: new Set(), state: null, outcomes: [], deferred: 0, noAudioUsed: 0, noAudio: false, ...props };
 }
 // Урок со сценарием открывается сразу полезным шагом: без титульного слайда и без случайных «Вспомним».
 // Уровень, тема, название и цель — в шапке плеера. Повторение прошлого — только блоком review, где его поставил автор.
@@ -493,6 +491,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
   const explain = esc(w.es) + " — " + esc(w.ru) + (example ? "<br>" + esc(example[0]) + " — " + esc(example[1]) : "");
   const input = (q, a, title, more={}) => ({...info, type:"write", q, a:[a], show:a, title, chars:true,
     format:T.format, explain, mistakes:{}, ...more});
+  // Другие верные переводы карточки (content/site/synonyms.yaml): в примере — только те, что подходят к фразе.
+  const also = w.also || [], fit = (w.fit || []).map(k => also[k]);
   // Реальный пример карточки. Не подставляем сюда изменённую словоформу.
   if (simple && example && variant % 3 !== 1 && !recall) {
     const text = example[0], at = text.toLowerCase().indexOf(w.es.toLowerCase());
@@ -500,7 +500,7 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     if (at >= 0 && !/\p{L}/u.test(text[at-1] || "") && !/\p{L}/u.test(text[end] || "") && text.length > w.es.length+3) {
       const gap = text.slice(0,at+lead) + "___" + text.slice(end);
       return input(esc(gap) + "<br><small>" + esc(example[1]) + "</small>", w.es.slice(lead),
-        T.gap + " · " + esc(w.ru), {bare:true});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
+        T.gap + " · " + esc(w.ru), {bare:true, also:fit.map(x => lead ? x.replace(GAP_ARTICLE, "") : x)});   // bare — без заголовка: перевод фразы уже в условии (решение автора)
     }
   }
   if (simple && w.es.split(" ").length >= 3 && variant % 2 && !recall)
@@ -510,8 +510,8 @@ function practicePrompt(w, variant, li, recall = false) {   // recall — тол
     const article = /^(el|la|los|las) /i.test(w.es), title = article ? T.recallArticle : T.recall;
     const prompt = T.ask.replace("{}", () => esc(w.ru)) + (article ? T.article : "");
     if (variant%3===1 && !recall && w.say && wNorm(w.say)===wNorm(w.es))
-      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],show:w.es,title,img:w.es}});
-    return input(prompt,w.es,title,{img:w.es});
+      return input("",w.es,T.hear,{say:w.say,noaudio:{q:prompt,a:[w.es],also,show:w.es,title,img:w.es}});
+    return input(prompt,w.es,title,{img:w.es,also});
   }
   // У пар форм и оборотов с многоточием не требуем печатать служебную запись.
   const pool = knownPool(li).filter(x=>x.li<li || x.es===w.es);
@@ -670,10 +670,12 @@ function lev(a, b) {
   return d[b.length];
 }
 const flatW = w => wFlat(w);
+// Все принимаемые ответы: образцы автора (a — их показываем и озвучиваем) и ещё верные варианты (also — только сравниваем).
+const accepted = st => st.also?.length ? st.a.concat(st.also) : st.a.slice();
 function nearestAnswer(st, got) {
   const gw = got.split(" ");
   const cost = x => { const aw = wNorm(x).split(" "); return lev(aw.map(flatW).join(" "), gw.map(flatW).join(" ")) + Math.abs(aw.length - gw.length); };
-  return st.a.slice().sort((x, y) => cost(x) - cost(y))[0];
+  return accepted(st).filter(x => !x.includes("{")).sort((x, y) => cost(x) - cost(y))[0];
 }
 function articleWhy(aw, gw) {
   const want = aw[0], had = gw[0], many = /s$/.test(want);
@@ -682,12 +684,14 @@ function articleWhy(aw, gw) {
   return "Слово верное, а артикль другой: проверьте род и число слова.";
 }
 const whyHTML = w => w && typeof w === "object" ? w.html : esc(w || "");
+const knownMistake = (st, got) => Object.entries(st.mistakes || {}).find(([k]) => wFlat(wNorm(k)) === wFlat(got))?.[1] || "";
 function writeWhy(st, typed) {
-  const got = wNorm(typed), gw = got.split(" ");
-  for (const [k, msg] of Object.entries(st.mistakes || {})) if (wFlat(wNorm(k)) === wFlat(got)) return { html: msg };
-  if (st.a.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
-  if (st.a.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
-  if (st.a.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
+  const got = wNorm(typed), gw = got.split(" "), all = accepted(st);
+  const known = knownMistake(st, got);
+  if (known) return { html: known };
+  if (all.some(x => accentChangesMeaning(x, typed) && wFlat(wNorm(x)) === wFlat(got))) return "Здесь знак ударения меняет смысл слова.";
+  if (all.some(x => wFlat(wNorm(x)) === wFlat(got))) return "Проверьте знак ударения: где он нужен, а где нет.";
+  if (all.some(x => wFlat(wNorm(x)).replace(/ñ/g, "n") === wFlat(got).replace(/ñ/g, "n"))) return "Посмотрите на букву ñ: n и ñ — разные буквы.";
   const best = nearestAnswer(st, got), a = wNorm(best), aw = a.split(" ");
   const same = (x, y) => x.map(flatW).join(" ") === y.map(flatW).join(" ");
   const accentToo = (x, y) => x.join(" ") !== y.join(" ") ? " И проверьте знак ударения." : "";
@@ -711,13 +715,16 @@ function writeWhy(st, typed) {
     if ([...aw].map(flatW).sort().join(" ") === [...gw].map(flatW).sort().join(" ")) return "Все слова верные. Измените порядок слов.";
   }
   // Число слов называем, только если ни один допустимый ответ не совпадает по длине с ответом ученика.
-  const lens = st.a.map(x => wNorm(x).split(" ").length);
-  if (!lens.includes(gw.length)) {
+  const lens = all.map(x => wNorm(x).split(" ").length);
+  // …и только если слова ученика есть в верном ответе: иначе он написал другое выражение, а не потерял слово.
+  const flat = x => wNorm(x).split(" ").map(flatW), mine = new Set(gw.map(flatW)), theirs = new Set(all.flatMap(flat));
+  const related = [...mine].every(w => theirs.has(w)) || all.some(x => flat(x).every(w => mine.has(w)));
+  if (related && !lens.includes(gw.length)) {
     if (gw.length < Math.min(...lens)) return "Не хватает слов. Проверьте, все ли части ответа на месте.";
     if (gw.length > Math.max(...lens)) return "В ответе лишние слова. Проверьте, какие можно убрать.";
   }
   if (/^(только пропущенное слово или выражение|(слово|выражение) без артикля)$/.test(st.format)) {
-    const initial = aw[0].match(/[a-záéíóúüñ]/i)?.[0];
+    const initial = wNorm(st.a[0]).match(/[a-záéíóúüñ]/i)?.[0];
     if (initial) return `Для этого пропуска подойдёт ответ на «${initial}». Перечитайте реплику с русской подсказкой.`;
   }
   return "Пока не так.";
@@ -734,16 +741,16 @@ const AS_NORM = {
 // Артикль, который стоит в фразе прямо перед пропуском: «¿La ___?» → «la».
 const shownArticle = q => String(q || "").replace(/<[^>]*>/g, " ").match(/(?:^|[^\p{L}])(el|la|los|las|un|una|unos|unas)\s+_{2,}/iu)?.[1].toLowerCase() || "";
 function writeResult(st, typed) {
-  const got = wNorm(typed);
-  const exact = st.a.find(x => wNorm(x) === got);
+  const got = wNorm(typed), all = accepted(st);
+  const exact = all.find(x => wNorm(x) === got);
   if (exact) return { ok: true, match: exact };
   const norm = AS_NORM[st.as];
   if (norm && /\d/.test(typed) && norm(typed)) {
-    const same = st.a.find(x => /\d/.test(x) && norm(x) === norm(typed));
+    const same = all.find(x => /\d/.test(x) && norm(x) === norm(typed));
     if (same) return { ok: true, match: same };
   }
   if (st.accents !== "strict") {
-    const near = st.a.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
+    const near = all.find(x => wFlat(wNorm(x)) === wFlat(got) && !accentChangesMeaning(x, typed));
     if (near) return { ok: true, almost: true, match: near };
   }
   // Артикль уже стоит в фразе перед пропуском («¿La ___?»), а ученик написал его ещё раз: ответ верный.
@@ -752,12 +759,15 @@ function writeResult(st, typed) {
     const r = writeResult({ ...st, q: "" }, got.slice(shown.length + 1));
     if (r.ok) return { ...r, twice: shown };
   }
+  // Та же фраза, записанная иначе (answer_forms.js). Ошибку, которую предусмотрел автор, это не отменяет.
+  const loose = knownMistake(st, got) ? null : sameAnswer(st, typed, all);
+  if (loose) return loose;
   return { ok: false, why: writeWhy(st, typed) };
 }
 // Только одно пропущенное слово. Сначала writeResult проверяет все допустимые ответы.
 function missingArticle(st, typed) {
   const got = wNorm(typed).split(" ");
-  for (const match of st.a) {
+  for (const match of accepted(st)) {
     const words = wNorm(match).split(" ");
     if (words.length !== got.length + 1) continue;
     const i = words.findIndex((w, k) => w !== got[k]);
@@ -878,7 +888,7 @@ const ruleHTML = st => {
 };
 // Источник задания (диалог, текст или условие миссии) прямо в задании: «Слушать ещё раз» и «Показать диалог».
 // Повторное прослушивание ошибкой не считается. Текст скрытого (слухового) диалога до ответа — только явная
-// подсказка: задание засчитывается «с подсказкой». Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
+// подсказка (исход helped). Перевод — после ответа. Открытие не сбрасывает ответ (S.state).
 const srcOf = st => st.src != null ? LESSONS[st.li]?.blocks[st.src] : null;
 function srcPanel(st) {
   const b = srcOf(st);
@@ -932,7 +942,7 @@ function altStep(st) {
     return { ...st, say: "", title: "", q: na.q, explain: na.explain || st.explain, options: order.map(k => na.o[k][0]), plain: order.map(k => na.o[k][1]),
              correct: order.indexOf(0), mistakes: st.mistakes || {}, noaudioUsed: true, orig: st };
   }
-  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
+  return { ...st, say: "", title: na.title || "", img: na.img || st.img, q: na.q, a: na.a, also: na.also, show: na.show, format: na.format || st.format, explain: na.explain || st.explain,
            mistakes: {}, noaudioUsed: true, orig: st };
 }
 function useNoAudio() {
@@ -1015,12 +1025,12 @@ const isGraded = st => ["mc", "build", "mf", "write", "match", "sort", "compose"
 const NEXT_MODE = { rec: "prod", prod: "listen", listen: "rec" };
 
 // Самостоятельная ошибка возвращается в конце урока в другом виде, как в Busuu: «Что значит» → «Как по-испански»
-// → на слух; у викторины перемешиваются варианты. Повтор в счёт «с первой попытки» не идёт.
+// → на слух; у викторины перемешиваются варианты. Верный ответ на повторе засчитывает задание (of — его исход).
 // Вопрос к источнику в конец урока не уходит: он повторяется сразу после своей группы, с открытым источником.
 function retryOf(st) {
   if (!st.practice && st.word && NEXT_MODE[st.mode]) {
     const q = wordQuestion(st.word, S.pool, NEXT_MODE[st.mode]);
-    if (q) return { ...q, retry: true };
+    if (q) return { ...q, retry: true, of: st.of };
   }
   if (st.type === "mc") {
     const order = shuffle(st.options.map((_, k) => k));
@@ -1030,29 +1040,32 @@ function retryOf(st) {
   return { ...st, retry: true };
 }
 // Итог задания — то, что ученик в итоге сделал, а не первая ошибка:
-//   good     — решил сам (в том числе исправив свою ошибку: зелёный, звук успеха, пометка «Исправлена 1 ошибка»);
-//   helped   — решил с подсказкой (плитка, первые буквы, текст скрытого аудио): жёлтый;
-//   revealed — ответ показала система: не засчитано как самостоятельное;
+//   good     — ответ верный, в том числе после своей ошибки или подсказки: зелёный, звук успеха, без счёта ошибок
+//              и подсказок (просьба автора 27 декабря 2026: случайное нажатие — не ошибка);
+//   helped   — письмо не выполнило условия и со второй попытки, показан образец: жёлтый;
+//   revealed — ответ показала система, ученик его не дал;
 //   bad      — ошибка.
-// ok — с первой попытки, без ошибок и подсказок: «с первой попытки» и звёзды считаются отдельно.
-// Исход первой попытки (first / fixed / helped / revealed / bad) идёт в итог контроля и в повторение навыков.
+// solved — ответ в итоге верный: по нему процент и звёзды урока и тестов тем. Исход первой попытки (first / fixed /
+// helped / revealed / bad) ученику в уроке не показываем: он нужен для балла контроля и повторения навыков.
 function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed = false, partial = false } = {}) {
   const s = S.state;
   helped = helped || !!s.peek || !!s.helps;
-  s.result = revealed ? "revealed" : partial ? "partial" : solved ? (helped ? "helped" : "good") : "bad";
+  s.result = revealed ? "revealed" : partial ? "partial" : !solved ? "bad" : st.type === "compose" && !s.passed ? "helped" : "good";
   if (ok && helped) ok = false;
   if (st.chat) { requeue = false; chatRecord(st, s); }
-  const outcome = ok ? "first" : s.result === "good" ? "fixed" : partial && helped ? "helped" : s.result;
+  const right = s.result === "good";
+  const outcome = ok ? "first" : right ? (helped ? "helped" : "fixed") : partial && helped ? "helped" : s.result;
+  if (st.of && right && !S.check) st.of.solved = true;   // в тестах неверный ответ остаётся неверным и после повтора
   if (!st.retry && !S.seen.has(st)) {
-    S.seen.add(st); S.graded++; if (ok) S.firstTry++; if (outcome === "fixed") S.fixed++;
+    S.seen.add(st); S.graded++;
     if (st.noaudioUsed || (S.noAudio && srcOf(st)?.hidden)) S.noAudioUsed++;
     if (S.noAudio && srcOf(st)?.hidden) st.noaudioUsed = true;   // скрытый диалог прочитан, а не услышан
-    S.outcomes.push({ outcome, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
-
+    S.outcomes.push({ outcome, solved: right, targets: practiceTargets(st), missed:s.missed, skill: st.skill || [], key: st.key, ctx: isCtx(st), title: st.title, noaudio: !!st.noaudioUsed });
+    st.of = S.outcomes.at(-1);
   }
   s.requeued = "";
   // Контроль — проверка, ошибки в нём не переспрашиваются; в тренировке ошибка возвращается один раз, не по кругу.
-  if (!ok && !["good", "helped"].includes(s.result) && requeue && !st.retry && S.check !== "control") {
+  if (!right && requeue && !st.retry && S.check !== "control") {
     const again = retryOf(st);
     if (isCtx(st)) {
       let at = S.at + 1;   // сразу после своей группы вопросов к тому же источнику
@@ -1062,15 +1075,15 @@ function answer(ok, st, { requeue = true, solved = ok, helped = false, revealed 
       s.requeued = "near";
     } else { S.steps.push(again); s.requeued = "end"; }
   }
-  if (s.result === "good" || s.result === "helped") say(solvedSay(st));
+  if (right) say(solvedSay(st));
   render();
-  sfx(s.result === "good" ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
+  sfx(right ? (s.almost ? "almost" : true) : partial || s.result === "helped" ? "almost" : s.result === "revealed" ? null : false);
   // Автор просил без автоперехода: и после верного ответа — «Продолжить» и пояснение (пример, «На заметку»).
 }
 // Что прозвучит после верного ответа: собранная фраза, слово, введённый ответ или испанский вариант.
 function solvedSay(st) {
   const s = S.state;
-  if (st.type === "build") return (s.cands?.[0] || tokens(st)).join(" ");
+  if (st.type === "build") return builtPhrase(st, s);
   if (st.type === "compose") return "";
   if (st.type === "mf") return st.es;
   if (st.type === "write") {
@@ -1144,17 +1157,21 @@ function enterStep() {
   if (st.type === "sort") saySortItem();
 }
 // Итог занятия. Ноль оценённых заданий — не 100 %, а «не засчитано» (например, урок только на слух без звука).
-// Контроль (check: control — итоги A0 и A1; soft — тесты тем): балл 1 / 0,5 / 0,25 / 0 за первую попытку
+// Контроль (check: control — итоги уровней): балл 1 / 0,5 / 0,25 / 0 за первую попытку
 // (с первого раза / исправил сам / с подсказкой / показан ответ или ошибка), порог PASS. Не сдан control — урок
-// не засчитан, следующий закрыт с объяснением; не сдан soft — честная оценка, но дальше пускаем.
+// не засчитан, следующий закрыт с объяснением. Уроки и тесты тем (soft) — по итоговому ответу: доля заданий, где
+// он верный (isSolved); не сдан soft — честная оценка, но дальше пускаем.
 const PASS = 0.8;
+const isSolved = o => o.solved ?? ["first", "fixed", "helped"].includes(o.outcome);   // черновики до 27 декабря — без solved
+const solvedShare = outcomes => outcomes.length ? outcomes.filter(isSolved).length / outcomes.length : 0;
 const scoreOf = outcomes => outcomes.length ? outcomes.reduce((a, o) => a + OUTCOME_SCORE[o.outcome], 0) / outcomes.length : 0;
 // «По темам» на экране итога: строка на навык. Навыки, которые проверены одними и теми же заданиями, — одна строка
-// (с двумя заголовками). Ошибка — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно); исправил сам —
-// верно. Тема слабая (красная, ✗), только когда ошибок в ней не меньше двух и верно не больше одного задания: одна
+// (с двумя заголовками). Ошибка в контроле — задание с баллом меньше 0,5 (с подсказкой, показан ответ, неверно);
+// исправил сам — верно. В тесте темы ошибка — только ответ, который остался неверным. Тема слабая (красная, ✗), только
+// когда ошибок в ней не меньше двух и верно не больше одного задания: одна
 // случайная ошибка из двух — «повторить» (жёлтая, ↻), а не «слабо» (аудит MYTHOS, SYS-06). Без ошибок — ✓.
-const isWrong = o => OUTCOME_SCORE[o.outcome] < 0.5;
-function topics(outcomes) {
+function topics(outcomes, exam) {
+  const isWrong = o => exam ? OUTCOME_SCORE[o.outcome] < 0.5 : !isSolved(o);
   const by = {}, rows = new Map();
   outcomes.forEach((o, k) => { for (const tag of o.skill?.length ? o.skill : ["_"]) (by[tag] = by[tag] || []).push(k); });
   for (const [tag, ks] of Object.entries(by)) {
@@ -1162,7 +1179,7 @@ function topics(outcomes) {
     const key = ks.join(","), row = rows.get(key), li = skillLesson(tag);
     if (row) { row.tags.push(tag); row.title += " · " + SKILLS[tag].title; if (row.li < 0) row.li = li; continue; }
     const list = ks.map(k => outcomes[k]), wrong = list.filter(isWrong).length;
-    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: scoreOf(list), n: list.length, wrong,
+    rows.set(key, { tag, tags: [tag], title: SKILLS[tag].title, score: exam ? scoreOf(list) : solvedShare(list), n: list.length, wrong,
                     weak: wrong >= 2 && list.length - wrong <= 1, li });
   }
   return [...rows.values()].sort((a, b) => b.weak - a.weak || !a.wrong - !b.wrong || a.score - b.score);
@@ -1242,7 +1259,7 @@ function finishPlacement() {
 
 function finish() {
   if (S.kind === "placement") return finishPlacement();
-  const n = S.outcomes.length, acc = n ? S.firstTry / n : 0, score = scoreOf(S.outcomes);
+  const n = S.outcomes.length, exam = S.check === "control", acc = solvedShare(S.outcomes), score = exam ? scoreOf(S.outcomes) : acc;
   const noaudio = S.noAudioUsed + S.steps.filter(x => x.type === "deferred").length;
   let learned = [], stars = acc >= .9 ? 3 : acc >= .7 ? 2 : 1, passed = n > 0;
   if (S.kind === "lesson") {
@@ -1271,7 +1288,7 @@ function finish() {
   if (token && Date.now() - sync.last > 60e3) push(true);
   S = { kind: "result", from: S.kind, li: S.li, acc, stars, learned, passed, graded: n, score, check: S.check, noaudio,
         extra: S.kind === "lesson" && passed && !S.check && acc < .7 ? extraPractice(S.li, S.outcomes) : [],
-        topics: topics(S.outcomes), fixed: S.fixed };
+        topics: topics(S.outcomes, exam), reduced: exam && S.outcomes.some(o => ["fixed", "helped"].includes(o.outcome)) };
   render();
 }
 

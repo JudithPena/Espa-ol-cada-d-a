@@ -54,7 +54,7 @@ with sync_playwright() as p:
             unit=page.evaluate('''async number=>{const u=COURSE.grammar.find(u=>u.number===number);await dataLoad(u._data);return u;}''',number)
             for route in unit['learningOrder']:
                 if route=='summary':
-                    page.evaluate('''n=>{const u=COURSE.grammar.find(u=>u.number===n);P.grammarRead||={};for(const s of u.sections)P.grammar[grammarKey(u,s.check)]={correct:3,total:3};for(const g of u.exercises)P.grammar[grammarKey(u,g)]={correct:g.questions.length,total:g.questions.length};gStart(u.id,'summary');render();}''',number)
+                    page.evaluate('''n=>{const u=COURSE.grammar.find(u=>u.number===n);P.grammarRead||={};for(let i=0;i<u.sections.length;i++)P.grammarRead[u.id+'/section:'+i]=true;for(const g of u.exercises)P.grammar[grammarKey(u,g)]={correct:g.questions.length,total:g.questions.length};gStart(u.id,'summary');render();}''',number)
                     f.check_layout(page,f'{number} summary {width}')
                     assert 'Что запомнить' in page.locator('body').inner_text()
                     # The map scrolls inside the player: enlarge the viewport so the whole map is in one screenshot.
@@ -66,18 +66,17 @@ with sync_playwright() as p:
                     page.set_viewport_size({'width':width,'height':850})
                     continue
                 page.evaluate(f.PREPARE,{'number':number,'route':route,'qi':0})
-                group=(unit['sections'][int(route.split(':')[1])]['check'] if route.startswith('section:') else next(g for g in unit['exercises'] if g['id']==route.split(':')[1]))
                 if route.startswith('section:'):
-                    page.evaluate('G.at=G.steps.findIndex(s=>s.type!=="question");gSave();render()')
                     f.check_layout(page,f'{number} {route} theory {width}')
                     assert page.locator('.gplayer').inner_text().find('**')<0
                     page.wait_for_function("()=>[...document.querySelectorAll('.gplayer img')].every(im=>im.complete&&im.naturalWidth>0)")
                     report['theory']+=1
-                else:
-                    page.evaluate('G.at=0;gSave();render()')
-                    intro=page.locator('.gplayer').inner_text()
-                    assert '→ la' not in intro
-                    f.check_layout(page,f'{number} {route} preview {width}')
+                    continue
+                group=next(g for g in unit['exercises'] if g['id']==route.split(':')[1])
+                page.evaluate('G.at=0;gSave();render()')
+                intro=page.locator('.gplayer').inner_text()
+                assert '→ la' not in intro
+                f.check_layout(page,f'{number} {route} preview {width}')
                 for qi,q in enumerate(group['questions']):
                     page.evaluate('''({id,qi})=>{G.at=G.steps.findIndex(s=>s.type==='question'&&s.group===id&&s.qi===qi);gSave();render();}''',{'id':group['id'],'qi':qi})
                     f.check_layout(page,f'{number} {route} {qi} {width}')

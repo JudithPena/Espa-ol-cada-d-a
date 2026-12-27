@@ -102,7 +102,7 @@ lessons:
             - say: "De repente vi que no tenía la cartera."
               a: "De repente vi que no tenía la cartera"
               explain: "Vi — событие, no tenía — положение дел."
-              noaudio: {q: "Напишите по-испански: «Вдруг я увидел, что кошелька нет» (буквально: «что у меня не было кошелька»).", a: "De repente vi que no tenía la cartera"}
+              noaudio: {q: "Напишите по-испански: «Вдруг я увидел, что кошелька нет» (буквально: «что у меня не было кошелька»).", a: "De repente vi que no tenía la cartera", also: "De repente vi que no tenía [mi cartera/la cartera/el monedero/mi monedero/cartera] | De pronto vi que no tenía [la/mi] cartera | De repente vi que no estaba la cartera"}
       - choose:
           title: Что ответить?
           free: true
@@ -221,6 +221,7 @@ lessons:
           items:
             - q: "Шёл дождь, и я опоздал на автобус."
               a: "Llovía y perdí el autobús | Estaba lloviendo y perdí el autobús"
+              also: "[Llovía/Estaba lloviendo] y [perdí el bus/llegué tarde al autobús/se me escapó el autobús]"
               explain: "Дождь — обстановка (llovía), опоздание — событие (perdí)."
               mistakes:
                 "llovió y perdí el autobús": "Дождь шёл в это время — обстановка: **llovía**."
@@ -342,6 +343,7 @@ lessons:
           items:
             - q: "Я читал, когда позвонил Пабло."
               a: "Estaba leyendo cuando llamó Pablo | Estaba leyendo cuando Pablo llamó | Leía cuando llamó Pablo | Leía cuando Pablo llamó"
+              also: "Cuando [llamó Pablo/Pablo llamó/me llamó Pablo/Pablo me llamó], [estaba leyendo/leía] | [Estaba leyendo/Leía] cuando [me llamó Pablo/Pablo me llamó]"
               explain: "Чтение шло — estaba leyendo; звонок — событие: llamó."
               mistakes:
                 "estaba leyendo cuando llamaba pablo": "Звонок — событие: **llamó**."
@@ -385,21 +387,27 @@ lessons:
           items:
             - q: "Antes de salir hay que ___ la mesa. (убирать, прибирать, забирать)"
               a: "recoger"
+              also: "quitar | limpiar | despejar | levantar | ordenar"
               explain: "Antes de salir hay que recoger la mesa."
             - q: "¿Dónde puedo ___ la maleta? (убирать (на место), хранить, прятать)"
               a: "guardar"
+              also: "dejar | meter | poner | esconder"
               explain: "¿Dónde puedo guardar la maleta?"
             - q: "Я собираюсь выбросить старые коробки. Voy a ___ estas cajas viejas. (выбрасывать)"
               a: "tirar"
+              also: "botar | arrojar | tirar a la basura | desechar"
               explain: "Voy a tirar estas cajas viejas."
             - q: "Hay que ___ la basura. (доставать, выносить; выгуливать)"
               a: "sacar"
+              also: "tirar | bajar"
               explain: "Hay que sacar la basura."
             - q: "Не забудь поставить молоко в холодильник. No olvides ___ la leche en el frigorífico. (класть, помещать (внутрь))"
               a: "meter"
+              also: "poner | guardar | dejar | colocar | introducir"
               explain: "No olvides meter la leche en el frigorífico."
             - q: "Я собираюсь включить свет. Voy a ___ la luz. (включать (свет/прибор), зажигать)"
               a: "encender"
+              also: "dar | prender | poner"
               explain: "Voy a encender la luz."
             - q: "Bajo a tirar la ___. (мусор)"
               a: "basura"
@@ -455,10 +463,12 @@ lessons:
               explain: "Mi hermana jugaba con muñecas. — Моя сестра играла в куклы."
             - q: "Я каждый день катался на велосипеде. ___ en bici todos los días."
               a: "Montaba"
+              also: "Andaba | Iba | Paseaba | Yo montaba"
               format: "только пропущенное слово или выражение"
               explain: "Montaba en bici todos los días. — Я каждый день катался на велосипеде."
             - q: "Дедушка покупал мне конфеты. Mi abuelo me compraba ___."
               a: "caramelos"
+              also: "dulces | golosinas | chucherías | bombones"
               format: "только пропущенное слово или выражение"
               explain: "Mi abuelo me compraba caramelos. — Дедушка покупал мне конфеты."
             - q: "Полдник был в пять. La ___ era a las cinco."
@@ -467,6 +477,7 @@ lessons:
               explain: "La merienda era a las cinco. — Полдник был в пять."
             - q: "Я был очень озорным ребёнком. Era un niño muy ___."
               a: "travieso"
+              also: "revoltoso | pillo | malo | movido"
               format: "только пропущенное слово или выражение"
               explain: "Era un niño muy travieso. — Я был очень озорным ребёнком."
 
@@ -526,6 +537,11 @@ lessons:
               q: "Порадуйтесь, что всё обошлось."
               options: "¡Menos mal! | ¡Qué mala suerte! | ¡Genial!"
               explain: "Обошлось — ¡Menos mal!"
+      - choose:
+          title: Послушайте и выберите перевод
+          skill: conectores
+          rule: reacciones
+          items:
             - say: "Por fin llegó el autobús, pero era otro."
               options: "Наконец пришёл автобус, но не тот. | Вдруг пришёл нужный автобус. | Автобус так и не пришёл, все ждали."
               explain: "Por fin — «наконец»; era otro — «был другой, не тот»."
@@ -538,11 +554,13 @@ lessons:
           items:
             - q: "Вдруг зазвонил телефон."
               a: "De repente sonó el teléfono | De repente(,) el teléfono sonó"
+              also: "De [pronto/repente] [sonó el teléfono/el teléfono sonó/empezó a sonar el teléfono/sonó el móvil]"
               explain: "Вдруг — de repente; звонок — событие: sonó."
               mistakes:
                 "de repente sonaba el teléfono": "Звонок — событие: **sonó**."
             - q: "Наконец я нашёл ключи."
               a: "Por fin encontré las llaves | Por fin encontré mis llaves | Por fin las encontré"
+              also: "[Por fin/Al final/Finalmente/Al fin] encontré [las llaves/mis llaves/la llave] | [Por fin/Finalmente] he encontrado [las llaves/mis llaves]"
               explain: "Наконец — por fin; нашёл — encontré."
       - build:
           title: Соберите историю
@@ -656,6 +674,7 @@ lessons:
           items:
             - q: "¿Qué hora era cuando Tom se despertó?"
               a: "Eran las ocho y media | Las ocho y media"
+              also: "Eran las 8:30 | Las 8:30 | Eran las ocho y treinta | Cuando se despertó eran las ocho y media"
               explain: "Cuando me desperté, ¡eran las ocho y media!"
               skill: fondo_hechos
             - q: "Как в тексте сказано «Тут пришёл однокурсник»?"
@@ -704,18 +723,22 @@ lessons:
           items:
             - q: "Dejamos el coche en el ___. (парковка)"
               a: "aparcamiento"
+              also: "parking | garaje | estacionamiento"
               explain: "Dejamos el coche en el aparcamiento."
             - q: "El barco sale del ___. (порт)"
               a: "puerto"
               explain: "El barco sale del puerto."
             - q: "Автодорога идёт вдоль реки. La ___ sigue junto al río. (шоссе, автодорога)"
               a: "carretera"
+              also: "autopista | autovía"
               explain: "La carretera sigue junto al río."
             - q: "Nos queda poca ___. (бензин)"
               a: "gasolina"
+              also: "nafta"
               explain: "Nos queda poca gasolina."
             - q: "Paramos en una ___. (заправка (АЗС))"
               a: "gasolinera"
+              also: "estación de servicio | bomba de gasolina"
               explain: "Paramos en una gasolinera."
             - q: "Нужно снизить скорость. Hay que bajar la ___. (скорость)"
               a: "velocidad"
@@ -725,6 +748,7 @@ lessons:
               explain: "Tomamos el tranvía hasta el centro."
             - q: "Tengo que cambiar una ___ del coche. (колесо)"
               a: "rueda"
+              also: "llanta"
               explain: "Tengo que cambiar una rueda del coche."
 
   - id: repaso_de_pequeno_4
@@ -740,22 +764,27 @@ lessons:
           items:
             - q: "Математика была трудной. Las ___ eran difíciles."
               a: "matemáticas"
+              also: "mates"
               format: "только пропущенное слово или выражение"
               explain: "Las matemáticas eran difíciles. — Математика была трудной."
             - q: "Учительница была очень строгой. La profesora era muy ___."
               a: "estricta"
+              also: "severa | exigente"
               format: "только пропущенное слово или выражение"
               explain: "La profesora era muy estricta. — Учительница была очень строгой."
             - q: "Я делал уроки на кухне. Hacía los ___ en la cocina."
               a: "deberes"
+              also: "ejercicios"
               format: "только пропущенное слово или выражение"
               explain: "Hacía los deberes en la cocina. — Я делал уроки на кухне."
             - q: "На перемене мы ели бутерброд. En el ___ comíamos un bocadillo."
               a: "recreo"
+              also: "descanso"
               format: "только пропущенное слово или выражение"
               explain: "En el recreo comíamos un bocadillo. — На перемене мы ели бутерброд."
             - q: "Мы играли во дворе. Jugábamos en el ___."
               a: "patio"
+              also: "patio de la escuela | patio del colegio | patio de recreo | patio escolar"
               format: "только пропущенное слово или выражение"
               explain: "Jugábamos en el patio. — Мы играли во дворе."
 
@@ -816,6 +845,7 @@ lessons:
               task: "Объясните: у телефона села батарея."
               skill: fondo_hechos
               write: "No tenía batería | [El/Mi] móvil no tenía batería | Porque no tenía batería | Porque [el/mi] móvil no tenía batería"
+              also: "(Es que )[no tenía batería/el móvil no tenía batería/mi móvil no tenía batería/se me acabó la batería/me quedé sin batería/el teléfono no tenía batería/mi teléfono no tenía batería/se acabó la batería/el móvil estaba sin batería/estaba sin batería/no tenía batería en el móvil] | Porque [me quedé sin batería/se me acabó la batería/el teléfono no tenía batería]"
               format: объяснение
               mistakes:
                 "no tuve batería": "Положение дел — **tenía**: no tenía batería."
@@ -823,6 +853,7 @@ lessons:
               task: "Скажите, что пришли пешком, а шёл сильный дождь."
               skill: fondo_hechos
               write: "Vine a pie y llovía mucho | Vine a pie y estaba lloviendo mucho | Vine a pie(,) pero llovía mucho"
+              also: "(Al final )[vine/fui/llegué] [a pie/andando/caminando](,) [y llovía mucho/y estaba lloviendo mucho/pero llovía mucho/y llovía muchísimo] | A pie, y llovía mucho | A pie, pero llovía mucho | Andando, y llovía mucho"
               format: как добрались
               mistakes:
                 "vine a pie y llovió mucho": "Дождь шёл, пока вы шли, — обстановка: **llovía**."
@@ -919,12 +950,15 @@ lessons:
           items:
             - q: "На помощь!"
               a: "¡Socorro! | Socorro"
+              also: "¡Ayuda! | ¡Auxilio!"
               explain: "¡Socorro! — На помощь!"
             - q: "слава Богу"
               a: "gracias a Dios | Gracias a Dios"
+              also: "menos mal | gracias al cielo | por suerte | a Dios gracias | bendito sea Dios | gloria a Dios"
               explain: "Gracias a Dios — слава Богу."
             - q: "Вчера была авария."
               a: "Ayer hubo un accidente | Hubo un accidente ayer"
+              also: "Ayer [hubo/ocurrió/pasó/tuvo lugar/se produjo] un accidente (de tráfico/de coche)"
               explain: "Для случившегося события с haber используем hubo."
 
   - id: escucha_vocab_emergencias
@@ -953,7 +987,7 @@ lessons:
               q: "Fuimos a la ___ para hablar con la policía."
               a: "comisaría"
               format: "Одно слово"
-              noaudio: {"q": "Восстановите слово: Fuimos a la ___ para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией.", "a": "comisaría", "format": "Одно слово"}
+              noaudio: {"q": "Восстановите слово: Fuimos a la ___ para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией.", "a": "comisaría", also: "comisaría de policía | estación de policía | policía", "format": "Одно слово"}
               explain: "Fuimos a la comisaría para hablar con la policía. — Мы пошли в полицейский участок, чтобы поговорить с полицией."
       - choose:
           title: "Узнайте слово на слух"
@@ -1039,10 +1073,12 @@ lessons:
               explain: "Es un barrio muy moderno. — Это очень современный район."
             - q: "Мой дедушка работал на фабрике. Mi abuelo trabajaba en una ___."
               a: "fábrica"
+              also: "industria | planta"
               format: "только пропущенное слово или выражение"
               explain: "Mi abuelo trabajaba en una fábrica. — Мой дедушка работал на фабрике."
             - q: "Моя улица была очень шумной. Mi calle era muy ___."
               a: "ruidosa"
+              also: "bulliciosa | escandalosa"
               format: "только пропущенное слово или выражение"
               explain: "Mi calle era muy ruidosa. — Моя улица была очень шумной."
 
@@ -1061,6 +1097,7 @@ lessons:
           items:
             - q: "El ___ está en el árbol. (птица)"
               a: "pájaro"
+              also: "ave"
               explain: "El pájaro está en el árbol."
             - q: "Mira ese ___ en el agua. (рыба (живая))"
               a: "pez"
@@ -1140,12 +1177,15 @@ lessons:
           items:
             - q: "Он вышел в спешке."
               a: "Salió de prisa | Él salió de prisa"
+              also: "Salió [deprisa/con prisa/rápido/rápidamente/corriendo/con prisas/apurado/a toda prisa]"
               explain: "De prisa — быстро, в спешке."
             - q: "становиться поздно (инфинитив)"
               a: "hacerse tarde"
+              also: "anochecer | ser tarde | atardecer | oscurecer"
               explain: "Hacerse tarde — становиться поздно, вечереть."
             - q: "Я очень спешил."
               a: "Tenía mucha prisa | Yo tenía mucha prisa"
+              also: "Tenía muchísima prisa | Iba con mucha prisa"
               explain: "Tener prisa в imperfecto — tenía mucha prisa."
 
   - id: repaso_como_era_3
@@ -1185,14 +1225,17 @@ lessons:
               explain: "Mi inglés es peor que mi español. — Мой английский хуже, чем мой испанский."
             - q: "Моя сестра младше меня. Mi hermana es ___ que yo."
               a: "menor"
+              also: "más joven | más pequeña"
               format: "только пропущенное слово или выражение"
               explain: "Mi hermana es menor que yo. — Моя сестра младше меня."
             - q: "Оба дома одинаковые. Las dos casas son ___."
               a: "iguales"
+              also: "idénticas | las mismas"
               format: "только пропущенное слово или выражение"
               explain: "Las dos casas son iguales. — Оба дома одинаковые."
             - q: "Твоя деревня похожа на мою. Tu pueblo es ___ a mi pueblo."
               a: "parecido"
+              also: "similar | semejante"
               format: "только пропущенное слово или выражение"
               explain: "Tu pueblo es parecido a mi pueblo. — Твоя деревня похожа на мою."
             - q: "У дедушки была борода. Mi abuelo tenía ___."
@@ -1256,12 +1299,15 @@ lessons:
           items:
             - q: "запах"
               a: "el olor | un olor | olor"
+              also: "el aroma"
               explain: "El olor — запах."
             - q: "секрет, тайна"
               a: "el secreto | un secreto | secreto"
+              also: "el misterio"
               explain: "El secreto — секрет."
             - q: "Как жаль!"
               a: "¡Qué lástima! | Qué lástima"
+              also: "¡Qué pena! | ¡lástima! | ¡es una pena! | ¡es una lástima! | ¡una lástima! | ¡una pena!"
               explain: "¡Qué lástima! — Как жаль!"
 
   - id: escucha_vocab_reacciones_pasado
@@ -1469,6 +1515,7 @@ lessons:
           items:
             - q: "В молодости бабушка была очень красивой. ___ mi abuela era muy guapa."
               a: "De joven"
+              also: "Cuando era joven | En su juventud | En la juventud | siendo joven"
               format: "только пропущенное слово или выражение"
               explain: "De joven mi abuela era muy guapa. — В молодости бабушка была очень красивой."
             - q: "Мой первый мобильный был очень тяжёлым. Mi primer móvil era muy ___."
@@ -1495,24 +1542,30 @@ lessons:
           items:
             - q: "El plato es ___. (круглый)"
               a: "redondo"
+              also: "circular"
               explain: "El plato es redondo."
             - q: "Я ищу квадратную коробку. Busco una caja ___. (квадратный)"
               a: "cuadrada"
               explain: "Busco una caja cuadrada."
             - q: "Dibuja un ___ en el papel. (круг)"
               a: "círculo"
+              also: "redondel"
               explain: "Dibuja un círculo en el papel."
             - q: "Quiero un vaso ___. (средний)"
               a: "mediano"
+              also: "medio"
               explain: "Quiero un vaso mediano."
             - q: "En invierno llevo un abrigo ___. (толстый, плотный)"
               a: "grueso"
+              also: "gordo | grueso y largo"
               explain: "En invierno llevo un abrigo grueso."
             - q: "Рубашка из тонкого хлопка. La camisa es de algodón ___. (тонкий, изящный)"
               a: "fino"
+              also: "delgado | ligero"
               explain: "La camisa es de algodón fino."
             - q: "El vestido es ___. (фиолетовый)"
               a: "morado"
+              also: "violeta | lila | púrpura"
               explain: "El vestido es morado."
             - q: "El bolso es azul ___. (тёмный)"
               a: "oscuro"
@@ -1564,10 +1617,12 @@ lessons:
               skill: fondo_hechos
             - q: "Когда я шёл по улице, вдруг произошла авария."
               a: "Cuando caminaba por la calle, de repente hubo un accidente | Cuando iba por la calle, de repente hubo un accidente"
+              also: "[Mientras iba/Mientras caminaba/Cuando andaba/Cuando estaba caminando/Cuando iba/Cuando caminaba] por la calle(,) [de repente/de pronto] [hubo/ocurrió/se produjo] un accidente"
               explain: "Фон (caminaba / iba) + событие (hubo un accidente)."
               skill: fondo_hechos
             - q: "Слава Богу, ничего не случилось."
               a: "Gracias a Dios no pasó nada | Gracias a Dios, no pasó nada"
+              also: "[Gracias a Dios/Menos mal que/Gracias a Dios,] no [ha pasado/pasó/ocurrió/sucedió] nada"
               explain: "Gracias a Dios — слава Богу; no pasó nada — ничего не случилось."
               skill: conectores
       - build:
@@ -1600,7 +1655,7 @@ lessons:
           items:
             - say: "Estaba cocinando cuando sonó el teléfono."
               a: "Estaba cocinando cuando sonó el teléfono"
-              noaudio: {q: "Напишите по-испански: «Я готовил, когда зазвонил телефон».", a: "Estaba cocinando cuando sonó el teléfono | Cocinaba cuando sonó el teléfono"}
+              noaudio: {q: "Напишите по-испански: «Я готовил, когда зазвонил телефон».", a: "Estaba cocinando cuando sonó el teléfono | Cocinaba cuando sonó el teléfono", also: "[Estaba cocinando/Cocinaba] cuando [el teléfono sonó/sonó el móvil/me llamaron] | Cuando sonó el teléfono(,) [estaba cocinando/cocinaba]"}
       - choose:
           title: Послушайте
           rule: none
@@ -1646,14 +1701,17 @@ lessons:
           items:
             - q: "Вдруг я увидел Пабло."
               a: "De repente vi a Pablo | De repente yo vi a Pablo | Vi a Pablo de repente | Yo vi a Pablo de repente"
+              also: "De pronto vi a Pablo"
               skill: conectores
               mistakes:
                 "de repente vi pablo": "Перед человеком — **a**: vi a Pablo."
             - q: "У меня украли кошелёк."
               a: "Me robaron la cartera | Me han robado la cartera"
+              also: "Me [robaron/han robado/quitaron] [el monedero/la billetera/la cartera/mi cartera]"
               skill: fondo_hechos
             - q: "Слава Богу, никто не плакал."
               a: "Gracias a Dios nadie lloraba | Gracias a Dios, nadie lloraba | Gracias a Dios no lloraba nadie"
+              also: "[Gracias a Dios/Gracias a Dios,/Menos mal que] [nadie lloró/no lloró nadie/nadie ha llorado/no lloraba nadie/nadie lloraba/nadie estaba llorando]"
               skill: conectores
       - build:
           title: Соберите фразу

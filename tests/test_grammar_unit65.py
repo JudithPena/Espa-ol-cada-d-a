@@ -1,21 +1,14 @@
-"""Юнит NN: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
+"""Юнит 65: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
 import hashlib
 import json
-import re
 from pathlib import Path
 
-from espanol.grammar import GRAMMAR, load_grammar
+from espanol.grammar import GRAMMAR
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
 
 NUMBER = 65
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
 SOURCE_ITEMS = [6, 7, 6]
-# Пункты источника, которые не стали вопросами: причина из реестра в отчёте юнита.
-NOT_TRANSFERRED = {"65.1.1": "Заполненный образец источника сохранён в preview упражнения 65.1.", "65.3.1": "Заполненный образец источника сохранён в preview упражнения 65.3."}
-PLAIN_TEXT = ("prompt", "context", "explain", "translation", "answerHint")
-
-
-def unit():
-    return next(u for u in load_grammar() if u["number"] == NUMBER)
 
 
 def test_previous_units_are_untouched():
@@ -27,74 +20,78 @@ def test_previous_units_are_untouched():
 
 
 def test_every_source_item_is_accounted_for():
-    refs = [q["sourceRef"] for g in unit()["exercises"] for q in g["questions"]]
-    assert all(refs), "у каждого вопроса упражнения есть sourceRef"
-    used = [r for r in refs if r != "extra"]
-    assert len(used) == len(set(used)), "один пункт источника не переносится дважды"
-    covered = set()
-    for r in used:
-        base, *more = re.sub(r"[a-z]$", "", r).split("+")
-        covered.add(base)
-        covered.update(base.rsplit(".", 1)[0] + "." + n for n in more)
-    expected = {f"{NUMBER}.{g}.{i}" for g, count in enumerate(SOURCE_ITEMS, 1) for i in range(1, count + 1)}
-    assert not covered & set(NOT_TRANSFERRED)
-    assert covered | set(NOT_TRANSFERRED) == expected
-    assert all(len(reason) >= 15 for reason in NOT_TRANSFERRED.values())
+    check_source(NUMBER, SOURCE_ITEMS)
 
 
 def test_unit_contract():
-    u = unit()
-    assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
-    assert u["learningOrder"][-1] == "summary"
-    for section in u["sections"]:
-        check = section["check"]
-        assert check["title"] == "Мини-проверка" and check["instruction"].strip()
-        assert len(check["questions"]) == 3 and "inputFormat" not in check
-        for q in check["questions"]:
-            assert len(q.get("options", [])) >= 2 and set(q["options"]) - set(q["answers"]), q["prompt"]
-    for group in [s["check"] for s in u["sections"]] + u["exercises"]:
-        for q in group["questions"]:
-            assert q.get("context") and q.get("learningAction")
-            for field in PLAIN_TEXT:
-                assert "`" not in q.get(field, "") and "**" not in q.get(field, ""), (group["id"], field)
-            if q.get("options"):
-                assert 2 <= len(q["options"]) <= 6
-            typed = not q.get("options") and not q.get("tiles") and not q.get("guidedGaps")
-            if typed:
-                fmt = q.get("inputFormat") or group.get("inputFormat")
-                assert fmt and fmt["instruction"] and fmt["placeholder"], group["id"]
-                assert "".join(q["inputChars"]) == "áéíóúüñ"
-                assert q.get("accentPolicy") or group.get("accentPolicy"), "режим ударений задан явно"
-    for group in u["exercises"]:
-        assert group["theorySections"] and 3 <= len(group["questions"]) <= 15
-        assert group["title"].startswith(group["id"] + " · ")
+    check_contract(NUMBER)
 
 
-def test_report_exists():
-    assert Path(f"docs/grammar_units/{NUMBER:02d}.md").exists()
-def by_ref(ref):
-    return next(q for g in unit()["exercises"] for q in g["questions"] if q["sourceRef"] == ref)
+def group(number):
+    return unit(NUMBER)["exercises"][number - 1]
 
 
-def test_witness_forms():
-    assert by_ref("65.1.3")["answers"] == ["estaba hablando estaba leyendo"]
-    assert by_ref("65.1.6")["answers"] == ["estaban aparcando estaba echando"]
-    assert by_ref("65.1.4")["answers"] == ["Estábamos mirando"]
+def test_witness_keys():
+    assert by_ref(NUMBER, "65.1.3")["answers"] == ["estaba hablando estaba leyendo"]
+    assert by_ref(NUMBER, "65.1.6")["answers"] == ["estaban aparcando estaba echando"]
+    assert by_ref(NUMBER, "65.1.4")["answers"][0] == "Estábamos mirando"
+    assert by_ref(NUMBER, "65.2.5")["answers"] == ["se cayó se rompió estaba jugando"]
+    assert by_ref(NUMBER, "65.3.4")["answers"] == ["Estaba cenando Llevaba Parecía"]
 
 
-def test_simple_imperfect_is_accepted_where_normative():
-    assert by_ref("65.2.1")["answers"] == ["estaba hablando", "hablaba"]
-    assert by_ref("65.2.6")["answers"] == ["Me estaba duchando", "Estaba duchándome", "Me duchaba"]
-    assert set(by_ref("65.3.3")["answers"]) == {"Estaban viajando", "Viajaban"}
+def test_inspector_can_find_the_liar():
+    # Алиби Рубена спорит со словами Томаса, и оба показания ученик записывает сам.
+    chat = group(1)["questions"]
+    assert group(1)["thread"]["kind"] == "chat" and chat[-1]["options"]
+    assert chat[-1]["answers"] == ["Rubén. No estaba en casa: Tomás lo vio en la plaza."]
+    alibi, seen = chat[-2], chat[-3]
+    assert "en casa" in alibi["prompt"] and alibi["answers"][:2] == ["me estaba lavando", "estaba lavándome"]
+    assert "Mi vecino Rubén" in seen["prompt"] and "al lado de las bicis" in seen["prompt"]
 
 
-def test_state_verbs_take_simple_imperfect():
-    for ref, answer in [("65.3.2", "ibas"), ("65.3.4a", "llevaba"), ("65.3.4b", "Parecía"), ("65.3.5", "venían"), ("65.3.6", "necesitaba")]:
-        q = by_ref(ref)
-        assert q["answers"] == [answer] and any(o.startswith(("estaba", "Estaba")) for o in q["options"])
+def test_same_phrase_in_two_situations():
+    rows = "…".join(by_answer(NUMBER, "estábamos preparando preparamos")["gapParts"]).split("\n")
+    assert len(rows) == 2 and rows[0] == rows[1]
 
 
-def test_variety():
-    qs = [q for g in unit()["exercises"] for q in g["questions"]]
-    assert len(qs) == 21 and sum(bool(q.get("tiles")) for q in qs) == 2
-    assert len({q["learningAction"] for q in qs}) >= 3
+def test_pablo_is_heard_before_the_retelling():
+    voiced = [q for q in group(2)["questions"] if any(line.get("voice") for line in q.get("quotes", []))]
+    assert [len(q["quotes"]) for q in voiced] == [2, 1]
+    assert {line["who"] for q in voiced for line in q["quotes"]} == {"Пабло"}
+
+
+def test_simple_imperfect_is_never_an_error_for_an_action():
+    # «Hablaba» и «estaba hablando» здесь нормативны: простая форма принята с пометкой, но не показана как лучшая.
+    soft = {key: w["preferred"] for q in questions(NUMBER) for key, w in (q.get("answerWarnings") or {}).items()}
+    pairs = {"hablaba": "estaba hablando", "Nevaba": "Estaba nevando", "Me duchaba": "Me estaba duchando", "Viajaban": "Estaban viajando", "dormía": "estaba durmiendo", "hacías": "estabas haciendo"}
+    assert pairs.items() <= soft.items()
+
+
+def test_states_stay_in_the_simple_form():
+    states = {"65.3.6": ("necesitaba", "estaba necesitando"), "65.3.4": ("Llevaba", "Estaba llevando")}
+    for ref, (right, wrong) in states.items():
+        q = by_ref(NUMBER, ref)
+        assert right in " ".join(q["answers"]) and wrong in q["mistakes"], ref
+    cards = group(3)["questions"][0]["sort"]["cards"]
+    assert [c["column"] for c in cards] == [0, 1, 0, 1, 0, 1]
+
+
+def test_typical_errors_are_fixed_by_hand():
+    fixes = [q for q in group(2)["questions"] if q["learningAction"] == "исправление ошибки"]
+    assert [("".join(q["sourceParts"]), q["answers"][0]) for q in fixes] == [
+        ("Cuando me llamaste, dormí y no oí el teléfono.", "estaba durmiendo"),
+        ("Estuvimos cenando cuando llamaron a la puerta.", "Estábamos"),
+    ]
+
+
+def test_own_answer_needs_both_forms():
+    needs = group(3)["questions"][-1]["own"]["needs"]
+    assert [n["tense"] for n in needs] == ["estaba", "indefinido"]
+
+
+def test_images():
+    from PIL import Image
+    for q in [q for g in raw_unit(NUMBER)["exercises"] for q in g["questions"] if q.get("image")]:
+        image = GRAMMAR / q["image"]
+        assert image.is_file() and Image.open(image).size == (384, 384)
+    assert all(q["image"].startswith("data:image/webp;base64,") for q in questions(NUMBER) if q.get("image"))

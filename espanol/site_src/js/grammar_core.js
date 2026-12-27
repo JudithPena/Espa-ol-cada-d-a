@@ -16,8 +16,8 @@ function grammarFeedbackTitle(result) {
   return result.status==='almost' ? (result.warning?.message || 'Почти правильно!') : result.good ? '✓ Верно' : 'Пока неверно';
 }
 function grammarFeedbackExplanation(q, result) {
-  if(result?.explanation)
-    return result.explanation+(q.explain ? ' '+q.explain : '');
+  if(result?.explanation)   // своё пояснение к ошибке (mistakes) заменяет общее
+    return result.reason==='mistake' ? result.explanation : result.explanation+(q.explain ? ' '+q.explain : '');
   return result?.warning?.explanation || q.explain;
 }
 function grammarChoiceClass(q, value, selected, checked, group={}) {
@@ -48,8 +48,9 @@ const G_ACCENT_EXPLANATIONS = {
 function grammarComparisonValue(q,value) {
   const normalized=grammarNormalize(value,q.caseSensitive);
   // Remove only framing punctuation; interior punctuation and all letters stay significant.
+  // Запятую из плиток не поставить, поэтому в сборке она не сравнивается: в answers фраза пишется как положено.
   return q.normalize==='phrase'
-    ? normalized.replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
+    ? (q.tiles ? normalized.replace(/,/g,'') : normalized).replace(/^[¿¡]+/u,'').replace(/[.!?]+$/u,'').trim()
     : normalized;
 }
 function grammarAccentPolicy(q,group={}) {
@@ -93,11 +94,14 @@ function grammarSemanticAccent(answer,missing) {
 }
 function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGaps) {
   group=group||{};
+  if(q.own)return grammarOwnResult(q,value);
   const entered=grammarComparisonValue(q,value);
   const accepted=q.answers.find(a=>grammarComparisonValue(q,a)===entered);
   if(accepted!==undefined)return grammarAcceptedResult(q,accepted);
-  const wrong={status:'wrong',good:false};
-  if(!manual)return wrong;
+  const variant=gPractice(group) && q.gapParts && gGapVariant(q,value);
+  if(variant)return variant;
+  const known=grammarMistake(q,value,group), wrong={status:'wrong',good:false};
+  if(!manual || known?.reason==='mistake')return {...wrong,...known};
   if(q.caseSensitive && q.answers.some(answer=>grammarComparisonValue(q,answer).toLocaleLowerCase('es')===entered.toLocaleLowerCase('es')))
     return {...wrong,reason:'case',explanation:'Проверь, какие буквы должны быть заглавными, а какие строчными.'};
   const policy=grammarAccentPolicy(q,group);
@@ -127,7 +131,7 @@ function grammarResult(q,value,group={},manual=!q.options&&!q.tiles&&!q.guidedGa
     if(expected!==entered&&skeleton(expected)===skeleton(entered))
       return {...wrong,reason:'letter',explanation:'В испанском ñ отличается от n, а ü от u. Правильная форма: «'+answer+'».'};
   }
-  return wrong;
+  return {...wrong,...known};
 }
 function grammarAccentHint(result) {
   if(result.status!=='almost' || !result.missing?.length)return '';
@@ -206,8 +210,6 @@ function grammarForm(unit, group) {
   const optionAttempt=gAttempt(unit,group) || gNewAttempt(group);
   if(gEnsureChoiceOrders(group,optionAttempt) || !gAttempt(unit,group))gStoreAttempt(unit,group,optionAttempt);
   return `<form data-grammar-form="${esc(group.id)}" class="gform">
-    ${group.title === "Мини-проверка" ? "<h4>Мини-проверка</h4>" : ""}
-    ${group.title === "Мини-проверка" && group.instruction ? `<p class="ginstruction">${esc(group.instruction)}</p>` : ""}
     ${best ? `<p class="muted">Лучший результат: ${best.correct} из ${best.total}</p>` : ""}
     ${group.referenceTable ? gReferenceTable(group.referenceTable) : ""}
     ${group.questions.map((q, i) => {
