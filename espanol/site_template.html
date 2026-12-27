@@ -4877,11 +4877,11 @@ function listenTask(st, fallback) {
   const t = (st.chat ? "" : st.title || fallback || "").toLowerCase();
   let text;
   if (st.type === "write") {
-    if (/напишите|запишите/.test(t)) return "";
+    if (/напишите|запишите|escribe/.test(t)) return "";
     text = st.as ? "Запишите цифрами, что вы слышите." : "Напишите, что вы слышите.";
   } else {
     const ru = (st.plain || st.options || []).some(o => /[А-Яа-яЁё]/.test(o));
-    if (ru ? /перевод/.test(t) : /услыш|послушайте и выберите/.test(t)) return "";
+    if (ru ? /перевод|traducción/.test(t) : /услыш|послушайте и выберите|escucha y elige/.test(t)) return "";
     text = ru ? "Выберите перевод." : "Выберите, что вы слышите.";
   }
   return `<div class="q qtext">${text}</div>`;
