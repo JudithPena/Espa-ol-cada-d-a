@@ -474,12 +474,15 @@ lessons:
               words: [10, 60]
               sentences: 2
               checks:
-                - label: "heredar o herencia"
+                - label: 'что вам досталось: heredé…, me dejó…'
                   re: "\\b(hered\\w+|herencia)\\b"
+                  also: 'hered* | herencia | (me|nos) (dejo|dejaron|regalo|dio|paso|legaron) | tengo (la|el|los|las) \w+ de | (saque|he sacado|tengo) de mi'
                 - label: "de quién"
                   re: "\\b(abuel\\w+|padre|padres|madre|mama|papa|ti[oa]s?|hermano|hermana|familia|bisabuel\\w+|prim[oa]s?|suegr[oa])\\b"
+                  mean: [familia]
                 - label: "algo más: cómo es o para qué sirve"
                   re: "\\b(es|era|son|tiene|sirve|funciona|sale|uso|guardo|gusta|porque|pero)\\b"
+                  also: 'tien* | est(a|aba) | hue(le) | us(e|aba) | me (recuerda|gusta|encanta)n? | funcion* | cuando | {descripcion_antes}'
               sample: "He heredado de mi abuela una receta de sopa y la costumbre de guardar todas las bolsas. La sopa me sale peor que a ella, pero bolsas tengo más."
               sample_ru: "От бабушки мне достались рецепт супа и привычка хранить все пакеты. Суп у меня получается хуже, чем у неё, зато пакетов у меня больше."
       - recap:
@@ -779,10 +782,14 @@ lessons:
               checks:
                 - label: "algo que ya ha pasado: haya + participio"
                   re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                  also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio}'
                 - label: "un sentimiento o una duda"
-                  re: "\\b(me (extrana|alegro|alegra|sorprende|da)|siento|lamento|es (una pena|una suerte|normal|posible|raro|increible)|puede|no creo|dudo|espero|ojala)\\b"
+                  re: '\b(me (extraña|alegro|alegra|sorprende|da)|siento|lamento|es (una pena|una suerte|normal|posible|raro|increible)|puede|no creo|dudo|espero|ojala)\b'
+                  mean: [sentir, duda]
+                  also: '(me|te) (extrañ* | alegr* | sorprend* | da|preocup*) | es (\w+ )?(una pena|una suerte|normal|posible|raro|increible|logico|bueno) | que (bien|raro|pena) | {que_bien} | {que_mal}'
                 - label: "mañana"
-                  re: "\\b(manana|notaria|hotel|firmes|firmar|preguntes|pregunta|preguntale|vayas|leas|lee)\\b"
+                  re: '\b(mañana|notaria|hotel|firmes|firmar|preguntes|pregunta|preguntale|vayas|leas|lee)\b'
+                  also: 'mañana | notari* | hotel | firm* | pregunt* | le(as|e) | papeles'
               sample: "¡Me alegro de que hayas heredado algo más que una nariz! Me extraña que tu tío nunca te haya hablado del hotel. Mañana pregunta por el tejado antes de firmar. Y espero que tengas suerte."
               sample_ru: "Рад, что тебе досталось в наследство что-то кроме носа! Странно, что дядя никогда не говорил тебе об отеле. Завтра спроси про крышу, прежде чем подписывать. И надеюсь, тебе повезёт."
       - recap:
@@ -1004,10 +1011,14 @@ lessons:
               checks:
                 - label: "quién"
                   re: "\\b(abuel\\w+|bisabuel\\w+|tatarabuel\\w+|ti[oa]s?|prim[oa]s?|padre|madre|herman[oa]s?|suegr[oa]|hij[oa]s?|sobrin[oa]s?)\\b"
+                  mean: [familia]
                 - label: "el carácter"
                   re: "\\b(es|era|tiene|tenia|parece|parecia|fue)\\b"
+                  mean: [caracter, descripcion_antes]
+                  also: 'es | parece | tiene'
                 - label: "una cosa que hizo"
                   re: "\\b\\w+(o|io|aba|ia|aron|ieron|ado|ido)\\b"
+                  mean: [pasado, imperfecto, perfecto]
               sample: "Mi tía abuela Carmen era de buen genio, menos los lunes. Con setenta años aprendió a nadar, porque el médico le había dicho que no."
               sample_ru: "Моя двоюродная бабушка Кармен была добродушной — кроме понедельников. В семьдесят лет она научилась плавать, потому что врач ей запретил."
       - recap:
@@ -1304,11 +1315,16 @@ lessons:
               sentences: 2
               checks:
                 - label: "una pregunta o una duda"
-                  re: "\\b(cuanto|cuanta|cuantos|quien|quienes|por que|como|donde|cuando|que|es posible que|puede que|no creo que|me extrana que)\\b"
+                  re: '\b(cuanto|cuanta|cuantos|quien|quienes|por que|como|donde|cuando|que|es posible que|puede que|no creo que|me extraña que)\b'
+                  also: '(no (entiendo|se|comprendo)|me (extraña|gustaria saber|pregunto)|quisiera saber|quiero saber|es posible que|puede que)'
+                  ask: true
                 - label: "sobre el hotel"
                   any: [deuda, tejado, luz, piso, llaves, piano, testamento, vecinos, alcalde, hotel, habitaciones, carta, cartas, electricidad]
+                  mean: [casa, dinero]
+                  also: 'deuda* | tejado | piano | testamento | alcalde | hotel | herencia | electricidad | hermano | llave* | cuarto* | habitacion*'
                 - label: "de usted"
                   re: "\\b(usted|le|su|sus|podria|puede|sabe|tiene|ha|digame|expliqueme|ruego)\\b"
+                  also: 'usted | le | su | sus | (podria|puede|sabe|tiene|ha|digame|expliqueme|ruego|quisiera|conocio|conoce|cree|recuerda|estimada)'
               sample: "¿A cuánto sube la deuda y quién la paga ahora? ¿Es posible que alguien haya entrado en el segundo piso? ¿Sabe usted por qué cerró el hotel en 1979?"
               sample_ru: "Насколько велик долг и кто его сейчас платит? Возможно ли, что кто-то пробрался на третий этаж? Вы знаете, почему отель закрылся в 1979 году?"
       - recap:
@@ -1493,10 +1509,13 @@ lessons:
               checks:
                 - label: "el orden"
                   re: "\\b(primero|antes|lo primero)\\b"
+                  mean: [orden_primero]
                 - label: "qué hacer después"
                   re: "\\b(despues|luego|al final|por ultimo)\\b"
-                - label: "una palabra nueva"
+                  mean: [orden_luego]
+                - label: 'слово о бюрократии: trámite, documento…'
                   re: "\\b(tramites?|burocracia|lio|sinfin|antemano|cargo|declarar|declara|vigor|establec\\w+)\\b"
+                  also: 'tramit* | burocra* | lio* | sinfin | de antemano | hacerse cargo | declar* | vigor | establec* | papel(eo|es) | document* | formulario* | solicit* | registr* | ayuntamiento | cita | contrato | oficina* | impuesto* | padron | empadron*'
               sample: "Primero pide cita en el ayuntamiento y lleva un sinfín de copias. Después abre una cuenta en el banco. Te lo digo de antemano: trae un libro largo."
               sample_ru: "Сначала запишись на приём в мэрию и возьми бесконечное множество копий. Потом открой счёт в банке. Говорю заранее: захвати длинную книгу."
       - recap:
@@ -1908,8 +1927,11 @@ lessons:
                 checks:
                   - label: "qué harías"
                     re: "\\b(vend\\w+|qued\\w+|abr\\w+|acept\\w+|guard\\w+|arregl\\w+|repart\\w+|compr\\w+)\\b"
+                    also: '{condicional} | {futuro} | (vend|qued|abr|acept|guard|arregl|repart|compr|alquil|reform|visit|habl|llam|ir|dej|don|devolv|renunci|pon)\w*'
                   - label: "por qué"
                     re: "\\b(porque|visto que|ya que|como|por)\\b"
+                    mean: [motivo]
+                    also: 'por | como | {motivo_descripcion}'
                 sample: "Yo no lo vendería todavía, porque nadie ha hecho el inventario."
                 sample_ru: "Я бы пока не спешил с продажей: никто ещё не сделал опись."
             - say: "Muy bonito. ¿Y quién paga la deuda? | Очень красиво. А кто заплатит долг?"
@@ -1920,6 +1942,8 @@ lessons:
                 checks:
                   - label: "quién o cómo"
                     re: "\\b(cargo|pag\\w+|vend\\w+|banco|dinero|ahorros|ferrer|vecinos|inventario|habitaciones)\\b"
+                    mean: [persona, dinero, casa]
+                    also: 'cargo | nadie | alguien | encarg* | trabaj* | vend* | vecin* | inventario'
                 sample: "De la deuda se hace cargo Nuria, pero solo con lo que haya en el hotel."
                 sample_ru: "Долг берёт на себя Нурия, но только из того, что найдётся в отеле."
             - say: "A mí no me ha preguntado nadie. | Меня вот никто не спросил."
@@ -1938,8 +1962,11 @@ lessons:
                 checks:
                   - label: "aceptas una razón"
                     re: "\\b(es verdad|es cierto|tiene razon|tiene algo de razon|entiendo|si)\\b"
+                    mean: [concesion]
+                    also: 'si | {de_acuerdo}'
                   - label: "dices lo contrario"
                     re: "\\b(pero|no obstante|sin embargo|por otro lado)\\b"
+                    mean: [contraste]
                 sample: "Es verdad que el pueblo necesita trabajo. No obstante, un hotel también da trabajo, y no hay que tirarlo."
                 sample_ru: "Это правда, деревне нужна работа. Однако отель тоже даёт работу, и сносить его не нужно."
             - say: "Habla usted como don Anselmo. No sé si es bueno. | Вы говорите, как дон Ансельмо. Не знаю, хорошо ли это."
@@ -2099,10 +2126,14 @@ lessons:
               checks:
                 - label: "tu opinión"
                   re: "\\b(me parece|no me parece|creo|no creo|pienso|opino|para mi|en mi opinion|es justo|justo|injusto)\\b"
+                  mean: [opinion]
+                  also: '(es|son|fue) (\w+ )?(injust|just|correct|raro|buen|mal)\w* | (no )?me (gust* | parec*) | estoy (de acuerdo|a favor|en contra)'
                 - label: "haya + participio"
                   re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                  also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio}'
                 - label: "un «porque» o un «pero»"
                   re: "\\b(porque|visto que|ya que|pero|no obstante|sin embargo)\\b"
+                  mean: [motivo, contraste]
               sample: "Me parece justo, pero un poco cruel. Es normal que la familia haya pedido ayuda alguna vez. No obstante, me extraña que nadie le haya preguntado a don Anselmo qué necesitaba él."
               sample_ru: "По-моему, это справедливо, но немного жестоко. Нормально, что родные когда-нибудь просили о помощи. Однако мне странно, что никто не спросил дона Ансельмо, что нужно ему самому."
       - recap:
@@ -2415,12 +2446,17 @@ lessons:
               checks:
                 - label: "saludo formal"
                   re: "\\bestimad[oa]s?\\b"
+                  mean: [saludo_formal]
                 - label: motivo
                   re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|su carta)\\b"
+                  also: '(le|les) (escribo|contesto|respondo) | (me|nos) (dirijo|dirigimos|pongo en contacto) | en (respuesta|relacion|contestacion) | (he|hemos) (recibido|leido) | recibi | lei | su (carta|escrito|correo) | acuso recibo | con motivo de* | respecto a* | el motivo de'
                 - label: "haya + participio"
                   re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                  also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio}'
                 - label: "pregunta educada"
                   re: "\\b(le ruego|podria|me gustaria|quisiera|le agradeceria)\\b"
+                  mean: [peticion, condicional]
+                  also: '(le|les) (ruego|agradeceria|importaria) | quisiera'
               sample: |
                 Estimada señora Olmos:
                 He recibido su carta del 8 de enero. Me extraña que nadie me haya hablado de la deuda. Le ruego que me diga a cuánto sube y quién se hace cargo de ella. Gracias de antemano por su respuesta.
@@ -2496,20 +2532,30 @@ lessons:
               checks:
                 - label: saludo
                   re: "\\bestimad[oa]\\b"
+                  mean: [saludo_formal]
                 - label: motivo
                   re: "\\b(le escribo|me dirijo|en respuesta|he recibido|he leido|contesto a)\\b"
+                  also: '(le|les) (escribo|contesto|respondo) | (me|nos) (dirijo|dirigimos|pongo en contacto) | en (respuesta|relacion|contestacion) | (he|hemos) (recibido|leido) | recibi | lei | su (carta|escrito|correo) | acuso recibo | con motivo de* | respecto a* | contesto a'
                 - label: "haya + participio"
                   re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                  also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio}'
                 - label: "decisión con una condición"
                   re: "\\b(acept\\w+|condicion|inventario)\\b"
+                  also: 'acept* | condicion* | inventario | (siempre que|con tal de que|a condicion de|si|solo si) | me (quedo|hago cargo)'
                 - label: "una pregunta sobre la deuda o el hotel"
                   re: "\\b(cuanto|quien|por que|como|cuando|donde|es posible que|a cuanto)\\b"
-                - label: "no obstante, visto que u otra palabra formal"
+                  also: '(cuant*|quien|por que|como|cuando|donde|a cuanto|si|cual) (\w+ ){0,6}(deuda|hotel|asciende|debe|paga)'
+                  ask: true
+                - label: 'формальная связка: no obstante, visto que…'
                   re: "\\b(no obstante|visto que|de antemano|por otro lado|por lo tanto|ya que)\\b"
+                  also: 'no obstante | visto que | de antemano | por (otro lado|lo tanto|otra parte|consiguiente) | ya que | puesto que | dado que | asimismo | sin embargo | con respecto a* | en cuanto a* | a (la espera|fin de|mas tardar) | debido a* | quedo a'
                 - label: "la fecha"
                   re: "\\b(a mas tardar|de febrero|de enero|antes del)\\b"
+                  mean: [mes]
+                  also: 'a mas tardar | antes (del|de) | {dia_semana} | \d+'
                 - label: despedida
                   re: "\\b(cordial saludo|atentamente|un saludo)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimada señora Olmos:
                 Me dirijo a usted en respuesta a su carta del 8 de enero, y también a las once anteriores, que guardaba en un cajón con la publicidad. Lamento que haya tenido que escribirme tanto. Me extraña que mi tío abuelo se haya acordado de mí: solo nos vimos en mi bautizo, y no creo que yo haya dicho nada interesante.
@@ -2873,8 +2919,9 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "algo que te extraña: haya + participio"
+                  - label: 'что вас удивляет: me extraña que haya…, es raro…'
                     re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                    also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio} | me (extrañ* | sorprend* | parece raro) (\w+ ){0,6}\w+ | (es|que) (muy |tan )?(rar|extrañ|curios)[oa] | no (entiendo|comprendo)'
                 sample: "Sí, la he leído dos veces. Me extraña que nadie haya querido el hotel."
                 sample_ru: "Да, два раза. Мне странно, что никто не захотел отель."
             - say: "Lo querían todos. Por eso está usted aquí. ¿Qué quiere saber primero? | Хотели-то все. Потому вы и здесь. Что вы хотите узнать в первую очередь?"
@@ -2885,8 +2932,12 @@ lessons:
                 checks:
                   - label: "la deuda"
                     re: "\\b(deuda|debe|dinero|pagar|paga)\\b"
+                    mean: [dinero]
+                    also: 'deud* | deb* | {cifra}'
                   - label: "una pregunta"
                     re: "\\b(cuanto|quien|a cuanto|cuando|cual|por que|como|puede|podria|me gustaria|quiero|quisiera)\\b"
+                    also: '(cuant*|quien|cuando|cual|por que|como|puede|podria|me gustaria|quiero|quisiera|hasta)'
+                    ask: true
                 sample: "¿A cuánto sube la deuda y quién se hace cargo de ella?"
                 sample_ru: "Насколько велик долг и кто за него отвечает?"
             - say: "Doscientos doce mil euros. ¿Acepta la herencia? | Двести двенадцать тысяч евро. Вы принимаете наследство?"
@@ -2897,8 +2948,10 @@ lessons:
                 checks:
                   - label: "pides algo con educación"
                     re: "\\b(podria|puede|me gustaria|quisiera|le ruego|necesito|prefiero|quiero)\\b"
+                    mean: [peticion]
                   - label: "qué quieres ver"
                     re: "\\b(papeles|testamento|documentos?|numeros|hotel|copia|inventario|cuentas|contrato|todo)\\b"
+                    also: 'papel* | testament* | document* | numero* | hotel | copia* | inventario | cuent* | contrato* | todo | carta* | factura* | llave* | escritur* | plano*'
                 sample: "Antes de contestar, me gustaría ver todos los papeles."
                 sample_ru: "Прежде чем отвечать, мне хотелось бы посмотреть все бумаги."
             - say: "Aquí los tiene. El tejado, dicen, está bien. | Вот они. Крыша, говорят, в порядке."
@@ -2913,8 +2966,10 @@ lessons:
                 checks:
                   - label: aceptas
                     re: "\\bacept\\w+\\b"
+                    also: 'acept* | de acuerdo | vale | me (l[oa] )?quedo | si | adelante | firm*'
                   - label: "la condición"
                     re: "\\b(inventario|condicion|primero|antes|solo|si)\\b"
+                    also: 'inventario | condicion* | primero | antes | solo | si | siempre que | con tal de* | a cambio | pero | cuando'
                 sample: "Acepto la herencia, pero con una condición: primero hacemos el inventario."
                 sample_ru: "Принимаю наследство, но с одним условием: сначала делаем опись."
             - say: "Muy bien. Lo escribo. ¿Cuándo puede firmar? | Очень хорошо. Записываю. Когда вы можете подписать?"
@@ -2923,10 +2978,13 @@ lessons:
                 format: ""
                 words: [4, 35]
                 checks:
-                  - label: "a más tardar"
+                  - label: 'крайний срок: a más tardar…, antes del…'
                     re: "\\ba mas tardar\\b"
+                    also: 'a mas tardar | (como|lo) (muy |mas )?(tarde|tardar|maximo) | antes (de|del) | hasta (el|la|las|\w+) | para (el|la|mañana) | como maximo'
                   - label: "el día"
-                    re: "\\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|manana|hoy|enero|febrero|marzo|semana|dia|\\d+|quince|diez|doce)\\b"
+                    re: '\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|mañana|hoy|enero|febrero|marzo|semana|dia|\d+|quince|diez|doce)\b'
+                    mean: [cuando_sera]
+                    also: '{mes} | {cifra} | {dia_semana}'
                 sample: "Puedo firmar el lunes o, a más tardar, el quince de febrero."
                 sample_ru: "Могу подписать в понедельник или, самое позднее, пятнадцатого февраля."
             - say: "¿Y las llaves? Alguien tiene que guardarlas. | А ключи? Кто-то должен их хранить."
@@ -2941,10 +2999,13 @@ lessons:
                 format: ""
                 words: [5, 45]
                 checks:
-                  - label: "es posible que o puede que"
-                    re: "\\b(es posible que|puede que|no creo que|me extrana que)\\b"
+                  - label: 'догадка: es posible que…, puede que…'
+                    re: '\b(es posible que|puede que|no creo que|me extraña que)\b'
+                    mean: [duda]
+                    also: '(es|sera) (raro|extraño) | me extraña*'
                   - label: "la luz"
                     re: "\\b(luz|segundo|piso|electricidad|encendid\\w+|ventana)\\b"
+                    also: 'luz | luces | segund[oa] | piso | electric* | encend* | encendid* | ventana* | bombilla | lampara'
                 sample: "Una. ¿Es posible que alguien haya encendido la luz del segundo piso?"
                 sample_ru: "Одно. Возможно ли, что кто-то зажёг свет на третьем этаже?"
             - say: "Eso mismo me pregunto yo. Póngase las botas. | Вот и я задаю себе тот же вопрос. Надевайте сапоги."
@@ -2961,12 +3022,17 @@ lessons:
               checks:
                 - label: "qué has heredado"
                   re: "\\b(hered\\w+|herencia|hotel)\\b"
+                  also: 'hered* | herencia | hotel | (me|nos) (dejo|ha dejado)'
                 - label: "la condición o los papeles"
                   re: "\\b(firm\\w+|condicion|inventario|deuda|papeles|notari\\w+|tramites?)\\b"
+                  also: 'firm* | condicion* | inventario | deud* | papel* | notari* | tramit* | document* | contrato'
                 - label: "haya + participio"
                   re: "\\bhay(a|as|amos|ais|an)\\b (\\w+ ){0,2}?\\w*(ado|ido|to|cho|sto)\\b"
+                  also: 'hay(a|as|amos|ais|an) (\w+ ){0,3}?{participio}'
                 - label: "pides una cosa"
                   re: "\\b(puedes|podrias|ven|llamame|dejame|ayudame|traeme|trae|necesito|me gustaria|quieres|por favor|dime|no se lo digas|no le digas|mandame)\\b"
+                  mean: [pedir_tu, no_tu]
+                  also: 'por favor | necesito | me gustaria | {orden_tu}'
               sample: "Marta, ¿estás sentada? He heredado un hotel de cuarenta habitaciones. También una deuda, pero he firmado con una condición: primero el inventario. Me extraña que en siete años nadie haya subido al tejado. Y es posible que alguien haya encendido una luz donde no hay electricidad. ¿Puedes dejarme tus botas? Y no le digas nada a mi madre todavía."
               sample_ru: "Марта, ты сидишь? Мне достался в наследство отель на сорок номеров. И долг тоже, но бумаги подписаны с одним условием: сначала опись. Странно, что за семь лет никто не поднялся на крышу. И возможно, кто-то зажёг свет там, где нет электричества. Одолжишь мне сапоги? И пока ничего не говори моей маме."
       - recap:

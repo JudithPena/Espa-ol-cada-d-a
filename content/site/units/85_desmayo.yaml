@@ -268,10 +268,14 @@ lessons:
               checks:
                 - label: "tres veces «haber + participio»"
                   re: "\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b.*\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b.*\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b"
+                  also: 'haber(me|te|se|nos|os|l[oae]s?)* (\w+ )?{participio}'
+                  times: 3
                 - label: "pides perdón"
                   re: "\\b(perdon\\w*|siento|lamento|disculp\\w+)\\b"
+                  mean: [perdon]
                 - label: "das las gracias"
                   re: "\\bgracias\\b"
+                  mean: [gracias]
               sample: "Ana, perdón por no haberte llamado el domingo y por haberme comido tu yogur. El yogur estaba muy bueno; yo, no tanto. Y gracias por no haber escrito tu nombre en el flan."
               sample_ru: "Ана, прости, что я не позвонил тебе в воскресенье и что съел твой йогурт. Йогурт был очень хорош, а я — не очень. И спасибо, что ты не подписала флан."
       - recap:
@@ -632,12 +636,16 @@ lessons:
               words: [16, 95]
               sentences: 3
               checks:
-                - label: "lo que hiciste tú"
+                - label: 'о чём сожалеете за себя: siento no haber…'
                   re: "\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b"
-                - label: "lo que le ha pasado a él"
+                  also: 'haber(me|te|se|nos|os|l[oae]s?)* (\w+ ){0,2}{participio} | (siento|lamento|perdona) (\w+ ){0,2}(que |no )(\w+ ){0,3}\w+ | no (\w+ ){0,2}(he|sabia|pude|fui|estuve|llame) (\w+ )?\w*'
+                - label: 'что случилось с ним: que hayas estado…'
                   re: "\\bque (\\w+ ){0,3}hay(a|as|amos|ais|an) \\w*(ado|ido|to|cho)\\b"
+                  also: 'que (\w+ ){0,5}hay(a|as|amos|ais|an) (\w+ )?{participio} | (te|lo que) (\w+ ){0,2}(ha|has|paso|pas* | duel* | ingres* | llev*)'
                 - label: "un sentimiento"
                   re: "\\b(siento|lamento|me alegr\\w+|me da (pena|rabia)|es una pena|que alegria|te agradezco)\\b"
+                  mean: [sentir]
+                  also: 'siento | lament* | alegr* | pena | rabia | alegria | agradezc*'
               sample: "Siento no haberte llamado antes: me he enterado esta mañana. Es una pena que hayas pasado dos noches allí con esa comida. Me alegro de que ya estés en casa. Llevo caldo y no pregunto nada."
               sample_ru: "Мне жаль, что я не позвонил раньше: узнал только сегодня утром. Обидно, что ты две ночи провёл там, да ещё с такой едой. Рад, что ты уже дома. Несу бульон и ни о чём не спрашиваю."
       - recap:
@@ -1313,10 +1321,14 @@ lessons:
               checks:
                 - label: "el motivo"
                   re: "(\\bpor (no )?haber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b|\\b(esta de baja|de baja|se desmayo|exceso|cansancio|descans\\w+|recuper\\w+)\\b)"
+                  mean: [motivo]
+                  also: 'por (no )?haber* | baja | desmay* | exces* | cansanci* | descans* | recuper* | enferm* | {medico}'
                 - label: "hasta cuándo"
                   re: "\\b(hasta|una semana|el (lunes|martes)|dias)\\b"
+                  also: 'hasta | un[oa]s? (dias|semanas?|mes|meses|horas?) | {dia_semana} | dias | semana* | (dos|tres|cuatro|cinco|diez|quince|\d+) (dias|semanas|meses) | mañana | lunes | manana'
                 - label: "qué hacer"
                   re: "\\b(si (\\w+ ){0,3}(ve\\w*|entra|esta|dice|encuentr\\w+)|avis\\w+|llam\\w+)\\b"
+                  also: 'si (hay|necesit* | tiene* | pasa* | alguien|surge* | urge*) | avis* | llam* | {orden_usted} | {orden_tu}'
               sample: "Martín está de baja hasta el martes por no haber dormido desde julio. Si lo ve usted dentro, avise en recepción. Si lo ve con un cuchillo, avise más alto. Y si dice que solo viene a por agua, miente: el agua está fuera."
               sample_ru: "Мартин на больничном до вторника: не спал с июля. Если увидите его внутри, сообщите на стойку. Если увидите с ножом — сообщите громче. А если говорит, что зашёл только за водой, — врёт: вода снаружи."
       - recap:
@@ -1455,10 +1467,15 @@ lessons:
               checks:
                 - label: "tres veces «haber + participio»"
                   re: "\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b.*\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b.*\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b"
+                  also: 'haber(me|te|se|nos|os|l[oae]s?)* (\w+ )?{participio}'
+                  times: 3
                 - label: "uno largo"
                   re: "\\b(tenias que|deberias|podias|debiste|tendrias que) haber"
+                  also: '(tenias que|deberias|podias|podrias|debiste|debias|tendrias que|habrias) (\w+ )?hab\w+ | ojala hub* | {condicional} (\w+ )?\w+ | por que no'
                 - label: "con cariño"
                   re: "\\b(pero|menos mal|me alegr\\w+|abrazo|la proxima vez|cuid\\w+|quier\\w+|descans\\w+)\\b"
+                  mean: [contraste, calma, bueno]
+                  also: 'menos mal | alegr* | abraz* | proxim* | cuid* | quier* | descans* | {despedida}'
               sample: "¡Haberme llamado, hombre! Tenías que haber cogido agua, y podías haberte puesto unas botas: tienes tres pares. Menos mal que estás bien. Descansa, y la próxima vez voy contigo, aunque sea en chancletas."
               sample_ru: "Надо было мне позвонить! Воду-то взять стоило, да и ботинки мог бы надеть: у тебя их три пары. Хорошо, что ты цел. Отдыхай, а в следующий раз я пойду с тобой, пусть даже в шлёпанцах."
       - recap:
@@ -2144,10 +2161,15 @@ lessons:
               checks:
                 - label: "cuándo"
                   re: "\\b(desde|hace|llevo|lleva|llevaba|anoche|ayer|esta mañana|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|a las|por la (mañana|tarde|noche)|dos dias|tres dias|una semana|minutos?|segundos?|horas?)\\b"
+                  mean: [cuando_paso, duracion, hora]
                 - label: "lo que hiciste «sin querer»"
                   re: "\\b(limpi\\w+|arregl\\w+|contest\\w+|cocin\\w+|orden\\w+|trabaj\\w+|lav\\w+|mir\\w+|hice|empece|acabe|llam\\w+|fui)\\b"
+                  mean: [pasado_yo, perfecto_yo]
+                  also: '(limpi|arregl|contest|cocin|orden|trabaj|lav|mir|llam|plant)\w* | {imperfecto}'
                 - label: "cómo terminó"
                   re: "\\b(al final|por fin|termine|acabe|me dormi|me quede|entonces|despues|desde entonces)\\b"
+                  mean: [final]
+                  also: 'me (dorm* | qued*) | termin* | acab*'
               sample: "El sábado decidí no hacer nada. Empecé a las diez, en el sofá. A las diez y cinco vi una mancha en la ventana. A las once había limpiado todas las ventanas de casa y una del vecino. Al final me dormí en la alfombra, con el trapo en la mano. Fueron los mejores veinte minutos de la semana."
               sample_ru: "В субботу я решил ничего не делать. Начал в десять, на диване. В пять минут одиннадцатого увидел пятно на окне. К одиннадцати вымыл все окна в доме и одно соседское. В конце концов уснул на ковре с тряпкой в руке. Это были лучшие двадцать минут за неделю."
       - recap:
@@ -2221,8 +2243,11 @@ lessons:
                 checks:
                   - label: "hace falta"
                     re: "\\b(claro|haces falta|te necesit\\w+|falta|sin ti|echan de menos|echamos de menos|importante|nadie cocina|no digas)\\b"
+                    also: 'clar* | hac* falta | necesit* | falt* | sin ti | ech* de menos | import* | nadie | no digas | {calma} | {bueno}'
                   - label: "por qué"
                     re: "\\b(porque|por eso|sal\\w*|quemad\\w+|ignacio|cocin\\w+|croquetas|comida|si no|nadie|como tu)\\b"
+                    mean: [motivo]
+                    also: 'sal* | quem* | ignacio | cocin* | croquet* | comid* | si no | nadie | como tu'
                 sample: "Claro que haces falta. Ignacio ha echado la sal dos veces, y nadie fríe como tú."
                 sample_ru: "Конечно, ты нужен. Игнасио посолил дважды, а жарить, как ты, никто не умеет."
             - say: "¿Dos veces? Voy un momento, solo a mirar. | Дважды? Я на минутку, только взгляну."
@@ -2233,6 +2258,8 @@ lessons:
                 checks:
                   - label: "que no vaya"
                     re: "\\b(no (vayas|te levantes|te muevas|puedes)|quedate|sientate|siéntate|ni hablar|espera|mejor|hasta el martes|el martes|si te quedas|estas de baja)\\b"
+                    mean: [no_tu, orden_tu]
+                    also: 'ni hablar | esper* | mejor | si te qued* | baja | descans* | que no {subj} | no hace falta'
                 sample: "Ni hablar: estás de baja hasta el martes. Si te quedas sentado, te traigo un plato y me dices qué le falta."
                 sample_ru: "Ни в коем случае: ты на больничном до вторника. Если посидишь, принесу тебе тарелку, и ты скажешь, чего не хватает."
             - say: "Vale. Pero dile a Ignacio que gracias. | Ладно. Но передай Игнасио спасибо."
@@ -2660,8 +2687,11 @@ lessons:
                 checks:
                   - label: "desde cuándo"
                     re: "\\b(desde|hace|llevo|lleva|llevaba|anoche|ayer|esta mañana|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|a las|por la (mañana|tarde|noche)|dos dias|tres dias|una semana|minutos?|segundos?|horas?)\\b"
+                    mean: [cuando_paso, duracion, hora, desde_cuando]
                   - label: "lo que notabas"
                     re: "\\b(mare\\w+|cabeza|dorm\\w+|cansad\\w+|vista|dol\\w+|mal|sueño|insomnio|fuerzas|calor)\\b"
+                    mean: [salud]
+                    also: 'mare* | cabez* | dorm* | vist* | sueño | insomni* | fuerza* | calor | {estado}'
                 sample: "Desde el viernes anterior. Me mareaba cada vez que me levantaba deprisa."
                 sample_ru: "С предыдущей пятницы. Голова кружилась каждый раз, когда я резко вставал."
             - say: "¿Y el lunes? ¿Qué estaba haciendo cuando se cayó? | А в понедельник? Что вы делали, когда упали?"
@@ -2672,8 +2702,10 @@ lessons:
                 checks:
                   - label: "el fondo"
                     re: "\\b(estaba|llevaba|servia|sacaba|hacia|salia|tenia|habia)\\b"
+                    mean: [imperfecto]
                   - label: "el hecho"
                     re: "\\b(de repente|de pronto|me (cai|desmaye|maree)|se me (nublo|fue)|cuando|senti)\\b"
+                    mean: [giro, pasado]
                 sample: "Estaba sirviendo la última mesa. De repente se me nubló la vista y me caí, con la bandeja en la mano."
                 sample_ru: "Я подавал на последний стол. Вдруг у меня потемнело в глазах, и я упал с подносом в руках."
             - say: "¿Había comido algo? | Вы что-нибудь ели?"
@@ -2693,10 +2725,15 @@ lessons:
                 checks:
                   - label: "el insomnio"
                     re: "\\b(insomnio|duermo|dormir|durmiendo|no puedo dormir|noches)\\b"
+                    also: 'insomni* | duerm* | dorm* | durm* | noch* | sueño | despiert* | descans*'
                   - label: "desde hace cuánto"
                     re: "\\b(años?|meses|desde|hace|llevo)\\b"
+                    mean: [duracion, desde_cuando]
+                    also: 'año* | mes*'
                   - label: "por qué callaste"
                     re: "\\b(vergüenza|miedo|pens\\w+|creia|molestar|preocupar|no queria|me preguntaron|no me atrevia|siento no)\\b"
+                    mean: [miedo, motivo]
+                    also: 'vergüenz* | pens* | crei* | molest* | preocup* | no (quer* | me (atrev* | pregunt*)) | pregunt* | siento no'
                 sample: "Llevo dos años durmiendo mal. No lo dije antes porque me daba vergüenza. Creía que era solo el café."
                 sample_ru: "Я уже два года плохо сплю. Не сказал раньше, потому что было стыдно. Думал, это просто кофе."
             - say: "Eso no salía en el análisis. Gracias por habérmelo dicho. | Этого в анализах не было. Спасибо, что сказали."
@@ -2712,12 +2749,18 @@ lessons:
               checks:
                 - label: "desde cuándo"
                   re: "\\b(desde|hace|llevo|lleva|llevaba|anoche|ayer|esta mañana|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|a las|por la (mañana|tarde|noche)|dos dias|tres dias|una semana|minutos?|segundos?|horas?)\\b"
+                  mean: [cuando_paso, duracion, hora, desde_cuando]
                 - label: "el fondo"
                   re: "\\b(estaba|llevaba|iba|hacia|tenia|habia|subia|trabajaba)\\b"
+                  mean: [imperfecto]
                 - label: "lo que notaste"
                   re: "\\b(note|senti|me (maree|dolia|dolio|cai|desmaye)|se me (nublo|fue)|de repente|de pronto)\\b"
+                  mean: [pasado_yo, giro, salud]
+                  also: 'not* | sent*'
                 - label: "por qué"
                   re: "(\\bpor (no )?haber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b|\\b(creo que|porque|por el|por la|sera por|seria por)\\b)"
+                  mean: [motivo, duda]
+                  also: 'por (\w+ )?\w+'
               sample: "Desde el lunes me dolía la cabeza por las tardes. El jueves estaba en el metro, de pie, y llevaba dos horas sin beber agua. De repente se me nubló la vista y me senté en el suelo. Duró un minuto. No me di ningún golpe. Creo que fue por haber dormido poco toda la semana."
               sample_ru: "С понедельника у меня после обеда болела голова. В четверг я стоял в метро и два часа не пил воды. Вдруг у меня потемнело в глазах, и я сел на пол. Это длилось минуту. Я не ударился. Думаю, это оттого, что я всю неделю мало спал."
       - recap:
@@ -2821,16 +2864,23 @@ lessons:
               checks:
                 - label: "empiezas por ti"
                   re: "\\b(siento|perdon\\w*|gracias|me alegr\\w+|lamento)\\b"
+                  also: 'siento | perdon* | grac* | alegr* | lament* | yo | {pasado_yo}'
                 - label: "«haber + participio» o «que hayas…»"
                   re: "(\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b|\\bque (\\w+ ){0,3}hay(a|as|amos|ais|an) \\w*(ado|ido|to|cho)\\b)"
+                  also: 'haber(me|te|se|nos|os|l[oae]s?)* (\w+ ){0,2}{participio} | que (\w+ ){0,5}hay(a|as|amos|ais|an) (\w+ )?{participio}'
                 - label: "lo que ves"
                   re: "\\b(llevas|siempre estas|cada (vez|dia|domingo)|trabajas|duermes|contestas|me cuentas|te veo|no paras)\\b"
+                  also: '(llevas|estas|trabajas|duermes|contestas|cuentas|andas|tienes|sigues|pareces) \w* | te (veo|noto) | cada (vez|dia|domingo) | no (paras|descansas|duermes)'
                 - label: "algo tuyo"
                   re: "\\b(yo (tambien|estuve|estaba|hice)|a mi (tambien )?me|el año pasado|una vez|hace (un|dos|tres)|me paso)\\b"
+                  also: 'yo | a mi | el año pasado | una vez | hace \w+ | me pas* | {pasado_yo} | {perfecto_yo}'
                 - label: "un consejo pequeño"
                   re: "\\b(te aconsejo que|te recomiendo que|deberias|podrias|puedes|por que no|tienes que|intenta|prueba|yo que tu|en tu lugar|apaga|deja|duerme|sal|come|sientate|haz|quiero que|lo mejor es)\\b"
+                  mean: [consejo, orden_tu, no_tu]
                 - label: "la invitación"
                   re: "\\b(ven|vente|te espero|te invito|vienes|quedamos|el (viernes|sabado|domingo|lunes|martes|miercoles|jueves)|paso a por ti|vamos)\\b"
+                  mean: [invitar, propuesta]
+                  also: 'paso a por ti | {dia_semana} | vamos'
               sample: |
                 Querida Inma:
                 Siento no haber contestado antes a tu audio de las tres de la madrugada. Lo oí a las ocho, como la gente que duerme.
@@ -2875,10 +2925,15 @@ lessons:
               checks:
                 - label: "lo que sientes"
                   re: "\\b(siento que|me preocupa que|me da pena que|me alegra que|me alegro de que|entiendo que|te entiendo)\\b"
+                  mean: [sentir, entender]
+                  also: '(siento|preocupa|pena|alegra|alegro|entiendo) \w*'
                 - label: "una pregunta"
                   re: "\\b(quieres|puedo|te parece|que tal si|has (dormido|comido|cenado)|por que no|que se cae|quien|que pasaria|a que hora)\\b"
+                  ask: true
                 - label: "ofreces algo"
                   re: "\\b(voy|te llamo|paso|llevo|te traigo|te ayudo|cuenta conmigo|estoy (aqui|despiert[oa])|mañana)\\b"
+                  mean: [ayuda]
+                  also: 'voy | pas* | llev* | mañana | despiert* | {invitar} | {propuesta}'
               sample: "Me preocupa que sean las dos y contestes tan rápido. ¿Qué es lo que se cae? A lo mejor puedo coger yo una punta. Mañana paso a las ocho con pan. No hace falta que hables: basta con que abras."
               sample_ru: "Меня беспокоит, что сейчас два часа ночи, а ты так быстро отвечаешь. А что именно рухнет? Может, я подержу за другой край. Завтра в восемь зайду с хлебом. Говорить необязательно: достаточно открыть дверь."
       - recap:
@@ -3195,10 +3250,13 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "el perdón"
+                  - label: 'извинение: siento no haberte avisado…, perdona…'
                     re: "(\\b(perdon\\w*|siento|lamento) .*\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b)"
+                    mean: [perdon]
                   - label: "por qué"
                     re: "\\b(porque|no queria|para (no|que no)|por no (preocupar|molestar)\\w*|pensaba|creia|sin bateria|fue (solo )?un susto)\\b"
+                    mean: [motivo]
+                    also: 'no queri* | para (no|que) | preocup* | molest* | pens* | crei* | bateria | sust*'
                 sample: "Perdona por no haberte avisado. No quería preocuparte: fue solo un susto."
                 sample_ru: "Прости, что не сказал. Не хотел тебя волновать: просто напугались, и всё."
             - say: "¡Haberme llamado! ¿Para qué están los amigos y las uvas? ¿Y qué te pasó? | Надо было мне позвонить! Зачем тогда друзья и виноград? А что случилось?"
@@ -3209,10 +3267,14 @@ lessons:
                 checks:
                   - label: "qué hacías"
                     re: "\\b(estaba|llevaba|iba|volvia|subia|tenia|trabajaba|hacia)\\b"
+                    mean: [imperfecto]
                   - label: "qué pasó"
                     re: "\\b(me (desmaye|cai|maree|dieron|llevaron)|se me (nublo|fue)|de repente|de pronto)\\b"
+                    mean: [pasado, giro]
                   - label: "por qué"
                     re: "(\\bpor (no )?haber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b|\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b|\\b(porque|sin dormir|sin comer)\\b)"
+                    mean: [motivo]
+                    also: 'por (\w+ )?haber* | haber* (\w+ )?{participio} | sin \w+ | {duda}'
                 sample: "Estaba en la cola del banco. De repente se me nubló la vista y me caí. Fue por no haber desayunado."
                 sample_ru: "Я стоял в очереди в банке. Вдруг у меня потемнело в глазах, и я упал. Это оттого, что я не позавтракал."
             - say: "¿Y ahora qué dice el médico? | И что теперь говорит врач?"
@@ -3223,8 +3285,12 @@ lessons:
                 checks:
                   - label: "lo que te ha mandado"
                     re: "\\b(descans\\w+|dormir|duerma|baja|nada|comer|coma|pase\\w+|beber|una semana|me ha (dicho|mandado|dado))\\b"
+                    mean: [medico]
+                    also: 'descans* | dorm* | duerm* | baja | com* | pas* | beb* | semana | me ha \w+ | {infinitivo} (mas|menos|bien|agua|algo)'
                   - label: "lo difícil"
                     re: "\\b(dificil|cuesta|lo peor|imposible|me aburro|no se)\\b"
+                    mean: [dificultad]
+                    also: 'imposibl* | aburr* | no (se|puedo) | {malo}'
                 sample: "Me ha dado de baja una semana. Lo más difícil es no hacer nada: ya he ordenado los calcetines por edad."
                 sample_ru: "Дал мне больничный на неделю. Труднее всего ничего не делать: я уже разложил носки по возрасту."
             - say: "Voy para allá. Con uvas. Y no te levantes a abrir: tengo llave. | Еду к тебе. С виноградом. И не вставай открывать: у меня есть ключ."
@@ -3398,10 +3464,15 @@ lessons:
                 checks:
                   - label: "qué ha pasado"
                     re: "\\b(desmay\\w+|se ha caido|se cayo|mareado|en el suelo)\\b"
+                    also: 'desmay* | ca(ido|yo|er\w*) | mare* | suelo | inconscient* | perd* | accident* | encuentr* mal | {salud}'
                   - label: "a quién"
                     re: "\\b(mi amigo|un amigo|hugo|un (hombre|chico)|una persona|compañero)\\b"
+                    mean: [persona]
+                    also: 'amig* | hugo | compañer* | hombre | chic* | él'
                   - label: "dónde"
                     re: "\\b(museo|cola|calle|plaza|puerta|entrada)\\b"
+                    mean: [lugar]
+                    also: 'muse* | cola | call* | plaz* | puert* | entrad*'
                 sample: "Mi amigo se ha desmayado. Estamos en la cola del museo, en la puerta principal."
                 sample_ru: "Мой друг упал в обморок. Мы в очереди в музей, у главного входа."
             - say: "¿Respira? ¿Habla? ¿Se ha dado un golpe? | Он дышит? Говорит? Ударился?"
@@ -3412,10 +3483,13 @@ lessons:
                 checks:
                   - label: "si respira"
                     re: "\\b(respira\\w*|si)\\b"
+                    also: 'respir* | si'
                   - label: "si habla"
                     re: "\\b(habla\\w*|dice|contesta|consciente|ha abierto los ojos|no contesta|despiert[oa])\\b"
+                    also: 'habl* | dic* | contest* | conscient* | ojos | despiert* | respond* | murmur*'
                   - label: "el golpe"
                     re: "\\b(golpe|cabeza|costado|brazo|rodilla\\w*|ceja|mano|no se ha dado|lo (cogi|agarre))\\b"
+                    also: 'golp* | cabez* | costad* | braz* | rodill* | ceja* | man* | no se ha dado | lo (cog* | agarr*) | sangr* | herid* | frente'
                 sample: "Sí, respira y ya habla, pero muy bajo. No se ha dado ningún golpe: lo cogí a tiempo."
                 sample_ru: "Да, дышит и уже говорит, но очень тихо. Он не ударился: я успел его подхватить."
             - say: "Túmbelo a la sombra, con las piernas en alto. Ya acude una ambulancia. ¿Cómo los van a encontrar? | Уложите его в тени и поднимите ноги. Скорая уже едет. Как вас найти?"
@@ -3426,6 +3500,8 @@ lessons:
                 checks:
                   - label: "el sitio"
                     re: "\\b(entrada|puerta|esquina|enfrente|al lado|cerca|calle|detras|delante|derecha|izquierda|metro|plaza|arbol|fuente|estatua|paraguas|camiseta|salgo|espero|estoy)\\b"
+                    mean: [lugar]
+                    also: 'entrada | puert* | esquin* | call* | metro | plaz* | arbol* | fuent* | estatu* | paragu* | camiset* | salgo | espero | estoy | museo'
                 sample: "Estamos al lado de la fuente, bajo un árbol. Yo salgo a la calle con un paraguas amarillo."
                 sample_ru: "Мы у фонтана, под деревом. Я выйду на улицу с жёлтым зонтом."
             - say: "Perfecto. No cuelgue hasta que los vea. | Отлично. Не вешайте трубку, пока их не увидите."
@@ -3443,10 +3519,15 @@ lessons:
                 checks:
                   - label: "el fondo"
                     re: "\\b(llevabamos|estabamos|estaba|llevaba|haciamos|hacia|habia)\\b"
+                    mean: [imperfecto]
                   - label: "lo que notó"
                     re: "\\b(dijo|dolia|mare\\w+|se le (nublo|fue)|calor|blanco|palido|sed|cansado|sudaba)\\b"
+                    mean: [salud, dijo]
+                    also: 'dol* | mar* | nubl* | calor | blanc* | palid* | sed | sud*'
                   - label: "el hecho"
                     re: "\\b(de repente|de pronto|se (desmayo|cayo)|cuando|entonces)\\b"
+                    mean: [pasado, giro]
+                    also: 'desmay* | cay*'
                 sample: "Llevábamos una hora en la cola, al sol. Dijo que tenía mucho calor, se quedó blanco y, de repente, se desmayó."
                 sample_ru: "Мы уже час стояли в очереди на солнце. Он сказал, что ему очень жарко, побледнел и вдруг упал в обморок."
             - say: "¿Sabe si había comido o dormido? | Не знаете, ел ли он, спал ли?"
@@ -3455,10 +3536,14 @@ lessons:
                 format: ""
                 words: [5, 45]
                 checks:
-                  - label: "«haber + participio»"
+                  - label: 'причина: por no haber desayunado…, porque…'
                     re: "\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b"
+                    mean: [motivo]
+                    also: 'haber(me|te|se|nos|os|l[oae]s?)* (\w+ ){0,2}{participio} | {duda} | por (no )?\w+'
                   - label: "un detalle"
                     re: "\\b(cafe|desayun\\w+|noche|horas?|cen\\w+|agua|trabaj\\w+|ayer|esta mañana|vuelo|estudi\\w+|dorm\\w+|com\\w+)\\b"
+                    mean: [comida, bebida, cuando_paso]
+                    also: 'noch* | hora* | trabaj* | vuel* | estudi* | dorm* | dur*'
                 sample: "Salió de casa sin haber desayunado. Y anoche trabajó hasta las tres."
                 sample_ru: "Он вышел из дома, не позавтракав. А вчера работал до трёх ночи."
             - say: "¿Y usted cómo está? Tiene peor color que él. | А вы как? Вид у вас хуже, чем у него."
@@ -3484,12 +3569,20 @@ lessons:
               checks:
                 - label: "primero, la calma"
                   re: "\\b(esta (bien|mejor|tranquilo|despierto|conmigo)|no te (asustes|preocupes)|tranquila|no es grave|susto)\\b"
+                  mean: [calma]
+                  also: 'est* (\w+ )?(bien|mejor|tranquil* | despiert* | conmigo) | sust*'
                 - label: "qué pasó"
                   re: "\\b(desmay\\w+|se cayo|se mareo|\\bhaber(me|te|se|lo|la|le|nos|os|los|las|les)* \\w*(ado|ido|to|cho)\\b)\\b"
+                  mean: [pasado]
+                  also: 'desmay* | cay* | mare* | {perfecto} | haber*'
                 - label: "qué ha dicho la doctora"
                   re: "\\b(la doctora|el medico|la medica|dice que|ha dicho|le (han|ha) (dado|dicho|puesto|mandado))\\b"
+                  mean: [medico, dijo]
+                  also: 'dic* | (le )?(han|ha) \w+'
                 - label: "qué viene ahora"
                   re: "\\b(esta tarde|esta noche|mañana|luego|dentro de|le dan el alta|le dan de alta|vamos|salimos|lo llevo|te llam\\w+|a las)\\b"
+                  mean: [cuando_sera]
+                  also: 'alta | vamos | sal* | llev* | llam*'
               sample: "Hola, Carla: Hugo está bien, lo tengo al lado comiéndose mis galletas. Esta mañana se ha desmayado en la cola del museo por no haber desayunado. No se ha dado ningún golpe. La doctora dice que es cansancio y calor, nada más. Le dan de alta esta tarde y lo llevo a casa. Dice que no te lo cuente, así que tú no sabes nada. Te llamamos a las ocho."
               sample_ru: "Привет, Карла! У Хуго всё хорошо, он рядом и ест моё печенье. Утром он упал в обморок в очереди в музей: не позавтракал. Он не ударился. Врач говорит, это усталость и жара, больше ничего. Сегодня днём его выпишут, и я отвезу его домой. Он просит тебе не рассказывать, так что ты ничего не знаешь. Позвоним в восемь."
               simple: "Hola, Carla: No te preocupes, Hugo está bien. Hoy hacía mucho calor y se desmayó en la calle. Fue por no haber comido ni dormido bien. Vino una ambulancia muy rápido y ahora estamos en el hospital. La doctora ha dicho que no es grave. Tiene que descansar tres días y beber mucha agua. Esta tarde vamos a su casa. Te llamo luego. Un abrazo."

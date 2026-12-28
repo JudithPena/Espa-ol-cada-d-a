@@ -174,7 +174,7 @@ def compose_passes(it: dict, text: str) -> list[bool]:
             ok = ok and any(flat.startswith(_flat(p).rstrip() + " ") for p in c["starts"])
         if c["re"]:
             ok = ok and bool(re.search(c["re"], flat.strip()))
-        out.append(ok)
+        out.append(ok or bool(c.get("ask")) and "?" in text)
     return out
 
 

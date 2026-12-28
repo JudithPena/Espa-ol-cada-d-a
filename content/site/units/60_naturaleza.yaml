@@ -2197,16 +2197,23 @@ lessons:
               words: [55, 170]
               sentences: 5
               checks:
-                - label: "который с предлогом"
+                - label: 'связка о месте: el pueblo en el que…, donde…'
                   re: "\\b((en|con|de|por|para|a|desde|sin) (el|la|los|las) que|(del|al) que|(con|de|a|para) quien(es)?)\\b"
+                  also: '((en|con|de|por|para|a|desde|sin|sobre|hacia|entre|hasta) (el|la|los|las) (que|cual|cuales)|(del|al) (que|cual)|(con|de|a|para|por|en) quien(es)?) | donde | cuy[oa]s? | \w+ que (\w+ )?(es|esta|hay|tiene|me|tenia|era|visite|vi|queda|huele) | el cual | la cual'
                 - label: "donde или cuyo"
                   re: "\\b(donde|cuyo|cuya|cuyos|cuyas)\\b"
+                  also: 'donde | cuy[oa]s? | (en|a|de|por|desde) (el|la|los|las) (que|cual) | adonde'
                 - label: "где находится"
                   any: [norte, sur, noroeste, lejos, cerca, orilla, medio, encima, debajo, rodeado, rodeada, situado, situada, junto]
+                  mean: [lugar, situacion]
                 - label: "природа"
                   any: ["río", mar, lago, bosque, "montaña", "montañas", colina, cascada, playa, "árbol", "árboles", huerto, sierra, "bahía", hojas]
+                  mean: [naturaleza]
+                  also: 'vistas | agua | aire | mariposa* | vaca* | animales'
                 - label: "почему"
                   any: [porque, "por eso", para]
+                  mean: [motivo, fin]
+                  also: 'me (gusta|recuerda|encanta|siento|relaja|trae)* | siempre'
               sample: "Hay un lugar al que vuelvo cada verano: la casa de mi abuela, en medio de un bosque. Está rodeada de árboles cuyas raíces han levantado el camino. A lo lejos se oye un tren, siempre a la misma hora. Allí vive un gato que no es de nadie y con el que compartimos el desayuno. Una vez, cuando tenía seis años, me perdí y me encontró él. Ya no hay luz ni agua caliente, pero vuelvo porque es el único sitio en el que nadie me pregunta qué voy a hacer mañana."
               sample_ru: "Есть место, куда я возвращаюсь каждое лето: дом бабушки посреди леса. Он окружён деревьями, корни которых приподняли тропинку. Вдали слышен поезд, всегда в один и тот же час. Там живёт ничей кот, с которым мы делим завтрак. Однажды, когда мне было шесть, я заблудилась, и нашёл меня он. Там уже нет ни света, ни горячей воды, но я возвращаюсь: это единственное место, где никто не спрашивает, что я буду делать завтра."
 
@@ -2434,8 +2441,11 @@ lessons:
                 checks:
                   - label: "место"
                     any: [lago, playa, bosque, "río", "montaña", cascada, colina, pueblo, parque, cueva, "bahía", isla]
+                    mean: [naturaleza]
+                    also: 'pueblo* | parque* | aldea | casa | sitio | lugar'
                   - label: "где"
                     any: [cerca, lejos, norte, sur, noroeste, "kilómetros", minutos, horas, junto, "detrás", medio]
+                    mean: [lugar, situacion, duracion]
                 sample: "Conozco un lago solitario en medio del bosque, a media hora de aquí."
                 sample_ru: "Знаю безлюдное озеро посреди леса, в получасе отсюда."
             - say: "¡Suena bien! ¿Hay animales salvajes? | Звучит отлично! А дикие животные есть?"
@@ -2459,6 +2469,8 @@ lessons:
                 checks:
                   - label: "ответ"
                     any: [claro, vale, "sí", "no", siento, puedo, voy, vamos, tengo, "gustaría", encantado, encantada]
+                    mean: [si_no, de_acuerdo, rechazo]
+                    also: 'siento | puedo | voy | vamos | tengo | gustaria | encantad[oa] | me apunto'
                 sample: "Claro, voy con usted. Hoy no tengo nada que hacer y el perro necesita pasear."
                 sample_ru: "Конечно, пойду с вами. Сегодня мне нечего делать, а собаке нужна прогулка."
             - say: "¡Qué suerte! ¿Y de quién es ese perro que nos sigue? | Вот удача! А чья это собака, что за нами идёт?"
@@ -2475,12 +2487,19 @@ lessons:
               checks:
                 - label: "где и как дойти"
                   any: ["está", situado, situada, camino, "kilómetros", minutos, hora, horas, norte, sur, noroeste]
-                - label: "который с предлогом, donde или cuyo"
+                  mean: [situacion, camino, duracion]
+                  also: 'esta | sendero | camin* | kilometro* | lleg*'
+                - label: 'связка о месте: el camino por el que…, donde…'
                   re: "\\b((en|con|de|por|para|a|desde|sin) (el|la|los|las) que|(del|al) que|(con|de|a) quien|cuy(o|a|os|as)|donde)\\b"
+                  also: '((en|con|de|por|para|a|desde|sin|sobre|entre|hasta) (el|la|los|las) (que|cual|cuales)|(del|al) (que|cual)|(con|de|a|para) quien) | donde | cuy[oa]s? | \w+ que (\w+ )?(es|esta|hay|tiene|me|tenia|era|sube|baja|va|lleva|llega|cruza|vi|pasa)'
                 - label: "растения и животные"
                   any: ["árbol", "árboles", flores, arbusto, arbustos, hojas, ramas, "raíces", mariposa, mariposas, "pájaros", vacas, bicho, bichos, osos, peces, focas, huerto]
+                  mean: [naturaleza]
+                  also: 'arbusto* | ram(a|as) | raic* | mariposa* | vaca* | bicho* | oso* | pez | peces | foca* | cabra* | oveja* | ciervo* | zorro* | aguila* | insecto* | ardilla* | lobo* | animal* | planta* | crec* | vive* | seta*'
                 - label: "запрет или совет"
                   re: "\\bno (de|se|toque|toquen|lleve|lleven|alimente|alimenten|deje|dejen|entre|haga|corra|se \\w+)\\b|\\b(lleve|traiga|tenga|mire|siga|vaya|espere)\\b"
+                  mean: [no_usted, no_tu, consejo, imperativo]
+                  also: '(no )?se (puede*|debe*|permite*|recomienda*|ruega*|prohibe*|admite*) | hay que'
               sample: "La bahía del Silencio está a doce kilómetros del pueblo, al noroeste. Se llega por un camino plano por el que apenas pasa gente. En la orilla hay arbustos cuyas flores huelen a miel y, con suerte, verá alguna foca. El agua es honda desde el principio, así que no se bañe si no sabe nadar. No alimente a los pájaros: después quieren conocer a su familia. Vaya por la mañana y lleve un jersey. Y no se lo cuente a nadie."
               sample_ru: "Бухта Тишины — в двенадцати километрах от деревни, на северо-запад. Туда ведёт ровная дорога, по которой почти никто не ходит. На берегу растут кусты, цветы которых пахнут мёдом, и, если повезёт, увидите тюленя. Глубоко сразу, поэтому не купайтесь, если не умеете плавать. Не кормите птиц: потом они захотят познакомиться с вашей семьёй. Идите утром и возьмите свитер. И никому не рассказывайте."
 

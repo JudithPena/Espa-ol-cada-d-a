@@ -246,10 +246,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: ponerse
+                - label: 'какими вы стали: me puse…'
                   re: "\\bme pus(e|o)\\b|\\bme he puesto\\b|\\bse pus(o|ieron)\\b|\\bnos pusimos\\b"
+                  also: '(me|se|nos|te) (puse|pus* | he puesto|quede|quedo|quedamos|senti|sentia) | sent(i|ia) | estaba | roj[oa] | nervios* | vergüenza'
                 - label: quedarse
                   re: "\\b(me quede|me he quedado|se quedo|se quedaron|nos quedamos)\\b"
+                  mean: [final]
+                  also: '(me|se|nos) (qued* | he quedado) | termin* | acab*'
               sample: "En la boda de mi prima me quedé dormido durante el discurso del novio. Me desperté y aplaudí. No había terminado. Me puse rojo y todos se quedaron callados."
               sample_ru: "На свадьбе кузины я уснул во время речи жениха. Проснулся и захлопал. Он ещё не закончил. Я покраснел, а все замолчали."
 
@@ -886,10 +889,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "hacerse или llegar a ser"
+                - label: 'кем стали: se hizo…, llegó a ser…'
                   re: "\\b(se hizo|se hicieron|se ha hecho|llego a ser|se convirtio en|se ha convertido en)\\b"
-                - label: volverse
+                  mean: [cambio]
+                - label: 'что изменилось: se volvió…'
                   re: "\\b(se volvio|se ha vuelto|se volvieron)\\b"
+                  mean: [cambio]
+                  also: 'se (cas* | mud* | fue) | {profesion} | trabaj* | viv* | es | ahora'
               sample: "El peor de la clase se hizo profesor y ahora pone suspensos. La más callada llegó a ser actriz. Y mi mejor amigo se volvió muy serio cuando abrió un circo."
               sample_ru: "Худший ученик стал учителем и теперь ставит двойки. Самая тихая стала актрисой. А мой лучший друг стал очень серьёзным, когда открыл цирк."
 
@@ -1182,6 +1188,8 @@ lessons:
                   re: "\\b(injust\\w+|imposible\\w*|impaciente\\w*|irresponsable\\w*|desorganizad\\w+|desordenad\\w+|indecis\\w+|insegur\\w+|ilegal\\w*|deshonest\\w+|irregular\\w*|inutil\\w*|incapa\\w+)\\b(.|\\n)*\\b(injust\\w+|imposible\\w*|impaciente\\w*|irresponsable\\w*|desorganizad\\w+|desordenad\\w+|indecis\\w+|insegur\\w+|ilegal\\w*|deshonest\\w+|irregular\\w*|inutil\\w*|incapa\\w+)\\b"
                 - label: "пример"
                   any: [porque, siempre, nunca, "una vez", cuando]
+                  mean: [motivo, habito]
+                  also: 'una vez | cuando | grit* | llor* | peg* | castig* | rob* | jamas | por ejemplo'
               sample: "Mi jefe es desorganizado: perdió la oficina el primer día. Es impaciente, siempre pregunta por el informe antes de pedirlo. Y es tan indeciso que lleva seis años a punto de despedirme."
               sample_ru: "Мой начальник неорганизованный: в первый же день он потерял офис. Он нетерпелив: всегда спрашивает про отчёт раньше, чем его закажет. И такой нерешительный, что уже шесть лет вот-вот меня уволит."
 
@@ -2408,10 +2416,13 @@ lessons:
               checks:
                 - label: "тогда"
                   re: "\\b(era|tenia|llevaba|parecia|hablaba)\\b"
-                - label: "стал"
+                  mean: [imperfecto, descripcion_antes]
+                - label: 'каким стал: se volvió…, se hizo…'
                   re: "\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|me hice|me volvi|me quede|me puse)\\b(.|\\n)*\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|me hice|me volvi|me quede|me puse)\\b"
+                  mean: [cambio]
                 - label: "внешность"
                   any: [pelo, cabello, flaco, flaca, grueso, estatura, ojos, barba, peinado, alto, alta, bajo, baja, joven, gafas, atractivo, atractiva]
+                  mean: [aspecto, ropa]
                 - label: "характер"
                   any:
                     - vago
@@ -2435,8 +2446,12 @@ lessons:
                     - independiente
                     - comunicativo
                     - comunicativa
+                  mean: [caracter]
+                  also: 'vag[oa] | hablador* | torpe | despistad[oa] | impacient* | pacien* | modest[oa] | tolerant* | independient* | comunicativ[oa] | caracter'
                 - label: "теперь"
                   any: [ahora, hoy, "todavía", sigue, fondo]
+                  mean: [ahora, todavia]
+                  also: 'en el fondo | siempre'
               sample: "Cuando conocí a mi amigo Luis, no tenía más que dieciocho años y una barba de tres pelos. Era hablador, vago y muy despistado: una vez fue a un examen en otra ciudad. Todos nos reímos y él se puso rojo. Luego se quedó sin trabajo, vendió la moto y abrió una barbería. Se volvió más serio y se hizo mayor de golpe. Ahora tiene la barba larga y tres empleados. Pero en el fondo es el mismo: el sábado me cortó el pelo y se olvidó de la parte de atrás."
               sample_ru: "Когда я познакомился со своим другом Луисом, ему было всего восемнадцать, и борода у него была в три волоска. Он был болтливый, ленивый и очень рассеянный: однажды поехал на экзамен в другой город. Все смеялись, а он покраснел. Потом он остался без работы, продал мотоцикл и открыл барберию. Стал серьёзнее и разом повзрослел. Теперь у него длинная борода и трое подчинённых. Но по сути он прежний: в субботу постриг меня и забыл про затылок."
 
@@ -2692,6 +2707,7 @@ lessons:
                 checks:
                   - label: "комплимент"
                     re: "\\b(pareces|parece) mas joven\\b|\\bte veo (muy )?bien\\b|\\bestas (muy )?(bien|igual|guapo)\\b"
+                    also: '(parec* | te veo|estas|se te ve|tienes) (\w+ ){0,3}\w+ | no has cambiado | que (bien|guap[oa]|joven|alegria) | guap[oa] | joven'
                 sample: "¡Hola! ¡Pareces más joven de lo que eres!"
                 sample_ru: "Привет! Ты выглядишь моложе своих лет!"
             - say: "¿No me reconoces? ¡Me quedé calvo! | Не узнаёшь? Я облысел!"
@@ -2715,8 +2731,12 @@ lessons:
                 checks:
                   - label: "изменение"
                     re: "\\b(me he vuelto|me volvi|me he hecho|me hice|me he quedado|me quede|he cambiado|ya no)\\b"
+                    mean: [cambio]
+                    also: 'ya no | ahora | {dejar} | antes'
                   - label: "прежнее"
                     any: [sigo, fondo, "todavía", igual, mismo, misma, siempre]
+                    mean: [todavia]
+                    also: 'fondo | igual | mism[oa]s? | siempre | como antes | no he cambiado'
                 sample: "Me he vuelto más tranquilo, pero en el fondo sigo igual de vago."
                 sample_ru: "Я стал спокойнее, но в глубине души всё такой же ленивый."
             - say: "¡Ese es mi amigo! Oye… ¿cómo te llamabas? | Узнаю друга! Слушай… а как тебя звали?"
@@ -2733,14 +2753,21 @@ lessons:
               checks:
                 - label: "стал"
                   re: "\\b(se hizo|se volvio|se puso|se quedo|se convirtio|llego a ser|se ha vuelto|se ha hecho|se ha quedado)\\b"
+                  mean: [cambio]
                 - label: "раньше"
                   re: "\\b(era|tenia|llevaba|parecia)\\b"
+                  mean: [imperfecto, descripcion_antes]
                 - label: "внешность"
                   any: [pelo, cabello, calvo, flaco, grueso, barba, ojos, gafas, peinado, joven, estatura, atractivo]
+                  mean: [aspecto]
                 - label: "характер"
                   any: [despistado, vago, hablador, callado, majo, torpe, serio, responsable, irresponsable, organizado, desorganizado, tranquilo, "corazón"]
+                  mean: [caracter]
+                  also: 'corazon | despistad[oa] | torpe | caracter'
                 - label: "прежнее"
                   any: [sigue, fondo, "todavía", igual, mismo]
+                  mean: [todavia]
+                  also: 'fondo | igual | mism[oa]s? | siempre | no ha cambiado | como (antes|siempre)'
               sample: "¡Hola a todos! ¿Os acordáis de Fermín, el que tenía el pelo hasta los hombros y llegaba siempre a otra clase? Se quedó calvo y se hizo piloto. Sí, piloto. Era flaco y ahora es más grueso, pero parece más joven de lo que es. Se ha vuelto muy organizado: lleva tres relojes. En el fondo sigue igual de majo y de despistado. Me abrazó diez minutos y me llamó Carlos. Yo no me llamo Carlos. Por cierto, ¿alguien ha volado con él?"
               sample_ru: "Всем привет! Помните Фермина, у которого волосы были до плеч и который вечно приходил не на ту пару? Он облысел и стал пилотом. Да, пилотом. Он был тощим, теперь потолще, но выглядит моложе своих лет. Стал очень организованным: носит трое часов. А по сути всё такой же славный и рассеянный. Обнимал меня десять минут и называл Карлосом. Меня зовут не Карлос. Кстати, кто-нибудь с ним летал?"
 

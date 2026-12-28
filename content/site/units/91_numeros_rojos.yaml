@@ -244,10 +244,13 @@ lessons:
               checks:
                 - label: "lo que haces por ella"
                   re: "\\bpor (el|ella|ellos|ellas|ti|usted|mi \\w+)\\b"
+                  also: 'por (el|ella|ellos|ellas|ti|usted|\w+)'
                 - label: "ni por mil euros"
                   re: "\\b(por (nada|mil|un millon|cien|todo el|dinero|ningun)|ni por)\\b"
-                - label: "por dónde vive"
+                  also: 'por (nada|mil|un millon|cien|todo|dinero|ningun\w*|\w+ euros) | ni (por|loc\w*|en broma) | jamas | nunca haria | no \w+ria'
+                - label: 'где живёт: por el centro, por la estación…'
                   re: "\\bvive[ns]?( \\w+)? por\\b|\\bpor (el|la|los|las) (centro|barrio|estacion|mercado|playa|puerto|parque|norte|sur|afueras)\\b"
+                  also: 'viv* (\w+ ){0,3}(por|en|cerca|al) | por (el|la|los|las|\w+) \w+ | cerca de*'
               sample: "Por mi abuela aprendí a jugar al bingo. Los domingos canto por ella los números, porque ya no los ve. No cambiaría esas tardes ni por mil euros. Vive por el mercado y siempre gana ella."
               sample_ru: "Ради бабушки я научился играть в лото. По воскресеньям я объявляю числа за неё, потому что она их уже не видит. Эти вечера я не променяю и на тысячу евро. Живёт она где-то у рынка, и выигрывает всегда она."
       - recap:
@@ -498,10 +501,14 @@ lessons:
               checks:
                 - label: "qué ha subido"
                   re: "\\b(se (ha|han) (incrementado|duplicado|elevado)|se (incremento|duplico|elevo|incrementaron|duplicaron|elevaron)|ha subido|han subido|subio|subieron|ha crecido|han crecido|crecio|aument\\w+|ha aumentado)\\b"
+                  also: '(se )?(ha|han) (incrementado|duplicado|elevado|triplicado|multiplicado|subido|crecido|aumentado|mejorado) | (sub|crec|aument|increment|duplic|elev|triplic|multiplic|mejor|gan|engord)\w* | cada vez (mas|mejor) | hay mas | mas que'
                 - label: "qué ha bajado o se ha estancado"
                   re: "\\b(estanc\\w+|ha bajado|han bajado|bajo|bajaron|disminu\\w+|se (ha|han) reducido|cayo|ha caido)\\b"
+                  also: '(estanc|baj|disminu|reduc|redu|ca(yo|id)|desc|empeor|perd|paraliz|mur|qued)\w* | cada vez (menos|peor) | hay menos | menos que | sigue* igual | no ha\w* cambiado | igual | se mantien*'
                 - label: "una cifra"
                   re: "\\b(\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|quince|veinte|cien|mil|ninguna|cero|doble|mitad)\\b"
+                  mean: [cifra]
+                  also: 'ningun* | cero | {numero}'
               sample: "En cinco años el número de plantas de mi balcón ha bajado de doce a una. Es de plástico. Las visitas de mi madre se han duplicado, porque quiere verla. Mi interés por la jardinería se ha estancado en «algún día»."
               sample_ru: "За пять лет число растений у меня на балконе упало с двенадцати до одного. Оно пластмассовое. Мамины визиты участились вдвое: она хочет на него посмотреть. Мой интерес к садоводству застрял на «когда-нибудь»."
       - recap:
@@ -666,10 +673,14 @@ lessons:
               checks:
                 - label: cifras
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                  also: '{cifra}'
+                  times: 2
                 - label: "por, en o de"
                   re: "\\b(por|en|se me (fue|fueron|han ido)|gast\\w+|cost\\w+|pagu\\w+)\\b"
-                - label: "se eleva a, el gasto mayor, faltan"
+                  also: 'por | en | se me \w+ | (gast|cost|pag)\w* | {dinero}'
+                - label: 'итог или сюрприз: en total…, el gasto mayor…, me sobran…'
                   re: "\\b(se eleva\\w*|se elevo|el gasto mayor|el mayor gasto|en total|faltan?|sobran?|casi la mitad|la mitad|me quedan?)\\b"
+                  also: 'elev* | gasto mayor | mayor gasto | en total | falt* | sobr* | casi | mitad | qued* | sum* | total | lo que mas | {superlativo} | sorpres* | {contraste}'
               sample: "Mis gastos de septiembre se elevan a 940 €: 600 por el piso, 210 por la comida y 90 por el dentista. Los otros 40 son un misterio. He mirado los bolsillos, el banco y al perro. El perro lleva un collar nuevo."
               sample_ru: "Мои расходы за сентябрь составили 940 €: 600 за квартиру, 210 за еду и 90 за стоматолога. Ещё 40 — загадка. Я проверил карманы, банк и пса. На псе новый ошейник."
       - recap:
@@ -1176,12 +1187,16 @@ lessons:
               words: [16, 100]
               sentences: 3
               checks:
-                - label: "qué entiendes"
+                - label: 'что для вас роскошь: entiendo por lujo…, para mí…'
                   re: "\\b(entiendo por|entendemos por|por lujo entiendo|para mi)\\b"
+                  mean: [opinion]
+                  also: 'entiend* | entend* | luj* (\w+ ){0,3}es | para mi | consider* | el lujo'
                 - label: "por qué lucharías"
                   re: "\\b(luch\\w+ por|pel\\w+ por|dar\\w* algo por|preocup\\w+ por)\\b"
+                  also: '(luch|pele|pelear|dar|preocup|hari|sacrific|defend|trabaj)\w* (\w+ ){0,4}por | {condicional} (\w+ ){0,4}por'
                 - label: "una frase con por"
                   re: "\\bpor (lo menos|suerte|otra parte|desgracia|lo visto|decir algo)\\b"
+                  also: 'por (lo menos|suerte|otra parte|desgracia|lo visto|decir algo|otro lado|supuesto|ejemplo|fin|cierto)'
               sample: "Yo entiendo por lujo una toalla caliente y nadie llamando a la puerta. Lucharía por una siesta de dos horas, de las de persiana bajada. Por suerte, mi sofá piensa igual que yo. Por lo menos, nunca me ha llevado la contraria."
               sample_ru: "Под роскошью я понимаю тёплое полотенце и чтобы никто не стучал в дверь. Я бы боролся за двухчасовую сиесту с опущенными шторами. К счастью, мой диван со мной согласен. По крайней мере, он мне ни разу не возразил."
       - recap:
@@ -1590,10 +1605,15 @@ lessons:
               checks:
                 - label: gratis
                   re: "\\b(gratis|regal\\w+|sin pagar|no me cobr\\w+|me (lo|la|los|las) dieron)\\b"
+                  also: 'gratis | regal* | sin pagar | no me cobr* | me l[oa]s? dier* | gratuit* | invit* | cero euros'
                 - label: "cuánto te costó"
                   re: "\\b(cost\\w+|pagu\\w+|gast\\w+|euros?|por \\w+ euros|sal\\w+ (caro|cara|por)|un ojo)\\b"
+                  mean: [dinero]
+                  also: 'caro | cara | un ojo | {cifra} | nada'
                 - label: "si repetirías"
                   re: "\\b(repet\\w+|volveria|otra vez|nunca mas|no lo haria|lo haria|la proxima|a caballo regalado|diria que)\\b"
+                  mean: [volver]
+                  also: 'repet* | nunca mas | lo (haria|repetiria) | proxim* | a caballo regalado | diria que | no | si | otra vez'
               sample: "Una vecina me regaló un gatito. Era gratis. En un año me ha costado un sofá, dos cortinas, cuatro noches de hotel cuando nos fuimos a la boda y un veterinario que ya nos invita a su cumpleaños. A caballo regalado… Repetiría mañana."
               sample_ru: "Соседка подарила мне котёнка. Бесплатно. За год он обошёлся мне в диван, две шторы, четыре ночи кошачьей гостиницы, когда мы ездили на свадьбу, и ветеринара, который уже зовёт нас на свой день рождения. Дарёному коню… Повторил бы хоть завтра."
       - recap:
@@ -1769,12 +1789,16 @@ lessons:
               checks:
                 - label: "el año corto"
                   re: "\\ben el \\d\\d\\b|\\ben el (noventa|ochenta|setenta)\\b"
+                  also: 'en (el|la|los|las)? ?(\d\d|noventa|ochenta|setenta|sesenta|dos mil)( \w+)* | en el (\d\d|\w+enta \w+)'
                 - label: "un porcentaje"
                   re: "\\b(el|un) (\\w+ )?\\w+ por ciento\\b|\\b(el|un) \\d+\\b(?! de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre))"
+                  also: '(\d+|\w+) por ciento | el \d+ | porcentaj* | la mitad'
                 - label: "entre los dos, entre los tres"
                   re: "\\bentre (los|las) (dos|tres|cuatro|cinco|seis)\\b"
+                  also: 'entre (los|las|todos|todas) (\w+) | entre \w+ y \w+'
                 - label: "las veinticuatro horas"
                   re: "\\blas (veinticuatro|24) horas\\b"
+                  also: '(veinticuatro|24) horas | todo el dia | dia y noche | a todas horas'
               sample: "Nací en el 90 con cuatro kilos y mucha prisa. El 60 % de mi infancia la pasé debajo de una mesa. En el 98 mi hermana y yo cocinamos una tarta entre las dos; los bomberos fueron muy amables. Ahora tengo gemelos, así que trabajo las veinticuatro horas."
               sample_ru: "Я родилась в 90-м, с весом четыре кило и в большой спешке. Шестьдесят процентов детства провела под столом. В 98-м мы с сестрой вдвоём испекли торт; пожарные были очень любезны. Теперь у меня близнецы, так что я работаю круглые сутки."
       - recap:
@@ -2321,8 +2345,12 @@ lessons:
                 checks:
                   - label: agradeces
                     re: "\\b(gracias|agradezco|agradecemos|amable|generos\\w+)\\b"
+                    mean: [gracias]
+                    also: 'amabl* | generos*'
                   - label: "a cambio"
                     re: "\\b(a cambio|que pide|que quiere|casi nada|que (es|seria) (ese|lo)|condicion\\w*)\\b"
+                    also: 'a cambio | que (quier* | pid* | espera* | tengo que|hay que) | nada a cambio | condicion*'
+                    ask: true
                 sample: "Le agradezco la oferta. ¿Y qué es ese «casi nada» que pide a cambio?"
                 sample_ru: "Спасибо за предложение. А что это за «почти ничего», которое вы просите взамен?"
             - say: "Un pequeño patrocinio. En la fachada, en letras de dos metros: «Hotel Universo, by Ferrer». | Небольшое спонсорство. На фасаде, буквами по два метра: «Hotel Universo, by Ferrer»."
@@ -2333,8 +2361,12 @@ lessons:
                 checks:
                   - label: "pones el límite"
                     re: "\\b(no es negociable|no se (toca|vende|cambia)|no puede ser|ni hablar|imposible|el nombre no|la fachada no|eso no)\\b"
+                    mean: [rechazo]
+                    also: 'negociabl* | no se \w+ | no (puede|podemos) | {prohibido}'
                   - label: "ofreces otra cosa"
                     re: "\\b(puedo ofrecerle|podemos ofrecerle|le ofrezco|le ofrecemos|podriamos|podria|que le parece|en cambio|lo que si|a cambio|una (placa|mesa|cena|habitacion))\\b"
+                    mean: [propuesta, condicional]
+                    also: 'ofrec* | en cambio | lo que si | a cambio | (una|un) (placa|mesa|cena|habitacion|foto|visita|copia|descuento|regalo|retrato|cuadro|rincon) | podemos'
                 sample: "El nombre no es negociable. Lo que sí puedo ofrecerle es una placa pequeña en la mesa cuatro."
                 sample_ru: "Название не обсуждается. А вот что я могу вам предложить, так это маленькую табличку на столике номер четыре."
             - say: "¿En una mesa? Mi nombre está en tres hoteles y en un campo de golf. Fírmeme hoy y no discutimos. | На столике? Моё имя — на трёх отелях и одном поле для гольфа. Подпишите сегодня, и спорить не о чем."
@@ -2344,9 +2376,12 @@ lessons:
                 words: [6, 45]
                 checks:
                   - label: "pides tiempo"
-                    re: "\\b(dejeme|pensar\\w*|hasta (el|manana|la)|hoy no|no firmo|otro dia|manana|unos dias|tiempo|jueves)\\b"
+                    re: '\b(dejeme|pensar\w*|hasta (el|mañana|la)|hoy no|no firmo|otro dia|mañana|unos dias|tiempo|jueves)\b'
+                    also: 'dej(em|en|am)* | pens* | hasta (el|mañana|la|\w+) | hoy no | no firm* | otro dia | mañana | unos dias | tiempo | {dia_semana} | {cuando_sera}'
                   - label: "una razón"
                     re: "\\b(porque|por|como|es que|ya que|tengo que|quiero|antes|primero)\\b"
+                    mean: [motivo]
+                    also: 'por | como | tengo que | quier* | antes | primer*'
                 sample: "Hoy no firmo nada. Déjeme pensarlo hasta el jueves, porque antes quiero hablar con el pueblo."
                 sample_ru: "Сегодня я ничего не подпишу. Дайте подумать до четверга: сначала я хочу поговорить с деревней."
             - say: "El pueblo. Cuatro gatos. En fin, el jueves. ¿Queda coliflor? | Деревня. Полторы калеки. Ладно, до четверга. Цветная капуста ещё есть?"
@@ -2603,10 +2638,16 @@ lessons:
               checks:
                 - label: "el optimista"
                   re: "\\b(color de rosa|saldremos adelante|ganga|seguro que|asi (pasearemos|andamos|vamos|podemos|hacemos)|menos mal|por suerte|no pasa nada|que bien|tranquil\\w+|genial|perfecto)\\b"
+                  mean: [bueno, calma, que_bien]
+                  also: 'rosa | adelante | gang* | seguro que | asi | menos mal | por suerte | perfect* | {futuro}'
                 - label: "el pesimista"
                   re: "\\b(muy negro|ojo de la cara|no gan\\w+ para sustos|nunca|jamas|se acabo|por desgracia|va a costar|costara|no tiene arreglo|ya te lo dije|por las nubes|muerto|imposible|peor)\\b"
+                  mean: [malo, que_mal, rechazo]
+                  also: 'negr* | cara | sust* | jamas | nunca | se acabo | por desgracia | cost* | arregl* | dij* | nubes | muert* | imposibl* | peor'
                 - label: "el final"
                   re: "\\b(al final|entonces|gasolina|resulta que|arranc\\w+|mecanic\\w+|llave|a pie|andando|autobus|empuj\\w+)\\b"
+                  mean: [final]
+                  also: 'gasolin* | result* | arranc* | mecanic* | llav* | a pie | andand* | autobus | empuj*'
               sample: "—Lo veo muy negro. El arreglo nos va a costar un ojo de la cara. —¡Qué va! Así vamos andando y vemos el río. —Está lloviendo. —Pues el río estará precioso. Al final vino el mecánico, miró y dijo: «Le falta gasolina». Los dos dijeron a la vez: «Ya te lo decía yo»."
               sample_ru: "— Дело дрянь. Ремонт обойдётся нам в бешеные деньги. — Да ладно! Зато пойдём пешком и посмотрим на реку. — Идёт дождь. — Значит, река будет прекрасна. В конце концов пришёл механик, посмотрел и сказал: «Бензина нет». Оба одновременно сказали: «Я же говорил»."
       - recap:
@@ -3045,10 +3086,13 @@ lessons:
                 format: ""
                 words: [4, 35]
                 checks:
-                  - label: "el verbo"
+                  - label: 'динамика: se han duplicado, han subido…'
                     re: "\\bse (han? )?(duplic\\w+|elev\\w+|increment\\w+|estanc\\w+)\\b"
+                    also: '(se )?(han? )?(\w+ )?(duplic|elev|increment|estanc|sub|baj|aument|disminu|reduc|redu|crec|dobl|mejor|empeor|mantien|mantuv)\w*'
                   - label: "de qué hablas"
                     re: "\\b(gastos?|ingresos|reservas|precios?|dinero|huespedes|desayunos|todo)\\b"
+                    mean: [dinero]
+                    also: 'gast* | ingres* | reserv* | preci* | huesped* | desayun* | todo | client* | visit* | beneficio*'
                 sample: "En agosto los ingresos se duplicaron, y los gastos también."
                 sample_ru: "В августе доходы удвоились, и расходы тоже."
             - say: "¿Y por qué no cerráis? Eso me lo va a preguntar seguro. | А почему вы не закрываетесь? Он точно спросит."
@@ -3057,10 +3101,14 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "una razón con por"
+                  - label: 'причина: por la nieve…, porque…'
                     re: "\\bpor (?!que\\b)\\w+"
+                    mean: [motivo]
+                    also: 'por (?!que)\w+ | {duda}'
                   - label: "dos ideas"
                     re: "\\b(y|ademas|tambien|porque|por otra parte)\\b"
+                    mean: [adicion]
+                    also: 'y | tambien | porque | por otra parte | {contraste}'
                 sample: "Por la gente que vuelve y por Pilar, porque nadie se atreve a decírselo."
                 sample_ru: "Из-за людей, которые возвращаются, и из-за Пилар: никто не решается ей это сказать."
             - say: "Eso último lo quito. Lo lee ella. | Последнее я уберу. Она это прочтёт."
@@ -3076,12 +3124,20 @@ lessons:
               checks:
                 - label: "cuánto costó"
                   re: "\\b(cost\\w+|pagu\\w+|por \\w+ euros|euros|un ojo de la cara|ganga|gratis|regal\\w+|por las nubes)\\b"
+                  mean: [dinero]
+                  also: 'un ojo | gang* | gratis | regal* | nubes'
                 - label: "por qué la tienes"
                   re: "\\b(por|porque)\\b"
+                  mean: [motivo]
+                  also: 'por'
                 - label: "la que no tiene precio"
                   re: "\\b(no tiene precio|no (la|lo) (venderia|cambiaria|cambio)|ni por|vale mas|recuerd\\w+|era de mi|abuel\\w+|madre|padre)\\b"
+                  mean: [recuerdo, familia]
+                  also: 'no tiene precio | no (\w+ ){0,3}(vender* | cambi* | vendo) | ni por | val* | era de'
                 - label: "cuál salvarías"
                   re: "\\b(salv\\w+|primero|me llevaria|cogeria|sacaria)\\b"
+                  mean: [condicional, preferencia]
+                  also: 'salv* | primer* | me \w+'
               sample: "El sofá me costó un ojo de la cara, y nadie se sienta en él por miedo a mancharlo. La silla de mi abuelo no costó nada: la encontró por la estación, con tres patas. Le puso la cuarta y se sentó cuarenta años. Si hay un incendio, salvo primero la silla. El sofá, que salga solo."
               sample_ru: "Диван обошёлся мне в бешеные деньги, и никто на него не садится: боятся испачкать. Дедушкин стул не стоил ничего: дедушка нашёл его где-то у вокзала, на трёх ножках. Приделал четвёртую и просидел на нём сорок лет. Если будет пожар, первым спасу стул. А диван пусть выходит сам."
       - recap:
@@ -3328,17 +3384,28 @@ lessons:
               sentences: 9
               checks:
                 - label: "el tema y las fechas"
-                  re: "\\b(entre|desde|en|durante|de) (\\w+ )?(\\w+ )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|temporada|\\d{4}|ano|meses|semanas?)\\b"
+                  re: '\b(entre|desde|en|durante|de) (\w+ )?(\w+ )?(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|temporada|\d{4}|año|meses|semanas?)\b'
+                  mean: [mes, estacion, epoca]
+                  also: '(entre|desde|en|durante|de) (\w+ ){0,2}(\d{4}|año|años|meses|semana|semanas|temporada|{mes}) | {duracion}'
                 - label: "por lo menos cuatro cifras"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                  also: '{cifra}'
+                  times: 4
                 - label: "qué ha cambiado"
                   re: "\\b(se (ha|han)? ?(duplic\\w+|increment\\w+|elev\\w+|estanc\\w+)|ha subido|han subido|subio|subieron|ha bajado|han bajado|bajo|bajaron|aument\\w+|disminu\\w+)\\b"
-                - label: "por qué"
+                  also: '(se )?(ha|han)? ?(\w+ )?(duplic|elev|increment|estanc|sub|baj|aument|disminu|reduc|redu|crec|dobl|mejor|empeor|cambi|mantien|cay|ca)\w*(o|a|an|en|e|aron|ieron|ado|ido)'
+                - label: 'причина: por la falta de…, porque…'
                   re: "\\bpor (el|la|los|las|culpa|falta|miedo|error|eso|suerte|desgracia)\\b"
+                  mean: [motivo]
+                  also: 'por (el|la|los|las|culpa|falta|miedo|error|eso|suerte|desgracia|\w+)'
                 - label: dinero
                   re: "\\b(euros?|gast\\w+|cost\\w+|ingresos|precio\\w*|gratis|cobr\\w+)\\b"
+                  mean: [dinero]
+                  also: 'gratis | cobr*'
                 - label: "conclusión"
                   re: "\\b(recomiendo|recomendamos|conclusion|propongo|proponemos|por lo tanto|por tanto|en resumen|conviene)\\b"
+                  mean: [recomendar, conclusion, propuesta, consejo]
+                  also: 'conclu* | propon* | convien*'
               sample: |
                 **Informe sobre la furgoneta de helados de mi primo.**
                 Entre mayo y septiembre la furgoneta ha trabajado 96 días. Los ingresos se elevan a 11 500 € y los gastos, a 9 800. Quedan 1 700 €, es decir, unos dieciocho euros por día.
@@ -3557,8 +3624,12 @@ lessons:
                 checks:
                   - label: "para qué"
                     re: "\\b(horno|panaderia|pan|abrir|comprar)\\b"
+                    mean: [fin]
+                    also: 'horn* | panad* | pan | abr* | compr* | negoci*'
                   - label: "cuánto pone Laura"
                     re: "\\b(6 ?000|seis mil|6000|laura (pone|tiene)|ella (pone|tiene)|ahorr\\w+)\\b"
+                    mean: [dinero]
+                    also: 'laura | ella | ahorr* | 6000 | {cifra}'
                 sample: "Para el horno de una panadería. Laura pone seis mil euros de sus ahorros."
                 sample_ru: "На печь для пекарни. Лаура вкладывает шесть тысяч из своих сбережений."
             - say: "¿Y la rentabilidad? El pan está a un euro y las harinas, por las nubes. | А рентабельность? Хлеб стоит евро, а цены на муку заоблачные."
@@ -3569,8 +3640,10 @@ lessons:
                 checks:
                   - label: "una cifra"
                     re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                    mean: [cifra]
                   - label: "por día, por persona, por pan"
-                    re: "\\bpor (dia|pan|persona|semana|mes|barra|hora|cliente|manana)\\b|\\b(al|cada) (dia|mes|ano|manana|semana)\\b"
+                    re: '\bpor (dia|pan|persona|semana|mes|barra|hora|cliente|mañana)\b|\b(al|cada) (dia|mes|año|mañana|semana)\b'
+                    also: 'por (dia|pan|persona|semana|mes|barra|hora|client\w*|mañana|\w+) | (al|cada) (dia|mes|año|mañana|semana|\w+) | diari* | mensual* | a la semana'
                   - label: "sin milagros"
                     re: "^(?!.*\\b(millon\\w*|seguro que ganamos|nos haremos ricos|sin riesgo|el doble cada)\\b)"
                 sample: "Hoy vende cien panes por día en el mercado. Con el horno serán doscientos, y a largo plazo, quizá algo más."
@@ -3583,8 +3656,12 @@ lessons:
                 checks:
                   - label: "el piso, no"
                     re: "\\b(el piso no|no es negociable|no (podemos|puede|queremos|vamos a) (poner|usar|ofrecer|tocar)|preferimos no|ni hablar|la tia no|descart\\w+|el piso de la tia no|no se toca)\\b"
+                    mean: [rechazo]
+                    also: 'piso | negociabl* | no (\w+ ){0,3}\w+ | prefer* | descart*'
                   - label: "propones otra cosa"
                     re: "\\b(horno|menos dinero|quince mil|15 ?000|ahorros|furgoneta|clientes|podemos ofrecerle|puedo ofrecerle|lo que si|en cambio|le propongo|proponemos|que le parece|y si|contratos?)\\b"
+                    mean: [propuesta, condicional]
+                    also: 'menos | quince | 15 | ahorr* | furgonet* | client* | ofrec* | en cambio | contrat* | propon* | {cifra}'
                 sample: "El piso de la tía no es negociable. Lo que sí podemos ofrecerle es el propio horno: si no pagamos, es suyo."
                 sample_ru: "Квартира тёти не обсуждается. А вот что мы можем предложить, так это саму печь: не заплатим — она ваша."
             - say: "¿El horno? ¿Y qué hace un banco con un horno? … Huele muy bien esa bolsa. Escríbame la cifra final. | Печь? И что банку делать с печью?.. Как вкусно пахнет этот пакет. Напишите мне итоговую сумму."
@@ -3610,8 +3687,11 @@ lessons:
                 checks:
                   - label: "la noticia"
                     re: "\\b(ha dicho que si|nos (dan|da|ha dado|han dado)|tenemos (el dinero|horno)|lo tenemos|si|conseguido|firm\\w+)\\b"
+                    mean: [perfecto, que_bien]
+                    also: 'si | consegu* | firm* | lo tenemos | tenemos | nos dan'
                   - label: "lo que habéis salvado"
                     re: "\\b(piso|tia|sin aval|no hemos (dado|puesto|tocado)|a salvo)\\b"
+                    also: 'pis* | tia | aval* | no hemos \w+ | salv* | casa'
                 sample: "Ha dicho que sí. Tenemos el dinero, y el piso de tu tía no se toca."
                 sample_ru: "Она сказала «да». Деньги у нас, а квартиру твоей тёти никто не тронет."
             - say: "Me voy a marear. Cuatro años y medio. ¿Y si no doy una? ¿Y si vienen cuatro gatos? | Мне сейчас станет плохо. Четыре с половиной года. А если всё пойдёт мимо? А если придут полтора человека?"
@@ -3622,8 +3702,12 @@ lessons:
                 checks:
                   - label: "sin mentirle"
                     re: "\\b(dificil|dur[oa]|al principio|habra (dias|meses|semanas)|no va a ser facil|no sera facil|puede que|quiza\\w*|cuatro gatos|costara|poc[ao]s)\\b"
+                    mean: [duda, dificultad, futuro]
+                    also: 'dur* | al principio | cuatro gatos | poc* | cost* | {malo}'
                   - label: "por qué crees en ella"
                     re: "\\b(porque|por|pan|saldr\\w+ adelante|vuelven?|volver\\w+|el mejor|confi\\w+|creo en ti)\\b"
+                    mean: [motivo]
+                    also: 'por | pan | adelante | vuelv* | volv* | mejor* | confi* | creo en ti | {bueno}'
                 sample: "Al principio vendrán cuatro gatos y será duro. Pero esos cuatro volverán, porque nadie hace el pan como tú."
                 sample_ru: "Сначала придут полтора человека, и будет тяжело. Но эти полтора вернутся, потому что такой хлеб, как у тебя, не печёт никто."
             - say: "Le ha dado un mordisco dentro del banco. Lo he visto. | Она откусила прямо в банке. Я видела."
@@ -3640,14 +3724,23 @@ lessons:
               checks:
                 - label: "qué ha pedido el banco"
                   re: "\\b(aval|garantia|pedia|pidio|ha pedido|quer\\w+)\\b"
+                  also: 'aval* | garanti* | ped* | pid* | quer* | exig* | banc* | condicion*'
                 - label: "el piso está a salvo"
                   re: "\\b(piso|casa)\\b"
+                  mean: [casa]
+                  also: 'piso | casa'
                 - label: "cuánto y cuándo se paga"
-                  re: "\\b(400|cuatrocientos|20 ?000|veinte mil|al mes|por mes|anos)\\b"
+                  re: '\b(400|cuatrocientos|20 ?000|veinte mil|al mes|por mes|años)\b'
+                  mean: [dinero]
+                  also: 'mes* | añ* | {cifra}'
                 - label: "por qué puede dormir"
                   re: "\\b(tranquil\\w+|dorm\\w+|no se preocupe|no te preocupes|a salvo)\\b"
+                  mean: [calma]
+                  also: 'dorm* | duerm* | salv* | segur*'
                 - label: "un final amable"
                   re: "\\b(besos?|abrazos?|pan|panaderia|gracias|domingo|venga|ven|esper\\w+)\\b"
+                  mean: [despedida, gracias, invitar]
+                  also: 'bes* | abraz* | pan* | doming* | veng* | esper*'
               sample: "Querida tía: Hemos estado en el banco. La directora pedía un aval y miró su piso con mucho cariño. Le dijimos que no. Pagaremos cuatrocientos euros al mes durante cuatro años y medio, y si algo sale mal, se queda con el horno, no con su cocina. Puede dormir tranquila. Laura no habló, pero dejó una bolsa de pan encima de la mesa, y yo creo que firmó el pan. Venga el domingo: la primera barra es suya. Un abrazo."
               sample_ru: "Дорогая тётя! Мы были в банке. Директор просила поручительство и с большой нежностью смотрела на вашу квартиру. Мы сказали «нет». Будем платить четыреста евро в месяц четыре с половиной года, а если что-то пойдёт не так, она заберёт печь, а не вашу кухню. Можете спать спокойно. Лаура молчала, но оставила на столе пакет с хлебом, и, по-моему, договор подписал хлеб. Приходите в воскресенье: первый батон — ваш. Обнимаю."
       - recap:

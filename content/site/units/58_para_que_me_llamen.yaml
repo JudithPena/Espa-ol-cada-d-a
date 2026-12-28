@@ -236,8 +236,10 @@ lessons:
               checks:
                 - label: "para + инфинитив"
                   re: "\\bpara (no )?\\w+(ar|er|ir)(me|te|lo|la|se|los|las|nos)?\\b"
-                - label: "para que + subjuntivo"
+                  also: 'para (no )?(\w+ )?{infinitivo}'
+                - label: 'ради другого человека: para que…'
                   re: "\\bpara que (\\w+ ){0,4}\\w+"
+                  also: 'para que | para (ayudar|alegrar|cuidar|no (molestar|preocupar|despertar)) | por (mi|mis|el|ella|ell[oa]s) \w*'
               sample: "Me levanto a las seis para desayunar en silencio. Escondo el chocolate para que mis hijos no lo encuentren. Y pongo tres despertadores para no llegar tarde, pero mi marido los apaga para que durmamos."
               sample_ru: "Я встаю в шесть, чтобы позавтракать в тишине. Прячу шоколад, чтобы дети его не нашли. И ставлю три будильника, чтобы не опоздать, но муж их выключает, чтобы мы поспали."
 
@@ -646,10 +648,14 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "для кого, к сроку"
+                - label: 'для кого и к какому дню: para…'
                   re: "\\bpara\\b(.|\\n)*\\bpara\\b"
-                - label: "за что, за сколько"
+                  also: 'para | (el|antes (de|del)|antes del) {dia_semana} | a mi \w+'
+                  times: 2
+                - label: 'за что и за сколько: por…'
                   re: "\\bpor\\b(.|\\n)*\\bpor\\b"
+                  also: 'por | porque | cost(o|aron) | pag(ue|amos) | \w+ euros | ya que'
+                  times: 2
               sample: "El regalo es para mi vecina, por regar mis plantas todo el verano. Lo encontré en el mercado por doce euros. Lo necesito para el sábado, porque es su cumpleaños. Es una planta."
               sample_ru: "Подарок для соседки — за то, что всё лето поливала мои цветы. Я нашла его на рынке за двенадцать евро. Он нужен к субботе, у неё день рождения. Это растение."
 
@@ -1170,10 +1176,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "делаю уже"
+                - label: 'сколько уже: llevo … estudiando'
                   re: "\\bllev(o|amos) (\\w+ ){1,6}\\w+ndo\\b"
-                - label: "не делаю"
+                  mean: [llevo_ger]
+                - label: 'чего давно не делаете: llevo … sin…'
                   re: "\\bllev(o|amos) (\\w+ ){1,6}sin \\w+(ar|er|ir)\\w*\\b"
+                  mean: [sin_hacer]
               sample: "Llevo dos años estudiando español y catorce viviendo en la misma calle. Llevo una semana sin comer chocolate, pero la semana todavía no ha terminado."
               sample_ru: "Я уже два года учу испанский и четырнадцать живу на одной и той же улице. Неделю не ем шоколад, но неделя ещё не кончилась."
 
@@ -1697,10 +1705,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "профессия"
+                - label: 'профессии: enfermera, cocinero…'
                   re: "\\b\\w+(ero|era|or|ora|ista|ario|aria)\\b(.|\\n)*\\b\\w+(ero|era|or|ora|ista|ario|aria)\\b"
+                  mean: [oficio]
+                  times: 2
                 - label: "чем занимаются"
                   re: "\\b(se encarga|se encargaba|trabaja|trabajaba|vende|vendia|hace|hacia|lleva|arregla|arreglaba|escribe|enseña|cura)\\b"
+                  mean: [tarea]
               sample: "Mi abuelo era zapatero y arreglaba botas para todo el pueblo. Mi madre es dentista: se encarga de los dientes de mis amigos. Mi hermano es periodista y escribe sobre fútbol, pero no sabe jugar."
               sample_ru: "Дедушка был сапожником и чинил сапоги всей деревне. Мама — стоматолог, занимается зубами моих друзей. Брат — журналист, пишет о футболе, хотя играть не умеет."
 
@@ -2470,16 +2481,25 @@ lessons:
               checks:
                 - label: "обращение"
                   re: "\\bestimad[oa]s?\\b"
+                  mean: [saludo_formal]
                 - label: "цель"
                   re: "\\bpara (que )?\\w+"
+                  mean: [fin]
+                  also: 'me gustaria | quisiera | me (dirijo|pongo) | escribo | solicit* | ofrec* | (con|por) (el|la|motivo)'
                 - label: "сколько времени"
                   re: "\\b(llevo|desde hace|hace \\w+ años|durante)\\b"
+                  mean: [llevo_ger, duracion]
                 - label: "случай из прошлого"
                   re: "\\b\\w+(e|i|o|io|aron|ieron|imos|amos)\\b(.|\\n)*\\b(una vez|cuando|año pasado|un dia|durante|ayer|mayo|verano|invierno)\\b|\\b(una vez|cuando|año pasado|un dia|durante|verano|invierno)\\b"
+                  mean: [pasado]
+                  also: 'una vez | un dia | en una ocasion | cuando | {cuando_paso}'
                 - label: "умения и готовность"
                   any: ["se me da", "se me dan", capaz, dispuesto, dispuesta, "me esfuerzo", "formación", "sé", puedo]
+                  mean: [se_hacer]
+                  also: 'dispuest[oa] | me (esfuerzo|adapto|gusta|considero) | capa* | formacion | aprend* | habl(o|ar) | {idiomas}'
                 - label: "прощание"
                   any: [saludo, saludos, atentamente, gracias]
+                  mean: [despedida, despedida_formal]
               sample: "Estimado señor Ruiz: Le escribo para solicitar el puesto de catador de quesos. Llevo treinta años comiendo queso y nunca me he cansado. Una vez, en un pueblo de Asturias, reconocí tres quesos con los ojos cerrados y al cuarto lo llamé por su nombre: era el gato. Se me da bien describir los sabores y soy capaz de decir la verdad con educación. Tengo formación en cocina y estoy dispuesto a viajar y a madrugar. Le mando un queso de mi pueblo para que vea que hablo en serio. Reciba un cordial saludo, Andrés Gil."
               sample_ru: "Уважаемый господин Руис! Пишу, чтобы подать заявку на место дегустатора сыра. Я ем сыр тридцать лет и ни разу не устал. Однажды в астурийской деревне я узнал три сыра с закрытыми глазами, а четвёртый назвал по имени: это был кот. Мне хорошо даётся описывать вкус, и я умею вежливо говорить правду. У меня кулинарная подготовка, я готов к поездкам и ранним подъёмам. Посылаю вам сыр из своей деревни, чтобы вы видели, что я говорю всерьёз. С сердечным приветом, Андрес Хиль."
 
@@ -2692,8 +2712,12 @@ lessons:
                 checks:
                   - label: "причина или цель"
                     re: "\\b(porque|para|para que|por)\\b"
+                    mean: [motivo, fin]
+                    also: 'por'
                   - label: "о себе"
                     any: ["me gusta", "me encanta", quiero, "se me da", "se me dan", soy, tengo, puedo]
+                    mean: [gustos, se_hacer]
+                    also: 'quiero | soy | tengo | puedo | busco | necesito'
                 sample: "Porque me encanta hablar con la gente y quiero practicar español para trabajar aquí todo el año."
                 sample_ru: "Потому что люблю общаться с людьми и хочу практиковать испанский, чтобы работать здесь круглый год."
             - say: "¿Cuánto tiempo lleva estudiando español? | Сколько времени вы учите испанский?"
@@ -2728,14 +2752,22 @@ lessons:
               checks:
                 - label: "благодарность"
                   re: "\\bgracias por\\b"
+                  mean: [gracias]
                 - label: "условия"
                   any: [jornada, salario, contrato, condiciones, euros, horario, puesto]
+                  mean: [trabajo]
+                  also: 'jornada* | salario* | condicion* | euros | horas | dias'
                 - label: "обязанности или умения"
                   any: [encargarme, "me encargaré", "me encargo", dispuesto, dispuesta, capaz, "se me da", "se me dan"]
+                  mean: [se_hacer]
+                  also: 'encarg* | ocup* | dispuest[oa] | capaz | me gust*'
                 - label: "цель письма"
                   re: "\\bpara (que )?\\w+"
+                  mean: [fin]
+                  also: 'escribo | quisiera | queria | me gustaria'
                 - label: "вопрос"
                   re: "\\b(pregunta|preguntar|puedo|cuando|cuanto|donde|es posible|hay)\\b"
+                  ask: true
               sample: "Estimada señora: Gracias por la entrevista de hoy. Le escribo para confirmar las condiciones: media jornada, mil euros y contrato hasta septiembre. Puedo encargarme de los clientes que llegan de noche, porque se me da bien estar despierto. Le mando también mis papeles para que los tenga antes del lunes. Solo tengo una pregunta: ¿puedo alojarme en el hotel la primera semana? Llevo tres días buscando piso y no hay nada que cueste menos de mi salario. Un cordial saludo."
               sample_ru: "Уважаемая сеньора! Спасибо за сегодняшнее собеседование. Пишу, чтобы подтвердить условия: полставки, тысяча евро и контракт до сентября. Могу взять на себя гостей, которые приезжают ночью: бодрствовать у меня хорошо получается. Посылаю и документы, чтобы они были у вас до понедельника. Только один вопрос: можно ли первую неделю пожить в отеле? Я три дня ищу жильё, и нет ничего дешевле моей зарплаты. С сердечным приветом."
 

@@ -244,8 +244,10 @@ lessons:
               checks:
                 - label: "характер: soy…"
                   any: [soy]
+                  also: 'me considero | (mi|un|buen|mal) caracter | (creo que )?soy | suelo ser | dicen que'
                 - label: "состояние сейчас: estoy…"
                   any: [estoy]
+                  also: 'me (siento|encuentro) | tengo (sueño|hambre|sed|frio|calor|miedo|ganas|prisa) | mi (humor|estado de animo) | de (buen|mal) humor'
               sample: "Soy bastante tranquila y paciente. Hoy estoy un poco cansada, pero contenta: es viernes."
               sample_ru: "Я довольно спокойная и терпеливая. Сегодня я немного устала, но довольна: пятница."
     quiz:
@@ -346,10 +348,13 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "me cae / me caen…"
+                - label: 'кто вам нравится: me cae bien…'
                   any: [me cae, me caen]
-                - label: "me parece…"
+                  also: 'me (caen?|cayo|gust* | encant*) | (es|son) (\w+ )?simpatic[oa]s? | me llevo (\w+ )?bien | me parecen? (\w+ )?simpatic[oa]s? | admiro | quiero a'
+                - label: 'каким кажется: me parece…'
                   any: [me parece, me parecen]
+                  mean: [opinion]
+                  also: 'parecen? | l[oa] veo'
               sample: "Mi nueva compañera de trabajo me cae muy bien: es alegre y educada. Mi vecino me parece un poco serio, pero es muy amable."
               sample_ru: "Моя новая коллега мне очень симпатична: она весёлая и вежливая. Сосед кажется мне немного серьёзным, но он очень любезный."
     quiz:
@@ -500,8 +505,11 @@ lessons:
               checks:
                 - label: "знакомство: nos conocimos, se conocieron…"
                   any: [nos conocimos, se conocieron, os conocisteis]
+                  also: '(nos|me|se|os|lo|la) conoc* | conoci* | (nos|me) present* | la primera vez | (nos|se) (encontr|vi)* | coincidi*'
                 - label: "впечатление: me parecía…, me cayó bien…"
                   any: [me parecía, me pareció, me cayó, me caía, era]
+                  mean: [descripcion_antes, sentir]
+                  also: '(me|le|nos) (parec|cay|cai|gust|encant|sorprend|result|enamor)* | impresion | pens(e|aba|o) | crei* | amor a primera vista'
               sample: "Mi mejor amigo y yo nos conocimos en el instituto, hace quince años. Al principio me parecía muy serio, pero luego me cayó muy bien: es generoso y muy divertido."
               sample_ru: "Мы с лучшим другом познакомились в школе пятнадцать лет назад. Сначала он казался мне очень серьёзным, но потом очень понравился: он щедрый и очень весёлый."
 
@@ -652,8 +660,11 @@ lessons:
                   any: [es, son]
                 - label: "состояние: está…"
                   any: [está, están]
+                  mean: [ahora]
+                  also: 'se (siente|encuentra) | anda | trabaja | vive | estudia | le va'
                 - label: "отношения: nos llevamos, nos parecemos, me cae…"
                   any: [nos llevamos, nos parecemos, me cae, nos conocimos, nos conocemos]
+                  mean: [relacion]
               sample: "Mi mejor amiga se llama Marta. Nos conocimos en la universidad hace diez años. Es muy alegre y generosa, pero un poco nerviosa. No nos parecemos mucho: yo soy más tranquila. Pero nos llevamos genial y hablamos todos los días. Ahora está muy contenta: tiene un trabajo nuevo en Barcelona."
               sample_ru: "Мою лучшую подругу зовут Марта. Мы познакомились в университете десять лет назад. Она очень весёлая и щедрая, но немного нервная. Мы не очень похожи: я спокойнее. Но мы отлично ладим и разговариваем каждый день. Сейчас она очень довольна: у неё новая работа в Барселоне."
 
@@ -759,8 +770,10 @@ lessons:
                 format: "Es muy… y un poco…"
                 words: [3, 25]
                 checks:
-                  - label: "характер: es…"
+                  - label: 'характер: es…'
                     any: [es]
+                    mean: [caracter]
+                    also: 'parece | tiene'
                 sample: "Es muy sincera y trabajadora, pero un poco seria."
                 sample_ru: "Она очень искренняя и трудолюбивая, но немного серьёзная."
             - say: "¿Y os lleváis bien? | Вы ладите?"
@@ -785,6 +798,7 @@ lessons:
                 checks:
                   - label: "se parece…"
                     any: [se parece, parece]
+                    mean: [parecido]
                 sample: "Sí, se parece un poco a mi hermana: las dos son muy alegres."
                 sample_ru: "Да, немного похожа на мою сестру: обе очень весёлые."
             - say: "¡Qué bien! Me gustaría conocerla. | Здорово! Хотела бы с ней познакомиться."
@@ -801,10 +815,15 @@ lessons:
               checks:
                 - label: "характер: soy…"
                   any: [soy]
+                  also: 'me considero | (mi|un|buen|mal) caracter'
                 - label: "отношения: me llevo bien, me caen bien…"
                   any: [me llevo bien, me llevo mal, me caen bien, me cae bien, me llevo genial]
+                  mean: [relacion]
+                  also: 'me (gusta|encanta|molesta)n? | no soporto'
                 - label: "сейчас: estoy…"
                   any: [estoy, ahora]
+                  mean: [ahora]
+                  also: 'trabajo | estudio | busco'
               sample: "Hola: me llamo Irina y tengo treinta años. Soy tranquila y muy sincera. Me llevo bien con todo el mundo y me encanta cocinar para mis amigos. No me gusta la música alta por la noche. Ahora estoy buscando piso porque trabajo en el centro."
               sample_ru: "Привет! Меня зовут Ирина, мне тридцать. Я спокойная и очень искренняя. Лажу со всеми и обожаю готовить для друзей. Не люблю громкую музыку по ночам. Сейчас ищу квартиру, потому что работаю в центре."
 

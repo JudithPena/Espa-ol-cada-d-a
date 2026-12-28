@@ -226,10 +226,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "есть nunca"
+                - label: 'что это впервые: nunca había…, por primera vez…'
                   any: [nunca]
-                - label: "есть había + причастие"
+                  also: 'nunca | jamas | (por|la) primera vez | por primera | primer[oa]? | hasta (entonces|ese|aquel) \w* | antes no'
+                - label: 'что вы сделали: nunca había probado…, comí…'
                   re: "\\bhabia (\\w+(ado|ido)|visto|hecho|escrito|dicho)\\b"
+                  mean: [pluscuam, pasado_yo]
               sample: "El verano pasado nadé en el océano. Nunca antes había visto un mar tan azul."
               sample_ru: "Прошлым летом я плавал в океане. Никогда раньше я не видел такого синего моря."
 
@@ -596,8 +598,10 @@ lessons:
               checks:
                 - label: "прошедшее событие"
                   re: "\\b(llegue|perdi|fui|tuve|me desperte|sali)\\b"
-                - label: "что было раньше: había…"
+                  mean: [pasado]
+                - label: 'что было раньше или почему: había…, porque…'
                   re: "\\b(habia|habiamos)\\b"
+                  mean: [pluscuam, motivo, antes]
               sample: "Ayer llegué tarde a clase porque me había acostado a las tres. Además, había perdido las llaves."
               sample_ru: "Вчера я опоздал на урок, потому что лёг в три. К тому же я потерял ключи."
 
@@ -1026,10 +1030,14 @@ lessons:
               checks:
                 - label: "вопрос или предложение встретиться"
                   any: ["nos vemos", quedamos, podemos, "sábado", domingo]
+                  mean: [propuesta, dia_semana]
+                  ask: true
                 - label: "привет Андресу"
                   any: [recuerdos, besos, "un beso"]
+                  mean: [dar_recuerdos]
                 - label: "прошедшее время"
                   re: "\\b(\\w+(aba|aban|abamos|ia|ian)|fui|fue|habia|era|eramos)\\b"
+                  mean: [imperfecto, pasado]
               sample: "¡Hola, Natalia! ¡Qué sorpresa! No sabía que os habíais casado. ¿Te acuerdas de tu zapato? ¡Lo encontró mi padre en un árbol! ¿Quedamos el sábado para comer en mi casa? Dale recuerdos a Andrés de mi parte. Un abrazo."
               sample_ru: "Привет, Наталья! Какой сюрприз! Я не знала, что вы поженились. Помнишь свою туфлю? Её нашёл мой папа на дереве! Встретимся в субботу, пообедаем у меня? Передавай от меня привет Андресу. Обнимаю."
 
@@ -1695,12 +1703,17 @@ lessons:
               checks:
                 - label: "что было раньше: había…"
                   re: "\\bhabia(s|n|mos)?\\b"
+                  mean: [pluscuam, imperfecto, antes]
                 - label: "только что или недавно"
                   any: [acabo, hace, "este año", "este mes"]
+                  mean: [ahora, desde_cuando]
+                  also: 'acab(o|amos) de | hace poco | recientemente | este (verano|invierno)'
                 - label: "вопрос"
                   any: ["qué", "cómo", "cuándo", "te acuerdas", "dónde"]
+                  ask: true
                 - label: "привет"
                   any: [recuerdos, abrazo, beso]
+                  mean: [dar_recuerdos]
               sample: "¡Hola, Marta! ¡Cuánto tiempo sin escribirte! Ayer encontré unas fotos de la universidad y estuve una hora mirándolas. ¿Te acuerdas de aquel viaje a Toledo? Habíamos perdido el autobús y volvimos en taxi. Este año he cambiado de trabajo y acabo de alquilar un piso cerca del parque. ¿Y tú, qué me cuentas? ¿Sigues en Bilbao? Dale recuerdos a tu familia de mi parte. Un abrazo."
               sample_ru: "Привет, Марта! Сколько же я тебе не писал! Вчера я нашёл фотографии из университета и час их рассматривал. Помнишь ту поездку в Толедо? Мы упустили автобус и вернулись на такси. В этом году я сменил работу и только что снял квартиру рядом с парком. А ты что расскажешь? Ты всё ещё в Бильбао? Передавай от меня привет семье. Обнимаю."
 
@@ -1907,8 +1920,12 @@ lessons:
                 checks:
                   - label: "ответ"
                     any: ["sí", "no", creo]
+                    mean: [si_no]
+                    also: 'cre(o|emos) | me parece | no se | seguramente'
                   - label: "есть глагол"
                     re: "\\b(se|sé|vive|trabaja|ha|habia|perdimos|perdi|tiene|fue|esta|es)\\b"
+                    mean: [pasado, perfecto, imperfecto]
+                    also: '{presente} | tien(e|en|es) | esta | vive | trabaja | viv(o|imos) | veo | vemos | sab(e|emos) | habl(a|amos)'
                 sample: "No, no sé nada de ella: no hemos hablado desde que se fue a Italia."
                 sample_ru: "Нет, ничего не знаю: мы не разговаривали с тех пор, как она уехала в Италию."
             - say: "Mira, ya llegamos a Sevilla. ¿Quedamos un día? | Смотри, уже Севилья. Встретимся как-нибудь?"
@@ -1932,8 +1949,10 @@ lessons:
                   any: ["Raúl"]
                 - label: "что было раньше: había…"
                   re: "\\bhabia(s|n|mos)?\\b"
+                  mean: [pluscuam, imperfecto, antes]
                 - label: "проговорили: estuvimos…"
                   re: "\\b(estuvimos|estuve|hablamos)\\b"
+                  also: 'habl(e|ando|abamos) | charl* | convers* | cont(amos|o|e|ando) | recordamos | nos pusimos al dia | no paramos de | discutimos'
               sample: "Laura, ¡no te lo vas a creer! Hoy he encontrado a Raúl por casualidad en el tren a Sevilla. No lo había visto desde la universidad. Se divorció el año pasado, pero está bien y sigue siendo muy divertido. Estuvimos hablando todo el viaje. Por cierto, me ha preguntado por ti. ¿Quedamos los tres un día?"
               sample_ru: "Лаура, ты не поверишь! Сегодня я случайно встретила Рауля в поезде до Севильи. Я не видела его с университета. Он развёлся в прошлом году, но у него всё хорошо, и он всё такой же весёлый. Мы проговорили всю дорогу. Кстати, он спрашивал о тебе. Встретимся как-нибудь втроём?"
 

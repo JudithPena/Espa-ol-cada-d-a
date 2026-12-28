@@ -284,12 +284,17 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "llevaba + tiempo"
+                - label: 'сколько это длилось: llevaba…, hacía… que…'
                   re: "\\bllevab(a|as|amos|an)\\b"
-                - label: "-ando, -iendo, sin… o un estado"
+                  also: 'llevab* | hacia (\w+ ){1,6}que | desde hacia'
+                - label: 'что делали всё это время: llevaba … esperando'
                   re: "\\bllevab(a|as|amos|an)( \\w+){1,5} (\\w+[aei]ndo|sin|en|con|enferm\\w+|dormid\\w+|perdid\\w+|sentad\\w+|despiert\\w+|encerrad\\w+|de pie|sol[oa]s?|junt[oa]s)\\b"
+                  mean: [imperfecto]
+                  also: 'llevab* (\w+ ){1,8}({gerundio}|sin|en|con|{participio}|de)'
                 - label: "la noticia"
                   re: "\\b(cuando|entonces|de repente|por fin|al final|y)\\b"
+                  mean: [giro, pasado]
+                  also: 'cuando | por fin | al final | notici* | llam* | sup*'
               sample: "Llevaba dos horas intentando montar un armario cuando sonó el teléfono. Era mi hermana: esperaba gemelos. Me senté en el suelo, entre dos puertas. Llevaba un año sin llorar, así que lloré por todo. El armario sigue así."
               sample_ru: "Я уже два часа пытался собрать шкаф, когда зазвонил телефон. Это была сестра: она ждала двойню. Я сел на пол между двумя дверцами. Я не плакал уже год, так что поплакал заодно обо всём. Шкаф стоит так до сих пор."
       - recap:
@@ -534,10 +539,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres niveles distintos"
+                - label: 'три разных уровня: domino…, me defiendo…, soy negado…'
                   re: "\\b(domin\\w+|fluidez|defiend\\w+|chapurre\\w+|negad[oa]|jota|bloque\\w+)\\b.*\\b(domin\\w+|fluidez|defiend\\w+|chapurre\\w+|negad[oa]|jota|bloque\\w+)\\b.*\\b(domin\\w+|fluidez|defiend\\w+|chapurre\\w+|negad[oa]|jota|bloque\\w+)\\b"
+                  also: '(domin|fluid|defiend|defend|chapurr|negad|jota|bloque|perfect|nativ|biling|matern|basic|nivel|apenas|regular|medi|principiante|hablo|entiendo)\w* | mal | fatal | bastante bien | muy bien | un poco | {habito} hablo'
+                  times: 3
                 - label: "un ejemplo"
                   re: "\\b(por ejemplo|una vez|cuando|solo|se pedir|puedo|pido|digo|entiendo|si)\\b"
+                  also: 'por ejemplo | una vez | cuando | solo | puedo | pido | digo | entiend* | {cuando_paso}'
               sample: "Domino el ucraniano, sobre todo cuando se me cae algo en el pie. En español me defiendo: ya sé quejarme con subjuntivo. En inglés me bloqueo si alguien me mira a los ojos, así que hablo con los zapatos del interlocutor. Para el francés soy negado, pero pongo muy buena cara."
               sample_ru: "Украинским я владею свободно, особенно когда роняю что-нибудь на ногу. По-испански объяснюсь: уже умею жаловаться с сослагательным. По-английски впадаю в ступор, если мне смотрят в глаза, поэтому разговариваю с ботинками собеседника. К французскому я неспособен, зато делаю очень умное лицо."
       - recap:
@@ -926,12 +934,16 @@ lessons:
               checks:
                 - label: "la espera"
                   re: "\\besper\\w+\\b"
-                - label: "llevaba + tiempo"
+                - label: 'сколько ждали: llevaba dos horas…'
                   re: "\\bllevab(a|as|amos|an)\\b"
-                - label: "lo que hacía mientras tanto"
+                  also: 'llevab* | hacia (\w+ ){1,6}que | desde hacia | durante | {duracion}'
+                - label: 'что делали тем временем: mientras tanto leía…'
                   re: "\\b(mientras|\\w+aba(n|mos)?|\\w+ia(n|mos)?)\\b.*\\b(mientras|\\w+aba(n|mos)?|\\w+ia(n|mos)?)\\b"
+                  also: 'mientras* | {imperfecto} (\w+ ){0,20}{imperfecto} | {gerundio}'
                 - label: "el final"
                   re: "\\b(al final|por fin|cuando|un dia|todavia|hoy|ese dia|aquel dia)\\b"
+                  mean: [final]
+                  also: 'cuando | un dia | todavia | hoy | ese dia | aquel dia'
               sample: "Mi abuelo esperaba un teléfono. Entonces tardaban años en ponerte la línea. Mientras tanto, ensayaba: cogía una cuchara y decía «¿diga?». Llevaba seis años ensayando cuando llegó el técnico. Aquel día sonó por primera vez, y mi abuelo se quedó cortado. Dijo «¿cuchara?». Era una mujer que se había equivocado de número. Hablaron media hora."
               sample_ru: "Мой дед ждал телефон. Тогда линию ставили годами. А пока он репетировал: брал ложку и говорил «алло». Он репетировал уже шесть лет, когда пришёл мастер. В тот день телефон зазвонил в первый раз, и дед растерялся. Он сказал: «Ложка?» Это была женщина, которая ошиблась номером. Они проговорили полчаса."
       - recap:
@@ -1087,8 +1099,11 @@ lessons:
                   re: "\\bhacia( \\w+){1,4} que\\b"
                 - label: "el imperfecto o había + participio después"
                   re: "\\bhacia( \\w+){1,4} que( \\w+){0,3} (\\w+(aba|abas|abamos|aban|ia|ias|iamos|ian)|era|eran|iba|iban|veia\\w*)\\b"
+                  also: 'hacia (\w+ ){1,10}que (\w+ ){0,5}?({imperfecto}|{pluscuam})'
                 - label: "qué pasó por fin"
                   re: "\\b(ayer|un dia|aquel|aquella|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|por fin|de repente|entonces|esa|ese|cuando)\\b"
+                  mean: [cuando_paso, giro]
+                  also: 'por fin | es[ae] | aquel*'
               sample: "Ayer bailó mi padre. Hacía veinte años que no bailaba: decía que se le había olvidado el pie izquierdo. Sonó una canción en la radio, dejó el periódico y sacó a mi madre de la cocina. Llevaban la cuchara los dos. Se quemó la sopa, y nadie dijo nada."
               sample_ru: "Вчера танцевал мой отец. Он не танцевал двадцать лет: говорил, что забыл левую ногу. По радио зазвучала песня, он отложил газету и увёл маму с кухни. Ложку они держали вдвоём. Суп подгорел, и никто ничего не сказал."
       - recap:
@@ -1422,12 +1437,16 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "la idea"
+                - label: 'представление: idea preconcebida, prejuicio, pensaba que…'
                   re: "\\b(idea\\w* preconcebida\\w*|prejuicio\\w*)\\b"
+                  also: 'idea* | prejuici* | topico* | estereotip* | creia que | pensaba que | {presentir}'
                 - label: "lo que pensabas"
                   re: "\\b(creia|pensaba|tenia|estaba segur[oa]|imaginaba|decian|me decian)\\b"
+                  mean: [presentir, imperfecto]
+                  also: 'estaba segur*'
                 - label: "cómo se rompió"
                   re: "\\b(pero|hasta que|un dia|entonces|desde entonces|resulta que|al final|el primer dia|cuando)\\b"
+                  mean: [verdad, giro, final, contraste]
               sample: "Yo tenía una idea preconcebida: en España nadie trabaja después de comer. El primer día llamé a un fontanero a las cuatro de la tarde. Vino a las cuatro y cinco, arregló el grifo y me miró con pena: yo estaba en pijama. Desde entonces el prejuicio lo tiene él."
               sample_ru: "У меня был стереотип: в Испании после обеда никто не работает. В первый же день я вызвал сантехника на четыре часа. Он пришёл в четыре ноль пять, починил кран и посмотрел на меня с жалостью: я был в пижаме. С тех пор предубеждение — у него."
       - recap:
@@ -1630,12 +1649,19 @@ lessons:
               checks:
                 - label: "un número"
                   re: "\\b(un[oa]?|dos|tres|cuatro|cinco|seis|siete|primer[oa]?|segund[oa]|tercer[oa]?|medi[oa])\\b"
+                  mean: [numero]
+                  also: 'primer* | segund* | tercer* | vari[oa]s | much[oa]s'
                 - label: "palabras de idiomas"
                   re: "\\b(bilingue\\w*|bilinguismo|domin\\w+|chapurre\\w+|defiend\\w+|fluidez|hablante\\w*|negad[oa]|jota|idioma\\w*|lengua\\w*)\\b"
+                  mean: [idiomas]
+                  also: 'bilingu* | domin* | chapurr* | defiend* | fluid* | hablant* | negad[oa] | jota | idioma* | lengua* | habl* | palabra*'
                 - label: "una persona de verdad"
                   re: "\\b(mi|mis|nuestr\\w+) \\w+\\b"
+                  mean: [persona, familia]
+                  also: '(mi|mis|nuestr\w+) \w+ | se llama | ella | {profesion}'
                 - label: "una palabra o una frase de ejemplo"
                   re: "\\b(dice\\w*|decir|llama\\w*|significa|quiere decir|pide\\w*|grita\\w*|contesta\\w*|pregunta\\w*)\\b"
+                  also: 'dic* | dec* | llam* | signific* | quer* decir | pid* | grit* | contest* | pregunt* | palabra* | por ejemplo | digo'
               sample: "En mi casa caben tres idiomas y medio. Mi madre habla ruso con el gato y el gato la entiende. Mi hermano chapurrea inglés con el ordenador y siempre pierde. Mi padre domina el idioma del silencio: si dice «bien», hay que esconderse. El medio idioma es de mi sobrina, que tiene un año. Dice «da» para todo. Es la única que consigue lo que pide."
               sample_ru: "У меня дома помещаются три с половиной языка. Мама говорит с котом по-русски, и кот её понимает. Брат кое-как объясняется по-английски с компьютером и всегда проигрывает. Папа в совершенстве владеет языком молчания: если он сказал «хорошо», надо прятаться. Половина языка — у моей племянницы, ей год. Она на всё говорит «да». Только она и получает то, что просит."
       - recap:
@@ -1789,6 +1815,8 @@ lessons:
                   re: "\\b(mi|mis|nuestr\\w+|el|la|los|las) \\w+ que \\w+.*\\b(mi|mis|nuestr\\w+|el|la|los|las) \\w+ que \\w+"
                 - label: "tres personas"
                   re: "\\b(mi|mis|nuestr\\w+)\\b.*\\b(mi|mis|nuestr\\w+)\\b.*\\b(mi|mis|nuestr\\w+)\\b"
+                  also: 'mi | mis | nuestr* | {familia} | {profesion} | compañer* | jef*'
+                  times: 3
                 - label: "la que… o el que…"
                   re: "\\b(el|la|los|las) que \\w+"
               sample: "Mi padre, que es médico, tiene miedo a la sangre. Mi tío, que vende paraguas, reza para que llueva. Mi hermana, que no trabaja en nada, siempre está cansada. Comemos juntos los domingos. La que más habla es ella. El que paga es mi padre."
@@ -2110,16 +2138,23 @@ lessons:
               words: [30, 130]
               sentences: 4
               checks:
-                - label: "por qué escribe"
+                - label: 'почему пишете: en relación con…, me dirijo a…'
                   re: "\\b(en relacion con|en respuesta a|sobre mi solicitud|recibi su carta|he recibido su carta)\\b"
+                  also: 'en (relacion|respuesta|referencia) \w+ | sobre mi \w+ | (he )?recib* (\w+ )?(carta|respuesta|escrito) | me dirijo | les? escribo | con motivo | el motivo | (con )?respecto a* | por la presente'
                 - label: "expone los hechos"
                   re: "\\b(expongo|envie|mande|presente)\\b"
+                  mean: [pasado_yo, perfecto_yo]
+                  also: 'expong* | envi* | mand* | present*'
                 - label: "la espera en números"
                   re: "\\b(llevab\\w+|llevo|hacia|hace)( \\w+){1,6} (años|meses|dias)|\\b(llevab\\w+|llevo|hacia|hace) (\\w+ )?(años|meses|dias)\\b"
-                - label: "qué pide"
+                  mean: [duracion]
+                  also: 'llev* | hac* | desde'
+                - label: 'о чём просите: solicito que…'
                   re: "\\bsolicit\\w+ que( \\w+){0,2} \\w+(en|an)\\b"
+                  also: '(solicit|pid|rueg|rog|ped|quisier|agradec|exij)\w* | me gustaria | {peticion}'
                 - label: "qué adjunta"
                   re: "\\b(adjunto|envio|incluyo|mando)\\b.*\\b(copia|recibo)\\b"
+                  also: 'adjunt* | envi* | inclu* | mand* | acompañ* | copia* | recib* | document*'
               sample: "En relación con su carta del 25 de mayo, expongo que envié la traducción de mi título el 12 de mayo de 2022, con los demás documentos. Guardo el recibo. Cuando llegó su carta, llevaba cuatro años esperando. Los documentos, que presenté todos el mismo día, ya los tienen ustedes. Por todo ello, solicito que revisen mi expediente. Adjunto una copia del recibo. Atentamente, Daryna."
               sample_ru: "В связи с вашим письмом от 25 мая сообщаю, что перевод диплома я отправила 12 мая 2022 года вместе с остальными документами. Квитанция у меня сохранилась. К тому дню, как пришло ваше письмо, я ждала уже четыре года. Документы — все они поданы в один день — у вас уже есть. На основании этого прошу проверить моё дело. Прилагаю копию квитанции. С уважением, Дарина."
       - recap:
@@ -2274,10 +2309,14 @@ lessons:
               checks:
                 - label: "no caías o te sonaba"
                   re: "\\b(no ca(igo|ia|i)|son(aba|aban|o)|suena)\\b"
+                  also: 'no (ca(igo|ia|i|er)|me sonaba|l[oae] (reconoc* | recordaba|conocia)|recordaba|sabia|me acord*) | son(aba|aban|o) | suen* | de que (lo|la) conozco | {no_se}'
                 - label: "lo que dijo o contestaste"
                   re: "\\b(dij\\w+|contest\\w+|pregunt\\w+|salud\\w+|respond\\w+)\\b"
+                  mean: [dijo]
+                  also: 'contest* | pregunt* | salud* | respond* | hola'
                 - label: "quién era"
                   re: "\\b(era|resulta que|al final|ahora caigo)\\b"
+                  also: 'era | result* | al final | ahora caigo | {final} | {verdad} | mi \w+'
               sample: "Un hombre me abrazó en la plaza. Me sonaba muchísimo, pero no caía. Hablamos de mi madre, de mi trabajo y de mi rodilla. Le pregunté por sus hijos, por si tenía. «Bien, ya los conoces», contestó. Era mi dentista. Sin la luz en la cara, no lo reconocí."
               sample_ru: "На площади меня обнял какой-то мужчина. Лицо было ужасно знакомое, но я не мог вспомнить. Мы поговорили о моей маме, о моей работе и о моём колене. Я спросил про его детей — вдруг есть. «Хорошо, ты же их знаешь», — ответил он. Это был мой стоматолог. Без лампы в лицо я его не узнал."
       - recap:
@@ -2689,8 +2728,12 @@ lessons:
                 checks:
                   - label: "sin prisa"
                     re: "\\b(tranquil[oa]|prisa|calma|despacio|tiempo)\\b"
+                    mean: [calma]
+                    also: 'pris* | despacio | tiempo | aqui (estoy|me tienes)'
                   - label: "qué le pasa"
                     re: "\\b(que (te )?(pasa|ha pasado|tienes|ocurre)|cuent\\w+|dime)\\b"
+                    also: 'cuent* | dim* | habl*'
+                    ask: true
                 sample: "Tranquilo, no hay prisa. ¿Qué te pasa?"
                 sample_ru: "Спокойно, спешить некуда. Что случилось?"
             - say: "Llevo dos meses aprendiendo ucraniano. Lo entiendo casi todo. Pero entra Daryna y me quedo cortado. | Я уже два месяца учу украинский. Почти всё понимаю. Но входит Дарина — и я теряюсь."
@@ -2701,8 +2744,10 @@ lessons:
                 checks:
                   - label: "a ti también"
                     re: "\\b(tambien|a mi|igual|lo mismo)\\b"
-                  - label: "llevaba + tiempo"
+                    also: 'tambien | a mi | igual | lo mismo | {entender}'
+                  - label: 'сколько это длилось: llevaba…, hacía…'
                     re: "\\bllevaba\\b"
+                    also: 'llevab* | hacia | desde hacia | (estuve|pase) | {duracion} | {cuando_paso}'
                 sample: "A mí también me pasaba. Llevaba un año estudiando español y me bloqueaba al pedir un café."
                 sample_ru: "Со мной тоже так было. Я учил испанский уже год и впадал в ступор, заказывая кофе."
             - say: "¿Y si me equivoco? Ayer quería decirle «buen provecho» y le dije «feliz boda». | А если ошибусь? Вчера я хотел сказать ей «приятного аппетита», а сказал «счастливой свадьбы»."
@@ -2713,8 +2758,12 @@ lessons:
                 checks:
                   - label: "no es grave"
                     re: "\\b(no pasa nada|no es grave|no importa|tranquil[oa]|se (te )?entiend\\w+|normal|bonito|equivoc\\w+)\\b"
+                    mean: [calma]
+                    also: 'no (es|importa|hay) \w+ | entiend* | normal | bonit[oa] | equivoc* | {bueno} | ri*'
                   - label: "qué contestó"
                     re: "\\b(contest\\w+|dijo|respond\\w+|y ella|que hizo)\\b"
+                    also: 'contest* | dij* | respond* | y ella'
+                    ask: true
                 sample: "No pasa nada, se te entiende. ¿Y ella qué contestó?"
                 sample_ru: "Ничего страшного, тебя понятно. А она что ответила?"
             - say: "«Igualmente». | «И тебе того же»."
@@ -2725,8 +2774,11 @@ lessons:
                 checks:
                   - label: "una propuesta"
                     re: "\\b(di(le|selo)?|dig\\w+|puedes|empieza|pregunt\\w+|prueba|intent\\w+)\\b"
+                    mean: [propuesta, orden_tu, consejo]
+                    also: 'di* | dig* | puedes | empiez* | pregunt* | prueb* | intent*'
                   - label: "corta o sencilla, o un ejemplo"
                     re: "\\b(cort[oa]|sencill[oa]|facil|solo|hola|buenos dias|gracias|cafe|sopa|ayuda|hoy|mañana)\\b"
+                    also: 'cort[oa] | sencill[oa] | facil | solo | hola | buenos dias | gracias | {comida} | {bebida} | ayuda | hoy | mañana | breve | simple | pequeñ[oa] | por ejemplo | palabra* | {pedir_repetir}'
                 sample: "Mañana dile solo una cosa corta: «¿Quieres un café?». El resto lo hará el café."
                 sample_ru: "Завтра скажи ей только одно, коротко: «Хочешь кофе?» Остальное сделает кофе."
             - say: "Una frase corta. Vale. «La sopa está sola». Esa me la sé. | Короткую. Ладно. «Суп скучает один». Эту я знаю."
@@ -2811,16 +2863,24 @@ lessons:
                   re: "\\basunto\\b"
                 - label: "lo que ha pasado"
                   re: "\\b(expongo|en relacion con|avise|pedi|envie|mande|solicite|escribi|llame)\\b"
+                  mean: [pasado_yo, perfecto_yo]
+                  also: 'expong* | en relacion con | avis* | solicit*'
                 - label: "una fecha"
                   re: "\\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miercoles|jueves|viernes)\\b"
-                - label: "llevaba o hacía… que"
+                  mean: [mes, dia_semana, cuando_paso]
+                - label: 'сколько ждёте: llevaba…, hace… que…'
                   re: "\\bllevab(a|as|amos|an)\\b|\\bhacia( \\w+){1,4} que\\b"
-                - label: "solicito que… o solicito + algo"
+                  also: 'llevab* | hacia (\w+ ){1,8}que | llevo | desde hace | hace (\w+ ){1,5}que | espero desde | desde (\w+ ){1,6}\w+'
+                - label: 'о чём просите: solicito…'
                   re: "\\bsolicit(o|amos)\\b"
-                - label: "qué adjuntas"
+                  mean: [peticion, pedir_que]
+                  also: 'solicit* | ruego | pido'
+                - label: 'что прилагаете: adjunto…'
                   re: "\\b(adjunt\\w+|envio|incluyo)\\b"
+                  also: 'adjunt* | envi* | inclu* | acompañ* | remit* | anex* | copia*'
                 - label: despedida
                   re: "\\b(atentamente|saludo\\w*|gracias)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Asunto: farola de la calle del Pozo
                 Me llamo Elena Ruiz y vivo en la calle del Pozo, 8. Expongo lo siguiente:
@@ -3141,10 +3201,14 @@ lessons:
                 checks:
                   - label: "no eres ella"
                     re: "\\b(no|soy|trabaj\\w+|compañer\\w+)\\b"
+                    also: 'no | soy | trabaj* | compañer* | de parte* | en su nombre'
                   - label: "está ocupada"
                     re: "\\b(ocupada|trabajando|escalera|cortina|no puede|ahora no)\\b"
+                    also: 'ocupad[oa] | trabajando | escaler* | cortin* | no (puede|esta) | ahora | {gerundio} | reunid[oa] | mas tarde'
                   - label: "por qué llaman"
                     re: "\\b(por que|que (quer\\w+|necesit\\w+|le digo)|de que se trata|para que|algun recado|es por)\\b"
+                    also: 'quer* | necesit* | recado | se trata | motivo | es por'
+                    ask: true
                 sample: "No, soy un compañero. Está ocupada con una cortina. ¿De qué se trata?"
                 sample_ru: "Нет, я её коллега. Она занята, вешает штору. А что вы хотели?"
             - say: "Es por una traducción. Dice que la envió en mayo de 2022. ¿Hay alguna prueba? | Это насчёт перевода. Она пишет, что отправила его в мае 2022 года. Есть какое-нибудь доказательство?"
@@ -3159,6 +3223,7 @@ lessons:
                     re: "\\b(12|doce)\\b"
                   - label: "la hora"
                     re: "\\b(10 ?42|1042|diez y cuarenta y dos|diez cuarenta y dos)\\b"
+                    also: '(las )?diez (y|cuarenta) \w+ | 10 \d+ | diez y (pico|\w+) \w*'
                 sample: "Sí, guarda el recibo: 12 de mayo de 2022, a las 10:42."
                 sample_ru: "Да, она хранит квитанцию: 12 мая 2022 года, 10:42."
             - say: "10:42… Un momento… Aquí está. En su expediente, dentro de un sobre cerrado. | 10:42… Минутку… Вот он. В её деле, в запечатанном конверте."
@@ -3178,8 +3243,12 @@ lessons:
                 checks:
                   - label: "por escrito"
                     re: "\\b(escrito|carta|correo|escrib\\w+)\\b"
+                    also: 'escrit* | carta | corre* | escrib* | papel | document* | email | firm*'
                   - label: "cuándo"
                     re: "\\b(cuando|cuanto|fecha|plazo|que dia)\\b"
+                    mean: [cuando_sera]
+                    also: 'cuando | cuant* | fecha | plazo | que dia'
+                    ask: true
                 sample: "¿Pueden contestar por escrito, por favor? ¿Cuándo llegará la carta?"
                 sample_ru: "Можете ответить письменно? Когда придёт письмо?"
             - say: "Este mes. Y dígale otra cosa. No es del ministerio, es mía: que lo siento. | В этом месяце. И передайте ей ещё кое-что. Это не от министерства, это от меня: мне очень жаль."
@@ -3353,8 +3422,12 @@ lessons:
                 checks:
                   - label: saludas
                     re: "\\b(hola|buen[oa]s|bienvenido|encantad[oa]|me alegr\\w+)\\b"
+                    mean: [saludo, gracias]
+                    also: 'bienvenid* | encantad[oa] | me alegr* | pas*'
                   - label: "puede escuchar, sin prisa"
                     re: "\\b(prisa|tranquil[oa]|escuch\\w+|cuando quieras|tiempo)\\b"
+                    mean: [calma]
+                    also: 'pris* | escuch* | cuando quier* | tiempo | despacio | cuent* | aqui estoy'
                 sample: "¡Hola, Li! Escuchar también vale. No hay prisa: habla cuando quieras."
                 sample_ru: "Привет, Ли! Слушать тоже считается. Спешить некуда: говори, когда захочешь."
             - say: "En mi cocina hablo. Aquí me miran diez personas y me bloqueo. | У себя на кухне я говорю. А тут на меня смотрят десять человек, и я впадаю в ступор."
@@ -3365,8 +3438,11 @@ lessons:
                 checks:
                   - label: "a ti también"
                     re: "\\b(yo tambien|a mi tambien|tambien me|me pas\\w+|lo mismo|igual)\\b"
+                    also: 'tambien | me pas* | lo mismo | igual | a mi | {entender}'
                   - label: "qué te pasó"
                     re: "\\b(me bloque\\w+|me quede|llevaba|hacia|una vez|un dia|cuando|al principio)\\b"
+                    mean: [cuando_paso, pasado_yo, imperfecto]
+                    also: 'me bloqu* | llevaba | al principio'
                 sample: "A mí también me pasaba. Una vez me quedé cortado y le di las gracias a una puerta."
                 sample_ru: "Со мной тоже так было. Однажды я растерялся и сказал спасибо двери."
             - say: "Ayer fui a comprar pan. Dije «quiero una pena». Me dieron un pañuelo. | Вчера я пошёл за хлебом. Сказал: «Мне одну печаль». Мне дали платок."
@@ -3377,8 +3453,12 @@ lessons:
                 checks:
                   - label: "no pasa nada"
                     re: "\\b(no pasa nada|no importa|se (te )?entiend\\w+|tranquil[oa]|normal|bonit[oa]|genial|equivoc\\w+|buen[oa])\\b"
+                    mean: [calma]
+                    also: 'entiend* | normal | bonit[oa] | genial | equivoc* | {bueno} | ri*'
                   - label: "que siga"
                     re: "\\b(entonces|sigue|despues|que (hiciste|paso|dijiste|contest\\w+)|cuent\\w+|luego|y ella)\\b"
+                    also: 'entonces | sig(ue|a) | despues | cuent* | luego | y ella'
+                    ask: true
                 sample: "No pasa nada, es una historia buenísima. ¿Y entonces? ¿Qué hiciste?"
                 sample_ru: "Ничего страшного, прекрасная история. И что дальше? Что ты сделал?"
             - say: "Lloramos los dos. Es una panadera muy buena. Pero no tengo pan. | Мы оба плакали. Она очень хорошая. Но хлеба у меня нет."
@@ -3389,8 +3469,10 @@ lessons:
                 checks:
                   - label: juntos
                     re: "\\b(junt[oa]s|contigo|vamos|acompañ\\w+|voy)\\b"
+                    also: 'junt* | contigo | vam* | acompañ* | voy | conmigo | {ayuda}'
                   - label: "pide él"
                     re: "\\b(pides tu|tu pides|pide tu|hablas tu|tu hablas|lo pides|pidas|hables|pides|hablas)\\b"
+                    also: 'tu | pid* | habl* | orden* | ped* | {orden_tu}'
                 sample: "Vamos juntos ahora. Pides tú, y yo me quedo al lado con cara de pan."
                 sample_ru: "Пойдём сейчас вместе. Просишь ты, а я стою рядом с хлебным лицом."
             - say: "Vale. Pero si digo «pena», tú no te ríes. | Ладно. Но если я скажу «печаль», ты не смеёшься."
@@ -3408,8 +3490,10 @@ lessons:
                 checks:
                   - label: "lo entiende"
                     re: "\\b(entiend\\w+|habla|comprend\\w+)\\b"
+                    also: 'entiend* | habl* | comprend* | oye | sabe | aprend*'
                   - label: "que le pregunte a él"
                     re: "\\b(pregunt\\w+|a el|digaselo|hable con el)\\b"
+                    also: 'pregunt* | a el | dig* | habl* | direct* | el (puede|sabe|decide|contesta) | mejor (el|a el)'
                 sample: "Lo entiende todo. Pregúnteselo a él, por favor."
                 sample_ru: "Он всё понимает. Спросите, пожалуйста, у него."
             - say: "¡¡HOLA!! ¿¿QUÉ… QUIERES?? | ПРИВЕТ!! ЧТО… ТЕБЕ… НАДО??"
@@ -3420,8 +3504,10 @@ lessons:
                 checks:
                   - label: "con educación"
                     re: "\\b(por favor|perdon\\w*|disculp\\w+|puede|podria|gracias)\\b"
+                    mean: [cortesia]
                   - label: "normal, sin gritar"
                     re: "\\b(normal|grit\\w+|alto|bajo|oye|sordo|despacio|tranquil\\w+)\\b"
+                    also: 'normal* | grit* | alt[oa] | baj[oa] | oye | sord[oa] | despacio | tranquil* | voz | {no_usted}'
                 sample: "Perdone, no hace falta gritar: oye muy bien. ¿Puede hablarle normal?"
                 sample_ru: "Простите, кричать не надо: он прекрасно слышит. Можете говорить с ним обычно?"
             - say: "Ay, perdón. A ver… Me ha pedido una barra. ¡Y luego me ha dado un pañuelo! ¿Por qué? | Ой, извините. Так… Он попросил батон. А потом дал мне платок! Почему?"
@@ -3432,6 +3518,7 @@ lessons:
                 checks:
                   - label: ayer
                     re: "\\b(ayer)\\b"
+                    mean: [cuando_paso]
                   - label: "pan y pena"
                     re: "\\bpan\\b.*\\bpena\\b|\\bpena\\b.*\\bpan\\b"
                 sample: "Es suyo: ayer quería pan, pero dijo «pena», y usted se lo dio."
@@ -3444,6 +3531,7 @@ lessons:
                 checks:
                   - label: "que se lo diga ella"
                     re: "\\b(digaselo|se lo dice usted|diselo|usted|directamente|a el)\\b"
+                    also: 'dig* | se lo dic* | dis* | usted | direct* | a el | {decide_otro} | habl* | pregunt*'
                 sample: "Dígaselo usted, que está aquí al lado."
                 sample_ru: "Скажите ему сами, он же рядом."
             - say: "Li, vuelva mañana. Pero los pañuelos los trae usted. | Ли, приходите завтра. Только платки теперь с вас."
@@ -3460,12 +3548,17 @@ lessons:
               checks:
                 - label: "qué ha hecho bien"
                   re: "\\b(has|hoy|ha sido|hiciste|dijiste|pediste|hablaste)\\b.*\\b(bien|genial|estupend\\w+|perfect\\w+|buen\\w*|mejor|sol[oa]|entend\\w+)\\b"
+                  also: '(has|hoy|ha|hiciste|dijiste|pediste|hablaste|entendiste) .*(bien|genial|estupend\w*|perfect\w*|buen\w*|mejor|sol[oa]|entend\w*|orgullos\w*|valiente|increible|maravill\w*|fantastic\w*) | {bueno} | felic* | enhorabuena'
                 - label: "llevaba sin…"
                   re: "\\bllevabas?\\b|\\bhacia( \\w+){1,4} que\\b"
+                  also: 'llevab* | hacia (\w+ ){1,8}que | desde hacia | despues de (\w+ ){1,5}(años|meses|tiempo|dias)'
                 - label: "qué hacer si se bloquea"
                   re: "\\bsi( \\w+){0,3} (bloque\\w+|equivoc\\w+|cort\\w+|pierd\\w+|sale)\\b"
+                  also: 'si | cuando (te )?bloque* | respir* | puedes | {orden_tu}'
                 - label: "cuándo os veis"
                   re: "\\b(martes|semana|dia|proxim[oa]|a las)\\b"
+                  mean: [cuando_sera]
+                  also: 'martes | semana | dia | proxim[oa] | a las'
               sample: "Li: hoy has pedido el pan tú solo y se te ha entendido todo. Llevabas un mes sin decir una palabra en la mesa, y has contado la mejor historia de la tarde. Si te bloqueas, respira, busca otra palabra o enseña el pañuelo. No pasa nada si te equivocas: nadie pone nota. Nos vemos el martes a las seis. Trae pan. Y un poco de pena, por si acaso."
               sample_ru: "Ли, сегодня ты сам купил хлеб, и всё было понятно. Ты месяц не говорил за столом ни слова, а рассказал лучшую историю вечера. Если впадёшь в ступор, подыши, поищи другое слово или покажи платок. Ничего страшного, если ошибёшься: оценок никто не ставит. Увидимся во вторник в шесть. Приноси хлеб. И немного печали, на всякий случай."
       - recap:

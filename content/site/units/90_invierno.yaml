@@ -238,11 +238,14 @@ lessons:
               sentences: 3
               checks:
                 - label: "el año"
-                  re: "\\b(1[89]\\d\\d|20\\d\\d|anos \\w+|siglo)\\b"
+                  re: '\b(1[89]\d\d|20\d\d|años \w+|siglo)\b'
+                  also: '1[89]\d\d | 20\d\d | años \w+ | siglo | mil novecientos \w+ | dos mil \w*'
                 - label: "en presente"
-                  re: "\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b"
+                  re: '\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b'
+                  mean: [presente]
                 - label: "lo que pasará después"
                   re: "\\b(no |nunca |se |lo |la |le |me |los )*\\w*([aeiu]r(a|an|as|emos|e)|(dr|rr)(a|an|emos|e)|br(a|an|emos))\\b"
+                  mean: [futuro]
               sample: "En 1984 mi abuela compra un televisor y lo pone en la cocina. Mi abuelo dice que es una tontería. A las diez llegan todos los vecinos con sillas. Mi abuelo pide silencio: quiere ver el tiempo. No volverá a jugar a las cartas en su vida."
               sample_ru: "В 1984 году бабушка покупает телевизор и ставит его на кухне. Дедушка говорит, что это глупость. В десять приходят все соседи со стульями. Дедушка требует тишины: он хочет посмотреть погоду. В карты он больше никогда в жизни играть не будет."
       - recap:
@@ -605,13 +608,20 @@ lessons:
               sentences: 4
               checks:
                 - label: "una persona"
-                  re: "\\b(se llama|llamad[oa]|una (mujer|nina|maestra|chica|madre|abuela|senora|vecina|panadera)|un (hombre|nino|maestro|chico|padre|abuelo|soldado|piloto|vecino|guia)|tiene \\w+ anos)\\b"
+                  re: '\b(se llama|llamad[oa]|una (mujer|niña|maestra|chica|madre|abuela|señora|vecina|panadera)|un (hombre|niño|maestro|chico|padre|abuelo|soldado|piloto|vecino|guia)|tiene \w+ años)\b'
+                  mean: [persona, profesion]
+                  also: 'se llama | llamad* | (un|una) (\w+ )?(mujer|niñ[oa]|maestr[oa]|chic[oa]|madre|abuel[oa]|señor[a]?|vecin[oa]|panader[oa]|hombre|padre|soldado|pilot[oa]|guia|joven|anciano|anciana|muchach[oa]) | tiene \w+ años'
                 - label: "un día"
-                  re: "\\b(1[89]\\d\\d|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miercoles|jueves|viernes|sabado|domingo|noche|manana|invierno)\\b"
+                  re: '\b(1[89]\d\d|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|lunes|martes|miercoles|jueves|viernes|sabado|domingo|noche|mañana|invierno)\b'
+                  mean: [mes, dia_semana, hora]
+                  also: '1[89]\d\d | noche | mañana | inviern* | tarde | verano | otoño | primavera | un dia'
                 - label: "una cosa pequeña"
                   re: "\\b(zapat\\w+|cuadern\\w+|taza|lapiz|carta|foto\\w*|pan|abrigo|gorra|libro|reloj|manta|llave|botas?|pañuelo|caja|flor|cuchara|anillo)\\b"
+                  mean: [objeto, ropa, comida]
+                  also: 'cuadern* | lapiz | manta | llave | flor | cuchar* | juguete* | pañuel*'
                 - label: "en presente"
-                  re: "\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b"
+                  re: '\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b'
+                  mean: [presente]
               sample: "Una niña de Jaca se llama Luisa y tiene nueve años. Es febrero de 1939 y hace frío. Su madre mete la vida en una maleta, y la maleta no cierra. Luisa saca un zapato y mete un cuaderno. En la frontera, un soldado le mira el pie. No dice nada. Le da su calcetín."
               sample_ru: "Девочку из Хаки зовут Луиса, ей девять лет. Февраль 1939 года, холодно. Мама укладывает в чемодан всю жизнь, а чемодан не закрывается. Луиса вынимает ботинок и кладёт тетрадь. На границе солдат смотрит на её ногу. Молчит. И отдаёт ей свой носок."
       - recap:
@@ -1493,10 +1503,16 @@ lessons:
               checks:
                 - label: preguntas
                   re: "\\b(quien|donde|cuando|que|cuant[oa]s?|por que)\\b.*\\b(quien|donde|cuando|que|cuant[oa]s?|por que)\\b"
+                  also: 'quien | donde | cuando | que | cuant[oa]s? | por que | como | a que | de quien | y (tu|usted)'
+                  times: 2
+                  ask: true
                 - label: "las respuestas no dicen nada"
                   re: "\\b(no (lo |me |te |se )?(se|fije|vi|oi|recuerdo|acuerdo|estaba|entiendo)|seria|dormia|tenia|sera|el (viento|gato|perro)|depende|a lo mejor|nadie|otro|lo mismo|siempre|nunca|que croqueta|la nevera|no esta)\\b"
+                  mean: [no_se]
+                  also: 'no | dormi* | teni* | sera | vient* | {animal} | depend* | nadie | otr* | lo mismo | siempre | never* | {duda}'
                 - label: "la prueba"
                   re: "\\b(croqueta\\w*|migas?|plato|boca|dedos|manos|camisa|nevera|aceite|cocina|bigote)\\b"
+                  also: 'croquet* | mig* | plat* | boca | ded* | man* | camis* | never* | aceit* | cocin* | bigot* | mancha* | olor | huel*'
               sample: "—¿Quién estaba en la cocina a las once? —La nevera. —¿Y por qué tienes aceite en los dedos? —Siempre he tenido la piel bonita. —¿Dónde está la croqueta? —¿Qué croqueta? —La última. —Si no está, no era la última."
               sample_ru: "— Кто был на кухне в одиннадцать? — Холодильник. — А почему у тебя пальцы в масле? — У меня всегда была красивая кожа. — Где крокет? — Какой крокет? — Последний. — Раз его нет, значит, он не последний."
       - recap:
@@ -1643,10 +1659,15 @@ lessons:
               checks:
                 - label: "en cuanto, nada más, cuando"
                   re: "\\b(en cuanto|nada mas|cuando|al amanecer|temprano)\\b"
+                  also: 'en cuanto | nada mas | cuando | al {infinitivo} | tempran* | despues de | (muy )?pront* | {hora} | al amanecer'
                 - label: "tuvo que"
                   re: "\\b(tuvo que|se (fue|marcho)|tenia que)\\b"
+                  mean: [pasado]
+                  also: 'tuvo que | teni* que | march*'
                 - label: "volvió"
                   re: "\\b(volvio|volveria|vuelve|regreso)\\b"
+                  mean: [volver]
+                  also: 'volv* | vuelv* | regres*'
                 - label: "sin «hubo»"
                   re: "^(?!.*\\b(hubo|hubieron) (de|\\w+(ado|ido))\\b)"
               sample: "Oye, el del burro se tuvo que ir en cuanto amaneció. Pagó, se subió y adiós. Volvió años después, pero con otro burro. No preguntes por el primero."
@@ -2479,8 +2500,12 @@ lessons:
                 checks:
                   - label: "pides permiso"
                     re: "\\b(le importa|le molesta|puedo|podria|me permite|le parece bien|si no le importa)\\b"
+                    mean: [cortesia, peticion]
+                    also: 'pued* | podri* | permit* | import* | molest*'
+                    ask: true
                   - label: "por la escuela"
                     re: "\\b(escuela|hermana|maestra|clase)\\b"
+                    also: 'escuel* | herman* | maestr* | clas* | {estudios}'
                 sample: "¿Le importa que le pregunte por la escuela de su hermana?"
                 sample_ru: "Вы не против, если я спрошу о школе вашей сестры?"
             - say: "Pregunta, pregunta. Hay cosas que no me ha preguntado nadie en setenta años. | Спрашивай, спрашивай. Есть вещи, о которых меня семьдесят лет никто не спрашивал."
@@ -2491,6 +2516,8 @@ lessons:
                 checks:
                   - label: "una pregunta abierta"
                     re: "\\b(que (recuerda|recordaba|le contaba|contaba|cantaba\\w*|hacian|decia|paso|se decia|aprendian|sentia)|como (era|eran|recuerda|se|vivian|lo)|cuenteme|hableme)\\b"
+                    also: '(como|que) (\w+ )?(era|eran|fue|paso|hacia* | recuerd* | sent* | sint* | viv* | ocurr* | habia|piensa* | le \w+) | cuentem* | hablem* | cuent* | habl* | recuerd*'
+                    ask: true
                   - label: "sin acusar"
                     re: "^(?!.*\\bpor que no\\b)"
                 sample: "¿Qué le contaba su hermana de aquella maestra?"
@@ -2503,6 +2530,8 @@ lessons:
                 checks:
                   - label: "le das tiempo"
                     re: "\\b(no hay prisa|tranquilo|tomese|cuando quiera|espero|aqui estoy|aqui estamos|sin prisa|descanse)\\b|\\blo dejamos\\b"
+                    mean: [calma]
+                    also: 'pris* | tranquil* | tomes* | cuando quier* | esper* | aqui (estoy|estamos) | descans* | dej* | hay tiempo | no pasa nada'
                   - label: "no preguntas"
                     re: "^(?!.*\\b(por que|cuantos|quien|cuando fue|que mas)\\b)"
                 sample: "No hay prisa, don Vicente. Si quiere, lo dejamos aquí."
@@ -2717,13 +2746,21 @@ lessons:
               sentences: 5
               checks:
                 - label: "quién eres"
-                  re: "\\b(cosme|hijo del sargento|un nino|ocho anos|alumno|maestra)\\b"
+                  re: '\b(cosme|hijo del sargento|un niño|ocho años|alumno|maestra)\b'
+                  mean: [presentarse]
+                  also: 'cosme | hijo | niñ* | años | alumn* | maestr*'
                 - label: "qué viste"
                   re: "\\b(vi|conte|once|ventana|bajaban|fila|monte)\\b"
+                  mean: [pasado_yo]
+                  also: 'vi | conte | once | ventan* | baj* | fila | mont*'
                 - label: "qué pensaste"
                   re: "\\b(pense|creia|crei|he creido|he pensado|culpa|pensaba)\\b"
+                  mean: [presentir]
+                  also: 'pens* | cre* | culp* | {imperfecto} | durante'
                 - label: "qué sabes hoy"
                   re: "\\b(hoy|ahora|ya se|no fue|se que|el 26|la denuncia|tranquil\\w+)\\b"
+                  mean: [ahora]
+                  also: 'hoy | se | no fue | denunci* | tranquil* | {entender}'
               sample: "Maestra: Soy Cosme, el del cuartel, el que no sabía dividir con dos cifras. Aquella noche la vi bajar. Conté once. Durante ochenta y dos años pensé que se había ido por mi culpa. Hoy sé que no: ya lo sabían. Fui maestro, como usted. Mi estufa también estaba siempre limpia. Y sí, aprendí a dividir. Lo que no sale exacto se lleva encima."
               sample_ru: "Сеньорита учительница! Я Косме, из участка, тот, что не умел делить на двузначное. В ту ночь я видел, как вы спускались. Насчитал одиннадцать. Восемьдесят два года я думал, что вы ушли из-за меня. Сегодня знаю, что нет: они уже знали. Я стал учителем, как вы. Моя печка тоже всегда была чистой. И да, делить я научился. То, что не делится нацело, носят с собой."
       - recap:
@@ -3413,8 +3450,12 @@ lessons:
                 checks:
                   - label: eliges
                     re: "\\b(la primera|la segunda|empieza|empezaria|yo pondria|pon\\w*|frio|fecha|febrero|prefiero|me gusta|mejor)\\b"
+                    mean: [preferencia]
+                    also: 'primer* | segund* | empiez* | empez* | yo | pon* | frio | fech* | febrer* | mejor'
                   - label: "por qué"
                     re: "\\b(porque|asi|para que|se (ve|nota|siente)|parece|ya que|el lector|suena)\\b"
+                    mean: [motivo, fin]
+                    also: 'asi | se \w+ | parec* | lector* | suen*'
                 sample: "Yo empezaría con «Hacía frío», porque así el lector entra en la noche y no en el libro."
                 sample_ru: "Я бы начал с «Было холодно»: так читатель войдёт в ночь, а не в учебник."
             - say: "Vale. Dame una frase sobre Adela en presente, como la del libro. | Ладно. Дай мне одну фразу об Аделе в настоящем, как в учебнике."
@@ -3424,11 +3465,15 @@ lessons:
                 words: [6, 40]
                 checks:
                   - label: "en presente"
-                    re: "(\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b|\\b(cruza|sale|deja|abandona|se marcha)\\b)"
+                    re: '(\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b|\b(cruza|sale|deja|abandona|se marcha)\b)'
+                    mean: [presente]
                   - label: "la fecha"
-                    re: "\\b(1944|febrero|anos cuarenta|invierno)\\b"
+                    re: '\b(1944|febrero|años cuarenta|invierno)\b'
+                    mean: [epoca, estacion]
+                    also: '1944 | febrer* | años \w+'
                   - label: "lo que pasará"
                     re: "\\b(no |nunca |jamas |le |lo )*(volvera|regresara|escribira|vivira|sera|esperara|vera|recibira|tendra|contestara|morira|estara)\\b"
+                    mean: [futuro]
                 sample: "En febrero de 1944 Adela deja la escuela y cruza la montaña. No volverá nunca."
                 sample_ru: "В феврале 1944 года Адела оставляет школу и переходит горы. Она никогда не вернётся."
             - say: "¿Y pongo lo de la denuncia? ¿Con el nombre? | А про донос писать? С именем?"
@@ -3439,8 +3484,12 @@ lessons:
                 checks:
                   - label: "tu opinión"
                     re: "\\b(yo (no|si|la|lo|diria|pondria|contaria)|creo|me parece|mejor|pondria|contaria|opino)\\b"
+                    mean: [opinion, condicional]
+                    also: 'yo \w+ | mejor'
                   - label: "los nietos o el nombre"
                     re: "\\b(nietos?|nombre|familia|pueblo|quien (fue|lo)|sin (decir|poner)|hijos)\\b"
+                    mean: [familia, persona]
+                    also: 'niet* | nombr* | puebl* | quien \w+ | sin \w+ | hij*'
                 sample: "Yo contaría que hubo una denuncia, pero sin nombre. Los nietos no la escribieron."
                 sample_ru: "Я бы рассказал, что донос был, но без имени. Внуки его не писали."
             - say: "Sin nombre. Vale. Me voy a dormir, que mañana tengo examen de 1936. | Без имени. Ладно. Пойду спать, завтра экзамен по 1936-му."
@@ -3456,12 +3505,17 @@ lessons:
               checks:
                 - label: "la fecha"
                   re: "\\b(1[89]\\d\\d|20\\d\\d)\\b"
+                  also: '1[89]\d\d | 20\d\d | mil novecientos \w+ | dos mil \w*'
                 - label: "el libro, en presente"
-                  re: "\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b"
+                  re: '\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b'
+                  mean: [presente]
                 - label: "el testigo"
                   re: "\\b(yo|me acuerdo|recuerdo|mi (padre|madre|abuel\\w+|herman\\w+)|nosotros|estabamos|estaba|tenia|teniamos)\\b"
+                  mean: [familia, recuerdo, imperfecto]
+                  also: 'yo | nosotr* | {pasado_yo}'
                 - label: "en pasado"
                   re: "\\b(era|hacia|habia|llovia|tenia|estaba|llevaba|vi|vimos|fue|fuimos|dijo|oimos|lloro|corrimos|salimos)\\b"
+                  mean: [imperfecto, pasado]
               sample: |
                 El 20 de julio de 1969, el hombre pisa la Luna y millones de personas lo ven en directo.
                 Yo tenía seis años y me acuerdo de todo. La tele estaba en casa de la vecina. Éramos veinte en el salón y olía a pies. Mi abuela no miraba la tele: miraba la Luna por la ventana. «No veo a nadie», dijo.
@@ -3817,16 +3871,25 @@ lessons:
               checks:
                 - label: "tres fechas"
                   re: "\\b(1[89]\\d\\d|20\\d\\d)\\b.*\\b(1[89]\\d\\d|20\\d\\d)\\b.*\\b(1[89]\\d\\d|20\\d\\d)\\b"
-                - label: "nace en…"
+                  also: '1[89]\d\d | 20\d\d | mil novecientos \w+ | dos mil \w* | (en|el) (\d+|\w+) de {mes}'
+                  times: 3
+                - label: 'рождение: nace en…'
                   re: "\\b(nace|nacen)\\b"
+                  also: 'nac* | viene al mundo'
                 - label: "en presente"
-                  re: "\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b"
+                  re: '\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b'
+                  mean: [presente]
                 - label: "una frase en futuro"
                   re: "\\b(no |nunca |jamas |se |lo |la |le |les |los |las |me |nos )*(\\w*(ara|era|ira|aran|eran|iran)|sera|tendra|vera|dira|hara|podra|vendra|querra|sabra|saldra)\\b"
+                  mean: [futuro]
                 - label: "un detalle"
-                  re: "\\b(siempre|nunca|todos los dias|cada (dia|noche|manana|domingo|ano)|debajo|bolsillo|guarda|esconde|canta|solo|cocina|radio|cuaderno|foto|receta|zapatos|sombrero|olor|voz)\\b"
+                  re: '\b(siempre|nunca|todos los dias|cada (dia|noche|mañana|domingo|año)|debajo|bolsillo|guarda|esconde|canta|solo|cocina|radio|cuaderno|foto|receta|zapatos|sombrero|olor|voz)\b'
+                  mean: [habito, objeto, ropa]
+                  also: 'debaj* | bolsill* | guard* | escond* | cant* | solo | cocin* | radio | recet* | olor | voz | en secreto | {comida}'
                 - label: "un final pequeño"
                   re: "\\b(muere|hoy|todavia|sigue|desde entonces|al final|un dia|ahora)\\b"
+                  mean: [ahora, final]
+                  also: 'muer* | hoy | todavia | sigu* | un dia'
               sample: |
                 Nace en Badajoz en 1931 y es la quinta de siete hermanas. Se llama Encarna, pero en casa la llaman «la Callada», porque habla sin parar.
                 A los once años deja la escuela y empieza a coser. Aprende a leer sola, con las etiquetas de los botones. En 1955 conoce a Tomás, que ha venido a arreglar una radio. La radio no se arregla nunca. Se casan en mayo.
@@ -4032,8 +4095,12 @@ lessons:
                 checks:
                   - label: "pides permiso"
                     re: "\\b(le importa|le molesta|puedo|podria|me permite|me deja|le parece bien|si (quiere|le parece|no le importa))\\b"
+                    mean: [cortesia, peticion]
+                    also: 'pued* | podri* | permit* | import* | molest* | dej* | si \w+'
+                    ask: true
                   - label: grabar
                     re: "\\b(grab\\w+|encend\\w+|telefono|movil|aparato|usarlo)\\b"
+                    also: 'grab* | encend* | telefon* | movil | aparat* | us* | audi* | record* | micr*'
                 sample: "Sí, el teléfono. ¿Le importa que lo encienda? Si no, escribo a mano."
                 sample_ru: "Да, телефон. Вы не против, если я его включу? Если против, запишу от руки."
             - say: "Enciéndelo. Total, ya no me oye nadie. De pequeña yo tenía un padre «de viaje». Tres años de viaje. | Включай. Всё равно меня уже никто не слышит. В детстве у меня был отец «в поездке». Три года в поездке."
@@ -4044,6 +4111,8 @@ lessons:
                 checks:
                   - label: "una pregunta abierta"
                     re: "\\b(que (recuerda|le (decian|contaban|dijeron)|pensaba|hacia|sentia)|como (era|lo|eran|recuerda|vivian|fueron|se)|cuenteme|hableme)\\b"
+                    also: '(como|que) (\w+ )?(era|eran|fue|paso|hacia* | recuerd* | sent* | sint* | viv* | ocurr* | habia|piensa* | le \w+) | cuentem* | hablem* | cuent* | habl* | recuerd*'
+                    ask: true
                   - label: "sin «dónde estaba»"
                     re: "^(?!.*\\b(donde (estaba|estuvo)|en la carcel|por que no (volvia|lo dijo|pregunto))\\b)"
                 sample: "¿Qué recuerda de aquellos tres años?"
@@ -4056,6 +4125,8 @@ lessons:
                 checks:
                   - label: "le das tiempo"
                     re: "\\b(no hay prisa|tomese|cuando quiera|sin prisa|tranquila|aqui estoy|espero|si (quiere|prefiere)|lo dejamos|paramos|descans\\w+)\\b"
+                    mean: [calma]
+                    also: 'pris* | tranquil* | tomes* | cuando quier* | esper* | aqui (estoy|estamos) | descans* | dej* | hay tiempo | no pasa nada | par* | si (quiere|prefiere)'
                   - label: "no preguntas nada más"
                     re: "^(?!.*\\b(que paso|y despues|que dijo|por que|quien era)\\b)"
                 sample: "No hay prisa, doña Luz. Si quiere, paramos y nos comemos una rosquilla."
@@ -4084,8 +4155,12 @@ lessons:
                 checks:
                   - label: "dices que no"
                     re: "\\b(no|ni hablar|ese titular|prefiero|mejor)\\b"
+                    mean: [rechazo]
+                    also: 'no | titular* | prefier* | mejor'
                   - label: "propones otro"
                     re: "\\b(cuatro platos|escoba|de viaje|rosquillas|doña luz|vecina|pondria|que tal|podriamos|propongo|se me ocurre|mejor)\\b"
+                    mean: [propuesta, condicional, preferencia]
+                    also: 'cuatro platos | escoba | viaje | rosquill* | luz | vecin* | propon* | se me ocurre | mejor | y si'
                 sample: "Ese titular no es verdad y a ella le haría daño. ¿Qué tal «Cuatro platos para tres»?"
                 sample_ru: "Этот заголовок неправда, и ей будет больно. Как тебе «Четыре тарелки на троих»?"
             - say: "Suave, pero vale. ¿Lo publico ya? | Мягко, но ладно. Публикую?"
@@ -4096,8 +4171,11 @@ lessons:
                 checks:
                   - label: "ella primero"
                     re: "\\b(ella|doña luz|leer\\w*|lea|antes|primero|enseñar\\w*|permiso|sabado)\\b"
+                    also: 'ella | luz | le* | antes | primer* | enseñ* | permis* | sabado | pregunt*'
                   - label: "por qué"
                     re: "\\b(porque|es su (vida|historia)|para que|ya que|se lo (prometi|he prometido|dije)|si no|asi)\\b"
+                    mean: [motivo, fin]
+                    also: 'es su \w+ | (se )?lo \w+ | si no | asi | derech* | respet*'
                 sample: "Todavía no. El sábado se lo leo a ella, porque es su vida y no la nuestra."
                 sample_ru: "Ещё нет. В субботу я прочитаю это ей, потому что это её жизнь, а не наша."
             - say: "Vale, vale. ¿Y las rosquillas? | Ладно, ладно. А рогалики?"
@@ -4113,13 +4191,18 @@ lessons:
               sentences: 5
               checks:
                 - label: "la fecha"
-                  re: "\\b(1942|1939|anos cuarenta)\\b"
+                  re: '\b(1942|1939|años cuarenta)\b'
+                  mean: [epoca]
+                  also: '1942 | 1939 | años \w+'
                 - label: "en presente"
-                  re: "\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b.*\\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|ensena|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\\b"
+                  re: '\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b.*\b(es|son|esta|estan|hay|tiene|tienen|va|van|voy|llega|llegan|llego|sale|salen|salgo|nace|nacen|empieza|empiezan|termina|vuelve|vuelven|vuelvo|cruza|cruzan|vive|viven|trabaja|trabajan|conoce|conocen|conozco|se casa|se casan|compra|compran|abre|abren|cierra|cierran|deja|dejan|lleva|llevan|dice|dicen|digo|pierde|pierden|encuentra|encuentran|aprende|aprenden|estudia|enseña|escribe|muere|toca|canta|viaja|viajan|pregunta|contesta|ve|ven|mira|miran|pone|ponen|coge|cogen|sube|suben|baja|bajan|entra|entran|decide|decimos|vamos|somos|tenemos|se va|se van|puede|pueden|quiere|quieren|sabe|saben|hace|hacen)\b'
+                  mean: [presente]
                 - label: "los cuatro platos"
                   re: "\\bplatos?\\b"
+                  also: 'plat*'
                 - label: "el señor de la puerta"
                   re: "\\b(padre|puerta|señor|escoba|sombrero|delgado)\\b"
+                  also: 'padre | puert* | señor* | escob* | sombrer* | delgad* | hombre'
                 - label: "sin palabras grandes"
                   re: "^(?!.*\\b(infierno|tragedia|drama|terrible|horror\\w*|victima|brutal)\\b)"
               sample: "En 1939 una niña del tercero tiene un padre «de viaje». Su madre pone cada noche cuatro platos, aunque son tres. Nadie explica nada, y la niña deja de preguntar. En 1942 llaman a la puerta. Es un señor muy delgado, con sombrero. «No compramos nada», le dice la niña. El señor se ríe y le compra una escoba. Esa noche son cuatro. La escoba sigue detrás de la puerta. No se ha usado nunca."

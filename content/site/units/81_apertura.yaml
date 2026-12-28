@@ -302,8 +302,10 @@ lessons:
               checks:
                 - label: "un deseo en pasado con que + -ra"
                   re: "\\b(queria\\w*|esperaba\\w*|pedi\\w*|habia pedido|preferia\\w*|deseaba\\w*) que( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: '(quer|esper|ped|pid|prefer|dese|soñ|gustari|gustaba|necesit)\w* (\w+ ){0,4}que (\w+ ){0,7}?{subj_pasado}'
                 - label: "una sorpresa con que + -ra"
                   re: "\\b(sorprendio|extraño|encanto|alegro|molesto|gusto|raro|lastima|pena|rabia|gracia|emociono) que( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: '(sorprend|extrañ|encant|alegr|molest|gust|rar|lastim|pena|rabia|graci|emocion|ilusion|suerte|sorpresa|miedo|enfad|normal|increible|feliz)\w* (\w+ ){0,4}que (\w+ ){0,7}?{subj_pasado} | (me|nos) (sorprend* | encant* | alegr* | emocion* | extrañ* | gust* | dio)'
               sample: "Para mis treinta años quería que todo fuera elegante. Había pedido que nadie trajera regalos, y nadie los trajo. Eso me molestó un poco. Me sorprendió que apareciera un caballo, pero más me sorprendió que mi jefe lo saludara por su nombre."
               sample_ru: "На своё тридцатилетие я хотел, чтобы всё было элегантно. Попросил ничего не дарить, и никто ничего не подарил. Это меня немного задело. Меня удивило, что появилась лошадь, но ещё больше — что мой начальник поздоровался с ней по имени."
       - recap:
@@ -514,10 +516,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras de la lección"
+                - label: 'три слова о вине и бутылке: tinto, copita, sacacorchos…'
                   re: "\\b(bodega\\w*|sacacorchos|añejo\\w*|champan|coñac\\w*|copit\\w+|trago\\w*|derram\\w+|espumoso\\w*|tinto|cava)\\b.*\\b(bodega\\w*|sacacorchos|añejo\\w*|champan|coñac\\w*|copit\\w+|trago\\w*|derram\\w+|espumoso\\w*|tinto|cava)\\b.*\\b(bodega\\w*|sacacorchos|añejo\\w*|champan|coñac\\w*|copit\\w+|trago\\w*|derram\\w+|espumoso\\w*|tinto|cava)\\b"
-                - label: "que + -ra"
+                  also: '(bodeg|sacacorch|añej|champan|coñac|cop|trag|derram|espumos|tint|cava|vin|botell|corch|brind|licor|abr|beb|cerrad|etiquet|blanc|descorch|vas|sorb|polv)\w*'
+                  times: 3
+                - label: 'чего хотели: quería que… + -ra'
                   re: "\\bque( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: 'que (\w+ ){0,8}?{subj_pasado} | (quer|esper|dij)\w* (\w+ ){0,3}({infinitivo}|que)'
               sample: "La trajo mi tío de Jerez en 1998: un coñac más añejo que él. Quería que la abriéramos cuando yo me casara. Me casé tres veces. Las tres veces alguien había perdido el sacacorchos. Mi madre le quita el polvo los domingos y dice que un trago es malo para el corazón, y ella tiene el corazón perfecto."
               sample_ru: "Её привёз мой дядя из Хереса в 1998 году: коньяк, который старше его самого. Он хотел, чтобы мы открыли её на моей свадьбе. Женился я трижды. И все три раза кто-то терял штопор. Мама по воскресеньям протирает её от пыли и говорит, что глоток вреден для сердца, а сердце у неё отличное."
       - recap:
@@ -724,10 +729,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras de la lección"
+                - label: 'три слова ресторанной критики: exquisito, soso, porcelana…'
                   re: "\\b(salero\\w*|pimentero\\w*|porcelana|sos[oa]s?|vert\\w+|viert\\w+|apetitos\\w+|exquisit\\w+)\\b.*\\b(salero\\w*|pimentero\\w*|porcelana|sos[oa]s?|vert\\w+|viert\\w+|apetitos\\w+|exquisit\\w+)\\b.*\\b(salero\\w*|pimentero\\w*|porcelana|sos[oa]s?|vert\\w+|viert\\w+|apetitos\\w+|exquisit\\w+)\\b"
+                  also: '(saler|pimenter|porcelan|sos|vert|viert|virti|apetitos|exquisit|sabor|sabros|delicios|sal|pimient|textur|aroma|plat|vajill|cubiert|servillet|mantel|crujient|tiern|jugos|cocid|punt|acompañ|guarnici|copa|salad|dulc|picant|servi|presentac|chef|anfitri)\w*'
+                  times: 3
                 - label: "un plato con su nombre"
                   re: "\\b(sopa\\w*|pollo|pescado|ensalada\\w*|tortilla\\w*|arroz|pasta|tarta|postre|patata\\w*|carne|huevo\\w*|macarron\\w*|lentejas|croqueta\\w*)\\b"
+                  mean: [comida]
               sample: "La sopa, exquisita según el cocinero, estaba sosa según los demás. El pollo tenía un aspecto apetitoso hasta que lo cortamos. El servicio, lento: el camarero, de ocho años, vertió el agua fuera de los vasos. El salero pasó de mano en mano como un premio. Volveremos el domingo, porque vivimos allí."
               sample_ru: "Суп, изысканный, по словам повара, был пресным, по словам остальных. Курица выглядела аппетитно, пока мы её не разрезали. Обслуживание медленное: официант восьми лет лил воду мимо стаканов. Солонка ходила по рукам, как приз. В воскресенье придём снова, потому что мы там живём."
       - recap:
@@ -1068,8 +1076,12 @@ lessons:
               checks:
                 - label: "dos consejos con que + -ra"
                   re: "\\bque( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b.*\\bque( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: 'que (\w+ ){0,8}?{subj_pasado} | (dij|pid|aconsej|recomend|rog|suger|insist|mand)\w* (\w+ ){0,3}{infinitivo}'
+                  times: 2
                 - label: "el verbo del consejo en pasado"
                   re: "\\b(dij\\w+|pid\\w+|aconsej\\w+|recomend\\w+|rog\\w+|suger\\w+|sugir\\w+|insisti\\w+|querian?|mand\\w+|orden\\w+)\\b"
+                  mean: [dijo]
+                  also: '(dij|pid|ped|aconsej|recomend|rog|suger|sugir|insist|quer|quis|mand|orden|adver|propus|oblig)\w*'
               sample: "Mi abuela me aconsejó que no me fiara de los hombres con zapatos blancos. Me casé con un dentista. Mi profesor de guitarra me pidió que buscara otra afición antes de que subieran las quejas al cuarto piso. Toco todavía, pero en la cocina, para que me oiga solo la nevera."
               sample_ru: "Бабушка советовала мне не доверять мужчинам в белых ботинках. Я вышла замуж за зубного врача. Учитель гитары попросил меня найти другое увлечение, пока жалобы не дошли до пятого этажа. Я играю до сих пор, но на кухне, чтобы меня слышал только холодильник."
       - recap:
@@ -1420,8 +1432,11 @@ lessons:
               checks:
                 - label: "tres platos"
                   re: "\\b(trucha\\w*|brocheta\\w*|fritura\\w*|estofad\\w+|ganso|guisad\\w+|parrillada\\w*|solomillo\\w*|sopa\\w*|ensalada\\w*|tortilla\\w*|pollo|arroz|pasta|pescado|helado|tarta|postre|croqueta\\w*|patata\\w*)\\b.*\\b(trucha\\w*|brocheta\\w*|fritura\\w*|estofad\\w+|ganso|guisad\\w+|parrillada\\w*|solomillo\\w*|sopa\\w*|ensalada\\w*|tortilla\\w*|pollo|arroz|pasta|pescado|helado|tarta|postre|croqueta\\w*|patata\\w*)\\b.*\\b(trucha\\w*|brocheta\\w*|fritura\\w*|estofad\\w+|ganso|guisad\\w+|parrillada\\w*|solomillo\\w*|sopa\\w*|ensalada\\w*|tortilla\\w*|pollo|arroz|pasta|pescado|helado|tarta|postre|croqueta\\w*|patata\\w*)\\b"
+                  also: '{comida} | {bebida} | trucha* | brochet* | fritur* | estofad* | ganso | guisad* | parrillad* | solomill* | helad* | tart* | postre* | croqueta* | pat[oa] | past[ae]l* | primero | segundo'
+                  times: 3
                 - label: "un aviso"
                   re: "\\b(no (lo|la|los|las|le|les)? ?\\w+|si \\w+|avis\\w+|cuidado|ojo|hay que|mejor)\\b"
+                  also: 'avis* | no \w+(es|as|e|a|en|an|ar|er|ir) | si (te|lo|la|se|es|no) | cuidad* | ojo | hay que | mejor | pic* | quem* | pued* | {imperativo} | {malo} | aviso'
               sample: "Primero, ensalada. Es verde porque la hizo mi hija: no pregunten. Después, estofado de mi madre; si no repiten, llamará mañana. De postre, tarta. La compré, pero le quité la caja, así que digan que sabe a casa."
               sample_ru: "На первое — салат. Он зелёный, потому что его делала дочь: не спрашивайте. Потом — мамино жаркое; если не попросите добавки, завтра она позвонит. На десерт — торт. Я его купил, но снял коробку, так что говорите, что он как домашний."
       - recap:
@@ -1794,6 +1809,8 @@ lessons:
                 checks:
                   - label: "algo bueno"
                     re: "\\b(huel\\w+|pinta|apetitos\\w+|exquisit\\w+|buen\\w+|ric[oa]s?|bonit\\w+|delicia|maravill\\w+)\\b"
+                    mean: [bueno, sabor, comida]
+                    also: 'huel* | pint* | apetitos* | exquisit* | delici* | maravill* | {excl}'
                 sample: "¡Qué bien huelen! Tienen un aspecto muy apetitoso."
                 sample_ru: "Как хорошо пахнут! Выглядят очень аппетитно."
             - say: "Pues siéntate, que te pongo un plato. | Так садись, положу тебе тарелку."
@@ -1804,8 +1821,12 @@ lessons:
                 checks:
                   - label: "el no, con educación"
                     re: "\\b(gracias|lo siento|perdon\\w*|de verdad|me encantaria|ojala|se lo agradezco)\\b"
+                    mean: [gracias, perdon, rechazo]
+                    also: 'de verdad | encantari* | ojala'
                   - label: "la razón"
                     re: "\\b(es que|porque|ya he|acabo de|no puedo|estoy llen[oa]|me he hartado|el medico|alergi\\w+|no como)\\b"
+                    mean: [motivo, excusa]
+                    also: 'ya he | acab* de | llen[oa] | hart* | medic* | alerg* | no como | no puedo | {salud}'
                 sample: "Se lo agradezco mucho, pero no puedo más: me he hartado de estofado."
                 sample_ru: "Большое спасибо, но больше не могу: я наелась жаркого."
             - say: "Eso me dicen todos. ¿Tú crees que no gustan? | Все так говорят. Думаешь, они не нравятся?"
@@ -1816,6 +1837,8 @@ lessons:
                 checks:
                   - label: "sin mentir del todo"
                     re: "\\b(sobre gustos|gusto\\w*|gusta\\w*|no a todos|hay gente|depende|especial\\w*|distint\\w+|receta|probar\\w*|otr[oa])\\b"
+                    mean: [opinion, duda]
+                    also: 'gust* | depend* | especial* | distint* | recet* | prob* | otr[oa] | hay (gente|quien) | curios* | original* | interesant* | {sabor}'
                 sample: "Sobre gustos no hay nada escrito. ¿Y si el año que viene los hace con otra salsa?"
                 sample_ru: "О вкусах не спорят. А если в следующем году сделать их с другим соусом?"
             - say: "Con otra salsa… Mi madre también me lo decía. Toma, llévate las sobras. | С другим соусом… Мама мне тоже так говорила. Держи, забери остатки."
@@ -2083,8 +2106,11 @@ lessons:
               checks:
                 - label: "por quién"
                   re: "\\bpor (l[oa]s?|el|mi|mis|nuestr\\w+|vosotr\\w+|ti|nosotr\\w+|un|una|quien\\w*|tod\\w+|este|esta|est\\w+|\\w+)\\b"
+                  also: 'por \w+ | brind* | a la salud de*'
                 - label: "el deseo"
                   re: "\\bque (no |nunca |siempre |nos |os |te |se |le |les |lo |la |los |las )*(?!(?:come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie)\\b)\\w+(e|a|es|as|en|an|emos|amos|eis|ais)\\b"
+                  mean: [desear]
+                  also: 'que (\w+ ){0,3}\w*(e|en|es|eis|a|an|as|ais|emos|amos)'
               sample: "Por mi abuela, que nos enseñó a cenar sin mirar el reloj. Que nunca nos falte pan, ni alguien que se queje de la sal."
               sample_ru: "За бабушку, которая научила нас ужинать, не глядя на часы. Пусть у нас всегда будет хлеб и кто-нибудь, кто ворчит из-за соли."
       - recap:
@@ -2490,12 +2516,15 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "dos palabras de la lección"
+                - label: 'два ярких слова: compás, repleto, excepcional…'
                   re: "\\b(bolero\\w*|cumbia\\w*|compas\\w*|tentacion\\w*|excepcional\\w*|excelencia|culinari\\w+|delicia\\w*|triunfal\\w*|concurrid\\w+|replet\\w+)\\b.*\\b(bolero\\w*|cumbia\\w*|compas\\w*|tentacion\\w*|excepcional\\w*|excelencia|culinari\\w+|delicia\\w*|triunfal\\w*|concurrid\\w+|replet\\w+)\\b"
+                  also: '(bolero|cumbia|compas|tentacion|excepcional|excelen|culinari|delici|triunf|concurrid|replet|ritm|orquest|pist|salsa|tang|canci|guitarr|melod|baile|bail|vals|inolvidabl|magnific|esplendid|fabulos|music|escenari|public|aplaus|noche|maravill)\w*'
+                  times: 2
                 - label: "sin «muy» ni «bueno»"
                   re: "^(?!.*\\b(muy|buen|buen[oa]s?)\\b)"
                 - label: "qué pasó"
                   re: "\\b\\w+(aron|ieron|amos|imos|o|e|i)\\b"
+                  mean: [pasado, imperfecto, perfecto]
               sample: "La sala estaba repleta y el aire, no. Pusieron una cumbia. Mi tío perdió el compás en el segundo paso y siguió bailando la canción anterior hasta el final. Nadie le dijo nada. Fue una noche excepcional: él no pisó a nadie y yo encontré su zapato."
               sample_ru: "Зал был битком, а воздуха не было. Поставили кумбию. Дядя сбился с ритма на втором шаге и до конца танцевал предыдущую песню. Никто ему ничего не сказал. Это был исключительный вечер: он никому не наступил на ногу, а я нашёл его ботинок."
       - recap:
@@ -2923,8 +2952,9 @@ lessons:
                 format: ""
                 words: [5, 35]
                 checks:
-                  - label: "quería o esperaba que + -ra"
+                  - label: 'желание в прошлом: quería que… + -ra'
                     re: "\\b(queria|esperaba|deseaba|soñaba|pedi|prometi|temia)\\b.*\\bque\\b( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen|ria|rian|riamos)\\b|\\bme (daba|dio|hacia|hizo) \\w+ que( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|sen)\\b"
+                    also: '(quer|esper|dese|soñ|ped|pid|promet|tem|gustari|prefer|dab|hac|hiz|dio)\w* (\w+ ){0,5}que (\w+ ){0,8}?({subj_pasado}|{condicional}) | {deseo}'
                 sample: "Hoy quería que todo saliera perfecto, y ya he perdido un zapato."
                 sample_ru: "Сегодня я хотела, чтобы всё прошло идеально, и уже потеряла туфлю."
             - say: "No está mal. ¿Y los novios? En una boda hay novios. | Неплохо. А жених с невестой? На свадьбе они бывают."
@@ -2935,8 +2965,12 @@ lessons:
                 checks:
                   - label: "la sorpresa"
                     re: "\\b(sorprend\\w+|extrañ\\w+|encant\\w+|gust\\w+|emocion\\w+|graci\\w+|hizo ilusion|alegr\\w+|no me esperaba|no esperaba)\\b"
+                    mean: [sentir, que_bien]
+                    also: 'sorpr* | extrañ* | encant* | gust* | emocion* | graci* | ilusion | alegr* | no (me )?(lo )?esper* | {excl}'
                   - label: "los novios"
                     re: "\\b(novi[oa]s?|prima|marido|mujer|los dos|juntos|se conocieron|ella y el|bruno|\\w+ y \\w+)\\b"
+                    mean: [persona, familia]
+                    also: 'novi* | los dos | juntos | se (casa* | quier* | bes* | mir* | conoc*) | ell[ao]s | bruno | parej* | boda'
                 sample: "Mi prima y su novio se conocieron en una cola equivocada. Me encantó que ninguno se quisiera cambiar de cola."
                 sample_ru: "Моя кузина и её жених познакомились, стоя не в той очереди. Мне так понравилось, что ни один не захотел перейти в другую."
             - say: "Bien. Llevo cuarenta segundos y todavía escucho. Termine. | Хорошо. Прошло сорок секунд, а я ещё слушаю. Заканчивайте."
@@ -2947,8 +2981,10 @@ lessons:
                 checks:
                   - label: "por quién"
                     re: "\\bpor (l[oa]s?|vosotr\\w+|ell[oa]s|mi\\w*|nuestr\\w+|tod\\w+|el|est\\w+|\\w+ y \\w+)\\b"
+                    also: 'por \w+'
                   - label: "que + subjuntivo"
                     re: "\\bque (no |nunca |siempre |nos |os |se |les |l[oa]s? )*(?!(?:come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie)\\b)\\w+(e|a|es|as|en|an|emos|amos|eis|ais)\\b"
+                    mean: [desear]
                 sample: "¡Por los novios! Que discutan poco y que cenen siempre juntos."
                 sample_ru: "За молодых! Пусть мало ссорятся и всегда ужинают вместе."
             - say: "Sobran dos palabras, pero no le voy a decir cuáles. | Лишние — два слова, но какие, я вам не скажу."
@@ -2997,18 +3033,24 @@ lessons:
               words: [85, 175]
               sentences: 7
               checks:
-                - label: "un deseo o una esperanza en pasado (quería que + -ra)"
+                - label: 'желание в прошлом: quería que… + -ra'
                   re: "\\b(queria\\w*|esperaba\\w*|deseaba\\w*|pedi\\w*|soñaba\\w*|necesitaba\\w*|preferia\\w*)( \\w+){0,2} que( \\w+){0,5} \\w+(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(quer|esper|dese|ped|pid|soñ|necesit|prefer|gustaba|gustari)\w* (\w+ ){0,5}que (\w+ ){0,8}?{subj_pasado} | (queria|esperaba|deseaba|soñaba|pensaba) (\w+ ){0,3}({infinitivo}|con)'
                 - label: "una sorpresa o algo que te alegró"
                   re: "\\b(sorprendio|alegro|encanto|emociono|gusto|extraño|hizo (gracia|ilusion|feliz)|alegra|encanta|emociona|sorprende)\\b"
+                  mean: [sentir, que_bien]
                 - label: "gracias a alguien o por algo"
                   re: "\\bgracias( \\w+){0,4} (por|a|al)\\b"
+                  mean: [gracias]
                 - label: "algo que pasó un día"
                   re: "\\b(un dia|una vez|el primer dia|una noche|cuando|aquel|aquella|hace \\w+ (años|meses|dias))\\b"
+                  mean: [cuando_paso]
                 - label: "el brindis: por…"
                   re: "\\bpor (l[oa]s?|vosotr\\w+|ell[oa]s?|el|ti|usted\\w*|mi\\w*|nuestr\\w+|tod\\w+|est\\w+|[a-zñ]+)\\b[^¶]*$"
+                  also: 'por \w+ | brind* | a la salud'
                 - label: "¡que + subjuntivo!"
                   re: "\\bque (no |nunca |siempre |nos |os |te |se |le |les |l[oa]s? )*(?!(?:come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie)\\b)\\w+(e|a|es|as|en|an|emos|amos|eis|ais)\\b"
+                  mean: [desear]
               sample: |
                 Compañeros:
                 Prometo ser breve, porque Tomás ya está mirando la tarta.
@@ -3304,8 +3346,11 @@ lessons:
                 checks:
                   - label: "la entiendes"
                     re: "\\b(entiendo|comprendo|lo se|claro|tiene razon|normal|tranquila|no se preocupe)\\b"
+                    mean: [entender, calma]
                   - label: "dónde"
                     re: "\\b(al lado|lejos|entre|enfrente|cerca|al otro lado|junto a|silla|sitio)\\b"
+                    mean: [lugar]
+                    also: 'silla* | sitio* | mesa | otro lado'
                 sample: "La entiendo, Reme. Va a estar lejos de él: entre Teresa y el señor Ferrer."
                 sample_ru: "Понимаю вас, Реме. Вы будете далеко от него: между Тересой и сеньором Феррером."
             - say: "¿Ferrer? ¿El de la pista de esquí? Ese quería que mi hijo volviera a trabajar aquí. | Феррер? Который с лыжным курортом? Он хотел, чтобы мой сын вернулся сюда работать."
@@ -3325,6 +3370,8 @@ lessons:
                 checks:
                   - label: "el truco"
                     re: "\\b(por cierto|digale|diga|preguntele|pregunte|pidale|pida|hable de|cambie|pasar\\w*|probado|pan|sal|trucha|queso|vino)\\b"
+                    mean: [consejo, propuesta, imperativo]
+                    also: 'por cierto | (del|el) (tiempo|tema|vino|menu) | pregunt* | habl* | cambi* | deci* | dig*'
                 sample: "Pídale el salero y pregúntele por la trucha. De ovejas, mañana."
                 sample_ru: "Попросите у него солонку и спросите про форель. Про овец — завтра."
             - say: "¿Y si me pide perdón? | А если он извинится?"
@@ -3335,6 +3382,8 @@ lessons:
                 checks:
                   - label: "la respuesta"
                     re: "\\b(que lo|perdon\\w*|acept\\w+|escuch\\w+|brind\\w+|avis\\w+|bien\\w*|mejor|entonces|pues|ojala|treinta|años)\\b"
+                    mean: [consejo, imperativo]
+                    also: 'que lo | perdon* | acept* | escuch* | brind* | avis* | bien* | mejor | ojala | {opinion}'
                 sample: "Entonces avíseme, y ponemos la música más baja."
                 sample_ru: "Тогда позовите меня, мы сделаем музыку потише."
             - say: "Treinta y dos años esperando que lo dijera. Que pase, que pase. | Тридцать два года жду, чтобы он это сказал. Пусть заходит, пусть."
@@ -3666,10 +3715,12 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "quería que + -ra"
+                  - label: 'желание: quería que… + -ra'
                     re: "\\b(queria|esperaba|deseaba)( \\w+){0,2} que( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                    also: '(quer|esper|dese|gustari|prefer|soñ|ped|pid)\w* (\w+ ){0,5}que (\w+ ){0,8}?{subj_pasado}'
                   - label: "el segundo deseo"
                     re: "\\w+(ra|ras|ramos|ran|se|sen)\\b.*\\b(y|ni|tambien)( que)?( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|sen)\\b"
+                    also: '{subj_pasado} .*(y|ni|tambien|pero|que) (\w+ ){0,8}?{subj_pasado} | (y|tambien|ademas) (\w+ ){0,4}(quer|esper|dese)\w*'
                 sample: "Quería que no lloviera y que hubiera silencio durante la cena."
                 sample_ru: "Я хотела, чтобы не было дождя и чтобы за ужином было тихо."
             - say: "Bueno, silencio hubo. ¿Y qué te sorprendió? | Ну, тишина-то была. А что тебя удивило?"
@@ -3678,8 +3729,10 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "la sorpresa con que + -ra"
+                  - label: 'что удивило: me sorprendió que… + -ra'
                     re: "\\b(sorprendio|alegro|encanto|gusto|extraño|emociono|gracia|ilusion)( \\w+){0,3} que( \\w+){0,5} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                    mean: [sentir]
+                    also: '(sorprend|alegr|encant|gust|extrañ|emocion|graci|ilusion)\w* (\w+ ){0,5}que (\w+ ){0,8}?{subj_pasado}'
                 sample: "Me sorprendió que Reme y Emilio acabaran bailando."
                 sample_ru: "Меня удивило, что Реме и Эмилио в итоге танцевали."
             - say: "A mí, que Li le pusiera nombre a la langosta. ¿Y ahora qué? | А меня — что Ли дал лангусту имя. А теперь что?"
@@ -3690,6 +3743,8 @@ lessons:
                 checks:
                   - label: "que lo haga alguien"
                     re: "\\bque (no |se |lo |la |los |las |nos |le |les )*\\w+(e|a|en|an)( \\w+){0,3} (ignacio|mateo|valeria|daryna|pilar|martin|li|ferrer|alguien|otro|otra|todos|el|ella|los|las|la)\\b|\\bque (ignacio|mateo|valeria|daryna|pilar|martin|li|ferrer|alguien|otro|todos)( \\w+){0,3} \\w+(e|a|en|an)\\b"
+                    mean: [pedir_que]
+                    also: 'que (\w+ ){0,6}?{subj} | (puede|podria) (\w+ ){0,2}?{infinitivo} | le toca | dig* a'
                 sample: "Que friegue Mateo, que recoja Ignacio y que nadie toque el piano."
                 sample_ru: "Пусть Матео моет посуду, Игнасио убирает, а к роялю никто не подходит."
             - say: "Mateo está dormido encima del piano. | Матео спит на рояле."
@@ -3899,8 +3954,12 @@ lessons:
                 checks:
                   - label: "que no"
                     re: "\\b(no|mejor|separad\\w+|lejos|ni loc[oa]|jamas|nunca)\\b"
+                    mean: [rechazo]
+                    also: 'no | mejor | separad* | lejos | jamas | nunca'
                   - label: "dónde"
                     re: "\\b(al lado|lejos|entre|enfrente|junto a|cerca|punta|otro lado|esquina|rincon|extremo)\\b"
+                    mean: [lugar]
+                    also: 'otro lado | esquina | rincon | extremo | punta | mesa'
                 sample: "¡No! Marcos, al lado de tu madre, y Paloma, lejos, entre Bruno y Nico."
                 sample_ru: "Нет! Маркоса — рядом с твоей мамой, а Палому подальше, между Бруно и Нико."
             - say: "Vale. Bruno me ha preguntado tres veces qué puede comer. | Ладно. Бруно уже трижды спросил, что ему можно есть."
@@ -3911,8 +3970,12 @@ lessons:
                 checks:
                   - label: "el plato"
                     re: "\\b(verdura\\w*|ensalada\\w*|tortilla\\w*|queso|tomate\\w*|arroz|pasta|sopa|brocheta\\w*|setas|patata\\w*|croqueta\\w*|fritura|huevo\\w*|berenjena\\w*|pimiento\\w*)\\b"
+                    mean: [comida]
+                    also: 'verdur* | pimient* | berenjen* | seta* | sin carne'
                   - label: "que lo traigan"
                     re: "\\b(que (se |le |lo |la )*(traig\\w+|sirv\\w+|pong\\w+|sac\\w+|salg\\w+|prepar\\w+|hag\\w+|llev\\w+)|trae\\w*|saca\\w*|pon\\w*|sirve\\w*|primer\\w*|antes)\\b"
+                    mean: [pedir_que, orden_tu, orden_usted]
+                    also: 'tra(ig* | e* | er*) | sac* | pon* | sirv* | primer* | antes'
                 sample: "Hay brocheta de verduras. Que se la traigan la primera, y así no lo cuenta."
                 sample_ru: "Есть овощной шашлычок. Пусть принесут ему первому, тогда не будет рассказывать."
             - say: "¿Y mi madre? Quería que yo fuera dentista. | А мама? Она хотела, чтобы я стала зубным врачом."
@@ -3923,8 +3986,11 @@ lessons:
                 checks:
                   - label: "sobre la madre"
                     re: "\\b(madre|ella|orgullos\\w+|ha venido|vino|vendr\\w+|prob\\w+|coma|cene|vea|yo (hablo|me ocupo|me siento)|dentista)\\b"
+                    also: 'madre | ella | orgull* | vin* | ven* | prob* | com* | cen* | ve(a|r) | yo (hablo|me ocupo|me siento) | dentista | suegr* | señora'
                   - label: "la calma"
                     re: "\\b(tranquil\\w+|no te preocupes|seguro|ya veras|vera|yo me ocupo|dejame\\w*|todo|bien|alegr\\w+|contenta|orgullos\\w+)\\b"
+                    mean: [calma]
+                    also: 'segur* | ya ver* | me ocup* | dej* | todo | bien | alegr* | content* | orgull*'
                 sample: "Tranquila: ha venido, y eso ya dice mucho. Cuando pruebe tu estofado, se le olvidan los dientes."
                 sample_ru: "Спокойно: она пришла, и это уже о многом говорит. Попробует твоё жаркое — и забудет про зубы."
             - say: "Me voy a la cocina. Si oyes un tambor, es Nico. Si oyes gritos, son los otros. | Я на кухню. Услышишь барабан — это Нико. Услышишь крики — остальные."
@@ -3942,6 +4008,8 @@ lessons:
                 checks:
                   - label: "otro tema u otro día"
                     re: "\\b(por cierto|mañana|luego|despues|otro (dia|momento)|probado|prueb\\w+|pasa\\w*|mejor lo|hoy no|esta noche no|ahora no)\\b"
+                    mean: [propuesta, cuando_sera]
+                    also: 'por cierto | despues | otro (dia|momento) | prob* | prueb* | pas* | mejor | (hoy|ahora|esta noche) no | {no_tu}'
                 sample: "Marcos, mejor lo habláis mañana, con café. Por cierto, ¿has probado la trucha?"
                 sample_ru: "Маркос, лучше поговорите завтра, за кофе. Кстати, ты пробовал форель?"
             - say: "¡Yo le pedí que me lo dejara los fines de semana! | Я просил её оставлять мне его на выходные!"
@@ -3962,8 +4030,11 @@ lessons:
                 checks:
                   - label: "para los dos"
                     re: "\\b(los dos|en parte|cada uno|tu y ella|ambos|ella tambien|paloma tambien|tambien|perro)\\b"
+                    also: 'los dos | en parte | cada un* | tu y ella | ambos | tambien | paloma | perr* | ell* | {concesion}'
                   - label: "algo pequeño"
                     re: "\\b(pasa\\w*|pas[ae]me|podrias|puedes|importa\\w*|ayuda\\w*|sirve\\w*|llena\\w*|echa\\w*|trae\\w*|ponme|abre\\w*)\\b"
+                    mean: [pedir_tu, propuesta]
+                    also: 'pas* | podri* | puedes | import* | ayud* | sirv* | llen* | ech* | tra* | pon* | abr*'
                 sample: "Los dos queréis al perro, y eso es bueno para él. ¿Me pasas el pan?"
                 sample_ru: "Вы оба любите собаку, и для неё это хорошо. Передашь мне хлеб?"
             - say: "Toma. ¿Tú sabes si a los perros les gusta el tambor? | Держи. Ты не знаешь, собакам нравится барабан?"
@@ -3980,12 +4051,17 @@ lessons:
               checks:
                 - label: "lo que quería Rosa"
                   re: "\\b(queria|esperaba|deseaba|soñaba)( \\w+){0,3} (que( \\w+){0,5} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)|\\w+r\\w*)\\b"
+                  also: '(quer|esper|dese|soñ)\w* (\w+ ){0,5}(que|{infinitivo})'
                 - label: "algo que te alegró o te sorprendió"
                   re: "\\b(alegr\\w+|sorprend\\w+|encant\\w+|emocion\\w+|gust\\w+|gracia)\\b"
+                  mean: [sentir]
+                  also: 'alegr* | sorprend* | encant* | emocion* | gust* | graci*'
                 - label: "las gracias"
                   re: "\\bgracias\\b"
-                - label: "el brindis"
+                  mean: [gracias]
+                - label: 'тост: por Rosa, que…, por vosotros…'
                   re: "\\bpor (rosa|l[oa]s?|vosotr\\w+|su|el|ella|est\\w+|tod\\w+|nuestr\\w+|mi)\\b.*\\bque (no |nunca |siempre |nos |os |se |le |les |l[oa]s? )*(?!(?:come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie)\\b)\\w+(e|a|en|an|emos|amos|eis|ais)\\b|\\bque (no |nunca |siempre |nos |os |se |le |les |l[oa]s? )*(?!(?:come|comes|comen|hace|haces|hacen|dice|dices|dicen|tiene|tienes|tienen|viene|vienes|vienen|quiere|quieres|quieren|puede|puedes|pueden|sabe|sabes|saben|vive|vives|viven|gusta|gustan|habla|hablan|trabaja|trabajan|cocina|cocinan|llega|llegas|llegan|canta|cantan|baila|bailan|pasa|pasan|falta|faltan|era|eran|ama|aman|esta|estas|estan|van|sale|salen|mucha|la|las|una|casa|mesa|hora|buena|mala|toda|cena|comida|cama|vida|para|cara|parece|duerme|duermen|siempre|entre|donde|este|ese|nadie)\\b)\\w+(e|a|en|an|emos|amos|eis|ais)\\b.*\\bpor (rosa|l[oa]s?|vosotr\\w+|su|el|ella|est\\w+|tod\\w+|nuestr\\w+|mi)\\b"
+                  also: 'por .*{que_subj} | (por|brind\w*) (\w+ ){1,8}\w+'
               sample: "Amigos: Rosa quería que esta casa oliera a comida y que nadie mirara el móvil. Lo ha conseguido: llevamos dos horas discutiendo de perros. Me sorprendió que Nico tocara el tambor sin despertar a don Ramón. Gracias a la madre de Rosa, que quería una dentista y hoy ha repetido dos veces. ¡Por Rosa! Que nunca le falten sillas ni gente que las ocupe."
               sample_ru: "Друзья! Роса хотела, чтобы в этом доме пахло едой и чтобы никто не смотрел в телефон. Ей удалось: мы уже два часа спорим о собаках. Меня удивило, что Нико играл на барабане и не разбудил дона Рамона. Спасибо маме Росы: она хотела дочь-дантиста, а сегодня дважды брала добавку. За Росу! Пусть у неё всегда будет вдоволь стульев и тех, кто на них сядет."
               simple: "Amigos: Rosa quería que viniéramos todos, y aquí estamos. Me alegró que hubiera comida para Bruno. Me gustó que Nico tocara el tambor, pero solo una vez. Gracias a Rosa por el estofado y gracias a su madre por venir. ¡Por Rosa! Que tenga muchos clientes y que descanse los lunes."

@@ -506,6 +506,7 @@ lessons:
               checks:
                 - label: "ojalá"
                   any: ["ojalá"]
+                  mean: [desear]
                 - label: "форма subjuntivo"
                   re: "\\b(sea|sean|haya|este|esten|estes|vaya|vayan|haga|tenga|tengas|tengan|salga|pase|paseis|gane|den|llegue|llueva|encuentre|encuentres|duerma|duermas|descanses|descansen|apruebes|apruebe|venga|vuelva|termine|funcione)\\b"
               sample: "Ojalá haga sol el sábado. Ojalá mi amiga encuentre trabajo. A mis compañeros: ¡que tengáis una semana tranquila y que nadie llame a las ocho de la mañana!"
@@ -1294,10 +1295,14 @@ lessons:
               checks:
                 - label: "благодарность"
                   any: [gracias]
+                  mean: [gracias]
                 - label: "пожелание"
                   re: "\\bque (\\w+ ){0,2}\\w*(es|as|eis|ais|en|an|e|a)\\b"
+                  mean: [desear]
                 - label: "самочувствие"
                   any: [mejor, bien, duele, pie, cansada]
+                  mean: [estado]
+                  also: 'mejor | duel* | pie | bien'
               sample: "¡Gracias a todos! El pie está mejor y la sopa de Li es una maravilla. Solo me duele cuando me río, así que no me mandéis más fotos de Pablo en el suelo. ¡Que paséis un buen fin de semana y que nadie se caiga!"
               sample_ru: "Всем спасибо! Ноге лучше, а суп Ли — чудо. Болит, только когда смеюсь, так что не присылайте больше фото Пабло на полу. Хороших вам выходных, и пусть никто не падает!"
 
@@ -1951,8 +1956,11 @@ lessons:
               checks:
                 - label: "совет"
                   re: "\\b(hay que|debe|deberia|tome|coma|beba|duerma|salga|lleve|llame|cene|use|haga|ande|compre|vaya|tiene que|visite)\\b"
+                  mean: [consejo, imperativo]
+                  also: '(tomar|beber|dormir|descansar|ir|comer|hacer|llamar|acostar* | relaj* | evitar|salir|caminar|quedar* | poner* | llevar* | comprar|usar|dejar|hablar|estudiar|practicar)'
                 - label: "пожелание"
                   re: "\\b(que|ojala) (\\w+ ){0,2}\\w*(en|an|e|a|es|as)\\b"
+                  mean: [desear]
               sample: "6. Llame a sus amigos. La soledad en invierno es peor que la gripe. Hay que verse, reírse y tomar chocolate caliente. ¡Que tengan un buen invierno y que no necesiten médicos!"
               sample_ru: "6. Звоните друзьям. Одиночество зимой хуже гриппа. Надо видеться, смеяться и пить горячий шоколад. Хорошей вам зимы, и пусть врачи не понадобятся!"
 
@@ -2141,12 +2149,17 @@ lessons:
               checks:
                 - label: "сочувствие"
                   any: [pobre, siento, "qué pena", "qué mala suerte", vaya]
+                  mean: [que_mal]
+                  also: 'siento | sentimos | pena | animo | lastima | pobre*'
                 - label: "вопрос"
                   re: "\\b(como|te duele|que tal|que te ha|cuando|cuanto)\\b"
+                  ask: true
                 - label: "помощь"
                   any: [ayudar, ayudo, llevo, necesitas, puedo, "llámame"]
+                  mean: [ayuda]
                 - label: "пожелание"
                   re: "\\b(que te mejores|ojala|que descanses|que te recuperes|que vuelvas)\\b"
+                  mean: [desear]
               sample: "Hola, Irina: Me han dicho que te has roto el brazo esquiando. ¡Qué mala suerte! ¿Cómo estás? ¿Te duele mucho? El trabajo lo hacemos nosotros, así que relájate. Si necesitas algo de la farmacia o del supermercado, te lo llevo por la tarde. También puedo escribir por ti: tengo muy mala letra, pero es gratis. ¡Que te mejores pronto! Ojalá vuelvas antes de la fiesta."
               sample_ru: "Привет, Ирина! Мне сказали, что ты сломала руку на лыжах. Вот не повезло! Как ты? Сильно болит? Работу мы сделаем сами, так что расслабься. Если нужно что-то из аптеки или магазина, вечером привезу. Ещё могу писать за тебя: почерк у меня ужасный, зато бесплатно. Поправляйся скорее! Хоть бы ты вернулась до праздника."
 
@@ -2338,8 +2351,12 @@ lessons:
                 checks:
                   - label: "об аллергии"
                     any: ["alérgico", "alérgica", alergia]
+                    mean: [salud]
+                    also: 'alergi* | alergic* | (si|no) (tengo|soy|a) | penicilina | que yo sepa'
                   - label: "вопрос, серьёзно ли"
                     any: [grave, operar, roto, rota, malo]
+                    also: 'grave | operar | rot[oa] | mal[oa] | seri[oa]'
+                    ask: true
                 sample: "No, no soy alérgica a nada. ¿Es grave, doctora?"
                 sample_ru: "Нет, аллергии ни на что нет. Это серьёзно, доктор?"
             - say: "No es nada grave. Le receto una crema. ¡Que se mejore! | Ничего серьёзного. Выписываю мазь. Поправляйтесь!"
@@ -2356,12 +2373,16 @@ lessons:
               checks:
                 - label: "что случилось"
                   re: "\\b(me he caido|me cai|me he torcido|me torci|me he resbalado|me resbale|me he roto|me lesione|me he lesionado)\\b"
+                  also: 'me (he )?(cai|caido|torci|torcido|resbal* | romp* | rot[oa] | lesion* | lastim* | quem* | cort* | golpe* | hice daño | hecho daño | di un golpe | puse enferm[oa]) | tuve | he tenido | accidente | {pasado_yo} | {perfecto_yo}'
                 - label: "врач и лечение"
                   any: ["médico", "médica", doctora, doctor, crema, tratamiento, "guardar cama", "radiografía", recetado]
+                  mean: [medico]
                 - label: "пожелание друзьям"
                   re: "\\bque (\\w+ ){0,2}\\w*(eis|ais)\\b"
+                  mean: [desear]
                 - label: "надежда"
                   any: ["ojalá"]
+                  also: 'ojala | esper(o|amos) | la proxima | el proximo | la siguiente | quiza* | otra vez | (el|la) \w+ que viene | con vosotros | seguro que | tengo ganas'
               sample: "Chicos, no puedo ir a la montaña: me he caído de la bici y me he torcido la mano. En Urgencias me han hecho una radiografía y no hay nada roto. La doctora me ha recetado una crema y tengo que descansar tres días. ¡Que lo paséis muy bien y que tengáis buen tiempo! Ojalá la próxima vez pueda ir con vosotros. Mandadme fotos, pero no muy bonitas."
               sample_ru: "Ребята, не могу поехать в горы: упал с велосипеда и вывихнул руку. В травмопункте сделали рентген, перелома нет. Врач выписала мазь, и три дня надо отдыхать. Отлично вам провести время и хорошей погоды! Хоть бы в следующий раз получилось поехать с вами. Присылайте фотографии, только не слишком красивые."
 

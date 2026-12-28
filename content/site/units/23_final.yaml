@@ -470,14 +470,17 @@ lessons:
               format: "Hola, soy ... Me gusta ... Esta semana he ... El fin de semana voy a ..."
               words: [16, 55]
               checks:
-                - label: "есть представление (soy / me llamo / vivo)"
+                - label: 'кто вы и где живёте (например, soy, vivo)'
                   any: [soy, llamo, vivo]
-                - label: "есть интересы (me gusta / me encanta / me interesa)"
+                  mean: [presentarse, vivir_en, origen]
+                - label: 'что любите (например, me gusta…)'
                   any: [gusta, gustan, encanta, encantan, interesa]
+                  mean: [gustos]
                 - label: "есть Pretérito Perfecto (he / hemos)"
                   any: [he, hemos]
-                - label: "есть планы (voy a / vamos a)"
+                - label: 'какие планы (например, voy a…)'
                   any: [voy, vamos]
+                  mean: [plan]
               sample: "Hola, me llamo Elena y vivo en Kiev. Me gusta mucho estudiar español y viajar. Esta semana he leído dos textos y he practicado mucho. El fin de semana voy a descansar y voy a ir al cine con mis amigos."
               sample_ru: "Привет, меня зовут Елена, я живу в Киеве. Мне очень нравится учить испанский и путешествовать. На этой неделе я прочитала два текста и много практиковалась. На выходных я буду отдыхать и пойду в кино с друзьями."
 

@@ -263,6 +263,8 @@ lessons:
                   re: "\\ba fin de\\b"
                 - label: "una propuesta"
                   re: "\\b(propongo|propondria|pido|podriamos|podemos|deberiamos|habria que|hay que|quiero|sugiero)\\b"
+                  mean: [propuesta, pedir_que, consejo]
+                  also: 'propon* | propong* | habri* | sugier*'
               sample: "Ya que nadie riega las plantas de la escalera, propongo que las riegue el que llegue más tarde a casa. Mi hijo llega siempre el último, de modo que las plantas vivirán muchos años. Lo escribo aquí a fin de que nadie diga luego que no lo sabía."
               sample_ru: "Раз уж никто не поливает цветы на лестнице, предлагаю, чтобы их поливал тот, кто приходит домой позже всех. Мой сын всегда приходит последним, так что жить цветам долго. Пишу это здесь, чтобы потом никто не говорил, что не знал."
       - recap:
@@ -641,6 +643,8 @@ lessons:
                   re: "\\bde no (\\w+(ar|er|ir)(se|lo|la|los|las|me|te|nos)?)\\b"
                 - label: "futuro o condicional"
                   re: "\\b\\w+(ra|ras|ran|remos|ria|rias|rian|riamos)\\b"
+                  mean: [futuro, condicional]
+                  also: '\w{3,}(ra|ras|ran|remos|ria|rias|rian|riamos)'
               sample: "De roncar uno, el otro podrá usar el sofá. De quemarse la cena, los dos dirán que está riquísima. De no recordar el aniversario, el culpable cocinará una semana. De acabarse el amor, avísese con quince días de antelación, por el gato."
               sample_ru: "Если один храпит, другой вправе занять диван. Если сгорит ужин, оба скажут, что очень вкусно. Если годовщина забыта, виновный готовит неделю. Если кончится любовь, предупредить за пятнадцать дней — из-за кота."
       - recap:
@@ -1009,12 +1013,20 @@ lessons:
               checks:
                 - label: "dos puntos del proyecto"
                   re: "\\b(trabajo|puestos?|pistas?|agua|rio|nieve|adosad\\w+|casas|viviendas?|carretera|curvas?|bosque|arbol\\w*|nombre|barranco|lobos?|hotel|entorno)\\b.*\\b(trabajo|puestos?|pistas?|agua|rio|nieve|adosad\\w+|casas|viviendas?|carretera|curvas?|bosque|arbol\\w*|nombre|barranco|lobos?|hotel|entorno)\\b"
+                  also: '(trabaj|puest|pist|agu|rio|niev|adosad|cas|viviend|carret|curv|bosqu|arbol|nombr|barranc|lob|hotel|entorn|telesill|aparcam|turis|empleo|natur|monte|esqui|proyect|punt)\w*'
+                  times: 2
                 - label: "sí a uno"
                   re: "\\b(si|a favor|bien|buena idea|me gusta|estoy de acuerdo|acepto)\\b"
+                  mean: [de_acuerdo]
+                  also: 'a favor | buena idea | me gust* | de acuerdo | acept*'
                 - label: "no o «sí, pero»"
                   re: "\\b(no|en contra|pero|demasiad\\w+)\\b"
+                  mean: [rechazo, contraste]
+                  also: 'en contra | demasiad*'
                 - label: "una razón"
                   re: "\\b(porque|ya que|de modo que|asi que|es que|a fin de|como|pues)\\b"
+                  mean: [motivo]
+                  also: 'a fin de | como | pues | {cifra}'
               sample: "**Carretera:** sí, y cuanto antes. Son cuarenta curvas, y en la número doce he perdido ya dos espejos. **Adosados:** no. Sesenta casas para seis meses son sesenta casas vacías el resto del año, ya que en mayo no queda nieve ni para un helado. Hagan diez y que vivan dentro."
               sample_ru: "**Дорога:** да, и чем скорее, тем лучше. Там сорок поворотов, и на двенадцатом я потерял уже два зеркала. **Домики:** нет. Шестьдесят домов на полгода — это шестьдесят пустых домов во вторую половину, ведь в мае снега не остаётся даже на мороженое. Постройте десять, и пусть в них живут."
       - recap:
@@ -1279,12 +1291,21 @@ lessons:
               checks:
                 - label: "tu punto de vista"
                   re: "\\b(punto de vista|partidari\\w+|en mi opinion|creo que|opino|a mi me parece|pienso que)\\b"
+                  mean: [opinion]
+                  also: 'punto de vista | partidari* | defiend* | {preferencia}'
                 - label: "una razón"
                   re: "\\b(porque|ya que|de modo que|es que|por eso|asi que)\\b"
+                  mean: [motivo]
+                  also: 'de modo que'
                 - label: "pones algo en duda"
                   re: "\\b(en duda|dudo|no creo que|no esta claro|quien dice|de verdad|seguro que)\\b"
+                  mean: [duda, rechazo]
+                  also: 'en duda | dud* | no (\w+ ){0,2}(clar* | cre* | segur*) | quien dice | de verdad'
+                  ask: true
                 - label: matizas
                   re: "\\b(matiz\\w+|bueno|aunque|salvo|excepto|menos|no siempre|casi|en realidad|pero)\\b"
+                  mean: [contraste]
+                  also: 'matiz* | bueno | salvo | excepto | menos | no siempre | casi | en realidad | depende | siempre que'
               sample: "Desde mi punto de vista, la ventana se abre siempre. Soy partidaria del aire, ya que en esta oficina trabajan nueve personas y come pescado una. Pongo en duda que alguien haya muerto de frío a dieciocho grados. Quiero matizar una cosa: en enero basta con cinco minutos."
               sample_ru: "С моей точки зрения, окно надо открывать всегда. Я за воздух, ведь в этом офисе работают девять человек, а рыбу ест один. Сомневаюсь, что кто-нибудь умер от холода при восемнадцати градусах. Хочу уточнить одно: в январе хватит и пяти минут."
       - recap:
@@ -1651,12 +1672,16 @@ lessons:
               checks:
                 - label: "das la razón"
                   re: "\\b(es verdad|tienes razon|es cierto|de acuerdo|reconozco|lo admito|la tienes)\\b"
+                  mean: [concesion]
+                  also: 'de acuerdo | admit* | la tienes | {afirmar_hecho}'
                 - label: "ahora bien"
                   re: "\\b(ahora bien|sin embargo|pero)\\b"
                 - label: aunque
                   re: "\\baunque\\b"
                 - label: "no cedes"
                   re: "\\b(voy a|vamos a|quiero|sigo|insisto|necesit\\w+|no pienso|me quedo|no cambio|sera|vendra|tendremos)\\b"
+                  mean: [rechazo, futuro, plan]
+                  also: 'voy a | vamos a | quier* | sig* | insist* | necesit* | no (cambio|acepto|estoy|puedo|voy|cedo) | qued* | cambi*'
               sample: "Es verdad que un perro da trabajo y que el último que sale a las siete soy siempre yo. Ahora bien, en esta casa nadie me saluda cuando llego. Aunque ladre, aunque se coma los zapatos, un perro se alegra. Insisto: uno pequeño. O que me saludéis."
               sample_ru: "Правда, с собакой много хлопот, и в семь утра всегда выхожу я. Однако в этом доме со мной никто не здоровается, когда я прихожу. Пусть она лает, пусть грызёт ботинки, но собака радуется. Настаиваю: маленькую. Или здоровайтесь со мной."
       - recap:
@@ -2108,6 +2133,7 @@ lessons:
                   re: "\\b\\w{3,}(dad|dades|cion|ciones|izar|izando|izado|izada|ificar|ificando|ificado|ificada)\\b.*\\b\\w{3,}(dad|dades|cion|ciones|izar|izando|izado|izada|ificar|ificando|ificado|ificada)\\b.*\\b\\w{3,}(dad|dades|cion|ciones|izar|izando|izado|izada|ificar|ificando|ificado|ificada)\\b"
                 - label: "la traducción"
                   re: "\\b(es decir|o sea|en cristiano|quiere decir|traducido|traduccion|significa|dicho de otro modo|en corto|emilio)\\b"
+                  also: 'es decir | o sea | en (cristiano|otras palabras|corto|plata) | quier* decir | traduc* | signific* | dich* de otr* | emilio | {conclusion} | mas claro | vamos que'
               sample: "«Apostamos por la modernización, la sostenibilidad y la movilidad del entorno rural». Es decir: van a hacer una carretera, y las ovejas tendrán que mirar a los dos lados."
               sample_ru: "«Мы делаем ставку на модернизацию, устойчивость и мобильность сельской среды». То есть построят дорогу, и овцам придётся смотреть по сторонам."
       - recap:
@@ -2499,10 +2525,14 @@ lessons:
               checks:
                 - label: "índices con números"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
+                  also: '{cifra} | {numero}'
+                  times: 2
                 - label: "suben o bajan"
                   re: "\\b(sube|suben|subido|baja|bajan|bajado|crece|crecen|creciente|estancado|aumenta\\w*|disminuy\\w+)\\b"
+                  also: '(sub|baj|crec|estanc|aument|disminu|mejor|empeor|cay|ca|increment|reduc|duplic|mantien)\w* | cada vez | igual'
                 - label: "de qué hablas"
                   re: "\\b(indices?|bienestar|felicidad|horas|media|promedio|tasa)\\b"
+                  also: 'indic* | bienest* | felicid* | hor* | medi* | promedi* | tasa* | numer* | por ciento | porcent* | nivel* | cantidad* | veces'
               sample: "**Índice de ascensor:** dos saludos de cada cinco. Va subiendo desde que funciona mal. **Índice de croqueta:** en mi casa caben doce, y sobra una por educación. Estancado. **Índice de silencio:** cuarenta minutos al día, de seis a seis cuarenta. Baja los sábados."
               sample_ru: "**Индекс лифта:** два приветствия из пяти. Растёт с тех пор, как лифт стал барахлить. **Индекс крокета:** у нас дома съедают двенадцать, и один остаётся из вежливости. Застой. **Индекс тишины:** сорок минут в день, с шести до шести сорока. По субботам падает."
       - recap:
@@ -2742,10 +2772,16 @@ lessons:
               checks:
                 - label: "de quién hablas"
                   re: "\\b(elena|gracia|tomas|blasco|la enfermera|el ganadero|la autora|el autor|la columna)\\b"
+                  mean: [persona]
+                  also: 'elena | gracia | tomas | blasco | enfermer* | ganader* | autor* | column*'
                 - label: "su argumento"
                   re: "\\b(dice|sostiene|cree|recuerda|explica|tiene razon|su mejor argumento|defiende|argumenta|plantea|opina)\\b"
+                  mean: [dijo, concesion]
+                  also: 'dic* | sostien* | cre* | recuerd* | explic* | argument* | defiend* | plante* | opin* | segun'
                 - label: "tu respuesta"
                   re: "\\b(ahora bien|pero|sin embargo|aunque|en cambio|yo)\\b"
+                  mean: [contraste]
+                  also: 'yo | {opinion}'
               sample: "Elena Gracia dice que nadie tiene derecho a pedirle al valle que sea una postal, y su mejor argumento es su madre, dos horas en una ambulancia. Tiene razón. Ahora bien, para una ambulancia basta con una carretera; no hacen falta trescientas camas ni una nieve que se fabrica con el río."
               sample_ru: "Элена Грасия пишет, что никто не вправе требовать от долины быть открыткой, и лучший её довод — мама, два часа в машине скорой помощи. Она права. Однако для скорой помощи хватит дороги; ни трёхсот мест, ни снега, сделанного из реки, для этого не нужно."
       - recap:
@@ -3023,10 +3059,16 @@ lessons:
               checks:
                 - label: "un gesto"
                   re: "\\b(se sento|dejo|puso|quito|cerro|sirvio|apago|encendio|no contesto|miro|movio|guardo|devolvio|me dio|dijo|llamo|colgo|cambio)\\b"
+                  mean: [pasado]
+                  also: 'gest* | {perfecto}'
                 - label: "lo que alguien daba por hecho"
                   re: "\\b(por hecho|pensaba que|creia que|creyo que|penso que|supuse que|suponia que)\\b"
+                  mean: [presentir]
+                  also: 'por hecho | suponi* | supus* | cre* | esper* | dab* | {duda}'
                 - label: "el final"
                   re: "\\b(al final|entonces|despues|desde entonces|al dia siguiente|de modo que|ya no|hasta que|por la noche|el domingo|luego)\\b"
+                  mean: [final]
+                  also: 'despues | dia siguiente | de modo que | ya no | hasta que | noche | doming* | luego | {pasado}'
               sample: "Mi hermana y yo compartíamos coche. Yo daba por hecho que ella llenaba el depósito, y ella daba por hecho que era yo. Un lunes nos quedamos parados en un puente. Nadie dijo nada. Ella sacó dos mandarinas y me dio la grande. Desde entonces ponemos diez euros cada uno."
               sample_ru: "У нас с сестрой была одна машина на двоих. Я считал само собой разумеющимся, что бак заправляет она, а она — что я. Однажды в понедельник мы встали посреди моста. Никто ничего не сказал. Она достала два мандарина и дала мне тот, что побольше. С тех пор кладём по десять евро с каждого."
       - recap:
@@ -3639,10 +3681,16 @@ lessons:
               checks:
                 - label: "lo que cuenta"
                   re: "\\b(me conto|me dijo|dijo que|conto que|confeso|me explico|cuenta|dice)\\b"
+                  mean: [dijo_que]
+                  also: 'cont* | dij* | confes* | explic* | cuent* | dic* | habl*'
                 - label: "algo de su vida"
                   re: "\\b(padre|madre|abuel\\w+|niñ\\w+|hij\\w+|pueblo|casa|años|hermano|perro|hambre|murio|nacio)\\b"
+                  mean: [familia]
+                  also: 'puebl* | casa | añ* | {animal} | hambr* | mur* | nac* | {imperfecto}'
                 - label: "tu respuesta"
                   re: "\\b(aunque|no le compre|le compre|no cambie|no cambia|cambie|ahora bien|pero|sigo|dije que|al final|acepte)\\b"
+                  mean: [contraste, rechazo]
+                  also: 'compr* | cambi* | sig* | dij* | al final | acept*'
               sample: "Quería venderme una enciclopedia de veinte tomos. Le dije que no tres veces. Entonces se sentó y me contó que de niño solo tenía un libro, el tomo de la M, y que por eso sabe tanto de mamuts y de Mozart. No le compré la enciclopedia, aunque me pesara. Le compré la M."
               sample_ru: "Он хотел продать мне энциклопедию в двадцати томах. Я трижды сказал «нет». Тогда он сел и рассказал, что в детстве у него была одна-единственная книга, том на букву М, и поэтому он столько знает о мамонтах и о Моцарте. Энциклопедию я не купил, как ни жаль. Купил том на М."
       - recap:
@@ -3909,8 +3957,11 @@ lessons:
                 checks:
                   - label: "reconoces algo"
                     re: "\\b(en eso|tiene razon|es verdad|es cierto|de acuerdo|hace falta|reconozco)\\b"
+                    mean: [concesion]
+                    also: 'hac* falta | en eso'
                   - label: giras
                     re: "\\b(ahora bien|pero|sin embargo|aunque)\\b"
+                    mean: [contraste]
                 sample: "En eso tiene razón: el valle necesita trabajo. Ahora bien, doscientos puestos de seis meses no son lo que necesita."
                 sample_ru: "В этом вы правы: долине нужна работа. Однако двести мест на полгода — не то, что ей нужно."
             - say: "Una cuchara menos. «Muy bien. ¿Y qué me da usted a mí?» | Минус одна ложка. «Прекрасно. А что вы дадите мне?»"
@@ -3921,8 +3972,11 @@ lessons:
                 checks:
                   - label: cedes
                     re: "\\b(cedemos|cedo|ceder|aceptamos|acepto|estamos de acuerdo|si a|la carretera si|de acuerdo|le damos)\\b"
+                    mean: [de_acuerdo]
+                    also: 'ced* | acept* | si | dam* | estamos'
                   - label: "en algo concreto"
                     re: "\\b(carretera|nombre|cartel|pistas?|puestos?|aparcamiento|casas|adosados|ruta|sendero|publicidad|bosque)\\b"
+                    also: 'carret* | nombr* | cartel* | pist* | puest* | aparcam* | cas* | adosad* | rut* | sender* | public* | bosqu* | {trabajo} | hotel'
                 sample: "En la carretera cedemos: puede poner su cartel en la última curva."
                 sample_ru: "Насчёт дороги уступаем: можете поставить свой плакат на последнем повороте."
             - say: "«Un cartel. Qué generosa. ¿Y el agua?» | «Плакат. Какая щедрость. А вода?»"
@@ -3933,8 +3987,12 @@ lessons:
                 checks:
                   - label: "no cedes"
                     re: "\\b(no (podemos |puedo |vamos a |voy a )?ced\\w+|en el agua no|no es negociable|no se toca|del agua no|imposible|no hay agua)\\b"
+                    mean: [rechazo]
+                    also: 'ced* | agua | negociabl* | imposibl* | no \w+'
                   - label: "un hecho"
                     re: "\\b(charcos?|2022|agosto|sequia|ovejas|litros|seco|rio|emilio)\\b"
+                    mean: [cifra, clima]
+                    also: 'charc* | agost* | sequi* | ovej* | litr* | sec[oa] | rio | emilio | {duracion}'
                 sample: "En el agua no podemos ceder: en agosto de 2022 el río eran once charcos, y Emilio los contó."
                 sample_ru: "В вопросе воды уступить не можем: в августе 2022 года река была одиннадцатью лужами, Эмилио их считал."
             - say: "Me has convencido, y eso que soy Ferrer. Ponte otro jersey: ese tiene cara de «no». | Ты меня убедила, а я ведь Феррер. Надень другой свитер: у этого на лице написано «нет»."
@@ -4247,8 +4305,12 @@ lessons:
                 checks:
                   - label: "un hecho"
                     re: "\\b(once|charcos?|2022|agosto|litros|cuatrocientas|ovejas|rio|conto|conte|trescientos)\\b"
+                    mean: [cifra]
+                    also: 'charc* | agost* | litr* | ovej* | rio | cont*'
                   - label: "una frase para él"
                     re: "\\b(empiece|empieza|diga|di|cuente|cuenta|digales|diles|podria|yo diria|«?en agosto|soy)\\b"
+                    mean: [orden_tu, orden_usted]
+                    also: 'empiec* | empiez* | dig* | di | cuent* | podri* | yo diria | en agosto | {propuesta}'
                 sample: "Empiece por el río: «En agosto de 2022 conté once charcos». Y espere un poco antes de seguir."
                 sample_ru: "Начните с реки: «В августе 2022 года я насчитал одиннадцать луж». И немного помолчите, прежде чем продолжать."
             - say: "Once. Eso sí sé decirlo. ¿Y si Ferrer dice que ese año fue una excepción? | Одиннадцать. Это я сказать сумею. А если Феррер скажет, что тот год — исключение?"
@@ -4257,10 +4319,13 @@ lessons:
                 format: ""
                 words: [5, 40]
                 checks:
-                  - label: "aunque + subjuntivo"
+                  - label: 'уступка: aunque sea…, por mucho que…'
                     re: "\\baunque (\\w+ ){0,4}(sea|fuera|fuese|haya|tenga|tuviera|lo sea|lo fuera|pase|pasara|ocurra|solo|diga)\\b"
+                    also: 'aunque (\w+ ){0,6}\w+(a|as|an|e|es|en|amos|emos) | por (muy|mucho|mucha|poco) (\w+ ){0,3}que | a pesar de*'
                   - label: "tu idea"
                     re: "\\b(ovejas|agua|rio|beben?|basta|un año|vuelve\\w*|otra vez|pueblo|sequia|seco)\\b"
+                    mean: [naturaleza, rechazo]
+                    also: 'ovej* | agua | beb* | bast* | un año | vuelv* | otra vez | puebl* | sequi* | sec[oa]'
                 sample: "Aunque fuera una excepción, las ovejas beben también en los años excepcionales."
                 sample_ru: "Пусть тот год и был исключением, овцы пьют и в исключительные годы."
             - say: "Eso lo entiende hasta ella. ¿A que sí? … Ha dicho que sí. En aragonés. | Это даже она понимает. Правда же? … Говорит, что да. По-арагонски."
@@ -4276,12 +4341,19 @@ lessons:
               checks:
                 - label: "un dato"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
-                - label: "causa u objetivo"
+                  mean: [cifra]
+                - label: 'причина или цель: ya que, de modo que, a fin de…'
                   re: "\\b(ya que|de modo que|a fin de|a fin de que)\\b"
+                  mean: [motivo, fin]
+                  also: 'de modo que'
                 - label: "reconoces algo"
                   re: "\\b(es verdad|tienen? razon|es cierto|aunque|reconozco|entiendo que)\\b"
+                  mean: [concesion]
+                  also: 'entiend*'
                 - label: "una propuesta"
                   re: "\\b(propongo|y si|pido|podriamos|sugiero|de \\w+(ar|er|ir)(se)?|soy partidari\\w)\\b"
+                  mean: [propuesta, pedir_que, consejo]
+                  also: 'propon* | y si | sugier* | partidari*'
               sample: "Buenas tardes. Vengo a hablar del banco de la parada. Lo quitaron en marzo a fin de que nadie durmiera en él. Lo consiguieron: ahora tampoco se sienta nadie. En mi calle viven catorce personas de más de ochenta años, y el autobús pasa cada cuarenta minutos. Es verdad que por la noche había ruido. Aunque lo hubiera, un ruido no se arregla quitando una silla. Propongo que vuelva el banco. De no haber dinero, lo pago yo, ya que mi madre es una de las catorce."
               sample_ru: "Добрый день. Я пришёл поговорить о скамейке на остановке. Её убрали в марте, чтобы на ней никто не спал. Цели достигли: теперь на ней никто и не сидит. На моей улице живут четырнадцать человек старше восьмидесяти, а автобус ходит раз в сорок минут. Правда, по ночам там шумели. Пусть и так, но шум не убирают вместе со стулом. Предлагаю вернуть скамейку. Если денег нет, заплачу я, ведь одна из этих четырнадцати — моя мама."
       - recap:
@@ -4540,18 +4612,27 @@ lessons:
               checks:
                 - label: "un hecho o un número"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
+                  mean: [cifra]
                 - label: "el argumento del otro"
                   re: "\\b(es verdad que|es cierto que|tienen razon|en contra|quienes (creen|piensan|dicen|defienden)|otros (dicen|creen|piensan)|entiendo que)\\b"
+                  mean: [concesion]
+                  also: 'en contra | quienes \w+ | (otros|algunos|hay quien|los que|la gente) \w+ | entiend*'
                 - label: "ahora bien, sin embargo"
                   re: "\\b(ahora bien|sin embargo|en cambio)\\b"
-                - label: "ya que, de modo que, a fin de"
+                  mean: [contraste]
+                - label: 'причина, следствие или цель: ya que, de modo que, a fin de…'
                   re: "\\b(ya que|de modo que|a fin de)\\b"
-                - label: aunque
+                  mean: [motivo, fin]
+                  also: 'de modo que'
+                - label: 'уступка: aunque…, a pesar de…'
                   re: "\\baunque\\b"
+                  also: 'aunque | a pesar de* | si bien | por mucho que | aun asi'
                 - label: "de + infinitivo"
                   re: "\\bde (no )?\\w+(ar|er|ir)(se|lo|la|los|las)?\\b"
                 - label: "tu conclusión"
                   re: "\\b(soy partidari\\w|estoy a favor|estoy en contra|desde mi punto de vista|por eso|propongo|creo que|me quedo con|prefiero|votaria)\\b"
+                  mean: [opinion, conclusion, preferencia]
+                  also: 'partidari* | a favor | en contra | me quedo | votari*'
               sample: |
                 **La silla vacía.**
                 En mi oficina somos once y hay once sillas. Los viernes diez están vacías. La otra la ocupa Paco, que vive con cuatro hijos y viene a descansar.
@@ -4793,8 +4874,11 @@ lessons:
                 checks:
                   - label: "le reconoces algo"
                     re: "\\b(gracias|lo siento|entiendo|tiene razon|es verdad|le creo|nadie quiere|en eso|su historia|su pueblo)\\b"
+                    mean: [concesion, entender, perdon, gracias]
+                    also: 'le creo | nadie quier* | en eso | su \w+'
                   - label: giras
                     re: "\\b(ahora bien|pero|sin embargo|aunque)\\b"
+                    mean: [contraste]
                 sample: "Gracias por contarlo. Nadie aquí quiere apagar la luz, y en eso estamos en el mismo lado. Ahora bien, un pueblo también se apaga cuando se queda sin río."
                 sample_ru: "Спасибо, что рассказали. Никто здесь не хочет гасить свет, и в этом мы на одной стороне. Однако деревня гаснет и тогда, когда остаётся без реки."
             - say: "Bonito. ¿Y qué me ofrecen? Llevan treinta años diciendo que no. | Красиво. И что вы мне предлагаете? Вы тридцать лет говорите «нет»."
@@ -4805,8 +4889,12 @@ lessons:
                 checks:
                   - label: cedes
                     re: "\\b(cedemos|la carretera|de acuerdo|aceptamos|si a|que si)\\b"
+                    mean: [de_acuerdo]
+                    also: 'ced* | carret* | acept* | si'
                   - label: "propones algo"
                     re: "\\b(y si|propongo|proponemos|podriamos|empez\\w+|rutas?|nueve|todo el año|sin maquinas)\\b"
+                    mean: [propuesta, condicional]
+                    also: 'propon* | empez* | rut* | nueve | todo el año | maquin*'
                 sample: "A la carretera decimos que sí, hoy mismo. ¿Y si empezamos por rutas de esquí sin máquinas? Son nueve puestos, pero de todo el año."
                 sample_ru: "Дороге говорим «да», прямо сегодня. А что, если начать с лыжных маршрутов без подъёмников? Это девять мест, зато на весь год."
             - say: "Nueve. Yo venía con doscientos. Con nueve no hago negocio, a no ser que me dejen el río. | Девять. Я приехал с двумястами. На девяти я не заработаю — разве что отдадите мне реку."
@@ -4817,8 +4905,12 @@ lessons:
                 checks:
                   - label: "no cedes"
                     re: "\\b(no (podemos |puedo |vamos a |se |lo |la )?(ced\\w+|toca|vende|negocia\\w*|damos)|el rio no|el agua no|no es negociable|en el agua no)\\b"
+                    mean: [rechazo]
+                    also: 'ced* | negoci* | rio | agua | no \w+'
                   - label: "un hecho"
                     re: "\\b(once|charcos?|2022|agosto|ovejas|sequia|litros|emilio|seco)\\b"
+                    mean: [cifra, clima]
+                    also: 'charc* | agost* | ovej* | sequi* | litr* | emilio | sec[oa]'
                 sample: "El río no se toca: en agosto de 2022 eran once charcos. En lo demás, señor Ferrer, puede venir a hablar cuando quiera. Y a cenar."
                 sample_ru: "Реку не трогаем: в августе 2022 года это было одиннадцать луж. Об остальном, сеньор Феррер, приходите говорить когда угодно. И ужинать."
             - say: "Coliflor, supongo. … Déjenme pensarlo. | Цветная капуста, полагаю. … Дайте мне подумать."
@@ -4836,8 +4928,12 @@ lessons:
                 checks:
                   - label: "sin prometer"
                     re: "\\b(no (se lo |te lo |lo )?(puedo|podemos|prometo|se)|depende|ojala|no es seguro)\\b"
+                    mean: [no_se]
+                    also: 'no (\w+ ){0,3}(puedo|podemos|promet* | se | garantiz*) | depend* | ojala | segur* | {duda}'
                   - label: "lo que sí es posible"
                     re: "\\b(pero|lo que si|puede|podra|podria|casa|enero|escuela|banco|cobertura|presentarse|sitio|en cambio)\\b"
+                    mean: [contraste]
+                    also: 'pued* | podr* | casa | {mes} | escuel* | banc* | cobertur* | present* | sitio | hay'
                 sample: "Eso no te lo puedo prometer, Reme. Lo que sí hay es una casa libre desde enero, y él ya tiene trabajo: le basta con medio banco con cobertura."
                 sample_ru: "Этого я тебе обещать не могу, Реме. Что точно есть, так это свободный дом с января, а работа у него уже есть: ему хватит половины скамейки со связью."
             - say: "¿Y mañana me vais a mirar mal? | А завтра вы будете смотреть на меня косо?"
@@ -4848,8 +4944,12 @@ lessons:
                 checks:
                   - label: "la respuesta"
                     re: "\\b(no|nadie|claro que no|al contrario|mañana)\\b"
+                    mean: [rechazo]
+                    also: 'nadie | al contrario | mañana | {calma}'
                   - label: "por qué"
                     re: "\\b(porque|derecho|vot\\w+|vecin\\w+|pelo|hijo|madre|entend\\w+|igual|opin\\w+|razon\\w*|amig\\w+)\\b"
+                    mean: [motivo]
+                    also: 'derech* | vot* | vecin* | pel* | hij* | madre | entend* | igual | opin* | razon* | amig* | {opinion}'
                 sample: "No, Reme. Aquí se vota distinto y se compra el pan en el mismo sitio. Y todos tenemos pelo."
                 sample_ru: "Нет, Реме. Голосуем мы по-разному, а хлеб покупаем в одном месте. И волосы есть у всех."
             - say: "Pues que conste en el acta lo del pelo. | Тогда пусть про волосы запишут в протокол."
@@ -4866,14 +4966,20 @@ lessons:
               checks:
                 - label: "el resultado"
                   re: "\\b(163|94|66|noventa y cuatro|sesenta y seis)\\b"
+                  also: '163 | 94 | 66 | noventa y cuatro | sesenta y seis | ciento sesenta y tres | mayoria | gan* (el|la) (no|si)'
                 - label: "un acuerdo"
                   re: "\\b(acuerdo|cedi\\w+|cedemos|aceptamos|aceptaron|se acepta|carretera)\\b"
+                  also: 'acuerd* | ced* | acept* | carret* | acord*'
                 - label: "lo que no se cede"
                   re: "\\b(agua|rio)\\b"
+                  also: 'agua | rio | no (\w+ ){0,3}(ced* | negoci* | toca*)'
                 - label: "lo pendiente"
                   re: "\\b(pendiente|falta|pensarlo|contestara|respuesta|proxima|todavia|queda por|nueve)\\b"
+                  also: 'pendient* | falt* | pens* | contest* | respuest* | proxim* | todavia | qued* | nueve | {cuando_sera} | decid*'
                 - label: "una frase con respeto"
                   re: "\\b(reme|ferrer|gracias|respeto|nadie|hijo|pueblo|aunque)\\b"
+                  mean: [gracias, bueno]
+                  also: 'reme | ferrer | respet* | nadie | hij* | puebl* | aunque | {concesion}'
               sample: "Acta de la junta. Votaron 163 vecinos: 94 en contra del proyecto, 66 a favor y 3 en blanco. Respecto de la carretera, llegamos a un acuerdo en dos minutos. En el agua no cedió nadie, ya que Emilio había contado los charcos. Propusimos rutas sin máquinas y nueve puestos de todo el año. Ferrer pidió tiempo para pensarlo. Reme votó que sí y lo dijo en voz alta. Nadie la interrumpió. Se levantó la sesión a las diez. Ferrer se dejó la maqueta. Alguien ya ha puesto ovejas."
               sample_ru: "Протокол собрания. Голосовали 163 жителя: 94 против проекта, 66 за, 3 воздержались. Относительно дороги мы пришли к соглашению за две минуты. Насчёт воды не уступил никто, ведь Эмилио пересчитал лужи. Мы предложили маршруты без подъёмников и девять мест на весь год. Феррер попросил время подумать. Реме проголосовала «за» и сказала об этом вслух. Никто её не перебил. Собрание закрыли в десять. Феррер забыл макет. Кто-то уже расставил на нём овец."
       - recap:

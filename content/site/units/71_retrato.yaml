@@ -486,8 +486,11 @@ lessons:
               checks:
                 - label: "dos partes de la cara"
                   re: "\\b(ojos|nariz|boca|cejas|pestañas|labios|rostro|cara|frente|barba|bigote|pelo|orejas|facciones|rasgos|sonrisa|arrugas?|mirada|pecas)\\b.*\\b(ojos|nariz|boca|cejas|pestañas|labios|rostro|cara|frente|barba|bigote|pelo|orejas|facciones|rasgos|sonrisa|arrugas?|mirada|pecas)\\b"
+                  also: 'ojos | nariz | boca | cejas? | pestañas | labios | rostro | cara | frente | barba | bigote | pelo | orejas | facciones | rasgos | sonrisa | arrugas? | mirada | pecas | mejillas | pomulos | barbilla | dientes | piel | cabello | menton | lunar | hoyuelos | gafas'
+                  times: 2
                 - label: "cómo son"
                   re: "\\b(larg[oa]s?|cort[oa]s?|espes[oa]s?|grues[oa]s?|fin[oa]s?|grandes?|pequeñ[oa]s?|marcad[oa]s|menud[oa]s|negr[oa]s?|verdes?|azul(es)?|marron(es)?|clar[oa]s?|oscur[oa]s?|regular(es)?|pecos[oa]|enormes?|triste|alegre|redond[oa]s?)\\b"
+                  mean: [adj_forma, color]
               sample: "Tiene los rasgos menudos y unas cejas espesas que hablan solas. Cuando sube la derecha, es que no me cree. Cuando sube las dos, es que ya lo sabe todo."
               sample_ru: "У неё мелкие черты лица и густые брови, которые разговаривают сами. Поднялась правая — мне не верят. Поднялись обе — уже всё знают."
       - recap:
@@ -797,12 +800,17 @@ lessons:
               words: [16, 90]
               sentences: 3
               checks:
-                - label: "quería que / esperaba que + -ra"
+                - label: 'чего хотели: quería que… + -ra'
                   re: "\\b(queria|querian|esperaba|esperaban|pedia|pedian|pidio|pidieron|soñaba|soñaban|decia|decian)( \\w+){0,2} que( \\w+){0,3}? ?\\w+(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '((queria|querian|esperaba|esperaban|ped(ia|ian)|pidio|pidieron|soñaba|soñaban|dec(ia|ian)|deseaba|deseaban|preferia|preferian|exigia|exigian|insistia|insistian|gustaria|gustaba|dijo|dijeron)( \w+){0,6} que( \w+){0,8}? {subj_pasado})'
                 - label: "quién"
                   re: "\\b(madre|padre|padres|maestr[oa]s?|profesor\\w*|jef[ea]|abuel[oa]s?|tia|tio|herman[oa]s?|familia)\\b"
+                  mean: [persona, familia, profesion]
+                  also: 'maestr[oa]s? | profes* | jef[ea]'
                 - label: "qué pasó"
                   re: "\\b(pero|al final|y yo|ahora|soy|trabajo|estudie|nunca|todavia|hoy)\\b"
+                  mean: [contraste]
+                  also: 'al final | y yo | ahora | soy | trabajo | nunca | todavia | hoy | {pasado_yo}'
               sample: "Mi padre quería que yo fuera abogado, como él. Mi madre esperaba que tocara el piano. Mi abuela solo pedía que comiera. Al final trabajo en un banco y toco la puerta de mi abuela los domingos. Ella está muy contenta."
               sample_ru: "Отец хотел, чтобы я стал адвокатом, как он. Мама надеялась, что я буду играть на пианино. Бабушка просила только об одном: чтобы я ел. В итоге я работаю в банке, а по воскресеньям звоню в дверь к бабушке. Она очень довольна."
       - recap:
@@ -993,10 +1001,16 @@ lessons:
               checks:
                 - label: antes
                   re: "\\b(antes|de pequeñ[oa]|de niñ[oa]|a los|tenia|llevaba|era|de joven)\\b"
+                  mean: [antes]
+                  also: 'tenia | llevaba | era'
                 - label: "el color o la forma"
                   re: "\\b(moño|ondas|rubi[oa]|cobriz[oa]|caoba|canos[oa]|moren[oa]|negro|castañ[oa]|roj[oa]|corto|largo|calv[oa]|rizado|liso|blanco|gris|azul|verde)\\b"
+                  mean: [color, adj_forma, aspecto]
+                  also: 'moño | ondas | coleta | trenza* | flequillo'
                 - label: "qué dijo la gente"
                   re: "\\b(dij\\w+|decia|decian|dice|dicen|pregunt\\w+|gust\\w+|me confund\\w+|se r\\w+)\\b"
+                  mean: [dijo]
+                  also: 'dec* | dic* | gust* | confund* | se r(io|ieron|ien|ie|eian) | {bueno} | opin* | coment* | piens*'
               sample: "De joven tenía el pelo rubio ceniza y quería que fuera cobrizo. Me lo teñí en casa y salió verde. Mi hermana dijo que me parecía a un árbol. Ahora estoy canoso, y nadie dice nada."
               sample_ru: "В молодости у меня были пепельно-русые волосы, а я хотел медно-рыжие. Покрасил дома — вышли зелёные. Сестра сказала, что я похож на дерево. Теперь я седой, и все молчат."
       - recap:
@@ -1220,10 +1234,16 @@ lessons:
               checks:
                 - label: "qué ves"
                   re: "\\b(ojos|cejas?|pecas|moño|pelo|labios|libro|mirada|dedo|cara|rostro|rasgos|piel|nariz)\\b"
+                  mean: [aspecto]
+                  also: 'libro | mirada | dedo* | {color} | moño | {adj_forma}'
                 - label: "qué pensaba"
                   re: "\\b(pens\\w+|creo que|parece|quizas|a lo mejor|seguro que|seria|estaria|queria|esperaba)\\b"
+                  mean: [duda, opinion]
+                  also: 'pens* | parec* | queria | esperaba | {condicional}'
                 - label: "a quién te recuerda"
                   re: "\\b(recuerda|un aire a|se parece a|igual que|como)\\b"
+                  mean: [parecido]
+                  also: 'me recuerda | un aire a* | igual que | como | parec*'
               sample: "Veo a una mujer con prisa. Tiene la ceja izquierda más alta, como mi hermana cuando le digo que llego en cinco minutos. Creo que quería que el pintor terminara pronto para seguir leyendo. Le faltaban diez páginas, y eran las mejores."
               sample_ru: "Я вижу женщину, которая спешит. Левая бровь у неё выше, как у моей сестры, когда я говорю, что буду через пять минут. По-моему, она хотела, чтобы художник поскорее закончил и можно было читать дальше. Оставалось десять страниц, причём лучших."
       - recap:
@@ -1435,10 +1455,14 @@ lessons:
               checks:
                 - label: "qué dicen"
                   re: "\\b(dicen|dice|cuentan|parece|creen|piensan|todos|la gente)\\b"
+                  also: 'dic* | cuent* | parec* | cre* | piens* | tod[oa]s? | la gente | fama | segun | se (dice|cuenta|rumorea) | llaman'
                 - label: "una palabra de carácter"
                   re: "\\b(avar[oa]|arrogante|malicios[oa]|pretencios[oa]|bondados[oa]|decente|cult[oa]|insignificante|serio|seria|antipatic[oa]|fri[oa]|timid[oa]|buen[oa]|genio)\\b"
+                  mean: [caracter]
+                  also: 'avar[oa] | arrogante | malicios[oa] | pretencios[oa] | bondados[oa] | decente | cult[oa] | insignificante | genio | {adj_forma} | (es|era) (\w+ )?\w+'
                 - label: "la verdad"
                   re: "\\b(pero|en realidad|solo|es que|la verdad|sin embargo|no es)\\b"
+                  mean: [verdad, contraste]
               sample: "Todos dicen que mi vecino es arrogante, porque nunca contesta a los buenos días. En realidad es muy bondadoso, pero trabaja de noche y a las ocho de la mañana todavía no sabe hablar."
               sample_ru: "Все говорят, что мой сосед высокомерный, потому что он никогда не отвечает на «доброе утро». На самом деле он очень добрый, просто работает по ночам и в восемь утра ещё не умеет говорить."
       - recap:
@@ -1591,12 +1615,17 @@ lessons:
               words: [18, 90]
               sentences: 3
               checks:
-                - label: "buscaba / quería … que + -ra"
+                - label: 'что искали: buscaba… que + -ra'
                   re: "\\b(buscaba|buscabamos|queria|queriamos|necesitaba|necesitabamos|soñaba)\\b.{1,40}\\b(que|donde)\\b( \\w+){0,3} \\w+(ra|ramos|ran|se|ses|semos|sen|seis)\\b"
+                  also: '((buscaba|buscabamos|queria|queriamos|necesitaba|necesitabamos|soñaba|esperaba|preferia|gustaria)(.{1,80})(que|donde)( \w+){0,8}? {subj_pasado})'
                 - label: "qué encontraste"
                   re: "\\b(encontr\\w+|al final|ahora|pero|vivo|compr\\w+|alquil\\w+)\\b"
+                  mean: [pasado]
+                  also: 'al final | ahora | pero | vivo | trabajo'
                 - label: "cómo es lo que encontraste"
                   re: "\\b(grande|cerca|lejos|luz|ascensor|jardin|barat[oa]|caro|tranquil[oa]|centro|ventanas?|balcon|dinero|horario|simpatic[oa]|vecin\\w+|cocina|ruido|jef[ea]|sueldo|humor)\\b"
+                  mean: [vivienda, bueno, malo]
+                  also: 'cerca | lejos | luz | ascensor | jardin | centro | {casa} | {trabajo} | {caracter} | {dinero}'
               sample: "Buscaba un piso que estuviera en el centro, que tuviera mucha luz y que no costara nada. No había ninguno. Al final encontré uno lejos, oscuro y caro, pero con una vecina que hace tortilla los jueves. Me quedé por la vecina."
               sample_ru: "Я искал квартиру в центре, чтобы было много света и чтобы она ничего не стоила. Таких не нашлось. В итоге я нашёл далёкую, тёмную и дорогую, зато с соседкой, которая по четвергам делает тортилью. Остался из-за соседки."
       - recap:
@@ -1796,10 +1825,15 @@ lessons:
               checks:
                 - label: "el apodo"
                   re: "\\b(apodo|me llama\\w*|me dirian|me pondria\\w*|seria|soy)\\b"
+                  also: 'apodo* | mote* | (me|le) (llam* | dir* | pon* | pus* | dic*) | seria | soy | sobrenombre'
                 - label: "por qué"
                   re: "\\b(porque|por|ya que|es que|desde que|siempre|nunca)\\b"
+                  mean: [motivo]
+                  also: 'por | desde que | siempre | nunca'
                 - label: "un ejemplo"
                   re: "\\b(cuando|siempre|nunca|una vez|un dia|todos los|cada|llego|digo|hago|llevo|pierdo|como|hablo)\\b"
+                  mean: [habito]
+                  also: 'cuando | una vez | un dia | {pasado_yo} | me \w+o'
               sample: "En mi oficina me llamarían «Un Momento», porque siempre digo eso cuando suena el teléfono. Una vez el momento duró tres días. Mi jefe dice que ya soy un hombre hecho y derecho, pero sin reloj."
               sample_ru: "В офисе меня прозвали бы «Минуточку», потому что я всегда так отвечаю, когда звонит телефон. Однажды минуточка длилась три дня. Начальник говорит, что я уже взрослый мужчина, только без часов."
       - recap:
@@ -2022,8 +2056,11 @@ lessons:
                 checks:
                   - label: "dos preguntas"
                     re: "\\b(quien|como|de donde|cuando|cuantos|donde|que)\\b.*\\b(quien|como|de donde|cuando|cuantos|donde|que|la|se)\\b"
+                    ask: true
                   - label: "sobre ella"
                     re: "\\b(era|vivia|vivio|estuvo|trabajaba|llamaba|conocio|conocia|pintaron|pinto|vino|hacia|tenia)\\b"
+                    mean: [imperfecto, pasado]
+                    also: 'ella | adela | cuadro | retrato'
                 sample: "¿Quién era? ¿Y cuándo la pintaron?"
                 sample_ru: "Кто она была? И когда её нарисовали?"
             - say: "Por el hotel pasaba mucha gente. No me acuerdo de todas las caras. | Через отель проходило много людей. Я не помню всех лиц."
@@ -2034,6 +2071,8 @@ lessons:
                 checks:
                   - label: "dos rasgos"
                     re: "\\b(ceja|cejas|pecas|moño|pelo|caoba|aceitunada|libro|mirada|ojos|nariz|labios|piel)\\b.*\\b(ceja|cejas|pecas|moño|pelo|caoba|aceitunada|libro|mirada|ojos|nariz|labios|piel|alta|espesas)\\b"
+                    also: '{aspecto} | {adj_forma} | caoba | aceitunad[oa] | libro | mirada | pecas | moño'
+                    times: 2
                 sample: "Tenía el pelo caoba, siete pecas y la ceja izquierda más alta."
                 sample_ru: "У неё были волосы цвета красного дерева, семь веснушек, а левая бровь выше правой."
             - say: "Ya. La ceja. Me pidieron que no dijera nada. | Ну да. Бровь. Меня просили ничего не говорить."
@@ -2048,8 +2087,11 @@ lessons:
                 checks:
                   - label: "no insistes"
                     re: "\\b(entiendo|comprendo|respeto|no tiene que|no pasa nada|no insisto|no se preocupe|de acuerdo|tranquila|no voy a)\\b"
+                    mean: [entender, calma]
+                    also: 'respet* | no (tiene que|insisto|voy a|hace falta) | de acuerdo | como quiera'
                   - label: "la puerta abierta"
                     re: "\\b(cuando quiera|cuando pueda|si (algun dia|un dia|quiere)|aqui estoy|otro dia|algun dia|espero|puede contarme\\w*)\\b"
+                    also: 'cuando (usted )?(quiera|pueda|le apetezca) | si (algun dia|un dia|quiere|necesita|cambia) | aqui (estoy|me tiene) | otro (dia|momento) | algun dia | esper* | puede contarme* | mi puerta | hay tiempo'
                 sample: "Lo entiendo, Pilar. No tiene que contarme nada. Pero cuando quiera, aquí estoy."
                 sample_ru: "Понимаю, Пилар. Вы не обязаны мне ничего рассказывать. Но когда захотите, я здесь."
             - say: "Así se pregunta. Venga, que hay sopa. | Вот так и надо спрашивать. Идёмте, есть суп."
@@ -2414,10 +2456,15 @@ lessons:
               checks:
                 - label: "tres cosas"
                   re: "\\b(gafas|reloj|bolso|taza|libros?|zapatos|abrigo|llaves|coche|telefono|movil|cuaderno|cocina|nevera|silla|baston|sombrero|paraguas|fotos?|cartas?|mochila|guitarra|bici\\w*|cajon|bolsillo|radio|lista|mesa)\\b.*\\b(gafas|reloj|bolso|taza|libros?|zapatos|abrigo|llaves|coche|telefono|movil|cuaderno|cocina|nevera|silla|baston|sombrero|paraguas|fotos?|cartas?|mochila|guitarra|bici\\w*|cajon|bolsillo|radio|lista|mesa)\\b"
+                  also: '{objeto} | {ropa} | {mueble} | {comida} | {bebida} | cuaderno* | cajon* | bolsillo* | lista* | radio | llave*'
+                  times: 3
                 - label: "un detalle"
                   re: "\\b(siempre|nunca|sin|solo|desde|cada|todavia|dentro|al lado|encima)\\b"
+                  mean: [habito, lugar]
+                  also: 'sin | solo | desde | todavia | dentro | encima | {adj_forma}'
                 - label: "qué has aprendido"
                   re: "\\b(entendi|entiendo|aprendi|comprendi|por eso|creo que|parece|desde entonces|ahora se)\\b"
+                  also: 'entend* | entiend* | aprend* | comprend* | por eso | creo que | parec* | desde entonces | ahora (se|veo|entiendo) | me di cuenta | descubri* | me (enseño|ha enseñado) | {conclusion}'
               sample: "En el bolso de mi madre hay tres pares de gafas, ninguno para leer. En su nevera, todas las cajas llevan nombre, y uno es el mío, aunque ya no vivo allí. Al lado del teléfono hay una silla. Nunca me ha dicho que espera mis llamadas. Lo entendí por la silla."
               sample_ru: "В сумке у моей мамы три пары очков, и ни одни не для чтения. В её холодильнике на всех коробках имена, и одно из них моё, хотя я там уже не живу. Рядом с телефоном стоит стул. Она никогда не говорила мне, что ждёт моих звонков. Я понял это по стулу."
       - recap:
@@ -2764,10 +2811,14 @@ lessons:
               checks:
                 - label: "un rasgo"
                   re: "\\b(pelo|ojos|manos|voz|cejas?|mirada|moño|cara|sonrisa|arrugas?|gafas|bajita|alta|canos[oa])\\b"
+                  mean: [aspecto]
                 - label: "una costumbre"
                   re: "\\b(siempre|nunca|cada|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|por la (mañana|noche|tarde))\\b"
-                - label: "algo que quería, con -ra"
+                  mean: [habito]
+                  also: 'solia* | {imperfecto}'
+                - label: 'чего хотел человек: quería que… + -ra, quería ser…'
                   re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|no dejaba|preferia)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
+                  also: '((queria|querian|pedia|pidio|decia|dijo|esperaba|dejaba|preferia|soñaba|insistia|deseaba|gustaba)( \w+){0,6} que( \w+){1,8}? {subj_pasado}) | (queria|soñaba|deseaba|esperaba|le gustaria) (\w+ ){0,3}{infinitivo} | soñaba con'
                 - label: "al menos una escena con verbo"
                   re: "\\b\\w+(aba|ia|aban|ian|o|a)\\b"
               sample: "Mi abuela tiene el pelo blanco y las manos siempre calientes. Contesta al teléfono de pie, como en la oficina. Todas las noches pone un plato de más, por si viene alguien. Cuando yo era pequeño, no quería que le dijera «gracias». Decía que las gracias no se comen."
@@ -2820,16 +2871,25 @@ lessons:
               checks:
                 - label: "quién es"
                   re: "\\b(bisabuel[oa]|abuel[oa]|ti[oa]|vecin[oa]|marido|mujer|herman[oa]|prim[oa]|maestr[oa]|padre|madre|suegr[oa]|amig[oa]|pueblo|barrio)\\b"
+                  mean: [familia, persona, profesion]
+                  also: 'vecin[oa] | maestr[oa] | pueblo | barrio | amig[oa]'
                 - label: "un rasgo"
                   re: "\\b(ojos|cejas?|nariz|pelo|moño|bigote|barba|pecas|mirada|voz|manos|rostro|cara|labios|baston|alt[oa]|baj[oa]|canos[oa]|calv[oa])\\b"
+                  mean: [aspecto, adj_forma]
                 - label: "una costumbre"
                   re: "\\b(siempre|nunca|cada|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|solia)\\b"
-                - label: "quería que / no quería que + -ra"
+                  mean: [habito]
+                  also: 'soli* | {imperfecto}'
+                - label: 'чего хотел человек: quería que… + -ra'
                   re: "\\b(queria|pedia|pidio|decia|dijo|esperaba|dejaba|preferia|creia)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
+                  also: '((queria|querian|pedia|pidio|decia|dijo|esperaba|dejaba|preferia|creia|soñaba|insistia|deseaba|gustaba|permitia)( \w+){0,6} que( \w+){1,8}? {subj_pasado}) | (queria|soñaba|deseaba|esperaba) (\w+ ){0,3}{infinitivo}'
                 - label: "dos versiones"
                   re: "\\b(segun|dicen|dice que|cuentan|en cambio|pero mi|otros|unos)\\b"
+                  also: 'segun | dic* | cuent* | cont* | en cambio | pero | otr[oa]s? | un[oa]s | algun[oa]s'
                 - label: "lo que crees tú"
                   re: "\\b(yo creo|creo que|para mi|me gusta pensar|me imagino|supongo|a mi me)\\b"
+                  mean: [opinion, duda]
+                  also: 'me (gusta pensar|imagino) | supongo | yo'
               sample: |
                 No conocí a mi bisabuela Beatriz. De ella quedan una foto, un moño y muchas opiniones.
                 Según mi abuela, era una santa. Según mi tío, mentía jugando a las cartas y se reía con las cejas. En la foto levanta una, así que yo creo a mi tío.
@@ -3268,8 +3328,11 @@ lessons:
                 checks:
                   - label: "una pregunta"
                     re: "\\b(como|que|cual|lleva|tiene|es|de que)\\b"
+                    ask: true
                   - label: "dos detalles"
                     re: "\\b(pelo|alta|baja|altura|ropa|abrigo|gafas|ojos|edad|años|cara|moño|baston|maleta|sombrero|color|zapatos|rasgos?|mide)\\b.*\\b(pelo|alta|baja|altura|ropa|abrigo|gafas|ojos|edad|años|cara|moño|baston|maleta|sombrero|color|zapatos|rasgos?|mide)\\b"
+                    also: '{aspecto} | {ropa} | {objeto} | {color} | altura | edad | años | baston | maleta* | color'
+                    times: 2
                 sample: "Hay muchas señoras mayores. ¿Cómo tiene el pelo? ¿Lleva gafas o bastón?"
                 sample_ru: "Пожилых дам много. Какие у неё волосы? Она носит очки или ходит с тростью?"
             - say: "Tiene el pelo canoso, con un moño. Y lleva bastón, pero no lo usa. | Волосы седые, пучок. И трость, но она ей не пользуется."
@@ -3280,8 +3343,11 @@ lessons:
                 checks:
                   - label: "repites los datos"
                     re: "\\b(canos[oa]|moño|baston)\\b"
+                    mean: [aspecto]
+                    also: 'moño | baston | {ropa}'
                   - label: "un rasgo de la cara"
                     re: "\\b(ojos|nariz|cejas?|cara|rostro|labios|pecas|rasgos?|arrugas?|mirada|boca|sonrisa|facciones|barbilla)\\b"
+                    mean: [aspecto]
                 sample: "Vale: pelo canoso, moño y un bastón sin usar. ¿Y de cara? ¿Tiene algún rasgo especial?"
                 sample_ru: "Ясно: седые волосы, пучок и трость без дела. А лицо? Есть какая-нибудь особая черта?"
             - say: "La mirada. Mira como una maestra cuando no has hecho los deberes. | Взгляд. Смотрит, как учительница, когда ты не сделал уроки."
@@ -3296,10 +3362,15 @@ lessons:
                 checks:
                   - label: "hay dos"
                     re: "\\b(dos|dos señoras|dos mujeres|otra)\\b"
+                    also: 'dos | otra | ambas | hay (una|un) (segunda|otro) | gemelas'
                   - label: "en qué se parecen o se distinguen"
                     re: "\\b(moño|baston|canos[oa]|igual\\w*|se parecen|una|abrigo|mirada|las dos|gemelas)\\b"
+                    mean: [parecido, aspecto]
+                    also: 'igual* | una | las dos | gemelas | abrigo | mirada | distint* | difer* | misma | {ropa}'
                   - label: "pides ayuda"
                     re: "\\b(que hago|cual|como|ayuda\\w*|algun|algo mas|quien|dime)\\b"
+                    also: 'ayud* | dime | necesito'
+                    ask: true
                 sample: "Clara, hay dos señoras con moño y bastón, y las dos me miran mal. ¿Cuál es tu tía? Dime algo más."
                 sample_ru: "Клара, тут две дамы с пучком и тростью, и обе смотрят на меня сурово. Которая из них твоя тётя? Скажи что-нибудь ещё."
             - say: "¡Ay, no! ¿Has traído a la tía Reme también? Son gemelas. | О нет! Ты и тётю Реме забираешь? Они близнецы."
@@ -3318,10 +3389,15 @@ lessons:
                 checks:
                   - label: saludas
                     re: "\\b(buenas tardes|hola|encantad[oa]|mucho gusto|señora|doña)\\b"
+                    mean: [saludo]
+                    also: 'encantad[oa] | gusto | señora | doña | perdone | disculpe'
                   - label: "quién eres"
                     re: "\\b(soy|me llamo|me manda|amig[oa]|de parte)\\b"
+                    mean: [presentarse]
+                    also: 'me (manda|envia|ha pedido) | amig* | de parte* | vengo (de|a)'
                   - label: "cómo la has reconocido"
                     re: "\\b(sonri\\w+|sonrisa|reconoci\\w*|mirada|moño|baston|clara me)\\b"
+                    also: 'sonr* | sonris* | reconoc* | mirada | moño | baston | por (el|la|su) | me (dijo|describio|hablo|enseño) | clara | {aspecto}'
                 sample: "Buenas tardes, soy amigo de Clara. La he reconocido por la sonrisa. Bienvenida, doña Amparo."
                 sample_ru: "Добрый день, я друг Клары. Я узнал вас по улыбке. Добро пожаловать, донья Ампаро."
             - say: "Yo soy Reme, joven. Hoy estoy de buen humor. | Я Реме, молодой человек. Просто у меня сегодня хорошее настроение."
@@ -3332,8 +3408,11 @@ lessons:
                 checks:
                   - label: "pides perdón"
                     re: "\\b(perdon\\w*|disculp\\w+|lo siento|no queria que|que verguenza)\\b"
+                    mean: [perdon]
+                    also: 'no queria que | que vergüenza | confund*'
                   - label: "las llevas"
                     re: "\\b(vamos|coche|taxi|las llevo|vengan|las dos|suban|maletas?|acompaño)\\b"
+                    also: 'vamos | coche | taxi | (la|las|os|les|te) (llevo|acompaño|invito|llevare) | veng* | las dos | sub* | maleta* | acompañ* | {invitar} | {ayuda}'
                 sample: "Perdone, no quería que se molestara. Vengan las dos, que el coche está en la puerta."
                 sample_ru: "Простите, я не хотел вас обидеть. Пойдёмте обе, машина у входа."
             - say: "Es usted muy amable. Amparo está comprando caramelos. | Вы очень любезны. А Ампаро покупает конфеты."
@@ -3348,14 +3427,19 @@ lessons:
               words: [40, 120]
               sentences: 4
               checks:
-                - label: "a quién buscabas, con -ra"
+                - label: 'кого искали: buscaba a una señora que… + -ra'
                   re: "\\b(buscaba|esperaba|queria|creia)\\b.{1,45}\\w(ra|ran|se|ses|semos|sen|seis)\\b"
+                  also: '((busc* |esperab* |quer* | crei*)(.{1,90}) {subj_pasado}) | (buscaba|esperaba|queria|creia|iba a)'
                 - label: "qué pasó"
                   re: "\\b(dos|gemelas|hermanas|confund\\w+|equivoqu\\w+|equivocado|perdon)\\b"
+                  also: 'dos | gemel* | herman* | confund* | equivoc* | equivoqu* | perdon* | me acerque | salud* | error'
                 - label: "en qué se distinguen"
                   re: "\\b(se distinguen|distingue|una|la otra|sonri\\w+|caramelos|mirada|voz|habla\\w*)\\b"
+                  also: 'disting* | una | la otra | sonr* | caramelo* | mirada | voz | habl* | {caracter} | {aspecto}'
                 - label: "dónde están"
                   re: "\\b(ahora|en (mi|el|la|tu) \\w+|casa|coche|estamos|estan|cenando|café|cafe|bar)\\b"
+                  mean: [lugar, ahora]
+                  also: 'en (mi|el|la|tu|un|una) \w+ | casa | coche | estamos | estan | cen* | cafe | bar'
               sample: "Clara: buscaba a una señora que sonriera y encontré a la que no sonríe nunca, justo el día que sonreía. Amparo y Reme son iguales, pero ya sé distinguirlas: Reme dice la verdad y Amparo ofrece caramelos. Ahora están las dos en mi cocina. Me han pedido que no tocara la sopa. Creo que se quedan."
               sample_ru: "Клара, я искал даму, которая улыбается, а нашёл ту, которая не улыбается никогда, — именно в тот день, когда она улыбалась. Ампаро и Реме одинаковы, но я уже умею их различать: Реме говорит правду, а Ампаро угощает конфетами. Сейчас обе у меня на кухне. Попросили не трогать суп. Кажется, они остаются."
       - recap:

@@ -216,12 +216,17 @@ lessons:
               words: [8, 50]
               sentences: 3
               checks:
-                - label: "лучшее"
+                - label: 'что лучше всего: lo mejor…'
                   re: "\\blo (mejor|bueno|bonito)\\b"
-                - label: "худшее"
+                  mean: [superlativo]
+                  also: 'lo (que )?(mas |me )*(\w+) | me (gusta* | encanta*)'
+                - label: 'что хуже всего: lo peor…'
                   re: "\\blo (peor|malo|dificil)\\b"
-                - label: "странное"
+                  mean: [malo]
+                  also: 'lo (peor | malo | dificil | que (menos|no) | mas \w+)'
+                - label: 'что самое странное: lo más raro…'
                   re: "\\blo (mas )?(raro|curioso|divertido|unico)\\b"
+                  also: '(lo |es |son |muy |mas |un poco )*(rar[oa]s? | extrañ[oa]s? | curios[oa]s? | divertid[oa]s? | unic[oa]s? | sorprendentes? | increibles? | interesantes?) | llama la atencion | sorpren*'
               sample: "Lo mejor es el río. Lo peor es que en invierno anochece a las cuatro. Y lo más raro es que todos se quejan, pero nadie se va."
               sample_ru: "Лучшее — река. Хуже всего то, что зимой темнеет в четыре. А самое странное — все жалуются, но никто не уезжает."
 
@@ -799,10 +804,14 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "lo … que"
+                - label: 'восторг: ¡Lo bonito que es…!, ¡Qué…!'
                   re: "\\blo \\w+(o|a|os|as|e|es|l) que (es|esta|son|estan|estoy|vivo|huele|huelen)\\b"
+                  mean: [excl, que_bien]
+                  also: 'lo (\w+ ){1,3}que \w+'
                 - label: "место"
                   any: [playa, mercado, "café", bar, ciudad, restaurante, pueblo, mar, "montaña", calle, plaza, comida]
+                  mean: [naturaleza]
+                  also: 'playa* | mercado* | cafe* | bar* | ciudad* | restaurante* | pueblo* | calle* | plaza* | comida | vistas? | aqui | gente | sol | sitio | lugar | terraza | pescado'
               sample: "¡No sabes lo bonita que es esta playa! He comido unas gambas… ¡Lo ricas que están! Y lo mejor es que no hay nadie: solo un perro y yo."
               sample_ru: "Ты не представляешь, до чего красив этот пляж! Я ел креветки… До чего же вкусные! А лучше всего, что никого нет: только пёс и я."
 
@@ -2229,16 +2238,23 @@ lessons:
               words: [45, 140]
               sentences: 5
               checks:
-                - label: "лучшее и худшее"
+                - label: 'лучшее и худшее: lo mejor…, lo peor…'
                   re: "\\blo (mejor|peor|unico|malo|bueno|mas \\w+)\\b"
+                  mean: [superlativo]
+                  also: 'lo (que )?(mas |menos |me )*\w+'
                 - label: "вкус"
                   any: ["sabe a", sabroso, sabrosa, rico, rica, ricos, ricas, tierno, tierna, agrio, soso, "magnífico", "magnífica", extraordinario, extraordinaria, "riquísimo", "riquísima"]
+                  mean: [sabor]
                 - label: "обстановка"
                   any: [ambiente, "música", ruido, sitio, mesas, terraza]
+                  mean: [ambiente]
                 - label: "обслуживание"
                   any: [trato, camarero, camarera, camareros, servicio, amable, amables]
+                  mean: [servicio]
                 - label: "совет"
                   any: [recomiendo, reservad, pedid, id, importante, aconsejo, nota, "volveré"]
+                  mean: [recomendar, consejo]
+                  also: 'reserv* | ped(id|ir) | id | nota | import*'
               sample: "El sábado cené en un bar gallego de mi calle. Es un sitio pequeño, con mucho ruido y muy buen ambiente. Pedimos mejillones, empanada y un cordero muy tierno. Los mejillones saben a mar de verdad. Lo mejor es la empanada: ¡lo rica que está! Lo peor es que esperamos una hora. El trato es estupendo: el camarero nos invitó a una copita. Mi nota: un nueve. Os aconsejo que reservéis y que pidáis natillas."
               sample_ru: "В субботу я ужинал в галисийском баре на своей улице. Место маленькое, шумное, с очень приятной атмосферой. Мы заказали мидии, эмпанаду и очень нежного ягнёнка. Мидии на вкус как настоящее море. Лучшее — эмпанада: до чего же вкусная! Хуже всего, что мы ждали час. Обслуживание прекрасное: официант угостил нас рюмочкой. Моя оценка — девять. Советую забронировать столик и взять заварной крем."
 
@@ -2419,8 +2435,10 @@ lessons:
                 checks:
                   - label: "закуска"
                     any: [entremeses, empanada, mejillones, sardinas, caldo, ensalada, "jamón", queso]
+                    mean: [comida]
                   - label: "напиток"
                     any: [agua, vino, cerveza, sidra, jarra, "tónica", zumo, "té"]
+                    mean: [bebida]
                 sample: "Para empezar, dos empanadas y un caldo. Y una jarra de agua."
                 sample_ru: "Для начала две эмпанады и бульон. И графин воды."
             - say: "Muy bien. ¿Y de segundo? | Отлично. А на второе?"
@@ -2455,12 +2473,18 @@ lessons:
               checks:
                 - label: "lo + прилагательное"
                   re: "\\blo (mejor|peor|unico|bueno|malo|mas \\w+)\\b"
+                  mean: [superlativo]
+                  also: 'lo (que )?(mas |menos |me )*\w+'
                 - label: "блюда"
                   any: [empanada, empanadas, mejillones, caldo, cordero, merluza, canelones, natillas, trufas, "albóndigas", sardinas]
+                  mean: [comida]
+                  also: 'empanad* | canelon* | natilla* | trufa* | albondiga* | merluza | cordero'
                 - label: "обслуживание"
                   any: [trato, camarera, camarero, servicio, amable, "simpática"]
+                  mean: [servicio]
                 - label: "вернёмся?"
                   any: [volveremos, "volveré", volver, recomiendo, aconsejo]
+                  mean: [recomendar]
               sample: "Fuimos seis amigos: uno no come carne y otra es alérgica al pescado. ¡Hubo comida para todos! Empezamos con empanada y caldo. Los canelones estaban sabrosos y el cordero, muy tierno. Lo más divertido fue que a la camarera se le cayó la merluza. Nos pidió disculpas y nos invitó a unas trufas. El trato es estupendo. Lo único malo: hay que esperar. Volveremos pronto."
               sample_ru: "Нас было шестеро: один не ест мяса, у другой аллергия на рыбу. Еды хватило всем! Начали с эмпанады и бульона. Каннеллони были вкусные, ягнёнок — очень нежный. Самое смешное, что официантка уронила хек. Она извинилась и угостила нас трюфелями. Обслуживание прекрасное. Единственный минус: приходится ждать. Скоро вернёмся."
 

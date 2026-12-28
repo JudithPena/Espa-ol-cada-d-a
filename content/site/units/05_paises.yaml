@@ -916,12 +916,15 @@ lessons:
               format: "Soy de ... Vivo en ... Hablo ..."
               words: [6, 25]
               checks:
-                - label: "есть происхождение (soy de)"
+                - label: 'откуда вы (например, soy de…)'
                   any: [soy de]
-                - label: "есть город жизни (vivo en)"
+                  mean: [origen]
+                - label: 'где живёте (например, vivo en…)'
                   any: [vivo en]
-                - label: "есть языки (hablo)"
+                  mean: [vivir_en]
+                - label: 'языки (например, hablo…)'
                   any: [hablo]
+                  mean: [idiomas]
               sample: "Soy de Ucrania, pero vivo en Madrid. Hablo ucraniano, inglés y un poco de español."
               sample_ru: "Я из Украины, но живу в Мадриде. Я говорю по-украински, по-английски и немного по-испански."
 

@@ -286,12 +286,17 @@ lessons:
               words: [16, 90]
               sentences: 3
               checks:
-                - label: "me gustaría que / preferiría que + -ra"
+                - label: 'пожелание: me gustaría que… + -ra'
                   re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(gustaria|encantaria|preferiria|querria|agradeceria|quisiera|ojala|gustaria)( \w+){0,5}( que)?( \w+){1,8}? {subj_pasado}'
                 - label: "dos o tres personas"
                   re: "\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b.*\\b(vecin[oa]s?|jef[ea]|madre|padre|herman[oa]|hij[oa]s?|marido|mujer|abuel[oa]|suegr[oa]|tio|tia|prim[oa]|novi[oa]|compañer[oa])\\b"
+                  also: 'vecin[oa]s? | jef[ea] | madre | padres? | herman[oa]s? | hij[oa]s? | marido | mujer | abuel[oa]s? | suegr[oa]s? | ti[oa]s? | prim[oa]s? | novi[oa] | compañer[oa]s? | espos[oa] | mama | papa | cuñad[oa] | niet[oa]s? | sobrin[oa]s? | director(a)? | amig[oa]s?'
+                  times: 2
                 - label: "un detalle"
                   re: "\\b(porque|cuando|todos los|todas las|siempre|nunca|por la (noche|mañana)|a las|los (lunes|domingos|sabados)|sin|al menos)\\b"
+                  mean: [motivo, habito]
+                  also: 'cuando | sin | al menos | {hora} | menos | mas | en (vez|lugar) de | {lugar}'
               sample: "Me gustaría que mi vecino tocara la trompeta en otro planeta. Preferiría que mi jefe no me escribiera los domingos, porque los domingos no sé leer. Y me encantaría que mi hermana me llamara sin pedirme nada. Por ejemplo, el coche."
               sample_ru: "Мне бы хотелось, чтобы сосед играл на трубе на другой планете. Я бы предпочёл, чтобы начальник не писал мне по воскресеньям, потому что по воскресеньям я не умею читать. И я был бы счастлив, если бы сестра позвонила и ничего не попросила. Например, машину."
       - recap:
@@ -501,10 +506,15 @@ lessons:
               checks:
                 - label: "qué sabes"
                   re: "\\b(se|hablo|puedo|se me da|capacitad[oa]|cocino|conduzco|escribo|arreglo)\\b"
+                  mean: [se_hacer]
+                  also: 'habl* | puedo | capacitad[oa] | cocin* | conduzco | escribo | arregl*'
                 - label: "cómo lo demuestras"
                   re: "\\b(acredit\\w+|papel|titulo|diploma|cursillo|curso|experiencia|testigos?|fotos?|años|preguntad?|carne)\\b"
+                  also: 'acredit* | papel* | titulo* | diploma* | cursillo* | curso* | experiencia | testig* | foto* | años | pregunt* | carne* | demostr* | demuestr* | prueb* | referencia* | certificad* | si quiere* | {estudios}'
                 - label: "cuándo"
                   re: "\\b(disponibilidad|disponible|lunes|martes|miercoles|jueves|viernes|sabados?|domingos?|mañanas?|tardes?|noches?|siempre|dias|semana|hoy)\\b"
+                  mean: [cuando_sera, habito]
+                  also: 'disponib* | {dia_semana} | mañanas? | tardes? | noches? | semana | horas'
               sample: "Sé cocinar para diez personas, y mis vecinos pueden acreditarlo: huelen la cena todas las noches. Hice un cursillo de vinos y lo repetí tres veces. Tengo disponibilidad por las tardes, menos los viernes: los viernes ceno."
               sample_ru: "Я умею готовить на десятерых, и соседи могут это подтвердить: они каждый вечер чувствуют запах ужина. Я прошёл курсы по винам, причём трижды. Свободен во второй половине дня, кроме пятниц: по пятницам я ужинаю."
       - recap:
@@ -819,12 +829,17 @@ lessons:
               words: [16, 90]
               sentences: 3
               checks:
-                - label: "sería mejor que / convendría que + -ra"
+                - label: 'мягкий совет: sería mejor que… + -ra, convendría que…'
                   re: "\\b(seria|estaria|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(seria|estaria|convendria|gustaria|preferiria|vendria bien|podrias|deberias|yo que tu|en tu lugar)( \w+){1,10}'
                 - label: "dos cosas de la entrevista"
                   re: "\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b.*\\b(entrevist\\w+|pregunt\\w+|zapatos|camisa|corbata|puntual|llegar|llegaras|tarde|temprano|curriculum|sonri\\w+|telefono|movil|jef[ea]|sueldo|vacaciones|agua|cafe)\\b"
+                  also: 'entrevist* | pregunt* | {ropa} | puntual* | lleg* | tarde | temprano | curricul* | sonr* | telefono | movil | jef[ea] | sueldo | vacaciones | agua | cafe | respir* | duerm* | dorm* | habl* | contest* | mir* | escuch* | sent* | minutos | antes'
+                  times: 2
                 - label: "una frase contra los nervios"
                   re: "\\b(tranquil[oa]|suerte|animo|seguro que|va a salir|saldra|no pasa nada|puedes|nervios[oa]?|bien)\\b"
+                  mean: [calma]
+                  also: 'suerte | animo | seguro que | saldra | {ayuda} | puedes | nervios* | bien'
               sample: "Sería mejor que durmieras esta noche, y no en la entrevista. Convendría que llegaras diez minutos antes, pero no dos horas. Y estaría bien que apagaras el móvil: tu madre te va a llamar. Tranquilo, seguro que te sale bien."
               sample_ru: "Лучше бы тебе поспать этой ночью, а не на собеседовании. Стоило бы прийти на десять минут раньше, но не на два часа. И хорошо бы выключить телефон: тебе позвонит мама. Спокойно, наверняка всё получится."
       - recap:
@@ -1029,10 +1044,15 @@ lessons:
               checks:
                 - label: "cómo es"
                   re: "\\b(energic[oa]|atrevid[oa]|ansios[oa]|capacitad[oa]|calificad[oa]|serio|seria|timid[oa]|tranquil[oa]|determinacion|sobresale|puntual|simpatic[oa])\\b"
+                  mean: [caracter]
+                  also: 'energic[oa] | atrevid[oa] | ansios[oa] | capacitad[oa] | calificad[oa] | determinacion | sobresale | puntual | {adj_forma} | es (muy |tan |un poco |bastante )?\w+'
                 - label: "su trayectoria"
                   re: "\\b(trayectoria|experiencia|años|empresas?|ha trabajado|trabajo en|trabajaba|cursillo|fue|era)\\b"
+                  mean: [trabajo, duracion]
+                  also: 'trayectoria | experiencia | {pasado} | {perfecto} | era'
                 - label: "qué aporta"
                   re: "\\b(aport\\w+|sabe|puede|trae|ofrece|ayuda\\w*)\\b"
+                  also: 'aport* | sab* | puede* | tra* | ofrec* | ayud* | da | dara | {futuro} | buen[oa] para'
               sample: "Es muy tranquilo: se durmió en la sala de espera y no molestó a nadie. Tiene una larga trayectoria en sofás. Puede aportar silencio, que en este hotel hace falta."
               sample_ru: "Он очень спокойный: заснул в приёмной и никому не помешал. За плечами у него долгий опыт работы на диванах. Он может принести тишину, а её в этом отеле не хватает."
       - recap:
@@ -1304,10 +1324,14 @@ lessons:
               checks:
                 - label: "qué sabes hacer"
                   re: "\\b(puedo|hablo|soy|se me da)\\b|\\bse (hacer|cocinar|escuchar|escribir|contar|arreglar|conducir|leer|cantar|esperar|cuidar)\\b"
+                  mean: [se_hacer]
+                  also: 'soy | {gustos}'
                 - label: "qué no sabes hacer"
                   re: "\\bno (se|puedo|entiendo|soy)\\b|\\btampoco\\b"
-                - label: "me gustaría que + -ra"
+                  mean: [no_se]
+                - label: 'чего хотелось бы: me gustaría que… + -ra'
                   re: "\\b(gustaria|encantaria|preferiria|querria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(gustaria|encantaria|preferiria|querria|quisiera)( \w+){0,5} que( \w+){1,8}? {subj_pasado} | ojala( \w+){1,8}? {subj_pasado}'
               sample: "Sé escuchar, conducir de noche y hacer café. No sé decir que no: por eso tengo tres gatos y dos trabajos. Me gustaría que alguien me enseñara. Si es posible, antes del cuarto gato."
               sample_ru: "Умею слушать, водить машину ночью и варить кофе. Не умею говорить «нет»: поэтому у меня три кота и две работы. Хотелось бы, чтобы меня кто-нибудь научил. По возможности до четвёртого кота."
       - recap:
@@ -1521,10 +1545,15 @@ lessons:
               checks:
                 - label: "la pregunta"
                   re: "\\b(conoce|conoces|ha|has|sabe|sabes|que|cuantos|donde|cuando|cual)\\b"
+                  ask: true
                 - label: "su respuesta"
                   re: "\\b(si|claro|años|por supuesto|veces|perfectamente|dice|dijo|contesta|contesto|conozco|muy bien)\\b"
+                  mean: [dijo, si_no]
+                  also: 'años | veces | perfect* | conozco | muy bien | contest* | respuesta'
                 - label: "la verdad"
                   re: "\\b(pero|es mi|es un|es una|no existe|en realidad|la verdad|gato|perro|abuel[oa]|inventad[oa])\\b"
+                  mean: [verdad, contraste]
+                  also: 'es (mi|un|una) | no existe | gat[oa] | perr[oa] | invent* | ment*'
               sample: "—¿Ha leído usted la última novela de Emilio Torres? —Dos veces. La segunda me gustó más. En realidad, Emilio Torres es mi panadero, y solo escribe los precios."
               sample_ru: "— Вы читали последний роман Эмилио Торреса? — Дважды. Во второй раз понравилось больше. На самом деле Эмилио Торрес — мой булочник, и пишет он только ценники."
       - recap:
@@ -1668,10 +1697,16 @@ lessons:
               checks:
                 - label: "dos frases suaves con -ra o -se"
                   re: "\\b(gustaria|encantaria|preferiria|querria|agradeceria|agradeceriamos|gustarian)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b.*\\b(gustaria|encantaria|preferiria|querria|agradeceria|agradeceriamos)( \\w+){0,2} que\\b"
+                  also: '(gustaria|encantaria|preferiria|querria|agradeceria|agradeceriamos|gustarian|quisiera|importaria)( \w+){0,5}( que)?( \w+){0,8}? ({subj_pasado}|{infinitivo})'
+                  times: 2
                 - label: "cosas de casa"
                   re: "\\b(zapatos|cocina|baño|sofa|puerta|gato|perro|nevera|musica|platos|cama|ventana|toallas?|luz|tele|llaves|vasos?|mesa|casa)\\b"
+                  mean: [casa, mueble, objeto, ropa]
+                  also: 'toalla* | {animal} | zapat* | ruido | fum* | musica | wifi'
                 - label: "una razón o una excepción"
                   re: "\\b(porque|menos|excepto|solo|si|por|para|ya que|aunque)\\b"
+                  mean: [motivo, fin]
+                  also: 'menos | excepto | salvo | solo | si | por | aunque | pero'
               sample: "Me gustaría que dejaran los zapatos en la puerta y las prisas también. Preferiría que no le dieran comida al gato: él dice que no ha cenado, pero miente. Les agradecería que volvieran, aunque no fregaran los platos."
               sample_ru: "Мне бы хотелось, чтобы вы оставляли у двери обувь, а заодно и спешку. Я бы предпочёл, чтобы кота не кормили: он говорит, что не ужинал, но он врёт. Буду благодарен, если вы придёте ещё, даже если не помоете посуду."
       - recap:
@@ -1891,10 +1926,15 @@ lessons:
               checks:
                 - label: "el puesto"
                   re: "\\b(desempeñ\\w+|trabajo|puesto|soy|cargo|me gustaria)\\b"
+                  mean: [trabajo, profesion]
+                  also: 'desempeñ* | puesto | soy | cargo | {condicional}'
                 - label: "lo que necesitas"
                   re: "\\b(esencial|necesito|hace falta|indispensable|me hace\\w*)\\b"
+                  mean: [tengo_necesito]
                 - label: "al menos dos cosas"
                   re: "\\b(luz|silencio|cafe|tiempo|mesa|ventana|musica|equipo|ordenador|gente|paciencia|horario|dinero|telefono|pausa|respeto|sueldo|calor|libros|humor)\\b.*\\b(luz|silencio|cafe|tiempo|mesa|ventana|musica|equipo|ordenador|gente|paciencia|horario|dinero|telefono|pausa|respeto|sueldo|calor|libros|humor)\\b"
+                  also: 'luz | silencio | cafe | tiempo | mesa | ventana* | musica | equipo | ordenador | gente | paciencia | horario | dinero | telefono* | pausa* | respeto | sueldo | calor | libro* | humor | internet | compañer* | jef* | silla* | {objeto} | {mueble} | agua | calma | confianza | organiz* | orden | espacio | energia | motivacion | salario'
+                  times: 2
               sample: "Desempeño el puesto de traductora en mi cocina. Lo esencial es café, silencio y que mi hijo esté en el colegio. Lo complementario, un sueldo."
               sample_ru: "Я исполняю обязанности переводчицы у себя на кухне. Главное — кофе, тишина и чтобы сын был в школе. Дополнительно — зарплата."
       - recap:
@@ -2159,8 +2199,12 @@ lessons:
                 checks:
                   - label: "una razón"
                     re: "\\b(porque|por|me gusta\\w*|me encanta\\w*|quiero|busco|necesito|me atrae)\\b"
+                    mean: [motivo, gustos]
+                    also: 'quiero | busco | necesito | me atrae | por | siempre he'
                   - label: "algo del hotel o del lugar"
                     re: "\\b(hotel|montañas?|nieve|gente|personas|tranquil\\w+|silencio|pueblo|equipo|aire|cambio|historia|ciudad|clientes)\\b"
+                    mean: [naturaleza]
+                    also: 'hotel | gente | persona* | tranquil* | silencio | pueblo | equipo | aire | cambi* | historia | ciudad | cliente* | trabajo | puesto | aqui | lugar | sitio | huespedes'
                 sample: "Porque necesito un cambio. En la ciudad nadie saluda, y aquí me han saludado dos personas y un perro."
                 sample_ru: "Потому что мне нужны перемены. В городе никто не здоровается, а здесь со мной поздоровались два человека и собака."
             - say: "¿Y qué no sabe hacer? Me interesa más. | А чего вы не умеете? Это мне интереснее."
@@ -2171,8 +2215,11 @@ lessons:
                 checks:
                   - label: "lo que no sabes"
                     re: "\\b(no se|no puedo|nunca he|me cuesta|no hablo|no soy|tampoco)\\b"
+                    mean: [no_se]
                   - label: "algo bueno"
                     re: "\\b(pero|aunque|en cambio|aprendo|puedo aprender|a cambio|sin embargo)\\b"
+                    mean: [contraste, se_hacer]
+                    also: 'aprend* | a cambio | rapido | tambien'
                 sample: "No sé esquiar y me cuesta madrugar. Pero aprendo rápido, y de noche no tengo sueño."
                 sample_ru: "Не умею кататься на лыжах, и мне трудно рано вставать. Зато я быстро учусь, а ночью мне не хочется спать."
             - say: "El sueldo no es alto. ¿Es un problema? | Зарплата невысокая. Это проблема?"
@@ -2187,8 +2234,11 @@ lessons:
                 checks:
                   - label: "dos preguntas"
                     re: "\\b(que|cuanto|cuantos|cuantas|cuando|donde|como|cual|hay|puedo|tengo|se puede)\\b.*\\b(que|cuanto|cuantos|cuantas|cuando|donde|como|cual|hay|puedo|tengo|se puede)\\b"
+                    ask: true
                   - label: "sobre el trabajo"
                     re: "\\b(horario|horas|turnos?|equipo|compañeros|habitacion|empiez[oa]|cuando|vacaciones|dia libre|dias libres|comida|uniforme|calefaccion|clientes|contrato)\\b"
+                    mean: [trabajo]
+                    also: 'horario | horas | habitacion | empiez* | empez* | cuando | vacaciones | dias? libres? | comida | uniforme | calefaccion | sueldo | {dinero} | {dia_semana}'
                 sample: "¿Cuántas horas se trabaja al día? ¿Y dónde duerme el equipo?"
                 sample_ru: "Сколько часов в день здесь работают? И где спит персонал?"
             - say: "Buenas preguntas. La segunda no me la había hecho nadie. Ni yo. | Хорошие вопросы. Второй мне никто не задавал. Даже я сама."
@@ -2317,10 +2367,15 @@ lessons:
               checks:
                 - label: "primera nota, suave"
                   re: "\\b(importaria|gustaria|agradeceria|por favor|si no es molestia|podria)\\b"
+                  mean: [cortesia, peticion, condicional]
+                  also: 'si no es molestia'
                 - label: "el problema"
                   re: "\\b(obras?|domingos?|ruido|dormir|paredes|martillo|musica|pared|descansar)\\b"
-                - label: "-ra después de «que»"
+                  mean: [ruido]
+                  also: 'obras? | domingo* | dorm* | pared* | martill* | musica | descans* | taladr* | molest*'
+                - label: 'просьба: le agradecería que… + -ra'
                   re: "\\b(gustaria|encantaria|preferiria|agradeceria|mejor)( \\w+){0,2} que( \\w+){1,5}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(gustaria|encantaria|preferiria|agradeceria|mejor|quisiera|pediria|importaria|seria|ojala|querria)( \w+){0,5}( que)?( \w+){0,8}? {subj_pasado}'
               sample: "Primera: «Hola, vecino. ¿Le importaría no hacer obras los domingos? Tenemos un bebé. Gracias». Segunda: «Estimado señor: le agradecería que descansara los domingos. El bebé ya sabe decir dos palabras: mamá y martillo»."
               sample_ru: "Первая: «Здравствуйте, сосед. Не могли бы вы не делать ремонт по воскресеньям? У нас малыш. Спасибо». Вторая: «Уважаемый сеньор! Буду признателен, если по воскресеньям вы будете отдыхать. Малыш уже умеет говорить два слова: „мама“ и „молоток“»."
       - recap:
@@ -2515,10 +2570,14 @@ lessons:
               checks:
                 - label: "qué sabes"
                   re: "\\b(se|aprendi|puedo|soy capaz|he aprendido)\\b"
+                  mean: [se_hacer]
                 - label: "dónde o cómo lo aprendiste"
                   re: "\\b(en casa|cuando|de niñ[oa]|con mi|mi (madre|padre|abuel[oa]|hij[oa]|herman[oa]|vecin[oa])|años|en (el|la|un|una) \\w+|viaj\\w+)\\b"
+                  also: 'en casa | cuando | de (niñ|pequeñ)[oa] | con (mi|un|una) | mi \w+ me | años | en (el|la|un|una|mi) \w+ | viaj* | gracias a | sol[oa] | practic* | {familia}'
                 - label: "para qué sirve"
                   re: "\\b(sirve|serviria|util|trabajo|clientes|jef[ea]|empresa|oficina|equipo|reuniones|reunion|hotel|colegio)\\b"
+                  mean: [trabajo, profesion]
+                  also: 'sirv* | servir* | util* | cliente* | colegio | hotel | para \w+'
               sample: "Sé esperar sin enfadarme. Lo aprendí en casa: éramos seis hermanos y había un solo baño. También sé quién miente cuando dice «ya salgo». Sirve para cualquier oficina, sobre todo para las reuniones de los lunes."
               sample_ru: "Я умею ждать и не злиться. Научился дома: нас было шестеро братьев и сестёр, а ванная одна. Ещё я знаю, кто врёт, когда говорит «уже выхожу». Пригодится в любом офисе, особенно на совещаниях по понедельникам."
       - recap:
@@ -2870,14 +2929,20 @@ lessons:
               checks:
                 - label: saludo
                   re: "\\b(estimad[oa]s?|buenos dias|señor|señora|hola)\\b"
+                  mean: [saludo, saludo_formal]
                 - label: "para qué escribe"
                   re: "\\b(anuncio|puesto|solicitud|trabajar|trabajo|botones|vacante)\\b"
+                  mean: [trabajo]
+                  also: 'solicit* | trabaj* | botones | anuncio | puesto'
                 - label: "un hecho, no un adjetivo"
                   re: "\\b(maletas?|abuela|pie|nieve|escalera|cure|curo|subo|he subido|ayude|cuido)\\b"
+                  also: 'maleta* | abuel* | pie | niev* | escalera* | cur* | sub* | ayud* | cuid* | {perfecto_yo} | {pasado_yo}'
                 - label: "una petición suave"
                   re: "\\b(me gustaria|agradeceria|preferiria|seria)\\b"
+                  mean: [peticion, condicional]
                 - label: despedida
                   re: "\\b(atentamente|un saludo|saludos|cordial\\w*|gracias)\\b"
+                  mean: [despedida, despedida_formal]
               sample: "Estimada señora Valdés: Le escribo por el puesto de botones. Tengo diecisiete años y poca experiencia, pero he subido cuarenta y dos veces la maleta de una notaria por una escalera sin luz. Durante la nevada curé el pie de un señor que no era simpático. Tengo disponibilidad por las tardes. Me gustaría que me hiciera un contrato: mi abuela no cree que esto sea un trabajo. Atentamente, Mateo."
               sample_ru: "Уважаемая сеньора Вальдес! Пишу вам по поводу места посыльного. Мне семнадцать, опыта мало, но я сорок два раза поднял чемодан нотариуса по лестнице без света. Во время снегопада я вылечил ногу одному сеньору, который не был приятным человеком. Я свободен во второй половине дня. Мне бы хотелось, чтобы вы заключили со мной договор: моя бабушка не верит, что это работа. С уважением, Матео."
       - recap:
@@ -2946,20 +3011,33 @@ lessons:
               checks:
                 - label: "saludo formal"
                   re: "\\b(estimad[oa]s?|señor|señora|señores|muy señor)\\b"
+                  mean: [saludo_formal]
+                  also: 'muy señor*'
                 - label: "el puesto"
                   re: "\\b(puesto|anuncio|vacante|plaza|me dirijo|le escribo|les escribo)\\b"
+                  mean: [trabajo]
+                  also: 'me (dirijo|interesa|presento) | (le|les) escribo | solicit*'
                 - label: "tu experiencia"
                   re: "\\b(he trabajado|trabaje|trabajo|llevo|durante|experiencia|años|trayectoria)\\b"
+                  mean: [trabajo, duracion]
+                  also: 'trabaje | llevo | trayectoria | {perfecto_yo}'
                 - label: "un ejemplo que pasó"
                   re: "\\b(una (vez|noche|mañana|tarde)|un dia|el (año|verano|mes) pasado|cuando|hace)\\b"
+                  mean: [cuando_paso]
+                  also: 'en una ocasion | por ejemplo | hace'
                 - label: "lo que no sabes"
                   re: "\\b(no se|no hablo|no tengo|nunca he|me cuesta|todavia no|no he)\\b"
-                - label: "me gustaría que / agradecería que + -ra"
+                  mean: [no_se]
+                - label: 'вежливая просьба: agradecería que… + -ra'
                   re: "\\b(gustaria|encantaria|preferiria|agradeceria|querria|mejor|convendria)( \\w+){0,2} que( \\w+){1,4}?(ra|ras|ramos|ran|rais|se|ses|semos|sen|seis)\\b"
+                  also: '(gustaria|encantaria|preferiria|agradeceria|querria|mejor|convendria|quisiera|ojala)( \w+){0,5}( que)?( \w+){0,8}? {subj_pasado}'
                 - label: disponibilidad
                   re: "\\b(disponib\\w+|empezar|a partir de|lunes|mañanas|tardes|fines de semana|cuando quieran?|desde)\\b"
+                  mean: [cuando_sera]
+                  also: 'disponib* | empez* | a partir de | {dia_semana} | mañanas | tardes | desde | incorpor* | horario'
                 - label: despedida
                   re: "\\b(atentamente|un saludo|saludos|cordial\\w*)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimada señora Valdés:
                 Me dirijo a usted por el anuncio del periódico. No sé de todo, y eso ya nos ahorra tiempo a los dos.
@@ -3407,10 +3485,15 @@ lessons:
                 checks:
                   - label: saludas
                     re: "\\b(buenos dias|hola|encantad[oa]|bienvenid[oa]|pase|sientese|sientate)\\b"
+                    mean: [saludo, invitar]
+                    also: 'encantad[oa] | sient* | pas* | gusto'
                   - label: "quién eres"
                     re: "\\b(soy|me llamo|amig[oa])\\b"
+                    mean: [presentarse]
+                    also: 'amig* | sustitu* | hoy'
                   - label: "Sofía no está"
                     re: "\\b(sofia|enferm[oa]|no (ha podido|puede|esta)|hoy)\\b"
+                    also: 'sofia | enferm* | no (ha podido|puede|esta|ha venido|vendra) | hoy | en su lugar | sustitu* | ausente'
                 sample: "Buenos días, pase y siéntese. Soy una amiga de Sofía. Hoy está enferma y me ha pedido que hable con usted."
                 sample_ru: "Добрый день, проходите, садитесь. Я подруга Софии. Она сегодня болеет и попросила меня поговорить с вами."
             - say: "Mucho gusto. Llevo una hora aquí, pero no me he aburrido. | Очень приятно. Я здесь уже час, но не скучал."
@@ -3421,8 +3504,10 @@ lessons:
                 checks:
                   - label: experiencia
                     re: "\\b(experiencia|ha trabajado|trabajaba|trayectoria|ha hecho|trabajo antes)\\b"
+                    also: 'experien* | (ha|he) trabaj* | trabaj* | trayectoria | ha hecho | antes | {trabajo}'
                   - label: disponibilidad
                     re: "\\b(disponib\\w+|cuando puede|empezar|fines de semana|horario|noches|turnos?|dias)\\b"
+                    also: 'disponib* | cuando | empez* | empiez* | fin* de semana | horari* | noches? | turno* | dias? | mañana* | tarde*'
                 sample: "Vamos al grano. ¿Qué experiencia tiene en hoteles? ¿Y qué disponibilidad?"
                 sample_ru: "Перейдём к делу. Какой у вас опыт работы в отелях? И когда вы свободны?"
             - say: "En hoteles, ninguna. He sido taxista. Disponibilidad, toda: de noche no duermo. | В отелях никакого. Я был таксистом. Свободен всегда: ночью я не сплю."
@@ -3437,6 +3522,8 @@ lessons:
                 checks:
                   - label: "qué no sabe"
                     re: "\\b(no sabe|no se le da|le cuesta|peor|no ha hecho|dificil|defecto|deja\\w* fuera)\\b"
+                    mean: [no_se]
+                    also: 'no (sabe|se le|ha hecho|puede|tiene|domina|habla) | le cuesta* | peor | dificil* | defecto* | dej* fuera | mal | falta*'
                 sample: "Buena historia. Y dígame, ¿qué no sabe hacer usted?"
                 sample_ru: "Хорошая история. А скажите, чего вы не умеете?"
             - say: "Los ordenadores. Me miran mal. Y yo a ellos. | Компьютеры. Они на меня косо смотрят. И я на них."
@@ -3447,8 +3534,12 @@ lessons:
                 checks:
                   - label: "el trabajo lo requiere"
                     re: "\\b(ordenador\\w*|programa|requiere|necesari[oa]|indispensable|reservas?|hace falta)\\b"
+                    mean: [tengo_necesito]
+                    also: 'ordenador* | program* | requier* | necesit* | necesari* | indispensable* | reserva* | hace* falta | hay que | tiene que'
                   - label: "una propuesta suave"
                     re: "\\b(cursillo|curso|seria mejor|convendria|podria|me gustaria|estaria bien|le enseñ\\w+|aprender|aprendiera)\\b"
+                    mean: [propuesta, consejo]
+                    also: 'cursillo* | curso* | enseñ* | aprend* | {condicional} | {ayuda}'
                 sample: "El trabajo requiere un poco de ordenador. Estaría bien que hiciera un cursillo. Yo le ayudaría la primera semana."
                 sample_ru: "Для этой работы нужно немного владеть компьютером. Хорошо бы вам пройти курсы. Первую неделю я бы вам помогла."
             - say: "No tengo inconveniente. ¿Me permite decirle algo? | Не возражаю. Можно я вам кое-что скажу?"
@@ -3467,8 +3558,11 @@ lessons:
                 checks:
                   - label: "qué te parece"
                     re: "\\b(vaya|que|gracias|increible|muy bien|estupendo|menuda|no me lo puedo creer|perfecto|sorpresa|enhorabuena)\\b"
+                    mean: [excl, que_bien]
+                    also: 'gracias | muy bien | menuda | sorpres* | bueno'
                   - label: "tu decisión"
                     re: "\\b(contratad[oa]|puesto|empieza|empezar|bienvenido|es suyo|se lo dire|hablare|llamar\\w*|recomendar\\w*|lunes|sabado|equipo)\\b"
+                    also: 'contrat* | puest* | empiez* | empez* | bienvenid* | es suyo | (se lo|le|la|lo) \w+(are|ere|ire) | habl* | llam* | recomend* | {dia_semana} | equipo | {de_acuerdo} | {rechazo}'
                 sample: "¡Vaya! Entonces ya ha empezado. El puesto es suyo. ¿Puede venir el sábado?"
                 sample_ru: "Ничего себе! Значит, вы уже приступили. Место ваше. Сможете прийти в субботу?"
             - say: "Claro. La tercera llamada era de Sofía. Pregunta qué tal el candidato. | Конечно. Третий звонок был от Софии. Спрашивает, как кандидат."
@@ -3485,12 +3579,17 @@ lessons:
               checks:
                 - label: "quién es"
                   re: "\\b(ruben|candidato|taxista|señor|hombre)\\b"
+                  also: 'ruben | candidat* | taxista | señor | hombre | chico'
                 - label: "qué no sabe"
                   re: "\\b(no sabe|no tiene|ordenador\\w*|sin experiencia|ninguna experiencia|nunca ha)\\b"
+                  mean: [no_se]
+                  also: 'no (sabe|tiene|ha|conoce) | ordenador* | sin experiencia | nunca ha'
                 - label: "qué hizo"
                   re: "\\b(contesto|ha contestado|telefono|llamadas?|reservas?|sono)\\b"
-                - label: "sería mejor que / me gustaría que + -ra"
+                  also: 'contest* | telefon* | llam* | reserv* | sono | atend* | cogi* | ayud* | {pasado}'
+                - label: 'предложение Софии: sería mejor que… + -ra'
                   re: "\\b(seria|estaria|convendria|gustaria|preferiria|encantaria)( \\w+){0,3} que( \\w+){1,4}?(ra|ras|ramos|ran|se|ses|semos|sen|seis)\\b"
+                  also: '(seria|estaria|convendria|gustaria|preferiria|encantaria|agradeceria|quisiera|ojala)( \w+){0,6}( que)?( \w+){0,8}? {subj_pasado}'
               sample: "Sofía: el candidato se llama Rubén, ha sido taxista y no sabe nada de ordenadores. No tiene ninguna experiencia en hoteles. Pero mientras esperaba, contestó al teléfono y te consiguió dos reservas para el sábado. Le he dado el puesto. Sería mejor que te curaras antes del viernes: él ya ha empezado y pregunta dónde están las toallas."
               sample_ru: "София, кандидата зовут Рубен, он был таксистом и ничего не смыслит в компьютерах. Опыта работы в отелях никакого. Зато, пока ждал, он отвечал на звонки и добыл тебе две брони на субботу. Я отдала ему место. Лучше бы тебе поправиться до пятницы: он уже приступил и спрашивает, где полотенца."
       - recap:

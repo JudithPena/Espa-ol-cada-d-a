@@ -269,7 +269,9 @@ lessons:
                 - label: "tres veces «haber de»"
                   re: "\\b(he|has|ha|hemos|habeis|han|habia|habias|habiamos|habiais|habian) de \\w+r(se|me|te|lo|la|los|las|le|les|nos)?\\b.*\\b(he|has|ha|hemos|habeis|han|habia|habias|habiamos|habiais|habian) de \\w+r(se|me|te|lo|la|los|las|le|les|nos)?\\b.*\\b(he|has|ha|hemos|habeis|han|habia|habias|habiamos|habiais|habian) de \\w+r(se|me|te|lo|la|los|las|le|les|nos)?\\b"
                 - label: "hablas de los invitados"
-                  re: "\\b(invitad[oa]s?|huesped(es)?|visitas?|ustedes|usted|quien|quienes|todos|amigos|nadie|nin[oa]s|niños)\\b"
+                  re: '\b(invitad[oa]s?|huesped(es)?|visitas?|ustedes|usted|quien|quienes|todos|amigos|nadie|niñ[oa]s|niños)\b'
+                  mean: [persona]
+                  also: 'invitad* | huesped* | visit* | ustedes | usted | quien* | todos | nadie | vosotros'
               sample: "Los invitados han de quitarse los zapatos y las prisas en la entrada. Nadie ha de abrir la nevera sin permiso del gato. Quien rompa un plato ha de quedarse a cenar: el siguiente lo rompo yo."
               sample_ru: "Гостям надлежит снимать у входа обувь и спешку. Никому не следует открывать холодильник без разрешения кота. Разбивший тарелку обязан остаться на ужин: следующую разобью я."
       - recap:
@@ -628,6 +630,8 @@ lessons:
                   re: "\\bdeb(o|es|e|emos|eis|en|ia|ias|iamos|ian) de (haber(se|lo|la|le)? \\w+|\\w+r(se|lo|la|los|las|le|les|me|te)?)\\b.*\\bdeb(o|es|e|emos|eis|en|ia|ias|iamos|ian) de (haber(se|lo|la|le)? \\w+|\\w+r(se|lo|la|los|las|le|les|me|te)?)\\b"
                 - label: "dices por qué"
                   re: "\\b(porque|ya que|por eso|se oye|se oyen|huele|si no|pues|como|he visto|he oido|suena|es que)\\b"
+                  mean: [motivo]
+                  also: 'se oy* | si no | he (visto|oido) | suen* | huel* | oig*'
               sample: "Debe de ser un pianista malo, porque el perro llora en las notas altas. El que ríe debe de ser el profesor: cobra por horas. Y deben de llevar mucho tiempo juntos, porque nadie pide perdón."
               sample_ru: "Это, должно быть, плохой пианист: пёс на высоких нотах воет. Смеётся, наверное, учитель: у него почасовая оплата. И вместе они, видимо, давно: никто не извиняется."
       - recap:
@@ -1572,12 +1576,17 @@ lessons:
               words: [18, 105]
               sentences: 3
               checks:
-                - label: "empiezas muy en serio"
+                - label: 'серьёзное начало: lamento…, me veo obligado…, he de decir…'
                   re: "(\\b(he|has|ha|hemos|habeis|han|habia|habias|habiamos|habiais|habian) de \\w+r(se|me|te|lo|la|los|las|le|les|nos)?\\b|\\btendrian? la bondad|\\bmotivo de la|\\brueg\\w+|\\blamento\\b|\\bme veo obligad[oa])"
+                  also: '{saludo_formal} | (he|has|ha|hemos|han|habia|habian) de {infinitivo} | tendrian? la bondad | motivo | (rueg|lament|exij|exig|denunci|quej|protest|me dirij|me veo|inadmis|inacept|indign|deb|solicit|quier)\w*'
                 - label: "el «problema»"
                   re: "\\b(demasiad[oa]s?|harto|harta|desesper\\w+|culpa|no (puedo|pude|he podido|hay)|insoportable|grave|colmo|molest\\w+|problema)\\b"
+                  mean: [problema]
+                  also: 'demasiad* | hart* | desesper* | culp* | no (\w+ )?(pued* | pud* | hay|podido) | insoport* | grave* | colmo | {malo}'
                 - label: "lo que exiges"
                   re: "\\b(exijo|ruego|pido|quiero|solicito|podrian?|tendrian?|hagan|reembolso)\\b"
+                  mean: [peticion, pedir_que]
+                  also: 'exij* | rueg* | pid* | quier* | solicit* | podri* | tendri* | hag* | reembols* | devolu*'
               sample: "Han de saber ustedes que el postre de anoche fue un problema grave. Era demasiado bueno. No pude hablar con mi marido durante veinte minutos, y él tampoco se quejó. Exijo que mañana sea peor o que haya dos."
               sample_ru: "Да будет вам известно, что вчерашний десерт стал серьёзной проблемой. Он был слишком хорош. Двадцать минут я не могла говорить с мужем, да и он не жаловался. Требую, чтобы завтра десерт был хуже или чтобы их было два."
       - recap:
@@ -2360,8 +2369,12 @@ lessons:
                 checks:
                   - label: "el hecho"
                     re: "\\b(gotea\\w*|cae|caen|agua|techo|goteras?|cama|mojad\\w+)\\b"
+                    mean: [problema]
+                    also: 'gote* | ca(e|en|ia|yo) | agua | techo | gotera* | cama | moj*'
                   - label: "la consecuencia"
                     re: "\\b(por eso|asi que|he tenido que|tuve que|no (he podido|pude|puedo)|dorm\\w+|duerm\\w+|mojad\\w+|paraguas)\\b"
+                    mean: [conclusion]
+                    also: '(he|tuve|tenia) (tenido )?que | no (he podido|pude|puedo) | dorm* | duerm* | moj* | paragu* | {motivo}'
                   - label: "sin insultos"
                     re: "^(?!.*\\b(gritos?|vergüenza|inutil\\w*|idiotas?|desastre|jamas en la vida|os vais a enterar|se van a enterar|ladron\\w*|atraco|asco|asqueros\\w*)\\b)"
                 sample: "Desde anoche cae agua del techo encima de la cama. He tenido que dormir con paraguas."
@@ -2374,8 +2387,12 @@ lessons:
                 checks:
                   - label: "la fórmula"
                     re: "\\b(tendria\\w* la (bondad|amabilidad) de|seria\\w* tan amable\\w* de|le\\w* ruego que|le\\w* agradeceria(mos)? que|le\\w* pido que|podria\\w*|quisiera)\\b"
+                    mean: [peticion, condicional]
+                    also: 'tendri* | rueg* | agradec* | quisier*'
                   - label: "la solución"
                     re: "\\b(cambi\\w+|arregl\\w+|repar\\w+|habitacion|techo|cubo|cama|otr[oa]|revis\\w+|solucion\\w*|mand\\w+|envi\\w+|mir\\w+)\\b"
+                    mean: [solucion]
+                    also: 'habitacion | techo | cub* | cama | otr[oa] | mir*'
                 sample: "¿Tendrían la bondad de cambiarme de habitación hoy mismo?"
                 sample_ru: "Не будете ли вы добры сегодня же перевести меня в другой номер?"
             - say: "¿Y si le contestan «mañana»? | А если вам ответят «завтра»?"
@@ -3134,8 +3151,11 @@ lessons:
                 checks:
                   - label: "la parte verdadera"
                     re: "\\b(wifi|internet|conexion|red)\\b"
+                    mean: [problema, concesion]
+                    also: 'wifi | internet | conexion | red | señal'
                   - label: "el perdón"
                     re: "\\b(perdon\\w*|disculp\\w+|lamento|lamentamos|lo siento|lo sentimos|sentimos|siento)\\b"
+                    mean: [perdon]
                 sample: "Tiene razón: el wifi no funciona desde ayer. Lamento mucho las molestias."
                 sample_ru: "Вы правы: вайфай не работает со вчерашнего дня. Очень сожалею о неудобствах."
             - say: "¿Y las vacas? Han pasado la noche hablando. | А коровы? Всю ночь разговаривали."
@@ -3144,10 +3164,13 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "en cuanto a"
+                  - label: 'переход к теме: en cuanto a…'
                     re: "\\ben cuanto a\\b"
+                    also: 'en cuanto a* | (con )?respecto a* | en relacion con* | sobre | acerca de* | en lo que (respecta|se refiere) a* | por lo que respecta a*'
                   - label: "algo útil o amable"
                     re: "\\b(otra habitacion|otro lado|cambi\\w+|tapones|duerm\\w+|dorm\\w+|ventana|vecin\\w+|pastor|son de|no son|viven|foto|web|leche|queso)\\b"
+                    mean: [ayuda, propuesta]
+                    also: 'otr[oa] (habitacion|lado) | cambi* | tapon* | duerm* | dorm* | ventan* | vecin* | pastor* | son de | no son | viv* | foto* | web | lech* | ques*'
                 sample: "En cuanto a las vacas, son del vecino, pero puedo ofrecerle una habitación al otro lado."
                 sample_ru: "Что касается коров, они соседские, но могу предложить вам номер на другой стороне."
             - say: "¿Otra habitación? ¿Y me voy a perder el final de la conversación? | Другой номер? И пропустить конец разговора?"
@@ -3226,16 +3249,28 @@ lessons:
               checks:
                 - label: "cuándo y cuánto"
                   re: "\\b(noches?|dias|semana|fin de semana|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno)\\b"
+                  mean: [duracion, mes, estacion]
+                  also: 'fin de semana'
                 - label: "lo mejor"
                   re: "\\b(lo mejor|me gusto|nos gusto|encant\\w+|perfect\\w+|excelente|estupend\\w+|amabl\\w+|de primera|bonit\\w+)\\b"
+                  mean: [bueno, superlativo]
+                  also: 'de primera'
                 - label: "lo peor, con un hecho"
                   re: "\\b(lo peor|por desgracia|pero|sin embargo|decepcion\\w+|falt\\w+|no funcion\\w+|no habia|ruido|tard\\w+)\\b"
+                  mean: [problema, contraste]
+                  also: 'lo peor | por desgracia | decepcion* | tard* | {malo}'
                 - label: "qué hizo el hotel"
                   re: "\\b(nos (dijeron|cambiaron|ofrecieron|pidieron|dieron|contestaron)|me (dijeron|cambiaron|ofrecieron|pidieron|dieron|contestaron)|avis\\w+|recepcion\\w*|personal|contest\\w+)\\b"
+                  mean: [pasado]
+                  also: 'avis* | recepcion* | personal | contest* | (nos|me) \w+(aron|ieron|eron)'
                 - label: "para quién es"
                   re: "\\b(recomiendo|recomendaria|ideal|para quien|para quienes|para familias|para parejas|si (busca\\w*|quiere\\w*|te gusta|le gusta|viaj\\w+)|volveria\\w*|volveremos)\\b"
+                  mean: [recomendar]
+                  also: 'ideal | para (quien* | familias|parejas|\w+) | si | volver*'
                 - label: "la nota"
                   re: "\\b(estrellas?|puntos?|nota|sobre (cinco|diez|\\d+)|de (cinco|diez|\\d+))\\b"
+                  mean: [cifra]
+                  also: 'estrell* | punt* | nota | sobre \w+'
               sample: |
                 Nos hospedamos cuatro noches de junio en un hotel pequeño junto al mar.
                 Lo mejor: la terraza. Se desayuna viendo los barcos, y nadie tiene prisa por quitarte la taza. El personal es amabilísimo; la recepcionista se aprendió el nombre de mis hijos, y también el de sus manías. La cocina, de primera: el arroz del domingo todavía lo comentamos.
@@ -3276,14 +3311,21 @@ lessons:
               checks:
                 - label: "das las gracias"
                   re: "\\bgracias\\b"
+                  mean: [gracias]
                 - label: "reconoces la parte verdadera"
                   re: "\\b(tiene (\\w+ ){0,2}razon|es cierto|es verdad)\\b"
+                  mean: [concesion, afirmar_hecho]
                 - label: "lo lamentas"
                   re: "\\b(perdon\\w*|disculp\\w+|lamento|lamentamos|lo siento|lo sentimos|sentimos|siento)\\b"
+                  mean: [perdon]
                 - label: "la lluvia, con calma"
                   re: "\\b(lluvia|llovio|llueve|lloviera|tiempo|cielo|nubes?)\\b"
+                  mean: [clima]
+                  also: 'lluev* | llov* | tiempo | cielo'
                 - label: "lo que ofreces"
                   re: "\\b(devolv\\w+|devuelto|reembols\\w+|ofrec\\w+|invit\\w+|descuento|gratis|compens\\w+|arregl\\w+|repar\\w+|cambi\\w+)\\b"
+                  mean: [ayuda, solucion]
+                  also: 'reembols* | ofrec* | gratis | compens* | {futuro}'
               sample: |
                 Estimado cliente:
                 Gracias por tomarse la molestia de escribirnos. Tiene razón: el ascensor hace un ruido que no dejaría dormir ni a otro dinosaurio. Lamentamos de verdad esas dos noches.
@@ -3615,8 +3657,11 @@ lessons:
                 checks:
                   - label: "el hecho"
                     re: "\\b(maletas?|equipaje)\\b"
+                    also: 'malet* | equipaj* | bols*'
                   - label: "la consecuencia"
                     re: "\\b(por eso|asi que|llevo|he tenido que|tengo que|tuve que|no tengo|sin ropa|solo tengo|mism[oa] ropa)\\b"
+                    mean: [conclusion]
+                    also: 'llevo | (he|tuve|tengo|tenia) (tenido )?que | no (tengo|puedo|he podido) | sin \w+ | solo | mism[oa] | {motivo}'
                 sample: "Mi maleta está en otro puerto desde el lunes, así que llevo tres días con la misma camisa."
                 sample_ru: "Мой чемодан с понедельника в другом порту, поэтому я третий день в одной рубашке."
             - say: "Vaya. ¿Y dónde cree que está ahora? | Надо же. И где он, по-вашему, сейчас?"
@@ -3627,6 +3672,7 @@ lessons:
                 checks:
                   - label: "la suposición"
                     re: "\\bdeb(o|es|e|emos|eis|en|ia|ias|iamos|ian) de (haber(se|lo|la|le)? \\w+|\\w+r(se|lo|la|los|las|le|les|me|te)?)\\b"
+                    mean: [duda, conjetura]
                 sample: "Debe de estar en Lisboa, porque allí no bajé yo."
                 sample_ru: "Должно быть, в Лиссабоне: я-то там не сходил."
             - say: "Entiendo. ¿Y qué quiere que hagamos? | Понятно. И чего вы от нас хотите?"
@@ -3637,10 +3683,16 @@ lessons:
                 checks:
                   - label: "la fórmula"
                     re: "\\b(tendria\\w* la (bondad|amabilidad) de|seria\\w* tan amable\\w* de|le\\w* ruego que|le\\w* agradeceria(mos)? que|le\\w* pido que|podria\\w*|quisiera)\\b"
+                    mean: [peticion, condicional]
+                    also: 'tendri* | rueg* | agradec* | quisier*'
                   - label: "la solución"
                     re: "\\b(devuelv\\w+|devolv\\w+|envi\\w+|mand\\w+|traig\\w+|traer\\w*|trajer\\w+|pag\\w+|reembols\\w+|busc\\w+|busqu\\w+|encontr\\w+|ropa|camisas?)\\b"
+                    mean: [solucion]
+                    also: 'tra* | ropa | camis* | encuentr* | encontr*'
                   - label: "la fecha"
                     re: "\\b(hoy|mañana|antes del?|lunes|martes|miercoles|jueves|viernes|sabado|domingo|esta (noche|tarde|semana)|las \\w+|cuanto antes)\\b"
+                    mean: [cuando_sera]
+                    also: '{dia_semana}'
                 sample: "Les agradecería que me la enviaran antes del jueves y que me pagaran una camisa."
                 sample_ru: "Буду благодарен, если вы пришлёте его до четверга и оплатите мне рубашку."
             - say: "Pierda cuidado. Su maleta llega mañana. Dice que lo ha pasado muy bien. | Не беспокойтесь. Ваш чемодан прибудет завтра. Говорит, прекрасно провёл время."
@@ -3824,10 +3876,14 @@ lessons:
                 checks:
                   - label: reconoces
                     re: "\\b(tiene (\\w+ ){0,2}razon|es cierto|es verdad|entiendo|comprendo)\\b"
+                    mean: [concesion, entender]
                   - label: "el perdón"
                     re: "\\b(perdon\\w*|disculp\\w+|lamento|lamentamos|lo siento|lo sentimos|sentimos|siento)\\b"
+                    mean: [perdon]
                   - label: "ahora mismo"
                     re: "\\b(ahora|enseguida|inmediatamente|hoy|en (diez|quince|veinte|media)|voy a|mando|envio|limpi\\w+|sub\\w+)\\b"
+                    mean: [cuando_sera]
+                    also: 'voy | mand* | envi* | limpi* | sub*'
                 sample: "Tiene toda la razón, señor Gálvez, y lo lamento mucho. Ahora mismo sube una compañera a limpiarla."
                 sample_ru: "Вы совершенно правы, сеньор Гальвес, мне очень жаль. Сейчас же поднимется коллега и уберёт."
             - say: "¡Y el mar está muy muy lejos! ¡En la foto estaba al lado! | И море далеченно! На фото оно было рядом!"
@@ -3838,8 +3894,12 @@ lessons:
                 checks:
                   - label: "el dato"
                     re: "\\b(cuarenta|40|metros|minutos?|pasos)\\b"
+                    mean: [cifra]
+                    also: 'metros | minut* | pasos | kilometr*'
                   - label: "con calma"
                     re: "\\b(en cuanto a|debe de|quiza\\w*|puede que|la marea|le aseguro|entiendo|si quiere|pued[oe]|debo decirle|la foto|vera)\\b"
+                    mean: [duda, cortesia, entender]
+                    also: 'en cuanto a | marea | le asegur* | si quier* | pued* | debo decir* | foto | {calma}'
                 sample: "En cuanto al mar, está a cuarenta metros; debe de ser la marea, que ha bajado esta mañana."
                 sample_ru: "Что касается моря, до него сорок метров; должно быть, это отлив, утром вода ушла."
             - say: "Bueno. ¿Y quién me devuelve a mí estos dos días? | Ладно. А кто вернёт мне эти два дня?"
@@ -3850,8 +3910,11 @@ lessons:
                 checks:
                   - label: "lo que ofreces"
                     re: "\\b(descuento|devolv\\w+|devuelv\\w+|reembols\\w+|invit\\w+|gratis|cena|desayun\\w+|ofrec\\w+|compens\\w+)\\b"
+                    also: 'descuent* | dev* | reembols* | invit* | gratis | cen* | desayun* | ofre* | compens* | rebaj* | regal* | {ayuda} | bono* | noche'
                   - label: "con cortesía"
                     re: "\\b(nos gustaria|me gustaria|permita\\w*|si le parece|le ofrec\\w+|podemos|puedo|quisier\\w+|le invit\\w+|tendria)\\b"
+                    mean: [cortesia, peticion]
+                    also: 'permit* | si le parece | podemos | puedo | ofrec* | invit* | {condicional}'
                 sample: "Nos gustaría invitarle a cenar esta noche y devolverle el importe de una noche."
                 sample_ru: "Мы хотели бы пригласить вас сегодня на ужин и вернуть стоимость одной ночи."
             - say: "¿Una cena? ¿Con vistas al mar? | Ужин? С видом на море?"
@@ -3869,8 +3932,11 @@ lessons:
                 checks:
                   - label: "la fórmula"
                     re: "\\b(tendria\\w* la (bondad|amabilidad) de|seria\\w* tan amable\\w* de|le\\w* ruego que|le\\w* agradeceria(mos)? que|le\\w* pido que|podria\\w*|quisiera)\\b"
+                    mean: [peticion, condicional]
+                    also: 'tendri* | rueg* | agradec* | quisier*'
                   - label: leer
                     re: "\\b(lea\\w*|leer\\w*|leyera\\w*|enseñ\\w+|ver\\w*|escuch\\w+|mostr\\w+|muestr\\w+)\\b"
+                    also: 'le* | enseñ* | ver* | escuch* | mostr* | muestr* | {infinitivo}'
                 sample: "¿Tendría la bondad de leérmela antes, por favor?"
                 sample_ru: "Не будете ли вы добры сначала прочитать его мне?"
             - say: "«Dos días sin limpiar. El mar, lejos. El recepcionista, demasiado tranquilo». ¿Qué le parece? | «Два дня без уборки. Море далеко. Администратор слишком спокоен». Как вам?"
@@ -3881,8 +3947,10 @@ lessons:
                 checks:
                   - label: "das las gracias"
                     re: "\\b(gracias|agradezco|agradecemos)\\b"
+                    mean: [gracias]
                   - label: "el cambio"
                     re: "\\b(añad\\w+|cambi\\w+|quit\\w+|suaviz\\w+|recort\\w+|ponga|pusiera|metros|limpi\\w+|cena|tambien|solo falta|falta)\\b"
+                    also: 'añad* | cambi* | quit* | suaviz* | recort* | pong* | pus* | metros | limpi* | cen* | tambien | falt* | {contraste} | {propuesta} | sobr*'
                 sample: "Gracias, es casi justa. ¿Podría añadir que la habitación ya está limpia?"
                 sample_ru: "Спасибо, почти справедливо. Не могли бы вы добавить, что номер уже убран?"
             - say: "Lo pensaré. ¿Mañana también hay cena? | Подумаю. А завтра ужин тоже будет?"
@@ -3899,16 +3967,26 @@ lessons:
               checks:
                 - label: "las gracias"
                   re: "\\bgracias\\b"
+                  mean: [gracias]
                 - label: "la parte verdadera"
                   re: "\\b(razon|es cierto|es verdad|limpi\\w+|dos dias)\\b"
+                  mean: [concesion, afirmar_hecho]
+                  also: 'limpi* | dias'
                 - label: "el perdón"
                   re: "\\b(perdon\\w*|disculp\\w+|lamento|lamentamos|lo siento|lo sentimos|sentimos|siento)\\b"
+                  mean: [perdon]
                 - label: "lo que ha cambiado"
                   re: "\\b(ya (\\w+ ){0,2}\\w+|desde (hoy|ayer|ahora)|a partir de|hemos \\w+|he \\w+(ado|ido|sto|cho))\\b"
+                  mean: [perfecto]
+                  also: 'ya | desde (hoy|ayer|ahora) | a partir de | ahora'
                 - label: "el mar"
                   re: "\\b(mar|playa|marea|olas?)\\b"
+                  mean: [naturaleza]
+                  also: 'marea* | ola* | agua'
                 - label: "la próxima vez"
                   re: "\\b(proxim[oa]|vuelv\\w+|volv\\w+|regres\\w+|otra vez|siguiente|estancia)\\b"
+                  mean: [volver]
+                  also: 'proxim* | siguient* | estanci* | {futuro} | {invitar}'
               sample: "Estimado señor Gálvez: Gracias por decirnos las cosas a la cara y no solo en la plataforma. Tenía razón: dos días sin limpiar son dos de más, y lo lamento. Desde hoy, cada habitación tiene una hora fija, y la suya la miro yo. En cuanto al mar, hemos hablado con él: a las siete de la tarde se acerca bastante. Si vuelve en septiembre, le guardamos la 3, que es la primera que tocan las olas, y una mesa en la terraza. Un cordial saludo."
               sample_ru: "Уважаемый сеньор Гальвес! Спасибо, что сказали нам всё в лицо, а не только на сайте. Вы были правы: два дня без уборки — это на два дня больше, чем нужно, и мне жаль. С сегодняшнего дня у каждого номера есть твёрдый час, а ваш проверяю я. Что касается моря, мы с ним поговорили: в семь вечера оно подходит довольно близко. Если вернётесь в сентябре, мы оставим для вас третий номер, до которого волны достают первым, и столик на террасе. С сердечным приветом."
               simple: "Estimado señor Gálvez: Muchas gracias por hablar con nosotros. Es verdad: nadie limpió su habitación en dos días. Lo siento mucho. Ya hemos hablado con el equipo y no va a pasar más. El mar está a cuarenta metros, y por la tarde está muy bonito: vaya a las siete. Si vuelve en verano, le ofrecemos una habitación con vistas y un desayuno gratis. Un saludo."

@@ -794,12 +794,16 @@ lessons:
                 checks:
                   - label: "куда ездили — a, en или hasta + место"
                     re: '(^| )(a|en|hasta) [a-zñ]+'
+                    also: 'al \w+ | hacia \w+'
                   - label: "когда — ayer, el lunes, en julio, hace dos años…"
-                    re: '(^| )(ayer|anteayer|anoche|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otono|hace|pasad[oa]s?|vacaciones|navidad|semana|ano|mes|[12][0-9]{3})( |$)'
+                    re: '(^| )(ayer|anteayer|anoche|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otoño|hace|pasad[oa]s?|vacaciones|navidad|semana|año|mes|[12][0-9]{3})( |$)'
+                    mean: [cuando_paso]
                   - label: "¿Con quién fuiste? С кем или в одиночку — con…, solo, sola"
                     re: '(^| )(con [a-zñ]+|sol[oa]s?|sin compania)( |$)'
+                    also: 'junt[oa]s | en (grupo|familia|pareja) | sin (nadie|compañia) | (nosotros|l[oa]s) (dos|tres|cuatro) | \w+ y yo | conmigo | por mi cuenta'
                   - label: "что сделали: fui, viajé, estuve…"
                     any: [fui, fuimos, viajé, viajamos, estuve, estuvimos, pasé, pasamos]
+                    mean: [pasado_yo]
                 sample: "Fui a Valencia el verano pasado con mi hermano."
                 sample_ru: "Я ездила в Валенсию прошлым летом с братом."
             - say: "¿Y cómo era? ¿Qué tiempo hacía? | А как там было? Какая была погода?"
@@ -811,6 +815,7 @@ lessons:
                 checks:
                   - label: "как было: era, hacía, había…"
                     any: [era, eran, hacía, había, estaba, estaban, tenía, tenían]
+                    mean: [imperfecto]
                 sample: "Era una ciudad muy bonita, con playa. Hacía sol, pero no hacía mucho calor."
                 sample_ru: "Это был очень красивый город с пляжем. Было солнечно, но не слишком жарко."
             - say: "¿Pasó algo especial? | Случилось что-нибудь особенное?"
@@ -822,8 +827,11 @@ lessons:
                 checks:
                   - label: "фон: mientras, cuando, estaba…"
                     any: [mientras, cuando, estaba, estábamos, de repente]
+                    mean: [giro, imperfecto]
+                    also: 'mientras'
                   - label: "событие: empezó, perdí, conocimos…"
                     any: [empezó, perdí, perdió, perdimos, conocí, conocimos, vi, vimos, encontré, encontramos, pasó, me caí, tuve, tuvimos, comimos, entramos]
+                    mean: [pasado]
                 sample: "Mientras paseábamos por la playa, de repente empezó a llover y entramos en un restaurante."
                 sample_ru: "Пока мы гуляли по пляжу, вдруг пошёл дождь, и мы зашли в ресторан."
             - say: "¡Qué bien! Yo también quiero ir. ¿Qué me recomiendas? | Здорово! Я тоже хочу поехать. Что посоветуешь?"
@@ -835,6 +843,7 @@ lessons:
                 checks:
                   - label: "совет на «ты»: te recomiendo, prueba, visita…"
                     any: [te recomiendo, prueba, visita, ve a, ve al, reserva, come, lleva, deberías, tienes que]
+                    mean: [orden_tu, recomendar, consejo]
                 sample: "Te recomiendo ir en primavera. Prueba la paella y visita el centro."
                 sample_ru: "Советую ехать весной. Попробуй паэлью и сходи в центр."
             - say: "¿Y te gustaría volver? | А тебе хотелось бы вернуться?"
@@ -859,14 +868,20 @@ lessons:
               checks:
                 - label: "что сделали: fui, visitamos, comimos…"
                   any: [fui, fuimos, viajé, viajamos, visité, visitamos, estuve, estuvimos, llegué, llegamos, comí, comimos, vi, vimos, conocí, conocimos, pasé, pasamos]
+                  mean: [pasado_yo]
                 - label: "как было: era, hacía, había…"
                   any: [era, eran, hacía, había, estaba, estaban, tenía, tenían]
+                  mean: [imperfecto]
                 - label: "что случилось на фоне: mientras, de repente…"
                   any: [mientras, de repente, cuando]
-                - label: "сравнение: más / menos… que, tan… como"
+                  mean: [giro]
+                  also: 'mientras | cuando'
+                - label: 'сравнение: más, menos, tan, mejor…'
                   re: "\\b(más|menos)\\b.*\\bque\\b|\\btan\\b.*\\bcomo\\b|\\b(mejor|peor)\\b"
+                  mean: [comparacion]
                 - label: "совет и желание: te recomiendo, me gustaría…"
                   any: [recomiendo, me gustaría, tengo ganas de, voy a volver, pienso volver, visita, prueba]
+                  mean: [recomendar, deseo, consejo]
               sample: "El verano pasado fui a Valencia con mi hermano. Llegamos un viernes por la mañana y nos quedamos cuatro días en un hotel cerca de la playa. Era una ciudad muy bonita y alegre, y hacía sol todos los días. Un día, mientras paseábamos por la playa, de repente empezó a llover. Entramos en un restaurante pequeño y comimos la mejor paella de nuestra vida. Valencia es más pequeña que Madrid, pero tiene mar, y la comida es más barata. Fue un viaje inolvidable. Si vas a Valencia, te recomiendo probar la paella cerca de la playa. Me gustaría volver el año que viene con toda la familia."
               sample_ru: "Прошлым летом я ездила в Валенсию с братом. Мы приехали в пятницу утром и провели четыре дня в гостинице у пляжа. Город был очень красивым и весёлым, и каждый день светило солнце. Однажды, когда мы гуляли по пляжу, вдруг пошёл дождь. Мы зашли в маленький ресторан и съели лучшую паэлью в нашей жизни. Валенсия меньше Мадрида, но там есть море, и еда дешевле. Это была незабываемая поездка. Если поедешь в Валенсию, советую попробовать паэлью у пляжа. Мне хотелось бы вернуться в следующем году всей семьёй."
 

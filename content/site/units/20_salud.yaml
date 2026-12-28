@@ -540,10 +540,12 @@ lessons:
               format: "Hoy no puedo ... Me duele ... Voy a ..."
               words: [10, 34]
               checks:
-                - label: "есть me duele / me duelen или tengo fiebre"
+                - label: 'что болит или что с вами (например, me duele…)'
                   any: [duele, duelen, fiebre, enfermo, enferma]
-                - label: "есть voy a или tengo que"
+                  mean: [salud]
+                - label: 'что будете делать (например, voy a…)'
                   any: [voy, tengo]
+                  mean: [plan]
               sample: "Hoy no puedo ir a clase porque estoy enferma. Tengo fiebre y me duele mucho la garganta. Voy a descansar en casa y tomar té caliente."
               sample_ru: "Сегодня я не могу пойти на занятие, потому что заболела. У меня температура и очень болит горло. Я буду отдыхать дома и пить горячий чай."
     allow: [ayer, hizo, llovió, caliente, cita, pronto]

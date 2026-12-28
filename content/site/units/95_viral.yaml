@@ -303,12 +303,18 @@ lessons:
               checks:
                 - label: "dijo que…"
                   re: "\\b(dij\\w+|cont(o|aron|e)|explic(o|aron|a)|asegur(o|aron|a)|reconoci\\w+|admiti\\w+|contest(o|aron)|afirm(o|aron|a)|anunci(o|aron)|declar(o|aron)|jur(o|aron)|prometi\\w+|escribi\\w+|publi\\w+) que\\b"
+                  mean: [dijo_que]
+                  also: '(dij|cont|explic|asegur|contest|afirm|respond|coment|añad|reconoc|admit)\w* (\w+ ){0,3}que'
                 - label: "preguntó…"
                   re: "\\bpregunt\\w+ (si|que|cuando|donde|adonde|por que|quien|como|cuant\\w+)\\b"
-                - label: "pidió que…"
+                  mean: [pregunto]
+                  also: 'pregunt* (\w+ ){0,2}(si|que|cuando|donde|adonde|por que|quien|como|cuant\w+|cual)'
+                - label: 'просьба: pidió que… + -ra'
                   re: "\\b(pidi\\w+|dij\\w+|rog\\w+|suplic\\w+|exigi\\w+) que (no )?(\\w+ ){0,3}\\w*(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eran|eramos|ase|asen|iese|iesen)\\b"
+                  also: '(pid|ped|dij|rog|suplic|exig|orden|mand|aconsej|recomend|quer)\w* (\w+ ){0,3}que (\w+ ){0,6}?{subj_pasado} | (pid|ped|rog|suplic)\w* (\w+ ){0,4}\w+'
                 - label: "había + participio"
                   re: "\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hab(ia|ian|iamos) (\w+ ){0,3}?{participio} | (en el futuro|{condicional})'
               sample: "Ayer mi vecino llamó a las once. Dijo que había perdido las llaves y que llevaba una hora en la escalera. Le pregunté si quería un café. Me contestó que prefería una sierra. Luego me pidió que no hiciera ruido, porque su mujer creía que estaba en el gimnasio. Las llaves las tenía ella."
               sample_ru: "Вчера в одиннадцать позвонил сосед. Он сказал, что потерял ключи и уже час сидит на лестнице. Я спросил, не хочет ли он кофе. Он ответил, что предпочёл бы пилу. Потом попросил меня не шуметь: его жена думала, что он в спортзале. Ключи были у неё."
       - recap:
@@ -807,10 +813,16 @@ lessons:
               checks:
                 - label: "el que te convence"
                   re: "\\b(faro|serio|mas|convence|confio|prefiero|creo|fio)\\b"
+                  mean: [preferencia, opinion]
+                  also: 'faro | seri* | mas | convenc* | confi* | cre* | fi*'
                 - label: "el que no"
                   re: "\\b(ultima hora|dinero y montaña|menos|no (me )?(lo |la |le )?(creo|fio|convence)|en cambio)\\b"
+                  mean: [rechazo, contraste]
+                  also: 'ultima hora | dinero y montaña | menos | peor'
                 - label: "quién habla o qué falta"
                   re: "\\b(fuentes?|testig\\w+|propietaria|autor|nombre|comprob\\w+|segun|puerta|expertos)\\b"
+                  mean: [dijo]
+                  also: 'fuent* | testig* | propietari* | autor* | nombr* | comprob* | segun | puert* | expert* | falt* | habl*'
               sample: "Me convence más el primero, porque ha hecho algo: ha buscado la puerta y ha encontrado que era de Teruel. Además, dice lo que no sabe. El segundo no me lo creo. Su testigo no tiene nombre ni pueblo, y los expertos no saben si la mujer busca un marido o una cuchara."
               sample_ru: "Больше меня убеждает первая: она что-то сделала — поискала дверь и выяснила, что та из Теруэля. И ещё она говорит, чего не знает. Второй я не верю. У её свидетеля нет ни имени, ни деревни, а эксперты не могут решить, кого ищет женщина — мужа или ложку."
       - recap:
@@ -1417,10 +1429,14 @@ lessons:
               checks:
                 - label: "supuesto o presunto"
                   re: "\\b(supuest\\w+|presunt\\w+)\\b"
+                  also: 'supuest* | presunt*'
                 - label: "uno de prensa amarilla"
                   re: "\\b(terror|panico|escandalo|drama|dramatic\\w+|increible|misterio\\w*|urgente|tragedia|ultima hora|caos|miedo|horror|escalofriante|maldit\\w+)\\b"
+                  also: 'terror* | panic* | escandal* | drama* | increibl* | misteri* | urgent* | traged* | ultima hora | caos | mied* | horr* | escalofri* | maldit* | impact* | exclusiv* | brutal* | infiern* | pesadill* | catastrof* | bomba | sorprend* | insolit* | susto | muert* | desastr* | salvaj* | alarma* | {excl}'
                 - label: "la verdad"
                   re: "\\b(en realidad|(la|es) verdad|de verdad|lo que paso|solo|era|eran|fue)\\b"
+                  mean: [verdad]
+                  also: 'de verdad | lo que \w+ | solo | era* | fue'
               sample: |
                 Vecina compra pan antes de las nueve. Es verdad, y todavía estaba caliente.
                 Terror en la cocina: mujer pierde el control de una tortilla. En realidad, la tortilla cayó de pie.
@@ -1815,14 +1831,20 @@ lessons:
               words: [20, 135]
               sentences: 4
               checks:
-                - label: "qué pasó, sin «alguien»"
+                - label: 'что произошло, без «alguien»: fue visto…, se oyó…'
                   re: "\\b((fue|fueron|ha sido|han sido|habia sido|habian sido|era|eran) \\w+(ad|id|t|ch|st|rt)[oa]s?|se (ha|han|habia|habian) \\w+(ado|ido|to|cho)|se (oyo|oyeron|escucho|escucharon|recibio|recibieron|encontro|encontraron|hallo|hallaron|detuvo|celebro|celebraron|pregunto|vio|vieron|lanzo|llamo|aviso|publico|publicaron|dijo|explico|contesto|informo|confirmo|busca|buscan|investiga|registro|registraron|produjo|produjeron|convoco|habilito|repartio|repartieron|hizo|hicieron|leyo|leyeron|mostro|mostraron))\\b"
-                - label: "la fuente"
+                  also: '(fue|fueron|ha sido|han sido|habia sido|era) (\w+ ){0,3}?{participio} | se \w+ | {pasado} (un|una|el|la) | (cay|aparec|resul|un|una)\w* (\w+ ){0,3}(televis\w*|tele)'
+                - label: 'источник: según…, fuentes…'
                   re: "\\bsegun\\b"
+                  also: 'segun | (informa|afirma|asegura|cuenta|declara|explica|dice|indica|señala)\w*n? | fuentes | en palabras de | de acuerdo con | testig*'
                 - label: "cuándo"
                   re: "\\b(ayer|anoche|esta (mañana|noche|tarde)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|a las|de madrugada)\\b"
+                  mean: [cuando_paso, hora]
+                  also: 'madrugada'
                 - label: "lo que no se sabe"
                   re: "\\b(supuest\\w+|presunt\\w+|al parecer|por ahora|no se ha confirmado|se desconoce\\w*|no se sabe|sin confirmar|habria\\w*)\\b"
+                  mean: [duda, no_se]
+                  also: 'supuest* | presunt* | al parecer | por (ahora|el momento) | confirm* | desconoc* | no se \w+ | investig* | {condicional}'
               sample: "Un televisor fue lanzado anoche desde un quinto piso de la calle Olmo. No hubo heridos. Según varios vecinos, el ruido se oyó a las once y cuarto, justo después del partido. La presunta autora no ha querido hablar con este periódico, pero ha pedido una escoba."
               sample_ru: "Вчера вечером с шестого этажа дома на улице Ольмо был сброшен телевизор. Никто не пострадал. По словам нескольких соседей, шум раздался в четверть двенадцатого, сразу после матча. Предполагаемая виновница не захотела разговаривать с нашей газетой, но попросила метлу."
       - recap:
@@ -2039,6 +2061,7 @@ lessons:
                   re: "\\b(que|quien\\w*|cuando|cuant\\w+|como|donde|adonde|cual\\w*)\\b.*\\b(que|quien\\w*|cuando|cuant\\w+|como|donde|adonde|cual\\w*)\\b.*\\b(que|quien\\w*|cuando|cuant\\w+|como|donde|adonde|cual\\w*)\\b"
                 - label: "la mentira"
                   re: "\\b(mentira|mentist\\w+|mentiste|verdad|invent\\w+|historia|foto|video|rumor|dijiste|contaste|bulo)\\b"
+                  also: 'mentir* | ment* | verdad* | invent* | histori* | fot* | vide* | rumor* | dij* | cont* | bul[oa]* | engañ* | fals* | cre*'
               sample: "¿Cuándo te diste cuenta de que ya no podías parar? ¿Quién fue la primera persona que te creyó? ¿Qué parte de la historia te gustaría que fuera verdad? Y la última: ¿cómo se lo has contado a tu madre?"
               sample_ru: "Когда ты понял, что остановиться уже не можешь? Кто поверил тебе первым? Какая часть этой истории тебе хотелось бы, чтобы была правдой? И последний: как ты рассказал об этом маме?"
       - recap:
@@ -2741,8 +2764,11 @@ lessons:
                 checks:
                   - label: "lo que ganáis"
                     re: "\\b(dinero|caldera|pag\\w+|clientes|peticiones|gan\\w+|invierno|euros|calor)\\b"
+                    mean: [dinero]
+                    also: 'calder* | client* | petic* | gan* | inviern* | calor | turist* | public* | fama'
                   - label: "lo que perdéis"
                     re: "\\b(verdad|mentira|confianza|perd\\w+|enfad\\w+|falso|engañ\\w+|no volver\\w*|cuando (lo )?sepan|sab\\w+)\\b"
+                    also: 'verdad* | mentir* | confianz* | perd* | enfad* | fals* | engañ* | volv* | sepan | sab* | reputac* | respet* | honest* | {malo}'
                 sample: "Ganamos una caldera. Y perdemos la confianza el día que alguien suba a ver al fantasma y encuentre a Pilar con la lámpara."
                 sample_ru: "Мы получим котёл. И потеряем доверие в тот день, когда кто-нибудь поднимется посмотреть на призрака и встретит Пилар с лампой."
             - say: "Pilar dice que a ella le da igual. No le da igual. | Пилар говорит, что ей всё равно. Ей не всё равно."
@@ -2753,8 +2779,11 @@ lessons:
                 checks:
                   - label: "a quién proteges"
                     re: "\\b(nombre|privacidad|cartas?|sin (decir|dar|contar)|no (decimos|contamos|damos|digamos|contemos)|permiso|pregunt\\w+|datos|suy[ao]s?)\\b"
+                    mean: [persona]
+                    also: 'nombr* | privac* | cart* | sin (su|decir|dar|nombr*) \w+ | permis* | pregunt* | dat* | suy* | intimid* | señora | proteg*'
                   - label: "qué contáis"
                     re: "\\b(luz|lampara|la verdad|nueve segundos|una (mujer|señora|persona|vecina)|no hay fantasma)\\b"
+                    also: 'luz | lampar* | verdad | segund* | ventan* | fantasm* | noche | llam* | casa vacia'
                 sample: "Decimos que hay una luz y una persona que la enciende, nada más. El nombre y las cartas son suyos. Y antes de publicarlo, que lo lea ella."
                 sample_ru: "Скажем, что есть свет и человек, который его зажигает, и всё. Имя и письма принадлежат ей. И пусть она прочтёт это до публикации."
             - say: "Dame la primera frase. La primera es la que se comparte. | Дай мне первую фразу. Делятся всегда первой."
@@ -2765,6 +2794,8 @@ lessons:
                 checks:
                   - label: "primero, la verdad"
                     re: "\\b(no hay|nunca (ha habido|hubo)|luz|es (falso|mentira)|no es (cierto|verdad))\\b"
+                    mean: [negar_hecho, verdad]
+                    also: 'no (hay|es|existe|son) | nunca | luz | fals* | mentir* | {rechazo}'
                 sample: "En el hotel Universo no hay ningún fantasma: hay una luz encendida."
                 sample_ru: "В отеле «Универсо» нет никакого призрака: есть зажжённый свет."
             - say: "Apúntala. Y apunta lo de la caldera, para que me duela. | Запиши её. И про котёл запиши, чтобы мне было больно."
@@ -2780,10 +2811,15 @@ lessons:
               checks:
                 - label: "la verdad"
                   re: "\\b(verdad|verdader\\w+|es cierto|es (falso|real)|nueve segundos|la luz)\\b"
+                  mean: [verdad]
+                  also: 'verdad* | ciert* | fals* | real* | segund* | luz | {negar_hecho}'
                 - label: "no das sus datos"
                   re: "\\b(privacidad|datos|no (damos|podemos|vamos a dar|doy|lo damos)|cosa suya|respet\\w+)\\b"
+                  mean: [no_se]
+                  also: 'privac* | dat* | no (\w+ ){0,3}(dam* | pod* | dar* | doy | pued*) | cosa suya | respet* | privad* | lo sentimos | permis*'
                 - label: "paras los insultos"
                   re: "\\b(perdon|no (lo )?insult\\w+|os ped\\w+|por favor|acoso|se equivoco|ya ha)\\b"
+                  also: 'perd* | insult* | ped* | por favor | acos* | equivoc* | ya ha | respet* | disculp* | {calma} | {no_tu} | {no_usted}'
               sample: |
                 Todo no es falso: la luz es verdad, y la sopa también. Ven un día sin cámara.
                 No damos datos personales, ni de ella ni del perro. Si quiere escribirle, mande una carta al hotel.
@@ -3819,8 +3855,12 @@ lessons:
                 checks:
                   - label: "lo niegas"
                     re: "\\b(no|nadie|falso|al contrario)\\b"
+                    mean: [rechazo]
+                    also: 'fals* | al contrario | {negar_hecho}'
                   - label: "un dato"
                     re: "(\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b|\\b(desayun\\w+|durmi\\w+|dormian)\\b)"
+                    mean: [cifra, pasado, cuando_paso]
+                    also: 'desayun* | dorm* | durm*'
                 sample: "No es cierto. Esa noche dormían aquí treinta y una personas, y las treinta y una bajaron a desayunar. Dos repitieron."
                 sample_ru: "Это неправда. В ту ночь здесь ночевал тридцать один человек, и к завтраку спустился тридцать один. Двое попросили добавки."
             - say: "Un medio publicó que el hotel había pagado el vídeo. ¿Qué dijo el autor? | Одно издание написало, что ролик оплатил отель. Что сказал автор?"
@@ -3831,8 +3871,11 @@ lessons:
                 checks:
                   - label: "lo que dijo"
                     re: "\\b(dij\\w+|cont(o|aron|e)|explic(o|aron|a)|asegur(o|aron|a)|reconoci\\w+|admiti\\w+|contest(o|aron)|afirm(o|aron|a)|anunci(o|aron)|declar(o|aron)|jur(o|aron)|prometi\\w+|escribi\\w+|publi\\w+) que\\b"
+                    mean: [dijo_que]
                   - label: "lo que pagasteis"
                     re: "\\b(nada|ni un euro|cero|no (le )?(pagamos|hemos pagado|dimos)|cena|sopa|gratis|patatas)\\b"
+                    mean: [dinero]
+                    also: 'nada | ni un* | cero | cen* | sop* | gratis | patat* | no (\w+ ){0,2}(pag* | dim* | cobr*)'
                 sample: "El autor dijo que lo había hecho él solo, con una cámara y una prima. Nosotros no pagamos nada. Bueno, sí: la sopa."
                 sample_ru: "Автор сказал, что сделал всё сам, с камерой и кузиной. Мы ничего не платили. Хотя нет: суп."
             - say: "¿Y por qué enciende esa señora la luz todas las noches? | А почему эта сеньора каждую ночь зажигает свет?"
@@ -3843,8 +3886,12 @@ lessons:
                 checks:
                   - label: "no lo cuentas tú"
                     re: "\\b(privad\\w+|privacidad|prefer\\w+|no (se )?(lo )?(vamos|voy|puedo|podemos|queremos|me toca|contar\\w*)|suy[oa]|respet\\w+|cosa (suya|de ella))\\b"
+                    mean: [rechazo]
+                    also: 'privac* | privad* | prefer* | no \w+ | suy* | respet* | cosa (suya|de ella)'
                   - label: "decide ella"
                     re: "\\b(ella|preguntel\\w+|preguntes\\w+|usted misma|la señora|pilar|si quiere)\\b"
+                    mean: [decide_otro]
+                    also: 'ella | pregunt* | usted misma | señora | pilar | si quier* | habl* con'
                 sample: "Eso es suyo, y no voy a contarlo yo. Si ella quiere, se lo dirá. La tiene usted delante."
                 sample_ru: "Это её дело, и рассказывать буду не я. Захочет — скажет сама. Она прямо перед вами."
             - say: "… ¿Puede repetirlo, señora? Es para la cámara. | … Можете повторить, сеньора? Это для камеры."
@@ -3860,14 +3907,21 @@ lessons:
               checks:
                 - label: "dónde y cuándo"
                   re: "\\b(plaza|valdeniebla|pueblo|banco|ayer|esta mañana|hoy|miercoles|a las)\\b"
+                  mean: [cuando_paso, lugar]
+                  also: 'plaz* | valdeniebla | puebl* | banc* | {hora}'
                 - label: "lo que dijeron"
                   re: "\\b(dij\\w+|cont(o|aron|e)|explic(o|aron|a)|asegur(o|aron|a)|reconoci\\w+|admiti\\w+|contest(o|aron)|afirm(o|aron|a)|anunci(o|aron)|declar(o|aron)|jur(o|aron)|prometi\\w+|escribi\\w+|publi\\w+) que\\b"
+                  mean: [dijo_que]
                 - label: "pasiva o «se»"
                   re: "\\b((fue|fueron|ha sido|han sido|habia sido|habian sido|era|eran) \\w+(ad|id|t|ch|st|rt)[oa]s?|se (ha|han|habia|habian) \\w+(ado|ido|to|cho)|se (oyo|oyeron|escucho|escucharon|recibio|recibieron|encontro|encontraron|hallo|hallaron|detuvo|celebro|celebraron|pregunto|vio|vieron|lanzo|llamo|aviso|publico|publicaron|dijo|explico|contesto|informo|confirmo|busca|buscan|investiga|registro|registraron|produjo|produjeron|convoco|habilito|repartio|repartieron|hizo|hicieron|leyo|leyeron|mostro|mostraron))\\b"
-                - label: "la fuente"
+                  mean: [pasivo]
+                  also: 'se \w+'
+                - label: 'источник: según…, explicó…'
                   re: "\\bsegun\\b"
+                  also: 'segun | (informa|afirma|asegura|cuenta|declara|explica|dice|indica|señala|informo|afirmo|aseguro|declaro|explico|dijo)\w* | fuentes | en palabras de | testig*'
                 - label: "lo que no se contó"
                   re: "\\b(no (se )?(quiso|quisieron|quiere|conto|dijo|explico|ha querido|contesto|contaron)|prefiri\\w+|privad\\w+|sin (dar|decir|contar|contestar)|no dio)\\b"
+                  also: 'no (\w+ ){0,3}(quis* | quier* | cont* | dij* | explic* | querid* | dio|respond*) | prefir* | prefier* | privad* | sin \w+ | neg* | {no_se}'
               sample: "Esta mañana se ha celebrado una rueda de prensa en la plaza de Valdeniebla. Según el hotel, la noche del vídeo durmieron allí treinta y una personas, y todas desayunaron. Un portavoz explicó que el autor había trabajado solo y que nadie le había pagado. Los gritos fueron copiados de una película. Por la luz del segundo piso se preguntó dos veces. La señora que la enciende contestó con cinco palabras y no quiso dar su nombre."
               sample_ru: "Сегодня утром на площади Вальденьеблы прошла пресс-конференция. По данным отеля, в ночь съёмки там ночевал тридцать один человек, и все позавтракали. Представитель отеля объяснил, что автор работал один и никто ему не платил. Крики были взяты из фильма. О свете на третьем этаже спросили дважды. Женщина, которая его зажигает, ответила пятью словами и не захотела назвать своё имя."
       - recap:
@@ -4127,16 +4181,24 @@ lessons:
               checks:
                 - label: "la verdad"
                   re: "\\b(no es (cierto|verdad)|es falso|no hay|no cierra|sigue\\w* abiert\\w|nunca|es mentira)\\b"
+                  mean: [negar_hecho, verdad]
+                  also: 'fals* | no (hay|es|cierra|va) | nunca | mentir* | sig* | {rechazo}'
                 - label: "lo que se dijo"
                   re: "\\b(se (ha dicho|dijo|publico|ha publicado|comento)|dij\\w+ que|escribi\\w+ (en|que)|asegur\\w+ que|publico que|conto que)\\b"
+                  also: 'se (ha|han|dijo|publico|comento|decia|rumoreaba|escribio) | (dij|escrib|asegur|public|cont|dec|coment)\w* (\w+ ){0,3}\w+ | rumor*'
                 - label: "había + participio"
                   re: "\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  mean: [pluscuam]
                 - label: "cómo lo has comprobado"
                   re: "\\b(segun|comprob\\w+|contrast\\w+|pregunt\\w+|llam\\w+|hable|hablamos|hablado|documento|foto\\w*|buscado|busque|mir\\w+)\\b"
+                  also: 'segun | comprob* | contrast* | pregunt* | llam* | habl* | document* | fot* | busc* | busqu* | mir* | verific* | confirm* | consult* | le(i|ido)'
                 - label: "de dónde salió"
                   re: "\\b(origen|empezo|salio|error|se equivoco|confund\\w+|creyo|vio|entendio|alguien|era de)\\b"
+                  also: 'orig* | empez* | sal* | error* | equivoc* | confund* | confus* | crey* | vio | entend* | alguien | era de | malentend* | nac* | vien* de | {motivo}'
                 - label: "lo que pides"
                   re: "\\b(pido|pedimos|ruego|rogamos|por favor|agradec\\w+|antes de compartir)\\b"
+                  mean: [pedir_que, peticion]
+                  also: 'pid* | ped* | rueg* | rog* | por favor | agradec* | antes de compartir | {imperativo}'
               sample: |
                 **La librería no cierra.**
                 La librería Clavel sigue abierta de diez a dos y de cinco a ocho, como desde 1988.
@@ -4357,6 +4419,8 @@ lessons:
                 checks:
                   - label: "la fuente"
                     re: "\\b(donde|fuente|quien|enlace|periodico|pagina|fecha|cuando)\\b"
+                    also: 'donde | fuent* | quien | enlac* | periodic* | pagin* | fech* | cuando'
+                    ask: true
                 sample: "¿De dónde lo has sacado? Mándame el enlace, que quiero verlo entero antes de compartirlo."
                 sample_ru: "Откуда ты это взял? Пришли ссылку: хочу увидеть всё целиком, прежде чем делиться."
             - say: "Enlace no hay. Me la mandó mi cuñado, y mi cuñado no miente. | Ссылки нет. Мне это прислал шурин, а мой шурин не врёт."
@@ -4367,8 +4431,11 @@ lessons:
                 checks:
                   - label: "con respeto"
                     re: "\\b(no digo que|seguro que|claro que|puede que|no dudo|buena fe|cuñado|no miente|entiendo)\\b"
+                    mean: [concesion, duda]
+                    also: 'no (digo|dudo) \w* | segur* | clar* | buen* | cuñad* | mient* | {entender} | {cortesia}'
                   - label: "lo que falta"
                     re: "\\b(falta\\w*|fecha|nombre|fuente|ciudad|ayuntamiento|firma|no (pone|dice|sale|aparece|trae))\\b"
+                    also: 'falt* | fech* | nombr* | fuent* | ciudad | ayuntam* | firm* | no \w+ | sin \w+ | enlac* | sell*'
                 sample: "Seguro que tu cuñado no miente, pero a la captura le falta todo: no pone ni la fecha ni la ciudad. Voy a llamar al ayuntamiento."
                 sample_ru: "Уверен, твой шурин не врёт, но на скриншоте не хватает всего: ни даты, ни города. Позвоню в мэрию."
             - say: "Fecha no trae, es verdad. … Pero viene en mayúsculas. | Даты и правда нет. … Зато всё заглавными буквами."
@@ -4386,8 +4453,12 @@ lessons:
                 checks:
                   - label: "qué decía"
                     re: "\\b(decia\\w* que|dice que|pone que|ponia que|asegura\\w* que|se ha dicho que|segun|un mensaje)\\b"
+                    also: 'dec* que | dic* que | pon(e|ia) que | asegur* | se ha \w+ | segun | mensaj* | he (leido|visto|recibido) | {dijo_que} | circul* | multa*'
                   - label: preguntas
                     re: "\\b(es (cierto|verdad)|si (es|era)|quisiera saber|queria saber|me gustaria saber|(puede|podria) (usted )?confirmar\\w*)\\b"
+                    mean: [pregunto, peticion]
+                    also: 'verdad | ciert* | si | saber | confirm*'
+                    ask: true
                 sample: "Buenos días. En mi edificio ha llegado un mensaje que decía que iban a prohibir tender los domingos. ¿Es cierto?"
                 sample_ru: "Добрый день. У нас в доме пришло сообщение, в котором говорилось, что по воскресеньям запретят сушить бельё. Это правда?"
             - say: "Es falso. La norma es de otro pueblo, de 2009, y la quitaron a los dos meses. Ya van treinta y una llamadas. | Это неправда. Норма из другого посёлка, 2009 года, и через два месяца её отменили. Это уже тридцать первый звонок."
@@ -4398,8 +4469,11 @@ lessons:
                 checks:
                   - label: gracias
                     re: "\\b(gracias|muy amable|agradezco)\\b"
+                    mean: [gracias]
+                    also: 'amabl*'
                   - label: "una prueba"
                     re: "\\b(documento|papel|enlace|correo|por escrito|pagina|public\\w+|mand\\w+|envi\\w+|comunicado)\\b"
+                    also: 'document* | papel* | enlac* | corre* | escrit* | pagin* | public* | mand* | envi* | comunicad* | copia* | norm* | {peticion}'
                 sample: "Muchas gracias. ¿Lo han publicado en su página? Necesito un enlace para enseñarlo en el grupo."
                 sample_ru: "Большое спасибо. Вы опубликовали это на своём сайте? Мне нужна ссылка, чтобы показать в чате."
             - say: "Se lo mando ahora mismo. Y que esa señora saque las sábanas, que hace sol. | Сейчас пришлю. И пусть ваша сеньора вывесит простыни, пока солнце."
@@ -4417,8 +4491,12 @@ lessons:
                 checks:
                   - label: "la verdad"
                     re: "\\b(no hay|es (falso|mentira)|no es (verdad|cierto)|puede (tender|sacar)|nadie|ninguna multa)\\b"
+                    mean: [verdad, negar_hecho]
+                    also: 'no hay | fals* | mentir* | pued* | nadie | ningun*'
                   - label: "quién lo dice"
                     re: "\\b(ayuntamiento|secretaria|me (dijo|dijeron|han dicho|ha dicho|han confirmado)|he (llamado|hablado)|segun)\\b"
+                    mean: [dijo]
+                    also: 'ayuntam* | secretari* | me \w+ | he \w+ | segun'
                 sample: "No hay ninguna multa, doña Luz. He llamado al ayuntamiento, y me han dicho que es una norma vieja de otro pueblo."
                 sample_ru: "Никакого штрафа нет, донья Лус. Я звонил в мэрию, и мне сказали, что это старое правило из другого посёлка."
             - say: "¿Y quién ha dicho esa tontería? Que le digo yo cuatro cosas. | И кто сказал эту глупость? Уж я ему кое-что скажу."
@@ -4429,6 +4507,7 @@ lessons:
                 checks:
                   - label: "sin señalar"
                     re: "\\b(alguien|un vecino|una captura|da igual|no importa|buena (fe|intencion)|sin mala|se equivoco|pas\\w+ a (cualquiera|todos)|cualquiera|un error|se lo creyo|pensaba)\\b"
+                    also: 'alguien | un (error|vecino|malentendido|despiste|niño|chico) | cualquiera | captur* | da igual | import* | buen* | mal* | equivoc* | pas* | cualquier* | error* | crey* | pens* | {calma} | {entender}'
                 sample: "Alguien que se lo creyó de buena fe. Nos puede pasar a cualquiera. ¿La ayudo con las sábanas?"
                 sample_ru: "Кто-то, кто искренне поверил. Такое может случиться с каждым. Помочь вам с простынями?"
             - say: "Coja de ahí, que pesa. En mis tiempos las noticias venían secas. | Берите вон там, она тяжёлая. В моё время новости приходили сухими."
@@ -4445,12 +4524,19 @@ lessons:
               checks:
                 - label: "la verdad"
                   re: "\\b(se puede tender|podemos tender|podeis tender|no hay (ninguna )?(multa|norma)|es falso|no es (cierto|verdad))\\b"
+                  also: '(se )?pued* | podem* | pod\w+ tend\w+ | no hay | fals* | no es | {negar_hecho} | mentir*'
                 - label: "lo que se dijo"
                   re: "\\b(se (ha dicho|dijo)|decia\\w* que|el mensaje|la captura)\\b"
+                  mean: [dijo]
+                  also: 'se \w+ | mensaj* | captur* | rumor*'
                 - label: "lo que te contestaron"
                   re: "\\b(me (dijeron|dijo|han dicho|ha dicho|contest\\w+|confirm\\w+|explic\\w+)|ayuntamiento|secretaria)\\b"
+                  mean: [dijo]
+                  also: 'ayuntam* | secretari* | me \w+'
                 - label: "lo que pides"
                   re: "\\b(por favor|os pido|pido|antes de compartir|llamad|no (compartais|busqueis|insulteis))\\b"
+                  mean: [peticion, imperativo, no_tu, pedir_que]
+                  also: 'por favor | pid* | antes de | llam* | no \w+(eis|ais)'
               sample: |
                 Los domingos se puede tender. No hay ninguna multa.
                 Se ha dicho que la prohibición empezaría en enero. He llamado al ayuntamiento, y me han dicho que la norma era de otro pueblo, de 2009, y que la habían quitado a los dos meses. Os dejo el enlace.

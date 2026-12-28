@@ -619,14 +619,18 @@ lessons:
               words: [8, 40]
               sentences: 3
               checks:
-                - label: "имя: me llamo…"
+                - label: 'имя (например, me llamo…)'
                   any: [me llamo]
+                  mean: [presentarse]
                 - label: "откуда вы: soy de… или soy + национальность"
                   any: [soy de, soy]
-                - label: "где живёте: vivo en…"
+                  mean: [origen]
+                - label: 'где живёте (например, vivo en…)'
                   any: [vivo en]
-                - label: "языки: hablo…"
+                  mean: [vivir_en]
+                - label: 'языки (например, hablo…)'
                   any: [hablo]
+                  mean: [idiomas]
               sample: "Me llamo Olga. Soy de Ucrania, de Odesa. Vivo en Valencia. Hablo ucraniano, inglés y un poco de español."
               sample_ru: "Меня зовут Ольга. Я из Украины, из Одессы. Живу в Валенсии. Говорю по-украински, по-английски и немного по-испански."
 
@@ -1079,10 +1083,12 @@ lessons:
               format: "En mi piso/casa hay ... El sofá está ..."
               words: [8, 32]
               checks:
-                - label: "есть hay"
+                - label: 'какие комнаты есть (например, hay…)'
                   any: [hay]
-                - label: "есть está или están"
+                  also: 'tengo | tenemos | tiene'
+                - label: 'где что находится (например, está, están)'
                   any: [está, están]
+                  also: 'se encuentran? | queda'
               sample: "En mi piso hay un salón, una cocina y dos dormitorios. En el salón hay un sofá y un televisor. La mesa está al lado de la ventana."
               sample_ru: "В моей квартире есть гостиная, кухня и две спальни. В гостиной есть диван и телевизор. Стол находится рядом с окном."
 

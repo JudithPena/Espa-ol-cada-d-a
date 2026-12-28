@@ -273,10 +273,13 @@ lessons:
               format: "Hace … que estudio español"
               words: [2, 14]
               checks:
-                - label: "есть hace или desde"
+                - label: 'как давно (например, hace… или desde…)'
                   any: [hace, desde]
+                  mean: [desde_cuando]
                 - label: "назван срок или момент: un año, dos meses, enero…"
-                  re: "(dia|dias|semana|semanas|mes|meses|año|años|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)"
+                  re: '\b(dia|dias|semana|semanas|mes|meses|año|años|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b'
+                  mean: [mes, estacion]
+                  also: '(mucho|poco) tiempo | (dos|tres|cuatro|cinco|\d+) horas? | (19|20)\d\d | (la|mi) (escuela|universidad|infancia) | niñ[oa] | pequeñ[oa] | joven | {dia_semana} | ayer'
               sample: "Hace un año que estudio español."
               sample_ru: "Я учу испанский уже год."
     quiz:
@@ -391,9 +394,10 @@ lessons:
               checks:
                 - label: "есть porque или para"
                   any: [porque, para]
-                - label: "после para — инфинитив (-ar, -er, -ir)"
+                  mean: [motivo, fin]
+                - label: 'после para — инфинитив (-ar, -er, -ir) или существительное'
                   if: [para]
-                  re: "para (no )?(me |te |se |nos )?\\w+(ar|er|ir|arme|erme|irme)\\b"
+                  re: '(^| )para (no )?({infinitivo}|(el|la|los|las|mis?|una?|que|ello|eso|esto|trabajo|viajes|estudios|vacaciones|entrevistas|clases|entender\w*))( |$)'
               sample: "Estudio español para viajar por España y porque me gusta mucho el idioma."
               sample_ru: "Я учу испанский, чтобы путешествовать по Испании, и потому что мне очень нравится язык."
     quiz:
@@ -563,7 +567,7 @@ lessons:
               words: [2, 20]
               checks:
                 - label: "есть Sé + действие"
-                  re: "\\bse (muy bien |bien |un poco )?\\w+(ar|er|ir)\\b"
+                  re: '(^| )se (\w+ ){0,3}?({infinitivo}|español|ingles|ruso|ucraniano|frances|aleman|italiano|polaco)( |$)'
               sample: "Sé cocinar y nadar, pero no sé tocar la guitarra."
               sample_ru: "Я умею готовить и плавать, но не умею играть на гитаре."
     quiz:
@@ -712,8 +716,9 @@ lessons:
               format: "Me cuesta… / Me cuestan…"
               words: [3, 20]
               checks:
-                - label: "начинается с Me cuesta или Me cuestan"
+                - label: 'что даётся трудно (например, me cuesta…)'
                   starts: [me cuesta, me cuestan, a mí me cuesta, a mí me cuestan]
+                  mean: [dificultad]
               sample: "Me cuesta entender a la gente cuando habla rápido."
               sample_ru: "Мне трудно понимать людей, когда они говорят быстро."
     allow: [cuando]
@@ -900,10 +905,12 @@ lessons:
               checks:
                 - label: "имя: Me llamo… или Soy…"
                   any: [me llamo, soy, mi nombre es]
+                  mean: [presentarse]
                 - label: "возраст: Tengo … años"
                   all: [tengo, años]
                 - label: "откуда: Soy de… или Soy + национальность"
                   any: [soy de, soy ucraniano, soy ucraniana, soy]
+                  mean: [origen]
               sample: "Me llamo Oleg Koval. Tengo treinta años. Soy de Ucrania."
               sample_ru: "Меня зовут Олег Коваль. Мне тридцать лет. Я из Украины."
     quiz:
@@ -1011,12 +1018,16 @@ lessons:
               words: [25, 90]
               sentences: 4
               checks:
-                - label: "давно ли: есть desde или hace"
+                - label: 'давно ли (например, desde… или hace…)'
                   any: [desde, hace]
-                - label: "зачем: есть para или porque"
+                  mean: [desde_cuando]
+                - label: 'зачем (например, para… или porque…)'
                   any: [para, porque]
-                - label: "что трудно: me cuesta или me cuestan"
+                  mean: [motivo, fin]
+                  also: 'quiero | necesito | (me|nos) gust* | me encant*'
+                - label: 'что трудно (например, me cuesta…)'
                   any: [me cuesta, me cuestan]
+                  mean: [dificultad]
               sample: "Me llamo Irina y soy de Leópolis. Hace un año que estudio español. Estudio español porque vivo en Madrid y para hablar con la gente. Me cuesta entender a la gente cuando habla rápido. Para practicar, veo series en español."
               sample_ru: "Меня зовут Ирина, я из Львова. Я учу испанский уже год. Учу испанский, потому что живу в Мадриде, и чтобы разговаривать с людьми. Мне трудно понимать людей, когда они говорят быстро. Для практики я смотрю сериалы на испанском."
 
@@ -1079,8 +1090,10 @@ lessons:
                 format: "Para… / Porque…"
                 words: [2, 20]
                 checks:
-                  - label: "есть para или porque"
+                  - label: 'причина или цель (например, porque… или para…)'
                     any: [para, porque]
+                    mean: [motivo, fin]
+                    also: 'quiero | necesito | (me|nos) gust* | me encant*'
                 sample: "Para trabajar en España."
                 sample_ru: "Чтобы работать в Испании."
             - say: "Perfecto. Muchas gracias. | Прекрасно. Большое спасибо."
@@ -1117,8 +1130,9 @@ lessons:
                 format: "Hace … que estudio español"
                 words: [2, 14]
                 checks:
-                  - label: "есть hace или desde"
+                  - label: 'как давно (например, hace… или desde…)'
                     any: [hace, desde]
+                    mean: [desde_cuando]
                 sample: "Hace un año que estudio español."
                 sample_ru: "Я учу испанский уже год."
             - say: "¿Y por qué estudias español? | А почему ты учишь испанский?"
@@ -1128,8 +1142,10 @@ lessons:
                 format: "Porque… / Para…"
                 words: [2, 25]
                 checks:
-                  - label: "есть porque или para"
+                  - label: 'причина или цель (например, porque… или para…)'
                     any: [porque, para]
+                    mean: [motivo, fin]
+                    also: 'quiero | necesito | (me|nos) gust* | me encant*'
                 sample: "Porque me gusta el idioma y para viajar."
                 sample_ru: "Потому что мне нравится язык, и чтобы путешествовать."
             - say: "¿Qué te cuesta más? | Что тебе даётся труднее всего?"
@@ -1139,8 +1155,9 @@ lessons:
                 format: "Me cuesta… / Me cuestan…"
                 words: [3, 20]
                 checks:
-                  - label: "начинается с Me cuesta или Me cuestan"
+                  - label: 'что даётся трудно (например, me cuesta…)'
                     starts: [me cuesta, me cuestan, a mí me cuesta, a mí me cuestan]
+                    mean: [dificultad]
                 sample: "Me cuesta entender a la gente cuando habla rápido."
                 sample_ru: "Мне трудно понимать людей, когда они говорят быстро."
             - say: "A mí me cuesta la pronunciación del inglés. ¿Tienes un consejo? | А мне трудно даётся английское произношение. У тебя есть совет?"
@@ -1150,8 +1167,9 @@ lessons:
                 format: "Tienes que… / Puedes… / Lo mejor es…"
                 words: [3, 20]
                 checks:
-                  - label: "совет: Tienes que, Puedes или Lo mejor es"
+                  - label: 'есть совет (например, tienes que… или puedes…)'
                     any: [tienes que, puedes, lo mejor es]
+                    mean: [consejo, orden_tu]
                 sample: "Lo mejor es escuchar canciones en inglés y cantar."
                 sample_ru: "Лучше всего слушать песни на английском и петь."
             - say: "¡Gracias, es un consejo muy útil! ¿Sabes hablar otros idiomas? | Спасибо, это очень полезный совет! Ты умеешь говорить на других языках?"

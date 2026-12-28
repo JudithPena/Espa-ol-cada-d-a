@@ -323,6 +323,7 @@ lessons:
               checks:
                 - label: "есть глагол в форме «я»: trabajé, estudié, cené, hablé…"
                   any: [trabajé, estudié, cociné, cené, hablé, descansé, desayuné, compré, escuché, tomé, paseé, llegué, practiqué, visité, nadé, bailé, canté, viajé, quedé, pasé, jugué, toqué, busqué, pagué, esperé, levanté, acosté, duché, empecé, terminé, invité, necesité, olvidé]
+                  mean: [pasado_yo]
               sample: "Ayer trabajé hasta las seis. Después cené con mi familia y descansé."
               sample_ru: "Вчера я работал до шести. Потом поужинал с семьёй и отдыхал."
     quiz:
@@ -479,6 +480,7 @@ lessons:
               checks:
                 - label: "есть глагол в форме «я»: comí, bebí, vi, leí, salí, volví, escribí…"
                   any: [comí, bebí, vi, leí, salí, volví, escribí, recibí, aprendí, abrí, corrí, dormí, perdí, conocí, entendí, viví]
+                  mean: [pasado_yo]
               sample: "Ayer comí pescado con ensalada. Anoche vi una película y leí un poco."
               sample_ru: "Вчера я ел рыбу с салатом. Вечером посмотрел фильм и немного почитал."
     quiz:
@@ -610,8 +612,10 @@ lessons:
               checks:
                 - label: "куда: fui a… или fuimos a…"
                   any: [fui a, fui al, fuimos a, fuimos al, fui de, fuimos de]
-                - label: "оценка: fue…"
+                  mean: [donde_estuve]
+                - label: 'оценка: fue…, me gustó…'
                   any: [fue]
+                  mean: [pasarlo]
               sample: "Fui a la playa con mis amigos. Fue genial."
               sample_ru: "Я ездил на пляж с друзьями. Было здорово."
     quiz:
@@ -745,8 +749,9 @@ lessons:
               words: [6, 40]
               sentences: 2
               checks:
-                - label: "есть fui, estuve, hice или tuve (или форма «мы»)"
+                - label: 'есть глагол в прошедшем времени: fui, estuve, hice, tuve…'
                   any: [fui, estuve, hice, tuve, fuimos, estuvimos, hicimos, tuvimos]
+                  mean: [pasado_yo]
               sample: "El sábado fui al campo con mi familia. El domingo estuve en casa y no hice nada."
               sample_ru: "В субботу я ездил за город с семьёй. В воскресенье был дома и ничего не делал."
     quiz:
@@ -915,12 +920,16 @@ lessons:
               checks:
                 - label: "когда: el sábado, el domingo, ayer, anoche…"
                   any: [el sábado, el domingo, el viernes, ayer, anoche, el fin de semana]
-                - label: "где были: fui, fuimos, estuve, estuvimos или me quedé"
+                  mean: [cuando_paso]
+                - label: 'где были: fui, estuve, me quedé…'
                   any: [fui, fuimos, estuve, estuvimos, me quedé, nos quedamos]
-                - label: "порядок: primero, después, luego или por último"
+                  mean: [donde_estuve]
+                - label: 'порядок: primero, después, luego…'
                   any: [primero, después, luego, por último, más tarde]
+                  mean: [orden_primero, orden_luego]
                 - label: "оценка: fue…, me gustó… или lo pasé…"
                   any: [fue, me gustó, me gustaron, me encantó, lo pasé, lo pasamos]
+                  mean: [pasarlo]
               sample: "El sábado fui al campo con mis amigos. Primero paseamos por un pueblo antiguo. Después comimos en un restaurante pequeño. Fue un día genial. El domingo me quedé en casa y descansé."
               sample_ru: "В субботу я ездил за город с друзьями. Сначала мы гуляли по старинной деревне. Потом пообедали в маленьком ресторане. Был отличный день. В воскресенье я остался дома и отдыхал."
 
@@ -983,10 +992,12 @@ lessons:
                 format: "Sí, … / No, …"
                 words: [2, 25]
                 checks:
-                  - label: "начинается с Sí или No"
+                  - label: 'есть «да» или «нет»'
                     starts: ["sí", "no"]
+                    mean: [si_no]
                   - label: "есть глагол в прошедшем времени: vi, cené, salí, me acosté…"
                     any: [vi, vimos, cené, salí, acosté, leí, estudié, trabajé, quedé, estuve, fui, hice, descansé, cociné]
+                    mean: [pasado]
                 sample: "No, no vi el partido. Cené y me acosté temprano."
                 sample_ru: "Нет, матч я не смотрел. Поужинал и рано лёг спать."
             - say: "¡Fue un partido increíble! | Матч был потрясающий!"
@@ -1022,10 +1033,13 @@ lessons:
               checks:
                 - label: "когда: el sábado, el domingo, ayer, anoche…"
                   any: [el sábado, el domingo, el viernes, ayer, anoche, el fin de semana]
-                - label: "где были: fui, fuimos, estuve, estuvimos или me quedé"
+                  mean: [cuando_paso]
+                - label: 'где были: fui, estuve, me quedé…'
                   any: [fui, fuimos, estuve, estuvimos, me quedé, nos quedamos]
+                  mean: [donde_estuve]
                 - label: "оценка: fue…, me gustó… или lo pasé…"
                   any: [fue, me gustó, me gustaron, me encantó, lo pasé, lo pasamos]
+                  mean: [pasarlo]
               sample: "¡Hola, Diego! El sábado fui a la playa con mi familia. Nadamos mucho y comimos paella. Fue un día genial. El domingo estuve en casa y vi una película."
               sample_ru: "Привет, Диего! В субботу я ездил на пляж с семьёй. Мы много плавали и ели паэлью. Был отличный день. В воскресенье я был дома и посмотрел фильм."
 

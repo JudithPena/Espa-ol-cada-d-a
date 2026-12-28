@@ -249,10 +249,14 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "косвенный вопрос с si"
+                - label: 'чего не знаете: no sé si…'
                   re: "\\b(no se|quiero saber|no recuerdo|me pregunto) si\\b"
+                  mean: [no_se]
+                  also: '(no se|saber|recuerdo|pregunto|sabe|entiendo|segur[oa] de) (\w+ )?(si|{infinitivo}|cual|cuando|donde|como|que|cuanto|quien) | me gustaria saber | tengo que preguntar'
                 - label: "косвенный вопрос со словом"
                   re: "\\b(no se|quiero saber|no recuerdo|me pregunto|tampoco se) (a |en |de |con )?(donde|cuando|como|que|quien|cuanto|cuantos|cuantas|cual)\\b"
+                  mean: [no_se]
+                  also: '(saber|recuerdo|pregunto|se|claro|idea) (de )?(\w+ )?(a |en |de |con |por )?(donde|cuando|como|que|quien(es)?|cuant[oa]s?|cual(es)?)'
               sample: "No sé dónde está la escuela ni a qué hora empieza el examen. No sé si hay que llevar bolígrafo o te lo dan. Y me pregunto quién me va a despertar."
               sample_ru: "Не знаю, где школа и во сколько начинается экзамен. Не знаю, надо ли приносить ручку или её выдают. И интересно, кто меня разбудит."
 
@@ -677,12 +681,16 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "pensar en"
+                - label: 'о чём думаете: pienso en…'
                   re: "\\bpiens(o|a) (\\w+ )?en\\b"
+                  also: 'piens(o|a) | pensar | me (preocupa* | viene* a la cabeza) | reflexion*'
                 - label: "soñar con"
                   re: "\\bsue.o con\\b"
+                  mean: [deseo]
+                  also: '(mi|un) sueño | sueñ* | soñ* | me (gustaria|encantaria)'
                 - label: "трудно"
                   re: "\\bme cuestan?\\b"
+                  mean: [dificultad]
               sample: "Por la mañana pienso en el desayuno y en nada más. Sueño con una casa sin despertadores. Me cuesta hablar antes del primer café, y después también."
               sample_ru: "По утрам я думаю о завтраке и больше ни о чём. Мечтаю о доме без будильников. Мне трудно говорить до первого кофе — и после тоже."
 
@@ -2427,14 +2435,21 @@ lessons:
               checks:
                 - label: "косвенный вопрос"
                   re: "\\b(pregunt\\w+|sabia|se|saber) (si|donde|cuando|como|que|quien|cuanto|cuantos|cual|por que)\\b"
+                  mean: [pregunto]
+                  also: '(saber|sabia|entendi|recuerdo|pregunta*) (\w+ ){0,3}(si|donde|cuando|como|que|quien|cuant\w*|cual|por que)'
                 - label: "память"
                   re: "\\b(me acord\\w+ de|me acuerdo de|recuerdo|recordaba|olvid\\w+)\\b"
+                  mean: [recuerdo]
+                  also: 'en blanco | (se )?me (fue|ha ido|quede)'
                 - label: "оценка или результат"
                   any: [suspenso, aprobado, notable, sobresaliente, "suspendí", "aprobé", nota, diez, cinco, cuatro, siete, ocho]
+                  also: 'suspen* | aprob* | notable | sobresaliente | not(a|as|aza) | saqu(e|e un) | (un|una) (cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) | punt* | {cifra} | aprueb* | mal[oa]? | bien'
                 - label: "прошлое"
                   re: "\\b(fue|era|estaba|tenia|habia)\\b"
+                  mean: [pasado, imperfecto]
                 - label: "ошибка или ответ"
                   any: [error, errores, "contesté", "respondí", dije, "escribí"]
+                  also: 'error* | equivoc* | contest* | respond* | dij* | escrib* | puse | dije | me calle | nada'
               sample: "Fue en la universidad, en un examen oral de Filosofía. Llevaba tres noches estudiando y tomando café. El profesor me preguntó qué pensaba Platón del amor. No me acordaba de nada. Miré la ventana, vi una paloma y dije: «Platón pensaba que el amor es como una paloma: viene, se come tu bocadillo y se va». El profesor me preguntó dónde lo había leído. Contesté que no recordaba la página. Me puso un notable y escribió al lado: «Yo también estuve casado». Todavía recuerdo la cara de la paloma."
               sample_ru: "Это было в университете, на устном экзамене по философии. Я три ночи учил и пил кофе. Профессор спросил, что Платон думал о любви. Я ничего не помнил. Я посмотрел в окно, увидел голубя и сказал: «Платон думал, что любовь как голубь: прилетает, съедает твой бутерброд и улетает». Профессор спросил, где я это прочёл. Я ответил, что не помню страницы. Он поставил мне «хорошо» и приписал рядом: «Я тоже был женат». До сих пор помню лицо этого голубя."
 
@@ -2654,8 +2669,10 @@ lessons:
                 checks:
                   - label: "записаться"
                     re: "\\b(apuntarme|matricularme|inscribirme|curso)\\b"
+                    also: 'apunt* | matricul* | inscrib* | curso* | clases? | registr*'
                   - label: "уровень"
                     any: [nivel, inicial, avanzado, intermedio, "B1", "A2", "B2"]
+                    also: 'nivel | inicial | avanzad[oa] | intermedi[oa] | principiante* | [abc][12] | basic[oa] | elemental | superior'
                 sample: "Buenos días. Quería apuntarme al curso de julio, nivel B1."
                 sample_ru: "Добрый день. Я хотел бы записаться на июльский курс, уровень B1."
             - say: "Muy bien. ¿Qué quiere saber? | Отлично. Что вы хотите узнать?"
@@ -2690,12 +2707,19 @@ lessons:
               checks:
                 - label: "косвенный вопрос"
                   re: "\\b(no se|pregunta|preguntar|preguntales|saber|sabe|recuerdo) (si|donde|cuando|como|que|quien|cuanto|cuantos|cual|a que hora)\\b"
+                  mean: [pregunto, no_se]
+                  also: '(no se|pregunta* | saber|sabe|recuerdo|averigu* | enterate) (\w+ ){0,2}(si|donde|cuando|como|que|quien|cuant\w*|cual|a que hora)'
                 - label: "условия"
                   any: ["matrícula", manual, certificado, nivel, euros, beca]
+                  mean: [dinero, estudios]
+                  also: 'matricula | manual | certificad[oa] | nivel* | beca* | \d+'
                 - label: "дистанционно, занятия"
                   any: [distancia, clase, clases, viernes, examen, control, profesor, profesora]
+                  mean: [estudios, dia_semana]
+                  also: 'distancia | online | presencial* | clases? | control* | horas? | veces | semana'
                 - label: "решение"
                   re: "\\b(me apunto|me he apuntado|me matriculo|me he matriculado|decidido|apuntate)\\b"
+                  also: '(me |te |nos )?(he |has |hemos )?(apunt* | matricul* | inscrib* | decid* | anim*) | voy a | ir(e|emos) | quiero | creo que | prefiero | ven'
               sample: "Hola, Tom: He llamado a la academia. La matrícula cuesta ochenta euros y el manual va aparte. Dan un certificado si no faltas a más de tres clases. Los viernes hay enseñanza a distancia. No recuerdo a qué hora empiezan las clases y no sé quién es el profesor. Pregunta también si hay becas: a mí me dio vergüenza. Yo ya me he apuntado. Me cuesta estudiar sola en julio, así que ¡cuento contigo!"
               sample_ru: "Привет, Том! Я позвонила в академию. Запись стоит восемьдесят евро, учебник отдельно. Дают сертификат, если пропустишь не больше трёх занятий. По пятницам — дистанционно. Не помню, во сколько начинаются занятия, и не знаю, кто преподаватель. Спроси ещё, есть ли стипендии: я постеснялась. Я уже записалась. Мне трудно заниматься одной в июле, так что рассчитываю на тебя!"
 

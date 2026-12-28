@@ -1,0 +1,492 @@
+# Равнозначные выражения для проверки свободного письма (compose): смысл → чем его можно выразить по-испански.
+# Признак в теме называет смыслы полем mean: [motivo, excusa] — тогда засчитывается и любое выражение отсюда.
+# Правила — раздел «compose» в docs/site_lessons_guide.md. Применяет espanol/meanings.py при сборке.
+#
+# Запись: варианты через « | » или через строку списка, без ударений и знаков (ñ пишем), строчными буквами.
+#   *        — любое окончание: repit* → repite, repita, repitan
+#   (a|b)    — выбор внутри выражения; (a )? — необязательное слово; [oa] — одна из букв
+#   {имя}    — другой список отсюда целиком: (estoy|estamos) {gerundio}
+# Новое выражение дописывайте сюда, а не в отдельное задание: им пользуются все задания с этим смыслом.
+# Каждый смысл проверяет tests/test_site_meanings.py: что он засчитывает и что нет.
+
+# ---------------------------------------------------------------- общение
+saludo:
+  - hola | holi | holis | buenas | buen dia | buenos dias | buenas (tardes|noches) | muy buenas | saludos | hey | alo
+  - querid[oa]s? | estimad[oa]s? | apreciad[oa]s? | bienvenid[oa]s?
+saludo_formal:
+  - estimad[oa]s? | apreciad[oa]s? | distinguid[oa]s? | muy señor* | señor(a|es|as)? | buenos dias | buenas (tardes|noches)
+  - a quien (corresponda|pueda interesar)
+presentarse:
+  - me llamo | mi nombre (es|completo) | soy | me llaman | me dicen | me presento | somos | nos llamamos
+como_estas:
+  - que tal | como (estas|esta|estais|estan|andas|anda|andais|vas|va|vais|te va|le va|os va|te encuentras|se encuentra|os encontrais|te sientes|se siente|sigues|sigue|lo llevas|te ha ido|van las cosas)
+  - que (haces|hay|pasa|cuentas|me cuentas|hay de nuevo|es de tu vida) | (estas|esta|va|todo) (todo )?(bien|en orden)
+despedida:
+  - abraz* | bes(o|os|itos) | hasta (luego|pronto|mañana|la vista|la proxima|entonces|otra|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo))
+  - nos vemos | cuidate* | cuidaos | cuidese* | adios | chao | chau | un saludo | saludos | atentamente | cordial* | con (cariño|afecto|amor)
+  - te (quiero|quiere|espero|esperamos|veo) | os (quiero|espero|esperamos|veo) | tu amig[oa] | gracias por todo | que descanses | buenas noches
+despedida_formal:
+  - atentamente | cordial* | un (cordial |afectuoso )?saludo | saludos | reciba[n]? | afectuosamente
+  - quedo a (la espera|su disposicion) | a la espera de | en espera de | (muchas )?gracias (de antemano|por (su|vuestra|todo)*) | le saluda | se despide
+gracias:
+  - gracias | agradec* | agradezc* | mil gracias | te lo agradezco | se lo agradezco | (muy|que) amable* | (eres|sois) (un cielo|un sol|muy amable*) | que (detalle|generos*)
+perdon:
+  - perdon* | disculp* | (lo |le |te )?(siento|sentimos)( mucho| muchisimo)? | lament* | mis disculpas | no (era|fue) mi intencion | (ha sido|fue|es) (mi culpa|culpa mia)
+cortesia:
+  - por favor | porfa* | (me |nos )?(puede|podria|pueden|podrian|puedes|podrias|podriais|podeis) | perdon* | disculp* | gracias | (me|nos) gustaria | quisiera* | querria*
+  - (le|te|os|les) (importa*|molesta*|pido|ruego|agradeceria*) | si (es|eres|fuera|fueras) tan amable | (seria|es|serias|eres) tan amable* | tendria* la (bondad|amabilidad)
+  - si (no )?(le|te|os|les) (importa|molesta|parece*)( bien)? | (seria|es) posible
+
+# ---------------------------------------------------------------- не понял, попросить повторить
+no_entiendo:
+  - no (lo |la |los |las |te |le |os |les |me |he |has )*(entiend* | entend* | comprend*)
+  - no (me )?(queda|esta) claro | no me entero* | no (me he |me )?(enterad*|entere) | no (lo )?(pillo|capto|cogi)
+  - no se (que|lo que) (es|significa|quiere decir|has dicho|ha dicho|dice|dices) | no (se|conozco|sabia) (esa|esta|la|el) (palabra|frase|expresion|significado) | (estoy|me he) perdid[oa]
+pedir_repetir:
+  - repit* | repet* | (una|otra) vez( mas)? | de nuevo | nuevamente | vuelv* a (decir*|repetir*|explicar*)
+  - mas (despacio|despacito|lent[oa]|lentamente|alto|clar[oa]|pausad*|tranquil*) | despacio | despacito | lentamente | menos rapido | no (tan|hable* tan|hableis tan|vay* tan) (rapido|deprisa)
+  - expliqu* | explic(a|ar|arme|arlo|arnos|armelo|amelo|alo|as) | (como|que) (dice|dices|dijo|dijiste|ha dicho|has dicho)
+
+# ---------------------------------------------------------------- причина, цель, связки
+motivo:
+  - porque | ya que | puesto que | dado que | visto que | es que | pues | por (eso|ello|esto) | por lo (que|cual) | asi que | de (modo|manera|forma) que
+  - (por|la|mi|una|otra) (esa |esta |otra |mi |unica )?raz(on|ones) | (por|el|mi|un) (ese |este )?motivos? | debido a* | a causa de* | gracias a* | por culpa (de|del|mia|tuya|suya|nuestra) | en vista de* | a consecuencia de*
+  - por (miedo|falta|amor|motivos|trabajo|enfermedad|costumbre|suerte|desgracia|curiosidad|interes|placer|gusto|necesidad|vergüenza|orgullo|pereza|educacion|respeto|cariño|si acaso|si las moscas)
+fin:
+  - para | a fin de* | con el (fin|objetivo|objeto|proposito) de* | con la (idea|intencion|esperanza) de* | a ver si | mi (objetivo|meta|sueño|idea) (es|era) | asi
+excusa:
+  - (tengo|tenemos|tuve|tenia) (que|mucho|mucha|un|una|otro|otra|trabajo|examen|cita|clase|clases|fiebre|gripe|visita|invitados|planes|turno|poco tiempo)
+  - (estoy|estaba|estare|estamos|me siento|me encuentro|me he puesto) (muy |un poco |bastante |algo )?(enferm*|mal|malo|mala|resfriad*|ocupad*|cansad*|fuera|de viaje|liad*|agotad*|trabajando|estudiando|mareado|mareada)
+  - trabajo | me duele* | no me (encuentro|siento) bien | no tengo (tiempo|dinero|ganas|coche) | (viene*|vienen|llega*) mi* | (mi|mis) \w+ (esta|estan) (muy )?(enferm*|mal*) | voy a (estar|trabajar|viajar) | he quedado | es imposible
+
+contraste:
+  - pero | sin embargo | aunque | no obstante | en cambio | ahora bien | eso si | por (otro lado|otra parte|el contrario) | mientras que | a pesar de* | pese a* | aun asi | de todas (formas|maneras) | de todos modos | con todo | solo que | sino | al contrario | y eso que | si bien
+concesion:
+  - es (verdad|cierto|justo) | tien(e|es|en|eis) (usted |ustedes |toda la |toda |mucha |algo de |parte de |en parte )*raz(on|ones) | llev(a|as|an|ais) (usted )?razon | no (le|te|les|os) falta razon | cuanta razon
+  - entiendo | entendemos | comprendo | comprendemos | te entiendo | reconozco | reconocemos | admito | admitimos | acepto que | lo se | (ya )?se que | veo que | (estoy|estamos) de acuerdo | en (eso|parte|una cosa) | claro que | por supuesto que | no (niego|digo) que | puede que teng* | es normal | es logico | dices bien
+adicion:
+  - ademas | tambien | incluso | encima | aparte | asimismo | por (otro lado|otra parte) | no solo | sobre todo | igualmente | otra (cosa|ventaja|razon) | en segundo lugar | y tambien
+orden_primero:
+  - primer[oa]? | primeramente | en primer lugar | para empezar | lo primero | antes (de nada|que nada|de todo|de) | al principio | ante todo | de entrada | por un lado | por una parte | empiez[oa] | se empieza | para comenzar
+orden_luego:
+  - despues | luego | mas (tarde|adelante) | a continuacion | entonces | en (segundo|tercer|ultimo) lugar | enseguida | tras | cuando (termin*|acab*|este|esten|hierva*) | a los (pocos )?\w+ minutos | al (poco )?rato | mientras* | por ultimo | al final | finalmente | y ya | una vez | segundo
+final:
+  - al final | por (fin|ultimo) | finalmente | en fin | acab(e|o|amos|aron|ando) | termin(e|o|amos|aron) | se (acabo|termino) | desde (entonces|aquel dia|ese dia) | al cabo de | (el|un) final | total que | a partir de (ese|aquel) | despues | menos mal | por suerte | afortunadamente
+conclusion:
+  - por (lo )?tanto | por (eso|ello|esto|consiguiente) | asi que | en (conclusion|resumen|definitiva|fin|pocas palabras) | es decir | o sea | de ahi que | resumiendo | para (terminar|concluir|acabar) | por todo (esto|ello|eso) | de (modo|manera|forma) que | al final | finalmente | como conclusion | total
+giro:
+  - de (repente|pronto|golpe|improviso) | entonces | en (ese|aquel|este) (momento|instante) | justo (cuando|en ese|entonces|despues) | cuando | en (eso|esto) | sin (esperarlo|avisar|previo aviso) | inesperadamente | subitamente | al (momento|instante) | un segundo despues | en un segundo | y (zas|pum)
+comparacion:
+  - (mas|menos) \w+ | (mayor|menor|mejor|peor)(es)? | tan \w+ | tant[oa]s? | igual (de|que)* | iguales | (tan|tant[oa]s?|igual|igualmente|mism[oa]s?) (\w+ ){0,3}(como|que) | (es|son|era|eran) como | parec* | (el|la|lo|los|las) mism[oa]s? | en cambio | a diferencia de* | comparad[oa]s? | distint[oa]s? | diferentes? | super(a|an)
+
+# ---------------------------------------------------------------- мнение, согласие, отказ
+opinion:
+  - cre(o|emos) | yo (creo|diria|pienso|opino) | pienso | pensamos | opin(o|amos) | (a mi )?(me|nos) parece* | en mi opinion | para mi | a mi (juicio|modo de ver|entender|parecer) | desde mi punto de vista | segun yo | considero* | supongo | diria | estoy (total*|completamente |totalmente )?(segur[oa]|convencid[oa]|de acuerdo|a favor|en contra)
+  - me da la (impresion|sensacion) | tengo la (impresion|sensacion) | dudo | no (creo|pienso|me parece) | personalmente | la verdad | sinceramente | soy partidari[oa] | encuentro que | siento que
+de_acuerdo:
+  - si | claro* | vale | de acuerdo | por supuesto | perfect[oa] | desde luego | hecho | trato hecho | con (mucho )?gusto | encantad[oa]s? | muy bien | esta bien | bien | bueno | genial | estupend[oa] | fenomenal | venga | ok | okey | acept* | como no | buena idea | sin problema | cuent[ae] conmigo | (me|nos) parece (muy )?(bien|bueno|justo|genial|perfecto|buena idea) | por mi (si|bien|vale) | trato | adelante
+rechazo:
+  - no | nunca | jamas | tampoco | imposible | ni (hablar|loc[oa]|en broma|por \w+|de broma) | de ning(una|un) (manera|modo) | en absoluto | lo siento | rechaz* | me niego | para nada | que va | negativo
+duda:
+  - quiza* | tal vez | a lo mejor | puede (que|ser) | podria (ser|haber*) | es (posible|probable) | posiblemente | probablemente | seguramente | seguro que | deb(e|en|ia|ian) de | debe* (haber*|ser|estar|tener) | no (estoy|estamos) segur[oa]s? | supongo* | supon(go|emos) | (me )?imagin(o|amos) | parece* (que|ser) | acaso | no se (si|que|quien|por que|cuando|donde|como) | dud(o|amos) | no creo* | por lo visto | al parecer | igual | sospech* | creo que | me pregunto | sera* | habra* | cre(ia|o) que
+propuesta:
+  - (te|os|le|les) (apetece*|gustaria|parece*|va|viene|invito|invitamos|propongo|sugiero) | por que no | que tal (si|un|una|el|la|a) | (y|que) (si|te parece*|le parece*) | quier(es|e|en) | quereis | vamos( a)? | vam(os|onos) | podemos | podriamos | quedamos | nos (vemos|encontramos|juntamos|reunimos) | ven(te|id|ga|gan)? | propong* | suger* | sugier* | mejor | prefier(es|e) | tomamos | cenamos | comemos | salimos | hace* un* \w+ | tengo una (idea|propuesta) | seria (mejor|bueno|ideal) | estaria bien
+peticion:
+  - por favor | porfa* | (me |nos |lo |la )?(puede|podria|pueden|podrian|puedes|podrias|podeis|podriais) (\w+ ){0,2}?{infinitivo} | (te|le|os|les) (pido|pedimos|ruego|rogamos|agradeceria*|importa*|molesta*|pediria) | (me|nos) gustaria | quisier[ao]* | querria* | necesit(o|amos|aria) | quier(o|emos) | queremos | pid(o|e) | pedimos | solicit* | ruego | rogamos | seria* (tan )?(amable|posible) | exij* | espero que | haz* (el|un) favor | hagan? el favor | me (haces|das|traes|dejas|prestas|ayudas) | desear* | dej(a|e|en)(me|nos)
+consejo:
+  - deber(ia|ias|iais|ian|iamos) | deb(e|es|eis|en) | tien(es|e|en) que | teneis que | tendria* que | hay que | habria que | (te|le|os|les) (recomiendo|recomendaria|aconsejo|aconsejaria|sugiero|conviene*|convendria|vendria bien) | recomend* | recomiend* | aconsej*
+  - (es|seria|sera) (muy |mas )?(importante|mejor|bueno|necesario|recomendable|conveniente|fundamental|util|preciso|imprescindible|buena idea|ideal) | lo (mejor|mas importante|importante|ideal) (es|seria) | mejor | (yo )?(que tu|que usted|en (tu|su|vuestro) lugar) | si (yo )?(fuera|estuviera) | intent(a|e|ad|en) | trat(a|e) de | procur(a|e) | puedes | puede | podeis | podrias | podria | por que no | necesit(as|a) | recuerd(a|e) | no (te |se |os )?olvid* | conviene | hace falta | ten(ga)? (cuidado|paciencia) | cuidado (con|al)
+recomendar:
+  - recom(iendo|endamos|endaria|endable|endables|iendan|ienda) | aconsej* | (merece|vale)n? la pena | volver(e|emos|ia|iamos) | (quiero|pienso|voy a|vamos a) volver | no (voy a )?volver* | repetir(e|emos|ia|iamos) | tien(es|en) que | teneis que | hay que | no (te|os|se) l[oa]s? (pierd*|perd*) | (cinco|cuatro|tres|dos|una|\d) estrellas? | ide[as]l*
+  - (es|son|seria) (perfect[oa]|ideal|un* buen*) para | no (vay*|compr*|es para) | os (gustara|encantara) | te (gustara|encantara) | muy recomendable | de(ben|beis|bes) | deberias* | deberiais | si (te|os|le) gusta* | compr(alo|ala|alos|alas|adlo|adla) | visitad* | reserv(a|ad|en)
+ayuda:
+  - ayud* | cuent(a|e|as) conmigo | cuentas con* | pued(o|es|e) | podemos | si (necesit*|quier*|hace falta) | (te|le|os|les) (llevo|traigo|acompaño|presto|hago|preparo|invito|doy|dejo|espero|llamo|ayudo|busco|guardo|compro|cocino|recojo|echo una mano|paso) | llam(ame|eme|adme) | (estoy|estare|aqui estoy) (aqui|a tu|a su|contigo|cerca|para|despiert*) | aqui (me tienes|estoy|tienes) | (para )?lo que (quieras|necesites|haga falta|necesite) | no dudes | una mano | me ocupo | me encargo | yo (voy|lo hago|me|te|le)
+calma:
+  - tranquil* | calm* | no (te|se|os) (preocup* | asust* | pong* | agobi* | alarm* | enfad* | apur*) | no (pasa|ocurre|es) nada | no (es|sera|fue) (tan |muy |nada )?(grave|malo|para tanto|peligros*) | no hay (peligro|prisa|problema|por que) | no (importa|tengas miedo|tenga miedo|tengais miedo) | todo (esta|va|ira|saldra|estara|ha ido|sale) (muy )?(bien|en orden|controlado|arreglado|bajo control) | (esta|estoy|estamos|estara|estas) (muy |perfectamente |ya )?(bien|mejor|a salvo) | respir* | sin prisa* | con (calma|tranquilidad) | hay tiempo | ya (veras|vera|vereis|pasara|paso) | relaja* | paciencia | poco a poco | animo | no es el fin del mundo | es normal | le pasa a (cualquiera|todos|todo el mundo)
+# ---------------------------------------------------------------- время
+dia_semana:
+  - (lunes|martes|miercoles|jueves|viernes|sabados?|domingos?) | fin(es)? de semana
+mes:
+  - enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre
+cuando_paso:
+  - ayer | anteayer | antier | anoche | anteanoche | el otro (dia|año|mes) | un* (dia|vez|noche|tarde|mañana|domingo|sabado|lunes|verano|invierno|año) | (el|la|los|las) (\w+ )?(\w+ )?(pasad[oa]s?|anterior(es)?) | hace (un|una|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|\d+|poco|mucho|años|meses|dias|siglos|casi|mas de|ya) | hac(e|ia) (\w+ )?(\w+ )?(tiempo|poco|mucho|años|meses|dias|semanas|horas|rato) | cuando | aquel(la|los|las)? | de (niñ[oa]s?|pequeñ[oa]s?|joven) | est(a|e) (mañana|tarde|noche|semana|mes|año|fin de semana|verano|invierno) | hoy | al dia siguiente | recientemente | durante | en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otoño|navidad*|vacaciones|\d+)
+  - (el|los) (lunes|martes|miercoles|jueves|viernes|sabado|domingo) | a las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|\d+) | por la (mañana|tarde|noche) | a los \w+ años | en mi (infancia|juventud|niñez) | el (primer|ultimo) dia | la (primera|ultima) vez
+cuando_sera:
+  - mañana | pasado mañana | hoy | (esta|esa|la) (tarde|noche|mañana|semana)( que viene)? | est(e|os) (mes|año|dias|fin de semana|verano|invierno|lunes|martes|miercoles|jueves|viernes|sabado|domingo) | (el|los|para el) (lunes|martes|miercoles|jueves|viernes|sabados?|domingos?|mes|año|fin de semana|verano|dia)( que viene| proximo)? | proxim[oa]s? | dentro de | en (un|una|unos|unas|dos|tres|cuatro|cinco|diez|quince|media|\d+) (\w+ )?(minutos?|horas?|dias?|semanas?|mes|meses|años?) | pronto | luego | mas tarde | despues | en cuanto | cuando | a las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|\d+) | al (mediodia|amanecer|anochecer) | por la (mañana|tarde|noche) | en (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|primavera|otoño) | enseguida | ahora( mismo)? | a partir de* | hasta | antes de* | lo antes posible | cuanto antes | algun dia | ya (voy|vamos|mismo|ver*) | inmediatamente
+hora:
+  - a las? (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|\d+) | (las|la) (una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|\d+) | (al )?mediodia | medianoche | (por|de) la (mañana|tarde|noche|madrugada) | en punto | (y|menos) (media|cuarto) | temprano | \d+ (h|horas?|y media) | \d\d? [0-5]\d
+ahora:
+  - ahora( mismo)? | hoy( en dia)? | todavia | aun | actualmente | en la actualidad | en est(e|os) (momento|momentos|dias|años) | ya( no)? | sig(o|ue|uen|uimos|ues) | seguimos | desde entonces | est(e|a) (año|mes|semana|mañana|tarde|noche) | ultimamente | de momento | por ahora | a dia de hoy | estos dias
+antes:
+  - antes | de (niñ[oa]s?|pequeñ[oa]s?|joven|chic[oa]) | cuando (yo )?(era|eramos|tenia|teniamos|iba|vivia) | entonces | por aquel entonces | en (aquella|esa|mi) (epoca|infancia|juventud) | en aquel(los|las|la)? \w+ | hace (mucho|muchos|unos|\w+) ?(años|tiempo)? | antiguamente | al principio | a los \w+ años | años atras | en el pasado
+habito:
+  - siempre | nunca | jamas | cada | tod[oa]s (los|las) | todo el (dia|tiempo|rato|mundo) | l[oa]s (lunes|martes|miercoles|jueves|viernes|sabados|domingos|mañanas|tardes|noches|fines) | a (menudo|veces|diario) | muchas veces | casi | normalmente | generalmente | en general | habitualmente | suel(o|e|en|es|emos)* | solia* | por las (mañanas|tardes|noches) | de vez en cuando | (una|dos|tres|cuatro|cinco) veces? (al|a la|por) \w+ | constantemente | continuamente | sin parar | diariamente | frecuentemente | con frecuencia | raramente | la mayoria de
+duracion:
+  - (durante|desde|hasta|hace|llevo|lleva|llevamos|llevaba|llevabamos) | \w+ (minutos?|horas?|dias?|semanas?|mes|meses|años?|noches?|siglos?) | (mucho|poco|bastante) (tiempo|rato) | un rato | de \w+ a \w+ | tod[oa] (el|la) (dia|noche|tarde|mañana|semana|año|vida)
+
+# ---------------------------------------------------------------- место, числа, деньги
+lugar:
+  - en (?!(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|invierno|otoño|primavera|navidad|realidad|cambio|serio|fin|general|seguida|cuanto|caso|vez|lugar|broma|secreto|silencio|total|resumen|eso|esto|ese|esa|este|esta|aquel|aquella|dos|tres|cinco|diez|poco|punto|español|ingles|que|absoluto|efecto|el (fondo|momento|futuro|pasado)|la (vida|actualidad))\b)\w+ | (junto|frente) a* | hacia el \w+ | por (la calle|el camino|el barrio|el pasillo|aqui|alli) | cerca | lejos | al (lado|fondo|final|otro lado|norte|sur|este|oeste) | enfrente | delante | detras | encima | debajo | dentro | fuera | entre | arriba | abajo | aqui | alli | ahi | alla | aca | a la (derecha|izquierda) | del (centro|barrio|pueblo)
+situacion:
+  - (al|en el|hacia el|del) (norte|sur|este|oeste|nor\w+|sur\w+|centro|interior|corazon|medio|extremo|lado) | en (la )?(costa|frontera|montaña|region|parte|zona|provincia|peninsula|isla)* | entre | (muy )?(cerca|lejos) de* | junto a* | al lado de* | limita* | frontera* | (esta|se encuentra|queda|se halla|esta situad[oa]) (en|al|a|entre|cerca|junto) | rodead[oa] | a (\w+ )?(\w+ )?(minutos|horas|kilometros|metros|km)
+numero:
+  - '\d[\d .,]* | un[oa]? | dos | tres | cuatro | cinco | seis | siete | ocho | nueve | diez | once | doce | trece | catorce | quince | dieci* | veint* | treinta | cuarenta | cincuenta | sesenta | setenta | ochenta | noventa | cien | ciento | \w*cient[oa]s | quinient[oa]s | mil(es)? | mill(on|ones) | mitad | medi[oa] | doble | triple | tercio | cuarto | docena* | decena* | centenar* | cero | ningun[oa]?'
+cifra:
+  - '\d[\d .,]* | dos | tres | cuatro | cinco | seis | siete | ocho | nueve | diez | once | doce | trece | catorce | quince | dieci* | veint* | treinta | cuarenta | cincuenta | sesenta | setenta | ochenta | noventa | cien | ciento | \w*cient[oa]s | quinient[oa]s | mil(es)? | mill(on|ones) | mitad | doble | triple | tercio | docenas? | cero'
+cantidad:
+  - much[oa]s? | poc[oa]s? | demasiad[oa]s? | bastantes? | suficientes? | un poco | un monton | algo de | nada de | algun* | vari[oa]s | mas | menos | tant[oa]s? | kilos? | gramos | (medio|cuarto|cuartos) | litros? | docenas? | barras? | latas? | paquetes? | botellas? | bolsas? | cajas? | trozos? | pedazos? | botes? | tarros? | cucharad(a|as|ita|itas) | vasos? | tazas? | par | un par de | (dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|veinte|\d+)
+dinero:
+  - euros? | dinero | \w+ (euros?|dolares|pesos|centimos) | pag(ar|o|a|amos|an|ue|uen|aria*|are|ad[oa]s?|ando|os?) | cuest* | cost(o|aba|aron|ar|ara|aria|e|es) | gast* | cobr* | cobrar* | precios? | sueldos? | salarios? | nomina* | ahorr* | car[oa]s? | barat[oa]s? | gratis | gratuit[oa]s? | tarifas? | presupuestos? | facturas? | deudas? | prestamos? | ingres* | por \w+ euros | plata | pasta | banco | alquiler | hipoteca | descuentos? | rebaj* | valen? | al contado | a plazos | efectivo | tarjeta | propinas? | coste | gratuitamente
+
+# ---------------------------------------------------------------- оценка, чувства
+bueno:
+  - buen[oa]?s? | bien | bonit[oa]s? | precios[oa]s? | hermos[oa]s? | lind[oa]s? | genial(es)? | estupend[oa]s? | maravill* | excelentes? | perfect[oa]s? | fantastic[oa]s? | increibles? | ric[oa]s? | riquisim[oa]s? | delicios[oa]s? | fenomenal | guay | simpatic[oa]s? | amab* | divertid[oa]s? | interesantes? | espectacular(es)? | magnific[oa]s? | mejor(es)? | content[oa]s? | felic(es|idad) | feliz | alegr* | (me|nos|te|le) (gust* | encant* | fascin* | ilusion*) | encantador* | agradables? | comod[oa]s? | tranquil[oa]s? | especial(es)? | unic[oa]s? | inolvidables? | orgullos[oa]s? | lo (pase|pasamos|pasaron) | util(es)? | limpi[oa]s? | elegantes? | original(es)? | barat[oa]s? | sabros[oa]s? | suert* | disfrut* | la pena | de (maravilla|primera|cine) | \w+isim[oa]s?
+malo:
+  - mal | mal[oa]s? | peor(es)? | horribles? | terribles? | fe[oa]s? | car[oa]s? | lent[oa]s? | suci[oa]s? | ruido* | aburrid[oa]s? | no (me|nos|te|le|les|os) (gust* | convenc* | encant*) | desastre* | fatal | problemas? | penas? | triste* | dificil(es)? | complicad[oa]s? | incomod[oa]s? | rot[oa]s? | no (funcion* | habia | hay | tenia* | tiene* | anda) | no esta* (bien|limpi* | buen* | incluid* | arreglad*) | falt* | defect* | fall* | queja* | molest* | frio | humedad | lejos | (muy|hay|tiene|con|tenemos) poc[oa]s? | demasiad[oa]s? | averi* | estropead[oa]s? | error(es)? | (por|que) desgracia | lamentablemente | desafortunadamente | inconvenientes? | desventajas? | pequeñ[oa]s? | estrech[oa]s? | viej[oa]s? | duro | dura | sin (?!(embargo|duda|parar|\w+(ar|er|ir)(l[oa]s?|me|te|se|nos)?)( |$))\w+ | pesad[oa]s? | insoportable* | asco | vergüenza | decepcion* | tard(a|an|aba|o|aron|ado) | (llego|llegue|llegan|llegaron|muy|demasiado|mas) tarde | perd(i|io|ido|ida|er|emos|imos|iste|ieron) | pierd*
+estado:
+  - (estoy|esta|estan|estamos|estaba|estabamos|estas|estais|ando|anda|andaba|llego|llega|llegue) (muy |un poco |bastante |algo |super |mas |tan |demasiado |completamente |totalmente |ya )*(super)?\w+(ad|id)[oa]s?
+  - (me (siento|sentia|senti|encuentro|encontraba)|se (siente|sentia|encuentra)) \w+
+  - cansad[oa]s? | agotad[oa]s? | content[oa]s? | feliz | felices | triste* | nervios[oa]s? | preocupad[oa]s? | enfadad[oa]s? | tranquil[oa]s? | bien | mal | mejor | peor | enferm[oa]s? | estresad[oa]s? | sol[oa]s? | hart[oa]s? | ilusionad[oa]s? | asustad[oa]s? | dolid[oa]s? | perdid[oa]s? | de(primid|caid)[oa]s? | animad[oa]s? | aburrid[oa]s? | sorprendid[oa]s? | orgullos[oa]s? | furios[oa]s? | a salvo | herid[oa]s? | hecho polvo | hecha polvo | no puedo mas
+sentir:
+  - (me|nos|te|le|os|les) (alegr* | encant* | gust* | duel* | dol* | preocup* | molest* | sorprend* | enfad* | asust* | emocion* | entristec* | fascin* | indign* | import* | cuest* | apen* | irrit* | fastidi*) | (me|nos|te|le|os|les) (da|dan|dio|daba|hace|hizo|pone|pones|puso|ha dado|han dado) (\w+ )?(\w+ )?(pena|miedo|rabia|vergüenza|alegria|risa|gracia|ilusion|igual|asco|envidia|corte|palo|lastima|nervios[oa]?|triste|feliz|content[oa]|vertigo|susto|cosa|mal|bien)
+  - siento | sentimos | sentia | senti | lamento | content[oa]s? | feliz | triste* | orgullos[oa]s? | nervios* | miedo | pena | rabia | alegria | tristeza | ilusion | vergüenza | (es|era|fue|que) (una )?(pena|lastima|alegria|suerte|ilusion|rabia|tristeza) | enfadad[oa]s? | preocupad[oa]s? | sorprendid[oa]s? | emocionad[oa]s? | dolor | dolid[oa]s? | odi(o|aba) | echo de menos | me siento | me sentia | te sientes | se siente | te sentiste | hart[oa]s? | decepcionad[oa]s? | soledad
+miedo:
+  - miedos? | (me|le|te|nos|les) (asust* | aterr* | preocup* | inquiet* | daba* (miedo|terror|panico)) | terror* | panico | horror* | susto* | asustad[oa]s? | tem(o|ia|iamos|or|ores|blaba*|bl\w+) | pesadillas? | escalofrio* | pelos de punta | inquiet* | pavor | nervios* | preocupad[oa]s?
+que_bien:
+  - que (bien|bueno|alegria|suerte|ilusion|noticia|noticias|maravilla|guay|fuerte|pasada|sorpresa|genial|bonito|bonita|risa|gracia|divertido|interesante) | enhorabuena | felicidades | felicit* | me alegr* | nos alegr* | genial | increible | fantastic[oa] | estupend[oa] | maravillos[oa] | vaya | guau | no me (lo )?(creo|digas|puedo creer) | madre mia | menud[oa] \w+ | por fin | bravo
+que_mal:
+  - que (mala|mal|pena|lastima|susto|horror|rabia|faena|desastre|verguenza|vergüenza|putada|fastidio|tristeza|dificil|duro) | pobre* | (lo )?siento | lo lamento | menos mal | menudo (susto|dia|lio) | vaya | menuda (suerte|historia|aventura) | que (suerte|historia|dia|aventura) | (no )?me (lo )?(puedo )?(imagino|creer|creo) | madre mia | que mala pata | increible | animo | te entiendo | dios mio
+deseo:
+  - (me|nos) (gustaria|encantaria) | quier(o|e|en) | quis(e|iera|ieramos) | queri(a|amos|an) | querria* | esper(o|aba|abamos|amos) | dese(o|aba|aria|amos) | sueñ(o|a) con* | soñ* | tengo (muchas |tantas )?ganas | (mi|un|el) (sueño|deseo|ilusion|objetivo) | ojala | pienso | ten(ia|iamos) ganas | me (apetece|haria ilusion) | prefer* | prefier* | ambicion* | pretend* | ansi*
+plan:
+  - (voy|vamos|vas|va|van|iba|ibamos) a | pienso | pensamos | piensa* | quier(o|emos|e) | queremos | tengo (pensad[oa]|planead[oa]|previst[oa]|la intencion|ganas|que) | tenemos (pensad[oa]|planead[oa]|previst[oa]|que) | (me|nos) gustaria | espero | planeo | mi plan | el plan | tengo ganas de | ire | iremos | hare | haremos | (?!(padre|madre|compadre|cuadre|quiere|prefiere|requiere|muere|adquiere|hiere|sugiere)\b)\w{2,}(are|aremos|ere|eremos|ire|iremos|dre|dremos)
+pasarlo:
+  - fue(ron)? | ha sido | (me|nos) (gust* | encant* | parecio* | aburri* | diverti*) | (me|nos) ha(n)? (gustado|encantado|parecido) | lo (he |hemos )?pas(e|amos|ado) | estuvo | estuvieron | result(o|aron) | valio la pena | salio (muy )?(bien|mal) | era | un (dia|viaje|fin de semana) \w+ | todo (bien|perfecto|genial) | \w+isim[oa]s? | maravillos[oa]s? | genial | horrible | aburrid[oa]s? | divertid[oa]s?
+
+# ---------------------------------------------------------------- люди
+persona:
+  - (mi|mis|tu|tus|su|sus|nuestr[oa]s?|un|una|el|la|los|las|otr[oa]) (\w+ )?(padres?|madre|mama|papa|herman[oa]s?|abuel[oa]s?|ti[oa]s?|prim[oa]s?|hij[oa]s?|niet[oa]s?|sobrin[oa]s?|cuñad[oa]s?|suegr[oa]s?|marido|mujer|espos[oa]|novi[oa]s?|pareja|amig[oa]s?|compañer[oa]s?|vecin[oa]s?|jef[ea]s?|profes*|maestr[oa]s?|colegas?|familia*|señor(a|es|as)?|hombres?|mujeres|chic[oa]s?|niñ[oa]s?|gente|persona*|client*|huesped(es)?|ex|bisabuel[oa]s?|tatarabuel[oa]s?|padrastro|madrastra|hermanastr[oa]|nuera|yerno|alumn[oa]s?|estudiantes?|doctor(a)?|medic[oa]|camarer[oa]|conductor(a)?|portero|director(a)?|dueñ[oa]s?|perr[oa]s?|gat[oa]s?)
+familia:
+  - padres? | madre | mama | papa | herman[oa]s? | abuel[oa]s? | ti[oa]s? | prim[oa]s? | hij[oa]s? | niet[oa]s? | sobrin[oa]s? | cuñad[oa]s? | suegr[oa]s? | marido | mujer | espos[oa] | novi[oa]s? | pareja | familia* | bisabuel[oa]s? | tatarabuel[oa]s? | padrino | madrina | padrastro | madrastra | nuera | yerno | hermanastr[oa]s? | ahijad[oa]s? | antepasad[oa]s?
+animal:
+  - perr[oa]s? | perrit[oa]s? | gat[oa]s? | gatit[oa]s? | loros? | pajaros? | pez | peces | tortugas? | conejos? | hamsters? | caballos? | vacas? | ovejas? | gallinas? | raton(es)? | cotorra* | canario* | animal(es)? | mascotas?
+profesion:
+  - trabaj(a|aba|o|an|aban) (de|como|en|para) | medic[oa] | enfermer[oa] | profesor* | maestr[oa] | ingenier[oa] | abogad[oa] | cociner[oa] | camarer[oa] | dependient[ea] | conductor* | program* | period* | mecanic[oa] | policia | bomber[oa] | actor | actriz | pintor* | escritor* | musico | electricista | dentista | arquitect[oa] | secretari[oa] | jubilad[oa] | ama de casa | agricultor* | panader[oa] | carnicer[oa] | peluquer[oa] | zapater[oa] | contable | economista | director* | empresari[oa] | funcionari[oa] | obrer[oa] | albañil | taxista | piloto | psicolog[oa] | veterinari[oa] | farmaceutic[oa] | vendedor* | diseñador* | traductor* | informatic[oa] | militar | soldado | marinero | estudiante | fontaner[oa] | carpintero | gerente | administrativ[oa]
+caracter:
+  - simpatic[oa]s? | antipatic[oa]s? | amables? | alegres? | seri[oa]s? | timid[oa]s? | abiert[oa]s? | cerrad[oa]s? | tranquil[oa]s? | nervios[oa]s? | generos[oa]s? | tacañ[oa]s? | avar[oa]s? | arrogantes? | divertid[oa]s? | aburrid[oa]s? | inteligentes? | list[oa]s? | tont[oa]s? | trabajador(a|es|as)? | vag[oa]s? | perezos[oa]s? | educad[oa]s? | maleducad[oa]s? | sincer[oa]s? | mentiros[oa]s? | egoistas? | cariños[oa]s? | paciente* | impaciente* | optimista* | pesimista* | responsable* | irresponsable* | organizad[oa]s? | desorganizad[oa]s? | ordenad[oa]s? | desordenad[oa]s? | puntual* | hablador* | callad[oa]s? | reservad[oa]s? | sociable* | independiente* | sensible* | insensible | fuerte* | debil* | buen[oa]?s? | mal[oa]?s? | maj[oa]s? | raro | rara | extrañ[oa] | curios[oa]s? | valiente* | miedos[oa]s? | tolerante* | intolerante | modest[oa]s? | orgullos[oa]s? | terc[oa]s? | cabezot* | testarud[oa]s? | despistad[oa]s? | torpe* | gracios[oa]s? | estrict[oa]s? | exigente* | dulce* | dur[oa]s? | fri[oa]s? | malicios[oa]s? | pretencios[oa]s? | bondados[oa]s? | decente* | cult[oa]s? | insignificante | genio | energic[oa]s? | activ[oa]s? | atrevid[oa]s? | ambicios[oa]s? | creativ[oa]s? | comunicativ[oa]s? | honest[oa]s? | honrad[oa]s? | humild* | pacific[oa]s? | presumid[oa]s? | travies[oa]s? | sabi[oa]s? | cotilla* | gruñon* | loc[oa]s? | inquiet[oa]s? | leal* | fiel* | noble* | agradable* | desagradable* | encantador* | irritable* | aris[ck][oa]s? | pesad[oa]s? | borde* | chul[oa]s? | inmadur[oa]s? | madur[oa]s? | ingenu[oa]s? | cursi* | fanfarron* | egocentric[oa]s? | solitari[oa]s? | detallista* | caracter | corazon | personalidad | sentido del humor
+aspecto:
+  - alt[oa]s? | baj[oa]s? | bajit[oa]s? | delgad[oa]s? | flac[oa]s? | gord[oa]s? | gordit[oa]s? | grues[oa]s? | guap[oa]s? | fe[oa]s? | joven(es)? | viej[oa]s? | mayor(es)? | rubi[oa]s? | moren[oa]s? | pelirroj[oa]s? | calv[oa]s? | canos[oa]s? | canas | fuerte* | atractiv[oa]s? | elegante* | pelo* | cabello* | melena | moño | coleta | trenza* | barba | bigote | ojos | mirada | cara | rostro | nariz | boca | labios | dientes | sonrisa | cejas? | pestañas | frente | orejas | mejillas | barbilla | piel | pecas | arrugas? | lunar(es)? | cicatriz | manos | piernas | espalda | hombros | gafas | estatura | altura | mide | pesa* | cuerpo | voz | facciones | rasgos? | pendientes | peinado | ropa | vestid[oa] | baston
+adj_forma:
+  - larg[oa]s? | cort[oa]s? | espes[oa]s? | poblad[oa]s? | grues[oa]s? | fin[oa]s? | finit[oa]s? | delgad[oa]s? | grandes? | enormes? | gigante* | pequeñ[oa]s? | pequeñit[oa]s? | marcad[oa]s? | menud[oa]s? | negr[oa]s? | verdes? | azul(es)? | marron(es)? | castañ[oa]s? | gris(es)? | blanc[oa]s? | roj[oa]s? | rosad[oa]s? | clar[oa]s? | oscur[oa]s? | regular(es)? | pecos[oa] | tristes? | alegres? | seri[oa]s? | redond[oa]s? | alargad[oa]s? | cuadrad[oa]s? | rect[oa]s? | rizad[oa]s? | lis[oa]s? | ondulad[oa]s? | rubi[oa]s? | moren[oa]s? | bonit[oa]s? | fe[oa]s? | dulces? | expresiv[oa]s? | suaves? | anch[oa]s? | estrech[oa]s? | torcid[oa]s? | perfect[oa]s? | brillantes? | profund[oa]s? | alt[oa]s? | baj[oa]s? | carnos[oa]s? | palid[oa]s? | arrugad[oa]s? | cansad[oa]s? | viv[oa]s? | almendrad[oa]s?
+# ---------------------------------------------------------------- предметы и темы
+comida:
+  - com(ida|er|o|e|en|emos|i|io|imos|ieron|iendo)? | desayun* | almuerz* | almorz* | cen(a|as|ar|e|o|amos|aron|an|ando) | merend* | meriend* | platos? | platit* | menu* | receta* | sopa* | caldo* | crema* | pure* | ensalada* | ensaladilla | pan | panes | tostada* | bocad* | sandwich* | pasta | macarron* | espagueti* | arroz | paella* | pizza* | hamburguesa* | tortilla* | huevo* | carne* | pollo* | cerdo | ternera | cordero | filete* | jamon | chorizo* | salchich* | embutid* | pescad* | atun | salmon | bacalao | merluza | trucha* | sardina* | boqueron* | anchoa* | gamba* | marisco* | mejillon* | calamar* | pulpo | queso* | yogur* | leche | mantequilla | nata | verdura* | hortaliza* | legumbre* | lentejas | garbanzo* | judias | patata* | tomate* | cebolla* | ajo* | zanahoria* | pepino* | pimiento* | calabac* | calabaza* | berenjena* | seta* | champiñon* | maiz | col | repollo | remolacha* | borsch* | espinaca* | lechuga* | aceituna* | fruta* | manzana* | naranja* | platano* | pera* | uva* | limon* | fresa* | cereza* | melon | sandia | melocoton* | piña | kiwi* | higo* | nuez | nueces | almendra* | cereal* | avena | galleta* | tarta* | pastel* | bizcocho* | dulce* | helado* | chocolate* | caramelo* | churro* | croqueta* | empanad* | tapas? | pincho* | postre* | miel | mermelada | azucar | sal | aceite | salsa* | especias? | lata* | congelad* | precocinad* | lasaña* | guiso* | estofad* | asad* | frit* | fritura* | brocheta* | varenik* | pelmen* | kebab* | sushi
+bebida:
+  - beb* | agua | zumo* | refresco* | limonada | coca cola | cola | tonica | cerveza* | vino* | sidra | cava | champan | licor* | coñac | cafe* | cafecito | te | infusion* | leche | batido* | jarra* | copa* | copita* | vaso* | botella* | sangria | horchata | gaseosa
+ropa:
+  - ropa | prenda* | chaqueta* | cazadora* | abrigo* | anorak | parka* | impermeable* | gabardina | camisa* | camiseta* | blusa* | jersey* | sueter* | sudadera* | pantalon* | vaquero* | shorts | bañador* | falda* | vestid[oa]s? | traje* | americana* | chaleco* | corbata* | pajarita | cinturon* | bufanda* | pañuelo* | gorr[oa]s? | sombrero* | boina* | guante* | calcetin* | medias | zapat* | bota* | botin* | sandalia* | chanclas | deportivas | tacon* | uniforme* | bata* | pijama* | camison* | delantal* | ropa interior | bolso* | mochila* | gafas | broche* | aro* | pendiente* | collar* | anillo* | pulsera* | brazalete* | reloj* | paraguas | abanico* | manta* | capa
+tejido:
+  - lino | paño | ante | cuero | nailon | nilon | algodon | lana | seda | piel | paja | plastico | poliester | terciopelo | encaje | pana | vaquer[oa] | tela* | tejido* | punto | licra | franela | lona | goma | madera | metal | oro | plata | cristal | papel
+color:
+  - color* | tono* | blanc[oa]s? | negr[oa]s? | gris(es)? | roj[oa]s? | azul(es)? | verdes? | amarill[oa]s? | naranja* | ros[oa]s? | rosad[oa]s? | morad[oa]s? | violeta* | lila* | marron(es)? | beis | crema | granate* | burdeos | celeste* | turquesa* | fucsia* | dorad[oa]s? | platead[oa]s? | clar[oa]s? | oscur[oa]s? | castañ[oa]s? | crudo | hueso | marfil | salmon | melocoton | verdos[oa]s? | azulad[oa]s? | rojiz[oa]s? | amarillent[oa]s? | anaranjad[oa]s? | tira* a
+mueble:
+  - mesa* | mesilla* | silla* | sillon(es)? | sofa* | divan(es)? | butaca* | taburete* | mecedora* | cama* | litera* | armario* | aparador* | estanteria* | estante* | comoda* | cajon* | cajonera* | escritorio* | lampara* | espejo* | alfombra* | cortina* | cuadro* | nevera* | frigorifico* | lavadora* | horno* | cocina* | televisor* | tele | television | ordenador* | reloj* | ventana* | puerta* | piano* | baul* | perchero* | banco* | vitrina* | cuna* | mueble* | colchon* | radiador* | planta* | maceta*
+casa:
+  - casa* | piso* | apartamento* | habitacion* | cuarto* | dormitorio* | salon* | cocina* | baño* | aseo | ducha* | pasillo* | entrada | balcon* | terraza* | jardin* | patio* | garaje* | trastero* | sotano* | desvan | atico* | escalera* | ascensor* | puerta* | ventana* | pared* | techo* | suelo* | tejado* | nevera | sofa | cama* | mesa* | armario* | lavadora | agua | luz | calefaccion | estufa | chimenea | llave* | vecin* | portal | grifo* | sillon* | tele* | platos | basura | wifi
+objeto:
+  - reloj* | taza* | vaso* | plato* | libro* | cuaderno* | carta* | foto* | cuadro* | llave* | bolso* | bolsa* | mochila* | maleta* | caja* | lapiz* | boligrafo* | telefono* | movil* | ordenador* | radio* | guitarra* | piano* | bici* | coche* | moto* | juguete* | muñec* | pelota* | anillo* | collar* | pulsera* | gafas | paraguas | sombrero* | gorr* | zapato* | botas? | abrigo* | manta* | silla* | mesa* | lampara* | espejo* | cuchar* | cuchillo* | tenedor* | botella* | flor* | planta* | baston* | cartera* | monedas? | billete* | camara* | disco* | postal* | herramienta* | pañuelo* | guante* | bufanda* | jersey* | camiseta* | cafetera* | sarten* | olla* | tetera*
+transporte:
+  - (en|el|un|la|una|del|al|cog* un|cog* el|tom* el|tom* un) (metro|autobus|bus|tren|tranvia|trolebus|coche|taxi|bici*|moto*|avion|barco|patinete|minibus|marshrutka|transporte publico|cercanias|ferry) | a pie | andando | caminando | conduc* | coche* | autobus* | tren* | metro | avion* | taxi* | bici* | barco* | vuelo* | linea | parada* | estacion* | autostop | paseando
+clima:
+  - hace | hacia | llueve | llovia | llovio | nieva | nevaba | nevo | nublad[oa] | nubes? | sol | solead[oa] | sole* | lluvia* | nieve | viento | niebla | tormenta* | frio | calor | fresco | grados | temperatura* | helada* | hielo | humedad | buen tiempo | mal tiempo | granizo | chubasco* | cielo* | despejad[oa] | tiempo | rayos? | trueno*
+estacion:
+  - primavera | verano | otoño | invierno | enero | febrero | marzo | abril | mayo | junio | julio | agosto | septiembre | setiembre | octubre | noviembre | diciembre
+salud:
+  - fiebre | tos | gripe | catarro* | resfriad[oa]* | resfrio | constipad[oa]* | dolor* | duel* | dol(ia|ian|io|ieron) | maread[oa]s? | mareo* | enferm* | mal | malo | mala | fatal | cansad[oa]s? | debil | herid* | rot[oa] | gargant* | cabeza | estomago | espalda | muela* | vomit* | nausea* | alergi* | sangr* | temperatura | peor | mejor | no (tengo|me encuentro|me siento|puedo) | me (siento|encuentro) | tosi* | estornud* | infeccion* | virus | covid | insomnio | duermo
+medico:
+  - medic[oa]* | doctor* | hospital* | clinica* | urgencias | farmacia* | enfermer[oa]* | ambulancia* | consulta* | pastill* | medicamento* | medicina* | jarabe* | crema* | tratamiento* | receta* | recetad[oa] | radiografia* | analisis | inyeccion* | reposo | guardar cama | descans* | antibiotico* | operar* | operacion | vacuna* | escayola* | yeso | venda* | dieta | baja | alta
+trabajo:
+  - trabaj* | emple* | puesto* | oficina* | empresa* | jef[ea]* | sueldo* | horario* | turno* | contrato* | experiencia* | profesion* | negocio* | compañer* | equipo* | clientes? | reunion* | vacante* | plaza | oferta | anuncio
+estudios:
+  - estudi* | carrera* | universi* | instituto* | escuela* | colegio* | curs(o|os|e|ar|illo) | clases? | grado* | titulo* | diploma* | licenci* | master* | academia* | facultad* | bachillerato | formacion | matricul* | asignatura* | gradue* | me (gradue|licencie|forme) | aprend* | exam* | termin* | profes* | maestr[oa]*
+asignatura:
+  - asignatura* | matematicas | historia | ingles | español | ucraniano | ruso | frances | aleman | lengua* | literatura | idioma* | musica | deporte* | dibujo* | arte | gimnasia | educacion fisica | biologia | quimica | fisica | geografia | informatica | ciencias* | naturaleza | trabajos manuales | religion | latin | filosofia | tecnologia
+fiesta:
+  - fiesta* | celebr* | cumpleaños | navidad* | nochevieja | nochebuena | año nuevo | reyes | pascua* | semana santa | boda* | aniversario* | carnaval* | san \w+ | dia de(l)? \w+ | vacaciones | feria* | santo | halloween | maslenitsa | bautizo* | graduacion*
+naturaleza:
+  - rio* | mar | mares | oceano | lago* | bosque* | montaña* | monte* | sierra | colina* | valle* | cascada* | playa* | costa | isla* | bahia* | arbol* | huerto* | jardin* | parque* | campo* | prado* | pradera* | flor* | hoja* | hierba* | rocas? | piedra* | arena | acantilado* | cueva* | desierto | estepa* | cielo | estrella* | nieve | sol | pajaro* | animales | puerto | pantano | pino* | roble* | abedul*
+ruido:
+  - ruido* | cruj* | golpe* | pasos | puerta* | musica | voces | voz | grit* | ladr* | ronc* | ronqu* | oig* | oye* | oi(a|an|amos|mos|do)? | se (oye*|oia*|oyo|oyeron|escucha*) | escuch* | suen* | son(o|aba|aban|ar|aron) | sonid* | silencio | sirena* | viento | lluvia | truen* | tic tac | susurr* | murmull* | risa* | rias | llor* | zumb* | chirr* | portazo* | timbre*
+
+# ---------------------------------------------------------------- речь и глаголы
+dijo:
+  - dij(o|e|eron|imos|iste) | (ha|han|he|has|habia|me ha|me han) dicho | cont(o|e|aron|esto|este|estaron) | explic(o|aron|ue) | respond(io|i|ieron) | pregunt(o|e|aron) | comento* | coment(e|aron) | asegur(o|aron) | afirm(o|aron) | anunci(o|aron) | declar(o|aron) | reconocio* | admiti* | prometi* | jur(o|aron) | escribi* | public(o|aron) | grit(o|aron) | susurro* | añadi(o|eron|o) | confes(o|aron) | pidi(o|eron) | ped(i|ia) | dec(ia|ian|iamos) | dice(n)? | segun | aconsej(o|aron) | recomend(o|aron) | record(o|aron) | insisti(o|eron) | avis(o|aron) | inform(o|aron)
+dijo_que:
+  - (dij(o|e|eron|imos|iste)|dicho|cont(o|e|aron|ado|esto|este|estaron)|explic(o|aron|ue|ado)|respond(io|i|ieron|ido)|comento|coment(e|aron|ado)|asegur(o|aron|e|ado)|afirm(o|aron)|anunci(o|aron)|declar(o|aron)|reconocio|reconocieron|admitio|admitieron|prometi(o|eron|do)?|jur(o|aron|e)|escribi(o|eron)|public(o|aron)|grito|añadio|confes(o|e|aron)|dec(ia|ian)|dice|dicen|record(o|aron)|insistio|aviso|avisaron|informo|informaron|asegura(n)?|cuenta(n)?|explica(n)?|afirma(n)?|comunico|señalo|repitio) (\w+ ){0,2}que
+pregunto:
+  - pregunt(o|e|aron|amos|aba|ado) | (queria|querian|quiso|quise|quisieron) saber | (me|le|les|nos) (dijo|dijeron) (si|que|donde|cuando|como|quien|por que|cuanto)
+recuerdo:
+  - recuerd* | recorda* | (me|te|se|nos) acuerd* | (me|se|nos) acord* | recuerdo* | olvid* | no se me olvida | tengo en la memoria | memoria* | en mi memoria
+volver:
+  - volver* | vuelv* | volv(i|io|ia|imos|ieron) | regres* | otra vez | la proxima (vez)? | repetir* | retorn* | de vuelta | de nuevo
+invitar:
+  - (te|le|os|les) (invit*|espero|esperamos|gustaria|apetece*|recogemos|recojo) | invit* | ven | vente | venid | veng(a|an|as|ais)* | vienes | venis | pasate | pas(a|e|ad|en) (a|al|por|y|te|tu|usted) | quieres | quiere | quereis | quedate* | quedese* | quedaos | por que no | vamos | sient(ate|ese|ense) | unete | unase | apunt(ate|ese) | acompañ(anos|enos|ame) | contamos con*
+decide_otro:
+  - (tu|usted|ella|el|vosotros|ustedes) (decid* | eliges | elige | mandas | manda | diras | dira | veras | vera | sabes | sabe | sabras | sabra | misma | mismo) | decid(e|es|a|as|ir|iras|ira|elo|elo|alo|ela|a ella|a usted) | la decision (es|sera) (tuya|suya|de \w+) | es (tu|su) (vida|decision|cosa|historia) | (es|son) (cosa|cosas|asunto) (tuya*|suya*|tuyo|suyo|de \w+) | (depende|esta en tus manos|esta en sus manos)( de (ti|usted|ella|el))? | como (tu |usted )?(quieras|quiera|prefieras|prefiera|veas) | (hagas|haga|decidas|decida|elijas|elija) lo que (hagas|haga|decidas|decida|elijas|elija|quieras|quiera) | lo que (tu |usted |ella )?(quieras|quiera|decidas|decida|elijas|prefieras) | l[oa] (decid* | elig* | elij*) | tuya | suya | elij* | eleg* | si quieres | si quiere
+entender:
+  - (te |le |os |les |lo |la |los )?(entiend(o|e|en)|entendemos|entiendo* | entendi(do|o|eron)? | comprend(o|e|emos|ido|i|io)) | (es|era) (muy |totalmente )?(normal|logico|natural|comprensible) | me (imagino|pongo en (tu|su) lugar) | (se|ya se|me imagino|supongo) (que|como) | (tien(es|e)|llev(as|a)) razon | (me )?doy cuenta | veo que | he (entendido|comprendido) | ahora (se|entiendo) | a mi (tambien )?me (pas* | ocurri*) | lo se | claro
+no_se:
+  - no (lo |la |le |me |te |se )*(se|sabemos|sabe|sabia|saben|recuerdo|acuerdo|sabria) | no (puedo|tengo|soy|estoy|hablo|entiendo|he|domino|conozco) | nunca | ni idea | tampoco | no se me da* | me cuesta* | soy (muy )?(mal[oa]|negad[oa]|torpe) (para|en|con)* | se me da* (muy )?(mal|fatal) | me falta* | ningun*
+se_hacer:
+  - se( muy| un)? ?(bien|poco)? \w*(ar|er|ir)(me|te|se|lo|la|le|nos)? | se \w+ | hablo | puedo | (se|me) (me )?da* (muy )?(bien|genial|de maravilla) | soy (muy )?(capaz|bueno|buena|especialista|expert[oa]|rapid[oa]|buen* \w+) | domino | (tengo|cuento con) (experiencia|facilidad|talento) | he (aprendido|trabajado|hecho) | aprendi | conduzco | cocino | escribo | arreglo | canto | bailo | toco | dibujo | coso | capacitad[oa]
+tengo_necesito:
+  - necesit* | hace(n)? falta | me falta* | busc* | requier* | imprescindible* | indispensable* | esencial* | fundamental* | es (importante|necesario) | sin \w+ no | quiero | me gustaria | prefiero | no puedo (trabajar )?sin
+presentir:
+  - sospech* | presentimient* | present(ia|i|imos) | intu(ia|i|yo|imos|icion) | cre(ia|i|iamos|yo|o) | pens(aba|e|abamos|o) | imagin* | supon(ia|iamos|go) | supus* | parecia* | me (temia|olia|daba la impresion) | estaba* segur[oa]s? | a lo mejor | quiza* | seguro que | tal vez | me preguntaba
+verdad:
+  - (en|la|es|de|esta) (realidad|verdad*) | (es|era) (falso|mentira|cierto|verdad) | lo que (paso|pasa|ocurrio|en realidad|de verdad) | realmente | (al final )?result(a|o) (que|ser) | (en )?el fondo | no (es|era|fue) \w+ | solo | simplemente | pero | era | eran | fue | hasta que | un dia
+problema:
+  - problema* | inconveniente* | pero | defect* | no (funciona* | esta* | hay | habia | puedo | pude | podemos | tenemos | tiene* | tengo | me | se | nos | va | anda | deja*) | rot[oa]s? | romp* | averi* | estrope* | fall* | falta* | sin | ruido* | demasiad[oa]s? | molest* | mal | mal[oa] | peor | perdi* | perd* | quej* | error* | dificil* | preocup* | miedo | por desgracia | lamentablemente | suci[oa]s? | tard* | incident*
+solucion:
+  - soluci* | arregl* | repar* | cambi* | devolv* | devuelv* | reembols* | limpi* | compr* | pag* | mand* | envi* | revis* | llam* | busc* | propon* | propong* | podria* | podriamos | podemos | puede* | puedo | vamos a | habria que | hay que | mejor | y si | ofrec* | ofrezc* | descuento* | gratis | compens* | (?!(padre|madre|compadre|cuadre|quiere|prefiere|requiere|muere|adquiere|hiere|sugiere)\b)\w{2,}(aremos|eremos|iremos|are|ere|ire|dremos|dre) | invit* | ayud* | pon(er|emos|go|dremos|gamos)
+
+# ---------------------------------------------------------------- формы глаголов: любой подходящий глагол, а не только из урока
+infinitivo:
+  - '(?!(carlos|ayer|lugar|mujer|taller|alquiler|hogar|bar|mar|par|cualquier|primer|tercer|azucar|dolar|popular|familiar|escolar|similar|particular|militar|caracter|martir|interior|solar|regular|ejemplar|celular|circular|titular|pilar|ferrer|javier|omar|oscar|edgar|ester|esther|pulgar|altar|collar|pajar|placer|amanecer)( |$))\w*(ar|er|ir)(se)?(l[oae]s?)?'
+  - '(?!(duerme|suerte|muerte|parte|aparte|arte|fuerte|norte|corte|desperte|puerte|transporte|deporte|soporte|reporte|importe|porte|informe|uniforme|enorme|firme|(ad|di|con|in|per)?vierte|carnos|tiernos|modernos|internos|externos|cuadernos|infiernos|inviernos|gobiernos|eternos|hornos|turnos|entornos|adornos)( |$))\w*(ar|er|ir)(me|te|nos)(l[oae]s?)?'
+  - '(dar|ver|llamar|ayudar|contar|decir|invitar|pedir|hacer|llevar|esperar|preguntar|enseñar|escribir|traer|recoger|acompañar|conocer|avisar|agradecer|mandar|quedar|sentar|preparar|explicar|recomendar|molestar|mostrar|presentar|acordar|perder|dejar)os(l[oa]s?)?'
+gerundio:
+  - (?!(cuando|mando|bando|ando|fernando|armando|orlando|contrabando|(en|a)?tiendo|extiendo|pretiendo|defiendo|enciendo|(re)?comiendo a|recomiendo|desciendo|ofendo|desatiendo)( |$))\w*(ando|iendo|yendo)(me|te|se|nos|os)?(l[oae]s?)?
+participio:
+  - (?!(lado|estado|sabado|mercado|pescado|helado|abogado|soldado|grado|resultado|pecado|sentido|partido|vestido|marido|ruido|sonido|cuidado|apellido|contenido|nado)( |$))\w*(ad|id)[oa]s?
+  - ido | estado | sido | sentido | vestido | cuidado | (des|re)?(hecho|escrito|cubierto|puesto) | dicho | visto | abierto | cubierto | descubierto | muerto | roto | vuelto | devuelto | resuelto | puesto | supuesto | propuesto | impreso | frito | satisfecho | previsto | absuelto | inscrito | descrito | (hech|escrit|abiert|cubiert|puest|dich|vist|muert|rot|vuelt|resuelt)[oa]s?
+perfecto:
+  - (he|hemos|ha|has|habeis|han) (ya |todavia |aun |siempre |nunca |tambien |vuelto a )?{participio}
+perfecto_yo:
+  - (he|hemos) (ya |todavia |aun |siempre |nunca |tambien )?{participio}
+pasado_yo:
+  - me (case|presente|retrase) | entre (en|a|al|por|con|y) | viaje (a|al|con|por|en|sol[oa]) | tarde (un|una|dos|tres|media|mucho|poco|cinco|diez) | fui | fuimos | estuv(e|imos) | tuv(e|imos) | hic(e|imos) | vi | vimos | dij(e|imos) | pud(e|imos) | pus(e|imos) | quis(e|imos) | vin(e|imos) | traj(e|imos) | di | dimos | sup(e|imos) | anduv(e|imos) | conduj(e|imos) | reimos | rei
+  - (acab|acampa|acost|alquil|aloj|almorz|ayud|bail|baj|bañ|busqu|cambi|camin|cant|cen|charl|cocin|coloc|compr|compart|consegu|cont|contest|cruz|cuid|dej|desayun|descans|despert|dibuj|disfrut|divorci|duch|dur|empec|encontr|enamor|enferm|enfad|enseñ|entren|entregu|equivoqu|escuch|esper|estudi|explor|explic|explique|firm|fotografi|gan|gast|grab|habl|invit|jugu|lav|levant|limpi|llam|llegu|llev|llor|mand|marche|march|mir|mont|mud|nad|necesit|olvid|pagu|par|pas|pase|patin|perdon|pesqu|pint|planch|practiqu|pregunt|prepar|prest|prob|qued|regal|regres|reserv|sac|saqu|salud|sent|termin|tire|tir|tom|toqu|trabaj|us|visit|(pele|(re)?cort|arregl|celebr|ahorr|cocin|gradu|jubil|matricul|apunt|instal|enoj|quit|reuni))e
+  - (acab|acost|alquil|aloj|almorz|ayud|bail|baj|bañ|busc|cambi|camin|cant|cas|cen|charl|cocin|compr|cont|cruz|dej|desayun|descans|disfrut|duch|empez|encontr|enseñ|entr|escuch|esper|estudi|explor|gan|gast|habl|invit|jug|lav|levant|limpi|llam|lleg|llev|mir|mont|mud|nad|necesit|olvid|pag|pas|pint|practic|pregunt|prepar|prob|qued|regal|regres|reserv|sac|tard|termin|tom|toc|trabaj|us|viaj|visit|celebr)amos
+  - (com|beb|sal|volv|le|escrib|recib|aprend|abr|corr|dorm|perd|conoc|entend|viv|nac|crec|ca|o|cre|vend|romp|sub|decid|sent|ped|segu|consegu|sirv|serv|eleg|vest|desped|divert|re|discut|asist|compart|cog|encend|resolv|respond|prefer|repet|mord|reun|descubr|cumpl|part|barr|met|escog|ofrec|agradec|parec|devolv|sorprend|comprend|promet|perdi|insist|sufr|permit|conduc)i(mos)?
+pasado:
+  - "{pasado_yo}"
+  - fue(ron)? | estuv(o|ieron) | tuv(o|ieron) | hizo | hicieron | vio | vieron | dij(o|eron) | pud(o|ieron) | pus(o|ieron) | quis(o|ieron) | vin(o|ieron) | traj(o|eron) | dio | dieron | sup(o|ieron) | hubo | anduv(o|ieron) | cay(o|eron) | ley(o|eron) | oy(o|eron) | crey(o|eron) | huy(o|eron) | constru(yo|yeron) | muri(o|eron) | durmi(o|eron) | pidi(o|eron) | sinti(o|eron) | sigui(o|eron) | sirvi(o|eron) | rieron
+  - (?!((rio|patio|emilio|ignacio|antonio|inventario|veterinario|mario|dario|rosario|silencio|barrio|premio|necesario|horario|armario|salario|diario|propio|medio|serio|servicio|edificio|precio|negocio|sitio|cambio|estudio|radio|novio|principio|ejercicio|anuncio|aniversario|dormitorio|escritorio|limpio|julio|junio|tio|frio|rio|mio|vacio|lio|matrimonio|patrimonio|testimonio|demonio|estadio|episodio|municipio|dominio|condominio|criterio|misterio|ministerio|imperio|cementerio|adulterio|monasterio|helio|aceptorio|genio|ingenio|convenio|folio|petroleo|desafio|escalofrio|tardio|judio|navio|albedrio|desvario|estudio|refugio|presagio|privilegio|prestigio|litigio|elogio|reloj|sabio|labio|rabio|soberbio|proverbio|adverbio|agobio|intermedio|asedio|tedio|obvio|previo|nervio|alivio|diluvio|agravio|oficio|juicio|inicio|precipicio|sacrificio|desperdicio|perjuicio|suplicio|bullicio|desnudo|rocio|caserio|amorio|poderio|gentio|umbrio|silencio|espacio|odio|gimnasio|colegio|despacio|palacio|vicio|divorcio|domicilio|beneficio|obligatorio|voluntario|vario|comentario|calendario|escenario|cuestionario|funcionario|empresario|usuario|contrario|secundario|primario|extraordinario|ordinario|solitario|vecindario|laboratorio|territorio|consultorio|socio|incendio|remedio|promedio|copio|limpio|envio|confio))( |$))\w{2,}io
+  - (?!(\w*(quieron|tieron))( |$))\w{2,}(aron|ieron|yeron)
+  - (acab|alquil|ayud|baj|busc|cambi|cen|cocin|compr|cont|contest|dej|descans|despert|divorci|dur|emigr|empez|encontr|enamor|entr|equivoc|escap|escuch|esper|estudi|explic|form|funcion|gan|grit|gust|encant|habl|intent|invit|jubil|jug|lleg|llam|llor|mand|march|mir|mud|olvid|pag|pas|pregunt|prepar|present|prob|qued|quit|regal|regres|result|rob|sac|salud|son|tard|termin|tom|toc|traslad|visit|cort|cruz|estrell|estrope|invent|cerr|apag|avis)o
+  - (se|me|te|nos|lo|la|le) (caso|llevo|salvo|paro|rio) | trabajo (en|como|con|desde|durante|mucho|toda|alli|de) | viajo (a|al|con|por|en|sol[oa]) | casaron | casarse
+imperfecto:
+  - (?!(acaba|graba|traba|raba)( |$))\w+(aba|abas|abais|aban|abamos)
+  - era(s|n|is|mos)? | iba(s|n|is|mos)? | acaba(ba|ban|bamos)
+  - (hac|ten|viv|quer|pod|sab|sal|com|ve|le|escrib|llov|prefer|dorm|volv|conoc|pon|corr|beb|aprend|hab|dec|ven|cre|sent|ped|segu|serv|deb|parec|ocurr|part|sub|abr|recib|o|ca|tra|re|divert|mov|perd|entend|vend|cog|encend|romp|sol|dol|nac|crec|sufr|exist|discut|compart|acud|asist|oca|cont|manten|deten|conten|reun|condu|cos|mord|barr|ol|costru|construi|produc|sonre|pertenec|permit|prohib|met|tem|val|cumpl|vest|constru|ofrec)ia(s|n|is|mos)?
+futuro:
+  - (?!(que|para|cara|clara|\w*ier(a|as|an|amos|ais)|lampara|cuchara|camara|mascara|piedra|afueras|fuera|fueran|respira|mentira|gira|tira|mira|retira|admira|suspira|quieras?|rara|clara|compara|prepara|separa|dispara|declara|repara|sara|clara|padre|madre|entre|sobre|siempre|nombre|hambre|hombre|libre|pobre|quiere|prefiere|requiere|muere|adquiere|hiere|sugiere|aire|tire|mire|retire|gire|admire|suspire|respire|barbara|avara|tiara|encara|aclara|ampara)( |$))\w{2,}(are|aras|ara|areis|aran|aremos|ere|eras|eran|ereis|eremos|ire|iras|ira|ireis|iran|iremos|dre|dras|dra|dreis|dran|dremos)
+  - ire | iras | ira | iremos | ireis | iran | ser(e|a|as|emos|an) | habra(n)? | hare | haras | hara | haremos | haran | dire | dira | diremos | podra | querra | (voy|vas|va|vamos|vais|van) a (\w+ )?{infinitivo}
+condicional:
+  - (?!(maria|abrian?|adrian|(pre|re|in|di)?feria|sugeria|heria|cubria|descubria|moria|sufria|corria|materia|\w*(teria|deria|ceria|leria|queria|breria|yeria|jeria|ceria|beria|geria)s?)( |$))\w*(ar|er|ir|dr|br|har|dir|querr)ia(n|is|mos|s)? | (deber|saber|beber|meter|poder|haber|perder|entender|vender|atender|aprender|ofrecer|parecer|hacer|conocer|crecer|nacer|oler|doler|coger|proteger|creer|leer|recoger|recibir|cocer|vencer|mover|correr|volver|resolver|prometer)ia(s|n|is|mos)?
+orden_tu:
+  - (ve|ven|haz|pon|sal|ten|di|oye|sigue|pide|elige|vuelve|duerme|sirve|repite|despide|prueba|juega|cierra|piensa|empieza|cuenta|muestra|enciende|calienta|frie|vete|vente)(me|te|nos)?(l[oae]s?)?
+  - (abre|acepta|acompaña|aconseja|acuesta|acuerda|ahorra|alquila|anda|añade|apaga|apunta|aprende|aprovecha|aparca|arregla|avisa|ayuda|baila|baja|bate|bebe|busca|calla|calma|cambia|camina|canta|cena|charla|coge|come|compara|comparte|compra|comprueba|contesta|continua|controla|consulta|corre|corta|cruza|cubre|cuece|cuida|deja|desayuna|descansa|descarga|despierta|disfruta|dobla|ducha|echa|entra|envia|escribe|escucha|espera|estudia|evita|explica|exprime|firma|gasta|gira|guarda|habla|hierve|imagina|informa|instala|intenta|invita|lava|lee|levanta|limpia|llama|lleva|llena|manda|manten|mete|mezcla|mira|monta|mueve|navega|olvida|ordena|paga|pasa|pasea|pela|pica|perdona|practica|pregunta|prepara|presenta|presta|protege|quita|recicla|recoge|recorre|recuerda|recorta|regala|reduce|relaja|rellena|remueve|repasa|reserva|respira|responde|retira|revisa|riega|saca|salta|saltea|saluda|seca|separa|sube|tapa|termina|tira|toca|toma|trabaja|trae|traslada|trocea|usa|utiliza|vacia|vende|viaja|vigila|visita)(me|te|nos)?(l[oae]s?)?
+  - 'no ((te|lo|la|los|las|le|les|me) )*(?!(eres|sabes|tienes|puedes|quieres|haces|vienes|conoces|entiendes|crees|vives|estas|debes|les|las|ganas|mas|tres|antes|ademas|nos|\w+(ias|abas))( |$))\w+(es|as)'
+  - (da|cree|sienta|queda|para)(me|te|le|les)(l[oa]s?)? | se (tu|amable|valiente|paciente|puntual|sincer[oa]|buen[oa]|feliz|fuerte|educad[oa]|positiv[oa]) | para (un|ya|de) | cocina (tu|mas|algo|para|con)
+orden_usted:
+  - callese | sea (puntual|amable|pacient*|prudent*|valient*|sincer*|educad*) | este (tranquil*|atent*|segur*) | (de|deje)(me|le|les|nos)(l[oa]s?)? | entre (en|al?|por|sin|y|usted) | caliente (el|la|los|las|un|una) | no (viaje|calle|entre)
+  - (vaya|venga|haga|ponga|salga|tenga|diga|oiga|siga|pida|elija|vuelva|duerma|sirva|repita|pruebe|juegue|cierre|piense|empiece|cuente|muestre|encienda|sepa|traiga|conduzca|vea|crea|lea|beba|coma|abra|suba|escriba|reciba|corra|meta|coja|recoja|proteja|aprenda|conozca|comparta|responda|venda|viva|mantenga|cubra|reduzca|introduzca|permita|discuta|despidase)(me|se|nos)?(l[oae]s?)?
+  - (acepte|acompañe|acueste|acuerde|ahorre|alquile|ande|añada|apague|apunte|aproveche|aparque|arregle|avise|ayude|baile|baje|bañe|busque|calme|cambie|camine|cene|cocine|compre|compruebe|conteste|continue|controle|consulte|corte|cruce|cuide|cuelgue|deje|desayune|descanse|descargue|despierte|disfrute|doble|duche|eche|entregue|envie|escuche|espere|estudie|evite|explique|firme|fume|gaste|gire|guarde|hable|informe|instale|intente|invite|lave|levante|limpie|llame|llegue|lleve|llene|mande|mezcle|mire|monte|olvide|ordene|pague|pare|pase|pasee|pele|perdone|practique|pregunte|prepare|presente|preste|pulse|quede|quite|recuerde|regale|relaje|rellene|repase|reserve|respire|retire|revise|saque|salude|seque|separe|siente|tape|termine|tire|tome|toque|trabaje|use|utilice|visite)(me|se|nos)?(l[oae]s?)?
+orden_vosotros:
+  - (?!(madrid|cid|david|edad|ciudad|verdad|mitad|usted|red|sed|salud|juventud|pared|libertad|amistad|navidad|universidad|calidad|cantidad|\w+(dad|tad|tud))( |$))\w+(ad|ed|id)(me|nos)?(l[oae]s?)? | id | \w+aos | (pon|com|beb|met|mov|hac|ten|escond|atrev|cr)eos | (dorm|vest|divert|reun|un|serv|desped|re)ios | no (os |lo |la |los |las )*\w+(eis|ais)
+imperativo:
+  - "{orden_tu} | {orden_usted} | {orden_vosotros}"
+
+# ---------------------------------------------------------------- о себе и о других: ответы уровней A0–A2
+origen:
+  - soy (de|del|\w*(an|in|eñ|ol|c|es|och|eg)[oa]|\w+(es|ense|i|ol|uz|an)) | somos de | vengo de | venimos de | nac(i|imos) en | mi (pais|ciudad) (natal )?es | nacid[oa] en
+vivir_en:
+  - viv(o|imos|ia|iamos|i) | (estoy|estamos) viviendo | mi (casa|piso|apartamento) esta* | tengo (un|una) (piso|casa|apartamento) en | (resido|residimos) en
+idiomas:
+  - habl(o|amos|ar) | (se|sabemos) (\w+ )?(\w+ )?(español|ingles|ruso|ucraniano|frances|aleman|italiano|polaco|portugues) | mis? (idiomas?|lenguas?)( materna)? | (español|ingles|ruso|ucraniano|frances|aleman|italiano|polaco|portugues|idiomas?|bilingüe)
+ocupacion:
+  - trabaj(o|amos|ar|ando) | estudi(o|amos|ar|ando|ante) | aprend(o|iendo|er) | voy a (la|una) (universidad|escuela|academia) | soy {profesion}
+gustos:
+  - (me|nos) (\w+ )?(gust* | encant* | interes* | fascin* | apasion*) | adoro | mis? (aficion(es)?|hobby|hobbies|pasion) | aficionad[oa]s? | (soy|muy) fan
+desde_cuando:
+  - hace | desde | llev(o|amos) | empec* | empez* | comenc* | comenz* | (todo|este) (un )?año | este (mes|curso)
+dificultad:
+  - (me|nos) (\w+ )?(cuesta|cuestan|cuesten|costo|costaba|resulta|resultan) | (muy |mas |lo |es |son |un poco |bastante )*(dificil(es)?|complicad[oa]s?|dificultad(es)?) | (tengo|tenemos) problemas con | no (se me da|entiendo|recuerdo|me salen?) | (el|mi|un) (gran |mayor )?problema
+donde_estuve:
+  - fui(mos)? | estuv(e|imos) | (me|nos) (quede|quedamos|aloje|alojamos) | viaj(e|amos) | visit(e|amos) | pas(e|amos) | sal(i|imos) | vin(e|imos) | llegu(e|emos) | llegamos | volv(i|imos) | conoc(i|imos) | me aloje
+ayer_ya:
+  - ayer | anteayer | anoche | (el|la|los|las) (\w+ )?(pasad[oa]s?|anterior(es)?) | {dia_semana} | el (primer|segundo|otro) dia | hace \w+ (dias?|semanas?|meses|años?) | al llegar
+aun_no:
+  - todavia no | aun no | no (\w+ ){0,8}(todavia|aun) | nunca (me |lo |la )?(he|hemos) | (no|tampoco) (me |nos |lo |la |los |las |se )*(he|hemos) | (me|nos) (falta|faltan|queda|quedan)
+todavia:
+  - todavia | aun | sig(o|ue|uen|uimos) | segu(imos|ir) | continu(o|a|amos|an)
+ya_no:
+  - ya no | dej(e|o|amos|aron) de | (he|hemos|ha) dejado de | no (\w+ ){1,5}(mas|ya) | nunca mas | ahora no | antes si
+experiencia:
+  - (he|hemos) (\w+ ){0,2}(estado|viajado|visitado|ido|vivido|conocido|visto|hecho|probado) | conozco | conocemos | nunca | jamas | (una|dos|tres|muchas|varias) (vez|veces) | estuv(e|imos) | fui(mos)?
+descripcion_antes:
+  - era(s|n|mos)? | tenia(n|mos)? | llevaba(n)? | estaba(n)? | parecia(n)? | solia(n)? | fui(mos)? (un|una|muy) | fue (un|una|muy) | me gustaba(n)? | le gustaba(n)?
+preferencia:
+  - prefer* | prefier* | (me|nos) gust(a|an|aria|arian) (\w+ )?mas | (me|nos) gusta(ria)? | me encanta(ria)? | mejor | elij(o|e) | eleg* | me quedo con | para mi | favorit[oa]s? | preferid[oa]s?
+motivo_descripcion:
+  - (es|son|era|hay|tiene|esta) (\w+ )?(mas|menos|muy|mejor|much[oa]s?|poc[oa]s?|demasiad[oa]s?|buen*|tranquil*|bonit*) | (alli|ahi|aqui) (\w+ )?(hay|es|puedo|se)
+no_hay:
+  - no (me |nos |te )?(hay|tengo|tenemos|queda|quedan|tiene|encuentro|he comprado|compre) | nada | nadie | ningun* | falta* | sin \w+ | se (ha|han) (acabado|terminado) | ni un[oa]?
+medida_de:
+  - (kilos?|gramos|litros?|docenas?|barras?|latas?|paquetes?|botellas?|trozos?|pedazos?|tarros?|botes?|bolsas?|cajas?|vasos?|tazas?|cucharad*|cucharadit*|lonchas?|rebanadas?|tabletas?|cartones|carton|briks?|bricks?|racimos?|manojos?|cabezas?|dientes?|sobres?|bandejas?|un par|mitad|cuarto|poco) de \w+ | medi[oa] (kilo|litro|docena|barra)
+tiendas:
+  - mercad* | supermercad* | super | hipermercad* | tiendas? | \w+erias? | centro comercial | internet | por internet | online | puestos? | mercadillo | mercadona | lidl | en el (barrio|centro)
+comprar:
+  - compr(o|a|amos|ar|e|as|an) | me (llevo|compro) | cojo | cogemos | hago la compra | hacemos la compra | hacer la compra | pido
+pedir_tu:
+  - (me |nos |lo |la )?(puedes|podrias|quieres|querrias|serias) | te (importa*|molesta*|pido|agradec*|ruego) | (me|nos) (haces|dejas|das|traes|pasas|ayudas|prestas|abres|cierras|compras|dices|esperas) | haz(me|nos)? | {orden_tu}
+pedir_usted:
+  - (me |nos |lo |la )?(puede|podria|quiere|querria|seria) | le (importa*|molesta*|pido|agradec*|ruego) | (me|nos) (hace|deja|da|trae|pasa|ayuda|dice|pone) | (disculpe|perdone|digame|ayudeme|expliqueme|repita) | usted | {orden_usted}
+permitido:
+  - (se |te |os )?(puede|pueden) | puedo | puedes | podemos | podeis | (esta|estan) permitid[oa]s? | permit* | dejan
+prohibido:
+  - prohib* | no (se |te |os |me |nos )?(puede|pueden|puedo|puedes|podemos|debe|deben|debes|debemos|permite|permiten|dejan|hay que) | (nadie|nunca|tampoco) (se )?(puede|debe|podemos) | (no (esta|estan) permitid[oa]s?) | esta mal
+superlativo:
+  - (el|la|los|las|lo|mi|mis|su|sus|un[oa]? de l[oa]s|nuestr[oa]) (\w+ ){0,2}(mejor|mejores|peor|peores|mas|menos|mayor|menor) | \w+isim[oa]s? | favorit[oa]s? | preferid[oa]s?
+relacion:
+  - (nos|me|se|te|os) (\w+ )?(llev* | parec* | conoc* | entend* | entiend* | quer* | quier* | ayud* | respet* | pele* | enfad*) | me caen? | me cayo | me caia | somos (\w+ )?(amig*|diferent*|distint*|igual*|parecid*|como|buen*|mejor*|insepar*) | amistad | discut* | confi(o|a|amos) | confianza | (tenemos|hay) (una )?(\w+ )?relacion | relacion
+parecido:
+  - (se|me|nos) parec* | parec* | (igual|iguales|identic[oa]s?|parecid[oa]s?|similar(es)?|clavad[oa]s?) | (es|son|soy) como | ha salido a | (el|la|los|las) mism[oa]s? | tiene (los|el|la|mis?) (\w+ )?de
+se_impersonal:
+  - se (?!(que|me|te|le|les|la|lo|los|las|de|llama|llaman|puede|ha|han|he)( |$))\w+[ae]n? | es (costumbre|tradicion|tipico|habitual|normal) | (la gente|todos|todo el mundo) \w+ | (comemos|cenamos|desayunamos|almorzamos|bebemos|tomamos|celebramos|hablamos|decimos|hacemos|solemos|tenemos)
+poblacion:
+  - millon(es)? | mil | miles | habitantes? | personas | poblacion | viv(en|imos) | somos \w+
+si_no:
+  - si | no | claro* | por supuesto | desde luego | bueno | pues | que va | nada | nunca | siempre | un poco | a veces | depende
+
+# ---------------------------------------------------------------- B1 и дальше: рассказ, просьбы, оценки
+pluscuam:
+  - habia(s|n|mos|is)? (\w+ ){0,3}?{participio} | habia(s|n|mos)? (me |se |lo |la )*{participio}
+conjetura:
+  - habra(n|s)? (\w+ ){0,3}?{participio} | {duda}
+que_subj:
+  - '(que|ojala) (\w+ ){0,5}?{subj}'
+desear:
+  - ojala | (te|os|le|les) dese(o|amos) | dese(o|amos) |  (te |os |le |les )?mand(o|amos) | a ver si | suerte | animo | buen(a|as|os)? (viaje|dia|suerte|semana|fin|noche|noches|provecho|vacaciones|año) | feli(z|ces) | felicidades | cuid(ate|aos|ese) | disfrut(a|ad|en) | pas(alo|adlo|enlo) (muy )?(bien|genial) | recuper(ate|aos|ese) | mejorate | descans(a|ad|e) | igualmente | {que_subj}
+dar_recuerdos:
+  - recuerdos | bes(o|os|itos) | abraz* | salud(a|os|ale|ales|e|ele|ad|adle)? | (dale|dales|dile|diles|dele) \w+ | dar(le|les)? recuerdos | de mi parte
+pedir_que:
+  - (pid(o|e|en)|pedimos|ped(i|ia|iste)|(he|ha|hemos|han) pedido|prefiero|preferimos|quier(o|e|en)|queremos|queria|quisiera|necesit(o|amos|a)|suger*|sugier*|esper(o|amos|a)|ruego|rogamos|gustaria|recomiendo|exij(o|e)|dese(o|a|amos)|agradeceria*|importante|necesario|mejor|dij(e|o|eron)|(he|ha) dicho|dic(e|en|ho)) (\w+ ){0,3}que (\w+ ){0,6}?({subj}|{subj_pasado})
+no_tu:
+  - (no|nunca|ni|jamas|tampoco) ((te|lo|la|los|las|le|les|me|se|nos) )*(?!(eres|sabes|tienes|puedes|quieres|haces|vienes|conoces|entiendes|crees|vives|estas|debes|les|las|ganas|guisantes|mas|tres|antes|ademas|\w+(ias|abas))( |$))\w+(es|as) | prohib* | ni se te ocurra | dej(a|es) de | no (se )?(puedes|debes|hay que|puede|debe|tienes que) | evit(a|es) | cuidado con | sin {infinitivo}
+no_usted:
+  - (no|nunca|ni|jamas|tampoco) ((se|lo|la|los|las|le|les|me|nos) )*(?!(saben|han|estan|son|tienen|quieren|vienen|pueden|hacen|ponen|salen|dicen|caben|viven|leen|comen|abren|entienden|duermen|sirven|suelen|existen|parecen|creen|van|deben|bien|quien|alguien|cierran|quedan|hablan|notan|repiten|necesitan|gustan|funcionan|importan|llegan|\w+(ian|aban|aran|eran))( |$))\w+(en|an) | (no|nunca|ni|tampoco) (se )?{orden_usted} | prohib* | no (se )?(puede|pueden|debe|deben|permite|permiten|admiten) | absteng* | evit(e|en) | no esta permitido
+en_estado:
+  - (esta|estan|estaba|estaban|quedo|quedaron|sigue|siguen|queda|parece|parecen|tengo|tenemos) (\w+ ){0,3}?({participio}|(llen|suci|mojad|rot|sec|vaci|abiert|sueltas?|tort|negr|buen|fe|horribl|nuev|desnud|deshech)[oae]s?|fatal|peor|mal|igual|patas arriba|hecho un \w+|hecha un \w+)
+vivienda:
+  - espacios[oa] | ampli[oa] | modern[oa] | nuev[oa] | reformad[oa] | renovad[oa] | acogedor(a)? | iluminad[oa] | luminos[oa] | solead[oa] | exterior(es)? | interior(es)? | confortable | comod[oa] | tranquil[oa] | silencios[oa] | pequeñ[oa] | grande | gran | bonit[oa] | precios[oa] | amueblad[oa] | equipad[oa] | centric[oa] | limpi[oa] | antigu[oa] | clar[oa] | oscur[oa] | calient[oe] | buen[oa] | \w+isim[oa] | (con|de) (dos|tres|cuatro|una|\d+) (habitaciones|habitacion|dormitorios|metros)
+opuesto_antes:
+  - (la|el|las|los|mi|mis|un|una|este|esta|estos|estas) (\w+ ){1,8}(la|lo|las|los) (\w+ )?(\w+(are|ere|ire|dre|aria|eria|iria|dria|emos|o|oy|e|i)|voy|vamos|quiero|puedo)
+atasco:
+  - atasc* | (hora|horas) punta | trafic* | coches | colas? | obras | carretera* | cortad[oa]s? | lent[oa]s? | evit*
+camino:
+  - gir(a|as|e|es|ar) | sig(a|ue|ues|as) | seguir | coge* | coj* | tom(a|as|ar|es) | ve | ven | vete | vamos | sal | sales | cruz* | izquierda | derecha | rect[oa] | calle | callejon | autopista | autovia | carretera | salida | rotonda | plaza | avenida | (a pie|andando) | metro | autobus | esquina | semaforo | pas(a|as|e) | camin(a|ar|o) | sub(e|es) | baj(a|as)
+aparcar:
+  - aparc* | aparqu* | estacion* | parking | sitio | acera | garaje* | zona azul | multa* | dej(a|es|ar) (el|tu) (coche|auto)
+atencion:
+  - fij(ate|ese|aos) | cuidado | ojo | mira | prudent* | despacio | atent[oa] | atencion | ten en cuenta | recuerda | vigila | con (calma|cuidado) | acuerdate
+sustituir:
+  - (en|a) (lugar|vez|cambio) de* | (se |lo |la )?(puede*|puedes) | sustitu* | reemplaz* | cambi* | secret* | truco* | si no (hay|tienes|tengo|teneis) | tambien | (us|pus|utilic|ech)e | tambien vale | por (otr[oa]|\w+)
+partes:
+  - medi[oa]s? | mitad | tercio | cuartos? | \d+ | dos | tres | cuatro | (ciento|cien|trescientos|doscientos|quinientos) \w*
+sabor:
+  - sab(e|en|ia|ian) (\w+ )?a | sabor* | sabros[oa]s? | ric[oa]s? | delicios[oa]s? | tiern[oa]s? | agri[oa]s? | sos[oa]s? | insipid[oa]s? | salad[oa]s? | dulces? | picantes? | amarg[oa]s? | acid[oa]s? | fri[oa]s? | calientes? | fresc[oa]s? | jugos[oa]s? | crujientes? | quemad[oa]s? | sec[oa]s? | dur[oa]s? | magnific[oa]s? | extraordinari[oa]s? | exquisit[oa]s? | perfect[oa]s? | buen[oa]s? | mal[oa]s? | horribles? | \w+isim[oa]s?
+ambiente:
+  - ambiente* | musica | ruido* | sitio | lugar | local | mesas? | terraza | decor* | luz | luces | acogedor* | tranquil[oa] | salon | vistas? | limpi[oa] | suci[oa] | llen[oa] | vaci[oa] | elegante | moderno | pequeñ[oa] | bonit[oa] | gente
+servicio:
+  - trat(o|an|aron|aban) | camarer[oa]s? | servici* | sirv* | amabl* | aten(cion|t[oa]s?|di\w+|did[oa]s?|der) | atiend* | personal | simpatic[oa]s? | antipatic[oa]s? | rapid[oa]s? | lent[oa]s? | dueñ[oa] | educad[oa]s? | cociner[oa] | esper(ar|amos|e)
+dudar:
+  - '{duda} | no (es|era|parece) (verdad|cierto|posible|probable|asi|para tanto) | imposible | mentira | no (me )?(lo )?(creo|pienso|creemos) | no puede ser | que va | no estoy (muy |tan |nada )?(segur[oa]|convencid[oa]) | no hay (pruebas|razon) | es fals[oa] | (es |son )?(un )?(rumor|tonteria|exageracion)(es)? | no me parece* | dificilmente'
+excl:
+  - '{exclamacion} | {superlativo}'
+afirmar_hecho:
+  - (es|era|esta) (\w+ )?(verdad|ciert[oa]|obvio|evidente|segur[oa]|clar[oa]|demostrado) | se que | sabemos que | la verdad es | de verdad | confirmo | reconozco | admito | si que | claro que | por supuesto | (eso )?si | en efecto | efectivamente | tienen razon
+negar_hecho:
+  - (no|tampoco) (es|era|son) (\w+ )?(verdad|cierto|asi|un|una|ningun\w*) | es (fals[oa]|mentira|un rumor|una tonteria) | (es|son) (mentiras?|rumores|tonterias) | nunca (he|fui|he sido) | no (\w+ ){0,2}(tengo|soy|fui|he|duermo|hay|era) | (no|ni) \w+ (sino|solo) | desmiento | niego
+sino:
+  - no (\w+ ){1,10}(sino|solo|es|son|sera) | no .*(sino|pero) | en realidad | la verdad es | al contrario | solo | (es|son) (fals[oa]s?|mentira)
+conector:
+  - (en|por) (primer|segundo|ultimo|tercer) lugar | primero | segundo | para empezar | {adicion} | {contraste} | {conclusion} | {motivo} | al menos | mientras
+postura:
+  - (a|en) (favor|contra) | de acuerdo | apoy(o|amos) | {opinion} | defiend* | prefier* | estoy por
+defender:
+  - es (cierto|verdad) que | entiendo | eso si | ventajas? | desventajas? | argument* | {concesion}
+cita_votar:
+  - vot* | acuerdo | acordad* | acord(o|amos|aron) | mayoria | decid* | decisi* | aprob* | elegi* | resolvi* | al final | se (hara|abrira|cerrara)
+cuando_subj:
+  - '(cuando|en cuanto|hasta que|antes de que|despues de que|tan pronto como|una vez que|mientras|siempre que|el dia que) (\w+ ){0,5}?{subj}'
+viaje_problema:
+  - huelga* | retras* | tard(e|o|amos|aba|o|aron) | tarde | perd(i|imos|io|ido) | esper* | cancel* | romp* | rot[oa] | averi* | problema* | no (sale|salio|habia|hay|llego|llega|funciona*|pude|pudimos) | por desgracia | mala suerte | robaron | olvid* | equivoc* | atasc* | tormenta | cerrad[oa]
+aprovechar:
+  - aprovech(e|amos) | {pasado_yo} | {gerundio} | mientras
+avisar:
+  - avis* | llam* | escrib* | mand* | mensaje* | (te|os|le|les) (digo|dire|cuento|contare|confirmo|enviare|envio) | movil | telefono | esperame | espereme | esper* | no me esperes
+equipaje:
+  - maleta* | consigna | mochila* | equipaje* | bolso* | bolsa* | bulto* | nada que facturar | factur*
+busco_que:
+  - (busc(o|amos)|necesit(o|amos)|quier(o|e)|queremos|quisiera|me gustaria|prefiero|se busca) (\w+ ){1,7}?(que|con|sin|capaz|para)
+condicion:
+  - que (no )?(\w+ ){0,3}\w*(a|e|an|en) | (con|sin|para) \w+ | (limpi|ordenad|tranquil|seri|simpatic|amable|responsabl|puntual|educad|barat|bonit|comod|modern|abrigad|pequeñ|sencill)[oae]s? | no fumador(a)? | capaz de
+como_quieras:
+  - (lo que|cuando|donde|como|el que|todo lo que|con quien|cuant[oa]s?|a la hora que|hasta que|si) (te |tu |lo |la |se )*(quieras|quieres|puedas|necesites|encuentres|digas|guste|apetezca|prefieras|haga falta|desees|veas|parezca) | (puedes|pueden|puede) \w+ | estas en tu casa | {orden_tu} | sin problema | libremente
+gustar_ropa:
+  - '{bueno} | {malo} | ridicul[oa] | corriente | elegan* | anticuad[oa] | original | sencill[oa] | clasic[oa] | de moda | moderno | favorec* | (te|me) (qued*|sient*) | parec* | atrevid[oa]'
+sin_igual:
+  - no (hay|tengo|conozco|encuentro|existe|he (visto|encontrado|tenido)|vi|queda|venden|encontre) (\w+ ){0,3}?(nad(a|ie)|ningun*|otr[oa]s?|igual|iguales|parecid[oa]|como) | {superlativo} | unic[oa] | especial | irrepetible | nunca (he|vi) (\w+ )?\w+ | (nada|ninguno|ninguna) (\w+ ){0,3}(igual|parecido|asi|como|me|era)
+dar_a:
+  - (se )?(l[oa]s? )?(dar(e|ia)|regalar(e|ia)|dejar(e|ia)|prestar(e|ia)|vender(e|ia)) | alguien | nadie | a mi \w+ | para mi \w+ | regal* | dar(sel[oa]s?|l[oa]s?|le) | hered*
+ropa_estado:
+  - apriet* | qued* | rot[oa]s? | romp* | estropead* | cremallera | boton* | agujero* | cintura | manch* | (me|le) (esta|estan|va|van|sienta|sientan) | grande | pequeñ[oa] | estrech* | anch* | cort[oa] | larg[oa] | gastad[oa] | viej[oa] | como nuev[oa] | encog* | arregl* | cos(i|ido|er) | perd* | perfect* | lav*
+regatear:
+  - '\d+ | (diez|quince|veint\w*|treinta|cuarenta|cincuenta|sesenta)( y \w+)? | (le |te )?doy | contado | suelto | euros? | car[oa] | descuento | rebaj* | mas barat[oa] | precio | (lo |la )?dejas?'
+contactar:
+  - llam* | escrib* | telefono | chat | mensaje* | contact* | avis* | corre* | cuando (querais|quieras|quiera) | numero | movil | whatsapp | telegram | decidme | dime
+llevo_ger:
+  - (llev(o|amos|a)) (\w+ ){0,7}?{gerundio} | (hace|desde hace) (\w+ ){1,5}(que )?\w+ | desde \w+ | llev(o|amos) (\w+ ){0,4}(años?|meses|mes|semanas?|dias?|aqui)
+sin_hacer:
+  - (llev(o|amos|a)) (\w+ ){0,7}?sin | (hace|desde hace) (\w+ ){1,6}que (ya )?no | (hace|desde hace) (mucho|tiempo|años) | no (\w+ ){1,5}desde | desde (\w+ ){1,5}no | ya no | hace (\w+ ){1,5}(la ultima vez|no)
+oficio:
+  - '{profesion} | es \w+(ero|era|or|ora|ista|ario|aria|ente|enta|ogo|oga|ico|ica|ado|ada) | \w+(ero|era|ista|ologo|ologa) | (es|soy|era) (medic|abogad|secretari|enfermer|jef|obrer|emplead|dueñ|director|profesor|maestr)\w*'
+tarea:
+  - se (encarg* | dedic* | ocup*) | (trabaj|vend|hac|llev|arregl|escrib|enseñ|cur|cocin|conduc|ayud|dirig|cuid|constru|repar|limpi|diseñ|program|atiend|atend|corrig|traduc|organiz|cort|pint|hace|fabric|investig|prepar|sirv|serv)(a|e|ia|aba|an|en|ian|aban|o|uye|ye) | da clases? | es responsable | su trabajo (es|consiste) | esta jubilad[oa]
+dejar:
+  - dej(e|o|amos|aron) de | (he|ha|hemos|han) dejado de | ya no
+cambio:
+  - (se|me|nos|te) (\w+ )?(hizo|hicieron|hice|hicimos|volvi(o|eron|mos)?|puso|pusieron|puse|quedo|quedaron|quede|convirtio|convirtieron|converti|transformo|hecho|vuelto|quedado|puesto|convertido|transformado|acostumbr\w+) | lleg(o|ue|aron) a ser | (ha|he|han|hemos) (cambiado|mejorado|crecido|madurado|aprendido|llegado a ser|acabado) | cambi(o|e|aron|amos) | (ahora|hoy) (\w+ )?(es|soy|esta|estoy|trabaja|vive|tiene|son) | acabo (de|siendo|\w+ndo) | (es|soy|son) (ahora|ya) | termino (de|siendo|\w+ndo)
+pasivo:
+  - (fue|fueron|ha sido|han sido|era|eran|sera|es|son|esta|estan) (\w+ ){0,2}?{participio} | {participio} (por|en|hacia)
+epoca:
+  - (en|desde|hacia|hasta|durante|a partir de|antes de|alrededor de|para|entre) (el |los |las |la )?(año |años |siglo )?(\d{2,4}|mil \w+|dos mil\w*|siglo \w+|\w+enta|\w+einte|edad media|epoca|guerra|ese|aquel|entonces|hoy) | siglos? | hace (\w+ ){1,4}(años|siglos) | desde | hasta | hacia | durante | a partir de | a lo largo de* | (a )?(principios|finales|mediados) de | en \d{4} | \d{4} | medieval | despues de la guerra
+trama:
+  - (se )?trat(a|aba) (de|sobre)* | habla(ba)? (de|sobre) | cuenta | cuentan | narra | la historia | una historia | es sobre | va (de|sobre) | relata | describe | (el|la) (protagonista|personaje)* | empieza* | en (el|la) (pelicula|libro|obra|novela|serie)
+obra:
+  - peli* | libro* | obra* | novela* | serie* | capitulo* | episodio* | temporada* | teatro | concierto* | cuento* | documental* | musical* | comedia* | drama* | espectaculo* | ballet | opera | dibujos animados | poema* | autor* | director* | actor* | actriz*
+
+# ---------------------------------------------------------------- B2
+subj_pasado:
+  - (?!(para|cara|clara|rara|era|eran|eramos|espera|esperas|esperan|primera|manera|madera|cartera|escalera|nevera|carretera|compara|prepara|separa|cualquiera|quiera|quieras|quieran|camara|entera|tercera|ese|clase|frase|base|pase|pasen|case|repase|interese|interesen|frontera|acera|bandera|pulsera|cafetera|soltera|ligera|sincera|verdadera|enfermera|cocinera|camarera|avara|declara|dispara)( |$))\w+(ara|era|ase|ese)(s|n|mos|is)? | fuera(s|n|mos)? | fuese(s|n|mos)?
+si_irreal:
+  - si (\w+ ){0,8}?{subj_pasado}
+como_si:
+  - como si (\w+ ){0,8}?{subj_pasado}
+cama:
+  - cam(a|as|ita) | dorm* | duerm* | descans* | sueño
+tambien:
+  - tambien | tampoco | ademas
+subj:
+  - '(?!(entre|este|ese)( |$))(abr|abraz|acab|acept|acerc|acompañ|agradezc|anim|apag|aprovech|apunt|arregl|avis|ayud|bail|baj|bañ|bes|busqu|cambi|camin|cant|cas|cen|cocin|compr|compart|contest|cruc|cuid|dej|desayun|descans|disfrut|ech|encant|enfad|enseñ|entr|envi|escuch|esper|estudi|explic|explique|faltai?|falt|firm|funcion|gan|grit|guard|gust|habl|import|intent|invit|lav|levant|limpi|llam|llegu|llen|llev|mand|mejor|mir|mold|mont|mud|necesit|olvid|pagu|par|pas|peg|perdon|preocup|pregunt|prepar|present|prest|prob|qued|quit|recuper|regal|reserv|respet|sac|saqu|salud|salv|son|solucion|tard|teng|termin|tir|tom|toqu|trabaj|us|utilic|viaj|visit|acost|alegr|enamor|expliqu|apagu|coloqu|apart|aparqu|dibuj|empuj|equivoqu|ensay|fij|fum|gast|jub|jugu|mezcl|pint|practiqu|public|publiqu|reform|relaj|repas|respir|sient|aliment|aument|celebr|enfri|estropic|estropee|marche|march|molest|not|plante|pong|quem|rob|tap|vot|cuent|encuentr|acuerd|muestr|prueb|suen|vuel|juegu|piens|cierr|empiec|calient|despiert|recuerd|recomiend|comienc|rieg|riegu|niev)e(s|n|mos|is)?'
+  - '(com|beb|viv|le|cre|abr|escrib|sub|recib|aprend|corr|met|vend|romp|descubr|part|asist|discut|decid|permit|cumpl|comprend|deb|sab|ocurr|exist|insist|compart|cubr|cos|sorprend|sufr|reun|haz|barr|promet|respond|depend|ofend|pued|quier|entiend|enciend|pierd|vuelv|devuelv|muev|duel|lluev|resuelv|sient|minti|mient|divirt|prefier|sinta|duerm|muer|teng|veng|hag|dig|pong|salg|traig|caig|oig|valg|sig|consig|pid|sirv|repit|vist|despid|eli|elij|coj|recoj|escoj|proteg|protej|conozc|parezc|crezc|nazc|ofrezc|agradezc|merezc|desaparezc|conduzc|produzc|traduzc|se|hay|vay|sep|ve|desped|ri|sonri|huy|construy|incluy|haya)a(s|n|mos|is)? | este | estes | esten | estemos | esteis | des | den | de (dinero|algo|un|una|el|la|los|las|tiempo|igual|miedo)'
+exclamacion:
+  - que (bien|mal|pena|rabia|suerte|horror|susto|asco|lastima|calor|frio|risa|ilusion|alegria|envidia|verguenza|vergüenza|hambre|sed|sueño|miedo|desastre|dia|noche|noticia|cosa|ganas|va|raro|rico|guay|chulo|fuerte|locura|maravilla|alivio|casualidad|sorpresa|barbaridad|paciencia|ruido|olor|vista|vistas|casa|ojos|cielo|sol|mar|frase|historia|gente|gracia|lio|follon|nervios) | que \w+ (mas|tan) \w+ | que ({adj_forma}|{bueno}|{malo}|{caracter}|\w+(oso|osa|osos|osas|ido|ida|ado|ada|able|ible|ables|ibles|isimo|isima|eza|ito|ita|encia|ancia|ante|ente)) | que (\w+ )?{adj_forma} | cuant[oa]s? \w+ | menud[oa]s? \w+ | como (me|te|le|nos|os|les|llueve|duele|huele|suena|pica|pesa|brilla|cambia|canta|quema|se nota) | lo (\w+ ){1,3}que (es|era|esta|fue|son|eran|estoy|estas|has|ha|me|te|se|canta|habla|cocina) | vaya | madre mia | dios mio | increible | no me lo (puedo )?cre* | por fin | hala | ostras | jo | uf | ay
+presente:
+  - es | son | soy | esta | estan | hay | va | van | tiene | tienen | viene | vienen | hace | hacen | dice | dicen | pone | ponen | sale | salen | puede | pueden | quiere | quieren | sabe | saben | ve | ven | da | dan | sigue | siguen | vuelve | vuelven | muere | mueren | nace | nacen | crece | crecen | conoce | conocen | pierde | pierden | empieza | empiezan | encuentra | encuentran | cuenta | cuentan | cierra | cierran | duerme | duermen | pide | piden | sirve | sirven | cae | caen | trae | traen | huye | huyen | construye* | oye | oyen | siente | sienten | vive | viven | come | comen | bebe | beben | abre | abren | escribe | escriben | sube | suben | recibe | reciben | aprende | aprenden | lee | leen | cree | creen | corre | corren | vende | venden | rompe | rompen | descubre* | parte | parten | decide | deciden | esconde* | cose | cosen | existe | existen | sufre | sufren | parece | parecen | aparece* | desaparece* | permanece* | ocurre | sucede | recoge* | se llama | se casan? | se queda | se quedan
+  - (acab|alquil|and|arregl|ayud|baj|busc|cambi|camin|cant|celebr|cen|cocin|compr|contest|cruz|cuid|dej|descans|despiert|emigr|enamor|enseñ|entr|entreg|enferm|escap|escuch|esper|estudi|explic|firm|funcion|gan|grit|guard|habl|invit|jueg|jubil|llam|lleg|llen|llev|llor|mand|march|mir|mont|mud|mur|necesit|olvid|pag|pas|pint|plant|pregunt|prepar|public|qued|quit|recuerd|regal|regres|retir|sac|salud|salv|separ|sient|suen|termin|tir|toc|tom|trabaj|traslad|us|viaj|visit)an?
+defecto:
+  - pesad[oa] | tacañ[oa] | vag[oa] | egoist* | celos[oa] | orgullos[oa] | cabezot[ao] | terc[oa] | despistad[oa] | impuntual* | desordenad[oa] | gruñon* | mandon* | mentiros[oa] | cotill* | quejic* | perezos[oa] | maleducad[oa] | torpe* | impaciente* | ansios[oa] | nervios[oa] | timid[oa] | aburrid[oa] | presumid[oa] | antipatic[oa] | bord[eo]

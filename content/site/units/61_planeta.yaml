@@ -240,10 +240,12 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "ir + герундий"
+                - label: 'что постепенно меняется: va subiendo…'
                   re: "\\b(voy|vas|va|vamos|van) \\w+ndo\\b"
-                - label: "cada vez"
+                  also: '(voy|vas|va|vamos|van|estoy|esta|estan|estamos|sigue|siguen) (\w+ ){0,3}?{gerundio} | poco a poco | cada (vez|dia|año) | sub* | baj* | cambi* | mejor* | crec*'
+                - label: 'постепенность: cada vez más…, poco a poco…'
                   re: "\\bcada vez\\b"
+                  also: 'cada (vez|dia|año|mes|semana) | poco a poco | gradualmente | (mas y mas|menos y menos) | (voy|va|vamos|van) (\w+ ){0,3}?{gerundio} | (mas|menos) \w+ que (antes|el año pasado)'
               sample: "Mi barrio va cambiando: ya no quedan zapateros. Los precios suben y cada vez como menos queso. Eso sí, mi español va mejorando: ya entiendo los chistes, pero no me río."
               sample_ru: "Мой район понемногу меняется: сапожников уже не осталось. Цены растут, и сыра я ем всё меньше. Зато мой испанский улучшается: шутки я уже понимаю, но не смеюсь."
 
@@ -668,12 +670,16 @@ lessons:
               words: [8, 40]
               sentences: 2
               checks:
-                - label: "re- или des-"
+                - label: 'переделать или разобрать: rehacer, deshacer…'
                   re: "\\b(rehacer|rehago|releer|reutilizar|reciclar|recuperar|reducir|deshacer|deshago|deshecho|desaparecer|descansar)\\b"
-                - label: "ещё раз"
+                  also: '(volver(ia)? a|otra vez|de nuevo) \w* | (re|des)\w+(ar|er|ir|o|ado|ido|cho|ria|aria)(l[oae]s?)? | desempaquet* | deshac* | rehac* | reform* | renov* | repar* | restaur* | repet* | rehar* | deshar* | desmont*'
+                - label: 'и второе действие: rehacer… deshacer…'
                   re: "\\b(re|des)\\w+(.|\\n)*\\b(re|des)\\w+"
-                - label: "слово на -ción"
+                  also: '(volver(ia)? a|otra vez|de nuevo) \w* | (re|des)\w+ | cambiar(ia)? | arregl* | orden* | quit*'
+                  times: 2
+                - label: 'что именно: la habitación, la comida…'
                   re: "\\w+cion(es)?\\b"
+                  also: '\w+cion(es)? | (la|el|mi|los|las|mis) (?!(que|cual|vez|dia|hotel)( |$))\w+'
               sample: "Quiero rehacer mi habitación y deshacer una caja que lleva tres años cerrada. Creo que dentro está la solución a todo, o el horno de mi tía."
               sample_ru: "Хочу переделать комнату и разобрать коробку, которая три года стоит закрытой. Думаю, внутри решение всех проблем — или тётина духовка."
 
@@ -1348,8 +1354,11 @@ lessons:
               checks:
                 - label: seguir
                   re: "\\bsig(o|ue|uen)\\b"
+                  mean: [todavia]
                 - label: "andar или llevar"
                   re: "\\b(anda|andan|lleva|llevan) (\\w+ ){0,4}\\w+ndo\\b"
+                  mean: [habito]
+                  also: '(anda|andan|lleva|llevan|va|vive|esta|se pasa) (\w+ ){0,6}?{gerundio} | siempre'
               sample: "Mi vecino sigue tocando la trompeta a las siete. Sigue sin devolverme la escalera y anda diciendo que es suya. Lleva seis años viviendo aquí y todavía me llama Pepe. No me llamo Pepe."
               sample_ru: "Мой сосед всё ещё играет на трубе в семь утра. Он до сих пор не вернул мне лестницу и всем рассказывает, что она его. Он живёт тут шесть лет и всё ещё зовёт меня Пепе. Меня зовут не Пепе."
 
@@ -2311,10 +2320,15 @@ lessons:
               checks:
                 - label: "обращение"
                   re: "\\bestimad[oa]\\b"
+                  mean: [saludo_formal]
                 - label: "проблема"
                   any: [sigue, siguen, seguimos, falta, faltan, contamina, basura, ruido, contenedor, contenedores, espacio]
+                  mean: [problema, todavia]
+                  also: 'contamin* | basura* | contenedor* | espacio | no hay | hay | farola* | luz | arbol* | banco*'
                 - label: "просьба"
                   re: "\\b(pedimos|pido|queremos|necesitamos|rogamos|solicitamos|quiero|necesito)\\b"
+                  mean: [pedir_que, peticion]
+                  also: 'pid* | ped* | quer* | necesit* | solicit* | rog* | ruego'
               sample: "Estimado señor alcalde: En nuestro patio hay tres contenedores y ningún árbol. La luz sigue sin funcionar desde marzo. Pedimos dos bancos, un árbol y una respuesta."
               sample_ru: "Уважаемый господин мэр! В нашем дворе три контейнера и ни одного дерева. Свет не работает с марта. Просим две скамейки, одно дерево и один ответ."
 
@@ -2380,16 +2394,24 @@ lessons:
               checks:
                 - label: "перемена"
                   re: "\\bcada vez\\b|\\b(va|van|ira|iran|iremos|vamos) \\w+ndo\\b"
+                  also: 'cada (vez|dia|año) | (va|van|ira|iran|iremos|vamos|esta|estan) (\w+ ){0,3}?{gerundio} | poco a poco | aument* | crec* | empeor* | cambi*'
                 - label: "всё ещё"
                   re: "\\b(sigue|siguen|seguimos|seguir)\\b"
+                  mean: [todavia]
                 - label: "меры"
                   re: "\\b(propongo|podemos|hay que|vamos a|necesitamos|quiero que|es necesario)\\b"
+                  mean: [propuesta, consejo]
+                  also: 'prop* | debe(mos|riamos)? | podemos | vamos a | necesit* | quiero que | pondremos | {futuro}'
                 - label: "цель"
                   re: "\\bpara (que )?\\w+"
+                  mean: [fin]
                 - label: "последствие"
                   any: [consecuencia, consecuencias, "si no", riesgo, "habrá", tendremos, "por eso"]
+                  also: 'consecuencia* | si (no|seguimos|nadie|todo) \w* | riesgo* | peligro* | de lo contrario | por eso | entonces | {futuro}'
                 - label: "экология"
                   any: [basura, reciclar, reutilizar, vidrio, "plástico", "energía", agua, luz, contenedor, contenedores, "árboles", reducir, contaminar]
+                  mean: [naturaleza]
+                  also: 'basura* | recicl* | reutiliz* | vidrio | plastic[oa]s? | papel | energia | agua | luz | contenedor* | reduc* | contamin* | medio ambiente | aire | ecolog* | residuo* | verde* | planta*'
               sample: "Vecinos: Cada vez gastamos más luz en la escalera y seguimos sin saber por qué. Yo sí lo sé: las bombillas son de 1985 y están encendidas día y noche, como mi tío. Propongo dos medidas. Primero, cambiar las bombillas para reducir el gasto. Segundo, poner un contenedor de vidrio en el patio para que nadie baje las botellas en pijama. Si no hacemos nada, tendremos que pagar el doble y yo seguiré escribiendo cartas. Con este plan, el gasto irá disminuyendo y mis cartas también."
               sample_ru: "Соседи! Мы тратим всё больше света на лестнице и всё ещё не знаем почему. Я-то знаю: лампочки 1985 года и горят день и ночь, как мой дядя. Предлагаю две меры. Во-первых, сменить лампочки, чтобы сократить расход. Во-вторых, поставить во дворе контейнер для стекла, чтобы никто не выносил бутылки в пижаме. Если ничего не делать, придётся платить вдвое больше, а я продолжу писать письма. С этим планом расход понемногу уменьшится — и мои письма тоже."
 
@@ -2614,8 +2636,12 @@ lessons:
                 checks:
                   - label: "цель или причина"
                     re: "\\b(para|para que|porque|así|asi)\\b"
+                    mean: [motivo, fin]
+                    also: 'porque | asi'
                   - label: "польза"
                     any: ["niños", abejas, "árboles", contamina, "contaminación", flores, "medio ambiente", sombra, aire, verde, vecinos, comer, tomates]
+                    mean: [naturaleza]
+                    also: 'niñ[oa]s | abeja* | contamin* | medio ambiente | sombra | aire | verde* | vecin[oa]s | com(er|ida) | tomate* | barrio | verdura* | salud | bonit[oa] | jug* | precios[oa]'
                 sample: "Para que los niños vean de dónde vienen los tomates y para que vuelvan las abejas."
                 sample_ru: "Чтобы дети увидели, откуда берутся помидоры, и чтобы вернулись пчёлы."
             - say: "¿Y dónde aparco yo? | А я где машину поставлю?"
@@ -2639,6 +2665,8 @@ lessons:
                 checks:
                   - label: "кто и когда"
                     any: [yo, nosotros, vecinos, "niños", "señora", "Paquita", cada, veces, "día", "días", semana, lunes, "mañana", tarde, todos]
+                    mean: [cuando_sera, persona, habito]
+                    also: 'yo | nosotr[oa]s | vecin[oa]s | niñ[oa]s | todos | cada (dia|semana|lunes|vez) | por turnos | (una|dos|tres) veces'
                 sample: "Yo las riego los lunes y la señora Paquita, todos los demás días."
                 sample_ru: "Я поливаю по понедельникам, а сеньора Пакита — во все остальные дни."
             - say: "De acuerdo. Pero el volante no me lo toquen. | Согласен. Но руль не трогать."
@@ -2655,14 +2683,23 @@ lessons:
               checks:
                 - label: "решение"
                   re: "\\b(hemos decidido|vamos a|haremos|pondremos|plantaremos|habra|ponemos)\\b"
+                  mean: [futuro, cita_votar]
+                  also: 'ponemos | acord*'
                 - label: "деньги"
                   any: [euros, gastar, gasto, comprar, compraremos, medios]
+                  mean: [dinero]
+                  also: 'medios'
                 - label: "правила"
                   re: "\\b(no \\w+|hay que|por favor|prohibido|se puede|se pueden)\\b"
+                  mean: [prohibido, permitido, no_usted]
+                  also: '(no \w+ | hay que | por favor | prohib* | debemos | deben | tenemos que) | {imperativo}'
                 - label: "постепенно"
                   re: "\\b(va|van|ira|iran|iremos|vamos) \\w+ndo\\b|\\bcada vez\\b"
+                  also: 'cada (vez|dia|mes|año) | (va|van|ira|iran|iremos|vamos) (\w+ ){0,3}?{gerundio} | poco a poco | con el tiempo | gradualmente'
                 - label: "экология"
                   any: [agua, basura, reciclar, reutilizar, vidrio, contenedor, "plástico", huerto, "árboles", flores]
+                  mean: [naturaleza]
+                  also: 'basura* | recicl* | reutiliz* | vidrio | plastic[oa]s? | papel | energia | agua | luz | contenedor* | reduc* | contamin* | medio ambiente | residuo* | planta*'
               sample: "Vecinos: Hemos decidido hacer un huerto en el patio. Con los quinientos euros compraremos tierra, dos árboles y una mesa. El coche de don Antonio será el primer jardín con volante de la ciudad. Por favor, reutilicen las botellas para regar y no malgasten el agua. El vidrio, en su contenedor; los pianos, no. Al principio parecerá poco, pero cada mes habrá más verde y menos ruido. La gente irá bajando, ya lo verán. Primer trabajo: el sábado a las diez. Traigan guantes."
               sample_ru: "Соседи! Мы решили сделать во дворе огород. На пятьсот евро купим землю, два дерева и стол. Машина дона Антонио станет первым в городе садом с рулём. Пожалуйста, используйте бутылки для полива и не тратьте воду зря. Стекло — в свой контейнер; пианино — нет. Сначала покажется, что это мало, но с каждым месяцем будет больше зелени и меньше шума. Люди понемногу начнут спускаться, вот увидите. Первая работа — в субботу в десять. Захватите перчатки."
 

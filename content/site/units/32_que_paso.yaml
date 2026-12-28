@@ -241,8 +241,10 @@ lessons:
               checks:
                 - label: "обстановка: era, estaba, había, llovía…"
                   re: "\\b\\w+(aba|abas|aban|ábamos)\\b|\\b(era|eras|eran|éramos|iba|ibas|iban|íbamos|había|tenía|tenías|tenían|teníamos|vivía|vivías|vivían|vivíamos|hacía|hacían|hacíamos|quería|podía|sabía|salía|salíamos|comía|comíamos|veía|veían|veíamos|leía|escribía|llovía|prefería|dormía|volvía|volvíamos|conocía|ponía|corría|corríamos|bebía|aprendía)\\b"
+                  mean: [imperfecto]
                 - label: "событие: perdí, llegué, fui, vi…"
                   any: [fui, fue, fuimos, fueron, estuve, estuvo, tuve, tuvo, hice, hizo, vi, vio, vimos, dije, dijo, pude, vine, vino, perdí, perdió, perdimos, llegué, llegó, salí, salió, salimos, empecé, empezó, encontré, encontró, olvidé, olvidó, llamé, llamó, volví, volvió, pasó, compré, tomé]
+                  mean: [pasado]
               sample: "Era lunes y llovía mucho. No tenía paraguas, perdí el autobús y llegué a la oficina muy mojada."
               sample_ru: "Был понедельник, шёл сильный дождь. Зонта у меня не было, я опоздала на автобус и пришла на работу совсем мокрая."
     quiz:
@@ -364,6 +366,7 @@ lessons:
               checks:
                 - label: "estaba + герундий: estaba cocinando…"
                   re: "\\b(estaba|estábamos)\\b \\w+(ando|iendo|yendo)\\b"
+                  also: '(estaba|estabamos) (\w+ ){0,3}?{gerundio}'
               sample: "Ayer a las ocho estaba cocinando. Mientras cocinaba, me llamó mi madre y hablamos media hora."
               sample_ru: "Вчера в восемь я готовил ужин. Пока я готовил, позвонила мама, и мы полчаса разговаривали."
     quiz:
@@ -588,12 +591,14 @@ lessons:
               words: [20, 80]
               sentences: 3
               checks:
-                - label: "начало: un día, el sábado pasado, ayer…"
+                - label: 'начало: un día, ayer, una vez…'
                   any: [un día, el sábado pasado, ayer, una vez, el verano pasado, el año pasado]
+                  mean: [cuando_paso]
                 - label: "поворот: de repente"
                   any: [de repente]
-                - label: "конец: al final, por fin, entonces"
+                - label: 'конец: al final, por fin…'
                   any: [al final, por fin, entonces]
+                  mean: [final]
               sample: "Un día estaba en el parque con mi perro. Hacía sol y había mucha gente. De repente, mi perro vio un gato y se fue corriendo. Lo busqué una hora y, al final, lo encontré en casa de mi vecina."
               sample_ru: "Однажды я был в парке с собакой. Светило солнце, народу было много. Вдруг пёс увидел кошку и убежал. Я искал его час и в итоге нашёл у соседки."
     quiz:
@@ -707,10 +712,12 @@ lessons:
               words: [15, 70]
               sentences: 2
               checks:
-                - label: "реакция: ¡Qué mala suerte!, ¡Qué susto!, ¡Menos mal!"
+                - label: 'реакция: ¡Qué mala suerte!, ¡Qué susto!…'
                   any: [qué mala suerte, qué susto, menos mal]
+                  mean: [que_mal, que_bien]
                 - label: "ваш случай: что случилось (perdí, me caí, llegué…)"
                   any: [fui, fue, estuve, tuve, hice, vi, perdí, perdió, llegué, llegó, salí, olvidé, me dormí, me caí, se rompió, no sonó, pasó, encontré]
+                  mean: [pasado]
               sample: "¡Qué mala suerte, Tom! A mí también me pasó una vez: me dormí y perdí el tren a Sevilla. Al final llegué tarde, pero por suerte mis amigos me esperaron."
               sample_ru: "Как не повезло, Том! Со мной тоже однажды такое было: я проспал и опоздал на поезд в Севилью. В итоге приехал поздно, но, к счастью, друзья меня дождались."
 
@@ -872,6 +879,7 @@ lessons:
                 checks:
                   - label: "что случилось: me caí, perdí, vi…"
                     any: [me caí, perdí, vi, se rompió, llegué, encontré, olvidé, tuve, fui, pasó, me robaron]
+                    mean: [pasado]
                 sample: "Sí, mientras corría, me caí en la calle."
                 sample_ru: "Да, пока я бежал, я упал на улице."
             - say: "¡Qué susto! ¿Y estás bien? | Вот это испуг! Ты в порядке?"
@@ -893,10 +901,13 @@ lessons:
               checks:
                 - label: "обстановка: estaba, había, hacía…"
                   re: "\\b\\w+(aba|abas|aban|ábamos)\\b|\\b(era|eran|había|hacía|tenía|tenían|llovía|iba|íbamos)\\b"
+                  mean: [imperfecto]
                 - label: "события: fui, vi, perdí, encontré…"
                   any: [fui, fue, fuimos, estuve, tuve, hice, vi, vimos, perdí, perdió, llegué, llegó, salí, olvidé, encontré, encontró, me caí, se cayó, se rompió, llamé, volví, pasó, me robaron, sonó]
-                - label: "связки: de repente, entonces, al final, por suerte"
+                  mean: [pasado]
+                - label: 'связки: de repente, entonces, al final…'
                   any: [de repente, entonces, al final, por fin, por suerte]
+                  mean: [giro, final]
               sample: "El verano pasado estaba de vacaciones en Málaga. Un día, mientras nadaba en el mar, de repente vi que mi bolso ya no estaba en la playa. Entonces fui a la policía. Por suerte, un chico encontró el bolso y lo llevó allí. Al final, solo fue un susto."
               sample_ru: "Прошлым летом я отдыхал в Малаге. Однажды, пока я плавал в море, вдруг увидел, что моей сумки на пляже больше нет. Тогда я пошёл в полицию. К счастью, один парень нашёл сумку и отнёс её туда. В итоге я просто испугался."
 

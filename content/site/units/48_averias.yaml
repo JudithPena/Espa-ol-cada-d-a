@@ -255,6 +255,8 @@ lessons:
               checks:
                 - label: "вежливая просьба"
                   re: "\\b(podria|importaria|tendria|vendria|costaria|gustaria)\\b"
+                  mean: [peticion, condicional]
+                  also: 'seria'
               sample: "Buenos días. Mi lavadora no funciona desde ayer. ¿Podría venir mañana por la tarde? ¿Cuánto costaría más o menos?"
               sample_ru: "Добрый день. Моя стиральная машина не работает со вчерашнего дня. Не могли бы вы прийти завтра после обеда? Сколько это примерно стоило бы?"
 
@@ -615,8 +617,11 @@ lessons:
               checks:
                 - label: "совет"
                   re: "\\b(en tu lugar|que tu|deberias|podrias)\\b"
-                - label: condicional
+                  mean: [consejo]
+                - label: 'ещё один совет: podrías…, yo hablaría…'
                   re: "\\b\\w+(ria|rias)\\b"
+                  mean: [consejo, condicional]
+                  also: 'habl(a|ale) | {orden_tu}'
               sample: "Yo, en tu lugar, hablaría con él: a lo mejor no sabe que se oye todo. También podrías comprar unos tapones. Y si no funciona, deberías aprender a tocar la trompeta."
               sample_ru: "Я бы на твоём месте поговорил с ним: может, он не знает, что всё слышно. Ещё можно купить беруши. А если не поможет, тебе стоило бы научиться играть на трубе."
 
@@ -1199,6 +1204,7 @@ lessons:
               checks:
                 - label: "estar + причастие"
                   re: "\\b(esta|estan) \\w*(ado|ada|ados|adas|ido|ida|idos|idas|to|ta|tos|tas)\\b"
+                  mean: [en_estado]
               sample: "La ventana está rota y las cortinas están mojadas. Los libros están tirados por el suelo. El florero está roto. Solo el gato está muy tranquilo."
               sample_ru: "Окно разбито, шторы мокрые. Книги валяются на полу. Ваза разбита. Только кот совершенно спокоен."
 
@@ -1532,6 +1538,7 @@ lessons:
               checks:
                 - label: "догадка о прошлом"
                   re: "\\b(seria|serian|querria|tendria|estaria|buscaria|necesitaria|habria)\\b"
+                  mean: [duda, condicional, imperfecto]
               sample: "Serían las dos de la mañana. Sería un vecino sin llaves. Querría entrar, pero yo estaba en la cama y no me levanté."
               sample_ru: "Было, наверное, часа два ночи. Скорее всего, это был сосед без ключей. Он, видно, хотел войти, но я лежал в постели и не встал."
 
@@ -2112,12 +2119,19 @@ lessons:
               checks:
                 - label: "в каком состоянии"
                   re: "\\b(esta|estan) (\\w+ )?\\w*(ado|ada|ados|adas|ido|ida|idos|idas|roto|rota|rotos|rotas|abierto|abierta|peor)\\b"
+                  mean: [en_estado]
+                  also: 'no (funciona*|va|anda|sirve) | sigue* | gote* | pierde* | hace ruido'
                 - label: "вежливая форма"
                   re: "\\b(podrian|podria|gustaria|importaria|querria|deberian)\\b"
+                  mean: [peticion, condicional]
+                  also: '(les|le) (ruego|pido|agradeceria) | espero que | solicit*'
                 - label: "деньги"
                   any: [euros, presupuesto, "pagué", recibo, dinero]
+                  mean: [dinero]
+                  also: 'presupuesto | recibo | factura | \d+'
                 - label: "что произошло"
                   re: "\\b(vino|vinieron|arreglo|arreglaron|instalaron|instalo|cambiaron|cambio|repararon|dijo|dijeron|pague)\\b"
+                  mean: [pasado, perfecto]
               sample: "Buenos días: Les escribo por el arreglo de mi lavadora. Su técnico vino el lunes, estuvo diez minutos y pagué ochenta euros. Tengo el recibo. Ahora la lavadora hace más ruido que antes y la puerta está rota. El suelo de la cocina está mojado y mis vecinos de abajo están muy enfadados. Me gustaría recibir una solución esta semana. ¿Podrían enviar a otro técnico o devolverme el dinero? Muchas gracias."
               sample_ru: "Добрый день! Пишу по поводу ремонта стиральной машины. Ваш мастер приходил в понедельник, пробыл десять минут, я заплатил восемьдесят евро. Квитанция есть. Теперь машина шумит сильнее прежнего, дверца сломана. Пол на кухне мокрый, соседи снизу очень сердятся. Хотелось бы получить решение на этой неделе. Не могли бы вы прислать другого мастера или вернуть деньги? Большое спасибо."
 
@@ -2322,8 +2336,11 @@ lessons:
                 checks:
                   - label: "вежливо или с согласием"
                     re: "\\b(podria|podrian|vale|de acuerdo|perfecto|bien|gustaria|importaria)\\b"
+                    mean: [de_acuerdo, peticion]
+                    also: 'perfecto'
                   - label: "квитанция"
                     any: [recibo, factura]
+                    also: 'recibo | factura | justificante | ticket | comprobante | papel | garantia | nota'
                 sample: "De acuerdo, pero necesito el recibo. ¿Podría venir un poco antes, a las seis?"
                 sample_ru: "Договорились, но мне нужна квитанция. Не могли бы вы приехать чуть раньше, в шесть?"
             - say: "Muy bien. Le mandamos a Paco. Trae su guitarra. | Хорошо. Мы пришлём к вам Пако. Он привезёт гитару."
@@ -2340,12 +2357,19 @@ lessons:
               checks:
                 - label: "состояние"
                   re: "\\b(esta|estan) (\\w+ )?\\w*(ado|ada|ados|adas|ido|ida|roto|rota|lleno|llena|mojado|mojada)\\b"
+                  mean: [en_estado]
+                  also: 'inund* | no (podemos|funciona|hay) | agua | rot[oa]'
                 - label: condicional
                   re: "\\b(harias|hariais|podriamos|podria|podriais|gustaria|seria|iria|llamaria|cenaria|cenariamos)\\b"
+                  mean: [condicional]
+                  also: 'que (hariais|harias|haceis|haces|hago|hacemos)'
                 - label: "когда придёт мастер"
                   re: "\\b(hoy|a las|esta tarde|mañana)\\b"
+                  mean: [cuando_sera]
                 - label: "предложение"
                   any: [podemos, "podríamos", restaurante, bar, casa, pizza, "por qué no"]
+                  mean: [propuesta]
+                  also: 'en (casa|un|el) \w+'
               sample: "Chicos, tengo un problema: se ha estropeado el lavavajillas y la cocina está llena de agua. El suelo está mojado y la comida está quemada, porque he estado una hora con el cubo. El técnico viene hoy a las siete. ¿Qué haríais en mi lugar? Yo diría que podríamos cenar en el bar de abajo. Después subimos a mi casa: el postre está hecho y las velas están compradas."
               sample_ru: "Ребята, у меня проблема: сломалась посудомойка, и кухня залита водой. Пол мокрый, еда сгорела: я час провозился с ведром. Мастер придёт сегодня в семь. Что бы вы сделали на моём месте? Я бы сказал, что можно поужинать в баре внизу. А потом поднимемся ко мне: десерт готов, свечи куплены."
 

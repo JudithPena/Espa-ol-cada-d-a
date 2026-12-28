@@ -1188,10 +1188,12 @@ lessons:
               format: "De primero quiero ... De segundo ... De postre ..."
               words: [8, 34]
               checks:
-                - label: "есть quiero, tomo или para mí"
+                - label: 'что вы берёте (например, quiero, tomo, para mí)'
                   any: [quiero, tomo, para]
+                  also: '(de|como) (primero|segundo|postre|beber|bebida) | quisiera* | (me|nos) gustaria | pido | como | bebo | (me|nos) (pone|trae|da) | prefiero | tom(ar|are|amos) | quer(emos|ria) | (un|una|el|la) \w+ por favor'
                 - label: "есть название блюда или напитка"
                   any: [ensalada, sopa, filete, pasta, pizza, pescado, pollo, agua, vino, postre, helado]
+                  mean: [comida, bebida]
               sample: "De primero quiero una ensalada mixta. De segundo tomo un filete con patatas fritas y bebo agua mineral. De postre quiero un helado."
               sample_ru: "На первое я хочу смешанный салат. На второе я беру стейк с картофелем фри и пью минеральную воду. На десерт я хочу мороженое."
     allow: [cuesta, incluye, pedimos, todo]

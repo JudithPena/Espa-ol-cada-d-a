@@ -254,10 +254,12 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "ver + инфинитив"
+                - label: 'что видели: vi salir a…, vi a un hombre…'
                   re: "\\b(vi|he visto|vimos) (a )?(\\w+ ){0,4}\\w+(ar|er|ir)(se|lo|la|le|me)?\\b|\\b(lo|la|los|las) (vi|he visto|vimos) \\w+(ar|er|ir|ndo)(se)?\\b"
-                - label: "oír + инфинитив"
+                  also: '(vi|vimos|he visto|pude ver|veia) (\w+ ){0,7}?({infinitivo}|{gerundio}|que|como|a|un|una|cuando) | (lo|la|los|las) (vi|he visto|vimos) \w+'
+                - label: 'что слышали: oí gritar…, oí un ruido…'
                   re: "\\b(oi|he oido|oimos) (\\w+ ){0,4}\\w+(ar|er|ir|ndo)(se|lo|la)?\\b"
+                  also: '(oi|oimos|he oido|escuche|escuchamos|he escuchado|oia|se oia|se oyo|sono) (\w+ ){0,7}?\w+'
               sample: "A las tres vi a un hombre bajar por la ventana del segundo. Lo oí silbar una canción de amor. Después vi a la señora Paquita tirarle un zapato. Lo oí caer, al hombre, no al zapato."
               sample_ru: "В три часа я видел, как из окна третьего этажа спускался мужчина. Я слышал, как он насвистывал песню о любви. Потом видел, как сеньора Пакита бросила в него ботинок. Слышал, как он упал — мужчина, а не ботинок."
 
@@ -861,10 +863,14 @@ lessons:
               words: [8, 40]
               sentences: 2
               checks:
-                - label: "parecer + инфинитив"
+                - label: 'чем кажется занят: parece esperar…, parece que…'
                   re: "\\bparec(e|ia) (no )?\\w+(ar|er|ir)(se|lo|la|le|los|las)?\\b"
-                - label: "ещё раз parecer"
+                  mean: [duda]
+                  also: 'parec* (\w+ ){0,3}\w+ | dirias que | da la impresion | tiene (cara|aspecto|pinta) de | como si'
+                - label: 'ещё одна догадка: parece…, a lo mejor…'
                   re: "\\bparec(e|ia|en)\\b(.|\\n)*\\bparec(e|ia|en)\\b"
+                  also: 'parec* | {duda} | dirias que | da la impresion | tiene (cara|aspecto|pinta) de | como si'
+                  times: 2
               sample: "Parece esperar a alguien, porque ha pedido dos cafés y habla con uno. Lleva un paraguas dentro del bar y no parece darse cuenta de que tiene una paloma en el hombro."
               sample_ru: "Он, похоже, кого-то ждёт: заказал два кофе и разговаривает с одним. В баре он сидит под зонтом и, кажется, не замечает, что на плече у него голубь."
 
@@ -1632,8 +1638,10 @@ lessons:
               words: [8, 50]
               sentences: 3
               checks:
-                - label: "взаимное se"
+                - label: 'взаимное se: se conocieron, nos vimos…'
                   re: "\\b(se|nos) \\w+(aron|ieron|amos|imos|aban|ian|an|en)\\b(.|\\n)*\\b(se|nos) \\w+(aron|ieron|amos|imos|aban|ian|an|en)\\b"
+                  also: '(se|nos|os) (\w+ )?\w+'
+                  times: 2
               sample: "Mis padres se conocieron en un ascensor roto. Al principio no se hablaron. A las dos horas se contaron toda la vida. Cuando llegó el técnico, se miraron el uno al otro y le pidieron cinco minutos más."
               sample_ru: "Мои родители познакомились в сломанном лифте. Сначала они молчали. Через два часа рассказали друг другу всю жизнь. Когда пришёл мастер, они переглянулись и попросили ещё пять минут."
 
@@ -2353,14 +2361,21 @@ lessons:
               checks:
                 - label: "о чём"
                   re: "\\b(trata de|se trata de|habla de|cuenta|la historia de)\\b"
+                  mean: [trama]
                 - label: "что это"
                   any: ["película", libro, obra, novela, serie, "capítulo", "capítulos", episodio, episodios, teatro, concierto]
-                - label: "видел, слышал или кажется"
+                  mean: [obra]
+                - label: 'что вы почувствовали или увидели: vi llorar a…, me pareció…'
                   re: "\\b(vi|oi|he visto|he oido|vimos|oimos|parece|parecia|parecen|lo vi|la vi) (\\w+ ){0,4}\\w+(ar|er|ir|ndo)(se|lo|la|le)?\\b"
+                  also: '(vi|vimos|oi|oimos|he|hemos|parec* | senti|me senti|se oia|llor* | rei* | aplaud* | public*) \w* | {sentir} | emocion*'
                 - label: "оценка"
                   any: ["gustó", gusta, "encantó", encanta, original, sentimental, aburrido, aburrida, magia, "mágico", "éxito", "imaginación", terrible, mejor, peor]
+                  mean: [gustos, bueno, malo]
+                  also: 'exito | magi* | imaginacion | sentimental | aburr* | lent[oa] | gust* | encant*'
                 - label: "совет"
                   re: "\\b(recomiendo|os aconsejo|te aconsejo|vedla|leedlo|leedla|vedlo|id|no os la perdais|no os lo perdais|vayan|vaya|hay que ver\\w*|hay que leer\\w*)\\b"
+                  mean: [recomendar, orden_vosotros, orden_usted, consejo]
+                  also: 've(d|an|la|lo|dla|dlo) | le(ed|edlo|edla|elo|ela) | id'
               sample: "Es una película pequeña que nadie ha visto. Trata de un taxista que lleva a su madre por todos los lugares donde fue feliz. Al comienzo no pasa nada: llueve y discuten. Los actores parecen ser madre e hijo de verdad. Hay un episodio en un hotel cerrado que es pura magia. Lo malo es la música: se oye demasiado. En el cine éramos siete, y a mitad de la película oí llorar al señor de las palomitas. El final no os lo cuento. Os la recomiendo si tenéis madre, coche o las dos cosas."
               sample_ru: "Это маленький фильм, который никто не видел. Он о таксисте, который возит маму по всем местам, где она была счастлива. Сначала ничего не происходит: идёт дождь, они спорят. Актёры и правда кажутся матерью и сыном. Есть эпизод в закрытом отеле — чистое волшебство. Плоха только музыка: слишком громкая. В зале нас было семеро, и в середине фильма я услышал, как плачет продавец попкорна. Концовку не рассказываю. Советую, если у вас есть мама, машина или и то и другое."
 
@@ -2579,6 +2594,8 @@ lessons:
                 checks:
                   - label: "о чём"
                     re: "\\b(trata de|habla de|cuenta|es la historia|es sobre|se trata de)\\b"
+                    mean: [trama]
+                    also: '{obra}'
                 sample: "Trata de un fantasma que tiene miedo de los vivos."
                 sample_ru: "О призраке, который боится живых."
             - say: "¿Es de terror? Yo lloro con las de terror. | Это ужасы? Я на ужасах плачу."
@@ -2602,6 +2619,7 @@ lessons:
                 checks:
                   - label: "увидел, услышал"
                     re: "\\b(vi|oi|he visto|he oido|vimos|se ve|se oye|parece|nunca habia visto|habia visto)"
+                    also: '(vi|vimos|oi|oimos|he visto|he oido|se ve|se oye|parec* | nunca habia|habia visto|senti|veia*|oia*|not(e|o)) | {sentir}'
                 sample: "Nunca había visto bailar a un fantasma. Y en el cine oí reír a mi abuelo por primera vez."
                 sample_ru: "Я никогда не видел, как танцует призрак. И в кино я впервые услышал, как смеётся мой дедушка."
             - say: "Vale, me has convencido. ¿Dónde están las palomitas? | Ладно, уговорил. Где попкорн?"
@@ -2618,14 +2636,22 @@ lessons:
               checks:
                 - label: "о чём"
                   re: "\\b(trata de|se trata de|habla de|cuenta|la historia de)\\b"
+                  mean: [trama]
                 - label: "пьеса и сцена"
                   any: [obra, escenario, "actuación", teatro, representamos, representan, butacas, localidades, comedia, tragedia]
+                  mean: [obra]
+                  also: 'escen* | actu* | teatr* | represent* | butaca* | localidad* | comedia | tragedia | drama | estren* | funcion | entrada* | actor* | actriz* | grupo'
                 - label: "когда"
                   any: ["sábado", domingo, viernes, lunes, martes, "miércoles", jueves, ocho, siete, nueve, seis, diciembre, enero]
+                  mean: [cuando_sera]
+                  also: '{dia_semana} | {mes} | {hora}'
                 - label: "сколько длится или стоит"
                   any: ["duración", dura, hora, horas, minutos, gratuita, gratis, euro, euros]
+                  also: 'dur* | horas? | minutos | gratuit[oa] | gratis | euros? | precio* | entrada* | \d+'
                 - label: "приглашение"
                   re: "\\b(ven|venid|vengan|no te|no os|no se|trae|traed|traigan|os esperamos|le esperamos)\\b"
+                  mean: [invitar, imperativo]
+                  also: 'no (te|os|se) (l[oa]s? )?(pierd* | perd*) | esper* | trae* | tra(ed|igan)'
               sample: "El sábado a las ocho volvemos al escenario. La obra se llama «La bruja no paga el alquiler» y trata de una bruja que comparte piso con tres estudiantes. Actúan los vecinos del segundo, que llevan un mes sin dormir. La duración es de una hora; si don Antonio se queja, de hora y media. La entrada es gratuita, pero traigan una silla. Hay música en directo, magia de verdad y un gato que no quiere actuar. El final no lo sabemos ni nosotros. ¡Vengan!"
               sample_ru: "В субботу в восемь мы снова на сцене. Пьеса называется «Ведьма не платит за квартиру» и рассказывает о ведьме, которая снимает жильё с тремя студентами. Играют соседи с третьего этажа, которые уже месяц не спят. Продолжительность — час; если дон Антонио станет жаловаться — полтора. Вход бесплатный, но захватите стул. Живая музыка, настоящее волшебство и кот, который не хочет играть. Чем кончится, не знаем и мы сами. Приходите!"
 

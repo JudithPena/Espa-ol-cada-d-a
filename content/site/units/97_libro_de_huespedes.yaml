@@ -207,12 +207,18 @@ lessons:
               checks:
                 - label: "lo que no pasó"
                   re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)"
+                  also: 'si (\w+ ){0,6}hub(ier|ies)\w+ | de (no )?haber* | no (\w+ ){0,3}{pasado_yo}'
                 - label: "qué habría pasado"
                   re: "\\b(\\w{2,}r(ia|ias|iamos|ian)|hubiera\\w* \\w*(ado|ido|to|cho|sto))\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                 - label: hoy
                   re: "\\b(hoy|ahora|todavia|a veces)\\b"
+                  mean: [ahora]
+                  also: 'a veces'
                 - label: "una comparación o una pena"
                   re: "\\bcomo si (\\w+ ){0,4}\\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\\b|\\b(ojala|me habria gustado|me hubiera gustado|tendria que haber|deberia haber)\\b"
+                  mean: [como_si, sentir]
+                  also: 'ojala | me (habria|hubiera) gustad* | tendri* que | deberi* | {parecido} | como (un|una|el|la) | arrepient*'
               sample: "Hace diez años no me presenté a una prueba para la radio: me dio vergüenza mi voz. Si me hubiera presentado, quizá me habrían dicho que no. Pero si me hubieran dicho que sí, hoy estaría leyendo el tiempo a las seis de la mañana, y a esa hora no sé ni cómo me llamo. A veces leo la lista de la compra en voz alta, como si me escuchara medio país. Ojalá me hubiera presentado. Por lo menos tendría una buena historia."
               sample_ru: "Десять лет назад я не пошёл на пробы на радио: постеснялся своего голоса. Пойди я туда, мне, может быть, и отказали бы. Но если бы взяли, сегодня я читал бы прогноз погоды в шесть утра, а я в это время не помню даже, как меня зовут. Иногда я читаю вслух список покупок, будто меня слушает полстраны. Жаль, что не пошёл. По крайней мере, была бы хорошая история."
       - chat:
@@ -229,8 +235,12 @@ lessons:
                 checks:
                   - label: "lo que harías tú"
                     re: "\\b(empezaria|diria|contaria|leeria|enseñaria|daria|pondria|esperaria|haria|dejaria|cenaria\\w*|hablaria|llevaria|yo que tu)\\b"
+                    mean: [condicional]
+                    also: 'yo | en tu lugar | {consejo}'
                   - label: "por qué o para qué"
                     re: "\\b(porque|para|asi|hasta que|a que|y luego|despues|primero)\\b"
+                    mean: [motivo, fin, orden_primero, orden_luego]
+                    also: 'asi | hasta que | a que'
                 sample: "Yo, en tu lugar, no empezaría por las cartas. Primero cenaría con ella, y después le enseñaría el anillo y esperaría a que preguntara."
                 sample_ru: "На твоём месте я бы начал не с писем. Сначала поужинал бы с ней, а потом показал бы кольцо и подождал, пока она сама спросит."
             - say: "¿Y si se enfada? | А если рассердится?"
@@ -241,8 +251,11 @@ lessons:
                 checks:
                   - label: "en ese caso"
                     re: "\\b(si (se|no|te|ella|grita|llora|quiere|pregunta)|aunque|en ese caso|cuando)\\b"
+                    also: 'si | aunque | en (ese|tal) caso | cuando | entonces'
                   - label: "un consejo o un apoyo"
                     re: "\\b(dale|dejala|espera|abrazala|escuchala|no te (preocupes|enfades)|llamame|estoy|tiempo|es normal|entenderia|entendera|seria)\\b"
+                    mean: [consejo, orden_tu, no_tu, calma]
+                    also: 'llam* | estoy | tiempo | normal | entend* | seri*'
                 sample: "Es normal que se enfade. Si no quiere hablar, dale tiempo. Y si necesitas hablar tú, llámame."
                 sample_ru: "Если рассердится, это нормально. Не захочет говорить — дай ей время. А если поговорить нужно будет тебе, позвони мне."
             - say: "Voy a echar de menos hasta a Pilar. No se lo digas. | Я буду скучать даже по Пилар. Не говори ей."
@@ -430,12 +443,16 @@ lessons:
               checks:
                 - label: "el lugar y el momento"
                   re: "\\b(estaba\\w*|estabamos|era|eran|eramos|hacia|llovia|nevaba|habia|ibamos|viviamos|vivia|tenia\\w*|trabajaba\\w*|llevaba\\w*)\\b"
+                  mean: [imperfecto, lugar]
                 - label: "lo que te dijeron"
                   re: "\\b(dij\\w+|cont[oe]|contaron|explic\\w+|contest\\w+|pregunt\\w+|respond\\w+|prometi\\w+|asegur\\w+) (que|si|por que|donde|cuando|como|quien|cuant\\w+)\\b"
-                - label: "lo que te pidieron"
+                  mean: [dijo_que, pregunto, dijo]
+                - label: 'о чём просили: me pidió que… + -ra'
                   re: "\\b(pid(io|ieron|e|en|as)|aconsej\\w+|mand\\w+|rog\\w+|exigi\\w+|prohibi\\w+|recomend\\w+|suplic\\w+|dij\\w+|quer\\w+) que (no )?((me|te|se|lo|la|le|nos|los|las|les|ya|nunca|nadie) )*\\w+(ara|aras|aramos|aran|iera|ieras|ieramos|ieran|era|eran|eramos|ase|asen|iese|iesen|ese|esen)\\b"
+                  also: '(pid|ped|aconsej|mand|rog|exig|prohib|recomend|suplic|dij|quer|insist|suger)\w* (\w+ ){0,3}(que (\w+ ){0,6}?{subj_pasado}|{infinitivo}|\w+)'
                 - label: "lo que pasó después"
                   re: "\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort|abri|sali|trabaj|estudi|cen|cocin|cambi|vend|compr|perd)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fui|fuimos|fueron|cayeron|hice|\\w{3,}(amos|imos))\\b.*\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort|abri|sali|trabaj|estudi|cen|cocin|cambi|vend|compr|perd)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fui|fuimos|fueron|cayeron|hice|\\w{3,}(amos|imos))\\b"
+                  mean: [pasado, final]
               sample: "Tenía doce años y estaba en la cocina con mi tía. Me dijo que había vendido el coche y que se iba a dar la vuelta al mundo. Me pidió que no se lo contara a nadie. Le pregunté si volvería, y me contestó que el mundo era redondo. Tardó cuatro años. Un domingo llamó a la puerta, se sentó en la misma silla y preguntó si quedaba café. Mi madre no dijo nada. Puso otra taza."
               sample_ru: "Мне было двенадцать, мы сидели на кухне с тётей. Она сказала, что продала машину и едет в кругосветное путешествие. Попросила никому об этом не рассказывать. Я спросил, вернётся ли она, и она ответила, что мир круглый. Её не было четыре года. Однажды в воскресенье она постучала в дверь, села на тот же стул и спросила, не осталось ли кофе. Мама ничего не сказала. Поставила ещё одну чашку."
       - chat:
@@ -452,8 +469,12 @@ lessons:
                 checks:
                   - label: "quién era"
                     re: "\\b(cosme|hij[oa]|sargento|jaca|niño|noventa)\\b"
+                    mean: [persona]
+                    also: 'cosme | hij* | sargent* | jaca | niñ* | noventa | años'
                   - label: "qué dijo o qué quería"
                     re: "\\b(dijo|queria|pidio|habia venido|venia a|conto|corrigio|contesto)\\b"
+                    mean: [dijo]
+                    also: 'quer* | pid* | hab* venid* | veni* | cont* | corrig* | {pasado}'
                 sample: "Era Cosme, el hijo del sargento. Dijo que solo quería firmar y que no pensaba molestar."
                 sample_ru: "Это Косме, сын сержанта. Сказал, что хочет только расписаться и никого не побеспокоит."
             - say: "¿Y Pilar dejó que se fuera sin cenar? | И Пилар отпустила его без ужина?"
@@ -464,8 +485,11 @@ lessons:
                 checks:
                   - label: "lo que dijo Pilar"
                     re: "\\b(pregunto (si|que)|dijo que|contesto que|pidio que|le (puso|sirvio|dio))\\b"
+                    mean: [dijo]
+                    also: 'pregunt* | pid* | (le|les) \w+'
                   - label: "la sopa"
                     re: "\\b(sopa|cen\\w+|plato|comi\\w*)\\b"
+                    mean: [comida]
                 sample: "Claro que no. Le preguntó si había cenado y le dijo que firmaría cuando terminara la sopa."
                 sample_ru: "Конечно, нет. Спросила, ужинал ли он, и сказала, что он распишется, когда доест суп."
             - say: "Pues entonces firmó con la letra contenta. | Ну, значит, расписался с удовольствием."
@@ -771,8 +795,10 @@ lessons:
                 checks:
                   - label: "una exclamación"
                     re: "\\b(que (alegria|bien|fuerte|ilusion|noticia\\w*|de|sorpresa|suerte|guay|pasada)|lo \\w+ que|el \\w+ que|enhorabuena|no me digas|madre mia|vaya|con lo)\\b"
+                    mean: [que_bien, excl]
                   - label: "una pregunta"
                     re: "\\b(como es que|cuando|que te (dijo|ha dicho)|como (fue|ha sido|se lo)|quien|donde|desde cuando|y ella|que demonios|de verdad|en serio)\\b"
+                    ask: true
                 sample: "¡Enhorabuena! ¡Lo callado que lo tenías! ¿Cómo es que no me habías dicho nada?"
                 sample_ru: "Поздравляю! Как же ты об этом молчал! Почему ты мне ничего не сказал?"
             - say: "He perdido el anillo. Era de cebolla, pero era el anillo. | Я потерял кольцо. Оно было луковое, но это было кольцо."
@@ -783,8 +809,12 @@ lessons:
                 checks:
                   - label: "le quitas importancia"
                     re: "\\b(no pasa nada|tranquil\\w+|no es para tanto|que mas da|da igual|no importa|ni caso|aparecer\\w+|de sobra|no te preocupes|otr[oa])\\b"
+                    mean: [calma]
+                    also: 'que mas da | da igual | import* | ni caso | aparec* | de sobra | otr[oa]s? | compr*'
                   - label: ayuda
                     re: "\\b(te ayudo|voy|vamos|busc\\w+|miramos|te (hago|preparo|presto|corto)|hacemos|cortamos|ayudarte|juntos)\\b"
+                    mean: [ayuda, propuesta]
+                    also: 'voy | vam* | busc* | mir* | hac* | cort* | junt*'
                 sample: "Tranquilo, no es para tanto: hay cebollas de sobra. Vamos a la cocina y hacemos otro."
                 sample_ru: "Спокойно, не беда: лука полно. Идём на кухню и сделаем другое."
       - chat:
@@ -801,10 +831,16 @@ lessons:
                 checks:
                   - label: "con respeto"
                     re: "\\b(perdone|disculpe|lo siento|lo sentimos|usted|le (importa\\w*|parece|gustaria|prometo)|tiene razon)\\b"
+                    mean: [cortesia, perdon, concesion]
+                    also: 'usted | señor* | import* | parec* | gust* | promet*'
                   - label: "qué pasa"
                     re: "\\b(martin|daryna|se cas\\w+|casar\\w*|nos casamos|boda|es que|anillo|celebra\\w*|noticia)\\b"
+                    mean: [fiesta, motivo]
+                    also: 'martin | daryna | cas* | bod* | anill* | celebr* | notici* | novi*'
                   - label: "una propuesta"
                     re: "\\b(baj\\w+|cerramos|terminamos|acabamos|nos vamos|en (cinco|diez|quince)|paramos|apagamos|quitamos|venga|brind\\w+|le gustaria|quiere)\\b"
+                    mean: [propuesta, invitar, futuro]
+                    also: 'baj* | cerr* | termin* | acab* | minut* | par* | apag* | quit* | brind* | gust* | quier*'
                 sample: "Perdone, Pilar, tiene razón. Es que Martín y Daryna se casan. Bajamos la música ahora mismo. ¿Le gustaría brindar con nosotros?"
                 sample_ru: "Простите, Пилар, вы правы. Дело в том, что Мартин и Дарина женятся. Сейчас сделаем музыку тише. Не хотите выпить с нами за них?"
             - say: "Ya bajo. Y que nadie toque el piano hasta que llegue yo. | Уже спускаюсь. И чтобы до меня к роялю никто не прикасался."
@@ -1114,10 +1150,15 @@ lessons:
               checks:
                 - label: confirmas
                   re: "\\b(confirm\\w+|reserva\\w*|veintitres|23|febrero|le (guard\\w+|espera\\w*))\\b"
+                  also: 'confirm* | reserv* | veintitres | 23 | febrer* | (le|su) \w+ | habitac*'
                 - label: "le avisas de algo"
                   re: "\\b(lamento|siento|le aviso|debo decirle|tengo que decirle|por desgracia|el problema|no (hay|se oye|funciona|toca|tendra|podra)|sin embargo|pero)\\b"
+                  mean: [problema, contraste]
+                  also: 'lament* | siento | avis* | debo | tengo que | desgraci* | no \w+'
                 - label: "una solución"
                   re: "\\b(si (quiere|lo desea|le|prefiere|no)|le (pondr\\w+|ofrec\\w+|podemos|puedo|dejar\\w+|guard\\w+)|podemos|podriamos|a cambio|en su lugar)\\b"
+                  mean: [propuesta, ayuda, futuro, condicional]
+                  also: 'si | ofrec* | podemos | a cambio | en su lugar | puedo'
               sample: "Buenos días, don Antonio. Le confirmo la veintitrés del 1 al 15 de febrero. Lamento decirle que Lola, la niña del tambor, tiene clase por las mañanas, de modo que hasta las dos habrá silencio. Si lo desea, le podemos poner un gallo."
               sample_ru: "Добрый день, дон Антонио. Подтверждаю двадцать третий с первого по пятнадцатое февраля. С сожалением сообщаю, что у Лолы, девочки с барабаном, по утрам уроки, поэтому до двух будет тихо. Если хотите, мы можем поставить вам петуха."
       - recap:
@@ -1336,12 +1377,19 @@ lessons:
               checks:
                 - label: "tu opinión"
                   re: "\\b(creo que|en mi opinion|a mi juicio|me parece|yo (dejaria|prohibiria|permitiria|diria)|(estoy|estaria) (a favor|en contra)|opino|pienso que)\\b"
+                  mean: [opinion]
+                  also: 'a mi juicio | favor | contra | {de_acuerdo} | {condicional}'
                 - label: "una razón"
                   re: "\\b(porque|ya que|puesto que|dado que|por eso|de modo que|asi que|es que|gracias a|debido a|por (culpa|miedo|suerte|desgracia))\\b"
+                  mean: [motivo]
+                  also: 'de modo que | asi | {motivo_descripcion}'
                 - label: "algo que concedes"
                   re: "\\b(aunque|por (muy|mucho|mucha|muchos|muchas)|a pesar de|es (verdad|cierto) que|(tienes?|tienen?|tiene) (parte de )?razon|reconozco|en eso|en una cosa|sin embargo|eso si|lo entiendo)\\b"
-                - label: "una condición"
+                  mean: [concesion, contraste]
+                  also: 'por (muy|much[oa]s?) | en una cosa'
+                - label: 'условие: siempre que…, si…, a menos que…'
                   re: "\\b(con tal de (que)?|siempre que|siempre y cuando|a menos que|salvo que|a no ser que|en (el )?caso de que|a condicion de que)\\b"
+                  also: 'con tal de* | siempre que | siempre y cuando | a menos que | salvo que | a no ser que | en (el )?caso de* | a condicion de* | si | solo (si|cuando) | mientras (no )?\w+'
               sample: "Estoy a favor, aunque yo tenga un gato. Un perro en la oficina se levanta cada dos horas, mira por la ventana y no contesta correos: es el único que descansa bien, y se aprende mucho de él. Reconozco que hay gente con alergia y gente con miedo, y ahí no hay discusión: primero, las personas. Por eso lo permitiría siempre que nadie del equipo tuviera nada en contra, y con tal de que el perro no asistiera a las reuniones. Ya hay bastante gente que se duerme en ellas."
               sample_ru: "Я за, хотя у меня самого кот. Собака в офисе каждые два часа встаёт, смотрит в окно и не отвечает на письма: она одна отдыхает как следует, и у неё есть чему поучиться. Признаю, что есть люди с аллергией и люди, которые боятся, и тут спорить не о чем: сначала люди. Поэтому я бы это разрешил при условии, что никто из команды не против, и лишь бы собака не ходила на совещания. Там и так хватает тех, кто засыпает."
       - chat:
@@ -1358,10 +1406,16 @@ lessons:
                 checks:
                   - label: "reconoces algo"
                     re: "\\b(en (eso|una cosa|parte)|(tiene|lleva) (usted )?razon|es (verdad|cierto)|aunque|entiendo|lo entiendo|de noche)\\b"
+                    mean: [concesion, entender]
+                    also: 'en (eso|una cosa|parte) | aunque | noche'
                   - label: "dices que no"
                     re: "\\b(no (podemos|puede|vamos|hay|es posible|ced\\w+|se toca|queremos|firmamos|se puede)|ni una|imposible)\\b"
+                    mean: [rechazo]
+                    also: 'no \w+ | ni un* | imposibl*'
                   - label: "una razón"
                     re: "\\b(porque|ya que|agua|rio|ruido|oir\\w*|se oye|hemos (dicho|votado|firmado)|valle|votamos|noventa)\\b"
+                    mean: [motivo]
+                    also: 'agua | rio | ruid* | o(ir|ye)* | hemos \w+ | vall* | vot* | noventa'
                 sample: "En una cosa tiene razón: de noche no se vería. Pero se oiría, y el agua saldría del río. En eso no podemos ceder."
                 sample_ru: "В одном вы правы: ночью её не будет видно. Зато будет слышно, а воду брали бы из реки. Тут мы уступить не можем."
             - say: "Lo suponía. ¿Y qué me ofrecen a cambio? Aparte de la sopa. | Так я и думал. А что вы предложите взамен? Кроме супа."
@@ -1372,8 +1426,11 @@ lessons:
                 checks:
                   - label: "una oferta"
                     re: "\\b(le (ofre\\w+|damos|doy|guard\\w+|dej\\w+|pon\\w+|invit\\w+|prest\\w+)|podemos|podria\\w*|puede|tendra|una (mesa|habitacion))\\b"
-                  - label: "una condición"
+                    mean: [propuesta, ayuda, futuro]
+                    also: '(le|les) \w+ | podemos | podri* | pued* | tendr* | (una|un) \w+'
+                  - label: 'условие: siempre que…, si…'
                     re: "\\b(con tal de (que)?|siempre que|siempre y cuando|a menos que|salvo que|a no ser que|en (el )?caso de que|a condicion de que)\\b|\\bsi (nos|trae|viene|usted|no|se|lo)\\b"
+                    also: 'con tal de* | siempre que | siempre y cuando | a menos que | salvo que | a no ser que | en (el )?caso de* | a condicion de* | si | a cambio | cuando'
                 sample: "Le guardamos una mesa junto a la ventana todos los domingos, con tal de que traiga usted el postre."
                 sample_ru: "Каждое воскресенье вас будет ждать столик у окна, при условии что вы приносите десерт."
             - say: "Con postre y todo. Negocian ustedes como notarios. | Ещё и десерт. Торгуетесь вы, как нотариусы."
@@ -1600,14 +1657,21 @@ lessons:
               checks:
                 - label: "un principio formal"
                   re: "\\b(estimad[oa]s?|muy señor\\w*)\\b"
+                  mean: [saludo_formal]
                 - label: aceptas
                   re: "\\b(acept\\w+|aceptacion|confirm\\w+)\\b"
+                  also: 'acept* | confirm* | con mucho gusto | es un (honor|placer)'
                 - label: "das las gracias"
                   re: "\\b(agradec\\w+|agradezco|gracias)\\b"
+                  mean: [gracias]
                 - label: "preguntas algo"
                   re: "\\b(les (rogaria|agradeceria|ruego)|quisiera|podrian|me gustaria saber|tendrian la bondad|desearia|querria)\\b"
+                  mean: [peticion, condicional]
+                  also: '(les|le) \w+ | quisier* | saber | tendri*'
+                  ask: true
                 - label: "un final formal"
                   re: "\\b(atentamente|cordial\\w*|a su disposicion|reciban?)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimados señores:
                 Me dirijo a ustedes para confirmar que acepto la beca. Les agradezco su confianza y que leyeran la carta dos veces.
@@ -1626,10 +1690,14 @@ lessons:
               checks:
                 - label: "la noticia"
                   re: "\\b(me (la )?han dado|la tengo|tengo|he conseguido|beca|me han cogido)\\b"
+                  mean: [perfecto]
+                  also: 'beca | la tengo | tengo | consegu* | me \w+ | {que_bien}'
                 - label: "sin palabras de despacho"
                   re: "^(?!.*\\b(estimad\\w+|atentamente|comunic\\w+|solicit\\w+|ustedes?|complace\\w*|rueg\\w+)\\b)"
                 - label: "con emoción"
                   re: "\\b(que (fuerte|alegria|bien|guay|pasada|ilusion|nervios)|flip\\w+|no (me )?lo creo|madre mia|mogollon|de miedo|increible|tio|tia|lo \\w+ que|por fin|toma|super\\w*|\\w+isim[oa]s?|enter[oa]te|imaginate)\\b"
+                  mean: [excl, que_bien]
+                  also: 'flip* | mogollon | de miedo | tio | tia | toma | super* | enter* | imagin* | content* | feliz | {sentir}'
               sample: "¡Me han dado la beca! Mi abuela ha abierto la carta con el cuchillo del jamón. ¡Lo nervioso que estoy!"
               sample_ru: "Мне дали стипендию! Бабушка вскрыла письмо ножом для хамона. Как же я волнуюсь!"
       - chat:
@@ -1646,8 +1714,11 @@ lessons:
                 checks:
                   - label: "qué significa"
                     re: "\\b(pag\\w+|dinero|dan|daran|ingres\\w+|cobr\\w+)\\b"
+                    also: 'pag* | diner* | dan | dar* | ingres* | cobr* | euro* | recib* | {dinero}'
                   - label: "cuándo"
                     re: "\\b(septiembre|otoño|cuando|si (entra|aprueba|ingresa)|en cuanto|a partir)\\b"
+                    mean: [cuando_sera, mes]
+                    also: 'otoño | cuando | si | en cuanto | a partir'
                 sample: "No, Pilar. Quiere decir que se la pagarán a partir de septiembre, si entra en Medicina."
                 sample_ru: "Нет, Пилар. Это значит, что её начнут платить с сентября, если он поступит на медицинский."
             - say: "Pues que lo digan. Con lo que cuesta un sello. | Так бы и сказали. При нынешних-то ценах на марки."
@@ -1989,12 +2060,19 @@ lessons:
               checks:
                 - label: "dos cifras"
                   re: "\\b(\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien\\w*|doscient\\w+|mil|mitad)\\b.*\\b(\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien\\w*|doscient\\w+|mil|mitad)\\b"
+                  also: '{cifra}'
+                  times: 2
                 - label: "cómo se mueve"
                   re: "\\b(va|van|viene|vienen|sigue|siguen|iba|iban|ha ido|han ido) (sin \\w+|\\w*(ando|iendo|yendo))\\b|\\b(ha|han) (subido|bajado|crecido|cambiado|aumentado|disminuido|cerrado|abierto|desaparecido)\\b|\\bcada vez (mas|menos)\\b"
+                  also: '(va|van|viene|vienen|sigue|siguen|iba|iban|ha ido|han ido|lleva|llevan) (\w+ ){0,5}?({gerundio}|sin) | (ha|han) (\w+ )?{participio} | cada (vez|año) (mas|menos) | (sub|baj|crec|cambi|aument|disminu|cierr|abr|desaparec)\w* | poco a poco | {ya_no}'
                 - label: "la razón"
                   re: "\\b(porque|ya que|puesto que|dado que|por eso|de modo que|asi que|es que|gracias a|debido a|por (culpa|miedo|suerte|desgracia))\\b|\\bse deb\\w+ a\\b|\\bpor (falta|culpa|exceso) de\\b"
+                  mean: [motivo]
+                  also: 'se deb* a | por \w+'
                 - label: "qué opinas"
                   re: "\\b(el hecho de que|que \\w+ \\w* ?(es|me)\\b|me (parece|preocupa|alegra|sorprende|gusta|molesta|entristece|da (pena|miedo|igual)) que|no (significa|quiere decir) que|es (una )?(pena|lastima|logico|normal|raro|bueno|importante) que)"
+                  mean: [opinion, sentir]
+                  also: 'hecho de que | me \w+ | es (una )?\w+ que | no (significa|quiere decir)'
               sample: "En mi calle había once tiendas cuando yo era niño. Ahora quedan tres, y dos son la misma. Las demás han ido cerrando, no porque la gente no compre, sino porque compra en pijama, a medianoche. En cambio, el número de cafeterías viene creciendo desde 2015: ya son nueve. El hecho de que haya nueve cafeterías y ninguna ferretería me preocupa. El día que se me rompa una silla, tendré que tomarme el café de pie."
               sample_ru: "Когда я был маленьким, на моей улице было одиннадцать магазинов. Теперь осталось три, и два из них — один и тот же. Остальные понемногу закрылись — не потому, что люди не покупают, а потому, что покупают в пижаме, в полночь. Зато число кофеен с 2015 года растёт: их уже девять. То, что у нас девять кофеен и ни одного хозяйственного, меня беспокоит. В день, когда у меня сломается стул, кофе придётся пить стоя."
       - chat:
@@ -2011,8 +2089,12 @@ lessons:
                 checks:
                   - label: "un dato"
                     re: "\\b(\\d+|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien\\w*|doscient\\w+|mil|mitad)\\b|\\b(escuela|farmacia|medico|niños|vecinos|poblacion)\\b"
+                    mean: [cifra]
+                    also: 'escuel* | farmaci* | medic* | niñ* | vecin* | poblac* | {ahora}'
                   - label: "sin prometer de más"
                     re: "\\b(no (te )?(lo )?(se|puedo prometer|voy a mentir|prometo)|no hace falta|depende|quizas?|tal vez|nadie sabe|ya veremos|puede que|a lo mejor|sigue sin)\\b"
+                    mean: [no_se, duda]
+                    also: 'no \w+ | depend* | nadie sabe | ya verem* | sig* sin'
                 sample: "No te voy a mentir: sigue sin haber farmacia. Pero la escuela tiene cinco alumnos, y dos son tuyos. Lo demás, ya veremos."
                 sample_ru: "Врать не буду: аптеки по-прежнему нет. Но в школе пять учеников, и двое из них твои. А там посмотрим."
             - say: "¿Y el tambor? Ya ha llamado mi madre dos veces. Vive enfrente. | А барабан? Мама звонила уже дважды. Она живёт напротив."
@@ -2023,8 +2105,12 @@ lessons:
                 checks:
                   - label: "una solución"
                     re: "\\b(que toque|puede\\w*|podeis|podria\\w*|regal\\w+|toca\\w*|deja\\w*|propon\\w*|escuela|bodega|hotel|balcon)\\b"
+                    mean: [propuesta, solucion, permitido]
+                    also: 'que {subj} | regal* | toc* | dej* | propon* | escuel* | bodeg* | hotel | balcon'
                   - label: "una condición o un horario"
                     re: "\\b(con tal de (que)?|siempre que|siempre y cuando|a menos que|salvo que|a no ser que|en (el )?caso de que|a condicion de que)\\b|\\b(si|de \\w+ a \\w+|hasta las|a partir de las|solo|por las (mañanas|tardes)|los \\w+s)\\b"
+                    mean: [hora]
+                    also: 'con tal de* | siempre que | siempre y cuando | a menos que | salvo que | a no ser que | en (el )?caso de* | a condicion de* | si | hasta | solo | por las \w+ | {dia_semana} | antes de*'
                 sample: "Que toque en el hotel, debajo de la veintitrés, siempre que sea antes de las diez. Allí tiene un cliente esperándola."
                 sample_ru: "Пусть играет в отеле, под двадцать третьим, при условии, что до десяти. Там её уже ждёт один клиент."
             - say: "¿Un cliente? ¿Para un tambor? | Клиент? На барабан?"
@@ -2220,12 +2306,20 @@ lessons:
               checks:
                 - label: "cómo llegaste"
                   re: "\\b(llegue|llegamos|vine|vinimos|entre en|entramos|apareci|aparecimos|me perdi|nos perdimos|subi|subimos|baje|pare en|me trajo|me trajeron|llame a la puerta)\\b"
+                  mean: [pasado_yo]
+                  also: 'me traj* | por casualidad'
                 - label: "qué te sorprendió"
                   re: "\\b(me (sorprendio|extraño|gusto|alegro|encanto|llamo la atencion)|no (me )?esperaba|nunca habia|para mi sorpresa)\\b"
+                  mean: [sentir]
+                  also: 'me (\w+ )?\w+(o|io|aron|ieron) | no (me )?(lo )?esper* | nunca habi* | sorpres* | {excl}'
                 - label: "qué te dijeron"
                   re: "\\b(dij\\w+|cont[oe]|contaron|explic\\w+|contest\\w+|pregunt\\w+|respond\\w+|prometi\\w+|asegur\\w+) (que|si|por que|donde|cuando|como|quien|cuant\\w+)\\b|«|\\b(me (dijo|dijeron|pregunto|preguntaron|pidio|pidieron|contesto|ofrecio))\\b"
+                  mean: [dijo, pregunto]
+                  also: 'me \w+'
                 - label: "si volverás"
                   re: "\\b(volver\\w+|vuelvo|vuelva|regres\\w+|me quedo|me quedar\\w+)\\b"
+                  mean: [volver]
+                  also: 'me qued* | {futuro}'
               sample: "Llegué el 2 de marzo, de noche y sin reserva. Me abrió una señora que me preguntó si había cenado antes de preguntarme cómo me llamaba. Me sorprendió que no hubiera llave en la puerta y que el ascensor llevara una cuchara dentro. Por la mañana pedí la cuenta, como si tuviera prisa. Luego miré por la ventana y la dejé para el día siguiente. Volveré en junio, y esta vez con hambre."
               sample_ru: "Я приехал 2 марта, ночью и без брони. Мне открыла сеньора, которая спросила, ужинал ли я, раньше, чем спросить, как меня зовут. Меня удивило, что в двери не было ключа, а в лифте торчала ложка. Утром я попросил счёт, будто куда-то спешил. А потом посмотрел в окно и отложил это на завтра. Вернусь в июне, и на этот раз голодным."
       - recap:
@@ -2470,6 +2564,9 @@ lessons:
               checks:
                 - label: "un lugar, una hora o una pregunta"
                   re: "\\b(a las|aquel\\w*|en (el|la|un|una|mi|19|20)\\w*|cuando|noche|mañana|tarde|invierno|verano|que|quien|donde|por que)\\b"
+                  mean: [hora, cuando_paso, lugar]
+                  also: 'noche | mañana | tarde | {estacion} | quien | donde | que'
+                  ask: true
                 - label: "una cosa concreta"
                   re: "\\b(un|una|el|la|mi|los|las) \\w{3,}\\b.*\\b(un|una|el|la|mi|los|las) \\w{3,}\\b"
               sample: "En la casa nueva había un timbre en el pasillo. No abría ninguna puerta y nadie sabía quién lo había puesto. La primera noche sonó a las tres."
@@ -2479,7 +2576,7 @@ lessons:
               words: [5, 45]
               checks:
                 - label: "lo que no fue"
-                  re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)|\\bcomo si (\\w+ ){0,4}\\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\\b|\\b(ojala|me habria gustado|me hubiera gustado|tendria que haber|deberia haber)\\b"
+                  re: '((^|\b(?!como )\w+ )si (\w+ ){0,8}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \w+|\bde haber\w* \w+)|\bcomo si (\w+ ){0,8}\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\b|\b(ojala|me habria gustado|me hubiera gustado|tendria que haber|deberia haber)\b'
               sample: "Si aquella noche hubiera llamado a un electricista, no habría conocido a mi vecina."
               sample_ru: "Вызови я в ту ночь электрика, я бы не познакомился с соседкой."
       - chat:
@@ -2496,6 +2593,8 @@ lessons:
                 checks:
                   - label: "por qué"
                     re: "\\b(porque|para|ya que|quiero|queria|me gustaria|nunca|nadie|hace \\w+ años|es que)\\b"
+                    mean: [motivo, fin, deseo]
+                    also: 'nunca | nadie | hace (\w+ ){1,3}años'
                 sample: "A mí. Y a quien se haya mudado solo alguna vez. Nunca se lo he contado a nadie, y ya va siendo hora."
                 sample_ru: "Мне. И каждому, кто хоть раз переезжал один. Я никогда никому об этом не рассказывал, а уже пора."
             - say: "Bueno. Ahora, quite algo. Siempre sobra algo. | Ладно. А теперь что-нибудь уберите. Всегда есть лишнее."
@@ -2506,8 +2605,11 @@ lessons:
                 checks:
                   - label: "qué quitas"
                     re: "\\b(quit\\w+|cort\\w+|acort\\w+|tach\\w+|borr\\w+|sobra\\w*|elimin\\w+|dej\\w+)\\b"
+                    also: '(quit|cort|acort|tach|borr|sobr|elimin|dej|suprim|reduc|sac|cambi)\w*'
                   - label: "por qué"
                     re: "\\b(porque|ya que|es que|para|asi|no (dice|aporta|hace falta|importa|sirve)|demasiad\\w+)\\b"
+                    mean: [motivo, fin]
+                    also: 'asi | no \w+ | demasiad* | sobr* | repit* | larg*'
                 sample: "Quitaré el último párrafo, porque explica lo que ya se entiende."
                 sample_ru: "Уберу последний абзац: он объясняет то, что и так понятно."
             - say: "¿Ve? Ya ha mejorado. | Видите? Уже лучше."
@@ -2621,18 +2723,29 @@ lessons:
               checks:
                 - label: "dónde y cuándo"
                   re: "\\b(en (19|20)\\d\\d|(hace|durante|despues de) \\w+ (\\w+ )?(años|meses|semanas|dias)|cuando (\\w+ )?\\w+(ia|aba|e|i|amos|imos)|aquel\\w*|a los \\w+ años|(una|la primera|esa|aquella|cada) (noche|tarde|mañana|vez)|(un|el primer|ese|cada) (dia|verano|invierno|otoño|domingo|lunes)|mi primer\\w*)\\b"
+                  mean: [cuando_paso, lugar]
                 - label: "lo que pasó"
                   re: "\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort|abri|sali|trabaj|estudi|cen|cocin|cambi|vend|compr|perd)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fui|fuimos|fueron|cayeron|hice|\\w{3,}(amos|imos))\\b.*\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort|abri|sali|trabaj|estudi|cen|cocin|cambi|vend|compr|perd)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fui|fuimos|fueron|cayeron|hice|\\w{3,}(amos|imos))\\b.*\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort|abri|sali|trabaj|estudi|cen|cocin|cambi|vend|compr|perd)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fui|fuimos|fueron|cayeron|hice|\\w{3,}(amos|imos))\\b"
+                  mean: [pasado]
                 - label: "las palabras de otro"
                   re: "\\b(dij\\w+|cont[oe]|contaron|explic\\w+|contest\\w+|pregunt\\w+|respond\\w+|prometi\\w+|asegur\\w+) (que|si|por que|donde|cuando|como|quien|cuant\\w+)\\b|\\b(pid(io|ieron|e|en|as)|aconsej\\w+|mand\\w+|rog\\w+|exigi\\w+|prohibi\\w+|recomend\\w+|suplic\\w+|dij\\w+|quer\\w+) que (no )?((me|te|se|lo|la|le|nos|los|las|les|ya|nunca|nadie) )*\\w+(ara|aras|aramos|aran|iera|ieras|ieramos|ieran|era|eran|eramos|ase|asen|iese|iesen|ese|esen)\\b|\\b(dijo|contesto|pregunto|decia|decian)\\b"
+                  mean: [dijo, pregunto]
+                  also: '{pedir_que}'
                 - label: "cedes en algo"
                   re: "\\b(aunque|por (muy|mucho|mucha|muchos|muchas)|a pesar de|es (verdad|cierto) que|(tienes?|tienen?|tiene) (parte de )?razon|reconozco|en eso|en una cosa|sin embargo|eso si|lo entiendo)\\b"
+                  mean: [concesion, contraste]
+                  also: 'por (muy|much[oa]s?) | en una cosa'
                 - label: "lo que no fue"
                   re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)|\\bcomo si (\\w+ ){0,4}\\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\\b|\\b(ojala|me habria gustado|me hubiera gustado|tendria que haber|deberia haber)\\b"
+                  also: 'si (\w+ ){0,6}hub(ier|ies)\w+ | de (no )?haber* | {como_si} | ojala | me (habria|hubiera) \w+ | (tendria|deberia)\w* (que )?haber\w*'
                 - label: "una razón"
                   re: "\\b(porque|ya que|puesto que|dado que|por eso|de modo que|asi que|es que|gracias a|debido a|por (culpa|miedo|suerte|desgracia))\\b"
+                  mean: [motivo]
+                  also: 'de modo que | por (culpa|miedo|suerte|desgracia)'
                 - label: hoy
                   re: "\\b(hoy|ahora|todavia|aun|desde entonces|sigue|sigo|a veces)\\b"
+                  mean: [ahora]
+                  also: 'desde entonces | a veces'
               sample: |
                 **El ruido de los otros**
                 ¿Qué hace que una casa sea tuya? Durante mucho tiempo pensé que era la llave. A los treinta años he tenido once llaves y ninguna casa.
@@ -2679,8 +2792,11 @@ lessons:
                 checks:
                   - label: "lo que habría pasado"
                     re: "\\b(\\w{2,}r(ia|ias|iamos|ian)|hubiera\\w* \\w*(ado|ido|to|cho|sto))\\b|\\bhabria\\w*\\b"
+                    also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                   - label: "hoy o entonces"
                     re: "\\b(si no|hoy|ahora|nunca|nadie|seguiria|entonces|quiza|a lo mejor|de no haber|probablemente|todavia)\\b"
+                    mean: [ahora, duda]
+                    also: 'si no | nunca | nadie | entonces | de no haber | {duda}'
                 sample: "Si no hubiera llegado allí, hoy seguiría pensando que me gusta el silencio."
                 sample_ru: "Не попади я туда, я бы до сих пор думал, что люблю тишину."
             - say: "¿Y qué le diría a quien llegue mañana, de noche y sin reserva? | А что вы скажете тому, кто приедет завтра, ночью и без брони?"
@@ -2691,6 +2807,8 @@ lessons:
                 checks:
                   - label: "un consejo o un deseo"
                     re: "\\b(que \\w+|yo que (el|ella|usted|tu)|le (diria|aconsejaria|recomendaria)|en su lugar|ojala)\\b"
+                    mean: [consejo, desear]
+                    also: 'yo que (el|ella|usted|tu) | (le|te) (diria|aconsejaria|recomendaria) | en su lugar | ojala | {condicional} | {orden_usted} | {orden_tu}'
                 sample: "Le diría que no tuviera prisa por deshacer la maleta, pero que la dejara cerca de la cama."
                 sample_ru: "Я бы сказал ему не спешить распаковывать чемодан, но держать его поближе к кровати."
             - say: "Firme aquí. Y ponga la fecha, que luego nadie se acuerda. | Подпишите вот здесь. И дату поставьте, а то потом никто не помнит."

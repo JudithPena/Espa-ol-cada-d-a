@@ -292,12 +292,15 @@ lessons:
               words: [12, 70]
               sentences: 3
               checks:
-                - label: "qué de…, cuánto… o la de…"
+                - label: 'восклицание о количестве: ¡qué de…!, ¡cuánta…!, ¡la de…!'
                   re: "\\b(que de|cuant[oa]s?|la de)\\b"
-                - label: "el, la… que"
+                  also: 'que de | cuant[oa]s? | la de | menud[oa] | vaya | que (mont|barbar|cantidad)*'
+                - label: 'восклицание: ¡la cara que pone!, ¡qué… tan…!'
                   re: "\\b(el|la|los|las) \\w+ que \\w+"
-                - label: "lo… que, cómo o vaya"
+                  also: '(el|la|los|las|lo|que) (\w+ ){1,3}(que|tan|mas) \w+'
+                - label: 'восклицание: ¡lo bien que…!, ¡cómo…!, ¡vaya…!'
                   re: "(\\blo \\w+ que\\b|\\bcomo \\w+|\\bvaya \\w+)"
+                  also: 'lo (\w+ ){1,3}que | como \w+ | vaya | que \w+'
               sample: "¡Qué de zapatos! ¡Cuánta gente para un pasillo tan estrecho! ¡El calor que hace aquí! ¡Lo contenta que está mi suegra! Eso sí que me da miedo."
               sample_ru: "Сколько обуви! Сколько народу для такого узкого коридора! Ну и жара здесь! До чего же довольна моя свекровь! Вот это меня пугает."
       - recap:
@@ -501,10 +504,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras de la lección"
+                - label: 'три слова о баре: pinchos, barra, tasca…'
                   re: "\\b(taberna\\w*|tasca\\w*|copas|cola|alma|pincho\\w*|bocata\\w*|birra\\w*|picar|morad[oa]s?|chuparse|primera|barra|camarer\\w+)\\b.*\\b(taberna\\w*|tasca\\w*|copas|cola|alma|pincho\\w*|bocata\\w*|birra\\w*|picar|morad[oa]s?|chuparse|primera|barra|camarer\\w+)\\b.*\\b(taberna\\w*|tasca\\w*|copas|cola|alma|pincho\\w*|bocata\\w*|birra\\w*|picar|morad[oa]s?|chuparse|primera|barra|camarer\\w+)\\b"
+                  also: '(tabern|tasc|cop|cola|alma|pinch|bocat|birr|pic|morad|chup|primer|barr|camarer|tap|caña|racion|cerve|vin|terraz|jamon|tortill|croquet|cociner|cocin|pescad|marisc|plat|menu|hambr|postr)\w*'
+                  times: 3
                 - label: "un consejo"
                   re: "\\b(pide\\w*|ve|vete|prueba\\w*|no \\w+(e|as|es)|tienes que|hay que|te recomiendo|lleva)\\b"
+                  mean: [consejo, orden_tu, no_tu, recomendar]
               sample: "Ve a la tasca de mi calle y no comas en todo el día. Pide algo para picar y no digas cuánto: el dueño te mira y lo sabe. Los pinchos de tortilla son de chuparse los dedos. La última vez me puse morado y tuve que volver a casa en taxi. Vivo enfrente."
               sample_ru: "Сходи в закусочную на моей улице и весь день не ешь. Попроси что-нибудь перекусить и не говори сколько: хозяин посмотрит на тебя и сам поймёт. Пинчос с тортильей — пальчики оближешь. В прошлый раз я так объелся, что домой пришлось ехать на такси. Живу я напротив."
       - recap:
@@ -1012,8 +1018,12 @@ lessons:
                 checks:
                   - label: "la razón"
                     re: "\\b(es que|porque|hay|han venido|ha venido|autobus|gente|no se quieren ir|celebra\\w*)\\b"
+                    mean: [motivo]
+                    also: 'hay | (han|ha) venid* | autobus | gente | quier* | celebr*'
                   - label: "más tiempo"
                     re: "\\b(minutos?|media hora|una hora|la una|un rato|ultim\\w+|una cancion|dos canciones|mas)\\b"
+                    mean: [duracion]
+                    also: 'minut* | la una | un rat* | ultim* | cancion* | mas | un poc*'
                 sample: "Es que ha llegado un autobús entero y no se quieren ir. ¿Nos da media hora más, por favor?"
                 sample_ru: "Просто приехал целый автобус, и они не хотят уходить. Дадите нам ещё полчаса?"
             - say: "¡Con lo tranquila que estaba yo con mi libro! ¿Y quién canta? | А ведь как спокойно я читала! И кто это поёт?"
@@ -1024,6 +1034,7 @@ lessons:
                 checks:
                   - label: "la exclamación"
                     re: "(\\blo \\w+ que\\b|\\bcomo canta\\b|\\bvaya\\b|\\bque (mal|bien|voz)\\b|\\bcuant\\w+|\\bla voz que\\b)"
+                    mean: [excl]
                 sample: "Un señor con bigote. ¡Lo mal que canta y lo contento que está!"
                 sample_ru: "Сеньор с усами. До чего же плохо поёт и до чего доволен!"
             - say: "Lo oigo. Está encima de mi lámpara. ¿Y para qué cree que la llamo? | Слышу. Он сидит прямо на моей лампе. А зачем я, по-вашему, звоню?"
@@ -1466,10 +1477,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras como «mogollón» o «de miedo»"
+                - label: 'три разговорных усиления: mogollón, de miedo, una pasada…'
                   re: "\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b.*\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b.*\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b"
+                  also: 'mogollon | de (miedo|muerte|primera|cine|locos|lujo|vicio) | un pelin | super* | \w+isim[oa]s? | un monton | flip* | chup* | brutal* | guay* | genial* | alucin* | la leche | a tope | total* | increible* | espectacular* | la caña | tope | pasada | {excl}'
+                  times: 3
                 - label: "una exclamación"
                   re: "(\\b(que de|cuant[oa]s?|la de)\\b|\\b(el|la|los|las|lo) \\w+ que\\b|\\bcomo \\w+|\\bvaya\\b|\\bque \\w+)"
+                  mean: [excl]
               sample: "¡Lo que te has perdido! Había mogollón de gente y una tortilla de muerte. Mi primo cantó de miedo, bueno, un pelín alto. A las tres apareció una señora con un caballo superelegante. Nadie sabe quién era, y el caballo se comió la tarta. ¡Vaya noche!"
               sample_ru: "Сколько ты пропустил! Народу была уйма, а тортилья — отпад. Мой двоюродный брат пел потрясающе, ну, чуточку громко. В три появилась сеньора с суперэлегантным конём. Кто она, никто не знает, а торт съел конь. Ну и ночка!"
       - recap:
@@ -2198,12 +2212,19 @@ lessons:
               checks:
                 - label: "el motivo"
                   re: "\\b(porque|es que|ya que|trabaj\\w+|duerm\\w+|dorm\\w+|noche|niñ[oa]s?|bebe|encima|pared|temprano|siete)\\b"
+                  mean: [motivo]
+                  also: 'trabaj* | duerm* | dorm* | noch* | niñ* | bebe* | encim* | pared* | tempran* | siete'
                 - label: "lo que pides, bien pedido"
                   re: "\\b(le (pido|agradeceria|ruego)|te (pido|agradeceria|ruego)|podri\\w+|puede[sn]?|le importaria|te importaria)\\b"
+                  mean: [peticion, condicional]
+                  also: '(le|te) (pid* | agradec* | rueg* | import*) | podri* | pued*'
                 - label: "reconoces algo del otro"
                   re: "\\b(entiendo|se que|comprendo|me gusta|me alegr\\w+|toca\\w* (muy )?bien|reconozco|es bonito|admiro)\\b"
+                  mean: [entender, concesion, bueno]
+                  also: 'se que | toc* | reconoz* | admir* | talent*'
                 - label: gracias
                   re: "\\bgracias\\b"
+                  mean: [gracias]
               sample: "Estimado vecino: Entiendo que tiene un concierto en agosto y reconozco que mejora cada día. Pero trabajo de noche y a las siete acabo de acostarme. ¿Podría ensayar a partir de las doce? Mi cama está justo al otro lado de la pared, y ya nos sabemos el programa los dos. Muchas gracias. La del tercero."
               sample_ru: "Уважаемый сосед! Понимаю, что у вас в августе концерт, и признаю, что с каждым днём вы играете лучше. Но я работаю по ночам и в семь только ложусь. Не могли бы вы репетировать после двенадцати? Моя кровать стоит прямо за стеной, и мы обе уже знаем программу наизусть. Большое спасибо. Соседка с четвёртого."
       - recap:
@@ -2638,8 +2659,11 @@ lessons:
                 checks:
                   - label: "dos palabras de la barra"
                     re: "\\b(mogollon|peña|panda|birra\\w*|bocata\\w*|flip\\w+|de miedo|de muerte|chorrada\\w*|por piernas|morad[oa]s?|un pelin|no falla|pinch\\w+)\\b.*\\b(mogollon|peña|panda|birra\\w*|bocata\\w*|flip\\w+|de miedo|de muerte|chorrada\\w*|por piernas|morad[oa]s?|un pelin|no falla|pinch\\w+)\\b"
+                    also: 'mogollon | peña | panda | birr* | bocat* | flip* | de (miedo|muerte|cine|locos|puta madre) | chorrad* | por piernas | morad* | un pelin | no falla | pinch* | tio | tia | mol(a|aba|o|ar)n? | guay | colega* | curr* | caña* | molar* | pasta | movida | alucin* | tope | chung* | pasada | marcha'
+                    times: 2
                   - label: "una exclamación"
                     re: "(\\b(que de|cuant[oa]s?|la de|vaya|como)\\b|\\b(el|la|los|las|lo) \\w+ que\\b|\\bque (noche|locura|\\w+)\\b)"
+                    mean: [excl]
                 sample: "¡Qué de gente, Sara! Mogollón de peña, y Mateo pinchando discos de miedo. ¡Vaya noche!"
                 sample_ru: "Сколько же было народу, Сара! Уйма людей, а Матео потрясающе ставил пластинки. Ну и ночка!"
             - say: "¿Y es verdad que bajó la abuela? | А правда, что бабуля спустилась?"
@@ -2650,8 +2674,12 @@ lessons:
                 checks:
                   - label: "cómo bajó"
                     re: "\\b(bata|sobre|dos|pelo|puerta|perfect\\w+|papel|escalera)\\b"
+                    mean: [ropa, aspecto, color]
+                    also: 'bat* | sobre | dos | puert* | perfect* | papel | escaler* | {gerundio} | {sentir} | en silencio | despacio'
                   - label: "la gente"
                     re: "\\b(piernas|corri\\w+|pir\\w+|fueron|escap\\w+|call\\w+|silencio|salieron|salio|marcharon)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'piernas | corri* | pir* | escap* | call* | silencio'
                 sample: "En bata, con un sobre en la mano. ¡Los del Mirador salieron por piernas!"
                 sample_ru: "В халате, с конвертом в руке. А эти, из «Мирадора», дали дёру!"
             - say: "¡Flipo con tu trabajo! ¿Y tu jefa lo sabe? | Обалдеть у тебя работа! А начальница знает?"
@@ -2662,8 +2690,12 @@ lessons:
                 checks:
                   - label: "todavía no"
                     re: "\\b(no|todavia|aun)\\b"
+                    mean: [rechazo]
+                    also: 'no | todavia | aun'
                   - label: "qué te preocupa"
                     re: "\\b(vuelve|miedo|enfad\\w+|preocup\\w+|cartel|dormid\\w+|dorm\\w+|decir\\w*|hablar|cont\\w+|quej\\w+|hora|horas)\\b"
+                    mean: [miedo, problema]
+                    also: 'vuelv* | enfad* | preocup* | cartel | dorm* | dec* | habl* | cont* | quej* | hora* | {duda}'
                 sample: "Todavía no. Vuelve a las dos, y no sé cómo contarle lo del bigote."
                 sample_ru: "Пока нет. Она вернётся в два, и я не знаю, как рассказать ей про усы."
             - say: "Empieza por el dinero. No falla. | Начни с денег. Действует безотказно."
@@ -2681,6 +2713,8 @@ lessons:
                 checks:
                   - label: "el resultado"
                     re: "\\b(\\d+|ciento|ochocientos|euros|personas|clientes|bien|exito)\\b"
+                    mean: [cifra, bueno]
+                    also: 'euros | person* | client* | bien | exit* | gan*'
                   - label: "sin jerga"
                     re: "^(?!.*\\b(mogollon|peña|flip\\w+|de miedo|de muerte|chorrada\\w*|birra\\w*|pir[aeo]\\w*|mang\\w+|tia|poli)\\b)"
                 sample: "La noche fue bien: vinieron ciento cuarenta personas y hemos ganado ochocientos euros."
@@ -2693,8 +2727,12 @@ lessons:
                 checks:
                   - label: "lo reconoces"
                     re: "\\b(tiene (\\w+ ){0,2}razon|es verdad|es cierto|lo se|demasiad\\w+|lo siento|fue un error|eran much\\w+|si)\\b"
+                    mean: [concesion, perdon]
+                    also: 'demasiad* | fue un error | much* | si'
                   - label: "la medida"
                     re: "\\b(proxima|limite|sesenta|60|entrada\\w*|cerr\\w+|lista|puerta|horario|solo|maximo|turnos?)\\b"
+                    mean: [propuesta, futuro, solucion]
+                    also: 'proxim* | limit* | sesent* | entrad* | cerr* | list* | puert* | horari* | solo | maxim* | turn*'
                 sample: "Tiene razón, eran demasiadas. La próxima vez pondremos un límite de sesenta."
                 sample_ru: "Вы правы, их было слишком много. В следующий раз ограничим вход шестьюдесятью."
             - say: "¿Y es verdad que vino la Guardia Civil? | А правда, что приезжала Гражданская гвардия?"
@@ -2714,6 +2752,8 @@ lessons:
                 checks:
                   - label: "qué hicieron"
                     re: "\\b(cen\\w+|com\\w+|prob\\w+|brocheta\\w*|pregunt\\w+|pag\\w+|habl\\w+|pidi\\w+|marcharon|fueron|tomaron|agente\\w*)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'cen* | brochet* | agent*'
                   - label: "sin jerga"
                     re: "^(?!.*\\b(mogollon|peña|flip\\w+|de miedo|de muerte|chorrada\\w*|birra\\w*|pir[aeo]\\w*|mang\\w+|tia|poli)\\b)"
                 sample: "Hicieron unas preguntas, probaron las brochetas y se marcharon a la media hora."
@@ -2796,12 +2836,20 @@ lessons:
               checks:
                 - label: "dos exclamaciones distintas"
                   re: "(\\b(que de|cuant[oa]s?|la de)\\b|\\b(el|la|los|las) \\w+ que \\w+|(\\blo \\w+ que\\b|\\bcomo \\w+|\\bvaya \\w+)).*(\\b(que de|cuant[oa]s?|la de)\\b|\\b(el|la|los|las) \\w+ que \\w+|(\\blo \\w+ que\\b|\\bcomo \\w+|\\bvaya \\w+))"
+                  also: '{excl}'
+                  times: 2
                 - label: "tres palabras de la barra"
                   re: "\\b(mogollon|peña|panda|birra\\w*|bocata\\w*|flip\\w+|de miedo|de muerte|chorrada\\w*|por piernas|morad[oa]s?|un pelin|no falla|pinch\\w+)\\b.*\\b(mogollon|peña|panda|birra\\w*|bocata\\w*|flip\\w+|de miedo|de muerte|chorrada\\w*|por piernas|morad[oa]s?|un pelin|no falla|pinch\\w+)\\b.*\\b(mogollon|peña|panda|birra\\w*|bocata\\w*|flip\\w+|de miedo|de muerte|chorrada\\w*|por piernas|morad[oa]s?|un pelin|no falla|pinch\\w+)\\b|\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b.*\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b.*\\b(mogollon|de miedo|de muerte|de primera|un pelin|super\\w+|\\w+isim[oa]s?|un monton|flip\\w+|de chuparse)\\b"
+                  also: 'mogollon | peña | panda | birr* | bocat* | flip* | de (miedo|muerte|cine|locos) | chorrad* | por piernas | morad* | un pelin | no falla | pinch* | tio | tia | mol(a|aba|o|ar)n? | guay | colega* | curr* | caña* | pasta | movida | alucin* | tope | chung* | pasada | marcha | desmadr*'
+                  times: 3
                 - label: "qué se rompió o qué salió mal"
                   re: "\\b(romp\\w+|rot[oa]s?|cay\\w+|perd\\w+|desaparec\\w+|quem\\w+|derram\\w+|mal|jarron|golpe|policia|vecin\\w+)\\b"
+                  mean: [problema]
+                  also: 'cay* | desaparec* | quem* | derram* | jarron | golpe* | polici* | vecin*'
                 - label: "cómo acabó"
                   re: "\\b(al final|a las \\w+|acab\\w+|termin\\w+|se fue|nos fuimos|salimos|salieron|despues)\\b"
+                  mean: [final]
+                  also: 'a las \w+ | se fue* | nos fuimos | sal(io|imos|ieron) | despues'
               sample: "¡No te lo vas a creer! ¡Qué de gente, y lo bien que canta el de seguros! El jefe trajo un karaoke, y la peña de la oficina flipó con él: cantó cuatro boleros de miedo. Nos pusimos morados de queso. A las dos apareció un caballo. Nadie sabe de quién era. Rompió un jarrón superfeo, el de la entrada. Al final salimos todos por piernas, menos el caballo, que se quedó hablando con Gutiérrez."
               sample_ru: "Ты не поверишь! Сколько было народу, и до чего же хорошо поёт тот, из страхового! Начальник притащил караоке, и народ из офиса от него обалдел: он спел четыре потрясающих болеро. Мы объелись сыром. В два появился конь. Чей — никто не знает. Он разбил суперстрашную вазу, ту, что у входа. В конце концов все дали дёру, кроме коня: он остался беседовать с Гутьерресом."
               simple: "¡Qué noche! ¡Cuánta gente había! La comida estaba de muerte y nos pusimos morados. Mi jefe cantó. ¡Lo mal que canta! A la una un compañero rompió un jarrón. ¡Vaya cara puso mi jefe! Al final nos fuimos a las tres. Lo pasé de miedo, pero hoy estoy un pelín cansado."
@@ -2818,14 +2866,19 @@ lessons:
               checks:
                 - label: "primero, el resultado"
                   re: "\\b(la fiesta|la cena|la noche|el acto) (\\w+ ){0,2}(fue|salio|acabo|termino|tuvo|gusto)\\b|\\b(asistieron|vinieron|participaron)\\b"
+                  also: '(fiesta|cena|noche|acto|evento|celebracion) (\w+ ){0,5}(fue|salio|acabo|termino|tuvo|gusto|resulto|transcurrio) | (asist|vin|particip)\w+ | {bueno} | exit*'
                 - label: "el problema, claro"
                   re: "\\b(por desgracia|lamentablemente|problema|romp\\w+|rot[oa]s?|se rompio|queja\\w*|daño\\w*|incidente|tarde|falta\\w*)\\b"
+                  mean: [problema]
+                  also: 'quej* | dañ* | incident*'
                 - label: "la medida"
                   re: "\\b(proxima|pagar\\w*|pagamos|pagare|comprar\\w*|limpi\\w+|arregl\\w+|seguro|encargar\\w*|propongo|he llamado|ya (he|hemos)|vamos a)\\b"
+                  mean: [solucion]
+                  also: 'proxim* | seguro | encarg* | propon* | (he|hemos) \w+ | vamos a | pag*'
                 - label: "ni una palabra de la barra"
                   re: "^(?!.*\\b(mogollon|peña|panda|flip\\w+|de miedo|de muerte|chorrada\\w*|birra\\w*|bocata\\w*|pir[aeo]\\w*|mang\\w+|tio|por piernas|morad[oa]s|un pelin)\\b)"
                 - label: "saludo y despedida"
-                  re: "\\b(buenos dias|estimad[oa]|hola|buenas tardes)\\b.*\\b(saludo\\w*|gracias|atentamente)\\b"
+                  re: '(^| )({saludo}|{saludo_formal})( |$).*(saludo\w*|gracias|atentamente|cordial\w*|hasta \w+|abrazo)'
               sample: |
                 Buenos días:
                 La fiesta de ayer fue un éxito: asistieron ochenta personas y la comida gustó mucho.
@@ -3162,6 +3215,7 @@ lessons:
                 checks:
                   - label: "la exclamación"
                     re: "(\\blo \\w+ que\\b|\\bcomo \\w+|\\bvaya\\b|\\bla \\w+ que\\b|\\bel \\w+ que\\b|\\bque (voz|energia|alegria|ganas|valor)\\b)"
+                    mean: [excl]
                 sample: "¡Lo contento que estaba usted! Se le oía desde el segundo piso."
                 sample_ru: "До чего же вы были довольны! Вас было слышно с третьего этажа."
             - say: "Gracias. Una señora me ha mandado su admiración por escrito. | Спасибо. Одна сеньора передала мне письменно своё восхищение."
@@ -3172,8 +3226,11 @@ lessons:
                 checks:
                   - label: "vive encima"
                     re: "\\b(encima|arriba|vive|duerm\\w+|dorm\\w+|habitacion|cama|piso)\\b"
+                    also: 'encim* | arrib* | viv* | duerm* | dorm* | habitacion | cama | piso | techo | {ruido}'
                   - label: "con cuidado"
                     re: "\\b(un poco|un pelin|quiza\\w*|creo que|tal vez|la verdad|es que|vera|a veces|pero)\\b"
+                    mean: [duda, cortesia, contraste]
+                    also: 'un (poco|pelin|poquito) | la verdad | es que | ver(a|as) | a veces'
                 sample: "Verá, es que la señora duerme justo encima. Quizá quería decir otra cosa."
                 sample_ru: "Видите ли, эта сеньора спит прямо над нами. Возможно, она хотела сказать другое."
             - say: "¿Cómo es que nadie me lo dijo? ¡Con lo que ensayo! | Как же мне никто не сказал? А ведь я так репетирую!"
@@ -3184,8 +3241,12 @@ lessons:
                 checks:
                   - label: "la solución"
                     re: "\\b(hora|temprano|antes|cancion\\w*|volumen|bajo|bajito|tarde|clases?|dos|tres|once|diez|micro\\w*|bolero\\w*)\\b"
+                    mean: [hora]
+                    also: 'tempran* | antes | cancion* | volumen | baj* | tarde | clas* | micro* | boler* | {cifra} | {propuesta} | {dia_semana}'
                   - label: "la propuesta"
                     re: "\\b(podria\\w*|puede|y si|por que no|que le parece|propongo|cante|mejor|si quiere)\\b"
+                    mean: [propuesta, condicional]
+                    also: 'pued* | cant* | mejor | si (quiere|le parece)'
                 sample: "¿Y si canta tres canciones a las diez, con la puerta cerrada?"
                 sample_ru: "А если вы споёте три песни в десять, при закрытой двери?"
             - say: "¿Tres? Me ponéis a las diez. Y a la señora, en primera fila. | Три? Ставьте меня на десять. А сеньору — в первый ряд."
@@ -3386,8 +3447,12 @@ lessons:
                 checks:
                   - label: "si vas o no"
                     re: "\\b(voy|ire|no puedo|me quedo|ahora|llego|salgo|enseguida|vale|bajo)\\b"
+                    mean: [de_acuerdo, rechazo]
+                    also: 'voy | ire | no puedo | me quedo | ahora voy | llego | salgo | enseguida | bajo | cuenta conmigo | a las {cifra} | otro dia'
                   - label: "mucha gente o buen sitio"
                     re: "\\b(much\\w+|llen[oa]|gente|bien|genial|bueno|estupend\\w+|repleto|concurrido|tanta)\\b"
+                    mean: [bueno, cantidad]
+                    also: 'much* | llen* | gente | replet* | concurrid* | tant*'
                 sample: "¡Voy! Si hay tanta gente y se está tan bien, no me lo pierdo."
                 sample_ru: "Иду! Раз народу столько и там так здорово, не пропущу."
             - say: "Pero ven a todo gas, que hay mogollón de cola. Y trae pasta, que la birra no es gratis. | Только лети пулей, тут очередь — уйма. И бабла захвати, пиво не бесплатное."
@@ -3398,8 +3463,11 @@ lessons:
                 checks:
                   - label: deprisa
                     re: "\\b(deprisa|rapido|corriendo|prisa|pronto|ya|enseguida|taxi)\\b"
+                    also: 'de prisa | deprisa | rapid* | corr* | pris* | pront* | ya | enseguid* | taxi | cuanto antes | vol* | ahora'
                   - label: dinero
                     re: "\\b(dinero|euros|cartera|efectivo|tarjeta|pagar)\\b"
+                    mean: [dinero]
+                    also: 'carter*'
                 sample: "De acuerdo: voy rápido y llevo dinero."
                 sample_ru: "Договорились: иду быстро и беру деньги."
             - say: "Una cosa chunga: a Luis le han mangado la mochila. Y se ha pirado sin decir nada. | Паршивая новость: у Луиса спёрли рюкзак. И он свалил, никому ничего не сказав."
@@ -3410,8 +3478,11 @@ lessons:
                 checks:
                   - label: "qué ha pasado"
                     re: "\\b(robado|quitado|robo|robaron|sin mochila|ladron\\w*)\\b"
+                    also: 'rob* | quit* | sin (mochila|dinero|bolso|movil|nada) | ladron* | perd* | mang* | desaparec*'
                   - label: "propones algo"
                     re: "\\b(llam\\w+|busc\\w+|policia|denunci\\w+|escrib\\w+|pregunt\\w+|esper\\w+|acompañ\\w+|ayud\\w+|vamos)\\b"
+                    mean: [propuesta, ayuda]
+                    also: 'llam* | busc* | polici* | denunci* | escrib* | pregunt* | esper* | acompañ* | ayud* | vam*'
                 sample: "¡Qué mal! ¿Le han robado la mochila y se ha ido solo? Llámalo y vamos juntos a la policía."
                 sample_ru: "Плохо дело! У него украли рюкзак, и он ушёл один? Позвони ему, сходим вместе в полицию."
             - say: "Ya está, ya está. La mochila la tenía yo. ¡Vaya cabeza! | Всё, всё, отбой. Рюкзак был у меня. Ну и голова!"
@@ -3429,8 +3500,11 @@ lessons:
                 checks:
                   - label: "el perdón"
                     re: "\\b(perdon\\w*|disculp\\w+|lo siento|lo sentimos)\\b"
+                    mean: [perdon]
                   - label: "la explicación"
                     re: "\\b(es que|porque|fiesta|amigos|celebr\\w+|vinieron|cumpleaños|primera noche|musica|no sabia\\w*)\\b"
+                    mean: [motivo]
+                    also: 'fiest* | amig* | celebr* | cumpleaños | music* | no sabi*'
                   - label: "sin jerga"
                     re: "^(?!.*\\b(mogollon|peña|flip\\w+|chorrada\\w*|birra\\w*|tia|tio)\\b)"
                 sample: "Lo siento muchísimo, señora. Vinieron unos amigos y no miramos la hora."
@@ -3443,8 +3517,11 @@ lessons:
                 checks:
                   - label: "la entiendes"
                     re: "\\b(entiendo|comprendo|tiene (\\w+ ){0,2}razon|lo se|es verdad|claro)\\b"
+                    mean: [entender, concesion]
                   - label: "una hora"
                     re: "\\b(las (diez|once|doce|\\d+)|la una|medianoche|\\d+)\\b"
+                    mean: [hora]
+                    also: 'medianoche | \d+ | antes | {cuando_sera}'
                 sample: "Tiene toda la razón. A partir de hoy, después de las once no habrá música."
                 sample_ru: "Вы совершенно правы. С сегодняшнего дня после одиннадцати музыки не будет."
             - say: "Eso me lo han dicho tres veces, y ya no viven aquí. | Мне это говорили трижды, и те здесь больше не живут."
@@ -3470,12 +3547,19 @@ lessons:
               checks:
                 - label: "lo que pasó"
                   re: "\\b(sabado|anoche|noche|fiesta|ruido|musica|madrugada)\\b"
+                  mean: [cuando_paso, ruido]
+                  also: 'sabado | fiest* | music* | madrugad*'
                 - label: "el perdón"
                   re: "\\b(perdon\\w*|disculp\\w+|lo siento|lo sentimos|sentimos)\\b"
+                  mean: [perdon]
                 - label: "el cambio, con una hora"
                   re: "\\b(las (diez|once|doce|\\d+)|la una|medianoche)\\b"
+                  mean: [hora]
+                  also: 'medianoche | \d+'
                 - label: "el detalle amable"
                   re: "\\b(invit\\w+|tarta|cafe|bizcocho|merienda|flores|gracias|si necesitan|timbre|puerta|vino|cena)\\b"
+                  mean: [invitar, ayuda, comida, gracias]
+                  also: 'tart* | cafe | bizcoch* | merienda | flor* | timbre | puerta | vin* | cen*'
                 - label: "sin jerga"
                   re: "^(?!.*\\b(mogollon|peña|flip\\w+|chorrada\\w*|birra\\w*|bocata\\w*|tio|tia|de miedo|de muerte)\\b)"
               sample: "Queridos vecinos: El sábado celebramos una fiesta en el cuarto y la música duró demasiado. Les pedimos perdón, sobre todo a doña Nerea, que se levanta a las seis. A partir de ahora, después de las once hablaremos en voz baja y bailaremos sin zapatos. El domingo por la tarde hacemos un bizcocho enorme. Están todos invitados, y traigan sus canciones."

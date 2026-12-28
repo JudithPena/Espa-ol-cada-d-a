@@ -264,9 +264,11 @@ lessons:
               sentences: 3
               checks:
                 - label: "dos veces «verbo + cómo está»"
-                  re: "\\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\\w* (\\w+ ){0,3}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*\\b.*\\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\\w* (\\w+ ){0,3}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*\\b"
+                  re: '\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\w* (\w+ ){0,8}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\w*\b.*\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\w* (\w+ ){0,8}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\w*\b'
                 - label: "tres personas"
                   re: "\\b(mi|la|el|un|una|mis|yo|nuestro|nuestra)\\b.*\\b(mi|la|el|un|una|mis|yo|nuestro|nuestra)\\b.*\\b(mi|la|el|un|una|mis|yo|nuestro|nuestra)\\b"
+                  also: 'mi | la | el | un | una | mis | yo | nuestr* | tu | {familia} | {persona}'
+                  times: 3
               sample: "Mi jefe llega dormido y saluda a la planta. La recepcionista llega contenta: ha venido andando y sin móvil. Yo llego cansado, pero sigo sentado en el autobús dos paradas más, por si acaso."
               sample_ru: "Мой начальник приходит сонный и здоровается с цветком. Девушка с ресепшена приходит довольная: шла пешком и без телефона. Я приезжаю уставший, но сижу в автобусе ещё две остановки, на всякий случай."
       - recap:
@@ -622,6 +624,8 @@ lessons:
                   re: "\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b.*\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b"
                 - label: "lo que falta"
                   re: "\\b(falta\\w*|queda\\w*|todavia|aun|a medias|solo)\\b"
+                  mean: [aun_no, todavia]
+                  also: 'falt* | qued* | a medias | solo | tengo que'
               sample: "Tengo pagadas las facturas y arreglada la lavadora. Llevo leídos tres informes, y me quedan dos. También te he dejado preparada la cena. Está en la nevera, detrás de tu opinión."
               sample_ru: "Счета у меня оплачены, стиральная машина починена. Три отчёта я уже прочла, осталось два. Ещё я оставила тебе готовый ужин. Он в холодильнике, за твоим мнением."
       - recap:
@@ -1310,12 +1314,18 @@ lessons:
               words: [16, 95]
               sentences: 3
               checks:
-                - label: "lo que llevas hecho"
+                - label: 'что уже сделано: llevo limpiadas…, he servido…'
                   re: "(\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b|\\b(he (hecho|limpiado|servido|trabajado|contestado)|trabaje)\\b)"
+                  mean: [perfecto_yo]
+                  also: '(teng|tien|llev|dej)\w* (\w+ ){0,5}{participio} | {pasado_yo}'
                 - label: "cómo estás"
                   re: "(\\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\\w* (\\w+ ){0,3}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*\\b|\\b(estoy|me siento|me siento)\\b)"
+                  mean: [estado]
+                  also: 'no puedo mas | {salud}'
                 - label: "lo que necesitas"
                   re: "\\b(necesito|me gustaria|quiero|me ayudaria|prefiero|puedo|podemos|podria)\\b"
+                  mean: [deseo, peticion]
+                  also: 'necesit* | prefier* | podemos | ayud*'
               sample: "Llevo fregados cien platos y tengo hechas las maletas de dos clientes. Estoy cansada, pero más de callar que de fregar. Necesito un día sin platos. Uno. Y que alguien me pregunte cómo estoy antes de pedirme la sal."
               sample_ru: "Я уже перемыла сто тарелок и собрала чемоданы двум гостям. Я устала, но больше молчать, чем мыть. Мне нужен день без тарелок. Один. И чтобы меня спросили, как дела, прежде чем просить соль."
       - recap:
@@ -1438,8 +1448,10 @@ lessons:
                 checks:
                   - label: "lo que has notado"
                     re: "\\b(te veo|andas?|sigues|estos dias|ultimamente|te noto|callad[oa]|cansad[oa]|preocupad[oa]|dormid[oa])\\b"
+                    also: 'te (veo|noto|he visto|siento) | and(a|as) | sig(o|ues) | estos dias | ultimamente | {estado} | {salud} | pareces | estas'
                   - label: "la puerta abierta"
                     re: "\\b(si quieres|cuando quieras|aqui estoy|me lo cuentas|luego|sin prisa|quieres hablar|puedes contar\\w*|te invito)\\b"
+                    also: 'si (quieres|necesitas|te apetece) | cuando quier* | aqui estoy | me l[oa] cuentas | luego | sin prisa | quieres | puedes | te (invito|escucho) | {ayuda}'
                 sample: "Te veo callado estos días. Si quieres, luego me lo cuentas. Sin prisa."
                 sample_ru: "Ты в последние дни молчаливый. Захочешь — потом расскажешь. Без спешки."
             - say: "Es una cosa mía. De estudios. No se lo digas a nadie. | Это моё. Про учёбу. Никому не говори."
@@ -1450,8 +1462,12 @@ lessons:
                 checks:
                   - label: "el silencio"
                     re: "\\b(no (se lo )?(dire|digo|dire nada|contare|cuento)|nadie|callad[oa]|tranquilo|secreto|entre (tu y yo|nosotros))\\b"
+                    mean: [calma]
+                    also: 'no (\w+ ){0,3}(dir* | dig* | cont* | cuent* | sald*) | nadie | callad* | secret* | entre (tu|nosotros) | promet*'
                   - label: "lo pequeño"
                     re: "\\b(cafe|tiempo|sitio|habitacion|mesa|tarde libre|hora|libre|biblioteca|bocadillo|puedes|toma|ven)\\b"
+                    mean: [ayuda, propuesta, orden_tu]
+                    also: 'cafe | sitio | habitacion | mesa | tard* | hora* | libre | bibliotec* | bocadill* | tom* | ven'
                 sample: "Tranquilo, no se lo digo a nadie. La biblioteca está vacía por las tardes. Es tuya."
                 sample_ru: "Не волнуйся, никому не скажу. Библиотека после обеда пустая. Она твоя."
             - say: "Gracias. ¿Y mi turno? | Спасибо. А моя смена?"
@@ -1998,10 +2014,15 @@ lessons:
               checks:
                 - label: "lo que sí descansa"
                   re: "\\b(me (descansa|ayuda|relaja|calma|salva|sienta bien|gusta)|vuelvo|duermo|paseo|nado|nadar|pasear|cocin\\w+|leer|leo)\\b"
+                  also: 'me (\w+ )?(descans* | ayud* | relaj* | calm* | salv* | sienta* | gust* | encant* | quita*) | {infinitivo} | duermo | paseo | nado | cocino | leo | vuelvo | descans*'
                 - label: "lo que no"
                   re: "\\b(no (me )?(descansa|descanso|ayuda|sirve|es descanso)|parece|en cambio|pero|aunque)\\b"
+                  mean: [contraste]
+                  also: 'no (me )?\w+ | parec* | cans*'
                 - label: "un ejemplo"
                   re: "\\b(por ejemplo|ayer|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|cuando|cada|despues)\\b"
+                  mean: [cuando_paso, habito]
+                  also: 'por ejemplo | cuando | despues | {dia_semana}'
               sample: "Me descansa regar las plantas del vecino: no hablan y no son mías. Vuelvo tranquilo. En cambio, mirar el móvil en el sofá parece descanso, pero no lo es. El domingo pasé allí dos horas, y me levanté con los ojos cansados y tres enfados nuevos."
               sample_ru: "Мне помогает отдохнуть поливка соседских цветов: они молчат, и они не мои. Возвращаюсь спокойным. А вот сидеть с телефоном на диване — похоже на отдых, но не отдых. В воскресенье я просидел так два часа и встал с усталыми глазами и тремя новыми обидами."
       - recap:
@@ -2138,12 +2159,18 @@ lessons:
               words: [16, 90]
               sentences: 3
               checks:
-                - label: "el perdón concreto"
+                - label: 'извинение за конкретное: siento haberos gritado…'
                   re: "(\\b(perdon\\w*|siento|lamento|disculp\\w+)\\b.*\\bhaber\\w* \\w+|\\bfui injusto\\b)"
+                  mean: [perdon]
+                  also: 'injust* | haber*'
                 - label: "cómo estabas"
                   re: "((agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*|\\bestaba\\b|\\bme sentia\\b|\\bme daba\\b)"
+                  mean: [estado]
+                  also: 'estab* | me (sent* | encontr*) | {imperfecto}'
                 - label: "lo que ofreces"
                   re: "\\b(mañana|esta noche|os (hago|preparo|invito|debo)|hay|cena|desayuno|croquetas|tarta|yo (friego|cocino|hago))\\b"
+                  mean: [ayuda, comida]
+                  also: 'mañana | (os|yo) \w+ | {futuro} | {invitar}'
               sample: "Perdonadme por haberos gritado el lunes. No estaba enfadado con vosotros: estaba cansado y me daba vergüenza descansar. La cuchara trabaja mejor que yo, así que se queda en el ascensor. Mañana hay croquetas para seis, y friego yo."
               sample_ru: "Простите, что накричал на вас в понедельник. Я не на вас злился: я устал и стыдился отдыхать. Ложка работает лучше меня, так что пусть остаётся в лифте. Завтра будут крокеты на шестерых, посуду мою я."
       - recap:
@@ -2571,8 +2598,12 @@ lessons:
                 checks:
                   - label: "cómo estás"
                     re: "(\\b(cabread\\w+|mala leche|mosquead\\w+|reventad\\w+|pone (negr\\w+|de los nervios)|de los nervios|narices|mierda|jod\\w+|bajon)\\b|\\b(estoy|ando|llego) (\\w+ ){0,3}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*|\\bpolvo\\b|\\bno puedo mas\\b)"
+                    mean: [estado]
+                    also: 'cabread* | mala leche | mosquead* | reventad* | negr* | nervi* | narices | bajon | hart* | no puedo mas | {malo}'
                   - label: "por qué"
                     re: "\\b(llevo|desde|no libro|turnos?|dias|bandejas|gente|trabaj\\w+|cuarenta|bar|duermo|horas)\\b"
+                    mean: [motivo, duracion]
+                    also: 'llev* | desde | libr* | turn* | dias | bandej* | gent* | trabaj* | bar | duerm* | hor* | {perfecto_yo}'
                 sample: "Estoy reventada. No libro desde junio y anoche soñé con vasos. Me pidieron la cuenta."
                 sample_ru: "Я вымотана вконец. С июня без выходных, а ночью мне снились стаканы. Попросили счёт."
             - say: "¡Pues lárgate de ahí! ¡Mañana mismo! | Так вали оттуда! Прямо завтра!"
@@ -2583,8 +2614,12 @@ lessons:
                 checks:
                   - label: "lo que te gusta"
                     re: "\\b(me gusta|me encanta|quiero a|son|es (como|mi)|buena gente|bar|estoy bien|contenta|aqui)\\b"
+                    mean: [gustos, bueno]
+                    also: 'quier* | son | es (como|mi) | gent* | bar | aqui'
                   - label: "el plan"
                     re: "\\b(voy a|pedir\\w*|hablar\\w*|le (digo|escribo|pido)|dos dias|un dia|libres?)\\b"
+                    mean: [plan, futuro]
+                    also: 'ped* | habl* | (le|les) \w+ | dias | libr*'
                 sample: "No, si aquí estoy bien: el bar es mío y son buena gente. Voy a pedir dos días libres. Seguidos."
                 sample_ru: "Да нет, мне тут хорошо: бар мой, и люди хорошие. Попрошу два выходных. Подряд."
             - say: "Vale. Pero ven a verme. Y no friegues nada. | Ладно. Но приезжай ко мне. И ничего не мой."
@@ -2602,8 +2637,12 @@ lessons:
                 checks:
                   - label: "el dato"
                     re: "\\b(llevo|desde|no libro|he (trabajado|librado)|dias|semanas|horas)\\b"
+                    mean: [perfecto, duracion]
+                    also: 'llev* | desde | libr* | seman*'
                   - label: "cómo estás"
                     re: "\\b(agotad\\w+|cansad\\w+|duermo mal|no duermo|nervios[oa]|me duel\\w+|no puedo mas|triste)\\b"
+                    mean: [estado, salud]
+                    also: 'duerm* | no puedo mas | nervi* | {sentir}'
                   - label: "sin jerga"
                     re: "^(?!.*\\b(cabread\\w+|mala leche|mosquead\\w+|reventad\\w+|pone (negr\\w+|de los nervios)|de los nervios|narices|mierda|jod\\w+|bajon)\\b)"
                 sample: "Llevo trabajados cincuenta y seis días sin librar. Llego a casa agotada y duermo mal."
@@ -2616,10 +2655,16 @@ lessons:
                 checks:
                   - label: "la petición"
                     re: "\\b(me gustaria|necesito|quisiera|querria|podria|le pido|quiero)\\b"
+                    mean: [peticion, deseo]
+                    also: 'querri* | rueg*'
                   - label: "los días"
                     re: "\\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|dos dias|un dia|fin de semana)\\b"
+                    mean: [dia_semana, cuando_sera]
+                    also: 'dias?'
                   - label: "lo que dejas hecho"
                     re: "(\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b|\\b(me cubre|se queda en el bar|lo he preparado)\\b)"
+                    mean: [perfecto]
+                    also: '(teng|tien|llev|dej)\w* (\w+ ){0,5}{participio} | cubr* | prepar* | qued*'
                 sample: "Me gustaría librar el lunes y el martes. Dejo hechas las reservas, y Mateo me cubre en el bar."
                 sample_ru: "Я хотела бы отдохнуть в понедельник и вторник. Брони я оставлю готовыми, а в баре меня подменит Матео."
             - say: "Mateo tiene diecisiete años. En el bar me quedo yo. | Матео семнадцать лет. В баре останусь я."
@@ -2886,8 +2931,12 @@ lessons:
                 checks:
                   - label: repites
                     re: "\\b(a ver si|o sea|entonces|te (molesto|dolio|sentiste|sientes|miro)|entiendo|si te he entendido)\\b"
+                    also: 'a ver si | o sea | entonces | te \w+ | entiend* | si (te|lo) he entendid* | es decir | {conclusion}'
+                    ask: true
                   - label: "lo que siente"
                     re: "\\b(dolid\\w+|humillad\\w+|molest\\w+|dolio|mal|injust\\w+|enfadad\\w+|sola|triste|acusad\\w+|vergüenza|sentiste)\\b"
+                    mean: [estado, sentir]
+                    also: 'dolid* | humill* | molest* | dol* | injust* | acus*'
                 sample: "A ver si te he entendido: te sentiste acusada delante de todos, y eso te dolió."
                 sample_ru: "Давай проверю, правильно ли поняла: ты почувствовала, что тебя обвинили при всех, и это тебя задело."
             - say: "Pues sí. Y además no he librado en dos meses. | Ну да. И к тому же у меня два месяца не было выходного."
@@ -2898,8 +2947,11 @@ lessons:
                 checks:
                   - label: "los separas"
                     re: "\\b(una cosa|otra|por un lado|por otro|son dos|dos (cosas|problemas)|aparte|tambien)\\b"
+                    also: 'una cosa | otra | por (un|otro) lado | son dos | dos \w+ | aparte | tambien | por una parte | en primer lugar | ademas | primero | distint* | {contraste}'
                   - label: "le das la razón"
                     re: "\\b(razon|es verdad|es cierto|culpa mia|tienes derecho|es justo|no es justo|lo siento|perdon\\w*)\\b"
+                    mean: [concesion, perdon]
+                    also: 'razon | culp* | derech* | just*'
                 sample: "Son dos cosas. Una es la mirada, y otra, los turnos. En lo de los turnos tienes toda la razón."
                 sample_ru: "Это две разные вещи. Одно — взгляд, другое — смены. Насчёт смен ты совершенно права."
             - say: "¿Y con Martín qué hago? | А с Мартином мне что делать?"
@@ -2910,6 +2962,8 @@ lessons:
                 checks:
                   - label: "el paso"
                     re: "\\b(habl\\w+|dile|cuentale|cuentaselo|cinco minutos|cafe|siéntate|sientate|sentaos|preguntale|tomad|toma|llevale|esta (tarde|noche)|hoy|luego|a solas)\\b"
+                    mean: [consejo, orden_tu, propuesta]
+                    also: 'habl* | dil* | cuent* | minut* | cafe | sient* | sent* | pregunt* | tom* | llev* | a solas'
                 sample: "Tomaos un café a solas, cinco minutos. Dile cómo te sentiste, no cómo es él."
                 sample_ru: "Выпейте вдвоём кофе, пять минут. Скажи ему, что ты почувствовала, а не какой он."
             - say: "Cinco minutos. Y el café lo hace él. | Пять минут. И кофе варит он."
@@ -2925,10 +2979,15 @@ lessons:
               checks:
                 - label: "a los dos"
                   re: "\\b(los dos|vosotros|os|ambos|chicos|chicas|queridos)\\b"
+                  also: 'los dos | las dos | vosotr* | os | ambos | chic* | querid* | amig* | {orden_vosotros}'
                 - label: separas
                   re: "\\b(una cosa|otra|por un lado|por otro|no es por|no es el|no era por|en el fondo|lo que (pasa|os pasa))\\b"
+                  mean: [contraste]
+                  also: 'una cosa | otra | por (un|otro) lado | no (es|era) (\w+ )?\w+ | en el fondo | lo que | primero | ademas'
                 - label: propones
                   re: "\\b(propongo|por que no|quedamos|venid|os (invito|espero)|podriais|cafe|cena|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|mañana)\\b"
+                  mean: [propuesta, invitar]
+                  also: 'propon* | qued* | podriais | cafe | cen* | {cuando_sera}'
               sample: "Queridos los dos: una cosa es la bici, y otra, que os echáis de menos. La bici tiene arreglo: cuarenta euros. Lo otro sale gratis. El viernes hago arroz para tres. Si viene solo uno, me lo como todo y no os lo perdono."
               sample_ru: "Дорогие оба! Одно дело — велосипед, другое — что вы друг по другу скучаете. Велосипед чинится: сорок евро. Второе — бесплатно. В пятницу варю рис на троих. Если придёт только один, съем всё сам и не прощу."
       - recap:
@@ -3032,16 +3091,28 @@ lessons:
               checks:
                 - label: "la has oído"
                   re: "\\b(he leido|he oido|te he|tu mensaje|me dices|cuentas|suena|entiendo|siento que)\\b"
+                  mean: [entender]
+                  also: 'he (leido|oido|visto) | te (he|leo|oigo|entiendo|escucho) | tu mensaje | me (dices|cuentas) | cuentas | suen* | siento'
                 - label: "reconoces lo que es verdad"
                   re: "(\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b|\\b(lleg|viv|volv|vuelv|duerm|dorm|trabaj|and|sig|seg|sal|parec|qued|com|desayun|despert|despiert|levant|acuest|acost|va|voy|vamos|iba|contest|camin)\\w* (\\w+ ){0,3}(agotad|cansad|tranquil|content|enfadad|preocupad|dormid|estresad|reventad|quemad|nervios|feliz|felices|trist|callad|muert|sol[oa]|enferm|hart|furios|perdid|vestid|despiert|animad|sentad|angustiad|dolid|hundid)\\w*\\b|\\b(llevas|tienes razon|es verdad|es normal)\\b)"
+                  mean: [estado, concesion]
+                  also: '(teng|tien|llev|dej|has)\w* (\w+ ){0,5}{participio} | {duracion} | mucho'
                 - label: "no te precipites"
                   re: "\\b(precipit\\w+|no decid\\w+|no (tienes que|hace falta) decidir\\w*|antes de (decidir|dejar\\w*|contestar|abrir)|no a la una|esta noche no|mañana no|no hoy|sin prisa|espera)\\b"
+                  mean: [no_tu, calma]
+                  also: 'precipit* | decid* | antes de | noche | mañana | no hoy | pris* | esper* | piens* | tomes'
                 - label: "un paso para mañana"
                   re: "\\b(mañana|a primera hora|despues de desayunar|el (lunes|martes|miercoles|jueves|viernes))\\b"
+                  mean: [cuando_sera]
+                  also: 'mañana | despues de'
                 - label: "quién puede ayudar"
                   re: "\\b(medic[oa]|doctora?|jef[ae]|psicolog[oa]|terapia|yo|conmigo|tu herman[oa]|baja)\\b"
+                  mean: [medico, persona, familia]
+                  also: 'jef* | psicolog* | terapi* | yo | conmigo | ayud*'
                 - label: "la puerta abierta"
                   re: "\\b(llam\\w+|estoy|ven|voy|te espero|cuenta conmigo|cuando quieras|paso)\\b"
+                  mean: [invitar, ayuda]
+                  also: 'llam* | estoy | voy | esper* | cuando quier* | paso | aqui'
               sample: |
                 Querida Nadia:
                 He leído tu mensaje tres veces. Dices que no puedes más, y te creo: llevas trabajados once sábados y llegas a casa tan cansada que cenas de pie.
@@ -3421,8 +3492,11 @@ lessons:
                 checks:
                   - label: "algo de razón"
                     re: "\\b(razon|es verdad|es cierto|lo siento|perdon\\w*|entiendo)\\b"
+                    mean: [concesion, perdon, entender]
                   - label: "un hecho"
                     re: "\\b(ayer|hoy|esta semana|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|he |tengo|llevo|limpie|fregue)\\b"
+                    mean: [cuando_paso, perfecto_yo, pasado_yo]
+                    also: 'tengo | llevo'
                 sample: "En lo de hoy tienes razón, no he fregado. Pero ayer dejé limpio el baño."
                 sample_ru: "Насчёт сегодняшнего ты права, я не помыл. Но вчера я отмыл ванную."
             - say: "Ya, pero llego a casa y me lo encuentro todo sucio. | Да, но я прихожу домой, а вокруг всё грязное."
@@ -3433,8 +3507,12 @@ lessons:
                 checks:
                   - label: "lo que siente"
                     re: "\\b(cansad\\w+|agotad\\w+|sola|molest\\w+|te sientes|triste|dolid\\w+|llegas)\\b"
+                    mean: [estado, sentir]
+                    also: 'te sient* | lleg*'
                   - label: "los separas o buscas salida"
                     re: "\\b(una cosa|otra|por un lado|que necesitas|podemos|hacemos|repart\\w+|calendario|turnos?|propongo|si quieres)\\b"
+                    mean: [propuesta, contraste]
+                    also: 'una cosa | otra | por (un|otro) lado | que necesitas | hac* | repart* | calendari* | turn* | si quier* | {solucion}'
                 sample: "Llegas agotada y te encuentras mis platos: normal que te moleste. ¿Hacemos un calendario?"
                 sample_ru: "Ты приходишь измученная, а тут мои тарелки: понятно, что тебя это злит. Составим график?"
             - say: "¿Un calendario? ¿Con colores? | График? С цветами?"
@@ -3606,6 +3684,8 @@ lessons:
                 checks:
                   - label: "lo que siente"
                     re: "\\b(dolid\\w+|humillad\\w+|molest\\w+|dolio|enfadad\\w+|cansad\\w+|injust\\w+|te (sientes|sentiste|duele|molesta)|indigna\\w*|entiendo)\\b"
+                    mean: [estado, sentir, entender]
+                    also: 'dolid* | humill* | molest* | injust* | indign* | te (duel* | dol* | sient* | molest* | ha* \w+ | veo|entiendo|comprendo)'
                   - label: "no eliges"
                     re: "^(?!.*\\b(ella tiene razon|tienes toda la razon|laura es una?|eres un)\\b)"
                 sample: "Entiendo que estés dolido: te ha hablado mal y estás agotado."
@@ -3618,8 +3698,12 @@ lessons:
                 checks:
                   - label: "los separas"
                     re: "\\b(una cosa|otra|por un lado|por otro|son dos|no es (por )?el cafe|aparte)\\b"
+                    mean: [contraste]
+                    also: 'una cosa | otra | por (un|otro) lado | son dos | no es | aparte | tambien'
                   - label: "reconoces su trabajo"
                     re: "\\b(has trabajado|trabajas|llevas|tienes hech\\w+|has hecho|mucho|es verdad|proyecto|horas)\\b"
+                    mean: [concesion, bueno]
+                    also: 'trabaj* | llevas | hech* | hecho | much* | proyect* | hor* | esfuerz* | valor*'
                 sample: "Una cosa es el café, y otra, el proyecto. Llevas hechas mil horas, y eso lo sabemos todos."
                 sample_ru: "Одно дело — кофе, другое — проект. Ты вложил в него тысячу часов, и мы все это знаем."
             - say: "Bueno… La cápsula me la tomé yo. A las nueve. | Ну… Капсулу выпил я. В девять."
@@ -3630,6 +3714,8 @@ lessons:
                 checks:
                   - label: "el paso"
                     re: "\\b(dile|diselo|habl\\w+|cuentaselo|invit\\w+|baj\\w+|cafe|pide\\w*|perdon|cinco minutos|abajo|bar)\\b"
+                    mean: [consejo, orden_tu, propuesta]
+                    also: 'dile* | dime | dig* | habl* | cuent* | invit* | baj* | cafe | pid* | perdon* | minut* | bar'
                 sample: "Díselo tú mismo y bajad juntos a por otro café. Invito yo."
                 sample_ru: "Скажи ей сам, и сходите вдвоём вниз за новым кофе. Я угощаю."
             - say: "Vale. Pero tú vienes. Y pagas. | Ладно. Но ты идёшь с нами. И платишь."
@@ -3647,8 +3733,10 @@ lessons:
                 checks:
                   - label: "qué ha pasado"
                     re: "\\b(cafe|discusion|discut\\w+|malentendido|cansad\\w+|agotad\\w+|proyecto|nervios\\w*)\\b"
+                    also: 'cafe | discusi* | discut* | malentend* | cans* | agot* | proyect* | nervi* | {problema} | tension* | desacuerd*'
                   - label: "ya está resuelto"
                     re: "\\b(ya|resuelto|solucionado|arreglado|se han ido|han bajado|ha pasado|pasado)\\b"
+                    also: 'ya | resuelt* | solucion* | arregl* | se han \w+ | han \w+ | pasad* | todo (bien|en orden) | {calma}'
                   - label: "sin jerga"
                     re: "^(?!.*\\b(cabread\\w+|mala leche|mosquead\\w+|reventad\\w+|pone (negr\\w+|de los nervios)|de los nervios|narices|mierda|jod\\w+|bajon)\\b)"
                 sample: "Una pequeña discusión, ya está resuelta. Llevamos dos semanas muy largas y estamos cansados."
@@ -3661,10 +3749,16 @@ lessons:
                 checks:
                   - label: "el dato"
                     re: "\\b(llevo|he (trabajado|hecho)|horas|dias|semanas|desde)\\b"
-                  - label: "la petición"
+                    mean: [perfecto_yo, duracion]
+                    also: 'llevo | desde'
+                  - label: 'просьба о выходном: me gustaría librar el lunes…'
                     re: "\\b(me gustaria|quisiera|querria|necesito|podria|le pido)\\b.*\\b(lunes|librar|libre)\\b|\\b(lunes|librar|libre)\\b.*\\b(me gustaria|quisiera|podria|necesito)\\b"
+                    mean: [peticion, deseo]
+                    also: '{dia_semana} | libr* | descans*'
                   - label: "lo que dejas hecho"
                     re: "(\\b(teng\\w+|tien\\w+|tenia\\w*|llev\\w+|dej\\w+) (\\w+ ){0,2}\\w*(ad[oa]s?|id[oa]s?|hech[oa]s?|escrit[oa]s?|puest[oa]s?|abiert[oa]s?|vist[oa]s?|rot[oa]s?)\\b|\\b(ya esta (hecho|terminad[oa]|entregad[oa])|me cubre)\\b)"
+                    mean: [perfecto]
+                    also: '(teng|tien|llev|dej)\w* (\w+ ){0,5}{participio} | ya esta* | cubr* | list[oa]s? | prepar*'
                 sample: "Llevo trabajados doce días seguidos y me gustaría librar el lunes. Dejo terminada la presentación, y Laura me cubre."
                 sample_ru: "Я отработал двенадцать дней подряд и хотел бы взять выходной в понедельник. Презентацию я оставляю готовой, а Лаура меня подменит."
             - say: "¿Y si le digo que no? | А если я скажу «нет»?"
@@ -3689,10 +3783,15 @@ lessons:
               checks:
                 - label: "qué ha pasado"
                   re: "\\b(hoy|esta tarde|el viernes|capsula\\w*|cafe|discusion|discut\\w+)\\b"
+                  mean: [cuando_paso]
+                  also: 'capsul* | cafe | discusi* | discut* | {perfecto} | (hubo|falto|faltaron|desaparec* | se {pasado})'
                 - label: "la norma"
                   re: "\\b(a partir de|desde (hoy|el lunes)|el que|quien|la persona que|cada uno|hay que|por favor)\\b"
+                  also: 'a partir de | desde (hoy|el lunes) | (el|la|los) que | quien | la persona que | cada (uno|una|cual|persona) | hay que | por favor | {orden_vosotros} | {no_usted} | norma | se (apunta* | paga* | friega* | lava* | pone* | deja* | avisa* | pregunta* | usa* | limpia*) | (pagara|usara|lavara|dejara|apuntara|podra|habra|hara)n?'
                 - label: "algo amable"
                   re: "\\b(gracias|buen fin de semana|descans\\w+|equipo|orgullos\\w+|bien hecho|abrazo|nos (vemos|lo merecemos))\\b"
+                  mean: [gracias, despedida, que_bien, bueno]
+                  also: 'fin de semana | descans* | equip* | orgull* | bien hecho | abraz* | nos \w+'
                 - label: "sin nombres ni jerga"
                   re: "^(?!.*(\\b(cabread\\w+|mala leche|mosquead\\w+|reventad\\w+|pone (negr\\w+|de los nervios)|de los nervios|narices|mierda|jod\\w+|bajon)\\b|\\braul\\b|\\blaura\\b))"
               sample: "Queridos compañeros: Hoy hemos discutido por una cápsula de café. No era por la cápsula: eran dos semanas sin parar. A partir del lunes, quien se tome la última compra la siguiente caja, y quien llegue agotado lo dice antes de gritar. El proyecto está entregado, y es bueno. Gracias. Id a casa y dormid. El café puede esperar."

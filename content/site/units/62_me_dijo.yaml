@@ -258,8 +258,13 @@ lessons:
               checks:
                 - label: "пересказ"
                   re: "\\b(dijo|comento|explico|pregunto) que\\b"
+                  mean: [dijo_que, pregunto]
+                  also: 'segun | me (recomendo|aconsejo|pidio|prohibio|receto)'
                 - label: "сдвиг времени"
                   re: "\\b(tenia|estaba|era|podia|debia|habia|habian|bebia|dormia|comia|pesaba|necesitaba|gustaba|parecia|sabia|iba)\\b(.|\\n)*\\b(tenia|estaba|era|podia|debia|habia|habian|bebia|dormia|comia|pesaba|necesitaba|gustaba|parecia|sabia|iba)\\b"
+                  mean: [imperfecto]
+                  also: 'habia'
+                  times: 2
               sample: "El médico me dijo que estaba muy bien para mi edad. Luego me preguntó cuál era mi edad. Me comentó que bebía demasiado café y que había visto análisis peores, pero no de una persona."
               sample_ru: "Врач сказал, что для своего возраста я в отличной форме. Потом спросил, какой у меня возраст. Сказал, что я пью слишком много кофе и что он видел анализы и похуже, но не у человека."
 
@@ -888,8 +893,12 @@ lessons:
               checks:
                 - label: "пересказ"
                   re: "\\b(dijo|dijeron|dije|prometio|prometi|prometieron|confirmo) (\\w+ )?que\\b"
-                - label: "будущее в прошедшем"
+                  mean: [dijo_que]
+                  also: 'jur* | (me|nos|le) promet* | asegur* | promes*'
+                - label: 'обещанное в прошлом: vendría, llamaría, iba a…'
                   re: "\\b\\w+(aria|eria|iria|dria|drian|arian|erian|irian|ariamos|eriamos)\\b(.|\\n)*\\b\\w+(aria|eria|iria|dria|drian|arian|erian|irian|ariamos|eriamos)\\b"
+                  also: '{condicional} | iba(n|mos)? a'
+                  times: 2
               sample: "El fontanero me dijo que vendría en una hora: eso fue en marzo. Mi primo me prometió que me devolvería el dinero y que no se lo contaría a su madre. Y yo dije que haría deporte. Lo dije sentado."
               sample_ru: "Сантехник сказал, что приедет через час: это было в марте. Кузен обещал, что вернёт мне деньги и не расскажет маме. А я сказал, что займусь спортом. Сказал сидя."
 
@@ -1157,10 +1166,15 @@ lessons:
               checks:
                 - label: "вопрос в пересказе"
                   re: "\\b(pregunto|preguntaron) (\\w+ )?(si|donde|que|como|cuando|cuanto|quien|adonde|por que|de quien|a donde|cual)\\b"
+                  mean: [pregunto]
+                  also: '(pregunt* | queria* saber | pidi*) (\w+ ){0,3}\w+'
                 - label: "ответ"
                   re: "\\b(dije|conteste|respondi|explique) (\\w+ )?que\\b"
+                  mean: [dijo_que]
+                  also: '(contest* | respond* | expliqu* | dij*) (\w+ ){0,3}\w+'
                 - label: "сдвиг"
                   re: "\\b(era|estaba|tenia|iba|venia|habia|vivia|llevaba|sabia|llamaba|hacia|podia)\\b"
+                  mean: [imperfecto, pasado]
               sample: "El policía me preguntó si sabía a qué velocidad iba. Le dije que no lo sabía, porque el coche era de mi madre. Me preguntó dónde estaba mi madre. Contesté que venía detrás, corriendo."
               sample_ru: "Полицейский спросил, знаю ли я, с какой скоростью еду. Я сказал, что не знаю, потому что машина мамина. Он спросил, где моя мама. Я ответил, что она бежит следом."
 
@@ -1779,10 +1793,12 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "время-догадка"
+                - label: 'догадка о времени: serían las…'
                   re: "\\bseria(n)?\\b"
+                  also: 'seria(n)? | {duda} (\w+ ){0,4}(la|las) \w+ | (la|las) (una|dos|tres|cuatro|cinco|doce|once|diez)'
                 - label: "ещё догадка"
                   re: "\\b(tendria|estaria|querria|buscaria|necesitaria|iria|vendria|habria|pensaria|viviria|sabria|podria|seria|serian)\\b(.|\\n)*\\b(tendria|estaria|querria|buscaria|necesitaria|iria|vendria|habria|pensaria|viviria|sabria|podria|seria|serian)\\b"
+                  mean: [duda, condicional]
               sample: "Serían las cuatro de la mañana. ¿Quién sería? Buscaría otra puerta, o querría azúcar. Dejó una maceta delante de la puerta. Tendría sus razones."
               sample_ru: "Было, наверное, часа четыре утра. Кто бы это мог быть? Наверное, искал другую дверь или хотел сахара. Он оставил перед дверью цветочный горшок. Видимо, у него были свои причины."
 
@@ -2157,14 +2173,21 @@ lessons:
               checks:
                 - label: "пересказ"
                   re: "\\b(dijo|dijeron|dije|comento|contesto|explico|conto) (\\w+ ){0,3}que\\b"
-                - label: "будущее в прошедшем"
+                  mean: [dijo_que]
+                - label: 'пересказ слов: que vendría…, que iba a…, que estaba…'
                   re: "\\bque (\\w+ ){0,5}\\w+(aria|eria|iria|dria|arian|erian|irian|drian)\\b"
-                - label: "вопрос в пересказе"
+                  also: '{condicional} | iba(n|mos)? a | que (\w+ ){0,5}?{imperfecto}'
+                - label: 'вопрос в пересказе: preguntó si…, qué…'
                   re: "\\b(pregunto|preguntaron|pregunte) (\\w+ ){0,3}(si|donde|que|como|cuando|cuanto|quien|por que)\\b"
+                  mean: [pregunto]
                 - label: "что поняли"
                   re: "\\b(entendi|entendio|entendieron|penso|pensaron|creyo|confundio|pense)\\b"
+                  mean: [presentir]
+                  also: 'entend* | entiend* | pens* | cre(i|yo|yeron) | confund* | interpret* | imagin* | malentend*'
                 - label: "итог"
                   any: ["desde entonces", "al final", "por eso", "así que", ahora]
+                  mean: [conclusion, final]
+                  also: 'aprend* | desde entonces | ahora'
               sample: "Mi abuelo dijo por teléfono que compraría un burro. Mi tía entendió «un burro» como «un cuadro» y le comentó a mi madre que el abuelo coleccionaba arte. Mi madre le preguntó si era caro. Él contestó que comía mucho, pero que era muy tranquilo. Pensamos que hablaba del pintor. El domingo fuimos al pueblo con vino y una lámpara para el cuadro. El burro estaba en el salón y nos miró como un experto. Al final nos quedamos todos a comer. Desde entonces, en mi familia preguntamos siempre dos veces."
               sample_ru: "Дедушка сказал по телефону, что купит осла (burro). Тётя поняла «burro» как «cuadro» и сказала маме, что дед коллекционирует искусство. Мама спросила, дорогой ли он. Дед ответил, что ест он много, но очень спокойный. Мы решили, что он про художника. В воскресенье мы поехали в деревню с вином и лампой для картины. Осёл стоял в гостиной и посмотрел на нас как эксперт. В итоге мы все остались обедать. С тех пор в нашей семье всё спрашивают дважды."
 
@@ -2370,8 +2393,11 @@ lessons:
                 checks:
                   - label: "её нет"
                     re: "\\b(no esta|ha salido|esta reunida|no puede|no se encuentra)\\b"
+                    also: 'no (esta|puede|se encuentra|la|ha venido) | (ha )?sal(io|ido) | reunid[oa] | reunion | fuera | ocupad[oa] | ausente | volvera'
                   - label: "предложение"
                     any: [recado, dejar, llamar, mensaje, decirle, ayudar, ayudo]
+                    mean: [ayuda, peticion]
+                    also: 'recado | dej* | llam* | mensaje | decir(le|selo) | ayud* | dar(le|selo)'
                 sample: "Lo siento, no está en este momento. ¿Quiere dejar un recado?"
                 sample_ru: "К сожалению, её сейчас нет. Хотите что-нибудь передать?"
             - say: "Sí. Dígale que el paquete no ha llegado y que la llamaré mañana. | Да. Скажите ей, что посылка не пришла и что я позвоню завтра."
@@ -2395,8 +2421,10 @@ lessons:
                 checks:
                   - label: "посылка"
                     any: [paquete, reloj, gato, "Ernesto"]
+                    also: 'paquete* | reloj | gato | ernesto | recog* | caja | {objeto}'
                   - label: "звонок"
                     any: ["llamará", llama, "mañana", llamar]
+                    mean: [cuando_sera, avisar]
                 sample: "Sí: el paquete no ha llegado, dentro hay un reloj y usted llamará mañana."
                 sample_ru: "Да: посылка не пришла, внутри часы, и вы позвоните завтра."
             - say: "Perfecto. Es usted la primera persona que me escucha hoy. | Отлично. Вы сегодня первый, кто меня выслушал."
@@ -2413,14 +2441,19 @@ lessons:
               checks:
                 - label: "кто звонил"
                   re: "\\b(llamo|ha llamado)"
+                  also: 'llam* | telefone* | (ha|han) llamado'
                 - label: "пересказ"
                   re: "\\b(dijo|comento|explico|conto|comunico) (\\w+ )?que\\b"
+                  mean: [dijo_que]
                 - label: "сдвиг в прошлое"
                   re: "\\b(habia|estaba|era|tenia|necesitaba|queria)\\b"
+                  mean: [imperfecto, pasado]
                 - label: "обещание"
                   re: "\\b(llamaria|volveria a llamar|vendria|iba a llamar|pasaria|esperaria|iria)\\b"
+                  also: '{condicional} | iba(n)? a | promet* | volvera | llamara'
                 - label: "вопрос"
                   re: "\\b(pregunte|pregunto)\\b"
+                  mean: [pregunto]
               sample: "Señora García: Ayer llamó un cliente a las once. Dijo que el paquete no había llegado y que era bastante urgente. Le pregunté qué había dentro. Me explicó que era un reloj de plata con forma de gato y que se llamaba Ernesto. Comentó que la llamaría hoy por la mañana. No me dijo su apellido, pero estaba muy preocupado por el gato."
               sample_ru: "Сеньора Гарсия! Вчера в одиннадцать звонил клиент. Сказал, что посылка не пришла и что это довольно срочно. Я спросил, что внутри. Он объяснил, что это серебряные часы в форме кошки и что зовут их Эрнесто. Сказал, что позвонит вам сегодня утром. Фамилии не назвал, но очень волновался за кошку."
 

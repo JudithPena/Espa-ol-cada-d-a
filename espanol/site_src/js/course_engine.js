@@ -238,6 +238,9 @@ function convHTML(st, all = false) {
 }
 // Письмо: условия автора (длина, число предложений, признаки) по тексту без регистра, знаков и ударений.
 // «Неверно» не бывает: либо все условия выполнены, либо видно, чего не хватает, а после второй попытки — образец.
+// Списки равнозначных выражений (content/site/meanings.yaml) в правиле записаны именем: {motivo}.
+const MEANINGS = COURSE.meanings || {};
+const reMeanings = re => re.replace(/\{([a-z_]+)\}/g, (m, name) => MEANINGS[name] ? `(?:${reMeanings(MEANINGS[name])})` : m);
 const coFlat = t => ` ${wFlat(wNorm(t))} `;
 function composeChecks(st, text) {
   const flat = coFlat(text), has = p => flat.includes(coFlat(p)), n = flat.trim() ? flat.trim().split(" ").length : 0, out = [];
@@ -250,9 +253,10 @@ function composeChecks(st, text) {
       if (c.any) ok = ok && c.any.some(has);
       if (c.all) ok = ok && c.all.every(has);
       if (c.starts) ok = ok && c.starts.some(p => flat.startsWith(coFlat(p)));
-      if (c.re) { try { ok = ok && new RegExp(c.re, "u").test(flat.trim()); } catch (e) { ok = false; } }
+      if (c.re) { try { ok = ok && new RegExp(reMeanings(c.re), "u").test(flat.trim()); } catch (e) { ok = false; } }
     }
-    out.push({ label: c.label, ok });
+    // ask — засчитывается любой вопрос: его видно по знаку «?».
+    out.push({ label: c.label, ok: ok || !!(c.ask && String(text).includes("?")) });
   }
   return out;
 }

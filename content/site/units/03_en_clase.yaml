@@ -850,12 +850,15 @@ lessons:
               format: "Perdón, no entiendo. Otra vez / Más despacio, por favor."
               words: [4, 15]
               checks:
-                - label: "есть «не понимаю» (no entiendo)"
+                - label: 'есть «не понимаю»'
                   any: [no entiendo]
-                - label: "есть просьба (otra vez / más despacio)"
+                  mean: [no_entiendo]
+                - label: 'есть просьба повторить или говорить медленнее'
                   any: [otra vez, más despacio]
-                - label: "есть вежливое por favor"
+                  mean: [pedir_repetir]
+                - label: 'есть вежливое слово (например, por favor)'
                   any: [por favor]
+                  mean: [cortesia]
               sample: "Perdón, no entiendo. Más despacio, por favor."
               sample_ru: "Извините, я не понимаю. Помедленнее, пожалуйста."
 

@@ -238,8 +238,11 @@ lessons:
               checks:
                 - label: "о другом"
                   re: "\\b(quiero|prefiero|espero|necesito|pido) que (\\w+ ){0,3}\\w+"
+                  mean: [pedir_que]
+                  also: '(quiero|prefiero|espero|necesito|deseo) (que )?(\w+ ){0,3}\w+'
                 - label: "о себе"
                   re: "\\b(quiero|prefiero|espero|necesito) \\w+(ar|er|ir)(me|te|lo|la|os)?\\b"
+                  also: '(quiero|prefiero|espero|necesito|deseo|pienso|gustaria|encantaria|quisiera|voy a|tengo que) (\w+ )?{infinitivo}'
               sample: "Quiero que te sientas como en casa. Prefiero que no fumes y que no toques el ordenador. Yo quiero descansar los domingos, así que espero que duermas mucho."
               sample_ru: "Хочу, чтобы ты чувствовал себя как дома. Лучше не кури и не трогай компьютер. По воскресеньям я хочу отдыхать, так что надеюсь, ты будешь много спать."
 
@@ -645,10 +648,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "новость о маме"
+                - label: 'новость о маме: dice que viene…'
                   re: "\\bdice que (\\w+ ){0,3}(viene|llega|va a venir|vendra|llegara)\\b"
-                - label: "просьба к Алексу"
+                  also: 'dice (que )?(\w+ ){0,6}(viene|llega|vendra|llegara|va a|sabado) | (tu|la|nuestra)? ?(mama|madre) (\w+ ){0,3}(viene|llega|vendra|llegara|va a)'
+                - label: 'просьба к Алексу: quiere que laves…'
                   re: "\\b(laves|limpies|compres|cortes|vayas)\\b"
+                  also: '(laves|limpies|compres|cortes|vayas|friegues|pidas) | (tienes que|debes|hay que|puedes|quiere que|dice que) (\w+ ){0,3}\w+ | (lava|limpia|compra|cortate|ve)'
               sample: "Mamá dice que viene el sábado. Dice que limpies las ventanas y que compres pescado. Y que te cortes el pelo, por favor."
               sample_ru: "Мама говорит, что приедет в субботу. Говорит, чтобы ты помыл окна и купил рыбу. И чтобы подстригся, пожалуйста."
 
@@ -1091,10 +1096,12 @@ lessons:
               words: [8, 50]
               sentences: 3
               checks:
-                - label: "разрешали"
+                - label: 'разрешали: me dejaban…'
                   re: "\\bdejaba(n)? \\w+"
-                - label: "заставляли"
+                  also: 'dej(aba|aban|aron|o)(n)? | permit* | podia(mos)? | permiso | me daban'
+                - label: 'заставляли: me hacían…'
                   re: "\\b(hacia|hacian|hizo|hicieron) \\w+(ar|er|ir)\\b"
+                  also: '(hac(ia|ian)|hizo|hicieron|oblig\w+|mand\w+) (a )?(\w+ )?{infinitivo} | (tenia|teniamos|habia) que {infinitivo} | oblig* | debia*'
               sample: "Mis padres no me dejaban ver la tele por la noche. Mi abuela me dejaba dormir con el perro. Mi hermano mayor me hacía lavar su bicicleta."
               sample_ru: "Родители не разрешали мне смотреть телевизор вечером. Бабушка разрешала спать с собакой. Старший брат заставлял мыть его велосипед."
 
@@ -2086,14 +2093,22 @@ lessons:
               checks:
                 - label: "просьбы"
                   re: "\\b(pido|prefiero|quiero|necesito|sugiero|espero) que (\\w+ ){0,3}\\w+"
+                  mean: [pedir_que]
+                  also: 'por favor | (os|se) (ruego|pide) | hay que'
                 - label: "запрет"
                   re: "\\b(no (os |lo |la )?\\w+(eis|ais)\\b|prohib\\w+|no se permite)"
+                  mean: [prohibido]
+                  also: '(no|nunca|ni) ((os|lo|la|los|las|se|me|nos) )*\w+(eis|ais) | no (hagais|se puede)'
                 - label: "разрешение"
                   any: ["podéis", "se puede", dejo, permitido]
+                  mean: [permitido]
                 - label: "домашние дела"
                   any: [basura, platos, polvo, ropa, limpiar, fregar, regar, cocina, "baño"]
+                  also: 'basura | plat[oa]s? | polvo | rop* | limpi* | freg* | friegu* | reg(ar|ad) | cocin* | bañ[oa]* | lav* | orden* | compr* | barr* | plancha* | suelo | aspirador* | vajilla | salon'
                 - label: "конец"
                   any: [gracias, saludos, abrazo, beso, bienvenidos]
+                  mean: [despedida, gracias]
+                  also: 'bienvenid*'
               sample: "Queridos compañeros: ¡Bienvenidos! Os pido que saquéis la basura por la noche y que no dejéis platos en el fregadero. Prefiero que no uséis mi taza azul: es un recuerdo. No fuméis en casa, por favor. Podéis invitar a amigos los viernes, pero no a treinta. Yo quito el polvo y riego las plantas; vosotros os repartís la cocina y el baño. Y si alguien se come mi yogur, que me lo diga: no me enfado… mucho. ¡Gracias y un abrazo!"
               sample_ru: "Дорогие соседи! Добро пожаловать! Прошу выносить мусор вечером и не оставлять тарелки в раковине. Лучше не пользуйтесь моей синей чашкой: это память. Дома, пожалуйста, не курите. По пятницам можно приглашать друзей, но не тридцать человек. Я вытираю пыль и поливаю цветы, вы делите между собой кухню и ванную. А если кто-то съест мой йогурт, пусть скажет: я не рассержусь… сильно. Спасибо, обнимаю!"
 
@@ -2293,6 +2308,7 @@ lessons:
                 checks:
                   - label: "разрешение или запрет"
                     re: "\\b(dejo|puede|puedes|permito|no quiero|vale|de acuerdo|si)\\b"
+                    mean: [permitido, prohibido, de_acuerdo, rechazo]
                   - label: "условие"
                     re: "\\b(que|pero|si) (\\w+ ){0,4}\\w+"
                 sample: "Puede quedarse, pero quiero que duerma en tu habitación."
@@ -2311,12 +2327,19 @@ lessons:
               checks:
                 - label: "просьба к соседу"
                   re: "\\b(pedido|pido|quiero|prefiero|dicho) que (\\w+ ){0,3}\\w+"
+                  mean: [pedir_que]
+                  also: '(le|lo) (he )?(ped* | dij* | dich*) (\w+ )?\w+ | por favor'
                 - label: "его слова"
                   re: "\\b(dice que|pide que|me ha pedido|quiere que)\\b"
+                  mean: [dijo_que]
+                  also: '(me|nos) (ha pedido|pidio|pide|pregunta|pregunto) | quiere | necesita | pide'
                 - label: "разрешение"
                   any: [dejo, puede, dejado, permitido, permito]
+                  mean: [permitido]
+                  also: '(he |hemos )?dej* | permit*'
                 - label: "успокоить"
                   re: "\\bno se preocupe\\b|\\btodo esta\\b|\\btranquila\\b"
+                  mean: [calma]
               sample: "Buenas tardes: El nuevo compañero se llama Rubén y toca la trompeta. Le he pedido que no toque por la noche. Dice que está de acuerdo y que sacará la basura. También me ha pedido que le deje tener una tortuga. Le he dicho que puede, pero que duerma en su habitación. No se preocupe por los muebles: la tortuga es muy educada. Un saludo."
               sample_ru: "Добрый день! Нового соседа зовут Рубен, он играет на трубе. Я попросил его не играть ночью. Он говорит, что согласен и будет выносить мусор. Ещё он попросил разрешить ему черепаху. Я сказал, что можно, но пусть она спит в его комнате. За мебель не волнуйтесь: черепаха очень воспитанная. Всего доброго."
 

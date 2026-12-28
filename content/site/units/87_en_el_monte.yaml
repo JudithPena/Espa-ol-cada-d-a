@@ -269,6 +269,7 @@ lessons:
                   re: "\\bcuant(a|os|as) (mas|menos)\\b"
                 - label: "una con «menos» o «mejor»"
                   re: "\\b(menos|mejor)\\b"
+                  also: 'menos | mejor | peor'
               sample: "Cuanto más grande es la nevera, menos hay para cenar. Cuantas más reuniones tenemos, menos trabajamos. Y cuanto más llamo al gato, más lejos se sienta."
               sample_ru: "Чем больше холодильник, тем меньше в нём ужина. Чем больше у нас совещаний, тем меньше мы работаем. А чем дольше я зову кота, тем дальше он садится."
       - recap:
@@ -601,8 +602,11 @@ lessons:
                   re: "\\ba medida que\\b.*\\ba medida que\\b"
                 - label: "lo que pasará"
                   re: "\\b((?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\\b)\\w+(ara|era|ira|aran|eran|iran|dra|dran)|habra|habran|va a|van a)\\b"
+                  mean: [futuro]
+                  also: 'no habra'
                 - label: "algo de antes"
                   re: "\\b\\w+(aba|aban|abas|abamos|ia|ian|ias|iamos)\\b"
+                  mean: [imperfecto, antes]
               sample: "A medida que abrían cafeterías en mi calle, cerraban las tiendas de verdad. Yo compraba el pan abajo; ahora compro pan con aguacate y sin silla. A medida que pasen los años, venderán aire del barrio en botella."
               sample_ru: "По мере того как на моей улице открывались кофейни, закрывались настоящие магазины. Раньше я покупал хлеб внизу, а теперь — хлеб с авокадо и без стула. С годами будут продавать воздух нашего района в бутылках."
       - recap:
@@ -1216,8 +1220,11 @@ lessons:
                 checks:
                   - label: "«mientras» y la condición"
                     re: "\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b"
+                    also: 'mientras (\w+ ){0,4}\w+(a|as|an|amos|ais|e|es|en|emos|eis)'
                   - label: "lo tranquilizas"
                     re: "\\b(tranquil\\w+|no se preocupe|no hay peligro|no pasa nada|quedan|hay tiempo|faltan|estamos cerca)\\b"
+                    mean: [calma]
+                    also: 'qued* | falt* | cerca | sigue* | peligr*'
                 sample: "Tranquilo, quedan ocho horas de luz. Mientras no se separe del grupo, no hay peligro."
                 sample_ru: "Спокойно, до темноты восемь часов. Пока вы не отстаёте от группы, опасности нет."
             - say: "¿Y si se acaba la batería? | А если сядет батарея?"
@@ -1226,10 +1233,13 @@ lessons:
                 format: ""
                 words: [6, 40]
                 checks:
-                  - label: "«cuanto más» o «cuanto menos»"
+                  - label: 'условие или пропорция: cuanto más…, mientras…, si…'
                     re: "\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b"
+                    also: 'cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | cuando | mientras | si | {no_usted} | {no_tu}'
                   - label: "el consejo"
                     re: "\\b(apag\\w+|guard\\w+|no lo (mire|use|encienda)|metal\\w*|deje\\w*)\\b"
+                    mean: [orden_tu, orden_usted, no_tu, no_usted, consejo]
+                    also: 'apag* | guard* | metal* | dej*'
                 sample: "Cuanto más lo mire, menos le durará. Apáguelo y guárdelo para una llamada."
                 sample_ru: "Чем больше вы на него смотрите, тем меньше его хватит. Выключите и приберегите для звонка."
             - say: "Está bien. ¿Y la brújula funciona? | Ладно. А компас работает?"
@@ -1470,10 +1480,16 @@ lessons:
               checks:
                 - label: "la situación"
                   re: "\\b(esta (en|al|cerca|entre)|al (norte|sur|este|oeste|pie)|se encuentra|parte (occidental|norte|sur|este|oeste))\\b"
+                  mean: [situacion, lugar]
+                  also: 'part* \w+ | se hall*'
                 - label: "la extensión o el desnivel"
                   re: "\\b(extension|metros|kilometros|desnivel|grande|pequeñ[oa])\\b"
+                  mean: [cifra]
+                  also: 'extensi* | metr* | kilometr* | desnivel | grande | pequeñ* | mide | superfici* | habitant* | ocup* | {adj_forma}'
                 - label: "la advertencia"
                   re: "\\b(no se|no (abra|entre|toque|hable|pregunte|mueva|pise)|cuidado|se recomienda|mientras|de fiar|conviene)\\b"
+                  mean: [no_usted, no_tu, consejo]
+                  also: 'no se | cuidado | se (recomienda|aconseja|ruega|advierte) | mientras | de fiar | convien* | {atencion}'
               sample: "La cocina está en la parte occidental del piso, al pie de una nevera antigua. Tiene una extensión de seis metros, tres de ellos ocupados por cajas. El clima es seco, menos los lunes. Mientras cocine mi hermano, no entre."
               sample_ru: "Кухня расположена в западной части квартиры, у подножия старого холодильника. Её площадь — шесть метров, из них три заняты коробками. Климат сухой, кроме понедельников. Пока готовит мой брат, не входите."
       - recap:
@@ -1913,12 +1929,19 @@ lessons:
               checks:
                 - label: "quiénes sois"
                   re: "\\b(once|todos|el grupo|nadie|somos|estamos)\\b"
+                  also: 'once | tod[oa]s | grup* | nadie | somos | estamos | soy | {cifra}'
                 - label: "dónde"
                   re: "\\b(prado|casa|pastores|niebla|neblina|techo|monte|metros)\\b"
+                  mean: [lugar, naturaleza]
+                  also: 'prad* | casa | pastor* | niebl* | neblin* | techo | mont* | metr*'
                 - label: "cómo estáis"
                   re: "\\b(bien|content\\w+|cansad\\w+|tranquil\\w+|nadie (esta|se ha)|herid\\w+|juntos|frio)\\b"
+                  mean: [estado, calma]
+                  also: 'content* | cans* | tranquil* | nadie | herid* | junt* | frio'
                 - label: "qué vais a hacer"
                   re: "(\\b(vamos a|esperar\\w*|nos quedamos|bajar\\w*|llamar\\w*|no nos (movemos|moveremos))\\b|\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b)"
+                  mean: [futuro, plan]
+                  also: 'esper* | qued* | baj* | llam* | no nos | mientras'
               sample: "Nuria: somos once y estamos todos bien. Hay niebla y no se ve nada. Hemos entrado en la casa de los pastores, en el tercer prado. Mientras no se vaya la niebla, no nos movemos. Te llamo en cuanto pueda. Dile a mi abuela que he comido."
               sample_ru: "Нурия, нас одиннадцать, и у всех всё хорошо. Туман, ничего не видно. Мы зашли в пастуший домик на третьем лугу. Пока туман не уйдёт, мы не двигаемся. Позвоню, как только смогу. Скажи бабушке, что я поел."
       - recap:
@@ -2491,12 +2514,15 @@ lessons:
               words: [26, 130]
               sentences: 4
               checks:
-                - label: "«a medida que» o «cuanto más»"
+                - label: 'постепенность: a medida que…, cuanto más…, cada vez más…'
                   re: "(\\ba medida que\\b|\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b)"
+                  also: 'a medida que | cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | poco a poco | cada vez (mas|menos) | iba (\w+ )?{gerundio} | conforme | segun'
                 - label: "dónde estabas"
                   re: "\\b(me hallaba|estaba|estabamos|nos hallabamos|me encontraba)\\b"
+                  mean: [imperfecto]
                 - label: "cómo saliste"
                   re: "\\b(por fin|al final|entonces|de repente|una señora|un señor|me (ayudo|saco|llevo|dijo|señalo)|encontre|segui|llegue|sali)\\b"
+                  mean: [final, pasado]
               sample: "Con doce años me perdí en unos grandes almacenes. Me hallaba en la planta de colchones. Cuanto más corría, más iguales me parecían las camas. A medida que cerraban, se apagaban las luces, una fila cada vez. Al final me senté en una cama enorme y me dormí. Me encontró mi padre: buscaba un colchón."
               sample_ru: "В двенадцать лет я заблудился в универмаге. Я находился на этаже матрасов. Чем быстрее я бежал, тем одинаковее казались кровати. Магазин закрывался, и свет гас, ряд за рядом. В конце концов я сел на огромную кровать и уснул. Нашёл меня отец: он искал матрас."
       - recap:
@@ -2941,10 +2967,15 @@ lessons:
               checks:
                 - label: "avisos de cartel"
                   re: "\\b(se (recomienda|ruega)|prohibido|en caso de|no (se|toque|abra|corra|entre|use|pise|diga|pregunte)|imprescindible)\\b"
+                  mean: [no_usted, orden_usted, prohibido]
+                  also: 'se (recomienda|ruega|prohibe|aconseja|advierte|ruego|admiten) | en caso de | imprescindibl* | cuidado | atencion'
                 - label: "una condición o una proporción"
                   re: "(\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b|\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b|\\ben caso de\\b)"
+                  also: 'mientras (\w+ ){0,4}\w+ | cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | a medida que | en caso de | si | cuando | siempre que | a menos que | con tal de* | salvo que'
                 - label: "a tu amigo, de «tú»"
                   re: "\\b(no te|ni se te|lleva|trae|sube|llama(me)?|ten|ven|tranquilo|tranquila|tu)\\b"
+                  mean: [orden_tu, no_tu]
+                  also: 'te | ni se te | tu | tranquil*'
               sample: |
                 Se recomienda subir andando. En caso de ascensor, no salte. Mientras el perro coma, no lo mire a los ojos.
                 Hola, Leo: sube a pie, que el ascensor piensa mucho. El perro es bueno, pero tiene memoria. Y trae postre: cuanto más grande, mejor te tratará mi madre.
@@ -3210,8 +3241,12 @@ lessons:
                 checks:
                   - label: "cómo está"
                     re: "\\b(estas bien|como estas|tranquil\\w+|respira|tienes agua|has comido|te encuentras)\\b"
+                    also: 'bien | como | tranquil* | respir* | agua | comido | encuentr*'
+                    ask: true
                   - label: "dónde está"
                     re: "\\b(que (mas )?ves|que tienes|que hay|de que color|donde estas|hay algun|ves algun|ves una?)\\b"
+                    also: 'que | color | donde | hay algun* | ves'
+                    ask: true
                 sample: "¿Estás bien? ¿Has comido? Dime qué ves, además de sofás."
                 sample_ru: "Ты в порядке? Поел? Скажи, что видишь, кроме диванов."
             - say: "Una lámpara con forma de pera y un señor que duerme. | Лампу в форме груши и спящего сеньора."
@@ -3222,8 +3257,11 @@ lessons:
                 checks:
                   - label: "una indicación"
                     re: "\\b(no te \\w+|quedate|quedaos|sigue|seguid|siga|baja|bajad|baje|deja|dejad|deje|cruza|cruzad|cruce|gira|girad|gire|para|parad|pare|mira|mirad|mire|ve|vaya|id|busca|buscad|busque|camina|caminad|camine|espera|esperad|espere|sube|subid|suba|coge|coged|coja|cuenta|contad|cuente|llamame|llame|dime|digame|vuelve|vuelva|sientate|sentaos|sientese|sal|salid|salga|entra|entrad|entre)\\b"
+                    mean: [imperativo, no_tu, no_usted]
+                    also: 'no os \w+'
                   - label: "la condición"
                     re: "(\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b|\\bhasta que\\b)"
+                    also: 'mientras (\w+ ){0,4}\w+ | hasta que (\w+ ){0,4}\w+ | si | cuando | siempre que | a menos que | con tal de* | en cuanto'
                 sample: "Sigue las flechas del suelo hasta que huela a comida. Mientras veas flechas, vas bien."
                 sample_ru: "Иди по стрелкам на полу, пока не запахнет едой. Пока видишь стрелки, всё правильно."
             - say: "¡Huele a salchichas! | Пахнет сосисками!"
@@ -3339,16 +3377,26 @@ lessons:
               checks:
                 - label: "los datos"
                   re: "\\b(kilometros?|metros|minutos|horas?|desnivel)\\b"
-                - label: "el camino por partes"
+                  mean: [cifra]
+                  also: 'kilometr* | metr* | minut* | hor* | desnivel'
+                - label: 'путь по частям: salga…, cruce…, se sube…'
                   re: "\\b(se (sale|sube|baja|cruza|gira|llega|sigue|entra|pasa)|salga|suba|baje|cruce|gire|siga|tome|entre|al llegar)\\b.*\\b(se (sale|sube|baja|cruza|gira|llega|sigue|entra|pasa)|salga|suba|baje|cruce|gire|siga|tome|entre|al llegar)\\b"
-                - label: "qué cambia"
+                  also: '{imperativo} | se \w+[ae]n? | al llegar | hay que | tiene que | luego | despues'
+                  times: 2
+                - label: 'что постепенно меняется: a medida que…, cuanto más…'
                   re: "(\\ba medida que\\b|\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b)"
-                - label: "una condición"
+                  also: 'a medida que | cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | poco a poco | cada vez (mas|menos) | conforme | segun | va* (\w+ )?{gerundio}'
+                - label: 'условие: mientras…, si…, en caso de…'
                   re: "(\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b|\\bmientras (\\w+ ){0,3}(vaya\\w*|lleve\\w*|baje\\w*|suba\\w*)\\b)"
+                  also: 'mientras (\w+ ){0,4}\w+ | si | siempre que | a menos que | salvo que | en caso de* | cuando | con tal de*'
                 - label: "dos avisos"
                   re: "\\b(se recomienda|no (se|cruce|entre|suba|salga|siga|coja|pise|toque|corra|beba|pregunte|mire|olvide)|en caso de|cuidado|imprescindible|conviene|evite|prohibido)\\b.*\\b(se recomienda|no (se|cruce|entre|suba|salga|siga|coja|pise|toque|corra|beba|pregunte|mire|olvide)|en caso de|cuidado|imprescindible|conviene|evite|prohibido)\\b"
+                  also: '{no_usted} | {no_tu} | se (recomienda|aconseja|ruega) | en caso de | cuidado | imprescindibl* | convien* | evit* | prohib* | {atencion} | lleve* | {consejo}'
+                  times: 2
                 - label: "por qué vale la pena"
                   re: "\\b(vale la pena|se ven?|se oyen?|huele|se come|vistas?|desde (alli|arriba|aqui)|merece)\\b"
+                  mean: [bueno, naturaleza]
+                  also: 'pena | se (ve|oye)* | huel* | se come | vist* | desde (alli|arriba|aqui) | merec* | disfrut*'
               sample: |
                 **La vuelta al río**
                 Salida: la panadería de la plaza. Distancia: cuatro kilómetros. Desnivel: ninguno, salvo el del último banco. Tiempo: una hora, más el café.
@@ -3677,10 +3725,13 @@ lessons:
                 format: ""
                 words: [7, 45]
                 checks:
-                  - label: "«cuanto antes» o «cuanto más»"
+                  - label: '«как можно раньше»: cuanto antes, lo antes posible…'
                     re: "\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b"
+                    also: 'cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | lo antes posible | pront* | tempran* | {cuando_sera}'
                   - label: "la hora"
                     re: "\\b(a las|siete|seis|ocho|cinco|media|temprano|pronto)\\b"
+                    mean: [hora]
+                    also: 'tempran* | pront*'
                 sample: "A las seis y media. Cuanto antes salgamos, menos calor pasaremos y más moras quedarán."
                 sample_ru: "В полседьмого. Чем раньше выйдем, тем меньше намучаемся от жары и тем больше останется ежевики."
             - say: "¿Y qué verá una vieja como yo por el camino? | А что увидит по дороге такая старуха, как я?"
@@ -3689,10 +3740,13 @@ lessons:
                 format: ""
                 words: [8, 50]
                 checks:
-                  - label: "«a medida que»"
+                  - label: 'постепенность: a medida que…, cada vez más…'
                     re: "\\ba medida que\\b"
+                    also: 'a medida que | cuant[oa]s? (mas|menos) | poco a poco | cada vez (mas|menos) | conforme | segun | mientras'
                   - label: "algo que se ve"
                     re: "\\b(violetas?|margaritas?|prados?|moras|rio|arboles|pueblo|campanario|cielo|rocas?|piedras?|flores|valle|nieve|nieves|carnero|niebla)\\b"
+                    mean: [naturaleza]
+                    also: 'violet* | margarit* | prad* | mora* | puebl* | campanari* | vall* | carner* | niebl*'
                 sample: "A medida que subamos, el pueblo se hará pequeño y habrá más violetas. Y arriba, once rayas."
                 sample_ru: "По мере подъёма деревня будет становиться меньше, а фиалок — больше. А наверху — одиннадцать чёрточек."
             - say: "¿Y si me canso? | А если я устану?"
@@ -3891,8 +3945,10 @@ lessons:
                 checks:
                   - label: "cómo están"
                     re: "\\b(estais (todos )?bien|esta(is)? todos|cuantos sois|alguien (herido|mal)|como estais|estais todos|todos bien)\\b"
+                    ask: true
                   - label: "que no se muevan"
                     re: "\\b(quedaos|no os mov\\w+|no os separ\\w+|parad|quietos|esperad)\\b"
+                    also: 'qued* | no os \w+ | parad* | quiet* | esper* | {orden_vosotros} | junt* | {no_tu}'
                 sample: "¿Estáis todos bien? ¿Cuántos sois? Quedaos donde estáis y no os separéis."
                 sample_ru: "Все целы? Сколько вас? Стойте на месте и не расходитесь."
             - say: "Somos nueve. Raúl se ha sentado en algo, pero está bien. | Нас девять. Рауль на что-то сел, но он в порядке."
@@ -3903,6 +3959,8 @@ lessons:
                 checks:
                   - label: "la pregunta"
                     re: "\\b(que (mas )?(ves|veis|ois|oyes|teneis|tienes|hay)|se oye|ois|oyes|veis|ves|hay algun\\w*|donde (esta|teneis) el sol|rio|agua)\\b"
+                    also: 'que (es|se|oy* | hay|suena|pasa) | se oy* | o(is|yes) | ve(is|s) | hay (\w+ )?(rio|agua|alguien) | rio | agua'
+                    ask: true
                 sample: "¿Oís agua? Callaos un momento todos, también Raúl."
                 sample_ru: "Слышите воду? Замолчите все на минутку, и Рауль тоже."
             - say: "¡Sí! ¡Se oye un río! A la izquierda. | Да! Слышно реку! Слева."
@@ -3913,8 +3971,11 @@ lessons:
                 checks:
                   - label: "la indicación"
                     re: "(\\b(no te \\w+|quedate|quedaos|sigue|seguid|siga|baja|bajad|baje|deja|dejad|deje|cruza|cruzad|cruce|gira|girad|gire|para|parad|pare|mira|mirad|mire|ve|vaya|id|busca|buscad|busque|camina|caminad|camine|espera|esperad|espere|sube|subid|suba|coge|coged|coja|cuenta|contad|cuente|llamame|llame|dime|digame|vuelve|vuelva|sientate|sentaos|sientese|sal|salid|salga|entra|entrad|entre)\\b|\\bid\\b|\\b(caminad|bajad|seguid|id|dejad)\\b)"
-                  - label: "«mientras» y la condición"
+                    mean: [imperativo, no_tu, no_usted]
+                    also: 'no os \w+'
+                  - label: 'условие: mientras…, hasta que…, si…'
                     re: "(\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b|\\bmientras (\\w+ ){0,3}(oigais|bajeis|vayais|sigais|tengais)\\b)"
+                    also: 'mientras (\w+ ){0,4}\w+ | hasta que (\w+ ){0,4}\w+ | si | cuando | siempre que'
                 sample: "Bajad despacio hasta el agua. Mientras la oigáis más fuerte, vais bien."
                 sample_ru: "Спускайтесь потихоньку к воде. Пока она слышна всё громче, вы идёте правильно."
             - say: "Espera, que la jefa quiere hablar contigo. Está muy seria. | Подожди, с тобой хочет поговорить начальница. Она очень серьёзная."
@@ -3932,8 +3993,12 @@ lessons:
                 checks:
                   - label: "un dato del mapa"
                     re: "\\b(mapa|casa|rio|camino|metros|kilometros?|minutos)\\b"
+                    mean: [cifra, lugar]
+                    also: 'mapa | casa | rio | camin* | metr* | kilometr* | minut*'
                   - label: "qué van a ver"
                     re: "\\b(van a ver|veran|vera|van a encontrar|encontraran|llegaran|hay|vera\\w*)\\b"
+                    mean: [futuro]
+                    also: 'hay | ver* | encontr* | lleg*'
                 sample: "Sí, señora Vega. Tengo el mapa delante: junto al río verán una casa blanca. Está a diez minutos."
                 sample_ru: "Да, сеньора Вега. Карта передо мной: у реки вы увидите белый дом. До него десять минут."
             - say: "¿Y si cortamos por el bosque? Yo tengo mucha intuición. | А если срезать через лес? У меня отличная интуиция."
@@ -3942,10 +4007,13 @@ lessons:
                 format: ""
                 words: [8, 50]
                 checks:
-                  - label: "«cuanto más» o «cuanto menos»"
+                  - label: 'довод: cuanto más…, cuanto menos…, porque…'
                     re: "\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b"
+                    also: 'cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | mientras | si | {motivo}'
                   - label: "no, con educación"
                     re: "\\b(no se (salga|separe|aleje|lo recomiendo)|mejor|le (ruego|recomiendo|pido)|por favor|preferible|conviene|yo no)\\b"
+                    mean: [rechazo, no_usted, cortesia]
+                    also: 'mejor | rueg* | recomiend* | pid* | por favor | preferibl* | convien* | {calma}'
                 sample: "Le ruego que siga el río. Cuanto más se alejen del agua, más tardaremos en encontrarlos."
                 sample_ru: "Очень прошу вас держаться реки. Чем дальше вы отойдёте от воды, тем дольше мы будем вас искать."
             - say: "¡Ya veo la casa! ¿Y ahora? Nos queda un tres por ciento. | Вижу дом! А теперь? У нас три процента зарядки."
@@ -3971,12 +4039,19 @@ lessons:
               checks:
                 - label: "qué ha pasado"
                   re: "\\b(el sabado|nos perdimos|os perdisteis|se perdi\\w+|perdid\\w+|niebla|neblina|excursion)\\b"
-                - label: "las normas"
+                  mean: [cuando_paso, pasado]
+                  also: 'perd* | niebl* | neblin* | excursi*'
+                - label: 'правила: hay que…, nadie…, es obligatorio…'
                   re: "\\b(se recomienda|se ruega|prohibido|no (se|os)|es (obligatorio|imprescindible|necesario)|en caso de|hay que|cada uno|nadie)\\b.*\\b(se recomienda|se ruega|prohibido|no (se|os)|es (obligatorio|imprescindible|necesario)|en caso de|hay que|cada uno|nadie)\\b"
-                - label: "«cuanto…», «mientras» o «a medida que»"
+                  also: 'se (recomienda|ruega|aconseja|prohibe) | prohib* | no (se|os) \w+ | es (obligatorio|imprescindible|necesario|importante) | en caso de | hay que | cada (uno|una|persona) | nadie | {consejo} | {imperativo} | {no_usted}'
+                  times: 2
+                - label: 'условие или пропорция: cuanto más…, mientras…, si…'
                   re: "(\\bcuant[oa]s? (mas|menos|antes|mejor|mayor|peor)\\b|\\ba medida que\\b|\\bmientras (\\w+ ){0,3}(hay(a|an|amos|ais)|teng(a|as|an|amos|ais)|pueda\\w*|podamos|oig(a|as|an|amos|ais)|vea\\w*|sig(a|as|an|amos|ais)|sea\\w*|este|estes|esteis|esten|estemos|llueva|quede\\w*|dure\\w*|viva\\w*|salg(a|as|an|amos|ais)|hag(a|as|an|amos|ais)|dig(a|as|an|amos|ais)|corra\\w*|camin(e|es|en|emos|eis)|brille|funcione\\w*|pare\\w*|separe\\w*|mueva\\w*|suene\\w*|caig(a|as|an|amos|ais)|pierda\\w*|hables?|hablemos|hableis|responda\\w*|conteste\\w*)\\b|\\bmientras\\b)"
+                  also: 'cuant[oa]s? (mas|menos|antes|mejor|mayor|peor) | a medida que | mientras (\w+ ){0,4}\w+ | si | siempre que | en caso de* | cuando'
                 - label: "una frase amable"
                   re: "\\b(volver\\w*|la proxima|gracias|equipo|bien|animo|juntos|nos vemos|bocadillos?|invit\\w+)\\b"
+                  mean: [bueno, calma, volver, gracias]
+                  also: 'proxim* | equip* | anim* | junt* | nos vemos | bocadill* | invit*'
                 - label: "sin nombres"
                   re: "^(?!.*\\b(raul|laura|vega)\\b)"
               sample: "Queridos compañeros: El sábado aprendimos que el bosque no tiene recepción. Para la próxima excursión: Se ruega llevar la batería llena; cuanto menos se use el móvil, más durará. En caso de niebla, el grupo se para y se cuenta, incluido el que cuenta. Mientras no aparezca el camino, nadie sigue su intuición. Queda prohibido decir «es un paseo». Nadie se perdió del todo, y ahora nos conocemos mejor. En octubre volvemos. Yo llevo el mapa y los bocadillos."

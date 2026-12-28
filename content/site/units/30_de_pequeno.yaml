@@ -277,6 +277,7 @@ lessons:
               checks:
                 - label: "глагол на -aba: jugaba, montaba, dibujaba, cantaba…"
                   re: "\\b\\w+aba\\b|\\b\\w+abamos\\b"
+                  mean: [imperfecto]
               sample: "De niño jugaba al fútbol con mis vecinos. También montaba en bici y dibujaba mucho."
               sample_ru: "В детстве я играл в футбол с соседями. Ещё катался на велосипеде и много рисовал."
     forms: [juntos]
@@ -483,8 +484,10 @@ lessons:
               checks:
                 - label: "каким были: era…"
                   any: [era]
-                - label: "где жили: vivía… или vivíamos…"
+                  mean: [descripcion_antes]
+                - label: 'где жили: vivía…'
                   any: [vivía, vivíamos]
+                  also: 'viv(i|imos|ian) | mi casa estaba | creci | (nos )?mudamos'
               sample: "De niño era bastante tímido, pero muy travieso en casa. Vivía en Kiev con mis padres y mi hermana."
               sample_ru: "В детстве я был довольно застенчивым, но дома очень озорным. Я жил в Киеве с родителями и сестрой."
     forms: [cada]
@@ -641,10 +644,13 @@ lessons:
               checks:
                 - label: "раньше: imperfecto (vivía, jugaba, era, iba…)"
                   re: "\\b\\w+(aba|abas|aban|ábamos)\\b|\\b(era|eras|eran|éramos|iba|ibas|iban|íbamos|había|tenía|tenías|tenían|teníamos|vivía|vivías|vivían|vivíamos|hacía|hacían|hacíamos|quería|podía|sabía|salía|salíamos|comía|comíamos|veía|veían|veíamos|leía|escribía|llovía|prefería|dormía|volvía|volvíamos|conocía|ponía|corría|corríamos|bebía|aprendía)\\b"
+                  mean: [imperfecto]
                 - label: "больше не: ya no…"
                   any: ["ya no"]
+                  mean: [ya_no]
                 - label: "всё ещё: todavía…"
                   any: [todavía]
+                  mean: [todavia]
               sample: "Antes fumaba y no hacía deporte. Ya no fumo: ahora voy al gimnasio. Todavía escribo cartas a mi abuela."
               sample_ru: "Раньше я курил и не занимался спортом. Теперь я не курю: хожу в спортзал. А бабушке я всё ещё пишу письма."
     quiz:
@@ -856,10 +862,13 @@ lessons:
               checks:
                 - label: "где и как: estaba…, iba…"
                   any: [estaba, iba, íbamos]
+                  mean: [imperfecto]
                 - label: "предмет: asignatura, matemáticas, historia…"
                   any: [asignatura, matemáticas, historia, inglés, español, música, deporte, dibujo]
-                - label: "учитель или перемена: profesor, profesora, recreo"
+                  mean: [asignatura]
+                - label: 'учитель или перемена: profesor, recreo…'
                   any: [profesor, profesora, profesores, profesoras, recreo]
+                  also: 'profes* | maestr[oa]s? | recreo* | patio | descanso* | pausa* | clases? | compañer[oa]s?'
               sample: "Mi escuela estaba en el centro de Kiev y yo iba en autobús. Mi asignatura favorita era el inglés. El profesor de inglés era muy simpático, pero nos ponía muchos deberes. En el recreo jugábamos al fútbol en el patio."
               sample_ru: "Моя школа была в центре Киева, и я ездил туда на автобусе. Любимым предметом был английский. Учитель английского был очень приятным, но задавал нам много домашних заданий. На перемене мы играли во дворе в футбол."
 
@@ -913,8 +922,9 @@ lessons:
                 format: "Vivía en…"
                 words: [2, 20]
                 checks:
-                  - label: "где жили: vivía… или vivíamos…"
+                  - label: 'где жили: vivía…'
                     any: [vivía, vivíamos]
+                    also: 'viv(i|imos|ian) | mi casa estaba | creci | en (un|una|el|la) \w+'
                 sample: "Vivía en Odesa con mis padres y mi hermano."
                 sample_ru: "Я жил в Одессе с родителями и братом."
             - say: "¿Y cómo eras a esa edad? | А каким ты был(а) в том возрасте?"
@@ -926,6 +936,7 @@ lessons:
                 checks:
                   - label: "каким были: era…"
                     any: [era]
+                    mean: [descripcion_antes]
                 sample: "Era bastante tímido, pero muy travieso en casa."
                 sample_ru: "Я был довольно застенчивым, но дома очень озорным."
             - say: "¿Y a qué jugabas con tus amigos? | А во что ты играл(а) с друзьями?"
@@ -937,6 +948,7 @@ lessons:
                 checks:
                   - label: "во что играли: jugaba…, jugábamos…"
                     any: [jugaba, jugábamos]
+                    mean: [imperfecto]
                 sample: "Jugábamos al fútbol en la calle todas las tardes."
                 sample_ru: "Мы каждый вечер играли в футбол на улице."
             - say: "¿Y todavía vives con tus padres? | А ты всё ещё живёшь с родителями?"
@@ -975,10 +987,13 @@ lessons:
               checks:
                 - label: "начало: Cuando tenía diez años…"
                   any: ["cuando tenía", "tenía diez años", "a los diez años"]
+                  also: '(a los|con|cuando (yo )?tenia) \w+ años | de (niñ|pequeñ)[oa] | cuando (yo )?era'
                 - label: "imperfecto: vivía, era, jugaba, iba…"
                   re: "\\b\\w+(aba|abas|aban|ábamos)\\b|\\b(era|eras|eran|éramos|iba|ibas|iban|íbamos|había|tenía|tenías|tenían|teníamos|vivía|vivías|vivían|vivíamos|hacía|hacían|hacíamos|quería|podía|sabía|salía|salíamos|comía|comíamos|veía|veían|veíamos|leía|escribía|llovía|prefería|dormía|volvía|volvíamos|conocía|ponía|corría|corríamos|bebía|aprendía)\\b"
-                - label: "сравнение с сегодня: ya no, todavía или ahora"
+                  mean: [imperfecto]
+                - label: 'сравнение с сегодня: ya no, todavía, ahora…'
                   any: ["ya no", todavía, ahora]
+                  mean: [ya_no, todavia, ahora]
               sample: "Cuando tenía diez años, vivía en Odesa con mis padres y mi hermano. Era un niño bastante tímido, pero en casa era muy travieso. Después de la escuela jugaba al fútbol con mis vecinos o veía dibujos animados. En verano íbamos al mar. Ahora vivo en Madrid y ya no juego al fútbol, pero todavía me gustan los dibujos animados."
               sample_ru: "Когда мне было десять лет, я жил в Одессе с родителями и братом. Я был довольно застенчивым ребёнком, но дома очень озорным. После школы играл с соседями в футбол или смотрел мультики. Летом мы ездили на море. Сейчас я живу в Мадриде и больше не играю в футбол, но мультики мне всё ещё нравятся."
 

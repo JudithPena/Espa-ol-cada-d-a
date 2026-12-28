@@ -380,6 +380,7 @@ lessons:
               checks:
                 - label: "совет: deberías, tienes que, es importante…"
                   any: [deberías, debería, tienes que, es importante, lo mejor es]
+                  mean: [consejo, orden_tu]
               sample: "Deberías dormir más y hacer ejercicio. No deberías tomar café por la tarde. Y es importante apagar el móvil antes de dormir."
               sample_ru: "Тебе стоило бы больше спать и заниматься спортом. Не стоит пить кофе после обеда. И важно выключать телефон перед сном."
 
@@ -491,8 +492,12 @@ lessons:
               checks:
                 - label: "вежливая просьба: me gustaría…, ¿tiene…?"
                   any: [gustaría, tiene, podría]
-                - label: "от чего: para…"
+                  mean: [peticion]
+                  also: 'tienen? | deme | hay | algo (para|contra)'
+                - label: 'что болит или от чего лекарство: para…, me duele…'
                   any: [para]
+                  mean: [salud]
+                  also: 'contra | para'
               sample: "Buenos días. Me duele mucho la garganta. Me gustaría algo para la tos. ¿Necesito receta?"
               sample_ru: "Добрый день. У меня сильно болит горло. Мне бы что-нибудь от кашля. Нужен рецепт?"
 
@@ -583,6 +588,7 @@ lessons:
               checks:
                 - label: "совет: deberías, es importante, tienes que, императив…"
                   any: [deberías, debería, es importante, tienes que, lo mejor es, bebe, come, duerme, haz, toma, lávate]
+                  mean: [consejo, imperativo]
               sample: "Es importante beber mucha agua, también en invierno. Y deberías salir a pasear cuando hace sol."
               sample_ru: "Важно пить много воды — и зимой тоже. А ещё стоит выходить гулять, когда солнечно."
 
@@ -744,6 +750,7 @@ lessons:
                 checks:
                   - label: "симптомы: fiebre, tos, mareado, me duele…"
                     any: [fiebre, tos, mareado, mareada, me duele, me duelen, cansado, cansada, no tengo]
+                    mean: [salud]
                 sample: "No, no tengo fiebre, pero estoy un poco mareado."
                 sample_ru: "Нет, температуры нет, но немного кружится голова."
             - say: "Debería comer poco y beber mucha agua. Y tome estas pastillas antes de cada comida. | Вам стоило бы есть поменьше и пить много воды. И принимайте эти таблетки перед каждой едой."
@@ -773,10 +780,14 @@ lessons:
               checks:
                 - label: "что с вами: me encuentro mal, me duele, tengo fiebre…"
                   any: [me encuentro mal, no me encuentro bien, me duele, me duelen, tengo fiebre, tengo tos, tengo la gripe, gripe]
+                  mean: [salud]
                 - label: "что сказал врач: el médico, la médica, debería…"
                   any: [el médico, la médica, debería, tengo que, me ha dicho]
+                  also: 'medic[oa]s? | doctor(a)? | (me|nos) (ha|han) (dicho|recetado|recomendado|mandado) | me (dijo|receto|recomendo|mando) | (debo|deberia|tengo que) | reposo'
                 - label: "когда вернётесь: el lunes, mañana, la semana que viene…"
                   any: [el lunes, el martes, el miércoles, el jueves, el viernes, mañana, la semana que viene, vuelvo, en dos días, en tres días]
+                  mean: [cuando_sera]
+                  also: 'volver* | vuelv* | regres*'
               sample: "Hola, Marta: hoy no puedo ir a la oficina. Me encuentro muy mal: tengo fiebre y me duele mucho la garganta. He ido al médico y me ha dicho que es la gripe y que debería quedarme en casa tres días. Vuelvo el lunes. Un abrazo, Pablo."
               sample_ru: "Привет, Марта! Сегодня не смогу прийти в офис. Мне очень плохо: температура и сильно болит горло. Я был у врача: он сказал, что это грипп и мне стоило бы побыть дома три дня. Вернусь в понедельник. Обнимаю, Пабло."
 

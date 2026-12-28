@@ -275,8 +275,10 @@ lessons:
               checks:
                 - label: "уже сделали: ya he… или hoy he…"
                   any: [ya he, hoy he, he]
+                  also: 'hemos | ya'
                 - label: "ещё не сделали: todavía no he…"
                   any: [todavía no he, no he]
+                  mean: [aun_no]
               sample: "Hoy ya he desayunado y he trabajado. Todavía no he hecho la compra."
               sample_ru: "Сегодня я уже позавтракал и поработал. За продуктами ещё не сходил."
     quiz:
@@ -411,12 +413,15 @@ lessons:
               words: [6, 35]
               sentences: 2
               checks:
-                - label: "вчера: ayer или anoche"
+                - label: 'вчера: ayer, anoche…'
                   any: [ayer, anoche]
-                - label: "сегодня: hoy, esta mañana или esta tarde"
+                  mean: [ayer_ya]
+                - label: 'сегодня: hoy, esta mañana…'
                   any: [hoy, esta mañana, esta tarde]
+                  also: 'est(a|e) (mañana|tarde|noche|semana|mediodia) | hoy | ya | (he|hemos) {participio}'
                 - label: "о сегодняшнем — he + причастие"
                   re: "\\bhe \\w+(ado|ido|to|cho)\\b"
+                  mean: [perfecto_yo]
               sample: "Ayer trabajé hasta las ocho. Hoy he descansado y he leído un libro."
               sample_ru: "Вчера я работал до восьми. Сегодня я отдыхал и читал книгу."
     quiz:
@@ -603,8 +608,10 @@ lessons:
               checks:
                 - label: "опыт: he estado en…"
                   any: [he estado]
-                - label: "подробность: fui, fuimos, estuve или estuvimos"
+                  mean: [experiencia]
+                - label: 'подробность: fui, estuve…'
                   any: [fui, fuimos, estuve, estuvimos]
+                  mean: [pasado_yo]
               sample: "He estado en Italia y en Francia. A Italia fui en 2018 con mi familia. Estuvimos una semana."
               sample_ru: "Я был в Италии и во Франции. В Италию я ездил в 2018 году с семьёй. Мы пробыли там неделю."
     quiz:
@@ -759,10 +766,13 @@ lessons:
               checks:
                 - label: "вчера или день недели: ayer, anoche, el lunes…"
                   any: [ayer, anoche, el lunes, el martes, el miércoles, el jueves, el viernes, el sábado, el domingo]
+                  mean: [ayer_ya]
                 - label: "сегодня: hoy или esta mañana + he… / hemos…"
                   re: "\\b(he|hemos) \\w+(ado|ido|to|cho)\\b"
+                  mean: [perfecto_yo]
                 - label: "ещё нет: todavía no…"
                   any: [todavía no]
+                  mean: [aun_no]
               sample: "¡Hola, Ana! Te escribo desde Valencia. Llegué ayer por la tarde y cené paella. Hoy he paseado por el centro y he visto la catedral. Todavía no he ido a la playa. Vuelvo el domingo. Un abrazo."
               sample_ru: "Привет, Ана! Пишу тебе из Валенсии. Я приехал вчера днём и поужинал паэльей. Сегодня гулял по центру и видел собор. На пляж ещё не ходил. Возвращаюсь в воскресенье. Обнимаю."
 
@@ -881,10 +891,12 @@ lessons:
                 format: "Sí, he estado en… / No, nunca…"
                 words: [2, 25]
                 checks:
-                  - label: "начинается с Sí или No"
+                  - label: 'есть «да» или «нет»'
                     starts: ["sí", "no"]
+                    mean: [si_no]
                   - label: "опыт: he estado… или nunca"
                     any: [he estado, nunca]
+                    mean: [experiencia]
                 sample: "Sí, he estado en Italia y en Francia."
                 sample_ru: "Да, я был в Италии и во Франции."
             - say: "¡Qué bien! | Здорово!"
@@ -901,12 +913,17 @@ lessons:
               checks:
                 - label: "опыт: he estado en…"
                   any: [he estado]
+                  mean: [experiencia]
                 - label: "подробности: fui, fuimos, estuve, estuvimos"
                   any: [fui, fuimos, estuve, estuvimos]
+                  mean: [pasado_yo]
                 - label: "оценка: fue…, me gustó… или me encantó…"
                   any: [fue, me gustó, me gustaron, me encantó, me encantaron]
-                - label: "где ещё не были: todavía no… или nunca…"
+                  mean: [pasarlo]
+                - label: 'где ещё не были: todavía no…, nunca…'
                   any: [todavía no, nunca]
+                  mean: [aun_no]
+                  also: 'nunca'
               sample: "He estado en Italia. Fui en 2019 con mi familia. Visitamos Roma y comimos muy bien. Me encantó la ciudad: es antigua y preciosa. Todavía no he estado en México, pero quiero ir."
               sample_ru: "Я был в Италии. Ездил в 2019 году с семьёй. Мы посетили Рим и очень вкусно ели. Город мне очень понравился: он старинный и прекрасный. В Мексике я ещё не был, но хочу поехать."
 

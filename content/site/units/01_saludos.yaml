@@ -1167,10 +1167,12 @@ lessons:
               format: "¡Buenos días, Pablo! ¿Qué tal? / ¿Cómo estás?"
               words: [3, 12]
               checks:
-                - label: "есть приветствие (hola / buenos días)"
+                - label: 'есть приветствие (например, hola)'
                   any: [hola, buenos días]
-                - label: "есть вопрос «как дела / как ты» (qué tal / cómo estás)"
+                  mean: [saludo]
+                - label: 'есть вопрос «как дела» или «как ты» (например, qué tal)'
                   any: [qué tal, cómo estás]
+                  mean: [como_estas]
               sample: "¡Hola, Pablo! ¡Buenos días! ¿Qué tal?"
               sample_ru: "Привет, Пабло! Доброе утро! Как дела?"
       - compose:
@@ -1182,12 +1184,15 @@ lessons:
               format: "Bien / Muy bien, gracias. ¿Y usted?"
               words: [3, 12]
               checks:
-                - label: "есть ответ, как дела (bien / muy bien)"
+                - label: 'есть ответ, как дела (например, muy bien)'
                   any: [bien, muy bien]
-                - label: "есть благодарность (gracias)"
+                  also: 'bien | genial | fenomenal | perfect[oa] | perfectamente | estupend* | excelente* | de maravilla | maravillos* | muy buen* | fantastic* | todo (va )?(bien|genial|perfecto) | mejor* | no me quejo'
+                - label: 'есть благодарность'
                   any: [gracias]
-                - label: "вопрос в ответ на «вы» (usted)"
+                  mean: [gracias]
+                - label: 'вопрос в ответ на «вы» (например, ¿y usted?)'
                   any: [usted]
+                  also: 'usted | como (esta|se encuentra|le va|se siente) | que tal (esta|le va) | que tal'
               sample: "Muy bien, gracias. ¿Y usted?"
               sample_ru: "Очень хорошо, спасибо. А вы?"
 

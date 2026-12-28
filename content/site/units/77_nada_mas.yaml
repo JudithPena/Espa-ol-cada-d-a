@@ -298,6 +298,8 @@ lessons:
                   re: "\\bal \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
                 - label: "qué haces"
                   re: "\\b(cafe|movil|ducha\\w*|cama|ojos|gato|perro|ventana|desayun\\w+|baño|despertador|cocina|luz|zapat\\w+)\\b"
+                  mean: [comida, bebida, ropa, casa]
+                  also: 'movil | gat[oa] | perr[oa] | ojos | despert* | me \w+(o|e|i) | abr* | mir* | apag* | enciend* | bes* | duch* | busc* | cog* | coj* | le* | lav* | corr* | duerm*'
               sample: "Nada más sonar el despertador, lo apago con el pie. Nada más levantarme, piso al gato. Al abrir la ventana, veo que mi vecina ya ha corrido diez kilómetros. Vuelvo a la cama por educación."
               sample_ru: "Едва звонит будильник, я выключаю его ногой. Едва встав, наступаю на кота. Открыв окно, вижу, что соседка уже пробежала десять километров. Из вежливости возвращаюсь в постель."
       - recap:
@@ -519,10 +521,15 @@ lessons:
               checks:
                 - label: "la planta"
                   re: "\\b(rabanos?|remolacha\\w*|habas?|alcachofas?|apio|cilantro|hierbabuena|albahaca|tomates?|ajos?|limones|limonero|lechugas?|cebollas?|flores|pimientos?|perejil|fresas)\\b"
+                  mean: [comida, naturaleza]
+                  also: 'rabano* | habas? | alcachofa* | apio | cilantro | hierbabuena | albahaca | perejil | fresa* | limoner* | menta | rosa* | cactus | girasol* | tulipan* | lavanda | geranio* | romero | pimiento*'
                 - label: "la forma en -ría"
                   re: "\\b\\w+ria(s|mos|n)?\\b"
+                  mean: [condicional]
                 - label: "para qué o para quién"
                   re: "\\b(para|porque|asi)\\b"
+                  mean: [fin, motivo]
+                  also: 'asi'
               sample: "Plantaría albahaca, para que mi cocina oliera a vacaciones. Le pondría música italiana y la regaría con cuidado. Se moriría, claro. Pero al menos un martes cenaríamos bien."
               sample_ru: "Я бы посадил базилик, чтобы на кухне пахло отпуском. Ставил бы ему итальянскую музыку и бережно поливал. Он бы, конечно, завял. Но хотя бы в один вторник мы бы вкусно поужинали."
       - recap:
@@ -887,10 +894,15 @@ lessons:
               checks:
                 - label: "un consejo"
                   re: "\\b(no|hay que|pong\\w+|ponga|pon|planta\\w*|plante|eche\\w*|echa\\w*|riegu\\w+|rega\\w+|cant\\w+|deje|deja|habl\\w+|compr\\w+|saque\\w*|saca\\w*|tape\\w*|tapa\\w*)\\b"
+                  mean: [consejo, imperativo, no_usted, no_tu]
+                  also: 'hay que | pong* | plant* | ech* | rieg* | riegu* | reg* | cant* | dej* | habl* | compr* | sac* | saqu* | tap*'
                 - label: "contra quién"
                   re: "\\b(emilio|reme|vicente|ines|pilar|lucas|señor|hacer caso|hagas caso|haga caso)\\b"
+                  also: 'emilio | reme | vicente | ines | pilar | lucas | señor* | (hacer|hagas|haga) caso | {contraste} | al reves | se equivoc* | digan lo que'
                 - label: "por qué"
                   re: "\\b(porque|asi|que|si|mi (abuel[oa]|padre|madre|ti[oa]|vecin[oa]))\\b"
+                  mean: [motivo]
+                  also: 'asi | que | si | mi \w+'
               sample: "No haga caso a Lucas: los caracoles no leen, miran los dibujos. Ponga un plato con cerveza al lado de las lechugas. Llegan, beben, cantan y se olvidan de comer. Mi abuelo lo hacía cada verano. A veces se sentaba con ellos."
               sample_ru: "Не слушайте Лукаса: улитки не читают, они смотрят картинки. Поставьте рядом с салатом блюдце пива. Они придут, выпьют, споют и забудут поесть. Мой дед так делал каждое лето. Иногда подсаживался к ним."
       - recap:
@@ -1054,6 +1066,8 @@ lessons:
                   re: "\\bde tanto \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b.*\\bde tanto \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
                 - label: "el resultado"
                   re: "\\b(se (rompi\\w+|cans\\w+|qued\\w+|perdi\\w+|enfad\\w+|gast\\w+|muri\\w+|durmi\\w+|ha \\w+)|perdi\\w*|consegu\\w+|romp\\w+|aprend\\w+|ya|ahora|encontr\\w+)\\b"
+                  mean: [pasado, perfecto]
+                  also: 'ya | ahora | se (ha|han|ve|nota|quedo) (\w+ )?\w+'
               sample: "De tanto mirar pisos caros, mi hermana ha acabado odiando el suyo. Mi padre, en cambio, ha conseguido un amigo de tanto equivocarse de número. Los dos se llaman los jueves y hablan del tiempo."
               sample_ru: "Моя сестра так долго смотрела дорогие квартиры, что возненавидела свою. А папа столько раз ошибался номером, что обзавёлся другом: теперь по четвергам они созваниваются и говорят о погоде."
       - recap:
@@ -1372,10 +1386,16 @@ lessons:
               checks:
                 - label: "qué vendes"
                   re: "\\b(vend\\w+|embutidos?|quesos?|salami|mortadela|jamon|lonchas?|pan|fruta|libros|flores|tomates|pescado|sardinas|galletas|surtido|lote|aceitunas|huevos|calcetines)\\b"
+                  mean: [comida, ropa, objeto]
+                  also: 'vend* | surtido | lote | flor* | libro*'
                 - label: "el precio"
                   re: "\\b(euros?|gratis|a (uno|dos|tres|cinco|diez|\\d+)|centimos|barat\\w+|kilo|precio)\\b"
+                  mean: [dinero]
+                  also: 'a (un[oa]?|dos|tres|cinco|diez|\d+) | centimos | kilo | {cifra}'
                 - label: "lo que gritas"
                   re: "\\b(señor[ae]?s?|venga\\w*|prueb\\w+|oiga|mire\\w*|guap[oa]s?|que me (los|las) quitan|llev\\w+|grit\\w+|hoy|ultim\\w+|compr\\w+)\\b"
+                  mean: [invitar, excl, imperativo]
+                  also: 'señor* | prueb* | oig* | mir* | guap* | que me l[oa]s quitan | llev* | grit* | ultim* | compr* | barat*'
               sample: "Vendo pan de ayer a mitad de precio y pan de anteayer con un poema. Grito: «¡Señoras, prueben la paciencia, que hoy está dura!». Los niños vienen por los poemas. Los patos, por el resto."
               sample_ru: "Продаю вчерашний хлеб за полцены, а позавчерашний — со стихотворением. Кричу: «Сеньоры, попробуйте терпение, сегодня оно твёрдое!» Дети приходят за стихами. Утки — за остальным."
       - recap:
@@ -1552,8 +1572,11 @@ lessons:
               checks:
                 - label: "qué cenas"
                   re: "\\b(precocinad\\w+|lasaña|pan|queso|chocolate|cereales|pizza|sopa|huevos?|atun|patatas|lata|tostada\\w*|yogur|galletas|ensalada|pasta|mortadela|embutidos?|fruta|helado|sardinas)\\b"
+                  mean: [comida, bebida]
+                  also: 'precocinad* | lasaña | cereal* | nada'
                 - label: "cómo o dónde"
                   re: "\\b(de pie|sofa|cama|nevera|microondas|mano|cuchara|sin|delante|plato|olla|cocina)\\b"
+                  also: 'de pie | sofa | cama | never* | microonda* | mano* | cuchar* | sin | delante | plato | olla | cocin* | direct* | en (el|la|pijama|silencio) | viendo | {gerundio}'
                 - label: "una expresión de la lección"
                   re: "\\b(hambre de perros|pajarito|apetito|precocinad\\w+|elabor\\w+|virgen)\\b"
               sample: "Digo que como como un pajarito. Es verdad: de pie, delante de la nevera, picando un poco de todo. Queso, una aceituna, el queso otra vez. Después me hago una ensalada, para tener algo que contar."
@@ -1713,14 +1736,19 @@ lessons:
               words: [18, 90]
               sentences: 3
               checks:
-                - label: "puestos a + infinitivo"
+                - label: 'начало мечты: puestos a soñar…, si pudiera…'
                   re: "\\bpuest[oa]s? a \\w+(ar|er|ir)\\b"
+                  also: 'puest[oa]s? a {infinitivo} | si (\w+ ){0,3}(puestos|tuviera|pudiera|abriera) | {si_irreal} | (me gustaria|quisiera) (\w+ )?{infinitivo}'
                 - label: "de + infinitivo o -ría"
                   re: "\\b(de (ser|tener|poder|haber|venir|elegir|saber|estar|abrir)|\\w+ria(s|mos|n)?)\\b"
+                  mean: [condicional]
+                  also: 'de {infinitivo}'
                 - label: "qué se come"
                   re: "\\b(com\\w+|cen\\w+|plato\\w*|menu|sopa|pescado|pan|postre\\w*|carne|verdura\\w*|sardinas|queso|vino|tarta\\w*|desayun\\w+)\\b"
+                  mean: [comida, bebida]
                 - label: "a quién no dejarías entrar"
                   re: "\\b(entrar|prohibid\\w+|nadie|dejaria|moviles?|sin)\\b"
+                  also: 'entr* | prohib* | nadie | dej* | movil* | sin | {no_usted} | {persona}'
               sample: "Puestos a soñar, que tenga una sola mesa y que esté en la playa. Se cenaría lo que trajera el mar y, de no traer nada, pan. No dejaría entrar a los que hacen fotos a la sopa: se enfría y se pone nerviosa."
               sample_ru: "Уж если мечтать, пусть в нём будет один-единственный стол и пусть он стоит на пляже. На ужин подавали бы то, что принесёт море, а не принесёт ничего — хлеб. Не пускал бы тех, кто фотографирует суп: он стынет и нервничает."
       - recap:
@@ -1945,10 +1973,14 @@ lessons:
               checks:
                 - label: "dos cosas"
                   re: "\\b(boquerones|anchoas?|ahumad\\w+|tocino|manteca|especias|pimienta|queso|miel|pan|pescado|embutidos?|chorizo|mermelada|te|cafe|setas|ajo|galletas|tarta|salami|laurel|pepinos)\\b.*\\b(boquerones|anchoas?|ahumad\\w+|tocino|manteca|especias|pimienta|queso|miel|pan|pescado|embutidos?|chorizo|mermelada|te|cafe|setas|ajo|galletas|tarta|salami|laurel|pepinos)\\b"
+                  also: '{comida} | {bebida} | ahumad* | tocino | manteca | especi* | pimienta | miel | mermelad* | setas | ajo* | galleta* | tarta* | laurel | dulce* | conserva* | caramel* | fruta* | nuez | nueces | almendra*'
+                  times: 2
                 - label: "a qué huele"
                   re: "\\b(huele\\w*|olia|olor)\\b"
+                  also: 'huel* | ol(ia|er|or|ian|ores) | aroma* | perfum*'
                 - label: "la nota"
                   re: "\\b(nota|pone|dice|escrib\\w+|letra)\\b"
+                  also: 'nota* | pon(e|ia) | dic* | dec* | escrib* | escrit* | letra | carta | {orden_tu}'
               sample: "Mi abuela me manda un paquete cada otoño: setas secas, pepinos y una bolsa de especias sin nombre. Todo huele a su cocina, también mis libros, de estar dentro de la misma caja. En la nota pone siempre lo mismo: «No es nada»."
               sample_ru: "Бабушка каждую осень присылает мне посылку: сушёные грибы, огурцы и пакетик специй без надписи. Всё пахнет её кухней, даже мои книги: они ехали в той же коробке. В записке всегда одно и то же: «Да это пустяки»."
       - recap:
@@ -2269,6 +2301,8 @@ lessons:
                   re: "\\b(unt\\w+|rall\\w+|muel\\w+|mol\\w+|empan\\w+|dor\\w+|aliñ\\w+|cort\\w+|pel\\w+|fri\\w+|cuec\\w+|coc\\w+|mezcl\\w+|añad\\w+|hierv\\w+|herv\\w+)\\b.*\\b(unt\\w+|rall\\w+|muel\\w+|mol\\w+|empan\\w+|dor\\w+|aliñ\\w+|cort\\w+|pel\\w+|fri\\w+|cuec\\w+|coc\\w+|mezcl\\w+|añad\\w+|hierv\\w+|herv\\w+)\\b.*\\b(unt\\w+|rall\\w+|muel\\w+|mol\\w+|empan\\w+|dor\\w+|aliñ\\w+|cort\\w+|pel\\w+|fri\\w+|cuec\\w+|coc\\w+|mezcl\\w+|añad\\w+|hierv\\w+|herv\\w+)\\b"
                 - label: "el orden"
                   re: "\\b(primero|luego|despues|nada mas|al final|mientras|cuando|hasta que|por ultimo|antes)\\b"
+                  mean: [orden_primero, orden_luego]
+                  also: 'nada mas | mientras | cuando | hasta que | antes'
               sample: "Primero cortas el pan. Luego lo untas con tomate, sin pena. Añades aceite y sal. Nada más terminar, lo miras un segundo, porque es lo que va a durar. Al final, lavas el cuchillo y repites."
               sample_ru: "Сначала режешь хлеб. Потом, не жалея, намазываешь помидором. Добавляешь масло и соль. Едва закончив, секунду любуешься: дольше он не проживёт. В конце моешь нож и начинаешь заново."
       - recap:
@@ -2585,12 +2619,19 @@ lessons:
               checks:
                 - label: "quién es y dónde"
                   re: "\\b(señor[a]?|hombre|mujer|chic[oa]|niñ[oa]|vecin[oa]|abuel[oa]|vendedor[a]?|camarer[oa]|conductor[a]?|portero)\\b"
+                  mean: [persona, profesion]
+                  also: 'señor* | portero | vecin* | conduct* | {familia}'
                 - label: "qué hace siempre"
                   re: "\\b(siempre|cada|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|a las)\\b"
-                - label: "nada más, al o de tanto + infinitivo"
+                  mean: [habito]
+                  also: 'a las'
+                - label: 'связь действий: nada más llegar…, al verme…'
                   re: "\\b(nada mas|al|de tanto) \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
+                  also: '(nada mas|al|de tanto|despues de|antes de) {infinitivo} | {gerundio} | cuando'
                 - label: "qué imaginas"
                   re: "\\b(creo|quiza|imagino|a lo mejor|debe de|deben de|supongo|pienso|parece|como si|ser[ai]\\w*|tendra)\\b"
+                  mean: [duda, opinion]
+                  also: 'imagin* | piens* | como si'
               sample: "En mi autobús, a las siete y diez, sube siempre un señor con una planta. Cada día es la misma planta. Nada más sentarse, le pone el cinturón. De tanto verlos, los saludo a los dos. Creo que la lleva al trabajo para que no esté sola en casa. Un lunes subió sin ella, y todo el autobús se calló. El martes estaban otra vez los dos. Alguien aplaudió."
               sample_ru: "В моём автобусе в семь десять всегда садится мужчина с цветком в горшке. Каждый день это один и тот же цветок. Едва сев, он пристёгивает его ремнём. Я столько раз их видел, что здороваюсь с обоими. Думаю, он возит его на работу, чтобы тот не сидел дома один. Как-то в понедельник он вошёл без цветка, и весь автобус затих. Во вторник они снова были вдвоём. Кто-то захлопал."
       - recap:
@@ -2811,10 +2852,15 @@ lessons:
               checks:
                 - label: "qué lleva"
                   re: "\\b(avellanas?|higos?|pulpa|miel|limon|chocolate|pomelo|toronja|naranja|manzana|crema|fresas|galletas|queso|nata|azucar|helado|platano|pera)\\b"
+                  mean: [comida]
+                  also: 'avellana* | higo* | pulpa | miel | limon | chocolate | pomelo | toronja | naranja | manzana | fresa* | nata | azucar | helado | platano | pera | canela | vainilla | almendra* | nuez | nueces | frambuesa* | galleta*'
                 - label: "cómo está cortado"
                   re: "\\b(daditos?|rodajas?|chorr\\w+|trozos?|lonchas|rallad\\w+|molid\\w+)\\b"
+                  also: 'dado* | dadit* | rodaj* | chorr* | troz* | trocit* | lonch* | rallad* | molid* | cort* | parti* | picad* | en (capas|laminas|tiras|cubos|cuadrados|triangulos|mitades|\w+os|\w+as) | {adj_forma}'
                 - label: "para quién"
                   re: "\\b(para|merece|mi|porque)\\b"
+                  mean: [persona, familia, fin, motivo]
+                  also: 'merec* | mi'
               sample: "Para mi vecino, que sube la compra a toda la escalera: rodajas de naranja, un chorro de miel y avellanas molidas. Va en un plato hondo, para que dure. Se llama «Quinto sin ascensor»."
               sample_ru: "Для соседа, который носит покупки всему подъезду: кружочки апельсина, немного мёда и молотый фундук. Подаётся в глубокой тарелке, чтобы хватило надолго. Называется «Шестой этаж без лифта»."
       - recap:
@@ -3039,8 +3085,12 @@ lessons:
                 checks:
                   - label: "cuánto"
                     re: "\\b(kilo|medio|cuarto|gramos|lonchas?|trozo|bola|\\d+|un|una|dos|tres|cuatro)\\b"
+                    mean: [cantidad, partes]
+                    also: 'kilo | gramos | lonch* | troz* | bola | un (kilo|cuarto|trozo|poco|par|vaso|tarro|bote|paquete) | una (docena|bolsa|caja|barra|lata|botella|bandeja)'
                   - label: "para qué"
                     re: "\\b(para|cena|sopa|ensalada|hotel|bocadill\\w+|postre|rallar|plato|pasta)\\b"
+                    mean: [fin, comida]
+                    also: 'hotel'
                 sample: "Sí, soy yo. Póngame medio kilo de queso para rallar, por favor."
                 sample_ru: "Да, я. Дайте полкило сыра, чтобы натереть, пожалуйста."
             - say: "Este está curado seis meses. Y yo, sesenta y dos años. Dieciocho euros el kilo. | Этот выдержан шесть месяцев. А я — шестьдесят два года. Восемнадцать евро за кило."
@@ -3051,8 +3101,12 @@ lessons:
                 checks:
                   - label: "es caro"
                     re: "\\b(caro|mucho|barato|presupuesto|precio|uf)\\b"
+                    mean: [dinero]
+                    also: 'car[oa] | much[oa] | barat[oa] | uf | {excl}'
                   - label: "una propuesta"
                     re: "\\b(si|me lo deja|y si|cambi\\w+|rebaj\\w+|descuento)\\b"
+                    mean: [propuesta, condicional]
+                    also: 'si | me l[oa] deja | cambi* | rebaj* | descuent*'
                 sample: "Uf, es un poco caro. Si me llevo un kilo entero, ¿me lo deja en quince?"
                 sample_ru: "Уф, дороговато. Если возьму целый килограмм, отдадите за пятнадцать?"
             - say: "Quince… y dos rábanos. Dice Martín que quedan. | Пятнадцать… и две редиски. Мартин говорит, ещё остались."
@@ -3063,8 +3117,12 @@ lessons:
                 checks:
                   - label: aceptas
                     re: "\\b(vale|de acuerdo|hecho|trato|perfecto|muy bien|si|acepto)\\b"
+                    mean: [de_acuerdo]
+                    also: 'hecho | trato | si'
                   - label: "cómo se guarda"
                     re: "\\b(guard\\w+|conserv\\w+|nevera|dura|fuera|papel|como)\\b"
+                    also: 'guard* | conserv* | nevera | dur* | fuera | papel | como | aguant*'
+                    ask: true
                 sample: "Trato hecho. ¿Cómo se guarda? ¿En la nevera?"
                 sample_ru: "По рукам. А как его хранить? В холодильнике?"
             - say: "En un paño y lejos de Ignacio. | В полотенце и подальше от Игнасио."
@@ -3206,12 +3264,17 @@ lessons:
               words: [18, 90]
               sentences: 3
               checks:
-                - label: "nada más o al + infinitivo"
+                - label: 'связь действий: nada más salir…, al abrir…'
                   re: "\\b(nada mas|al) \\w+(ar|er|ir|se|lo|la|los|las)\\b"
+                  also: '(nada mas|al|despues de) {infinitivo} | en cuanto | cuando | {gerundio}'
                 - label: "los árboles"
                   re: "\\b(limoner\\w+|arbol\\w*|limones|hojas|rabanos|huerta|gallina)\\b"
+                  mean: [naturaleza]
+                  also: 'limon* | rabano* | huert* | gallin* | manta* | hoja*'
                 - label: "la gente"
                   re: "\\b(martin|nuria|ignacio|mateo|daryna|valeria|todos|alguien|nadie|duerm\\w+)\\b"
+                  mean: [persona]
+                  also: 'martin | nuria | ignacio | mateo | daryna | valeria | tod[oa]s | alguien | nadie | duerm* | gente | huesped* | vecin*'
               sample: "Nada más salir el sol, Pilar abre la ventana. El limonero grande lleva abrigo de pieles y parece esperar un taxi. Debajo de una manta duermen Martín y la gallina. Nuria cuenta limones con el dedo. Son cinco. Los cuenta otra vez, por gusto."
               sample_ru: "Едва взошло солнце, Пилар открывает окно. Большой лимон стоит в шубе и словно ждёт такси. Под одеялом спят Мартин и курица. Нурия пальцем считает лимоны. Их пять. Она пересчитывает ещё раз, для удовольствия."
       - recap:
@@ -3260,6 +3323,8 @@ lessons:
               checks:
                 - label: "de quién es"
                   re: "\\b(mi (abuel[oa]|padre|madre|ti[oa]|herman[oa]|bisabuel[oa]|vecin[oa]|suegr[oa])|de (mi|un|una))\\b"
+                  mean: [familia]
+                  also: 'de (mi|un|una)'
                 - label: "dos verbos de cocina"
                   re: "\\b(unt\\w+|rall\\w+|muel\\w+|mol\\w+|empan\\w+|dor\\w+|aliñ\\w+|cort\\w+|pel\\w+|fri\\w+|cuec\\w+|coc\\w+|mezcl\\w+|añad\\w+|hierv\\w+|herv\\w+|ech\\w+|pon\\w*)\\b.*\\b(unt\\w+|rall\\w+|muel\\w+|mol\\w+|empan\\w+|dor\\w+|aliñ\\w+|cort\\w+|pel\\w+|fri\\w+|cuec\\w+|coc\\w+|mezcl\\w+|añad\\w+|hierv\\w+|herv\\w+|ech\\w+|pon\\w*)\\b"
                 - label: "nada más + infinitivo"
@@ -3268,6 +3333,8 @@ lessons:
                   re: "\\bde tanto \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
                 - label: "cuándo se come"
                   re: "\\b(cuando|cada|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|navidad|invierno|verano|otoño|primavera|siempre|noche|domingo|dia)\\b"
+                  mean: [habito, estacion, fiesta, dia_semana]
+                  also: 'cuando | noche | dia'
               sample: |
                 Plato: sopa de reloj.
                 Es de mi bisabuela Olga, que no tenía reloj ni ganas de comprarlo. Lleva patatas, cebolla, un trozo de tocino y una hoja de laurel.
@@ -3528,8 +3595,11 @@ lessons:
                 checks:
                   - label: "quién eres"
                     re: "\\b(soy|me llamo|compañer[oa]|amig[oa]|hotel|trabajo)\\b"
+                    mean: [presentarse]
+                    also: 'compañer* | amig* | hotel | trabaj* | de parte'
                   - label: "por qué no se pone"
                     re: "\\b(manos|harina|cocin\\w+|masa|ocupad\\w+|pan|horno|huerta|no puede)\\b"
+                    also: 'mano* | harina | cocin* | masa | ocupad* | pan | horno | huert* | no (puede|esta) | ahora no | amas* | {comida}'
                 sample: "No, soy un compañero del hotel. Martín no puede ponerse: tiene las manos llenas de harina."
                 sample_ru: "Нет, я его коллега из отеля. Мартин подойти не может: у него руки в муке."
             - say: "Eso es buena señal. ¿Y mis boquerones? ¿Llegaron vivos? | Это хороший знак. А моя хамса? Живая доехала?"
@@ -3538,10 +3608,13 @@ lessons:
                 format: ""
                 words: [5, 45]
                 checks:
-                  - label: "nada más o al + infinitivo"
+                  - label: 'связь действий: nada más entrar…, al olerlo…'
                     re: "\\b(nada mas|al) \\w+(ar|er|ir|se|lo|la|los|las)\\b"
+                    also: '(nada mas|al|despues de|antes de) {infinitivo} | en cuanto | cuando'
                   - label: "qué pasó"
                     re: "\\b(oli\\w+|huel\\w+|com\\w+|prob\\w+|desapareci\\w+|dur\\w+|call\\w+|llor\\w+|cen\\w+|ri\\w+|todos|nadie)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'tod[oa]s | nadie | ol* | huel*'
                 sample: "Nada más abrir el paquete, toda la casa olió a mar. Los boquerones duraron una noche."
                 sample_ru: "Едва мы открыли посылку, весь дом запах морем. Хамсы хватило на один вечер."
             - say: "¿Una noche? Pues mando más. ¿Y mi hijo, qué? ¿Hace frío ahí? | На один вечер? Тогда пришлю ещё. А сын мой как? Холодно там у вас?"
@@ -3718,6 +3791,8 @@ lessons:
                     re: "\\b(boquerones|patatas|huevos|habas|queso|higos)\\b.*\\b(boquerones|patatas|huevos|habas|queso|higos)\\b"
                   - label: "la cantidad"
                     re: "\\b(kilos?|medio|cuarto|docena|gramos|lonchas)\\b"
+                    mean: [cantidad, partes]
+                    also: 'lonch*'
                 sample: "Póngame un kilo de boquerones y dos de patatas, por favor."
                 sample_ru: "Положите мне килограмм хамсы и два картошки, пожалуйста."
             - say: "Para el boquerón, ¿se lo limpio? Es un trabajo de paciencia. | Хамсу почистить? Работа для терпеливых."
@@ -3728,8 +3803,12 @@ lessons:
                 checks:
                   - label: "que sí"
                     re: "\\b(si|claro|por favor|gracias|vale)\\b"
+                    mean: [de_acuerdo, cortesia, gracias]
+                    also: 'si'
                   - label: "cómo se prepara"
                     re: "\\b(como|prepar\\w+|fri\\w+|empan\\w+|harina|recomienda|cuanto tiempo|hac\\w+)\\b"
+                    also: 'como | prepar* | fri* | empan* | harina | recomiend* | cuanto tiempo | hac* | horno | plancha | {infinitivo}'
+                    ask: true
                 sample: "Sí, por favor. ¿Cómo me recomienda prepararlos: con harina o con huevo?"
                 sample_ru: "Да, пожалуйста. Как посоветуете готовить: в муке или с яйцом?"
             - say: "Harina y aceite muy caliente. Nada más dorarse, fuera. Y no se vaya a mirar el móvil. | Мука и очень горячее масло. Только подрумянится — снимайте. И не отвлекайтесь на телефон."
@@ -3740,8 +3819,11 @@ lessons:
                 checks:
                   - label: "cuánto es"
                     re: "\\b(cuanto|total|cobra|debo)\\b"
+                    also: 'cuant* | total | cobr* | deb* | la cuenta | es todo'
+                    ask: true
                   - label: "la hierba"
                     re: "\\b(perejil|albahaca|hierbabuena|laurel|cilantro|hierba\\w*|limon)\\b"
+                    also: 'perejil | albahaca | hierba* | laurel | cilantro | limon | menta | romero | tomillo | eneldo'
                 sample: "Muy bien. ¿Cuánto es todo? ¿Y me regala un poco de perejil?"
                 sample_ru: "Очень хорошо. Сколько с меня? А петрушки немного не подарите?"
             - say: "Diez con cincuenta. El perejil no se vende: se regala a quien lo pide. | Десять пятьдесят. Петрушку не продают: её дарят тем, кто попросит."
@@ -3759,8 +3841,12 @@ lessons:
                 checks:
                   - label: tranquila
                     re: "\\b(no|tranquil\\w+|calma|pasa nada|bien|pan)\\b"
+                    mean: [calma]
+                    also: 'no | bien | pan'
                   - label: "qué se ha quemado"
                     re: "\\b(quem\\w+|boquerones|patatas|sarten|aceite|humo|cena)\\b"
+                    mean: [comida]
+                    also: 'quem* | sarten | aceite | humo | cena | {ruido}'
                 sample: "¡Tranquila, no pasa nada! Solo se han quemado seis boquerones. Mejor traiga pan."
                 sample_ru: "Спокойно, ничего страшного! Сгорело всего шесть рыбок. Лучше принесите хлеба."
             - say: "¿Y cómo ha sido? | И как же это вышло?"
@@ -3769,8 +3855,9 @@ lessons:
                 format: ""
                 words: [4, 40]
                 checks:
-                  - label: "de tanto + infinitivo"
+                  - label: 'причина: de tanto hablar…, porque…'
                     re: "\\bde tanto \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
+                    also: 'de tanto {infinitivo} | por {infinitivo} (\w+ )?(tanto|mucho|demasiado) | {motivo} | por haber*'
                 sample: "De tanto mirar el móvil, me olvidé del fuego."
                 sample_ru: "Засмотрелся в телефон и забыл про огонь."
             - say: "Nos pasa a todos. Puestos a quemar, que sea poco. ¿Cuántos son? | Со всеми бывает. Уж если жечь, то понемногу. Сколько вас там?"
@@ -3781,8 +3868,12 @@ lessons:
                 checks:
                   - label: "la invitas"
                     re: "\\b(veng\\w+|suba|baje|pase|quede\\w*|invit\\w+|cen\\w+|quiere|apunta)\\b"
+                    mean: [invitar]
+                    also: 'veng* | sub* | baj* | qued* | cen* | apunt*'
                   - label: "qué hay"
                     re: "\\b(boquerones|patatas|tortilla|higos|queso|ensalada|habas|huevos|postre|hay|sopa)\\b"
+                    mean: [comida, bebida]
+                    also: 'hay | tenemos'
                 sample: "Somos seis. ¡Venga a cenar con nosotros! Hay patatas, ensalada y, de postre, higos."
                 sample_ru: "Нас шестеро. Приходите к нам ужинать! Есть картошка, салат, а на десерт инжир."
             - say: "Nada más terminar la serie, bajo. Con pan. Y con un cubo, por si acaso. | Только сериал закончится — спущусь. С хлебом. И с ведром, на всякий случай."
@@ -3799,12 +3890,18 @@ lessons:
               checks:
                 - label: "la compra"
                   re: "\\b(compr\\w+|mercado|euros|kilo\\w*|boquerones|patatas|higos|queso|habas)\\b"
+                  mean: [comida]
+                  also: 'compr* | mercad* | euro* | kilo*'
                 - label: "qué se quemó"
                   re: "\\b(quem\\w+|humo|carbon|negr\\w+|ahumad\\w+)\\b"
-                - label: "nada más, al o de tanto + infinitivo"
+                  also: 'quem* | hum* | carbon* | negr* | ahumad* | tost* | incendi* | fuego'
+                - label: 'связь событий: nada más poner…, de tanto hablar…'
                   re: "\\b(nada mas|al|de tanto) \\w+(ar|er|ir|se|lo|la|los|las|me|te|nos)\\b"
+                  also: '(nada mas|al|de tanto|despues de|por) {infinitivo} | en cuanto | cuando | {gerundio}'
                 - label: "quién vino"
                   re: "\\b(vecin\\w+|vin\\w+|baj\\w+|bomber\\w+|lleg\\w+|trajo)\\b"
+                  mean: [persona, pasado]
+                  also: 'vecin* | bomber*'
               sample: "Hugo: te has perdido la mejor cena del año. Compré todo por quince euros y me sentí un genio hasta las nueve. De tanto contarlo por el móvil, quemé los boquerones. Nada más salir el humo, llamó la vecina del quinto y bajó con pan y un cubo. Ella hizo una tortilla para siete. El cubo lo usamos para el hielo. El próximo jueves cocina ella. Ven."
               sample_ru: "Уго, ты пропустил лучший ужин года. Я купил всё за пятнадцать евро и до девяти вечера чувствовал себя гением. Столько рассказывал об этом по телефону, что сжёг хамсу. Едва пошёл дым, позвонила соседка с шестого и спустилась с хлебом и ведром. Она сделала тортилью на семерых. Ведро пригодилось для льда. В следующий четверг готовит она. Приходи."
       - recap:

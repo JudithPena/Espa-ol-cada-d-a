@@ -19,6 +19,7 @@ from typing import Any
 import yaml
 
 from . import morphology as morph
+from .meanings import MeaningError, load_meanings, widen
 from .tokens import spanish_words
 
 # kind → (эмодзи, подпись, хештег)
@@ -280,6 +281,8 @@ class Course:
     skills: dict[str, dict] = field(default_factory=dict)
     # Сайт: с какой темы заголовки упражнений испанские (content/site/commands.yaml, espanol/commands.py).
     commands: Any = None
+    # Сайт: равнозначные выражения для свободного письма (content/site/meanings.yaml, espanol/meanings.py).
+    meanings: dict[str, str] = field(default_factory=dict)
 
     @property
     def items(self) -> list[VocabItem]:
@@ -780,7 +783,8 @@ _NO_ACCENTS = str.maketrans("áéíóúÁÉÍÓÚ", "aeiouAEIOU")
 
 
 def _compose_item(it: Any, w: str) -> dict:
-    """Пункт направляемого письма: q — задание, checks — признаки (label + any / all / starts / re, if — условие),
+    """Пункт направляемого письма: q — задание, checks — признаки (label + any / all / starts / re, if — условие;
+    mean, also, times — другие верные выражения, см. meanings.py; ask: true — засчитывается любой вопрос со знаком «?»),
     words: [мин, макс], sentences — минимум предложений, sample — образец, sample_ru — его перевод;
     simple, simple_ru — второй образец попроще (длинные письма B2)."""
     if not isinstance(it, dict) or not str(it.get("q") or "").strip():
@@ -799,8 +803,10 @@ def _compose_item(it: Any, w: str) -> dict:
                 raise ContentError(f"{w}: в признаке «{check['label']}» слова no, yes, on, off пишите в кавычках")
         for key in CHECK_KEYS:
             check[key] = [str(x).strip() for x in _items(c.get(key))]
-        if not (check["re"] or any(check[k] for k in CHECK_KEYS)):
-            raise ContentError(f"{w}: у признака «{check['label']}» нужен any, all, starts или re")
+        check["mean"], check["also"] = ([str(x).strip() for x in _items(c.get(key))] for key in ("mean", "also"))
+        check["times"], check["ask"] = int(c.get("times") or 1), bool(c.get("ask"))
+        if not (check["re"] or check["mean"] or check["also"] or any(check[k] for k in CHECK_KEYS)):
+            raise ContentError(f"{w}: у признака «{check['label']}» нужен any, all, starts, re, mean или also")
         if check["re"]:
             try:
                 re.compile(check["re"])
@@ -1074,6 +1080,22 @@ def _load_synonyms(content_dir: Path, by_es: dict[str, "VocabItem"]) -> None:
                 item.synonyms_in_example.append(word)
 
 
+def _apply_meanings(content_dir: Path, units: list["Unit"]) -> dict[str, str]:
+    """meanings.yaml: признаки свободного письма засчитывают и другие выражения с тем же смыслом (meanings.py)."""
+    try:
+        meanings = load_meanings(content_dir)
+        for unit in units:
+            for lesson in unit.lessons:
+                for block in lesson.blocks:
+                    if block.type in OPEN_BLOCKS:
+                        for item in block.data["items"]:
+                            for check in item.get("checks") or []:
+                                widen(check, meanings)
+        return meanings
+    except MeaningError as exc:
+        raise ContentError(str(exc)) from exc
+
+
 _COURSE_CACHE: dict[tuple, Course] = {}
 
 
@@ -1083,7 +1105,7 @@ def _course_dir_signature(content_dir: Path) -> tuple | None:
         if not resolved.is_dir():
             return None
         files = sorted([
-            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml", resolved / "synonyms.yaml", resolved / "commands.yaml") if p.is_file()),
+            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml", resolved / "synonyms.yaml", resolved / "meanings.yaml", resolved / "commands.yaml") if p.is_file()),
             *resolved.glob("units/*.yaml"),
         ])
         sig = [(str(p.relative_to(resolved)), p.stat().st_mtime_ns, p.stat().st_size) for p in files]
@@ -1145,6 +1167,7 @@ def load_course(content_dir: str | Path) -> Course:
             raise ContentError(f"clues.yaml: нет такого слова в курсе: {es}")
         by_es[es].clue = _text(clue)
     _load_synonyms(content_dir, by_es)
+    meanings = _apply_meanings(content_dir, units)
     from .commands import load_commands
 
     course = Course(
@@ -1158,6 +1181,7 @@ def load_course(content_dir: str | Path) -> Course:
         bot=str(meta.get("bot", "") or "").lstrip("@"),
         skills=load_skills(content_dir),
         commands=load_commands(content_dir),
+        meanings=meanings,
     )
     if cache_key is not None:
         _COURSE_CACHE[cache_key] = course

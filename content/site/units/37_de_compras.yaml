@@ -250,8 +250,9 @@ lessons:
               words: [12, 60]
               sentences: 2
               checks:
-                - label: "самый: el mejor, la más…, el más…"
+                - label: 'самый: el mejor, la más…, el parque más…'
                   any: [el mejor, la mejor, los mejores, las mejores, el más, la más, los más, las más, el menos, la menos]
+                  mean: [superlativo]
               sample: "El mejor restaurante de mi ciudad está en el centro: la comida está buenísima. El parque más bonito es el Retiro, y la calle más barata para comprar ropa es la calle del mercado."
               sample_ru: "Лучший ресторан моего города — в центре: еда там очень вкусная. Самый красивый парк — Ретиро, а самая дешёвая улица для покупок одежды — улица у рынка."
     quiz:
@@ -348,10 +349,13 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "вопрос: ¿Cuál…?"
+                - label: 'вопрос: ¿Cuál te gusta?…'
                   any: [cuál, cuáles]
+                  also: 'cual(es)? | que prefieres | te gusta*'
+                  ask: true
                 - label: "без существительного: el azul, la de rayas, este…"
                   any: [el de, la de, los de, las de, este, esta, ese, esa, el azul, la azul, el negro, la negra, el blanco, la blanca, el rojo, la roja, el verde, la verde, el gris, la gris, la rosa, el rosa]
+                  also: '(el|la|los|las) ({color}|mas \w+|otr[oa]s?|primer[oa]|segund[oa]|grandes?|pequeñ[oa]s?|cort[oa]s?|larg[oa]s?|de \w+|que \w+) | est(e|a|o|os|as) | es(e|a|o|os|as) | aquel(la|los|las)? | me l[oa]s? (llevo|quedo|compro) | me (llevo|quedo con|compro) (el|la|los|las)'
               sample: "¿Cuál te gusta más, la camisa blanca o la de rayas? Yo me llevo la de rayas: es más bonita."
               sample_ru: "Какая тебе больше нравится — белая рубашка или в полоску? Я беру в полоску: она красивее."
     quiz:
@@ -442,6 +446,7 @@ lessons:
               checks:
                 - label: "mío, tuyo, suyo…"
                   any: [mío, mía, míos, mías, tuyo, tuya, tuyos, tuyas, suyo, suya, nuestro, nuestra]
+                  also: '(mi|tuy|suy|nuestr|vuestr)[oa]s?'
               sample: "Mi móvil es más viejo que el tuyo, pero la batería del mío dura más. Tu piso es más grande, pero el mío está en el centro."
               sample_ru: "Мой телефон старее твоего, но батарея у моего держит дольше. Твоя квартира больше, зато моя — в центре."
     quiz:
@@ -728,12 +733,15 @@ lessons:
               words: [20, 80]
               sentences: 3
               checks:
-                - label: "оценка: estrellas"
+                - label: 'оценка: cinco estrellas…'
                   any: [estrella, estrellas]
-                - label: "самый, -ísimo: el mejor, carísimo…"
+                  also: 'estrellas? | punt(os|uacion|uo) | nota | \w+ (sobre|de) (diez|cinco|10|5) | sobresaliente'
+                - label: 'что хорошо или плохо: el mejor, carísimo…'
                   re: "\\b(el|la|los|las) (mejor|mejores|peor|peores|más|menos)\\b|\\b\\w+ísim(o|a|os|as)\\b"
+                  mean: [bueno, malo, superlativo]
                 - label: "совет: lo recomiendo, no lo recomiendo…"
                   any: [recomiendo, recomendamos, deberías, compra]
+                  mean: [recomendar]
               sample: "Cuatro estrellas. Compré estos auriculares hace un mes. Son comodísimos y se oyen muy bien, pero la batería dura poco: solo cinco horas. Son más baratos que otros, por eso los recomiendo."
               sample_ru: "Четыре звезды. Купил эти наушники месяц назад. Очень удобные, слышно отлично, но батарея держит мало — всего пять часов. Они дешевле других, поэтому советую."
 
@@ -816,6 +824,7 @@ lessons:
                 checks:
                   - label: "me quedan…, me los llevo…"
                     any: [me quedan, me los llevo, me llevo, son]
+                    also: 'me (qued* | l[oa]s? (llevo|quedo|compro|pruebo)|llevo|gust*|van) | perfect* | estan? | son | es | grandes? | pequeñ[oa]s? | vale | l[oa]s quiero'
                 sample: "Sí. Me quedan muy bien: me los llevo."
                 sample_ru: "Да. Сидят отлично: беру."
             - say: "Perfecto. Pase por caja, por favor. | Отлично. Пройдите, пожалуйста, на кассу."
@@ -832,10 +841,15 @@ lessons:
               checks:
                 - label: "что случилось: compré…, me quedaban…, no funcionaba…"
                   any: [compré, me quedaban, me quedaba, no funcionaba, estaba roto, cambié]
-                - label: "оценка: el mejor, la más…, -ísimo"
+                  mean: [pasado_yo, problema]
+                  also: 'me quedaba* | (no )?funcionaba* | estaba* | tenia* | era* | se rompi* | cambi*'
+                - label: 'оценка: el mejor, muy amable, -ísimo…'
                   re: "\\b(el|la|los|las) (mejor|mejores|peor|peores|más|menos)\\b|\\b\\w+ísim(o|a|os|as)\\b"
+                  mean: [bueno, malo, superlativo]
                 - label: "совет: lo recomiendo…"
                   any: [recomiendo, deberías, compra, ve]
+                  mean: [recomendar, consejo]
+                  also: 'volver* | ve'
               sample: "Ayer compré unos zapatos en la tienda de mi barrio, pero me quedaban estrechos. Hoy he vuelto y la dependienta me los ha cambiado en cinco minutos. Ha sido amabilísima. Es la mejor tienda del barrio: los precios son buenos y la calidad es altísima. ¡La recomiendo!"
               sample_ru: "Вчера купил туфли в магазине в своём районе, но они были тесными. Сегодня вернулся, и продавщица поменяла их за пять минут. Она была очень любезна. Это лучший магазин в районе: цены хорошие, качество очень высокое. Советую!"
 

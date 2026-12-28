@@ -301,10 +301,15 @@ lessons:
               checks:
                 - label: "el adjetivo delante"
                   re: "\\b(viej[oa]s? amig\\w+|gran \\w+|pobre \\w+|antigu[oa]s? \\w+|unic[oa]s? \\w+|nuev[oa]s? \\w+)\\b"
+                  also: '(viej|gran|pobre|antigu|unic|nuev|buen|mal|grandes|ciert|verdader)\w* \w+ | {opuesto_antes}'
                 - label: "cómo es de verdad"
                   re: "\\b(años|metros?|centimetros|joven|baj[oa]|pequeñ[oa]|alt[oa]|delgad[oa]|mide|pesa|tiene|sesenta|cincuenta|setenta)\\b"
+                  mean: [aspecto, adj_forma, cifra]
+                  also: 'años | metros? | centimetros | mide | pesa | es muy \w+ | es (alt[oa]|baj[oa]|grande|pequeñ[oa])'
                 - label: "por qué es importante"
                   re: "\\b(porque|siempre|nunca|cuando|desde|ayud\\w+|dejo|conozco|conoci|sabe|supo|prest\\w+|llev\\w+)\\b"
+                  mean: [motivo, habito]
+                  also: 'cuando | ayud* | dej* | conoz* | conoc* | sab* | supo | prest* | llev* | regal* | me salv* | me enseñ* | me hizo | me hace | me dio | {familia} | quier* | quer*'
               sample: "Raúl es un viejo amigo mío: nos conocemos desde los tres años. Tiene treinta. Mi abuelo, en cambio, era un gran hombre de un metro cincuenta: cuando entraba, los altos se sentaban."
               sample_ru: "Рауль — мой старый друг: мы знакомы с трёх лет. Ему тридцать. А дед мой был великим человеком ростом метр пятьдесят: когда он входил, высокие садились."
       - recap:
@@ -515,6 +520,8 @@ lessons:
                   re: "\\b(verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|tira\\w* a|color (hueso|marfil))\\b.*\\b(verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|tira\\w* a|color (hueso|marfil))\\b"
                 - label: "las cosas que ves"
                   re: "\\b(cielo|casa|casas|arbol\\w*|calle|coches?|edificio|pared|nieve|tejados?|nubes?|luz|vecin\\w+|ventanas?|mar|rio|puerta|balcon|hojas|farola|tierra)\\b"
+                  mean: [naturaleza, casa]
+                  also: 'cielo | arbol* | calle | coche* | edificio* | nube* | mar | tierra | farola* | hierba | {ropa} | {objeto}'
               sample: "El cielo está rosado por un lado y azulado por el otro, y no se decide. La casa de enfrente tira a amarillo desde hace veinte años. El coche de mi vecino era plateado. Ahora es de color tierra."
               sample_ru: "Небо с одной стороны розоватое, а с другой голубоватое, и никак не решится. Дом напротив двадцать лет как отдаёт жёлтым. Машина соседа была серебристой. Теперь она цвета грязи."
       - recap:
@@ -935,8 +942,10 @@ lessons:
               checks:
                 - label: "cómo es el color"
                   re: "\\b(tira\\w* a|verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|gris|azul|verde|roj[oa]|amarill[oa]|blanc[oa]|negr[oa]|marron|color|claro|oscuro)\\b"
+                  mean: [color]
                 - label: "un consejo o un aviso"
                   re: "\\b(no|ideal|para|recomend\\w+|mejor|nunca|solo|si|cuidado)\\b"
+                  also: 'ideal | para (llevar|trabajar|estar|ir|una|un|el|la|dias|todo) | recomend* | mejor | nunca | si (llueve|hace|vas|tienes) | cuidado | {atencion} | {imperativo}'
                 - label: "algo con humor"
                   re: "\\b\\w{4,}\\b.*\\b\\w{4,}\\b.*\\b\\w{4,}\\b.*\\b\\w{4,}\\b.*\\b\\w{4,}\\b"
               sample: "Lunes a las Siete. Un gris azulado que todavía no ha tomado café. Ideal para oficinas. No lo use en el dormitorio, a menos que quiera soñar con su jefe."
@@ -1230,8 +1239,11 @@ lessons:
                   re: "\\b(gris perla|azul marino|celeste|granate|beis|lila|turquesa|verde aceituna|dorad\\w+|platead\\w+|verdos\\w+|fucsia|burdeos|color \\w+|rosad\\w+)\\b.*\\b(gris perla|azul marino|celeste|granate|beis|lila|turquesa|verde aceituna|dorad\\w+|platead\\w+|verdos\\w+|fucsia|burdeos|color \\w+|rosad\\w+)\\b"
                 - label: "para quién"
                   re: "\\b(para|mi|la de|el de)\\b"
+                  also: 'para | mi | (el|la|los|las) (de|que) | de (mi|un|una|el|la) | {persona} | {familia}'
                 - label: "por qué"
                   re: "\\b(porque|asi|que|siempre|nunca|para que|le)\\b"
+                  mean: [motivo]
+                  also: 'asi | que | siempre | nunca | para que | le (gusta|encanta|va|pega)* | {caracter}'
               sample: "Para mi madre, granate: así sabe que es la suya y que hay que llamar antes. Para mi jefe, gris perla, porque también es fino y frío. Para mi amigo Hugo, turquesa: nunca ha visto el mar y siempre habla de él."
               sample_ru: "Маме — бордовую: пусть знает, что это её дверь и что сначала надо постучать. Начальнику — жемчужно-серую, он тоже изысканный и холодный. Другу Уго — бирюзовую: он никогда не видел моря и вечно о нём говорит."
       - recap:
@@ -1416,10 +1428,12 @@ lessons:
               checks:
                 - label: "verdadero / auténtico / puro / gran delante"
                   re: "\\b(verdader[oa]|autentic[oa]|pur[oa]|gran|pobre)s? \\w+\\b"
-                - label: "una cantidad delante"
+                - label: 'сколько: varios, numerosas, medio…'
                   re: "\\b(varios|varias|numeros[oa]s|distint[oa]s|medi[oa]|muchos|muchas|unico|unica) \\w+\\b"
+                  also: '(vari|numeros|distint|medi|much|unic|poc|algun|divers|tod|dos|tres|cuatro|demasiad|bastant)\w* \w+'
                 - label: "qué pasó"
                   re: "\\b\\w+(aron|ieron|o|e|imos|amos|aba|ia)\\b"
+                  mean: [pasado, imperfecto]
               sample: "Mi primera tarta fue un auténtico desastre. La dejé en el horno media hora más y salió negra, o, como diría Daryna, color noche. La probaron varios valientes. Uno preguntó si era una piedra de recuerdo."
               sample_ru: "Мой первый торт был настоящей катастрофой. Я передержал его в духовке на полчаса, и он вышел чёрным, или, как сказала бы Дарина, цвета ночи. Пробовали несколько смельчаков. Один спросил, не сувенирный ли это камень."
       - recap:
@@ -1571,8 +1585,12 @@ lessons:
               checks:
                 - label: "cómo es"
                   re: "\\b(horteras?|chillon\\w*|dorad\\w+|platead\\w+|fucsia|feo|fea|color|gigante|enorme|plastico|luces|amarill\\w+|ros\\w+)\\b"
+                  mean: [color, adj_forma, malo]
+                  also: 'horter* | chillon* | gigante* | enorme* | plastic* | luces | {tejido}'
                 - label: "por qué se queda"
                   re: "\\b(porque|pero|me recuerda|regalo|regal\\w+|siempre|nunca|gusta|encanta|quiero)\\b"
+                  mean: [motivo, sentir, recuerdo]
+                  also: 'pero | regal* | siempre | nunca | gust* | encant* | quiero'
               sample: "Mi padre tiene un reloj dorado con forma de pavo que canta a las seis. Es muy hortera y va mal, pero se lo regaló mi madre en su primer viaje. Nadie lo toca. A las seis, todos callamos."
               sample_ru: "У отца есть золотистые часы в форме индюка, которые поют в шесть. Ужасно безвкусные и врут, но их ему подарила мама в их первой поездке. Никто их не трогает. В шесть часов все замолкают."
       - recap:
@@ -1784,8 +1802,11 @@ lessons:
                   re: "\\b(pus\\w+ perdid\\w+|puesto perdid\\w+|de lo mas|nada de|cund\\w+|delantal|fontaneria)\\b"
                 - label: "qué hacíais"
                   re: "\\b(pint\\w+|cocin\\w+|lav\\w+|arregl\\w+|hac\\w+|jug\\w+|limpi\\w+|plant\\w+|mont\\w+)\\b"
+                  also: '(pint|cocin|lav|arregl|hac|jug|limpi|plant|mont|prepar|constru|cort|coc|hici|ayud|decor)\w* | {imperfecto}'
                 - label: "cómo terminó"
                   re: "\\b(al final|termin\\w+|desde entonces|todavia|ahora|y (el|la|los|las)|despues)\\b"
+                  mean: [final]
+                  also: 'todavia | ahora | y (el|la|los|las) | despues | manch*'
               sample: "Un domingo cociné sopa de tomate sin delantal y sin mirar. Puse perdido el techo. Mi abuela miró arriba y dijo que era de lo más moderno. Todavía está ahí. Los invitados preguntan quién es el artista."
               sample_ru: "Однажды в воскресенье я варил томатный суп без фартука и не глядя. Забрызгал весь потолок. Бабушка посмотрела вверх и сказала, что это пресовременно. Он до сих пор такой. Гости спрашивают, кто художник."
       - recap:
@@ -2057,12 +2078,17 @@ lessons:
               words: [14, 80]
               sentences: 2
               checks:
-                - label: "hora punta / pieza clave / asunto clave"
+                - label: 'hora punta, pieza clave или asunto clave'
                   re: "\\b(horas? punta|piezas? claves?|asuntos? claves?|comida basura)\\b"
+                  also: '(la )?hora* (punta|critica|clave) | pieza* clave* | asunto* clave* | comida basura'
                 - label: "cuándo y dónde"
                   re: "\\b(a las|de \\w+ a|por la (mañana|noche|tarde)|baño|cocina|oficina|casa|pasillo|autobus|metro|ascensor)\\b"
+                  mean: [hora, casa, transporte]
+                  also: 'oficina | de \w+ a \w+'
                 - label: "la solución"
                   re: "\\b(clave|solucion|cafe|puerta|llave|reloj|gato|madre|padre|musica|silencio|lista|paciencia|ducha)\\b"
+                  mean: [persona, familia, animal, solucion]
+                  also: 'clave | solucion* | cafe | puerta | llave | reloj | musica | silencio | lista | paciencia | ducha | es (el|la|mi) (suegr* | mujer|marido|primo|nevera|gato|perro)'
               sample: "En mi casa, la hora punta es a las siete y media, en el baño: cuatro personas, un espejo y un gato. La pieza clave es mi abuela. Se levanta a las seis y vende los turnos."
               sample_ru: "У нас дома час пик в полвосьмого, в ванной: четверо людей, одно зеркало и кот. Ключевая фигура — бабушка. Она встаёт в шесть и продаёт очередь."
       - recap:
@@ -2271,8 +2297,12 @@ lessons:
                   re: "\\banti\\w{3,}\\b"
                 - label: "para qué sirve"
                   re: "\\b(para|contra|sirve|evita|asi|si|cuando)\\b"
+                  mean: [fin]
+                  also: 'contra | sirv* | evit* | asi | si | cuando | proteg* | elimin* | quit* | combat* | impid*'
                 - label: "quién lo necesita"
                   re: "\\b(quien|gente|personas|familias?|padres|vecin[oa]s|jef[ea]s?|usted|tu|abuel[oa]s|trabajador\\w*|estudiantes|parejas|hoteles)\\b"
+                  mean: [persona, familia, profesion]
+                  also: 'quien(es)? | gente | tu | usted | todos | cualquier* | niñ* | hotel* | {animal} | los que'
               sample: "Se venden gafas antirreuniones. Por fuera parecen normales; por dentro se ve el mar. Son ideales para quien trabaja en una oficina y sabe decir «muy interesante» sin mirar. No sirven para conducir."
               sample_ru: "Продаются очки антисовещательные. Снаружи обычные, а изнутри видно море. Идеальны для тех, кто работает в офисе и умеет говорить «очень интересно» не глядя. За рулём не использовать."
       - recap:
@@ -2603,12 +2633,16 @@ lessons:
               checks:
                 - label: "el color de antes y el de ahora"
                   re: "\\b(era|fue|antes)\\b.*\\b(ahora|hoy|es|tira\\w*)\\b"
-                - label: "un tono exacto"
+                  also: '(era|fue|antes|estaba|tenia|solia) .*(ahora|hoy|es|esta|tir\w+|se ve|parece|tiene|quedo|queda)'
+                - label: 'какой цвет точнее: verdoso, tira a gris, azul marino…'
                   re: "\\b(tira\\w* a|verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|color \\w+|gris perla|azul marino|beis|celeste|granate)\\b"
+                  mean: [color]
                 - label: "un adjetivo delante"
                   re: "\\b(viej[oa]|antigu[oa]|gran|pobre|unic[oa]|nuev[oa]|autentic[oa]|verdader[oa]|varios|varias|numeros[oa]s|primer[oa]?|ultim[oa]) \\w+\\b"
+                  also: '(viej|antigu|gran|pobre|unic|nuev|autentic|verdader|vari|numeros|primer|ultim|buen|mal|much|poc|pur|medi|algun|ciert)\w* \w+'
                 - label: "lo que cuenta"
                   re: "\\b(cuenta|recuerda|porque|cuando|mancha\\w*|vino|cafe|niñ[oa]s?|padre|madre|abuel[oa]|perro|gato|fiesta|mudanza)\\b"
+                  also: 'cuent* | recuerd* | porque | cuando | manch* | vino | cafe | {familia} | {animal} | fiesta | mudanza | habl* | sab* | histori* | {dijo} | llor* | estuvo | vivi* | cay* | hered*'
               sample: "La mesa de mi cocina era de color crudo. Ahora tira a dorado, excepto un círculo más claro: ahí estuvo doce años la lámpara de mi antigua vecina. Hay una mancha granate, de la noche en que mi hermano dijo que se casaba, y otra azulada, de cuando dijo que ya no. Es una mesa de lo más habladora. Mi pobre madre quiere pintarla. De eso nada."
               sample_ru: "Мой кухонный стол был цвета небелёного полотна. Теперь он отдаёт золотом, кроме одного круга посветлее: там двенадцать лет простояла лампа моей прежней соседки. Есть бордовое пятно — с того вечера, когда брат сказал, что женится, и синеватое — с того, когда сказал, что уже нет. Преболтливый стол. Бедная мама хочет его покрасить. Ещё чего."
       - recap:
@@ -2815,8 +2849,11 @@ lessons:
                 checks:
                   - label: saludas
                     re: "\\b(buen[oa]s|hola)\\b"
+                    mean: [saludo]
                   - label: "para qué llamas"
                     re: "\\b(pedido|encargar|pedir|comprar|pintura|quer(ria|ia)|necesit\\w+|litros)\\b"
+                    mean: [peticion]
+                    also: 'pedid* | encarg* | ped(ir|i) | compr* | pintura* | litro* | para | llam*'
                 sample: "Buenas tardes. Llamo del hotel Universo para hacer un pedido de pintura."
                 sample_ru: "Добрый день. Я звоню из отеля «Универсо», хочу заказать краску."
             - say: "¡Ah, los del hotel! ¿Qué color? ¿Otra vez el amarillo? | А, это вы, из отеля! Какой цвет? Снова жёлтый?"
@@ -2827,6 +2864,8 @@ lessons:
                 checks:
                   - label: "dices que no"
                     re: "\\b(no|de eso nada|nunca mas|esta vez)\\b"
+                    mean: [rechazo]
+                    also: 'de eso nada | nunca mas | esta vez'
                   - label: "el color"
                     re: "\\bcrudo\\b"
                   - label: "la cantidad"
@@ -2843,6 +2882,8 @@ lessons:
                     re: "\\b(cuarenta|40|cuatro cero|no catorce)\\b"
                   - label: "para cuándo"
                     re: "\\b(cuando|que dia|tardan?|tendrian?|viernes|lunes|martes|miercoles|jueves|entrega\\w*)\\b"
+                    also: 'cuando | que dia | tard* | tendr* | {dia_semana} | entreg* | {cuando_sera}'
+                    ask: true
                 sample: "Perdone, catorce no: cuarenta, cuatro cero. ¿Para cuándo lo tendrían?"
                 sample_ru: "Извините, не четырнадцать, а сорок: четыре, ноль. Когда они у вас будут?"
             - say: "Cuarenta. El jueves. Oiga, y el chico del amarillo, ¿está contento? | Сорок. В четверг. Слушайте, а тот парень с жёлтой краской доволен?"
@@ -2872,10 +2913,16 @@ lessons:
               checks:
                 - label: "una opinión suave"
                   re: "\\b(quiza|estilo|la verdad|un poco|sensacion|me parece|creo que|para mi|a mi)\\b"
+                  mean: [opinion, duda]
+                  also: 'estilo | un poco | sensacion | a mi | la verdad | quiza*'
                 - label: "una propuesta"
                   re: "\\b(y si|podriamos|que tal|estaria bien|mejor|elige|elegimos|cambia\\w*|pon\\w+|dejar\\w*)\\b"
+                  mean: [propuesta, condicional]
+                  also: 'elig* | cambi* | pon* | dej* | podemos'
                 - label: "algo amable"
                   re: "\\b(abuela|bonit[oa]|bien|gracias|recuerdo|entiendo|te|gusta|querid[oa])\\b"
+                  mean: [bueno, cortesia]
+                  also: 'abuel* | grac* | recuerd* | entiend* | querid[oa] | te quiero'
               sample: "Abuela, entiendo que la cortina es un recuerdo. A mí me quita un poco de luz, la verdad. ¿Y si la pusiéramos en tu cuarto, que es más grande, y aquí elegimos otra juntos?"
               sample_ru: "Бабушка, я понимаю, что штора — это память. Но, честно говоря, мне она немного закрывает свет. А что, если повесить её у тебя, там просторнее, а сюда выберем другую вместе?"
       - recap:
@@ -2925,16 +2972,24 @@ lessons:
               checks:
                 - label: "dónde está o qué se ve"
                   re: "\\b(planta|ventanas?|vistas?|montaña|calle|patio|jardin|al lado|enfrente|da a|se ve\\w*|balcon)\\b"
+                  mean: [lugar, naturaleza]
+                  also: 'planta | ventana* | vista* | calle | patio | jardin | da a* | se ve*'
                 - label: "dos colores exactos"
                   re: "\\b(tira\\w* a|verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|color \\w+|gris perla|azul marino|beis|celeste|granate|lila|turquesa)\\b.*\\b(tira\\w* a|verdos\\w+|azulad\\w+|rojiz\\w+|amarillent\\w+|anaranjad\\w+|rosad\\w+|platead\\w+|dorad\\w+|color \\w+|gris perla|azul marino|beis|celeste|granate|lila|turquesa)\\b"
                 - label: "un adjetivo delante"
                   re: "\\b(viej[oa]|antigu[oa]|gran|unic[oa]|nuev[oa]|autentic[oa]|verdader[oa]|varios|varias|numeros[oa]s|pobre|pur[oa]) \\w+\\b"
+                  also: '(viej|antigu|gran|unic|nuev|autentic|verdader|vari|numeros|pobre|pur|buen|mal|much|poc|medi|primer|ultim)\w* \w+'
                 - label: "un defecto"
                   re: "\\b(no|defecto|inconveniente|ruido|frio|pequeñ[oa]|pero|sin|aunque|carece)\\b"
+                  mean: [problema]
+                  also: 'no | carec* | defect* | {malo}'
                 - label: "para quién"
                   re: "\\b(ideal|para|quien|si (busca|quiere|viene|necesita|le gusta)|recomend\\w+)\\b"
+                  mean: [persona]
+                  also: 'ideal | para | quien* | si | recomend* | gente | huesped*'
                 - label: "una frase final que se recuerde"
                   re: "\\b(si|nunca|siempre|nadie|todavia|noche|desayuno|volver\\w*|dorm\\w+|silencio|luz)\\b"
+                  also: 'si | nunca | siempre | nadie | todavia | noche | desayun* | volver* | dorm* | silencio | luz | {conclusion} | {recuerdo}'
               sample: |
                 Habitación 22. Segunda planta, al fondo del pasillo. Las paredes son de color hueso y la puerta, azul marino: aquí dormía un capitán que nunca aprendió a nadar.
                 Tiene dos ventanas. Por la primera se ve la montaña, azulada por la mañana y casi granate al final del día. Por la segunda se ve la otra ventana. La cama es una auténtica cama de 1950, y el colchón, por suerte, es de este año.
@@ -3210,6 +3265,8 @@ lessons:
                 checks:
                   - label: "el tono"
                     re: "\\b(tira\\w*|verdos[oa]|azulad[oa]|amarillent[oa]|rosad[oa]|gris\\w*|hueso|marfil|crudo|dorad[oa]|roj\\w+|anaranjad[oa]|plateado)\\b"
+                    mean: [color]
+                    also: 'tir*'
                 sample: "A ver, aquí, en la ventana… Yo diría que tira a rosado."
                 sample_ru: "Ну-ка, вот здесь, у окна… Я бы сказал, отдаёт розовым."
             - say: "¡Eso he dicho yo! Y mi vecino dice que estoy loco. | Вот и я так сказал! А сосед говорит, что я спятил."
@@ -3228,8 +3285,12 @@ lessons:
                 checks:
                   - label: "algo amable"
                     re: "\\b(que (bonito|bien|suerte|recuerdo)|precioso|bonit[oa]|me gusta|es un (gran|bonito|verdadero|autentico)|gracias|recuerdo|madre)\\b"
+                    mean: [bueno, gracias, excl, recuerdo]
+                    also: 'madre'
                   - label: "una idea"
                     re: "\\b(pint\\w+|habitacion|pared|puerta|y si|podria\\w*|daryna|enseñ\\w+|copi\\w+|guard\\w+|pon\\w+|us\\w+)\\b"
+                    mean: [propuesta, consejo]
+                    also: 'pint* | habitacion | pared* | puerta* | podri* | enseñ* | copi* | guard* | pon* | us* | daryna'
                 sample: "Es un recuerdo precioso. ¿Y si Daryna copiara el color y pintáramos con él una habitación entera?"
                 sample_ru: "Это чудесная память. А что, если Дарина подберёт такой цвет и мы покрасим им целый номер?"
             - say: "Ya se lo he pedido. Dice que con este son doce. | Я уже попросил. Она говорит, теперь их двенадцать."
@@ -3411,8 +3472,12 @@ lessons:
                 checks:
                   - label: "una opinión suave"
                     re: "\\b(estilo|la verdad|un poco|sensacion|quiza|no me convence|me parece|para mi|fuerte|creo)\\b"
+                    mean: [opinion, duda]
+                    also: 'estilo | un poco | sensacion | fuerte | no me convence'
                   - label: "una razón"
                     re: "\\b(porque|salon|dorm\\w+|cabeza|ojos|luz|pequeñ[oa]|sofa|todos los dias|noche|cans\\w+|grande|cuatro|fuerte)\\b"
+                    mean: [motivo]
+                    also: 'salon | dorm* | cabeza | ojos | luz | pequeñ[oa] | sofa | dias | noche | cans* | grande | cuatro | fuerte | (es|son) (\w+ )?\w+'
                 sample: "Uf, no es mi estilo, la verdad. Cuatro paredes fucsia son muchas: me dolería la cabeza en el desayuno."
                 sample_ru: "Уф, честно говоря, не мой стиль. Четыре стены цвета фуксии — это много: у меня за завтраком разболится голова."
             - say: "Tú siempre quieres beis. El beis es un color que ha perdido las ganas. | Ты вечно хочешь бежевый. Бежевый — это цвет, который потерял желание жить."
@@ -3423,8 +3488,12 @@ lessons:
                 checks:
                   - label: "tu color"
                     re: "\\b(beis|color \\w+|gris perla|hueso|crudo|celeste|marfil|verdos[oa]|azul\\w*|lila|turquesa|melocoton|salmon|verde \\w+)\\b"
+                    mean: [color]
+                    also: 'hueso | crudo | marfil'
                   - label: "cómo es"
                     re: "\\b(tira\\w*|tirando|suave|claro|calido|tranquilo|elegante|de lo mas|nada de|cambia|mañana|luz|dorad[oa]|rosad[oa])\\b"
+                    mean: [bueno]
+                    also: 'tir* | suave | clar[oa] | calid[oa] | tranquil[oa] | elegante | de lo mas | nada de | cambi* | mañana | luz | {adj_forma} | {color} (\w+ ){1,8}{color}'
                 sample: "No es beis, es color hueso, tirando a dorado cuando entra el sol. No tiene nada de triste."
                 sample_ru: "Это не бежевый, это цвет кости, с золотистым отливом на солнце. Ничего унылого в нём нет."
             - say: "¿Hueso? Mi salón no es un perro. | Кости? Моя гостиная — не собака."
@@ -3442,8 +3511,11 @@ lessons:
                 checks:
                   - label: "una respuesta"
                     re: "\\b(vale|de acuerdo|la grande|pequeña|no|si|bueno|trato|hecho)\\b"
+                    mean: [de_acuerdo, rechazo]
+                    also: 'la (grande|pequeña) | trato | hecho | bueno'
                   - label: "una condición"
                     re: "\\b(siempre que|con tal de que|a condicion de|a menos que|si|pero|y tu)\\b"
+                    also: 'siempre que | con tal de* | a condicion de* | a menos que | si | pero | y tu | a cambio | cuando'
                 sample: "La grande, vale, con tal de que las otras tres sean color hueso y yo elija la lámpara."
                 sample_ru: "Большую — ладно, лишь бы остальные три были цвета кости, а лампу выбирал я."
             - say: "Trato hecho. Pero el pedido lo haces tú: a mí por teléfono me convencen de todo. | По рукам. Но заказываешь ты: меня по телефону уговаривают на что угодно."
@@ -3475,6 +3547,8 @@ lessons:
                     re: "\\b(al reves|no|perdone|ocho)\\b.*\\b(hueso|fucsia|reves)\\b"
                   - label: "para cuándo"
                     re: "\\b(cuando|que dia|tarda\\w*|tendrian?|entrega\\w*|estara|podria\\w*)\\b"
+                    also: 'cuando | que dia | tard* | tendr* | entreg* | podr* | esta(n|ra)? list[oa]s? | {cuando_sera}'
+                    ask: true
                 sample: "Perdone, es al revés: ocho de hueso y solo cuatro de fucsia. ¿Para cuándo lo tendrían?"
                 sample_ru: "Извините, наоборот: восемь кости и всего четыре фуксии. Когда будет готово?"
             - say: "Menos mal. Lo tiene mañana a las diez. ¿Quiere un consejo? El fucsia, con las ventanas abiertas. | Слава богу. Будет завтра в десять. Хотите совет? Фуксию — при открытых окнах."
@@ -3493,10 +3567,14 @@ lessons:
                   re: "\\b(hueso|fucsia)\\b.*\\b(hueso|fucsia)\\b"
                 - label: "cuándo llega"
                   re: "\\b(mañana|a las|diez|lunes|martes|miercoles|jueves|viernes|sabado|domingo)\\b"
+                  mean: [cuando_sera]
+                  also: '{dia_semana}'
                 - label: "qué ha pasado"
                   re: "\\b(al reves|equivoc\\w+|entend\\w+|casi|por poco|confund\\w+|menos mal|error)\\b"
+                  also: 'al reves | equivoc* | entend* | casi | por poco | confund* | menos mal | error* | a punto de | lio | cambi* | catorce'
                 - label: "quién pinta"
                   re: "\\b(tu|yo|pint\\w+|nosotr[oa]s|los dos|las dos|cada uno|cada una)\\b"
+                  also: 'tu | yo | pint* | nosotr* | los dos | las dos | cada un[oa] | ambos'
               sample: "Silvia: mañana a las diez llega la pintura. Ocho litros de hueso y cuatro de fucsia. El señor lo entendió al revés y por poco vivimos dentro de tu suegra. Yo pinto las tres paredes tranquilas y tú, la grande. Ponte ropa vieja, que el fucsia lo pone todo perdido. Y abre las ventanas: lo recomienda el de la tienda, que parecía asustado."
               sample_ru: "Сильвия, завтра в десять привезут краску. Восемь литров кости и четыре фуксии. Продавец понял всё наоборот, и мы чуть не поселились внутри твоей свекрови. Я крашу три спокойные стены, ты — большую. Надень старое: фуксия пачкает всё вокруг. И открой окна — так советует продавец, а он, похоже, был напуган."
       - recap:

@@ -255,8 +255,10 @@ lessons:
               words: [10, 50]
               sentences: 2
               checks:
-                - label: "инструкции на «ты»: visita, prueba, lleva, ve, haz…"
+                - label: 'совет на «ты»: visita, prueba, tienes que…'
                   re: "\\b(ve|ven|haz|pon|sal|ten|di|sé|visita|prueba|come|bebe|compra|toma|lleva|pasea|mira|sube|habla|escribe|llama|busca|reserva|camina|usa)\\b"
+                  mean: [orden_tu, consejo]
+                  also: 'te recomiendo'
               sample: "Visita el centro por la mañana. Prueba la comida del mercado y lleva siempre agua: en verano hace mucho calor."
               sample_ru: "Сходи в центр утром. Попробуй еду на рынке и всегда носи с собой воду: летом очень жарко."
     quiz:
@@ -413,8 +415,10 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "инструкции на «вы»: rellene, firme, suba, espere, llame…"
+                - label: 'инструкции на «вы»: rellene, firme, suba…'
                   re: "\\b(pase|espere|rellene|firme|suba|tome|llame|venga|vaya|haga|ponga|diga|deje|lleve|escriba|coma|desayune|baje|use|mire|busque)\\b"
+                  mean: [orden_usted]
+                  also: '(puede|tiene que|debe) \w+ | aqui tiene'
               sample: "Rellene este formulario y firme aquí. Suba a la segunda planta y deje la maleta en la habitación. Si necesita algo, llame a este número."
               sample_ru: "Заполните этот бланк и подпишите здесь. Поднимитесь на третий этаж и оставьте чемодан в номере. Если что-то понадобится, звоните по этому номеру."
     quiz:
@@ -582,8 +586,9 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "кому: le…, les…"
+                - label: 'кому: le…, les…, a mi…'
                   any: [le, les, se lo, se la, se los, se las]
+                  also: 'se l[oa]s? | les? | a (mis?|nuestr[oa]s?|l[oa]s?|un[oa]?) \w+ | para (mis?|l[oa]s?) \w+'
               sample: "A mi madre le regalo flores, porque le encantan. A mis abuelos les compro un libro de fotos de la familia."
               sample_ru: "Маме я дарю цветы: она их обожает. Бабушке и дедушке покупаю книгу с семейными фотографиями."
     quiz:
@@ -736,10 +741,14 @@ lessons:
               checks:
                 - label: "продукты: ingredientes, kilo, gramos…"
                   any: [ingredientes, kilo, kilos, gramos, litro, vaso, huevos, patatas, tomates, cebolla, arroz, pollo]
-                - label: "шаги: primero, después, luego, al final"
+                  mean: [comida, medida_de]
+                  also: 'ingredientes'
+                - label: 'шаги: primero, después, luego…'
                   any: [primero, después, luego, al final]
+                  mean: [orden_primero, orden_luego]
                 - label: "инструкции на «ты»: corta, pon, añade, mezcla…"
                   re: "\\b(corta|pela|pon|añade|mezcla|fríe|bate|lava|prueba|sirve|cocina|haz|deja|espera|toma|come|calienta|echa)\\b"
+                  mean: [orden_tu]
               sample: "Ingredientes: tres huevos, un tomate, un poco de queso y sal. Primero, corta el tomate en trozos. Después, mezcla los huevos con la sal y el queso. Luego, pon todo en una sartén con un poco de aceite. Al final, sírvelo caliente."
               sample_ru: "Продукты: три яйца, помидор, немного сыра и соль. Сначала нарежь помидор кусочками. Потом смешай яйца с солью и сыром. Затем выложи всё на сковороду с небольшим количеством масла. В конце подавай горячим."
 
@@ -855,6 +864,7 @@ lessons:
                 checks:
                   - label: "инструкция на «ты»: bate, mezcla, pon, añade…"
                     re: "\\b(bate|mezcla|mezclalos|pon|ponlos|añade|fríe|prueba|echa)\\b"
+                    mean: [orden_tu]
                 sample: "Bate los huevos con sal y mézclalos con las patatas."
                 sample_ru: "Взбей яйца с солью и смешай с картошкой."
             - say: "¡Gracias! Mañana te llevo un trozo. | Спасибо! Завтра принесу тебе кусочек."
@@ -871,8 +881,11 @@ lessons:
               checks:
                 - label: "инструкции на «ты»: compra, haz, pon, llama…"
                   re: "\\b(compra|haz|pon|llama|lleva|deja|abre|cierra|apaga|cocina|lava|escribe|di|dile|ve|ven|saca|limpia)\\b"
-                - label: "кому позвонить: llama a…"
+                  mean: [orden_tu]
+                  also: 'tienes que | puedes | hay que'
+                - label: 'кому позвонить: llama a…'
                   any: [llama a]
+                  also: 'llam(a|ale|ales|ar|arle|arles) | telefonea* | llamada | dile | avisa*'
               sample: "Hola, Pablo: compra pan y leche, por favor. Haz arroz para la cena y apaga la luz del salón por la noche. Y llama a Lucía: es su cumpleaños."
               sample_ru: "Привет, Пабло! Купи, пожалуйста, хлеба и молока. Свари рис на ужин и вечером выключай свет в гостиной. И позвони Лусии: у неё день рождения."
 

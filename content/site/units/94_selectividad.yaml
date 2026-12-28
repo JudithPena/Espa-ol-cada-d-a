@@ -295,12 +295,17 @@ lessons:
               words: [16, 115]
               sentences: 3
               checks:
-                - label: "dos «si hubiera…»"
+                - label: 'два нереальных условия о прошлом: si hubiera…'
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b.*\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio}'
+                  times: 2
                 - label: "el resultado de hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
                 - label: "hoy, ahora, todavía"
                   re: "\\b(hoy|ahora|todavia|a estas horas|aun)\\b"
+                  mean: [ahora]
+                  also: 'hoy | a estas horas | {habito}'
               sample: "Si mi madre no me hubiera apuntado a natación, ahora no conocería a mi marido, que se estaba ahogando. Si mi hermano hubiera contestado aquella llamada, hoy viviría en Canadá. Si no hubiera comprado este sofá, todavía iría al gimnasio."
               sample_ru: "Если бы мама не записала меня на плавание, я сейчас не была бы знакома со своим мужем: он как раз тонул. Если бы брат ответил на тот звонок, он жил бы сегодня в Канаде. Не купи я этот диван, я бы до сих пор ходила в спортзал."
       - recap:
@@ -757,12 +762,18 @@ lessons:
               checks:
                 - label: "lo que has entendido"
                   re: "\\b(entiendo|he entendido|comprendo|ahora se|he leido|no sabia)\\b"
+                  mean: [entender]
+                  also: 'no sabi* | ahora se | he \w+'
                 - label: "si lo hubiera contado…"
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio}'
                 - label: "el resultado de hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
                 - label: "un paso para ahora"
-                  re: "\\b(habla|dile|cuenta|cuentale|espera|pide|pregunt\\w+|ensen\\w+|haz|lleva|ofrec\\w+|sientate|no le|deja)\\b"
+                  re: '\b(habla|dile|cuenta|cuentale|espera|pide|pregunt\w+|enseñ\w+|haz|lleva|ofrec\w+|sientate|no le|deja)\b'
+                  mean: [consejo, orden_tu, no_tu]
+                  also: 'no le'
               sample: "Mateo: ahora entiendo por qué la luz de la trece se encendía sola. Si nos lo hubieras contado en junio, hoy tendrías menos ojeras y nosotros, menos cara de tontos. No discutas con tu abuela sobre los seis años. Dile qué viernes vas a venir. Los números la asustan; los viernes, no."
               sample_ru: "Матео, теперь понятно, почему свет в тринадцатом зажигался сам. Расскажи ты нам всё в июне, у тебя сейчас были бы меньше круги под глазами, а у нас — не такие глупые лица. Не спорь с бабушкой о шести годах. Скажи ей, в какие пятницы приедешь. Числа её пугают, а пятницы — нет."
       - recap:
@@ -1292,10 +1303,14 @@ lessons:
               checks:
                 - label: "si fuera, si tuviera…"
                   re: "\\bsi (no )?(\\w+ ){0,2}\\w*(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|uera|ueras|ueran|era|ase|iese|uese)\\b"
+                  also: '{si_irreal} | si (no )?(\w+ ){0,4}(hub(ier|ies)\w+) | sin (mi|su|tu|ese|esa) \w+ | de no (ser|haber) \w+'
                 - label: "no habría + participio"
                   re: "\\b(habria\\w*|hubiera\\w*|hubiese\\w*)( \\w+){0,2} \\w+(ado|ido|to|cho|sto|rto)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,4}?{participio}'
                 - label: "lo bueno y lo malo"
                   re: "\\b(pero|tambien|en cambio|por suerte|por desgracia|lo bueno|lo malo|y tampoco|tampoco|ademas)\\b"
+                  mean: [contraste, adicion]
+                  also: 'por (suerte|desgracia) | lo (bueno|malo) | tampoco | {bueno}'
               sample: "Si no fuera tan despistada, no habría salido de casa con el mando de la tele en lugar del móvil. Lo malo: perdí una entrevista. Pero si no fuera tan despistada, tampoco me habría sentado en la mesa equivocada de aquel café, y no llevaríamos once años casados."
               sample_ru: "Не будь я такой рассеянной, я бы не вышла из дома с пультом вместо телефона. Плохо то, что я провалила собеседование. Но, не будь я такой рассеянной, я не села бы и за чужой столик в том кафе, и мы не были бы женаты вот уже одиннадцать лет."
       - recap:
@@ -2009,10 +2024,16 @@ lessons:
               checks:
                 - label: "qué paga"
                   re: "\\b(paga\\w*|gratis|residencia|habitacion|libros|dinero|clases)\\b"
+                  mean: [dinero]
+                  also: 'residenci* | habitaci* | libr* | clas* | gratis | todo'
                 - label: "hasta cuándo"
                   re: "\\b(viernes|cuatro|4|diciembre|plazo|dos de la tarde|antes de comer)\\b"
+                  mean: [cuando_sera]
+                  also: '{dia_semana} | {mes} | plaz* | hora* | antes de*'
                 - label: "que Mateo volverá"
                   re: "\\b(vuelv\\w+|volver\\w*|pueblo)\\b"
+                  mean: [volver]
+                  also: 'puebl*'
               sample: "Le pagan los estudios enteros: la habitación, los libros y las clases. El café lo pone él. Hay que mandar el papel el viernes antes de comer, y firma usted, porque él todavía no tiene dieciocho. Y cuando termine, vuelve: tiene que trabajar cuatro años en un pueblo sin médico. El pueblo lo elige él."
               sample_ru: "Ему оплачивают всю учёбу: комнату, книги и занятия. Кофе — за его счёт. Бумагу надо отправить в пятницу до обеда, а подписываете вы, потому что ему ещё нет восемнадцати. А когда закончит, он вернётся: должен отработать четыре года в деревне без врача. Деревню выберет сам."
       - recap:
@@ -2195,8 +2216,10 @@ lessons:
                   re: "\\bsi\\b.*\\bsi\\b.*\\bsi\\b.*\\bsi\\b"
                 - label: "lo que ya no pasó"
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio}'
                 - label: "lo imaginario o lo de hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
               sample: "Si voy a la boda, llevaré zapatos cómodos. Si supiera bailar, no llevaría chaqueta. Si hubiera ido a la de mi prima, habría visto a mi tío salir de la tarta. Y si aquel día no me hubiera puesto enferma, ahora tendría la foto en la nevera."
               sample_ru: "Если пойду на свадьбу, надену удобные туфли. Умей я танцевать, я бы не брала пиджак. Пойди я на свадьбу кузины, увидела бы, как дядя вылезает из торта. А если бы я в тот день не заболела, эта фотография висела бы сейчас у меня на холодильнике."
       - recap:
@@ -3099,8 +3122,11 @@ lessons:
                 checks:
                   - label: "tu idea"
                     re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                    mean: [condicional, consejo, opinion]
                   - label: "decide ella"
                     re: "\\b(decision|decid\\w+|eleg\\w+|elij\\w+|usted (sabe|vera|manda)|suya|su firma)\\b"
+                    mean: [decide_otro]
+                    also: 'decis* | decid* | eleg* | elij* | usted \w+ | firma'
                 sample: "Yo firmaría, y luego lloraría en la despensa. Pero la decisión es suya."
                 sample_ru: "Я бы подписал, а потом поплакал бы в кладовой. Но решать вам."
             - say: "Son seis años. ¿Tú sabes cuántas cenas son? | Это шесть лет. Ты знаешь, сколько это ужинов?"
@@ -3111,8 +3137,12 @@ lessons:
                 checks:
                   - label: "entiendes su miedo"
                     re: "\\b(entiendo|comprendo|normal|muchas?|da miedo|lo se|es verdad|tiene razon)\\b"
+                    mean: [entender]
+                    also: 'much* | mied* | se | verdad | razon'
                   - label: "Mateo volverá"
                     re: "\\b(vuelv\\w+|volver\\w*|regres\\w+|punto siete|un pueblo|cuatro años)\\b"
+                    mean: [volver]
+                    also: 'punto siete | puebl* | años'
                 sample: "Son muchas, y entiendo que le dé miedo. Pero lea el punto siete: cuando termine, tiene que trabajar cuatro años en un pueblo sin médico. No se va. Da un rodeo."
                 sample_ru: "Много, и я понимаю, что вам страшно. Но прочтите пункт семь: когда закончит, он должен отработать четыре года в деревне без врача. Он не уезжает. Он делает крюк."
             - say: "¿Qué punto siete? Yo me quedé en el tres. Tengo la vista cansada. | Какой ещё пункт семь? Я остановилась на третьем. У меня глаза устали."
@@ -3123,6 +3153,8 @@ lessons:
                 checks:
                   - label: "ofreces algo"
                     re: "\\b(leo|leer\\w*|leemos|gafas|junt[ao]s|ayud\\w+|traigo|busco|voz alta|enciendo|le preparo)\\b"
+                    mean: [ayuda]
+                    also: 'le* | gaf* | junt* | busc* | voz | encend* | enciend* | prepar*'
                 sample: "Si quiere, se lo leo yo en voz alta mientras usted guarda los platos."
                 sample_ru: "Если хотите, я вам прочту вслух, пока вы убираете тарелки."
             - say: "Deja, deja. Mañana, con luz. | Не надо, не надо. Завтра, при свете."
@@ -3139,12 +3171,20 @@ lessons:
               checks:
                 - label: "lo que sientes"
                   re: "\\b(me da (miedo|pena|rabia|vertigo)|me preocupa\\w*|me duele|me cuesta|no me gusta|tengo miedo|me asusta)\\b"
+                  mean: [sentir, miedo]
+                  also: 'me \w+ | {malo}'
                 - label: "lo que entiendes"
                   re: "\\b(entiendo|comprendo|se que|veo que|tienes razon)\\b"
+                  mean: [entender]
+                  also: 'se que | veo que'
                 - label: "no decides tú"
                   re: "\\b(decid\\w+|tu vida|eliges|decision|tu sabes)\\b"
+                  mean: [decide_otro]
+                  also: 'decid* | decis* | tu vida | elig*'
                 - label: "ofreces algo"
                   re: "\\b(te (ayudo|acompaño|llevo|presto|espero|guardo|regalo|dejo|he \\w+)|cuenta conmigo|si necesitas|aqui (tienes|estoy)|puedes)\\b"
+                  mean: [ayuda]
+                  also: 'te \w+ | si necesit* | aqui | puedes'
               sample: "Lucía: me he quedado callada en la cena porque me cuesta decirlo bien. No me gusta que te vayas a vivir a un barco. Me preocupan el frío, los papeles y que no sabes nadar. Pero entiendo que quieras despertarte sin vecinos. La decisión es tuya. Te guardo la habitación hasta Navidad, por si el barco también cambia de idea. Y te he apuntado a natación: los martes, a las siete."
               sample_ru: "Лусия, я промолчала за ужином, потому что мне трудно сказать это хорошо. Мне не нравится, что ты едешь жить на лодку. Меня беспокоят холод, документы и то, что ты не умеешь плавать. Но я понимаю, что тебе хочется просыпаться без соседей. Решать тебе. Я придержу твою комнату до Рождества — вдруг лодка тоже передумает. И я записала тебя на плавание: по вторникам в семь."
       - recap:
@@ -3881,10 +3921,15 @@ lessons:
               checks:
                 - label: "para qué escribes"
                   re: "\\b(me dirijo a|les? escribo (para|con|porque)|solicit\\w+|quisiera|me gustaria)\\b"
+                  mean: [fin, deseo, peticion]
+                  also: 'me dirijo | les? escribo | solicit*'
                 - label: "de dónde vienes"
                   re: "\\b(desde|naci|creci|he crecido|vivo|vengo|en mi (casa|familia|pueblo|barrio)|mi (abuel\\w|padre|madre)|de niñ\\w|trabaj\\w+)\\b"
+                  mean: [vivir_en, origen, familia]
+                  also: 'desde | creci | he crecido | veng* | en mi \w+ | trabaj* | {pasado_yo}'
                 - label: "una prueba con un número"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                  mean: [cifra]
               sample: "Me dirijo a ustedes para solicitar el puesto de jardinero. He crecido entre tomates: mi abuelo tenía trescientas plantas y les hablaba de usted. El año pasado planté cuarenta rosales en un parque donde antes no había nada. Treinta y ocho siguen vivos."
               sample_ru: "Обращаюсь к вам, чтобы просить о месте садовника. Я вырос среди помидоров: у деда было триста кустов, и он говорил им «вы». В прошлом году я посадил сорок розовых кустов в парке, где раньше ничего не было. Тридцать восемь живы."
       - compose:
@@ -3897,12 +3942,16 @@ lessons:
               words: [22, 135]
               sentences: 4
               checks:
-                - label: "si hubiera…"
+                - label: 'что сделали бы иначе: si hubiera…, habría…'
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio} | (habria|deberia haber|tendria que haber)\w* (\w+ )?{participio}'
                 - label: "cómo sería hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
                 - label: "qué haces ahora"
                   re: "\\b(ahora|desde entonces|este año|hoy|vuelvo|he aprendido|volvere|sigo|practico|estudio)\\b"
+                  mean: [ahora]
+                  also: 'desde entonces | este año | hoy | he aprendido | vuelv* | volv* | practic* | estudi*'
               sample: "En marzo suspendí el examen de conducir porque aparqué encima de una bicicleta. Era la del profesor. Si hubiera mirado el espejo, la habría visto, y hoy iría al trabajo en coche. Voy en autobús. Desde entonces practico los domingos en el aparcamiento de un supermercado, y no he vuelto a pisar nada."
               sample_ru: "В марте я провалил экзамен по вождению, потому что припарковался на велосипед. Это был велосипед инструктора. Посмотри я в зеркало, я бы его увидел и сейчас ездил бы на работу на машине. Езжу на автобусе. С тех пор тренируюсь по воскресеньям на парковке супермаркета и больше ни на что не наехал."
       - recap:
@@ -4244,8 +4293,11 @@ lessons:
                 checks:
                   - label: calma
                     re: "\\b(tranquil\\w+|calma|respira|no pasa nada|hay tiempo|llegas|llegamos|da tiempo|te sobra)\\b"
-                  - label: "una idea con «si»"
+                    mean: [calma]
+                    also: 'llegas | llegamos | da tiempo | sobra | {duracion}'
+                  - label: 'идея или план: si…, podemos…'
                     re: "\\bsi\\b"
+                    also: 'si | cuando | en cuanto | {propuesta} | {futuro}'
                 sample: "Tranquilo, hay tiempo. Si no se mueve ella, siéntate tú en el suelo: la cobertura no tiene piernas."
                 sample_ru: "Спокойно, время есть. Если она не сдвинется, садись на землю: у связи ног нет."
             - say: "Me piden una frase: «¿Por qué usted?». Una sola. Me he quedado en blanco. | Просят одну фразу: «Почему именно вы?» Только одну. У меня всё вылетело из головы."
@@ -4256,8 +4308,11 @@ lessons:
                 checks:
                   - label: "un hecho"
                     re: "\\b(noche\\w*|once|pierna\\w*|trece|minutos|hora y|medico|año\\w*|estudi\\w+|abuela|pueblo|jueves)\\b"
+                    mean: [cifra]
+                    also: 'noch* | piern* | minut* | medic* | añ* | estudi* | {dia_semana} | puebl* | (duermo|entreno|corro|leo) | una vez | un dia'
                   - label: "habla él"
                     re: "\\b(soy|he|se|quiero|estudio|sujete|llevo|vivo|volvere|espere|esperamos|mi)\\b"
+                    also: 'soy | he {participio} | no se | quier* | estudi* | sujet* | llev* | viv* | volv* | esper* | {presentarse} | yo | me llamo | mi (sueño|padre|madre|abuel* | pueblo|nota)'
                 sample: "Una noche esperamos al médico una hora y cuarenta minutos, y yo no sabía qué hacer con las manos."
                 sample_ru: "Однажды ночью мы ждали врача час сорок, и я не знал, что делать руками."
             - say: "Enviada. A las dos menos un minuto. ¿Y si no me la dan? | Отправлено. Без одной минуты два. А если мне её не дадут?"
@@ -4268,8 +4323,12 @@ lessons:
                 checks:
                   - label: "sin prometer"
                     re: "\\b(no lo se|no se sabe|quiza\\w*|puede|pase lo que pase|si no|entonces|nadie lo sabe)\\b"
+                    mean: [no_se, duda]
+                    also: 'pued* | pase lo que pase | si no | entonces | nadie | depende'
                   - label: "un plan"
                     re: "\\b(junio|examen|present\\w+|volv\\w+|vuelv\\w+|otra vez|otra|estudi\\w+|habitacion|croquetas|cen\\w+|buscamos|buscaremos)\\b"
+                    mean: [futuro, plan, cuando_sera]
+                    also: 'exam* | present* | volv* | vuelv* | otra | estudi* | habitac* | croquet* | cen* | busc*'
                 sample: "No lo sé. Si no te la dan, en junio te presentas igual y buscamos otra. Croquetas hay en los dos casos."
                 sample_ru: "Не знаю. Если не дадут, в июне ты всё равно сдаёшь, а мы ищем другую. Крокеты будут в обоих случаях."
             - say: "La oveja se ha levantado. Ahora se levanta. | Овца встала. Теперь она встаёт."
@@ -4285,12 +4344,16 @@ lessons:
               checks:
                 - label: "si hubiera…"
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio}'
                 - label: "lo que habría pasado"
                   re: "\\b(habria\\w*|hubiera\\w*|hubiese\\w*)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,4}?{participio}'
                 - label: "cómo vivirías hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
                 - label: "¿te arrepientes?"
                   re: "\\b(arrepient\\w+|arrepentid\\w+|no cambiaria|me alegro|menos mal|echo de menos|valio la pena|volveria a)\\b"
+                  also: 'arrepent* | arrepient* | no (l[oa] )?cambiari* | me alegr* | menos mal | ech* de menos | pena | volveri* | volver a | {opinion} | repet* | {que_bien}'
               sample: "Con veintidós años me ofrecieron un trabajo en Noruega y dije que no, porque tenía un gato y mucho miedo. Si hubiera aceptado, habría aprendido a esquiar y a comer pescado a las ocho de la mañana. Hoy hablaría noruego, tendría un coche eléctrico y nadie sabría decir mi nombre. Pero no habría conocido al veterinario, que ahora desayuna conmigo. ¿Me arrepiento? Solo en agosto, cuando hace cuarenta grados."
               sample_ru: "В двадцать два года мне предложили работу в Норвегии, и я отказалась: у меня был кот и много страха. Согласись я, научилась бы кататься на лыжах и есть рыбу в восемь утра. Сейчас говорила бы по-норвежски, ездила бы на электромобиле, и никто не мог бы выговорить моё имя. Зато я не познакомилась бы с ветеринаром, который теперь со мной завтракает. Жалею ли я? Только в августе, когда сорок градусов."
       - recap:
@@ -4545,18 +4608,28 @@ lessons:
               checks:
                 - label: "para qué escribes"
                   re: "\\b(me dirijo a|les? escribo (para|con|porque)|solicit\\w+)\\b"
+                  mean: [fin, deseo]
+                  also: 'me dirijo | les? escribo | solicit* | me interes* | {peticion}'
                 - label: "una prueba con un número"
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
+                  mean: [cifra]
                 - label: "lo que salió mal"
                   re: "\\b(no (la |lo |me )?(entre|aprobe|consegui|cogieron|eligieron|aceptaron|llamaron|pude|pase|llegue|dieron)|me falt\\w+|suspendi|me equivoque|perdi|fracase|se me quem\\w+)\\b"
+                  mean: [problema, dificultad]
+                  also: 'no (\w+ )?(\w+e|\w+i|\w+aron|\w+ieron|\w+o|pude) | suspend* | equivoqu* | fracas* | fall* | quem*'
                 - label: "si hubiera…"
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio}'
                 - label: "cómo sería hoy"
                   re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                  mean: [condicional]
                 - label: "cuándo puedes empezar"
                   re: "\\b(puedo|podria|podre|disponible|a partir de|empezar)\\b"
+                  mean: [cuando_sera]
+                  also: 'pued* | podr* | disponib* | empez* | incorpor*'
                 - label: "un final formal"
                   re: "\\b(quedo a su disposicion|cordial saludo|atentamente|saludos cordiales|reciban? un)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimados señores:
                 Me dirijo a ustedes para solicitar una plaza en el curso nocturno de panadería.
@@ -4790,8 +4863,12 @@ lessons:
                 checks:
                   - label: "el pan"
                     re: "\\b(pan|corteza|bueno|buenisimo|rico|sabe|sal|esta)\\b"
+                    mean: [comida, sabor]
+                    also: 'pan* | cortez* | sal | est*'
                   - label: "lo que sientes"
                     re: "\\b(me da|miedo|me preocupa\\w*|no me gusta|me asusta|no se que decir|me cuesta|engañar|la verdad|sorpres\\w+|me he quedado)\\b"
+                    mean: [sentir]
+                    also: 'me \w+ | mied* | no se | engañ* | verdad | sorpres*'
                 sample: "El pan está buenísimo, y eso lo hace más difícil. No te voy a engañar: me da miedo."
                 sample_ru: "Хлеб превосходный, и от этого только труднее. Не буду тебя обманывать: мне страшно."
             - say: "Si hubiera aprobado en mayo, ahora sería jueza. Y estaría igual de triste, pero con toga. | Сдай я в мае, я была бы сейчас судьёй. И такой же грустной, только в мантии."
@@ -4802,8 +4879,11 @@ lessons:
                 checks:
                   - label: "la has entendido"
                     re: "\\b(entiendo|comprendo|no sabia|triste|o sea|entonces|no eras feliz|no quieres|cuatro años)\\b"
+                    mean: [entender]
+                    also: 'no (sabia|eras|quieres) | trist* | o sea | entonces | años | {que_mal}'
                   - label: "una pregunta"
                     re: "\\b(que|desde cuando|cuando|cuant\\w+|como|por que|donde|has|tienes|quien)\\b"
+                    ask: true
                 sample: "Entiendo que estés cansada, y no sabía que estabas triste. ¿Desde cuándo haces pan en lugar de estudiar?"
                 sample_ru: "Понимаю, что ты устала, и я не знал, что тебе грустно. С каких пор ты печёшь хлеб, вместо того чтобы учиться?"
             - say: "Desde marzo. Hay un local en un pueblo de trescientos habitantes: cuatrocientos euros al mes. Tengo ahorrados nueve mil. | С марта. Есть помещение в деревне на триста жителей: четыреста евро в месяц. У меня накоплено девять тысяч."
@@ -4814,8 +4894,10 @@ lessons:
                 checks:
                   - label: "un número"
                     re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|mil|millon|mitad|doble)\\b"
-                  - label: "una frase con «si»"
+                    mean: [cifra]
+                  - label: 'условие: si…'
                     re: "\\bsi\\b"
+                    also: 'si | cuando | con tal de* | siempre que'
                 sample: "En dos años de alquiler se te van nueve mil seiscientos. Si solo venden pan los trescientos de siempre, ¿quién paga la harina?"
                 sample_ru: "За два года на аренду уйдёт девять тысяч шестьсот. Если покупать будут только те же триста человек, кто заплатит за муку?"
             - say: "Ya has puesto la cara de papá. ¿Qué harías tú? | Ну вот, папино лицо. А ты бы что сделал?"
@@ -4826,8 +4908,11 @@ lessons:
                 checks:
                   - label: "lo que harías"
                     re: "\\b(?!(panaderia|cafeteria|peluqueria|pizzeria|lavanderia|bateria|galeria|loteria|diaria|secretaria|tonteria|libreria|fruteria|carniceria|maria|feria)\\b)(\\w*(aria|eria|iria|arias|erias|irias|arian|erian|irian|ariamos|eriamos|iriamos)|habria|habrias|habrian|tendria\\w*|podria\\w*|haria\\w*|sabria\\w*|querria\\w*|vendria\\w*|saldria\\w*|pondria\\w*|diria\\w*)\\b"
+                    mean: [condicional, consejo]
                   - label: "decide ella"
                     re: "\\b(decid\\w+|decision|tu vida|eliges|tuya|tu sabes)\\b"
+                    mean: [decide_otro]
+                    also: 'decid* | decis* | tu vida | elig* | tuya | tu sabes'
                 sample: "Yo me presentaría en mayo y dormiría en el horno los fines de semana. Pero yo no sé hacer pan. Es tu vida y tú decides."
                 sample_ru: "Я бы сдавал в мае, а по выходным ночевал бы в пекарне. Но я не умею печь хлеб. Это твоя жизнь, решаешь ты."
             - say: "¿Y si dentro de un año no he vendido ni uno? | А если через год я не продам ни одной буханки?"
@@ -4838,6 +4923,8 @@ lessons:
                 checks:
                   - label: "algo concreto"
                     re: "\\b(sofa|casa|habitacion|dinero|euros|sabado\\w*|domingo\\w*|te (ayudo|presto|compro|espero|llevo|guardo|ayudare|comprare)|cuenta conmigo|aqui|cuentas|coche|plato)\\b"
+                    mean: [ayuda]
+                    also: 'sofa | casa | habitac* | diner* | euro* | {dia_semana} | te (dejo|presto|ayudo|llamo|llevo|doy|espero|invito|preparo|guardo|pago|acompaño|recojo|busco) | aqui | cuent* | coch* | plat*'
                 sample: "Pase lo que pase, tienes mi sofá y un cliente los sábados. Y si sale mal, te ayudo a estudiar."
                 sample_ru: "Что бы ни случилось, у тебя есть мой диван и один покупатель по субботам. А если не выйдет, помогу тебе учиться."
             - say: "Entonces acuéstate. El primer pan sale a las cinco, y alguien tiene que decirme la verdad. | Тогда ложись. Первый хлеб в пять, и кто-то должен говорить мне правду."
@@ -4854,12 +4941,18 @@ lessons:
               checks:
                 - label: "la decisión"
                   re: "\\b(deja\\w*|horno|pan|pueblo|abr\\w+)\\b"
+                  also: 'dej* | horn* | pan* | puebl* | abr* | quier* | va a'
                 - label: "lo que te preocupa"
                   re: "\\b(preocupa\\w*|me da miedo|miedo|no me gusta|tampoco me|me asusta|dinero|alquiler)\\b"
+                  mean: [miedo, problema, sentir]
+                  also: 'preocup* | tampoco me | diner* | alquil*'
                 - label: "por qué la apoyas"
                   re: "\\b(porque|entiendo|he visto|feliz|content\\w+|he probado|apoy\\w+|es buen\\w+)\\b"
+                  mean: [motivo, entender]
+                  also: 'he \w+ | feliz | content* | apoy* | buen* | confi*'
                 - label: "si hubiera…"
                   re: "\\b(hubiera|hubieras|hubieramos|hubierais|hubieran|hubiese|hubieses|hubiesemos|hubieseis|hubiesen)( \\w+){0,2} \\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio}'
               sample: "Mamá: siéntate y no llames todavía. Alba deja las oposiciones y va a abrir un horno en un pueblo pequeño. A mí tampoco me gusta del todo, y me preocupa el dinero. Pero he visto su cuaderno: sesenta y dos recetas, con fechas. Si hubiera aprobado en mayo, ahora sería jueza y estaría triste con toga. He probado el pan. No es una locura: es un pan muy bueno. El domingo lleva uno a casa. Prueba primero y habla después."
               sample_ru: "Мама, сядь и пока не звони. Альба бросает конкурс и откроет пекарню в маленькой деревне. Мне это тоже не слишком нравится, и я беспокоюсь из-за денег. Но я видел её тетрадь: шестьдесят два рецепта, с датами. Сдай она в мае, она была бы сейчас судьёй и грустила бы в мантии. Я попробовал хлеб. Это не безумие, это очень хороший хлеб. В воскресенье она привезёт буханку. Сначала попробуй, а потом говори."
       - recap:

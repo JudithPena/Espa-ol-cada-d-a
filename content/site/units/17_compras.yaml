@@ -888,10 +888,12 @@ lessons:
               format: "Necesito ... Quiero ... Pago ..."
               words: [8, 32]
               checks:
-                - label: "есть necesito или quiero"
+                - label: 'что вам нужно (например, necesito…)'
                   any: [necesito, quiero, compro]
+                  also: '(me|nos) hacen? falta | me gustaria | quisiera | busco | compr(ar|amos) | me (compro|llevo) | quer(emos|ria) | necesitamos | tengo que'
                 - label: "есть предмет одежды"
                   any: [chaqueta, camisa, blusa, traje, corbata, botas, zapatos, calcetines, falda, abrigo, pantalones]
+                  mean: [ropa]
               sample: "Necesito una camisa azul y unas botas negras para el invierno. También quiero una bolsa nueva. Siempre pago con tarjeta."
               sample_ru: "Мне нужны синяя рубашка и чёрные ботинки на зиму. Ещё я хочу новую сумку. Я всегда плачу картой."
     allow: [compras, vemos, perfecto, compro, pagamos, invierno]

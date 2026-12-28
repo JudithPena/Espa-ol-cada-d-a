@@ -694,6 +694,8 @@ lessons:
                 checks:
                   - label: "un «ni…» fuerte"
                     re: "\\b(ni (idea|papa|jota|dios|un\\w* \\w+)|para nada|en absoluto|lo mas minimo)\\b"
+                    mean: [rechazo, no_se]
+                    also: 'ni \w+ | para nada | en absoluto | lo mas minimo | nada de nada | que va'
                   - label: "no cuentas el secreto"
                     re: "^(?!.*\\b(martin|daryna|enamorad\\w+|colad\\w+|novios?)\\b)"
                 sample: "No tengo ni idea, señor Ferrer. Aquí nadie dice ni una palabra."
@@ -706,6 +708,8 @@ lessons:
                 checks:
                   - label: "la explicación"
                     re: "\\b(es|son|por|porque|para|cuando|sobre)\\b"
+                    mean: [motivo]
+                    also: 'es | son | por | para | cuando | sobre'
                   - label: "no cuentas el secreto"
                     re: "^(?!.*\\b(martin|daryna|enamorad\\w+|colad\\w+|novios?)\\b)"
                 sample: "Es por la lluvia. No ha caído ni una gota desde julio, y la gente está nerviosa."
@@ -1788,10 +1792,15 @@ lessons:
                   re: "\\bempedernid\\w+\\b"
                 - label: "un detalle que se ve"
                   re: "\\b(cuando|si|siempre|lleva|guarda|dice|cada)\\b"
-                - label: "un «ni…» o «para nada»"
+                  mean: [habito]
+                  also: 'cuando | si | llev* | guard* | dic*'
+                - label: 'усиленное отрицание: ni…, para nada…'
                   re: "(\\b(ni (idea|papa|jota|dios|un\\w* \\w+)|para nada|en absoluto|lo mas minimo)\\b|\\bni\\b)"
+                  also: 'ni | para nada | en absoluto | lo mas minimo | nunca | jamas | nada'
                 - label: "con cariño"
                   re: "\\b(al fin y al cabo|en el fondo|lo quiero|la quiero|lo queremos|la queremos|perdon\\w*|buen[oa]?|cariño|sin embargo|que se le va a hacer|nunca falta)\\b"
+                  mean: [bueno, contraste]
+                  also: 'al fin y al cabo | en el fondo | quier* | quer* | perdon* | cariñ* | que se le va a hacer | nunca falta'
               sample: "Es un coleccionista empedernido de tuppers. Cuando te invita a cenar, no mira el vino: mira en qué lo traes. No tiene ni idea de cuántos guarda, pero sabe cuáles faltan. Si le devuelves uno sin tapa, no dice ni una palabra y pone cara de funeral. Al fin y al cabo, es la única persona que siempre te da comida para el lunes."
               sample_ru: "Он заядлый коллекционер контейнеров. Когда зовёт на ужин, смотрит не на вино, а на то, в чём вы его принесли. Он понятия не имеет, сколько их у него, но знает, каких не хватает. Если вернёшь без крышки, не скажет ни слова и сделает похоронное лицо. В конце концов, это единственный человек, который всегда даёт тебе с собой еды на понедельник."
       - recap:
@@ -2280,12 +2289,17 @@ lessons:
               checks:
                 - label: "«un amigo» o «una amiga»"
                   re: "\\b(un amigo|una amiga|mi amigo|mi amiga)\\b"
+                  also: '(un|una|mi|ese|esta) (\w+ )?amig[oa] | (un|una) (conocid[oa]|compañer[oa]|vecin[oa])'
                 - label: "el problema"
                   re: "\\b(no se atreve|no sabe|tiene miedo|le da (corte|vergüenza)|teme|quiere|le gusta|le pasa|perdio|no puede|esta colad[oa])\\b"
+                  mean: [problema, miedo, deseo]
+                  also: 'no (sabe|puede|quiere|duerme|tiene|se atreve|encuentra|habla|consigue|entiende|para|deja|come) | le (da|gusta|pasa|cuesta|duele) | quier* | tem* | perdi* | colad*'
                 - label: "un detalle que te descubre"
                   re: "\\b(tiene|vive|trabaja|lleva|siempre|años|perro|gato|gafas)\\b"
+                  also: 'tien* | viv* | trabaj* | llev* | siempre | añ* | {animal} | gaf* | {caracter} | {aspecto}'
                 - label: "la pregunta"
                   re: "\\b(que (hace|hago|puede hacer|deberia hacer|le digo)|debe|deberia|usted que|como (se lo|lo|puede))\\b"
+                  ask: true
               sample: "Querida Amparo: Le escribo por un amigo. Vive en el tercero, tiene un perro con gafas y saluda todos los días a la vecina del cuarto. Ella le contesta «buenos días, Luis». Mi amigo se llama Pedro. Lleva dos años siendo Luis y no se atreve a corregirla, porque Luis le cae muy bien. No soy yo, para nada. ¿Debe decírselo antes de la boda?"
               sample_ru: "Дорогая Ампаро! Пишу вам ради одного друга. Он живёт на четвёртом, у него собака в очках, и он каждый день здоровается с соседкой с пятого. Она отвечает: «Доброе утро, Луис». Моего друга зовут Педро. Он уже два года Луис и не решается её поправить, потому что Луис ей очень нравится. Это не я, вовсе нет. Должен ли он сказать ей до свадьбы?"
       - recap:
@@ -2715,8 +2729,11 @@ lessons:
                 checks:
                   - label: "lo que te pasa"
                     re: "\\b(he quedado|voy (a|al)|me gusta|estoy (colada|nerviosa)|banco|pozo|carta|cafe|martin|alguien|la hoja)\\b"
+                    also: 'he qued* | voy | me gust* | estoy \w+ | banc* | poz* | cart* | cafe | martin | alguien | hoja | {sentir}'
                   - label: "lo que te da miedo"
                     re: "\\b(me da (corte|miedo|vergüenza|palo)|meter la pata|tengo miedo|no se (que|si)|estoy (nerviosa|de los nervios))\\b"
+                    mean: [miedo]
+                    also: 'me da \w+ | meter la pata | no se \w+ | nervi* | tem* | {duda}'
                 sample: "Voy al banco del pozo. Me da corte hasta decirlo. ¿Y si meto la pata y luego hay que seguir cocinando juntos?"
                 sample_ru: "Иду к скамейке у колодца. Мне даже говорить об этом неловко. А если я сяду в лужу, а потом нам и дальше вместе работать на кухне?"
             - say: "¿Y si es otro? | А если это другой?"
@@ -2727,6 +2744,8 @@ lessons:
                 checks:
                   - label: "un «no» fuerte"
                     re: "(\\b(ni (idea|papa|jota|dios|un\\w* \\w+)|para nada|en absoluto|lo mas minimo)\\b|\\bni\\b)"
+                    mean: [rechazo]
+                    also: 'ni \w+ | para nada | en absoluto | lo mas minimo'
                 sample: "Ni hablar. Nadie más de este pueblo escribe «suena a receta»."
                 sample_ru: "Ещё чего. Больше никто в этой деревне не пишет «звучит как рецепт»."
             - say: "¡Ay, que me pongo colorada yo! | Ой, да я сама краснею!"
@@ -2744,10 +2763,15 @@ lessons:
                 checks:
                   - label: "el motivo, sin detalles"
                     re: "\\b(asunto|personal|cita|cosa mia|importante)\\b"
+                    also: 'asunt* | personal* | cit* | cosa mia | import* | famili* | {medico} | privad* | urgent*'
                   - label: "la hora"
                     re: "\\b(martes|ocho|nueve|una hora|mañana)\\b"
+                    mean: [cuando_sera]
+                    also: '{dia_semana} | {hora}'
                   - label: "la solución"
                     re: "\\b(recuper\\w+|me quedo|dejo|por la tarde|planch\\w+|esta noche|me cubre|antes)\\b"
+                    mean: [solucion, futuro]
+                    also: 'recuper* | qued* | dej* | tarde | planch* | noche | cubr* | antes'
                 sample: "Tengo un asunto personal el martes. ¿Podría entrar a las nueve? Dejo planchadas las sábanas esta noche."
                 sample_ru: "У меня во вторник личное дело. Можно мне прийти к девяти? Простыни я поглажу сегодня вечером."
             - say: "Claro. ¿Es algo grave? | Конечно. Что-то серьёзное?"
@@ -2990,8 +3014,11 @@ lessons:
                 checks:
                   - label: "lo que siente"
                     re: "\\b(te (duel\\w+|preocup\\w+|importa|da miedo|sientes|gusta)|entiendo|suena|dificil|normal|miedo|nervios\\w*|valiente|contento|contenta|lo siento|debe de)\\b"
+                    mean: [sentir, entender, estado]
+                    also: 'te \w+ | suen* | dificil* | normal | mied* | nervi* | valient* | siento | debe de'
                   - label: "una pregunta"
                     re: "\\b(que (quieres|te gustaria|es lo que|piensas|vas a|sientes)|como estas|quieres que|quieres (hablar|un consejo))\\b"
+                    ask: true
                   - label: "no decides por él"
                     re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b))"
                 sample: "Un poco, sí. Entiendo que estés nervioso. ¿Qué te gustaría que pasara mañana?"
@@ -3004,8 +3031,11 @@ lessons:
                 checks:
                   - label: "lo que piensas"
                     re: "\\b(yo (lo veo|creo|pienso|iria)|creo que|pienso que|me parece|a mi me)\\b"
+                    mean: [opinion, condicional]
+                    also: 'yo \w+'
                   - label: "la decisión es suya"
                     re: "\\b(lo decides tu|tu decides|decidas lo que decidas|es cosa tuya|es tu (vida|decision)|tu sabras|como tu quieras)\\b"
+                    mean: [decide_otro]
                   - label: "no mandas"
                     re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b))"
                 sample: "Yo creo que ella también ha leído la hoja. Pero lo decides tú. Vayas o no, a las nueve te ayudo con las patatas."
@@ -3132,12 +3162,18 @@ lessons:
               checks:
                 - label: "qué viste"
                   re: "\\b(vi|estaban?|llego|llegaron|se sent\\w+|habia|le (dio|dijo|llevo)|cafe|banco)\\b"
-                - label: "un «ni…» o «para nada»"
+                  mean: [pasado, imperfecto]
+                  also: 'cafe | banc*'
+                - label: 'усиленное отрицание: ni…, para nada…'
                   re: "(\\b(ni (idea|papa|jota|dios|un\\w* \\w+)|para nada|en absoluto|lo mas minimo)\\b|\\bni un\\w*\\b)"
+                  also: 'ni \w+ | para nada | en absoluto | lo mas minimo | nunca | jamas | nada'
                 - label: "una palabra del amor"
                   re: "\\b(flechazo|media naranja|colad[oa]s?|colorad[oa]s?|quimica|gemelas?|enamorad\\w+|corte|ligar|tonte\\w+)\\b"
+                  also: 'flechaz* | media naranja | colad* | colorad* | quimic* | gemel* | enamor* | corte* | lig* | tont* | amor* | bes* | novi* | cariñ* | mirad* | corazon | pareja | {sentir}'
                 - label: "cómo acabó"
                   re: "\\b(al final|entonces|despues|por fin|la apuesta|se rio|se rieron|gano|ahora)\\b"
+                  mean: [final]
+                  also: 'apuest* | se ri* | gan* | ahora'
               sample: "Te lo has perdido, Carmen. A las ocho estaban en el banco, cada uno mirando su café. No se oía ni una mosca, porque la plaza entera aguantaba la respiración. Él dijo algo raro y se puso colorado hasta las orejas. Ella se rio hacia fuera, por primera vez. Al final salió Valeria gritando no sé qué de una apuesta. Yo no miraba, para nada. Regaba."
               sample_ru: "Ты всё пропустила, Кармен. В восемь они сидели на скамейке, каждый смотрел в свой кофе. Слышно было, как муха пролетит: вся площадь затаила дыхание. Он сказал что-то странное и покраснел до ушей. Она засмеялась — впервые наружу. В конце выскочила Валерия с криком о каком-то пари. Я не подглядывала, вовсе нет. Я цветы поливала."
       - recap:
@@ -3247,16 +3283,22 @@ lessons:
               checks:
                 - label: "repites el problema"
                   re: "\\b(me cuenta|dice usted|usted (dice|cuenta|escribe)|segun su carta|once dias)\\b"
+                  also: 'me (cuent* | dic* | escrib* | habl*) | (dice|cuenta|escribe) usted | usted \w+ | segun su* | su carta | once dias | marcos | octubre | queso'
                 - label: "nombras lo que siente"
                   re: "\\b(es normal|entiendo|debe de|le duel\\w+|miedo|ilusion|feliz|contenta|triste|prisa)\\b"
+                  mean: [entender, sentir, estado]
+                  also: 'debe de | duel* | mied* | ilusi* | feliz | content* | prisa'
                 - label: "una pregunta que ayude"
                   re: "\\b(que (pasaria|sabe|sabra|haria|cambiaria|quiere)|como (se|es|seria)|ha (visto|hablado|pensado)|sabe usted)\\b"
-                - label: "dos caminos"
+                  ask: true
+                - label: 'два пути: puede… o…, otra posibilidad…'
                   re: "\\b(puede\\w*|podria)\\b.*\\b(o|tambien|otra|puede\\w*|podria)\\b"
+                  also: '(pued|podr)\w* .*(o|tambien|otra|pued\w*|podr\w*) | (una|un) (opcion|posibilidad|camino|lado) | por un lado | o bien | {propuesta} .*(o|tambien)'
                 - label: "la hermana"
                   re: "\\bhermana\\b"
                 - label: "la decisión es suya"
                   re: "\\b(decida lo que decida|lo decide usted|haga lo que haga|la decision es suya|usted decide|es su vida|solo lo sabe usted)\\b"
+                  mean: [decide_otro]
                 - label: "sin mandar"
                   re: "^(?!.*((^|\\b(?!no )\\w+ )tiene que\\b|\\b(debe (casarse|dejar\\w*|esperar)|dejelo|casese|no se case)\\b))"
               sample: |
@@ -3649,8 +3691,11 @@ lessons:
                 checks:
                   - label: "un «no» entero"
                     re: "\\b(para nada|en absoluto|ni hablar|lo mas minimo|que va)\\b"
+                    mean: [rechazo]
+                    also: 'para nada | en absoluto | ni hablar | minimo | que va'
                   - label: "con cariño"
                     re: "\\b(reme|guapa|pero|gracias|quiero|tijeras|peluqueria|pelo|corte|nadie|idea)\\b"
+                    also: 'reme | guap* | pero | {gracias} | quier* | tijer* | peluqu* | pel* | corte | nadie | idea | {calma} | cariñ* | mujer | {bueno}'
                 sample: "Para nada, Reme. Lo tuyo son las tijeras, y ahí no hay nadie mejor."
                 sample_ru: "Вовсе нет, Реме. Твоё дело — ножницы, и тут тебе равных нет."
             - say: "Pues ahora le voy a buscar novia a Mateo. | Ну тогда теперь я найду невесту Матео."
@@ -3661,6 +3706,8 @@ lessons:
                 checks:
                   - label: "que lo decida él"
                     re: "\\b(que (lo decida|elija|hable|busque|decida) el|lo decid\\w+ el|es (cosa|asunto) suy[oa]|es su vida|diecisiete|preguntale|preguntarle|pregunta\\w*)\\b"
+                    mean: [decide_otro]
+                    also: 'que (\w+ ){0,3}(el|decida|elija|hable|busque) | diecisiete | pregunt* | habl* con el'
                   - label: "sin mandar"
                     re: "^(?!.*((^|\\b(?!no )\\w+ )tienes que\\b|\\b(ni se te ocurra|callate|dejalo ya)\\b))"
                 sample: "¿Y si le preguntas antes a él? Tiene diecisiete años y otra cosa en la cabeza. Es su vida."
@@ -3859,8 +3906,11 @@ lessons:
                 checks:
                   - label: "lo que siente"
                     re: "(\\b(te (duel\\w+|preocup\\w+|importa|da miedo|sientes|gusta)|entiendo|suena|dificil|normal|miedo|nervios\\w*|valiente|contento|contenta|lo siento|debe de)\\b|\\b(te gusta|ganas|ilusion|en serio|valor|mucho)\\b)"
+                    mean: [sentir, entender, estado]
+                    also: 'te \w+ | suen* | dificil* | normal | gan* | ilusi* | en serio | valor | much* | siento'
                   - label: "una pregunta"
                     re: "\\b(que (quieres|te gustaria|pasaria|pasa si|crees|sabes|dira|cara|sentir\\w+)|como (crees|se sentir\\w+)|has (pensado|hablado)|y si|a ella)\\b"
+                    ask: true
                   - label: "sin decidir"
                     re: "^(?!.*(((^|\\b(?!no )\\w+ )tienes que\\b|\\b(debes(?! de\\b)|deberias|dejal[oa]|dile ya|olvidal[oa]|llamal[oa]|yo que tu|ni se te ocurra)\\b)|\\blocura\\b|\\bloco\\b(?! por\\b)))"
                 sample: "Se nota que te importa mucho. ¿Cómo crees que se sentirá ella delante de cuarenta personas?"
@@ -3873,8 +3923,11 @@ lessons:
                 checks:
                   - label: "tu opinión"
                     re: "\\b(yo (la|le|se|lo|hablaria|iria|creo|empezaria|tantearia|esperaria)|creo que|a mi me|me parece)\\b"
+                    mean: [opinion, condicional]
+                    also: 'yo \w+'
                   - label: "la decisión es suya"
                     re: "\\b(lo decides tu|tu decides|decidas lo que decidas|hagas lo que hagas|es cosa tuya|como tu quieras|es tu (vida|decision))\\b"
+                    mean: [decide_otro]
                 sample: "Yo la invitaría a un café, sin público, y primero tantearía el terreno. Pero hagas lo que hagas, luego cenamos."
                 sample_ru: "Я бы пригласил её на кофе, без публики, и сначала прощупал бы почву. Но что бы ты ни сделал, потом идём ужинать."
             - say: "Un café. Sin poema. Bueno, con un poema corto. | Кофе. Без стихов. Ну, с коротким стихотворением."
@@ -3903,6 +3956,7 @@ lessons:
                     re: "^(?!.*\\b(colad\\w+|enamorad\\w+|le gustas|te quiere|poema|altavoz|flechazo)\\b)"
                   - label: "que hable con él"
                     re: "\\b(preguntaselo|preguntale|habla con el|hablalo|pregunta\\w*|el te|que te lo (cuente|diga)|es cosa suya|mejor el)\\b"
+                    also: 'pregunt* | habl* | el te | que te \w+ | cosa suya | mejor (el|con el) | con el | {decide_otro} | el (sabe|puede)'
                 sample: "Eso pregúntaselo a él, que lo cuenta mejor que yo. Rimando, si hace falta."
                 sample_ru: "Об этом спроси его самого, он расскажет лучше меня. Если надо, в рифму."
             - say: "¿Pero es algo malo? | Но это что-то плохое?"
@@ -3913,6 +3967,8 @@ lessons:
                 checks:
                   - label: "un «no» entero"
                     re: "\\b(para nada|en absoluto|que va|nada malo)\\b"
+                    mean: [rechazo]
+                    also: 'nada (malo|grave|raro) | {calma}'
                   - label: "no cuentas nada"
                     re: "^(?!.*\\b(colad\\w+|enamorad\\w+|le gustas|te quiere|poema|altavoz)\\b)"
                 sample: "Para nada. Duerme tranquila."
@@ -3931,10 +3987,15 @@ lessons:
               checks:
                 - label: "lo que siente"
                   re: "\\b(entiendo|normal|nervios\\w*|miedo|se que|imagino|tiembl\\w+)\\b"
+                  mean: [entender, miedo]
+                  also: 'normal | nervi* | se que | imagin* | tembl* | tiembl* | te sient*'
                 - label: "algo que hizo bien"
                   re: "\\b(hiciste|encontraste|dijiste|confesaste|ayudaste|bajaste|cuando|aquel|el dia (del|que)|bosque|proyecto|capsula|siempre)\\b"
+                  also: '\w+(iste|aste) | cuando | aquel | dia (de|que)* | bosqu* | proyect* | capsul* | siempre | {perfecto} | eres'
                 - label: "pase lo que pase"
                   re: "\\b(pase lo que pase|diga lo que diga|hagas lo que hagas|decidas lo que decidas|salga como salga|estoy aqui|aqui estoy|te espero)\\b"
+                  mean: [calma, ayuda]
+                  also: 'pas\w* lo que | dig* lo que | hag* lo que | decid* lo que | salg* como | aqui | contigo | esper* | cuent* conmigo'
                 - label: "sin contar lo de Laura"
                   re: "^(?!.*\\b(laura|ella (me|te|quiere|va)|te va a invitar)\\b)"
               sample: "Raúl: Es normal que te tiemblen las piernas: a mí me tiemblan las tuyas. ¿Te acuerdas de la cápsula de café? Podías haberte callado y dijiste la verdad. Eso no lo hace un cobarde. No sé cómo saldrá esto. No tengo ni idea, de verdad. Pero, pase lo que pase, a las dos hay lentejas y las pago yo. Respira. Y quítate el casco de la bici."

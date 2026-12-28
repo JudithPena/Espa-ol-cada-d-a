@@ -237,10 +237,14 @@ lessons:
               checks:
                 - label: "empezar a…"
                   any: [empecé a, empezó a, empezamos a]
+                  also: '(empec|empez|comenc|comenz)\w+'
                 - label: "dejar de… или volver a…"
                   any: [dejé de, he dejado de, volví a, he vuelto a]
-                - label: "seguir + герундий: sigo…"
+                  mean: [ya_no]
+                  also: 'dej(e|o|amos|aba|ado) (de)? | (volvi|volvimos|he vuelto|hemos vuelto) a? | (he|hemos) (dejado|vuelto) | (otra vez|de nuevo)'
+                - label: 'что продолжаете: sigo…'
                   re: "\\b(sigo|seguimos|sigue)\\b \\w+(ando|iendo|yendo)\\b"
+                  mean: [todavia]
               sample: "Empecé a estudiar español hace dos años. Dejé de ir al gimnasio porque no tengo tiempo, pero volví a nadar el verano pasado. Sigo viviendo en Kiev."
               sample_ru: "Я начал учить испанский два года назад. Перестал ходить в спортзал, потому что нет времени, но прошлым летом снова начал плавать. Я всё ещё живу в Киеве."
     quiz:
@@ -399,8 +403,10 @@ lessons:
               checks:
                 - label: "сроки: desde… hasta…, durante…"
                   any: [desde, durante]
+                  mean: [duracion]
                 - label: "место: en una empresa, en un hotel…"
                   any: [en una, en un, en el, en la]
+                  mean: [lugar, trabajo]
               sample: "Desde 2015 hasta 2020 trabajé en un banco de Kiev. Durante dos años estudié español por las tardes. Desde 2021 trabajo en una empresa de turismo en Madrid."
               sample_ru: "С 2015 по 2020 год я работал в банке в Киеве. Два года по вечерам учил испанский. С 2021 года работаю в туристической компании в Мадриде."
     quiz:
@@ -508,8 +514,11 @@ lessons:
               checks:
                 - label: "что изучали: estudié…"
                   any: [estudié, estudio, la carrera, el instituto, el curso]
+                  mean: [estudios]
                 - label: "когда: en 2010, desde… hasta…, terminé…"
                   re: "\\b(19|20)\\d\\d\\b|\\bterminé\\b|\\bdesde\\b|\\bdurante\\b|\\bhace\\b"
+                  mean: [cuando_paso, duracion]
+                  also: 'termin* | acab* | gradu*'
               sample: "Estudié Matemáticas en la universidad de Odesa desde 2008 hasta 2013. Me gustaba mucho la carrera, pero el primer curso fue difícil: suspendí dos exámenes."
               sample_ru: "Я изучал математику в университете Одессы с 2008 по 2013 год. Учиться мне очень нравилось, но первый курс был трудным: я завалил два экзамена."
 
@@ -678,12 +687,17 @@ lessons:
               checks:
                 - label: "учёба: estudié…, la carrera, un curso…"
                   any: [estudié, la carrera, un curso, el instituto]
+                  mean: [estudios]
                 - label: "опыт и сроки: trabajé…, desde…, durante…"
                   any: [trabajé, desde, durante]
+                  mean: [pasado_yo, duracion]
                 - label: "сейчас: trabajo…, sigo…"
                   any: [trabajo, sigo, ahora]
+                  mean: [ahora]
+                  also: 'trabajo | estoy | soy | busco | estudio'
                 - label: "почему: me gustaría…, porque…"
                   any: [me gustaría, porque, por eso]
+                  mean: [motivo, deseo, fin]
               sample: "Me llamo Pablo y soy cocinero. Estudié en una escuela de cocina en Madrid desde 2012 hasta 2014. Después trabajé durante cuatro años en un hotel de Málaga. Desde 2019 trabajo en un restaurante del centro y sigo haciendo cursos de cocina. Soy responsable y me gusta aprender: por eso me gustaría trabajar en su restaurante."
               sample_ru: "Меня зовут Пабло, я повар. Учился в кулинарной школе в Мадриде с 2012 по 2014 год. Потом четыре года работал в гостинице в Малаге. С 2019 года работаю в ресторане в центре и продолжаю проходить кулинарные курсы. Я ответственный и люблю учиться, поэтому хотел бы работать в вашем ресторане."
 
@@ -737,6 +751,7 @@ lessons:
                 checks:
                   - label: "estudié…, la carrera, un curso…"
                     any: [estudié, la carrera, un curso, el instituto, la universidad]
+                    mean: [estudios]
                 sample: "Estudié la carrera de Historia en la universidad de Kiev."
                 sample_ru: "Я окончил исторический факультет Киевского университета."
             - say: "¿Y tiene experiencia como profesor? | А у вас есть опыт преподавания?"
@@ -756,6 +771,8 @@ lessons:
                 checks:
                   - label: "сейчас: sigo…, desde…, trabajo…"
                     any: [sigo, sigue, desde, trabajo, estudio, ahora]
+                    mean: [ahora]
+                    also: 'trabajo | estoy | soy | busco | estudio | llevo'
                 sample: "Ahora sigo estudiando español y trabajo en una tienda por la mañana."
                 sample_ru: "Сейчас продолжаю учить испанский и по утрам работаю в магазине."
             - say: "El trabajo es de cuatro a ocho. ¿Le viene bien? | Работа с четырёх до восьми. Вам удобно?"
@@ -782,10 +799,13 @@ lessons:
               checks:
                 - label: "Estudios"
                   any: [estudios, estudié, la carrera, el instituto, curso]
+                  mean: [estudios]
                 - label: "Experiencia: desde… hasta…"
                   any: [experiencia, desde, hasta, durante]
+                  mean: [trabajo, duracion]
                 - label: "Idiomas"
                   any: [idiomas, hablo, inglés, español, ucraniano]
+                  mean: [idiomas]
               sample: "Estudios: carrera de Historia, universidad de Kiev (2008–2013). Curso de español en Madrid (2022). Experiencia: profesor de historia en un instituto de Kiev, desde 2013 hasta 2021. Desde 2022: dependiente en una tienda de ropa en Madrid. Idiomas: ucraniano, inglés y español."
               sample_ru: "Образование: исторический факультет, Киевский университет (2008–2013). Курс испанского в Мадриде (2022). Опыт: учитель истории в школе в Киеве, с 2013 по 2021 год. С 2022 года — продавец в магазине одежды в Мадриде. Языки: украинский, английский и испанский."
 

@@ -260,8 +260,11 @@ lessons:
               checks:
                 - label: "искомый человек"
                   re: "\\b(busco|necesito|quiero) (\\w+ ){1,4}que\\b"
-                - label: "условия"
+                  mean: [busco_que]
+                - label: 'условия: que sea…, que no fume…'
                   re: "\\bque (\\w+ ){0,2}\\w*(a|e|an|en)\\b(.|\\n)*\\b(y|que|pero)\\b"
+                  mean: [condicion]
+                  times: 2
               sample: "Busco a alguien que no fume, que sepa cocinar y que no toque la trompeta. También necesito que le gusten los gatos. Hasta ahora no he encontrado a nadie que friegue los platos."
               sample_ru: "Ищу человека, который не курит, умеет готовить и не играет на трубе. Ещё нужно, чтобы он любил кошек. Пока не нашёл никого, кто мыл бы посуду."
 
@@ -845,8 +848,11 @@ lessons:
               checks:
                 - label: "выбор за гостем"
                   re: "\\b(lo que|cuando|donde|como|el que|todo lo que|con quien) (\\w+ )?(quieras|puedas|necesites|encuentres|digas|te guste|te apetezca)\\b"
+                  mean: [como_quieras]
                 - label: "ещё раз"
                   re: "\\b(quieras|puedas|necesites|encuentres|digas|guste|apetezca)\\b(.|\\n)*\\b(quieras|puedas|necesites|encuentres|digas|guste|apetezca)\\b"
+                  mean: [como_quieras]
+                  times: 2
               sample: "Come lo que encuentres en la nevera. Duerme donde quieras: en la cama, en el sofá o con el gato. Sal cuando quieras, pero vuelve antes de que cierren el portal. Y para lo que necesites, llámame."
               sample_ru: "Ешь что найдёшь в холодильнике. Спи где хочешь: на кровати, на диване или с котом. Выходи когда хочешь, но вернись, пока не закрыли подъезд. А если что понадобится, звони."
 
@@ -1440,8 +1446,10 @@ lessons:
                   re: "\\w+isim(o|a|os|as)\\b"
                 - label: "оценка"
                   any: ["ridículo", "ridícula", corriente, elegante, elegancia, anticuado, bonito, feo, original, precioso, caro]
-                - label: "три платья"
+                  mean: [gustar_ropa]
+                - label: 'какое платье: el primero, el rojo…'
                   any: [primero, segundo, tercero, "último", rojo, azul, verde, negro, blanco]
+                  also: '(el|la|este|ese|esta|esa) (primer|segund|tercer|ultim|otr|roj|azul|verd|negr|blanc|amarill|ros|gris|larg|cort|de)\w* | primer* | segund* | tercer* | ultim* | {color}'
               sample: "El primero es precioso, pero larguísimo: vas a barrer la calle. El segundo es normal y corriente, de los que se llevan al médico. Y el tercero… es feísimo. Eso sí, nadie va a olvidarte."
               sample_ru: "Первое прелестное, но длиннющее: будешь мести улицу. Второе самое обычное, в таких ходят к врачу. А третье… ужасно некрасивое. Но что есть, то есть: тебя никто не забудет."
 
@@ -2440,14 +2448,19 @@ lessons:
               checks:
                 - label: "вещь и ткань"
                   any: [lana, "algodón", seda, cuero, tela, vestido, abrigo, jersey, camisa, falda, chaqueta, botas, zapatos, pantalones, bufanda, chaleco]
+                  mean: [ropa, tejido, objeto]
                 - label: "прошлое"
                   re: "\\b\\w+(o|io|e|aba|ia|aron|ieron)\\b"
+                  mean: [pasado, imperfecto]
                 - label: "ничего подобного"
                   re: "\\bno (hay|tengo|conozco|encuentro|he encontrado) (a )?(nada|nadie|ningun|ninguna|otro|otra)\\b"
+                  mean: [sin_igual]
                 - label: "кому"
                   re: "\\b(alguien|dare|daria|regalare|dejare)\\b"
+                  mean: [dar_a]
                 - label: "как сидит или что сломано"
                   any: [aprieta, aprietan, queda, quedan, roto, rota, estropeado, estropeada, cremallera, "botón", botones, agujero, cintura]
+                  mean: [ropa_estado]
               sample: "Tengo un jersey de lana verde que era de mi padre. Lo compró en Irlanda en 1990, en una tienda que olía a oveja. Me queda grande, tiene un agujero en el codo y la lana pica. Mi hermana lo cosió dos veces y mi perro lo rompió tres. Pero no hay nada que abrigue así. Cuando me lo pongo, oigo a mi padre decir: «Cierra la puerta, que entra frío». Un día se lo daré a alguien que tenga siempre las manos frías."
               sample_ru: "У меня есть зелёный шерстяной свитер, который был папиным. Он купил его в Ирландии в 1990 году, в магазине, пахнувшем овцой. Мне он велик, на локте дыра, шерсть колется. Сестра зашивала его дважды, а собака рвала трижды. Но ничто так не греет. Когда я его надеваю, слышу, как папа говорит: «Закрой дверь, холод идёт». Когда-нибудь отдам его тому, у кого всегда холодные руки."
 
@@ -2672,8 +2685,11 @@ lessons:
                 checks:
                   - label: "искомая вещь"
                     re: "\\b(busco|necesito|quiero) (\\w+ ){1,4}que\\b"
+                    mean: [busco_que]
                   - label: "условие"
                     any: [abrigue, sea, tenga, pese, cueste, quede, caro, cara, barato]
+                    mean: [condicion]
+                    also: '(no )?(sea|sean|es|son) (muy |tan |demasiado )?(car[oa]s? | barat[oa]s? | {color} | {tejido}) | {tejido} | {color}'
                 sample: "Busco una chaqueta que abrigue y que no sea muy cara."
                 sample_ru: "Ищу куртку, чтобы грела и была не очень дорогой."
             - say: "Tengo este abrigo de lana. ¡Hecho a mano! | Есть вот это шерстяное пальто. Ручной работы!"
@@ -2697,8 +2713,11 @@ lessons:
                 checks:
                   - label: "цена"
                     re: "\\b(doy|treinta|treinta y cinco|cuarenta|contado|suelto)\\b"
+                    mean: [regatear]
                   - label: "довод"
                     any: [porque, anticuado, "botón", cremallera, estropeado, falta, roto, usado, contado, solo]
+                    mean: [motivo]
+                    also: 'anticuad[oa] | boton* | cremallera | estropead[oa] | falta* | rot[oa] | usad[oa] | contado | solo | viej[oa] | mancha* | no tengo mas | car[oa] | (es|esta) \w+'
                 sample: "Le doy cuarenta al contado, porque le falta un botón."
                 sample_ru: "Даю сорок наличными: тут не хватает пуговицы."
             - say: "¡Usted ha nacido para esto! Trato hecho. ¿Se lo envuelvo? | Вы рождены для этого! Договорились. Завернуть?"
@@ -2715,12 +2734,18 @@ lessons:
               checks:
                 - label: "искомая вещь"
                   re: "\\b(busco|necesito|quiero) (\\w+ ){1,5}que\\b"
+                  mean: [busco_que]
                 - label: "ничего не подошло"
                   re: "\\bno (hay|he visto|he encontrado|encuentro|tengo) (nada|ninguno|ninguna|ningun)\\b"
+                  mean: [sin_igual]
+                  also: 'no (me |nos )?(gusto|gustaba|sirve|servia|convencio|quedaba|era|eran) | demasiado | ya (he visto|vi) | {malo}'
                 - label: "деньги"
                   any: [euros, pagar, pago, contado, precio, fortuna]
+                  mean: [dinero]
+                  also: '\d+'
                 - label: "связь"
                   any: [llamad, llamadme, escribid, escribidme, "cuando queráis", "teléfono", chat]
+                  mean: [contactar]
               sample: "¡Hola, vecinos! Busco un reloj de pulsera antiguo que funcione, que no sea enorme y que no cueste una fortuna. Es para un amigo que siempre llega tarde. En el mercado no he encontrado nada que me guste: uno estaba estropeado y el otro andaba hacia atrás. Puedo pagar hasta cincuenta euros, al contado. Si alguien tiene uno en un cajón, llamadme cuando queráis. Vivo en el tercero B. ¡Gracias!"
               sample_ru: "Привет, соседи! Ищу старинные наручные часы: чтобы ходили, не были огромными и не стоили целое состояние. Это для друга, который вечно опаздывает. На рынке я не нашёл ничего, что бы мне понравилось: одни были сломаны, другие шли назад. Могу заплатить до пятидесяти евро, наличными. Если у кого-то такие лежат в ящике, звоните когда угодно. Я живу на четвёртом, квартира «Б». Спасибо!"
 

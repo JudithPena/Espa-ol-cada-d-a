@@ -237,8 +237,11 @@ lessons:
               checks:
                 - label: "инструкции: sigue, gira, toma, cruza, sal…"
                   re: "\\b(sigue|gira|toma|cruza|sal|ve|camina|pasa|baja|sube)\\b"
-                - label: "где: al lado de, enfrente de, entre, al final de, en la esquina…"
+                  mean: [orden_tu]
+                  also: 'tienes que | puedes | hay que'
+                - label: 'где: al lado de, enfrente de, entre…'
                   any: [al lado de, al lado del, enfrente de, enfrente del, entre, al final de, al final del, en la esquina, detrás de, delante de, cerca de]
+                  mean: [lugar]
               sample: "Sal de casa y gira a la derecha. Sigue todo recto hasta el semáforo y cruza la calle. El café está en la esquina, al lado del banco."
               sample_ru: "Выйди из дома и поверни направо. Иди прямо до светофора и перейди улицу. Кафе на углу, рядом с банком."
     quiz:
@@ -348,8 +351,11 @@ lessons:
               checks:
                 - label: "транспорт: toma la línea…, el autobús, el metro…"
                   any: [toma, línea, metro, autobús, tren, a pie, andando, en bici]
-                - label: "где выйти или пересесть: bájate, haz transbordo…"
+                  mean: [transporte]
+                  also: 'toma | linea | coge'
+                - label: 'где выйти или пересесть: bájate, transbordo…'
                   any: [bájate, baja, haz transbordo, transbordo, parada, para]
+                  also: 'baj* | cambi* | transbordo* | paradas? | estacion | directo | sal | para'
               sample: "Toma el metro, la línea tres, y bájate en la cuarta parada. No tienes que hacer transbordo. Desde allí, el centro está a cinco minutos andando."
               sample_ru: "Садись в метро на третью линию и выходи на четвёртой остановке. Пересадка не нужна. Оттуда до центра пять минут пешком."
     quiz:
@@ -523,10 +529,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "просьба на «ты»: ¿puedes…?, ¿te importa…?"
+                - label: 'просьба на «ты»: ¿puedes…?, ¿te importa…?'
                   any: [puedes, te importa]
+                  mean: [pedir_tu]
                 - label: "просьба на «вы»: ¿puede…?, ¿le importa…?"
                   any: [puede, le importa]
+                  mean: [pedir_usted]
               sample: "Pablo, ¿te importa cerrar la ventana? Hace frío. Perdone, ¿puede repetir, por favor? No le oigo bien."
               sample_ru: "Пабло, тебе не трудно закрыть окно? Холодно. Извините, повторите, пожалуйста? Я вас плохо слышу."
     quiz:
@@ -681,8 +689,10 @@ lessons:
               checks:
                 - label: "можно: se puede…"
                   any: [se puede, se pueden]
+                  mean: [permitido]
                 - label: "нельзя: no se puede…, está prohibido…"
                   any: [no se puede, no se pueden, prohibido]
+                  mean: [prohibido]
               sample: "En mi casa no se puede fumar. Se puede escuchar música, pero no muy alta después de las diez."
               sample_ru: "У меня дома курить нельзя. Музыку слушать можно, но после десяти — негромко."
     quiz:
@@ -835,10 +845,15 @@ lessons:
               checks:
                 - label: "спасибо"
                   any: [gracias]
+                  mean: [gracias]
                 - label: "когда приедете: a las…"
                   any: [a las, a la una]
+                  mean: [hora, cuando_sera]
+                  also: 'lleg(o|are|amos) | en \w+ minutos'
                 - label: "просьба: ¿puedes…?, ¿te importa…?"
                   any: [puedes, te importa, puedo]
+                  mean: [pedir_tu]
+                  also: 'puedo'
               sample: "¡Gracias, Olga! Llego a las siete. ¿Te importa salir al portal? Tengo una maleta muy grande."
               sample_ru: "Спасибо, Ольга! Приеду в семь. Тебе не трудно выйти к подъезду? У меня очень большой чемодан."
 
@@ -975,8 +990,10 @@ lessons:
                 format: "Sí, se puede: tome…"
                 words: [3, 30]
                 checks:
-                  - label: "se puede, tome, el autobús…"
+                  - label: 'транспорт или совет: tome…, el autobús…'
                     any: [se puede, puede, tome, autobús, línea, parada]
+                    mean: [transporte, orden_usted]
+                    also: 'puede* | tiene que | hay que | coja'
                 sample: "Sí, se puede: tome el autobús en esa parada y bájese en la tercera."
                 sample_ru: "Да, можно: садитесь на автобус на той остановке и выходите на третьей."
             - say: "¡Muchas gracias! Es usted muy amable. | Большое спасибо! Вы очень любезны."
@@ -993,10 +1010,15 @@ lessons:
               checks:
                 - label: "транспорт: toma…, línea, autobús, metro, andando…"
                   any: [toma, línea, metro, autobús, tren, andando, a pie, parada]
+                  mean: [transporte]
+                  also: 'toma | linea | parada | coge'
                 - label: "дорога: sigue, gira, cruza…"
                   re: "\\b(sigue|gira|cruza|toma|sal|camina|sube|baja|bájate|ve)\\b"
+                  mean: [orden_tu]
+                  also: 'tienes que | puedes | hay que'
                 - label: "ориентир: al lado de, enfrente de, en la esquina…"
                   any: [al lado de, al lado del, enfrente de, enfrente del, entre, al final de, al final del, en la esquina, detrás de, delante de, cerca de]
+                  mean: [lugar]
               sample: "Toma el metro, la línea uno, y bájate en la tercera parada. Al salir, gira a la izquierda y sigue todo recto hasta el semáforo. Cruza la avenida: mi casa está enfrente de un supermercado, al lado de un café. Toca el timbre del segundo A."
               sample_ru: "Садись в метро на первую линию и выходи на третьей остановке. На выходе поверни налево и иди прямо до светофора. Перейди проспект: мой дом напротив супермаркета, рядом с кафе. Позвони во второй А."
 
@@ -2154,11 +2176,15 @@ lessons:
               checks:
                 - label: "как было: era, había, vivía…"
                   re: "\\b\\w+(aba|abas|aban|ábamos)\\b|\\b(era|eras|eran|éramos|iba|ibas|iban|íbamos|había|tenía|tenían|teníamos|vivía|vivíamos|hacía|quería|podía|salía|comía|veía|veíamos|llovía|volvía|corría|bebía)\\b"
+                  mean: [imperfecto]
                 - label: "что случилось: fui, vi, empezó, pasó…"
                   any: [fui, fue, fuimos, estuve, tuve, hice, vi, vimos, empezó, pasó, conocí, encontré, perdí, llegué, me caí, nos quedamos, llovió]
-                - label: "сравнение: más / menos … que, tan … como"
+                  mean: [pasado]
+                - label: 'сравнение: más, menos, tan, mejor…'
                   re: "\\b(más|menos)\\b.*\\bque\\b|\\b(tan|tanto|tanta|tantos|tantas)\\b.*\\bcomo\\b|\\b(mejor|peor)\\b"
+                  mean: [comparacion]
                 - label: "совет на «ты»: visita, prueba, ve…"
                   re: "\\b(visita|prueba|ve|ven|haz|toma|come|mira|sube|pasea|lleva|busca|compra)\\b"
+                  mean: [orden_tu, consejo, recomendar]
               sample: "Cuando era pequeña, pasaba los veranos en el pueblo de mis abuelos. Era un pueblo muy tranquilo: había pocas casas, una plaza y muchos árboles. Un día, mientras jugaba con mis primos en la plaza, de repente empezó a llover y nos quedamos toda la tarde en casa de una vecina. Ahora el pueblo es más grande que antes y hay más tráfico, pero no es tan bonito como entonces. Si vas allí, visita la plaza y prueba el pan de la panadería: es el mejor del mundo."
               sample_ru: "Когда я была маленькой, я проводила лето в деревне у бабушки с дедушкой. Деревня была очень тихой: несколько домов, площадь и много деревьев. Однажды, когда мы с двоюродными братьями играли на площади, вдруг пошёл дождь, и мы весь вечер просидели у соседки. Теперь деревня больше, чем раньше, и машин больше, но она уже не такая красивая, как тогда. Если поедешь туда, сходи на площадь и попробуй хлеб из пекарни: он лучший в мире."

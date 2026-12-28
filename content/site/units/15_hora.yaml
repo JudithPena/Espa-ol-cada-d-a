@@ -898,10 +898,12 @@ lessons:
               format: "De lunes a viernes ... A las ... Los sábados ..."
               words: [8, 34]
               checks:
-                - label: "есть время (a las / al mediodía)"
+                - label: 'есть время (например, a las ocho)'
                   any: [las, mediodía]
+                  mean: [hora]
                 - label: "есть день недели"
                   any: [lunes, martes, miércoles, jueves, viernes, sábado, sábados, domingo, domingos]
+                  mean: [dia_semana]
               sample: "De lunes a viernes trabajo de nueve a seis. Al mediodía como con mis amigos. Los sábados estudio español a las diez de la mañana."
               sample_ru: "С понедельника по пятницу я работаю с девяти до шести. В полдень я обедаю с друзьями. По субботам я учу испанский в десять утра."
     allow: [correos, descanso]

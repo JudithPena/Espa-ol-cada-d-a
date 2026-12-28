@@ -82,7 +82,8 @@ def test_hydration_preserves_every_field_and_answer(deployed):
         for text in b['chapters'] + ([b['story']] if b.get('story') else []):
             data = read(out, text['_data']); text.clear(); text.update(data)
     common = read(out, shell.pop('resources')['common'])
-    shell['avatars'], shell['audio'], shell['forms'] = common['avatars'], common['audio'], common['forms']
+    for key in ('avatars', 'audio', 'forms', 'meanings'):
+        shell[key] = common[key]
     # Same external URLs for byte-identical images (including existing g/ art).
     from espanol.grammar import write_theory_illustrations
     write_theory_illustrations(full['grammar'], out)

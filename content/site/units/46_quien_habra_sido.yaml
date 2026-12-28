@@ -242,8 +242,9 @@ lessons:
               words: [8, 50]
               sentences: 2
               checks:
-                - label: "догадка будущим или deber de"
+                - label: 'догадка: será…, debe de…, quizás…'
                   re: "\\b(sera|estara|tendra|esperara|querra|vivira|trabajara|ira|debe de|vendra|viajara)\\b"
+                  mean: [duda, futuro]
               sample: "Será un turista. Estará nervioso porque su avión sale pronto. Debe de tener miedo a volar."
               sample_ru: "Наверное, турист. Он, должно быть, нервничает: скоро самолёт. Он, видимо, боится летать."
 
@@ -606,8 +607,10 @@ lessons:
               words: [6, 40]
               sentences: 2
               checks:
-                - label: "habrá + причастие"
+                - label: 'догадка: habrá + причастие, quizás…'
                   re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                  mean: [conjetura]
+                  also: 'estara* | vendra'
               sample: "Se habrá quedado sin batería. Habrá perdido el metro. Habrá quedado con otra persona y no se acuerda de mí."
               sample_ru: "Наверное, у неё села батарея. Опоздала на метро. Договорилась с кем-то другим и не помнит обо мне."
 
@@ -884,10 +887,12 @@ lessons:
               words: [10, 60]
               sentences: 2
               checks:
-                - label: "догадка о прошлом: habrá + причастие"
+                - label: 'догадка о прошлом: habrá + причастие, quizás…'
                   re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                  mean: [conjetura]
                 - label: "догадка о настоящем"
                   re: "\\b(estara|sera|tendra|debe de|deben de|querra)\\b"
+                  mean: [duda, futuro]
               sample: "Doña Carmen se habrá llevado el retrato en un taxi. Joaquín la habrá ayudado. Ahora estará en casa de su hermana."
               sample_ru: "Донья Кармен, наверное, увезла портрет на такси. Хоакин ей, должно быть, помог. Сейчас она, видимо, у сестры."
       - choose:
@@ -1714,12 +1719,17 @@ lessons:
               checks:
                 - label: "что случилось"
                   re: "\\b(desaparec\\w+|robaron|robo|rompi\\w+|perdi\\w*|paso)\\b"
-                - label: "догадка о прошлом: habrá + причастие"
+                  mean: [pasado, perfecto]
+                  also: 'falta* | no esta* | desaparec*'
+                - label: 'догадка о прошлом: habrá + причастие, quizás…'
                   re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                  mean: [conjetura]
                 - label: "догадка о настоящем"
                   re: "\\b(sera|seran|estara|tendra|debe de|deben de)\\b"
+                  mean: [duda]
                 - label: "ваше мнение"
                   any: [supongo, "por lo visto", "por lo que veo", "es probable", creo]
+                  mean: [opinion, duda]
               sample: "Ayer desapareció mi bocadillo de la nevera de la oficina. Por lo que veo, el ladrón conoce bien la cocina: no ha roto nada. Se lo habrá comido alguien del segundo piso, porque allí nunca hay comida. Debe de tener mucha hambre: también falta mi yogur. Supongo que el culpable es mi jefe, porque hoy está muy callado. Mañana pondré un bocadillo con mucho picante y lo sabré."
               sample_ru: "Вчера из холодильника в офисе пропал мой бутерброд. Как я вижу, вор хорошо знает кухню: он ничего не сломал. Его, наверное, съел кто-то с третьего этажа, там никогда нет еды. Он, должно быть, очень голоден: йогурта тоже нет. Полагаю, виноват мой начальник: сегодня он очень молчаливый. Завтра положу очень острый бутерброд и всё узнаю."
 
@@ -1908,6 +1918,7 @@ lessons:
                 checks:
                   - label: "догадка"
                     re: "\\b(sera|habra|debe de|seria|estaria)\\b"
+                    mean: [duda, condicional]
                 sample: "Será un amigo de Sara. Habrá venido a buscarla."
                 sample_ru: "Наверное, друг Сары. Пришёл, должно быть, за ней."
             - say: "Puede ser. Luego sonó un móvil y se fue a toda prisa. | Может быть. Потом зазвонил телефон, и он умчался."
@@ -1929,12 +1940,17 @@ lessons:
               checks:
                 - label: "велосипед нашёлся"
                   any: [bici, bicicleta]
+                  also: 'bici* | la (he|hemos|han) encontrado | la encontr* | aparec* | encontr*'
                 - label: "догадка о прошлом"
                   re: "\\bhabran? \\w+(ado|ido|to|cho|sto)\\b"
+                  mean: [conjetura]
                 - label: "догадка о настоящем"
                   re: "\\b(sera|estara|tendra|debe de)\\b"
+                  mean: [duda]
                 - label: "что сказал свидетель"
                   any: [vecino, "Ramón", vio, dice]
+                  mean: [dijo]
+                  also: 'vecin[oa] | vio | segun | (me|nos) (ha|han) (dicho|contado)'
               sample: "Sara, tengo buenas noticias: tu bici está en el patio, detrás del árbol. Hablé con don Ramón. Anoche, a las diez y cuarto, vio a un chico con gorra. Por lo visto, no era un ladrón: hay una nota que dice «Gracias. H.». Habrá necesitado la bici un momento y luego la habrá devuelto. ¿Quién será H.? Supongo que es Hugo, tu primo. Pregúntale."
               sample_ru: "Сара, хорошие новости: твой велосипед во дворе, за деревом. Я поговорил с доном Рамоном. Вчера в четверть одиннадцатого он видел парня в кепке. Похоже, это был не вор: там записка «Спасибо. H.». Наверное, ему на минуту понадобился велосипед, а потом он его вернул. Кто же такой H.? Полагаю, это Уго, твой двоюродный брат. Спроси его."
 

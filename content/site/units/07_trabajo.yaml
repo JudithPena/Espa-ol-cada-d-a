@@ -792,10 +792,12 @@ lessons:
               format: "Soy ... Trabajo en ... Estudio español."
               words: [5, 25]
               checks:
-                - label: "есть soy"
+                - label: 'кем вы работаете или на кого учитесь (например, soy…)'
                   any: [soy]
-                - label: "есть глагол работы или учёбы (trabajo / estudio)"
+                  also: 'trabajo (de|como) | estudi(o|ante) | somos'
+                - label: 'где работаете или учитесь (например, trabajo en…)'
                   any: [trabajo, estudio]
+                  mean: [ocupacion]
               sample: "Soy programador y trabajo en una oficina. También estudio español."
               sample_ru: "Я программист и работаю в офисе. Также я учу испанский."
 

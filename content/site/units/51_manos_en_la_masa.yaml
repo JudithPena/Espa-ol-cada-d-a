@@ -235,6 +235,7 @@ lessons:
                   re: "\\bse \\w+(a|e|an|en)\\b"
                 - label: "порядок"
                   any: [primero, "después", luego, "al final"]
+                  mean: [orden_primero, orden_luego]
               sample: "Primero se corta el pan y se pone en la tostadora. Después se pelan dos tomates y se mezclan con aceite y sal. Al final se pone todo encima del pan y se come de pie, porque es tarde."
               sample_ru: "Сначала режут хлеб и кладут в тостер. Потом чистят два помидора и смешивают с маслом и солью. В конце всё кладут на хлеб и едят стоя, потому что уже поздно."
 
@@ -814,8 +815,10 @@ lessons:
               checks:
                 - label: "доля"
                   re: "\\b(medio|media|mitad|tercio|cuarto|cuartos)\\b"
+                  mean: [partes]
                 - label: "что делают"
                   any: ["se pone", "se ponen", "se añade", "se añaden", basta, bastan, sobra, sobran]
+                  also: '(se|hay que|debes|deben|debemos|necesit\w*|tom\w*) (pon* | us* | necesit* | tom* | ech* | añad* | cog* | {infinitivo}) | bast* | sobr* | qued* | necesit* | hace* falta | pon* | us(a|amos|ad)'
               sample: "Se pone la mitad de todo: trescientos gramos de harina y un cuarto de litro de leche, más o menos. Con un huevo y medio basta. El medio huevo que sobra es para el gato."
               sample_ru: "Кладут половину всего: триста граммов муки и примерно четверть литра молока. Полутора яиц хватит. Оставшиеся пол-яйца — коту."
 
@@ -2167,10 +2170,14 @@ lessons:
                   re: "\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b"
                 - label: "количество"
                   re: "\\b(medio|media|kilo|kilos|litro|cuarto|cucharada|cucharadas|vaso|taza|tazas|dos|tres|cuatro|cinco|gramos)\\b"
+                  mean: [cantidad, partes]
+                  also: 'cuchar* | gramos | litros?'
                 - label: "порядок"
                   any: [primero, "después", luego, "a continuación", "al final"]
+                  mean: [orden_primero, orden_luego]
                 - label: "замена или секрет"
                   any: ["en lugar de", "en vez de", secreto, "se puede", "se pueden"]
+                  mean: [sustituir]
               sample: "Este plato lo hacía mi abuela cuando volvíamos del bosque. Se necesitan medio kilo de setas, tres patatas y una cebolla. Primero se lavan las setas y se cortan en trozos grandes. Después se fríe la cebolla y se añaden las setas. A continuación, se agregan las patatas y se tapa la sartén veinte minutos. Al final se pone un poco de nata. En lugar de nata, se puede poner yogur. El secreto: no se remueve demasiado."
               sample_ru: "Это блюдо бабушка готовила, когда мы возвращались из леса. Нужно полкило грибов, три картофелины и луковица. Сначала грибы моют и крупно режут. Потом жарят лук и добавляют грибы. Затем кладут картошку и накрывают сковороду на двадцать минут. В конце добавляют немного сливок. Вместо сливок можно йогурт. Секрет: не мешать слишком много."
 
@@ -2283,8 +2290,10 @@ lessons:
                 checks:
                   - label: "что есть"
                     any: [tengo, hay, queda, quedan]
+                    also: 'tenemos | tengo | hay | qued* | encontre | he encontrado | esta | estan'
                   - label: "чего нет"
                     any: ["no tengo", falta, faltan, "no hay", sin]
+                    mean: [no_hay]
                 sample: "Tengo arroz, tomates y un pollo. No tengo mariscos ni guisantes."
                 sample_ru: "Есть рис, помидоры и курица. Нет ни морепродуктов, ни горошка."
             - say: "No pasa nada. En lugar de mariscos, pon pollo. | Ничего. Вместо морепродуктов положи курицу."
@@ -2321,10 +2330,15 @@ lessons:
                   re: "\\bse \\w+(a|e|an|en)\\b(.|\\n)*\\bse \\w+(a|e|an|en)\\b"
                 - label: "количество"
                   re: "\\b(medio|media|kilo|litro|cuarto|cucharada|vaso|dos|tres|minutos)\\b"
+                  mean: [cantidad, partes]
+                  also: 'minutos | gramos'
                 - label: "замена"
                   any: ["en lugar de", "en vez de"]
+                  mean: [sustituir]
                 - label: "запрет"
                   re: "\\b(no (la |lo |se )?\\w+(es|as|a|e)|nunca)\\b"
+                  mean: [no_tu]
+                  also: 'no (\w+ ){0,3}\w+(a|e|an|en|ar|er|ir) | nunca | jamas'
               sample: "Se necesitan medio kilo de arroz, un pollo y dos tomates. Primero se corta el pollo y se fríe con los tomates. Después se añade el agua y, cuando hierve, se echa el arroz. En lugar de mariscos, yo puse pollo y judías. Se cuece dieciocho minutos. No la tapes y no la remuevas. Si huele un poco a quemado, no te asustes: es lo mejor."
               sample_ru: "Нужно полкило риса, курица и два помидора. Сначала режут курицу и жарят с помидорами. Потом добавляют воду, а когда закипит — рис. Вместо морепродуктов я положила курицу и фасоль. Варят восемнадцать минут. Не накрывай и не мешай. Если немного пахнет горелым, не пугайся: это самое вкусное."
 

@@ -215,6 +215,7 @@ lessons:
               checks:
                 - label: "se come, se celebra, se dice…"
                   re: "\\bse (come|comen|cena|celebra|celebran|dice|bebe|habla|hablan|toma|hace)\\b"
+                  mean: [se_impersonal]
               sample: "En Ucrania se come mucha sopa y mucho pan. Se cena a las siete. El Año Nuevo se celebra con toda la familia."
               sample_ru: "В Украине едят много супа и хлеба. Ужинают в семь. Новый год празднуют всей семьёй."
     quiz:
@@ -365,8 +366,10 @@ lessons:
               checks:
                 - label: "где: en el norte, en el centro, al sur de…"
                   any: [en el norte, en el sur, en el este, en el oeste, en el centro, al norte, al sur, al este, al oeste, en la costa]
-                - label: "жители: millones de habitantes"
+                  mean: [situacion]
+                - label: 'жители: … millones de habitantes'
                   any: [millones, millón, habitantes]
+                  mean: [poblacion]
               sample: "Ucrania está en el este de Europa. La capital, Kiev, está en el centro y tiene un río muy grande. En el sur hay costa y playas. Tiene más de treinta millones de habitantes."
               sample_ru: "Украина находится на востоке Европы. Столица, Киев, — в центре, через неё течёт большая река. На юге есть побережье и пляжи. Жителей — больше тридцати миллионов."
     quiz:
@@ -466,10 +469,12 @@ lessons:
               checks:
                 - label: "indefinido: empecé, fui…"
                   any: [empecé, fui, empezó, conocí, llegué, estudié]
+                  mean: [pasado_yo]
                 - label: "perfecto: he…, hemos…"
                   any: [he, hemos, ha]
                 - label: "планы: voy a…"
                   any: [voy a, vamos a, pienso, me gustaría]
+                  mean: [plan, futuro]
               sample: "Empecé a estudiar español hace dos años. Antes no sabía nada y tenía miedo de hablar. Este año he leído un libro en español y he hablado mucho con mis vecinos. El año que viene voy a hacer un examen de español."
               sample_ru: "Я начал учить испанский два года назад. Раньше я ничего не знал и боялся говорить. В этом году прочитал книгу на испанском и много говорил с соседями. В следующем году буду сдавать экзамен по испанскому."
     quiz:
@@ -664,8 +669,11 @@ lessons:
               checks:
                 - label: "сравнение: más / menos… que, tan… como, pero…"
                   any: [más, menos, tan, tanto, pero, también, tampoco, igual]
+                  mean: [comparacion]
+                  also: 'pero | tambien | tampoco | igual | parecid[oa]s? | en cambio | (no )?hay'
                 - label: "se come, se celebra…"
                   re: "\\bse (come|comen|celebra|celebran|dice|habla|bebe|cena)\\b"
+                  mean: [se_impersonal]
               sample: "México es mucho más grande que mi país, pero los dos tenemos montañas y playas. En Ucrania no se come tanto maíz: se come más pan. Nosotros también recordamos a nuestros muertos, pero es un día más triste."
               sample_ru: "Мексика намного больше моей страны, но и у нас есть горы и пляжи. В Украине едят не так много кукурузы — больше хлеба. Мы тоже вспоминаем умерших, но этот день у нас грустнее."
 
@@ -812,6 +820,7 @@ lessons:
                 checks:
                   - label: "где: en el este de…, al sur de…"
                     any: [en el norte, en el sur, en el este, en el oeste, en el centro, al norte, al sur, al este, al oeste, en la costa]
+                    mean: [situacion]
                 sample: "Mi país, Ucrania, está en el este de Europa."
                 sample_ru: "Моя страна, Украина, находится на востоке Европы."
             - say: "¿Y cuántos habitantes tiene? | А сколько в ней жителей?"
@@ -821,8 +830,9 @@ lessons:
                 format: "Tiene unos… millones de habitantes."
                 words: [3, 20]
                 checks:
-                  - label: "millones de habitantes"
+                  - label: 'сколько жителей: … millones de habitantes'
                     any: [millones de, millón de]
+                    mean: [poblacion]
                 sample: "Tiene más de treinta millones de habitantes."
                 sample_ru: "Больше тридцати миллионов жителей."
             - say: "¿Y qué se come en tu país? | А что едят в твоей стране?"
@@ -834,6 +844,7 @@ lessons:
                 checks:
                   - label: "se come, se toma…"
                     re: "\\bse (come|comen|toma|toman|bebe|beben|cena)\\b"
+                    mean: [se_impersonal, comida]
                 sample: "Se come mucha sopa y mucho pan, y se toma mucho té."
                 sample_ru: "Едят много супа и хлеба, пьют много чая."
             - say: "¡Qué interesante! ¿Y qué fiesta te gusta más? | Как интересно! А какой праздник тебе нравится больше всего?"
@@ -845,8 +856,11 @@ lessons:
                 checks:
                   - label: "se celebra…"
                     re: "\\bse celebran?\\b"
+                    mean: [se_impersonal, fiesta]
+                    also: 'celebr*'
                   - label: "в детстве: cuando era…, celebraba…"
                     any: [cuando era, de niño, de niña, de pequeño, de pequeña, celebraba, celebrábamos, íbamos, iba]
+                    mean: [antes, imperfecto]
                 sample: "Me gusta más el Año Nuevo. Se celebra en casa, con toda la familia y mucha comida. Cuando era pequeña, lo celebraba en casa de mis abuelos."
                 sample_ru: "Больше всего я люблю Новый год. Его празднуют дома, всей семьёй и с большим количеством еды. В детстве я встречала его у бабушки с дедушкой."
             - say: "Oye, Diego dice que en México no se dice «zumo». ¿Cómo se dice allí? | Слушай, Диего говорит, что в Мексике не говорят «zumo». А как там говорят?"
@@ -877,12 +891,16 @@ lessons:
               checks:
                 - label: "где: está en el…, al sur de…"
                   any: [en el norte, en el sur, en el este, en el oeste, en el centro, al norte, al sur, al este, al oeste, en la costa]
+                  mean: [situacion]
                 - label: "что принято: se come, se celebra…"
                   re: "\\bse (come|comen|celebra|celebran|dice|habla|bebe|cena|toma)\\b"
+                  mean: [se_impersonal]
                 - label: "прошлое: cuando era…, pasaba, fui…"
                   any: [cuando era, de niño, de niña, de pequeño, de pequeña, pasaba, vivía, iba, celebraba, fui, he estado, he visto]
+                  mean: [imperfecto, antes, pasado_yo]
                 - label: "совет: os recomiendo, tenéis que…"
                   any: [recomiendo, tenéis que, tienes que, tiene que, deberíais, deberías, podéis, hay que]
+                  mean: [recomendar, consejo, orden_vosotros]
               sample: "Mi país es Ucrania. Está en el este de Europa y tiene más de treinta millones de habitantes. La capital, Kiev, está en el centro y tiene un río enorme. En el sur hay costa y playas, y en el oeste, montañas. Se come mucha sopa, pan y patatas, y el Año Nuevo se celebra con toda la familia. Cuando era pequeña, pasaba los veranos en el pueblo de mis abuelos: nadaba en el río y comía fruta todo el día. Os recomiendo visitar Leópolis: es una ciudad antigua y muy especial."
               sample_ru: "Моя страна — Украина. Она находится на востоке Европы, в ней больше тридцати миллионов жителей. Столица, Киев, — в центре, через неё течёт огромная река. На юге есть побережье и пляжи, на западе — горы. Едят много супа, хлеба и картошки, а Новый год празднуют всей семьёй. В детстве я проводила лето в деревне у бабушки с дедушкой: купалась в реке и целый день ела фрукты. Советую съездить во Львов: это старинный и совершенно особенный город."
 

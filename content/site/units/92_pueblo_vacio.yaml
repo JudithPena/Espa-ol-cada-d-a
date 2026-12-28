@@ -261,12 +261,16 @@ lessons:
               words: [16, 105]
               sentences: 3
               checks:
-                - label: "ir + gerundio"
+                - label: 'что меняется понемногу: va cambiando…, cada vez más…'
                   re: "\\b(voy|vas|va|vamos|van|ha ido|han ido|iba|iban) \\w*(ando|iendo|yendo)\\b"
-                - label: "venir + gerundio, desde"
+                  also: '(voy|vas|va|vamos|van|ha ido|han ido|iba|iban) (\w+ ){0,3}?{gerundio} | poco a poco | cada vez (mas|menos)'
+                - label: 'что идёт издавна: viene cerrando…, desde hace años…'
                   re: "\\b(viene|vienen|venimos|vengo|venia|venian|lleva|llevan|llevamos|llevo) \\w*(ando|iendo|yendo)\\b"
+                  also: '(viene|vienen|venimos|vengo|venia|venian|lleva|llevan|llevamos|llevo) (\w+ ){0,5}?({gerundio}|sin) | desde \w+ | de toda la vida'
                 - label: seguir
                   re: "\\b(sig(o|ue|uen)|seguimos|seguia\\w*) (sin|\\w*(ando|iendo|yendo)|igual|ahi|alli|abiert\\w+|cerrad\\w+)\\b"
+                  mean: [todavia]
+                  also: 'sig* | segu* | igual | como siempre'
               sample: "En mi calle van cerrando las tiendas pequeñas: primero la de botones, luego la de radios. Los pisos vienen subiendo desde 2015. Lo único que sigue igual es la señora del segundo. Sigue mirando por la ventana y sigue sin gustarle nadie."
               sample_ru: "На моей улице понемногу закрываются маленькие магазины: сначала пуговичный, потом радиотовары. Квартиры дорожают с 2015 года. Неизменна только сеньора с третьего этажа. Она всё так же смотрит в окно, и ей по-прежнему никто не нравится."
       - recap:
@@ -649,12 +653,19 @@ lessons:
               checks:
                 - label: cifras
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
+                  also: '{cifra}'
+                  times: 2
                 - label: "qué ha cambiado"
                   re: "\\b(ha|han) (\\w+ado|\\w+ido|abierto|vuelto|hecho)\\b|\\bv(a|an|iene|ienen) \\w*(ando|iendo|yendo)\\b|\\bya (hay|no hay|tenemos)\\b|\\b(abre|cierra|vuelve)\\b"
+                  mean: [perfecto]
+                  also: '(va|van|viene|vienen) (\w+ ){0,3}?{gerundio} | ya | cambi* | abr* | cierr* | vuelv* | {ahora}'
                 - label: "la escuela"
                   re: "\\b(escuela|niñ\\w+|alumn\\w+|maestr\\w+|clase)\\b"
+                  also: 'escuel* | niñ* | alumn* | maestr* | clas* | coleg* | {estudios}'
                 - label: "qué sigue igual"
                   re: "\\bsig(ue|uen|o)\\b|\\bseguimos\\b|\\btodavia\\b"
+                  mean: [todavia]
+                  also: 'igual | como siempre | no ha cambiado'
               sample: "**2040.** 305 habitantes. En la escuela hay once niños y dos estufas. Ha vuelto el médico, los martes. Han abierto otra vez el segundo bar, que ahora se llama «El Tercero». La población viene creciendo desde hace veinte años. Sigue sin haber farmacia. La cobertura ha llegado al banco de la derecha."
               sample_ru: "**2040 год.** 305 жителей. В школе одиннадцать детей и две печки. Вернулся врач — по вторникам. Снова открылся второй бар, теперь он называется «Третий». Население растёт уже двадцать лет. Аптеки по-прежнему нет. Связь дотянулась до правой скамейки."
       - recap:
@@ -916,9 +927,11 @@ lessons:
               sentences: 3
               checks:
                 - label: "que + subjuntivo al principio"
-                  re: "^que\\b|\\bel hecho de que\\b|\\bque ((no|me|te|se|le|la|lo|los|las|mi|el|mis|tu|un|una|nadie|todos) )+\\w+"
+                  re: '^que|(^| )(el hecho de que|que ((no|me|te|se|le|la|lo|los|las|mi|el|mis|tu|un|una|nadie|todos|tanta|haya) )+\w+|(me|es|parece) (\w+ ){1,4}que)'
                 - label: "tu opinión"
                   re: "\\b(indigna\\w*|alegra\\w*|encanta\\w*|me parece\\w*|me (da|pone|hace|gusta|molesta|sorprende|preocupa)|es (indignante|injusto|una pena|genial|raro|absurdo|bonito)|no (lo )?entiendo)\\b"
+                  mean: [opinion, sentir]
+                  also: 'indign* | alegr* | encant* | me \w+ | es \w+ | no (lo )?entiend*'
                 - label: "dos opiniones por lo menos"
                   re: "\\bque\\b.*\\b(me|no|es|parece)\\b.*\\bque\\b.*\\b(me|no|es|parece)\\b"
               sample: "Que un café cueste tres euros en el aeropuerto me parece indignante. Que mi vecina me guarde los paquetes y nunca los abra me alegra la vida. El hecho de que todos los calcetines del mundo desaparezcan de uno en uno, no lo entiendo."
@@ -1560,10 +1573,15 @@ lessons:
                   re: "\\b(yo|me|mi)\\b.*\\b(yo|me|mi)\\b"
                 - label: "una idea sobre el otro"
                   re: "\\b(creo que|cree que|piensa que|seguro que|supongo que|prefiere|se aburr\\w+|no le gust\\w+|no me lo dijo|sera que)\\b"
+                  mean: [presentir, duda, opinion]
+                  also: 'cre* | piens* | pens* | segur* | prefier* | aburr* | le gust* | dij*'
                 - label: "en pasado"
                   re: "\\b(\\w+(aba|ia|aban|ian)|fue|dijo|vino|comio|pregunto|hizo|puso|estuvo|miro)\\b"
+                  mean: [pasado, imperfecto]
                 - label: "un detalle"
                   re: "\\b(movil|sopa|pan|plato|postre|silla|tele|jersey|foto|manos|pelo|cafe|tarta|llaves|puerta|croquet\\w+|paella|coche|radio)\\b"
+                  mean: [comida, objeto, ropa, mueble]
+                  also: 'movil | tele | foto* | man* | pel* | puert* | coch* | radio'
               sample: |
                 **El abuelo.** Vino mi nieto a cenar. Estuvo toda la noche mirando el móvil. Le puse la sopa de su abuela y no dijo nada. Creo que se aburre conmigo. La próxima vez pondré la tele.
                 **El nieto.** Cené con mi abuelo. Le hice doce fotos sin que se diera cuenta. La sopa sabía como la de mi abuela, y no pude decirlo porque se me cerró la garganta. No habló mucho. Creo que prefiere ver la tele.
@@ -1739,12 +1757,15 @@ lessons:
               words: [16, 105]
               sentences: 3
               checks:
-                - label: "no porque + subjuntivo"
+                - label: 'мнимая причина: no porque…, no es que…'
                   re: "\\bno( \\w+){0,6} porque (no |se |me |te |le |lo |la |nos |mi |el |los |las )*\\w+\\b"
-                - label: "sino porque"
+                  also: 'no (\w+ ){0,8}porque (\w+ ){0,4}\w+ | no es que (\w+ ){0,3}\w+ | no por \w+'
+                - label: 'настоящая причина: sino porque…, en realidad…'
                   re: "\\bsino porque\\b"
+                  also: 'sino | es que | en realidad | la (verdad|verdadera razon) | lo que pasa es que'
                 - label: "qué provoca o implica"
                   re: "\\b(implica|provoca|conlleva|acarrea|hace|provoco|hizo|consigue)( \\w+)? que\\b"
+                  also: '(implic|provoc|conllev|acarre|hac|hizo|consig|signific|supon|oblig|caus)\w* | por eso | asi que | tenemos que'
               sample: "Mi padre guarda todas las bolsas no porque sea ahorrador, como dice mi madre, sino porque una vez, en 1993, necesitó una y no la tenía. Vivir con él implica que haya una bolsa llena de bolsas en cada armario. Eso ha provocado que ya nadie abra los armarios."
               sample_ru: "Мой отец хранит все пакеты не потому, что он бережливый, как говорит мама, а потому, что однажды, в 1993 году, ему понадобился пакет, а его не было. Жить с ним — значит иметь в каждом шкафу пакет, полный пакетов. Из-за этого шкафы уже никто не открывает."
       - recap:
@@ -2139,10 +2160,15 @@ lessons:
               checks:
                 - label: "artículos numerados"
                   re: "\\b(1|uno|primero)\\b.*\\b(2|dos|segundo)\\b.*\\b(3|tres|tercero)\\b"
+                  also: '(1|uno|primer\w*|articulo).*(2|dos|segundo).*(3|tres|tercer\w*)'
                 - label: "una norma"
                   re: "\\b(se|nadie|todos?|prohibido|obligatorio|hay que|no|quien|el que|la que)\\b"
+                  mean: [prohibido, no_usted, consejo]
+                  also: 'se | nadie | tod* | obligat* | hay que | no | quien | (el|la) que | {futuro}'
                 - label: "la medida"
                   re: "\\b(medidas?|castigo|si no|si alguien|quien no|friega\\w*|pagara|perdera|cocinara|limpiara|sin postre|fregara)\\b"
+                  mean: [futuro]
+                  also: 'medid* | castig* | si (no|alguien) | quien no | freg* | frieg* | pag* | perd* | cocin* | limpi* | sin postre | mult*'
               sample: "Artículo 1. En esta casa nadie dice «ya voy» si no va. Artículo 2. El último que se acuesta apaga la luz y perdona a los demás. Artículo 3. El mando de la tele es de la abuela. Si alguien no respeta el estatuto, se tomarán medidas: una semana de cenas sin móvil."
               sample_ru: "Статья 1. В этом доме никто не говорит «иду-иду», если не идёт. Статья 2. Кто ложится последним, тот гасит свет и прощает остальных. Статья 3. Пульт от телевизора принадлежит бабушке. Если кто-то нарушит устав, будут приняты меры: неделя ужинов без телефона."
       - recap:
@@ -2345,10 +2371,15 @@ lessons:
               checks:
                 - label: "quién"
                   re: "\\b(mi|su) (abuela|madre|bisabuela|tia|suegra|vecina)\\b|\\babuela\\b"
+                  mean: [familia]
                 - label: "lo que no podía o escondía"
                   re: "\\b(no podia\\w*|no la dejaban|no estaba permitido|prohib\\w+|a escondidas|en secreto|sin permiso|no le dejaban|escond\\w+|sin que)\\b"
+                  mean: [prohibido]
+                  also: 'no (\w+ )?(podi* | dej* | permit*) | a escondidas | en secreto | sin (permiso|que|decir\w*) | escond* | ocult* | {imperfecto} | oblig*'
                 - label: "el cambio"
                   re: "\\b(hoy|ahora|ya no|desde entonces|sus nietas|mi hija|cambi\\w+)\\b"
+                  mean: [ahora]
+                  also: 'niet* | hij* | cambi* | desde entonces'
               sample: "Mi abuela aprendió a conducir a escondidas, en el campo, con el tractor del vecino. En su pueblo decían que una mujer al volante era un peligro. Mi abuelo no lo supo hasta que se puso enfermo una noche y ella lo llevó al hospital en veinte minutos. Hoy mi hija conduce un autobús. Lleva la foto del tractor en la cartera."
               sample_ru: "Бабушка научилась водить тайком, в поле, на соседском тракторе. В её деревне говорили, что женщина за рулём — это опасно. Дедушка узнал об этом, только когда ночью заболел и она довезла его до больницы за двадцать минут. Сейчас моя дочь водит автобус. В бумажнике у неё лежит фотография того трактора."
       - recap:
@@ -2780,8 +2811,12 @@ lessons:
                 checks:
                   - label: "la verdad"
                     re: "\\b(no (le|les|te|os) voy a mentir|larg\\w+|dur[oa]s?|frio|seis meses|nieve|nieva)\\b"
+                    mean: [verdad, malo, clima]
+                    also: 'no (\w+ ){0,3}ment* | larg* | dur* | frio | meses | niev*'
                   - label: "algo bueno"
                     re: "\\b(pero|estufa|lo que si|en cambio|chimenea|desayuno|vecinos|juntos|bonit\\w+|queso|sopa)\\b"
+                    mean: [contraste, bueno]
+                    also: 'estuf* | chimene* | desayun* | vecin* | junt* | ques* | sop* | hay | tenemos'
                 sample: "No les voy a mentir: son largos y duros. Pero la casa tiene estufa y nadie cena solo."
                 sample_ru: "Не буду врать: зимы длинные и суровые. Но в доме есть печка, и никто не ужинает в одиночку."
             - say: "¿Y crece el pueblo o se muere? He leído cosas en internet… | А деревня растёт или умирает? Я читала в интернете…"
@@ -2790,10 +2825,12 @@ lessons:
                 format: ""
                 words: [6, 40]
                 checks:
-                  - label: "la tendencia"
-                    re: "\\b(viene creciendo|va creciendo|lleva \\w+ anos creciendo|sigue creciendo|crece|crec\\w+|van llegando|vienen llegando|va llegando)\\b"
+                  - label: 'динамика: viene creciendo…, cada vez más…'
+                    re: '\b(viene creciendo|va creciendo|lleva \w+ años creciendo|sigue creciendo|crece|crec\w+|van llegando|vienen llegando|va llegando)\b'
+                    also: '(vien|va|van|llev|sig)\w* (\w+ ){0,5}?{gerundio} | crec* | sub* | aument* | lleg* | cada (vez|año) mas | increment* | cambi*'
                   - label: "un número"
                     re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
+                    mean: [cifra]
                 sample: "Es pequeño, pero viene creciendo desde 2020: hemos pasado de 191 a 212 vecinos."
                 sample_ru: "Она маленькая, но с 2020 года растёт: было 191 житель, стало 212."
             - say: "¿Me promete que mis hijos harán amigos? | А вы обещаете, что мои дети найдут друзей?"
@@ -2804,10 +2841,15 @@ lessons:
                 checks:
                   - label: "no lo prometes"
                     re: "\\b(no (se lo |te lo |lo |le |les )?(puedo|podemos|prometo|prometemos)|eso no)\\b"
+                    mean: [no_se]
+                    also: 'no (\w+ ){0,3}(puedo|podemos|promet* | garantiz* | asegur*) | eso no | depend* | {duda}'
                   - label: "lo que hay"
                     re: "\\b(hay|cuatro|niñ\\w+|escuela|maestra|clase)\\b"
+                    also: 'hay | cuatro | niñ* | escuel* | maestr* | clas* | tenemos | {cifra}'
                   - label: "una prueba"
                     re: "\\b(ven\\w*|vengan|visit\\w+|enero|fin de semana|prob\\w+|prueb\\w+|un dia|conozcan)\\b"
+                    mean: [invitar, propuesta, cuando_sera]
+                    also: 'ven* | visit* | prob* | prueb* | conozc*'
                 sample: "Eso no se lo puedo prometer. Hay cuatro niños con muchas ganas de ser cinco. Vengan un fin de semana de enero y lo ven."
                 sample_ru: "Этого я обещать не могу. Есть четверо детей, которым очень хочется, чтобы их стало пятеро. Приезжайте на выходные в январе и посмотрите."
             - say: "Yo iría. Y eso que ya vivo aquí. | Я бы поехала. Хотя я тут и так живу."
@@ -3092,10 +3134,12 @@ lessons:
                 format: ""
                 words: [6, 40]
                 checks:
-                  - label: "no porque"
+                  - label: 'мнимая причина: no porque…, no es que…'
                     re: "\\bno( \\w+){0,5} porque\\b"
-                  - label: "sino porque"
+                    also: 'no (\w+ ){0,8}porque | no es que | no por \w+'
+                  - label: 'настоящая причина: sino porque…, en realidad…'
                     re: "\\bsino porque\\b"
+                    also: 'sino | es que | en realidad | lo que pasa'
                 sample: "Dile: «Venimos no porque estés sola, sino porque os echamos de menos a ti y al río»."
                 sample_ru: "Скажи ей: «Мы едем не потому, что ты одна, а потому, что скучаем по тебе и по реке»."
             - say: "Lloraría. Hoy ha llamado y me ha dicho que tiene canas que cortar. ¿Tú crees que lo sabe? | Она бы заплакала. Сегодня звонила и сказала, что ей надо стричь чью-то седину. Думаешь, она знает?"
@@ -3106,8 +3150,12 @@ lessons:
                 checks:
                   - label: "lo que crees"
                     re: "\\b(creo que|seguro que|lo sabe|no lo sabe|me parece que|yo diria|sospecha|sabe)\\b"
+                    mean: [opinion, duda]
+                    also: 'segur* | lo sabe | no lo sabe | sospech* | sab*'
                   - label: "por qué"
                     re: "\\b(porque|fermina|chaqueta\\w*|lana|teje\\w*|pueblo|todo el mundo)\\b"
+                    mean: [motivo]
+                    also: 'fermin* | chaquet* | lan* | tej* | puebl* | todo el mundo | se not*'
                 sample: "Creo que lo sabe, porque Fermina está tejiendo seis chaquetas, y aquí nadie guarda un secreto."
                 sample_ru: "Думаю, знает: Фермина вяжет шесть кофт, а здесь никто не умеет хранить секреты."
             - say: "Entonces no digas nada. Que me lo diga ella. | Тогда молчи. Пусть она сама мне скажет."
@@ -3123,12 +3171,19 @@ lessons:
               checks:
                 - label: "qué cambió"
                   re: "\\bv(a|an|iene|ienen|enia|enian) \\w*(ando|iendo|yendo)\\b|\\bsig(ue|uen|uio|ue siendo)\\b|\\bseguia\\w*\\b|\\b(ha|habia) cambiado\\b|\\bcambio\\b"
-                - label: "no porque… sino porque"
+                  mean: [cambio]
+                  also: '(v(a|an|iene|ienen|enia|enian)|iba|iban|llev\w*) (\w+ ){0,3}?{gerundio} | sig* | segu* | cambi* | {ya_no} | {ahora}'
+                - label: 'мнимая и настоящая причина: no porque…, sino porque…'
                   re: "\\bno( \\w+){0,6} porque\\b.*\\bsino porque\\b"
+                  also: 'no (\w+ ){0,10}(porque|es que|por) .*(sino|pero|en realidad|la verdad) | dec(ia|ian) (\w+ ){0,3}que .*(pero|en realidad|la verdad) | {verdad}'
                 - label: "tu opinión"
                   re: "\\b(que \\w+ .*(alegra|gusta|parece|preocupa|encanta|emociona)|el hecho de que|me (alegra|gusta|parece|encanta|emociona|da) \\w+)\\b"
+                  mean: [opinion, sentir]
+                  also: 'el hecho de que | me \w+ | {entender}'
                 - label: "alguien concreto"
                   re: "\\b(mi (tio|tia|prim\\w|amig\\w|herman\\w|padre|madre|abuel\\w|vecin\\w)|se llama|un amigo|una amiga)\\b"
+                  mean: [persona, familia]
+                  also: 'se llam* | amig* | vecin* | prim*'
               sample: "Mi tía Carmen volvió de Suiza después de treinta años. Decía que volvía por el clima. Volvió no porque echara de menos el sol, sino porque una noche soñó en alemán y se asustó. Al principio seguía haciendo la cola como en Zúrich, y en la panadería la miraban con recelo. Va perdiendo la costumbre. El hecho de que todavía llegue puntual me parece un milagro."
               sample_ru: "Моя тётя Кармен вернулась из Швейцарии через тридцать лет. Говорила, что из-за климата. Вернулась она не потому, что скучала по солнцу, а потому, что однажды ночью увидела сон на немецком и испугалась. Сначала она всё ещё стояла в очереди, как в Цюрихе, и в булочной на неё смотрели с опаской. Понемногу отвыкает. То, что она до сих пор приходит вовремя, кажется мне чудом."
       - recap:
@@ -3382,16 +3437,26 @@ lessons:
               checks:
                 - label: cifras
                   re: "\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b.*\\b(\\d[\\d .,]*|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|veinte|treinta|cuarenta|cincuenta|sesenta|setenta|ochenta|noventa|cien|ciento|\\w*cientos|\\w*cientas|mil|millon|mitad|doble)\\b"
+                  also: '{cifra}'
+                  times: 2
                 - label: "dos años o fechas"
-                  re: "\\b(1[89]\\d\\d|20\\d\\d|hace \\w+ anos|en los (anos )?\\w+)\\b.*\\b(1[89]\\d\\d|20\\d\\d|hace \\w+ anos|en los (anos )?\\w+|hoy|ahora)\\b"
-                - label: "una tendencia"
-                  re: "\\b(v(a|an|iene|ienen|enia|enian)|llev(a|an)) (\\w+ anos )?\\w*(ando|iendo|yendo)\\b"
+                  re: '\b(1[89]\d\d|20\d\d|hace \w+ años|en los (años )?\w+)\b.*\b(1[89]\d\d|20\d\d|hace \w+ años|en los (años )?\w+|hoy|ahora)\b'
+                  also: '{epoca} | 1[89]\d\d | 20\d\d | hace (\w+ ){1,3}años | en los (años )?\w+ | hoy | ahora | de (niñ|pequeñ)[oa] | antes'
+                  times: 2
+                - label: 'динамика: van cerrando…, cada vez más…'
+                  re: '\b(v(a|an|iene|ienen|enia|enian)|llev(a|an)) (\w+ años )?\w*(ando|iendo|yendo)\b'
+                  also: '(v(a|an|iene|ienen|enia|enian)|llev(a|an)|sig(ue|uen)) (\w+ ){0,5}?{gerundio} | cada (vez|año) (mas|menos|hay) | poco a poco | (ha|han) (ido )?(subido|bajado|crecido|aumentado|disminuido|cambiado|cerrado|abierto)'
                 - label: "algo que sigue"
                   re: "\\bsig(ue|uen)\\b|\\bseguimos\\b|\\bseguia\\w*\\b"
-                - label: "no porque… sino porque"
+                  mean: [todavia]
+                  also: 'sig* | segu* | igual'
+                - label: 'мнимая и настоящая причина: no porque…, sino porque…'
                   re: "\\bno( \\w+){0,7} porque\\b.*\\bsino porque\\b"
+                  also: 'no (\w+ ){0,10}(porque|es que|por) .*(sino|pero|en realidad|la verdad) | {verdad}'
                 - label: "tu opinión"
                   re: "\\b(el hecho de que|me (alegra|gusta|parece|preocupa|encanta|da|sorprende|molesta)|que \\w+( \\w+){0,8} (me|es))\\b"
+                  mean: [opinion, sentir]
+                  also: 'hecho de que | me \w+'
               sample: |
                 **La playa de los Franceses.**
                 En mi playa hay un hombre que barre la arena a las siete de la mañana. La barre hacia el mar, y el mar se la devuelve. Llevan así desde 1988.
@@ -3586,8 +3651,12 @@ lessons:
                 checks:
                   - label: "lo malo primero"
                     re: "\\b(no (te|le|os) voy a mentir|no es (un|ningun) paraiso|no hay|invierno|frio|farmacia|cobertura|lej\\w+)\\b"
+                    mean: [malo, clima]
+                    also: 'no (hay|tenemos|tiene|queda|llega|funciona) | farmaci* | cobertur* | lej* | paraiso'
                   - label: "algo que sí hay"
                     re: "\\b(pero|lo que si|hay|en cambio)\\b"
+                    mean: [contraste]
+                    also: 'hay | tenemos | {bueno}'
                 sample: "No te voy a mentir: no es un paraíso. No hay farmacia y el invierno dura seis meses. Lo que sí hay es tiempo."
                 sample_ru: "Врать не буду: это не рай. Аптеки нет, а зима длится полгода. Что здесь точно есть, так это время."
             - say: "Seis meses. Bueno, me gusta la nieve. ¿Y Noa? Tiene catorce años. ¿La necesitáis para la escuela? | Полгода. Ладно, снег я люблю. А Ноа? Ей четырнадцать. Она вам нужна для школы?"
@@ -3598,8 +3667,11 @@ lessons:
                 checks:
                   - label: "la escuela no es para ella"
                     re: "\\b(no|hasta los doce|pequeñ\\w+|solo|primaria)\\b"
+                    also: 'no | hasta | pequeñ* | solo | primari* | niñ* | menor*'
                   - label: "el instituto"
                     re: "\\b(instituto|autobus|cuarenta|40|minutos|lejos)\\b"
+                    mean: [transporte, duracion]
+                    also: 'institut* | minut* | lejos | cuarenta | 40'
                 sample: "No, la escuela es hasta los doce. Noa iría al instituto en autobús: cuarenta minutos cada mañana."
                 sample_ru: "Нет, школа здесь до двенадцати лет. Ноа ездила бы в институт на автобусе: сорок минут каждое утро."
             - say: "Podías haberte callado eso. | Об этом ты мог бы и промолчать."
@@ -3608,10 +3680,12 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "no porque"
+                  - label: 'мнимая причина: no porque…, no es que…'
                     re: "\\bno( \\w+){0,6} porque\\b"
-                  - label: "sino porque"
+                    also: 'no (\w+ ){0,8}porque | no es que | no por \w+'
+                  - label: 'настоящая причина: sino porque…, en realidad…'
                     re: "\\bsino porque\\b"
+                    also: 'sino | es que | en realidad | lo que pasa'
                 sample: "Te lo digo no porque no quiera que vengáis, sino porque prefiero que os quedéis."
                 sample_ru: "Я говорю это не потому, что не хочу, чтобы вы приехали, а потому, что хочу, чтобы вы остались."
             - say: "Vaya. Es la primera vez que alguien intenta no venderme algo. Espera, que se pone Noa. | Ничего себе. Впервые кто-то старается мне ничего не продать. Подожди, даю трубку Ноа."
@@ -3629,6 +3703,7 @@ lessons:
                 checks:
                   - label: "la verdad"
                     re: "\\b(uno|mateo|diecisiete|17|poc[ao]s|casi nadie|solo)\\b"
+                    also: 'uno | un (niño|alumno|crio|chico) | mateo | diecisiete | 17 | poc* | casi | nadie | {cifra} | pocos | {no_se}'
                   - label: "sin prometer"
                     re: "^(?!.*\\b(te prometo que (haras|tendras)|seguro que (haras|tendras)|muchisimos amigos)\\b)"
                 sample: "En el pueblo, uno: Mateo, de diecisiete. En el instituto hay más gente, pero eso no te lo puedo prometer."
@@ -3641,8 +3716,12 @@ lessons:
                 checks:
                   - label: "una prueba"
                     re: "\\b(ven|venid|venga|vengais|fin de semana|enero|una semana|unos dias|prob\\w+|prueb\\w+|primero)\\b"
+                    mean: [invitar, propuesta]
+                    also: 'ven* | semana | dias | prob* | prueb* | primer* | visit*'
                   - label: "decide ella"
                     re: "\\b(decid\\w+|tu (diras|eliges|mandas|opinas)|si no te gusta|te vuelves|os volveis|sin prisa|no hace falta|depende de ti)\\b"
+                    mean: [decide_otro]
+                    also: 'decid* | si no te gust* | volv* | vuelv* | pris* | falta | depend* | opin*'
                 sample: "Venid un fin de semana de enero, con el peor tiempo. Si no te gusta, os volvéis y no pasa nada. Decides tú."
                 sample_ru: "Приезжайте на выходные в январе, в самую плохую погоду. Не понравится — вернётесь, ничего страшного. Решаешь ты."
             - say: "En enero. Con el peor tiempo. … Vale. Llevaré el telescopio. | В январе. В самую плохую погоду. … Ладно. Возьму телескоп."
@@ -3659,14 +3738,23 @@ lessons:
               checks:
                 - label: "lo que no hay"
                   re: "\\b(no hay|no tenemos|sin|sigue sin|faltan?)\\b"
+                  mean: [no_hay]
+                  also: 'no (hay|tenemos) | sin | falt*'
                 - label: "lo que hay"
                   re: "\\b(lo que si|hay|tenemos|tendreis)\\b"
+                  also: 'lo que si | hay | tenemos | tend* | {futuro} | encontr*'
                 - label: "qué deben traer"
                   re: "\\b(tra(ed|er|e|igais)|botas?|abrigo|ropa|jersey\\w*|telescopio|calcetines|guantes)\\b"
+                  mean: [ropa]
+                  also: 'tra* | bot* | telescopi* | llev*'
                 - label: "sin decidir todavía"
                   re: "\\b(no hace falta|decid\\w+|sin prisa|despues|todavia no|tranquil\\w+)\\b"
+                  mean: [calma]
+                  also: 'no (\w+ ){0,3}\w+ | decid* | pris* | despues | todavia no | tranquil*'
                 - label: "la visita"
                   re: "\\b(enero|fin de semana|viernes|sabado|os espera\\w*)\\b"
+                  mean: [cuando_sera]
+                  also: '{mes} | {dia_semana} | esper* | visit*'
               sample: "Hola, Rubén: Os esperamos el segundo fin de semana de enero. Hay dos camas, una chimenea y desayuno. No hay farmacia, así que traed lo que toméis. Sigue sin haber cobertura, menos en medio banco; el otro medio lo ocupa Óscar. Traed botas, calcetines de repuesto y el telescopio de Noa. No hace falta que decidáis nada. Primero, que nieve; después, que os aburráis un domingo por la tarde. Si el lunes todavía os gusta, hablamos. Un abrazo desde el hotel."
               sample_ru: "Привет, Рубен! Ждём вас во вторые выходные января. Есть две кровати, камин и завтрак. Аптеки нет, поэтому берите с собой то, что принимаете. Связи по-прежнему нет, кроме половины скамейки; вторую половину занимает Оскар. Захватите сапоги, запасные носки и телескоп Ноа. Решать ничего не нужно. Сначала пусть выпадет снег, потом поскучайте одно воскресенье после обеда. Если в понедельник вам всё ещё будет нравиться — поговорим. Обнимаем из отеля."
       - recap:

@@ -246,8 +246,10 @@ lessons:
               checks:
                 - label: "предложение: ¿Te apetece…?, ¿Por qué no…?, ¿Qué tal si…?, ¿Quieres…?"
                   any: [te apetece, por qué no, qué tal si, quieres]
+                  mean: [propuesta]
                 - label: "время: a las…"
                   any: [a las, a la una, por la mañana, por la tarde, por la noche]
+                  mean: [hora]
               sample: "¡Hola, Ana! ¿Te apetece ir a la playa el sábado? ¿Qué tal si quedamos a las diez en la estación?"
               sample_ru: "Привет, Ана! Хочешь в субботу на пляж? Может, встретимся в десять на вокзале?"
     quiz:
@@ -415,10 +417,13 @@ lessons:
               format: "Lo siento, el viernes no puedo: es que… ¿Te viene bien…?"
               words: [12, 60]
               checks:
-                - label: "извинение и причина: lo siento, es que…"
+                - label: 'причина: es que…, tengo que…'
                   any: [es que, porque]
+                  mean: [motivo, excusa]
                 - label: "новый день: ¿Te viene bien…?, ¿Qué tal…?, ¿Quedamos…?"
                   any: [te viene bien, qué tal, quedamos, por qué no]
+                  mean: [propuesta]
+                  also: '(estoy|estas|estare) libre | puedo el | me viene* bien | {dia_semana}'
               sample: "¡Hola, Marta! Lo siento, el viernes no puedo: es que tengo que trabajar hasta tarde. ¿Te viene bien el sábado? ¿Quedamos a las seis en la plaza?"
               sample_ru: "Привет, Марта! Извини, в пятницу не могу: мне нужно работать допоздна. Тебе удобно в субботу? Встретимся в шесть на площади?"
     quiz:
@@ -558,6 +563,7 @@ lessons:
               checks:
                 - label: "estoy + герундий"
                   re: "\\b(estoy|estamos)\\b \\w+(ando|iendo|yendo)\\b|\\bme estoy \\w+(ando|iendo)\\b"
+                  also: '(estoy|estamos|sigo) (\w+ ){0,3}?{gerundio}'
               sample: "Ahora mismo estoy cocinando y escuchando música. ¿Te llamo luego?"
               sample_ru: "Прямо сейчас я готовлю и слушаю музыку. Перезвонить тебе позже?"
     quiz:
@@ -766,8 +772,11 @@ lessons:
               checks:
                 - label: "можете или нет: puedo, no puedo, me viene bien…"
                   any: [puedo, no puedo, me viene bien, no me viene bien, de acuerdo, vale, genial, perfecto]
+                  mean: [de_acuerdo, rechazo]
+                  also: 'voy | ire | iremos | me apunto | me encantaria | podemos'
                 - label: "причина или план: es que…, ¿qué tal si…?, ¿por qué no…?"
                   any: [es que, porque, qué tal si, por qué no, te apetece, os apetece, quedamos]
+                  mean: [motivo, excusa, propuesta]
               sample: "¡Hola a todos! El sábado por la tarde no puedo: es que tengo que trabajar. ¿Por qué no quedamos el domingo? ¿Os apetece ir a la playa?"
               sample_ru: "Всем привет! В субботу после обеда не могу: мне нужно работать. Может, встретимся в воскресенье? Хотите на пляж?"
 
@@ -907,6 +916,7 @@ lessons:
                 checks:
                   - label: "estoy + герундий"
                     re: "\\b(estoy|estamos)\\b \\w+(ando|iendo|yendo)\\b|\\bme estoy \\w+(ando|iendo)\\b"
+                    also: '(estoy|estamos|sigo) (\w+ ){0,3}?{gerundio}'
                 sample: "Estoy en casa, estoy leyendo un libro."
                 sample_ru: "Я дома, читаю книгу."
             - say: "Oye, ¿te apetece hacer algo este fin de semana? | Слушай, хочешь чем-нибудь заняться в эти выходные?"
@@ -943,12 +953,17 @@ lessons:
               checks:
                 - label: "отказ: lo siento, no puedo…"
                   any: [lo siento, no puedo, qué pena]
+                  mean: [rechazo]
+                  also: 'que pena | me encantaria pero | otro dia | lastima'
                 - label: "причина: es que…"
                   any: [es que, porque]
+                  mean: [motivo, excusa]
                 - label: "новый план: ¿Qué tal si…?, ¿Por qué no…?, ¿Te viene bien…?"
                   any: [qué tal si, qué tal, por qué no, te viene bien, te apetece, quedamos]
+                  mean: [propuesta]
                 - label: "время: a las…"
                   any: [a las, a la una, por la mañana, por la tarde, por la noche]
+                  mean: [hora]
               sample: "¡Hola, Ana! Lo siento, el viernes no puedo: es que tengo que trabajar hasta las nueve. ¿Qué tal si vamos al cine el sábado? ¿Quedamos a las seis en la puerta del cine?"
               sample_ru: "Привет, Ана! Извини, в пятницу не могу: мне нужно работать до девяти. Может, сходим в кино в субботу? Встретимся в шесть у входа в кинотеатр?"
 

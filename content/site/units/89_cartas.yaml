@@ -267,10 +267,13 @@ lessons:
               checks:
                 - label: "qué pasó"
                   re: "\\b(un dia|una vez|en \\d+|hace \\w+|cuando|perdi|fui|conoci|llegue|me equivoque|entre|ayer|aquel)\\b"
+                  mean: [pasado, cuando_paso]
                 - label: "si + hubiera…"
                   re: "\\bhubi(era|ese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de (no )?haber\w* (\w+ )?{participio} | si (\w+ ){0,5}hub(ier|ies)\w+'
                 - label: "habría…"
                   re: "\\b(habria|habrias|habriamos|habrian|hubiera|hubiese)( \\w+)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: '(habria|habrias|habriamos|habrian|hubiera|hubiese|hubieran|hubieramos)( \w+){0,3}? {participio} | {condicional}'
               sample: "Hace nueve años me equivoqué de aula y entré en una clase de cerámica. Si hubiera leído bien el número de la puerta, habría estudiado contabilidad. Ahora tengo cuarenta tazas que no se tienen en pie y un marido que era el profesor."
               sample_ru: "Девять лет назад я ошиблась аудиторией и попала на занятие по керамике. Если бы я правильно прочитала номер на двери, я бы выучилась на бухгалтера. Теперь у меня сорок чашек, которые не стоят ровно, и муж, который был преподавателем."
       - recap:
@@ -610,12 +613,18 @@ lessons:
               checks:
                 - label: "por qué te vas"
                   re: "\\b(me voy|me fui|tengo que|porque|para (no|que)|sale|el (tren|avion|autobus))\\b"
+                  mean: [motivo, fin]
+                  also: 'me (voy|fui|marcho|he ido) | tengo que | sal* | tren | avion | autobus'
                 - label: "qué dejas"
                   re: "\\b(dejo|he dejado|te dejo|os dejo|hay|en la (nevera|mesa))\\b"
+                  also: '(te |os |le |les )?dej(o|e|amos|ado) | hay | en la (nevera|mesa) | ten(eis|es) | {comida}'
                 - label: "qué pides"
                   re: "\\b(te (pido|ruego)|os (pido|ruego)|por favor|no (abr|teng|toqu|llam)\\w+|cuida\\w*|riega\\w*|llama\\w*|escrib\\w+|avisa\\w*)\\b"
+                  mean: [peticion, imperativo, no_tu, pedir_que]
                 - label: "la despedida"
                   re: "\\b(un beso|besos|un abrazo|abrazos|con (todo|toda)|hasta|cuidate|cuidaos|vuestr[oa]|tu)\\b"
+                  mean: [despedida]
+                  also: 'con tod* | vuestr* | tuy[oa] | tu'
               sample: "Me voy sin despertarte: el tren sale a las seis y tú, a las seis, no eres persona. He dejado café hecho y el gato alimentado. Dirá que no: miente. Te ruego que no me llames antes de las nueve, porque lloraré, y en el vagón silencioso está prohibido. Un beso. Me he llevado tu paraguas."
               sample_ru: "Ухожу, не разбудив тебя: поезд в шесть, а ты в шесть не человек. Кофе сварен, кот накормлен. Он скажет, что нет: врёт. Умоляю, не звони мне до девяти, а то я заплачу, а в тихом вагоне это запрещено. Целую. Твой зонт я забрала."
       - recap:
@@ -848,10 +857,14 @@ lessons:
               checks:
                 - label: "ojalá hubiera…"
                   re: "\\bojala (no )?((me|te|se|lo|la|le|nos|los|las) ){0,2}hubi(era|ese)"
+                  also: 'ojala (\w+ ){0,3}hub(ier|ies)\w+'
                 - label: "debería o tendría que haber"
                   re: "\\b(deberia\\w*|tendria\\w* que|podria\\w*|habria\\w*|me (habria|hubiera) gustado)( haber\\w*)? \\w+"
+                  also: '(deberia|tendria|podria|habria|hubiera|debi|tuve|tenia)\w* (\w+ ){0,3}\w+ | me (habria|hubiera) \w+'
                 - label: "de qué hablas"
                   re: "\\b(padre|madre|abuel\\w+|hermano|hermana|amig\\w+|trabajo|escuela|universidad|examen|novi\\w+|casa|viaje|idioma|dinero|coche|piso|musica|piano|jefe|jefa|vecin\\w+|boda|fiesta|deporte)\\b"
+                  mean: [familia, trabajo, estudios, persona]
+                  also: 'idioma | dinero | coch* | piso | music* | piano | bod* | fiest* | deport* | exam* | viaj* | casa | {objeto}'
               sample: "Ojalá hubiera aprendido a nadar antes de comprar el barco. Debería haberle dicho a mi abuela que sus lentejas eran las mejores, y no «están bien». Y ojalá no hubiera limpiado tan bien la casa el primer día: ahora mi familia espera lo mismo cada sábado."
               sample_ru: "Жаль, что я не научился плавать до того, как купил лодку. Надо было сказать бабушке, что её чечевица лучшая, а не «нормально». И зря я так хорошо убрал дом в первый день: теперь семья ждёт того же каждую субботу."
       - recap:
@@ -1429,12 +1442,19 @@ lessons:
               checks:
                 - label: "a quién escribes"
                   re: "\\b(querid[oa]|hola|anselmo|adela|amig[oa]|estimad[oa]|te (escribo|cuento|explico))\\b"
+                  mean: [saludo]
+                  also: 'querid* | anselmo | adela | te (escribo|cuento|explico) | {orden_tu}'
                 - label: "qué es"
                   re: "\\b(es (como|un|una|cuando)|se llama|son|huele|sabe a|suena)\\b"
+                  also: 'es | se llama | son | huel* | sab* a | suen* | parec* | consiste | hay'
                 - label: "una comparación"
                   re: "\\b(como (si|cuando|un|una|el|la)|parece\\w*|igual que|mas \\w+ que|menos \\w+ que)\\b"
+                  mean: [comparacion]
+                  also: 'como (si|cuando|un|una|el|la) | parec* | igual que'
                 - label: "lo que echas en falta o sientes"
                   re: "\\b(echo (en falta|de menos)|me falta|nostalgi\\w+|recuerdo|me acuerdo|siento|me gusta|me gustaba|alegria|pena|feliz)\\b"
+                  mean: [sentir, recuerdo]
+                  also: 'ech* (en falta|de menos) | falt* | nostalg* | acuerd* | gust* | {gustos}'
               sample: "Querida Inés: Aquí hay una sopa fría que lleva remolacha y es rosa como un chicle. La primera vez da miedo. Es como si alguien hubiera metido el verano en la nevera y se le hubiera caído la pintura. Mi abuela la comía con patatas calientes, y decía que así se arreglaban los matrimonios: cada uno a su temperatura. La echo en falta. A la sopa también."
               sample_ru: "Дорогая Инес! У нас есть холодный суп со свёклой, розовый, как жвачка. Поначалу страшно. Будто кто-то засунул лето в холодильник и пролил туда краску. Бабушка ела его с горячей картошкой и говорила, что так и ладятся браки: каждый при своей температуре. Мне её не хватает. Супа тоже."
       - recap:
@@ -1555,8 +1575,11 @@ lessons:
                   re: "\\bde no haber sido por\\b"
                 - label: "no habría…"
                   re: "\\b(habria|hubiera|hubiese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                 - label: "qué pasó de verdad"
-                  re: "\\b(me (dijo|llevo|presento|enseno|dejo|ayudo|quede|obligo|presto|llamo|regalo|hizo)|fui|conoci|entre|empece|aprendi|encontre|perdi|tuve|se (rompio|paro|estropeo)|ahora|desde entonces|aquel|un dia)\\b"
+                  re: '\b(me (dijo|llevo|presento|enseñó|dejo|ayudo|quede|obligo|presto|llamo|regalo|hizo)|fui|conoci|entre|empece|aprendi|encontre|perdi|tuve|se (rompio|paro|estropeo)|ahora|desde entonces|aquel|un dia)\b'
+                  mean: [pasado, cuando_paso]
+                  also: 'ahora | desde entonces'
               sample: "De no haber sido por mi vecina Pepa, nunca habría aprendido a tocar el acordeón. Un día me lo prestó «para una semana» y se mudó a Cuba. Lo toco mal, pero cada noche. De no haberlo tocado tan mal, mis otros vecinos no habrían puesto ventanas nuevas."
               sample_ru: "Если бы не моя соседка Пепа, я бы никогда не научился играть на аккордеоне. Однажды она одолжила его мне «на недельку» и переехала на Кубу. Играю плохо, зато каждый вечер. Играй я получше, остальные соседи не поставили бы новые окна."
       - recap:
@@ -2028,12 +2051,17 @@ lessons:
               checks:
                 - label: "el miedo de Rosario"
                   re: "\\b(rosario|ella|gobernanta)\\b.*\\b(carcel|peligro|guerra|1944|detuv\\w+|deten\\w+|verguenza|preguntas|policia|mied\\w+)\\b"
+                  also: 'rosario .*({miedo}|carcel|peligro|guerra|1944|det\w+|vergüenza|pregunt\w*|policia|proteg\w*|castig\w*|perd\w*|matar\w*|denunc\w*) | (ella|gobernanta) .*({miedo}|carcel|peligro|guerra)'
                 - label: "el miedo de Pilar"
                   re: "\\b(perder\\w*|sol[ao]|querer\\w*|queria|enamorad\\w+|quisiera|amor|cine|irse|se fuera|marchar\\w*)\\b"
+                  also: 'perd* | sol[oa] | quer* | enamor* | quisier* | amor | cine | ir(se)? | se fuer* | march* | abandon* | dej*'
                 - label: "cuál entiendes"
                   re: "\\b(entiendo|comprendo|me parece|creo)\\b"
+                  mean: [entender, opinion]
+                  also: 'comprend* | me parece | prefier*'
                 - label: "si yo hubiera…"
                   re: "\\bsi (yo )?(las |los )?(hubiera|hubiese)"
+                  also: 'si (\w+ ){0,4}hub(ier|ies)\w+'
               sample: "Rosario tenía miedo de la cárcel, y no era para ella: era para él. Pilar tenía miedo de quedarse sola con su café. Entiendo mejor el segundo, porque no lleva uniforme y se parece a los míos. Si yo hubiera encontrado las cartas, las habría dado el primer día. Eso digo hoy, sentado y sin entradas para el cine."
               sample_ru: "Росарио боялась тюрьмы, и не для себя, а для него. Пилар боялась остаться одна со своим кофе. Второй страх мне понятнее: он не носит мундира и похож на мои. Если бы я нашёл письма, отдал бы в первый же день. Это я говорю сегодня, сидя, и без билетов в кино."
       - recap:
@@ -2176,8 +2204,12 @@ lessons:
                 checks:
                   - label: "gracias por la verdad"
                     re: "\\b(gracias|te agradezco|me alegro de que|menos mal que)\\b"
+                    mean: [gracias]
+                    also: 'me alegr* | menos mal | por (contarmelo|decirmelo)'
                   - label: "lo que duele"
                     re: "\\b(me (duele|dolio|ha dolido|molesta|da (pena|rabia|igual))|duele|taza|silencio|callar\\w*|dijeras|decir\\w*)\\b"
+                    mean: [sentir]
+                    also: 'me (duel* | dol* | ha dolido | molest* | da* | enfad*) | duel* | taza | silenc* | call* | dij* | dec*'
                 sample: "Gracias por decírmelo. La taza me da igual. Me duele que te callaras seis meses."
                 sample_ru: "Спасибо, что сказал. Чашка — ерунда. Мне больно, что ты полгода молчал."
             - say: "Me daba vergüenza. Cada día era peor. ¿Me perdonas? | Мне было стыдно. С каждым днём всё хуже. Ты меня простишь?"
@@ -2188,8 +2220,12 @@ lessons:
                 checks:
                   - label: "tu decisión"
                     re: "\\b(te perdono|perdonad\\w+|no te (perdono|guardo)|no puedo perdonarte|necesito (tiempo|pensar\\w*|unos)|todavia no|claro que si|esta olvidad\\w+)\\b"
+                    mean: [perdon]
+                    also: 'te perdon* | no (\w+ ){0,3}(perdon* | guard*) | necesit* | todavia no | claro | olvid* | {calma} | {de_acuerdo}'
                   - label: "por qué"
                     re: "\\b(porque|por|pero|ya que|aunque|como|asi que|me (has|contaste|dijiste)|es (solo )?una taza)\\b"
+                    mean: [motivo]
+                    also: 'por | pero | aunque | como | me \w+ | es (solo )?una | {contraste}'
                 sample: "Te perdono, porque me lo has contado tú y no la taza."
                 sample_ru: "Прощаю, потому что рассказал мне ты, а не чашка."
             - say: "¿Y si te lo hubiera dicho en marzo? | А если бы я сказал в марте?"
@@ -2215,12 +2251,20 @@ lessons:
               checks:
                 - label: "la verdad"
                   re: "\\b(gracias|le agradezco|valiente|valor)\\b"
+                  mean: [gracias]
+                  also: 'valient* | valor | honest*'
                 - label: "lo que duele"
                   re: "\\b(me (duele|dolio|ha dolido|da pena|entristece)|dolor|pena|triste|duele)\\b"
+                  mean: [sentir]
+                  also: 'duel* | dol* | pena | triste* | entristec*'
                 - label: "perdonas o no"
                   re: "\\b(la perdono|perdonar\\w*|le guardo|necesito tiempo|no soy yo quien)\\b"
+                  mean: [perdon]
+                  also: 'perdon* | guard* | necesit* | no soy yo'
                 - label: "por qué"
                   re: "\\b(porque|ya que|por (miedo|amor|haber)|pero|aunque|si (yo|no|hubiera|usted))\\b"
+                  mean: [motivo, contraste]
+                  also: 'por \w+ | si'
               sample: "Pilar, gracias por contarlo. Me duele por él, por cada café y por cada cartero. No soy yo quien tiene que perdonarla, pero no le guardo rencor, porque usted ha subido esa escalera veinte mil noches. Si se lo hubiera dicho, a lo mejor él se habría quedado. Eso ya no lo sabremos. Deme las pilas: hoy subo yo."
               sample_ru: "Пилар, спасибо, что рассказали. Мне больно за него, за каждый кофе и за каждого почтальона. Прощать вас должен не я, но зла я не держу: вы поднимались по этой лестнице двадцать тысяч ночей. Скажи вы ему, он, может быть, остался бы. Этого мы уже не узнаем. Давайте батарейки: сегодня поднимусь я."
       - recap:
@@ -2848,8 +2892,12 @@ lessons:
                 checks:
                   - label: "qué harías"
                     re: "\\b(yo (la|no|me|esperaria|lo|en tu)|la (abriria|leeria|dejaria|guardaria)|esperaria|abriria|leeria)\\b"
+                    mean: [condicional]
+                    also: 'yo | en (tu|su) lugar'
                   - label: "por qué"
                     re: "\\b(porque|para|asi|si no|por|cuando|ya que|hasta que)\\b"
+                    mean: [motivo, fin]
+                    also: 'asi | si no | por | cuando | hasta que'
                   - label: "decide ella"
                     re: "^(?!.*\\b(tienes que (abrirla|leerla)|abrela ya|debes abrirla)\\b)"
                 sample: "Yo esperaría un poco, porque es la última y después ya no habrá más. Pero es tu abuela."
@@ -2862,8 +2910,11 @@ lessons:
                 checks:
                   - label: "las otras cartas"
                     re: "\\b(relojes?|cen\\w+|caliente|luz|febrero|nieve|estufa|cartas?|olvid\\w+|estrellas|reproche|gabriel|contest\\w+)\\b"
+                    also: 'reloj* | cen* | calient* | luz | febrer* | niev* | estuf* | cart* | olvid* | estrell* | reproch* | gabriel | contest* | escrib* | {recuerdo}'
                   - label: "la tranquilizas"
                     re: "\\b(no (lo )?(creo|odiaba|puede|parece|te preocupes)|tranquila|quien (odia|escribe)|nadie|lo queria|queria|imposible)\\b"
+                    mean: [calma, rechazo, duda]
+                    also: 'no (paso|pasa|fue|era|hizo|hiciste|tienes|tiene) (\w+ )?\w+ | nadie'
                 sample: "No creo. Quien odia no te dice «come algo caliente»."
                 sample_ru: "Не думаю. Кто ненавидит, не пишет «съешь что-нибудь горячее»."
             - say: "Si ella hubiera sabido que él la esperaba… | Если бы она знала, что он её ждал…"
@@ -2888,12 +2939,18 @@ lessons:
               checks:
                 - label: "a quién"
                   re: "\\b(a (mi|un|una|el|la)|para|al|profesor\\w*|novi\\w+|amig\\w+|jef\\w+|vecin\\w+)\\b"
+                  mean: [persona, familia]
+                  also: '(a|para) (mi|un|una|el|la|tu|su|mis) \w+ | al \w+ | profes* | novi* | amig* | jef* | vecin*'
                 - label: "por qué no"
                   re: "\\b(porque|por (miedo|vergüenza|orgullo|pereza)|miedo|no me atrevi|vergüenza|me dio|no lo mande|olvide)\\b"
+                  mean: [motivo, miedo]
+                  also: 'por (miedo|verguenza|vergüenza|orgullo|pereza|falta|timid* | no) (\w+ )?\w* | vergüenz* | me dio | no (l[oa] )?(tuve|me atrevi|supe|encontre|pude|quise|sabia) | olvid*'
                 - label: "qué habría pasado"
                   re: "\\b(habria|hubiera|hubiese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                 - label: "ojalá o si hubiera"
                   re: "(\\bhubi(era|ese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b|\\bde haber(me|te|se|lo|la|los|las|nos|os|le|les)* \\w*(ado|ido|to|cho|so)\\b|\\b(deberia|tendria que) haber)"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | haber\w* (\w+ )?{participio} | ojala | si (\w+ ){0,5}hub(ier|ies)\w+'
               sample: "A los once años le escribí una carta a mi profesora de música. Decía: «No cante usted, que se nota». No la mandé por miedo. Si la hubiera mandado, me habría quedado sin recreo un mes, pero ella habría sabido por qué llorábamos. Ojalá se lo hubiera dicho mejor: era buenísima tocando el piano."
               sample_ru: "В одиннадцать лет я написал письмо учительнице музыки: «Не пойте, пожалуйста, это заметно». Не отправил от страха. Отправь я его, меня на месяц оставили бы без перемен, зато она знала бы, почему мы плакали. Жаль, что я не сказал ей это как-то получше: на пианино она играла прекрасно."
       - recap:
@@ -2979,16 +3036,25 @@ lessons:
                   re: "\\badela\\b"
                 - label: "por qué tan tarde"
                   re: "\\b(tarde|ochenta|82|pared|siglo|nunca llego|no (me )?llego|retraso|perdon\\w*|guard\\w+|escondi\\w+)\\b"
+                  mean: [perdon]
+                  also: 'tard* | ochenta | 82 | pared | siglo | nunca \w+ | no (me )?lleg* | retras* | guard* | escond* | añ*'
                 - label: "algo concreto de su carta"
-                  re: "\\b(estufa|cuadernos|escuela|estrellas|nino|pluma|febrero|rosario|montana|navidad|once|luz)\\b"
+                  re: '\b(estufa|cuadernos|escuela|estrellas|niño|pluma|febrero|rosario|montaña|navidad|once|luz)\b'
+                  also: 'estuf* | cuadern* | escuel* | estrell* | niñ* | plum* | febrer* | rosario | montañ* | navidad | once | luz | carta | niev*'
                 - label: "si hubiera…"
                   re: "(\\bhubi(era|ese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b|\\bde haber(me|te|se|lo|la|los|las|nos|os|le|les)* \\w*(ado|ido|to|cho|so)\\b)"
+                  also: 'hub(ier|ies)\w+ (\w+ ){0,3}?{participio} | de haber\w* (\w+ )?{participio} | si (\w+ ){0,5}hub(ier|ies)\w+'
                 - label: "habría…"
                   re: "\\b(habria|hubiera|hubiese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                 - label: "algo de hoy"
                   re: "\\b(hoy|ahora|todavia|ya no|sigue\\w*|nieta|hotel|ultimamente)\\b"
+                  mean: [ahora]
+                  also: 'niet* | hotel | ultimamente'
                 - label: "la despedida"
-                  re: "\\b(abrazos?|besos?|con (todo|toda|afecto|carino|mala|buena|mi|la)|tuy[oa]|suy[oa]|hasta|posdata|atentamente|gracias)\\b"
+                  re: '\b(abrazos?|besos?|con (todo|toda|afecto|cariño|mala|buena|mi|la)|tuy[oa]|suy[oa]|hasta|posdata|atentamente|gracias)\b'
+                  mean: [despedida, despedida_formal]
+                  also: 'tuy* | suy* | posdata | con \w+ | grac*'
               sample: |
                 Querida Adela:
                 No me conoces. Me llamo Nuria y soy la sobrina nieta de Anselmo. Tu carta ha tardado ochenta y dos años en bajar una escalera.
@@ -3255,6 +3321,7 @@ lessons:
                 checks:
                   - label: "una pregunta"
                     re: "\\b(que (te )?(dijeron|dijiste|paso|contestaste|querian)|por que|como|cuando|quien|cuanto|para que|es (verdad|cierto)|estas segura)\\b"
+                    ask: true
                   - label: "sin acusar"
                     re: "^(?!.*\\b(mentirosa|mala amiga|idiota|tonta|traidora|imbecil|vergüenza)\\b)"
                 sample: "Espera. ¿Qué te dijeron exactamente? ¿Y qué les contestaste?"
@@ -3267,8 +3334,12 @@ lessons:
                 checks:
                   - label: "el motivo"
                     re: "\\b(entiendo|comprendo|me imagino|imagino|se que|normal|lo pasabas|estabas)\\b"
+                    mean: [entender]
+                    also: 'imagin* | se que | normal | pas* | estabas'
                   - label: "lo que duele"
                     re: "\\b(me (duele|dolio|ha dolido|da rabia|enfada|habria gustado|molesta)|duele|dolor|decidieras|decidir por mi|era mi (vida|trabajo)|ojala|deberias|tendrias)\\b"
+                    mean: [sentir]
+                    also: 'me (\w+ )?(duel* | dol* | rabia | enfad* | gust* | molest*) | decid* | mi (vida|trabajo) | ojala | deberi* | tendri*'
                 sample: "Entiendo que tenías miedo. Pero me duele que decidieras por mí. Era mi vida."
                 sample_ru: "Я понимаю, что тебе было страшно. Но мне больно, что ты решила за меня. Это была моя жизнь."
             - say: "¿Te habrías ido? | Ты бы уехал?"
@@ -3288,8 +3359,12 @@ lessons:
                 checks:
                   - label: "tu decisión"
                     re: "\\b(te perdono|perdonad\\w+|no te (perdono|guardo)|no puedo( perdonarte)?|necesito (tiempo|pensar\\w*|unos)|todavia no|no lo se)\\b"
+                    mean: [perdon]
+                    also: 'te perdon* | no (\w+ ){0,3}(perdon* | guard* | puedo) | necesit* | todavia no | no l[oa] se | {no_se} | {de_acuerdo}'
                   - label: "por qué"
                     re: "\\b(porque|por|ya que|pero|aunque|como|si no|asi que)\\b"
+                    mean: [motivo, contraste]
+                    also: 'por | como | si no'
                 sample: "Todavía no. Necesito tiempo, porque hoy he perdido una ciudad y no quiero perder también a una amiga."
                 sample_ru: "Пока нет. Мне нужно время: сегодня я потерял целый город и не хочу потерять ещё и подругу."
             - say: "Vale. Me tomo el café. Está horrible. | Хорошо. Выпью кофе. Он ужасный."
@@ -3305,8 +3380,9 @@ lessons:
                 format: ""
                 words: [4, 40]
                 checks:
-                  - label: "un consejo tarde"
+                  - label: 'запоздалый совет: deberías haber…, ojalá me hubieras…'
                     re: "\\b((tendrias que|deberias|podrias) haber\\w*|ojala (me )?(lo )?hubi(eras|eses)|me habria gustado que|de haber\\w*)\\b"
+                    also: '(tendri|deberi|podri|debi|podi|teni)\w* (que )?(\w+ )?hab\w+ | ojala | me (habria|hubiera) \w+ | de haber* | {consejo}'
                 sample: "Tendrías que haberle dicho que me lo contara ella."
                 sample_ru: "Тебе надо было сказать ей, чтобы она сама мне рассказала."
             - say: "Ya. ¿Y tú qué habrías hecho en mi lugar? | Да. А ты бы что сделал на моём месте?"
@@ -3315,10 +3391,13 @@ lessons:
                 format: ""
                 words: [6, 50]
                 checks:
-                  - label: "habría…"
+                  - label: 'что сделали бы: habría…'
                     re: "\\b(habria|hubiera|hubiese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                    also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                   - label: "por qué"
                     re: "\\b(porque|para|asi|ya que|pero|aunque|si no|por)\\b"
+                    mean: [motivo, fin, contraste]
+                    also: 'asi | si no | por'
                 sample: "Yo, en tu lugar, habría hablado con Rocío otra vez, porque un secreto así pesa. Aunque, bueno, quizá también me habría callado."
                 sample_ru: "Я бы на твоём месте ещё раз поговорил с Мартой: такой секрет тяжело носить. Хотя, может, я бы тоже промолчал."
             - say: "Gracias. Mañana llevo yo el café. Caliente. | Спасибо. Завтра кофе за мной. Горячий."
@@ -3335,14 +3414,23 @@ lessons:
               checks:
                 - label: "la verdad"
                   re: "\\b(gracias|agradezco|valor|valiente|me (lo )?(contaste|dijiste|has contado))\\b"
+                  mean: [gracias]
+                  also: 'valor | valient* | me (lo )?(cont* | dij* | has)'
                 - label: "qué habría pasado"
                   re: "\\b(habria|hubiera|hubiese)(s|is|mos|n)? \\w*(ado|ido|to|cho|so)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
                 - label: "tu decisión"
                   re: "\\b(te perdono|perdon\\w+|no te guardo|necesito (tiempo|pensar\\w*|unos)|todavia no)\\b"
+                  mean: [perdon]
+                  also: 'perdon* | guard* | necesit* | todavia no'
                 - label: "por qué"
                   re: "\\b(porque|ya que|pero|aunque|por)\\b"
+                  mean: [motivo, contraste]
+                  also: 'por'
                 - label: "y ahora"
-                  re: "\\b(manana|hoy|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|ahora|esta (tarde|noche|semana)|llamame|te llamo|nos vemos|quedamos|vamos|cuando)\\b"
+                  re: '\b(mañana|hoy|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|ahora|esta (tarde|noche|semana)|llamame|te llamo|nos vemos|quedamos|vamos|cuando)\b'
+                  mean: [cuando_sera]
+                  also: 'llam* | nos vemos | qued* | vamos | cuando | {propuesta}'
               sample: "Rocío: Gracias por habérmelo contado. No he dormido, pero he pensado. Si me hubiera ido a Lisboa, no habría conocido a Diego ni habría aprendido a hacer pan. También habría visto el mar cada mañana, y eso todavía me duele. No te perdono del todo, porque la puerta era mía. Pero no te guardo rencor. El domingo voy a Lisboa, a verla. He sacado dos billetes. Tú llevas la maleta."
               sample_ru: "Марта! Спасибо, что рассказала. Я не спал, зато подумал. Уехай я в Лиссабон, не познакомился бы с Диего и не научился бы печь хлеб. Ещё я каждое утро видел бы море, и от этого до сих пор больно. Простить совсем пока не могу, ведь дверь была моя. Но зла не держу. В воскресенье еду в Лиссабон посмотреть на него. Я взял два билета. Чемодан несёшь ты."
       - recap:

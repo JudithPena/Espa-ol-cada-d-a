@@ -242,8 +242,11 @@ lessons:
               checks:
                 - label: "cuando + subjuntivo"
                   re: "\\bcuando (\\w+ )?(tenga|sepa|hable|cumpla|sea|este|aprenda|empiece|llegue|termine|pueda|vaya)\\b"
+                  mean: [cuando_subj]
                 - label: "что будет"
                   re: "\\b\\w+(re|ras|ra|remos|ran)\\b|\\bvoy a\\b"
+                  mean: [futuro]
+                  also: 'quiero | pienso | me gustaria'
               sample: "Cuando tenga vacaciones, dormiré tres días. Cuando sepa español, leeré el Quijote… o al menos el primer capítulo. Y cuando tenga ochenta años, aprenderé a bailar, porque ya no me dará vergüenza."
               sample_ru: "Когда у меня будет отпуск, я буду спать три дня. Когда выучу испанский, прочту «Дон Кихота»… или хотя бы первую главу. А когда мне будет восемьдесят, научусь танцевать: стесняться уже не буду."
 
@@ -656,8 +659,11 @@ lessons:
               checks:
                 - label: "привычка"
                   re: "\\b(cuando|siempre que) (llego|voy|viajo|visito|estoy)\\b"
+                  also: '(cuando|siempre que|cada vez que|al|si) (\w+ ){0,2}\w+(o|oy|amos|emos|imos|ar) | {habito}'
                 - label: "план"
                   re: "\\b(cuando|en cuanto) (llegue|vaya|este|viaje|baje)\\b"
+                  mean: [cuando_subj]
+                  also: '(al|nada mas) {infinitivo} | futuro'
               sample: "Cuando llego a una ciudad nueva, busco el mercado y me pierdo un rato. Cuando llegue a Madrid, iré primero al restaurante de Li. Aún no sé dónde está, pero huele desde lejos."
               sample_ru: "Когда я приезжаю в новый город, я ищу рынок и немного теряюсь. Когда приеду в Мадрид, первым делом пойду в ресторан Ли. Я ещё не знаю, где он, но пахнет издалека."
 
@@ -1221,12 +1227,17 @@ lessons:
               words: [10, 50]
               sentences: 3
               checks:
-                - label: "hasta que / antes de que"
+                - label: 'до чего или пока что: hasta que…, antes de que…'
                   re: "\\b(hasta que|antes de que)\\b"
+                  also: '(hasta|antes|mientras) (de )?(que )?\w+'
                 - label: "ещё один союз времени"
                   re: "\\b(cuando|en cuanto|despues de que|despues de|antes de)\\b"
+                  mean: [cuando_subj]
+                  also: '(cuando|despues|antes|en cuanto|mientras|siempre que|cada vez que|al|tan pronto como) (de )?(que )?\w+'
                 - label: "приказ"
                   re: "\\b(no \\w+|\\w+(lo|la|le|me)|come|cierra|abre|pon|dale|llama)\\b"
+                  mean: [orden_tu, no_tu]
+                  also: 'tienes que | hay que | debes | puedes'
               sample: "No le des de comer hasta que se siente. Cierra las ventanas antes de que anochezca, porque sale a cantar. Cuando se duerma, no te muevas: se enfada. Y llámame después de que coma."
               sample_ru: "Не корми его, пока не сядет. Закрой окна до темноты, потому что он уходит петь. Когда уснёт, не шевелись: сердится. И позвони мне, после того как он поест."
 
@@ -1959,14 +1970,21 @@ lessons:
               checks:
                 - label: "транспорт и маршрут"
                   any: [tren, "autobús", "avión", coche, "estación", aeropuerto, billete, "vía"]
+                  mean: [transporte]
+                  also: 'aeropuerto | billete* | via | viaj* | ruta | camino | salimos | sali'
                 - label: "что пошло не так"
                   any: [huelga, retraso, "retrasó", retrasaron, "perdí", perdimos, esperar, "esperé", espera, cancelaron, "se rompió", "tardé", tardamos]
+                  mean: [viaje_problema]
                 - label: "прошлое"
                   re: "\\b\\w+(e|i|o|amos|imos|aron|ieron|aba|ia)\\b"
-                - label: "как использовали время"
+                  mean: [pasado, imperfecto]
+                - label: 'как использовали время: aproveché…, comí…, leí…'
                   any: ["aproveché", aprovechamos, "recorrí", recorrimos, "disfruté", disfrutamos, "dormí", "comí", "conocí"]
+                  mean: [aprovechar]
                 - label: "планы с cuando / en cuanto"
                   re: "\\b(cuando|en cuanto|hasta que|antes de que) (\\w+ )?\\w+(e|en|es|a|an|as|emos|amos)\\b"
+                  mean: [cuando_subj]
+                  also: 'la proxima vez | al {infinitivo}'
               sample: "Lunes. Pensaba llegar a Bilbao a las cinco, pero retrasaron el tren tres horas. Dejé la maleta en la consigna y aproveché la espera para recorrer el centro. En una plaza conocí a una señora que esperaba el mismo tren. Me contó que ella siempre pierde el primero, por si acaso. Comimos churros y perdimos también el segundo. Ahora viajo en litera, encima de ella. En cuanto lleguemos, me presentará a su nieto. No sé si merece la pena, pero sonríe mucho."
               sample_ru: "Понедельник. Я собирался приехать в Бильбао в пять, но поезд задержали на три часа. Я оставил чемодан в камере хранения и использовал ожидание, чтобы обойти центр. На площади познакомился с сеньорой, которая ждала тот же поезд. Она рассказала, что на первый всегда опаздывает — на всякий случай. Мы поели чуррос и опоздали и на второй. Теперь я еду в купе, на полке над ней. Как только приедем, она познакомит меня с внуком. Не знаю, стоит ли оно того, но она много улыбается."
 
@@ -2189,8 +2207,11 @@ lessons:
                 checks:
                   - label: "решение"
                     any: [vale, cojo, tomo, "me quedo", prefiero, billete, compro, voy]
+                    mean: [de_acuerdo]
+                    also: 'coj* | tom* | qued* | prefier* | billete* | compr* | voy | quier* | esper*'
                   - label: "багаж"
                     any: [maleta, consigna, mochila, equipaje]
+                    mean: [equipaje]
                 sample: "Vale, deme un billete. Dejaré la maleta en la consigna hasta que salga el autobús."
                 sample_ru: "Хорошо, дайте билет. Оставлю чемодан в камере хранения до отправления автобуса."
             - say: "Muy bien. ¿Algo más? | Отлично. Что-нибудь ещё?"
@@ -2212,12 +2233,19 @@ lessons:
               checks:
                 - label: "что случилось"
                   any: [huelga, retraso, retrasado, "no sale", cancelado, cancelaron]
+                  mean: [viaje_problema]
+                  also: 'huelga | retras* | cancel*'
                 - label: "новый маршрут"
                   any: ["autobús", "avión", coche, "combinación", cambio]
-                - label: "союзы времени"
+                  mean: [transporte]
+                  also: 'combinacion | cambi* | otro (tren|vuelo) | voy (en|por) | alquil*'
+                - label: 'союзы времени: cuando…, en cuanto…, hasta que…'
                   re: "\\b(cuando|en cuanto|hasta que|antes de que) (\\w+ ){0,2}\\w+(e|en|es|a|an|as|emos|amos)\\b"
+                  mean: [cuando_subj]
+                  also: '(cuando|al|en cuanto|hasta|antes|despues|si) (de )?\w+'
                 - label: "сообщить"
                   any: [aviso, "avisaré", llamo, "llamaré", escribo, "escribiré"]
+                  mean: [avisar]
               sample: "Hola, Javier: Hay huelga y mi tren no sale. Voy en autobús, con un cambio en Zaragoza, y llegaré hacia las siete. En cuanto baje, te llamo. Si tardo, empezad sin mí, pero no decidáis nada hasta que llegue. Los papeles están en regla: te los mando ahora, por si acaso. No vengas a buscarme antes de que te avise: prefiero que duermas. ¡Y ten café preparado!"
               sample_ru: "Привет, Хавьер! Забастовка, мой поезд не идёт. Еду автобусом с пересадкой в Сарагосе, буду около семи. Как только выйду, позвоню. Если задержусь, начинайте без меня, но ничего не решайте, пока я не приеду. Документы в порядке: высылаю сейчас, на всякий случай. Не приезжай за мной, пока не сообщу: лучше поспи. И приготовь кофе!"
 

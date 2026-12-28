@@ -261,8 +261,11 @@ lessons:
               checks:
                 - label: "мера или упаковка: kilo, litro, docena, barra, lata, paquete, botella, trozo, gramos"
                   any: [kilo, kilos, litro, litros, docena, barra, barras, lata, latas, paquete, paquetes, botella, botellas, trozo, gramos]
+                  mean: [medida_de]
+                  also: '(kilo|litro|docena|lata|botella|paquete|bolsa|barra|caja|bote|tarro|gramo|trozo|manojo|carton|cuarto|racimo|red|loncha|rebanada|unidad)(s|es)? | media docena | medio (kilo|litro) | (dos|tres|cuatro|cinco|seis|diez) \w+s'
                 - label: "после меры — de + продукт"
                   re: "(kilo|kilos|gramos|litro|litros|docena|barra|barras|lata|latas|paquete|paquetes|botella|botellas|trozo) de \\w+"
+                  mean: [medida_de]
               sample: "Un kilo de patatas, medio kilo de tomates, una docena de huevos, dos litros de leche, una barra de pan y un trozo de queso."
               sample_ru: "Килограмм картошки, полкило помидоров, дюжина яиц, два литра молока, батон хлеба и кусок сыра."
     forms: [sin]
@@ -555,8 +558,9 @@ lessons:
               words: [6, 35]
               sentences: 2
               checks:
-                - label: "есть nada, nadie, ningún или ninguna"
+                - label: 'чего нет: no hay…, nada, ningún…'
                   any: [nada, nadie, ningún, ninguna, ninguno]
+                  mean: [no_hay]
               sample: "Hoy he comprado algo de fruta. En casa no tengo ningún limón y no hay nada de pan."
               sample_ru: "Сегодня я купил немного фруктов. Дома у меня нет ни одного лимона и совсем нет хлеба."
     quiz:
@@ -747,12 +751,15 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "есть hay или tengo"
+                - label: 'что есть: hay, tengo…'
                   any: [hay, tengo]
-                - label: "много или мало: mucho, poco, demasiado, suficiente"
+                  also: 'tenemos | quedan? | no hay | falta*'
+                - label: 'много или мало: mucho, poco, demasiado…'
                   any: [mucho, mucha, muchos, muchas, poco, poca, pocos, pocas, demasiado, demasiada, demasiados, demasiadas, suficiente]
+                  mean: [cantidad]
                 - label: "чего нет: no hay…, nada de…, ningún…"
                   any: [no hay, no tengo, nada de, ningún, ninguna]
+                  mean: [no_hay]
               sample: "En mi nevera hay mucha fruta y poca carne. Tengo suficiente leche, pero no hay nada de queso."
               sample_ru: "В моём холодильнике много фруктов и мало мяса. Молока достаточно, а сыра совсем нет."
     quiz:
@@ -862,10 +869,13 @@ lessons:
               checks:
                 - label: "где: en el mercado, en el supermercado, en la frutería…"
                   any: [mercado, supermercado, frutería, panadería, carnicería, pescadería, tienda]
+                  mean: [tiendas]
                 - label: "что покупаете: compro…"
                   any: [compro, compramos]
+                  mean: [comprar]
                 - label: "количество: kilo, litro, docena, barra, mucho, poco…"
                   any: [kilo, kilos, litro, litros, docena, barra, barras, paquete, lata, mucho, mucha, muchos, muchas, poco, poca, un poco de, algo de]
+                  mean: [cantidad]
               sample: "Hago la compra en el supermercado de mi barrio los sábados. Compro mucha fruta, dos litros de leche y una docena de huevos. El pan lo compro en la panadería. El supermercado es barato, pero hay demasiada gente."
               sample_ru: "Я хожу за продуктами в супермаркет своего района по субботам. Покупаю много фруктов, два литра молока и дюжину яиц. Хлеб беру в булочной. Супермаркет недорогой, но там слишком много людей."
 
@@ -1001,8 +1011,11 @@ lessons:
               checks:
                 - label: "просьба: ¿Puedes comprar…? или Necesitamos…"
                   any: [puedes comprar, puedes ir, necesitamos, necesito, hay que comprar, tienes que comprar]
-                - label: "количество + de + продукт"
+                  mean: [peticion, orden_tu]
+                  also: '(hace|hacen|nos|me) falta* | falta* | hay que | tienes que'
+                - label: 'количество: un kilo de…, dos…'
                   re: "(kilo|kilos|gramos|litro|litros|docena|barra|barras|lata|latas|paquete|paquetes|botella|botellas|trozo) de \\w+"
+                  mean: [medida_de, cifra]
               sample: "¡Hola, Ana! ¿Puedes comprar una barra de pan, un litro de leche, medio kilo de tomates y una docena de huevos? No hay nada en la nevera. ¡Gracias!"
               sample_ru: "Привет, Ана! Можешь купить батон хлеба, литр молока, полкило помидоров и дюжину яиц? В холодильнике ничего нет. Спасибо!"
 
@@ -2876,15 +2889,21 @@ lessons:
               words: [45, 130]
               sentences: 5
               checks:
-                - label: "куда и когда: fui / fuimos / estuve + день"
+                - label: 'куда ездили: fui, estuve…'
                   any: [fui, fuimos, estuve, estuvimos]
+                  mean: [donde_estuve]
                 - label: "день или время: el sábado, ayer, hace…"
                   any: [el sábado, el domingo, el viernes, ayer, anoche, el fin de semana, hace, la semana pasada, el mes pasado]
+                  mean: [cuando_paso]
                 - label: "как добирались: en tren, en coche, en avión…"
                   any: [en tren, en coche, en avión, en autobús, en metro, a pie, en bici]
+                  mean: [transporte]
                 - label: "оценка: fue…, me gustó…, me encantó…"
                   any: [fue, me gustó, me gustaron, me encantó, me encantaron, lo pasé, lo pasamos]
+                  mean: [pasarlo]
                 - label: "чего ещё не видели: todavía no… или nunca…"
                   any: [todavía no, nunca]
+                  mean: [aun_no]
+                  also: 'nunca'
               sample: "¡Hola, Ana! El sábado pasado fui a Toledo con mis amigos. Fuimos en tren y llegamos a las diez. Primero visitamos la catedral y después paseamos por el centro. Comimos en un restaurante pequeño y yo compré un recuerdo para mi madre. Fue un día genial: me encantó la ciudad. Todavía no he visto el museo y quiero volver. ¿Y tú? ¿Qué has hecho? Un abrazo."
               sample_ru: "Привет, Ана! В прошлую субботу я ездил в Толедо с друзьями. Мы поехали на поезде и приехали в десять. Сначала посетили собор, а потом гуляли по центру. Пообедали в маленьком ресторане, и я купил сувенир маме. День был отличный: город мне очень понравился. В музее я ещё не был, поэтому хочу вернуться. А ты? Что у тебя нового? Обнимаю."

@@ -319,11 +319,15 @@ lessons:
               sentences: 3
               checks:
                 - label: "si + -ra, dos veces"
-                  re: "\\bsi( \\w+){0,3} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b.*\\bsi( \\w+){0,3} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  re: '\bsi( \w+){0,8} \w+(ra|ras|ramos|ran|se|ses|semos|sen)\b.*\bsi( \w+){0,8} \w+(ra|ras|ramos|ran|se|ses|semos|sen)\b'
                 - label: "la forma en -ría, dos veces"
                   re: "\\b\\w+ria(s|mos|n)?\\b.*\\b\\w+ria(s|mos|n)?\\b"
+                  mean: [condicional]
+                  times: 2
                 - label: "tus tres situaciones"
                   re: "\\b(tarde|jardin|vecino|vecina|pianista|piano|flores|tomates|arbol|siesta|libre)\\b.*\\b(tarde|jardin|vecino|vecina|pianista|piano|flores|tomates|arbol|siesta|libre)\\b"
+                  also: 'tarde | jardin | vecin[oa] | pianist[ao]? | piano | flor* | tomat* | arbol* | siesta | libre | plant* | toc* | musica'
+                  times: 2
               sample: "Si tuviera una tarde libre, apagaría el teléfono y no se lo diría a nadie. Si tuviera un jardín, tendría también trabajo, así que preferiría un balcón. Si mi vecino fuera pianista, aprendería a bailar. Muy bajo."
               sample_ru: "Был бы у меня свободный вечер, я бы выключил телефон и никому об этом не сказал. Был бы сад — была бы и работа, так что лучше балкон. Был бы сосед пианистом, я бы научился танцевать. Очень тихо."
       - recap:
@@ -534,10 +538,15 @@ lessons:
               checks:
                 - label: "una palabra del dinero"
                   re: "\\b(prestamos?|hipotecas?|rentables?|beneficios?|balance|inversion(es)?|subvencion(es)?|inflacion|deudas?)\\b"
+                  mean: [dinero]
+                  also: 'prestamo* | hipoteca* | rentable* | beneficio* | balance | inversion* | invert* | inviert* | subvencion* | inflacion | deuda*'
                 - label: "sí o no"
                   re: "\\b(si|no|daria|prestaria|diria|dejaria)\\b"
+                  also: 'si | no | dari* | prestari* | diri* | dejari* | {condicional}'
                 - label: "una razón o una condición"
                   re: "\\b(porque|ya que|si|siempre que|con tal de que|a menos que|pero|asi que)\\b"
+                  mean: [motivo, contraste]
+                  also: 'si | siempre que | con tal de* | a menos que | asi que | {motivo_descripcion}'
               sample: "Yo le daría el préstamo, porque ya nos deben doscientos doce mil euros y otros cien mil casi no se notan. Pero solo si me invitara a cenar el día de la apertura."
               sample_ru: "Я бы дала ей кредит: нам уже должны двести двенадцать тысяч, и ещё сотня почти незаметна. Но только если бы она пригласила меня на ужин в день открытия."
       - recap:
@@ -864,10 +873,14 @@ lessons:
               checks:
                 - label: "tu decisión con -ría"
                   re: "\\b\\w+ria(s|mos|n)?\\b"
-                - label: "si + -ra"
+                  mean: [condicional]
+                - label: 'условие: si tuviera…, en su lugar…'
                   re: "\\bsi( \\w+){0,3} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: '{si_irreal} | (en (tu|su) lugar|yo que (ella|tu)|{condicional} (\w+ ){1,12}{condicional})'
                 - label: "una razón"
                   re: "\\b(porque|ya que|pero|trabajo|deuda|piano|puestos|dinero|vistas|aparcamiento|vecinos|hotel)\\b"
+                  mean: [motivo, contraste]
+                  also: 'trabajo | deuda | piano | puestos | dinero | vistas | aparcamiento | vecin* | {motivo_descripcion}'
               sample: "Si yo fuera Nuria, aceptaría el dinero y me iría a Zaragoza sin mirar atrás. Bueno, miraría una vez. Si viera el piano debajo de los coches, volvería y lo rechazaría."
               sample_ru: "Будь я Нурией, я бы взял деньги и уехал в Сарагосу не оглядываясь. Ну, один раз оглянулся бы. А если бы увидел рояль под машинами, вернулся бы и отказался."
       - recap:
@@ -1020,10 +1033,15 @@ lessons:
               checks:
                 - label: "yo que tú / en tu lugar / si + -ra"
                   re: "\\b(yo que tu|en tu lugar|si( \\w+){0,3} \\w+(ra|ras|ramos|ran))\\b"
-                - label: "dos verbos en -ba o -ía"
+                  also: 'yo que tu | en tu lugar | yo (\w+ ){0,3}\w+ria | si (yo )?(\w+ ){0,5}?(fuera|estuviera|{subj_pasado}) | {consejo}'
+                - label: 'два совета в разговорной форме: yo que tú, llamaba…, miraba…'
                   re: "\\b\\w+(aba|abas|ia|ias|iba|ibas)\\b.*\\b\\w+(aba|abas|ia|ias|iba|ibas)\\b"
+                  also: '{imperfecto} | {condicional} | {consejo} | {orden_tu}'
+                  times: 2
                 - label: "el hotel o el dinero"
                   re: "\\b(hotel|dinero|tejado|banco|nieve|llaves?|euros?|escalera|precio|noche|firm\\w+|compr\\w+)\\b"
+                  mean: [casa, dinero]
+                  also: 'hotel | tejado | niev* | llave* | escalera* | noche | firm* | compr* | reform* | obra* | licencia* | {trabajo}'
               sample: "Yo que tú, primero dormía allí una noche. Si oyeras ruidos, no firmaba nada. Y yo en tu lugar no miraba el tejado: mirabas y no comprabas."
               sample_ru: "На твоём месте я бы сначала там переночевала. Услышишь шум — ничего не подписывай. И на крышу я бы не смотрела: посмотришь — не купишь."
       - recap:
@@ -1295,10 +1313,14 @@ lessons:
               checks:
                 - label: "la cafetería"
                   re: "\\b(cafeteria|cafe|vistas|coches)\\b"
+                  also: 'cafeteria | cafe* | vista* | coche* | camarer* | mesa* | tarta* | barra'
                 - label: "el abono o el esquí"
                   re: "\\b(abono|esqui\\w*|nieve|toda la vida)\\b"
-                - label: "una idea con -ría o -ra"
+                  also: 'abono* | esqui* | niev* | toda la vida | pista* | temporada | mont*'
+                - label: 'идея в сослагательном: pondría…, si hubiera…'
                   re: "\\b(\\w+ria(s|mos|n)?|si( \\w+){0,3} \\w+(ra|ras|ramos|ran))\\b"
+                  mean: [condicional]
+                  also: '{si_irreal} | ojala'
               sample: "Cafetería: si el café costara lo mismo que en Zaragoza, vendría una vez. Con cuatrocientos coches delante, dos no. Abono: se lo regalaría a Martín. Si no se cayera, sería un milagro."
               sample_ru: "Кафе: если бы кофе стоил как в Сарагосе, я бы зашла один раз. С четырьмя сотнями машин перед глазами второго раза не будет. Абонемент: подарила бы Мартину. Если бы он не упал, это было бы чудо."
       - recap:
@@ -1503,10 +1525,14 @@ lessons:
               checks:
                 - label: "qué es"
                   re: "\\b(hotel|establecimiento|casa|edificio|habitaciones)\\b"
+                  also: 'hotel* | establecimiento | casa* | edificio | habitacion* | refugio | lugar | sitio | alojamiento'
                 - label: "para quién"
                   re: "\\b(para|quien|quienes|los que|gente|clientes|usted|personas|familias)\\b"
+                  mean: [fin, persona]
+                  also: 'quien(es)? | l[oa]s que | gente | client* | usted* | persona* | familia* | viajer* | pareja* | huesped*'
                 - label: "qué garantiza"
                   re: "\\b(garanti\\w+|promet\\w+|tendra|encontrara|ofrecemos|hay|seguro)\\b"
+                  also: 'garanti* | promet* | tendr* | encontr* | ofrec* | hay | segur* | {futuro} | asegur* | incluye'
               sample: "Somos un establecimiento de cuarenta habitaciones al final de una carretera estratégica. Es ideal para quien busca silencio y no tiene prisa por ducharse. Garantizamos la cena; el agua caliente la estamos hablando con Ignacio."
               sample_ru: "Мы — заведение на сорок номеров в конце стратегической дороги. Идеально для тех, кто ищет тишину и не торопится в душ. Ужин гарантируем; о горячей воде ведём переговоры с Игнасио."
       - recap:
@@ -1669,10 +1695,15 @@ lessons:
               checks:
                 - label: "habré + participio, dos veces"
                   re: "\\b(habre|habras|habra|habremos|habreis|habran)\\b \\w+.*\\b(habre|habras|habra|habremos|habreis|habran)\\b \\w+"
+                  also: 'hab(re|ras|ra|remos|reis|ran) (\w+ ){0,3}?{participio}'
+                  times: 2
                 - label: "un plazo"
                   re: "\\b(para|antes de|dentro de|en|cuando)\\b"
-                - label: "una acción"
+                  mean: [cuando_sera]
+                  also: 'para | antes de* | dentro de | en | cuando'
+                - label: 'что именно: leído…, aprendido…'
                   re: "\\b(libros?|casa|español|kilos?|piso|coche|trabajo|viaj\\w+|examen|cocina\\w*|dormi\\w+|correr|corrido|dinero|deuda|idioma|perro|gato|amigos?|leido|aprendido|terminado|escrito|limpiado|cambiado)\\b"
+                  also: '{participio} | libro* | casa | español | piso | coche | trabajo | viaj* | exam* | cocin* | dinero | idioma | {animal} | amig*'
               sample: "Para Navidad habré leído los dos libros que me regalaron la Navidad pasada. Antes del verano habré aprendido a decir que no en la oficina. Y dentro de un año mi vecino habrá aprendido a tocar el piano."
               sample_ru: "К Рождеству я прочту две книги, которые мне подарили на прошлое Рождество. До лета научусь говорить «нет» на работе. А через год сосед научится играть на пианино."
       - recap:
@@ -1878,10 +1909,15 @@ lessons:
               checks:
                 - label: "cómo se paga"
                   re: "\\b(por igual|en funcion de|a plazos|cada uno|lo mismo|restantes?)\\b"
+                  also: 'por igual | en funcion de* | a plazos | cada (uno|una|cual) | lo mismo | restante* | a partes iguales | la mitad | segun | divid* | repart* | a medias | entre (todos|los cuatro)'
                 - label: "una idea con -ría o -ra"
                   re: "\\b(\\w+ria(s|mos|n)?|si( \\w+){0,3} \\w+(ra|ras|ramos|ran))\\b"
+                  mean: [condicional]
+                  also: '{si_irreal}'
                 - label: "quién o cuánto"
                   re: "\\b(euros?|mil|tod[oa]s|quien|el que|nadie|amig[oa]s?|uno|cuatro)\\b"
+                  mean: [dinero]
+                  also: 'mil | tod[oa]s | quien | el que | nadie | amig[oa]s? | cada un[oa] | {persona} | yo | {cifra}'
               sample: "Por igual, no: cada uno pagaría en función de cómo nada. El que no supiera nadar pagaría menos, porque arriesga más. Los mil euros restantes serían para pintura, y para velas."
               sample_ru: "Поровну — нет: каждый платил бы в зависимости от того, как плавает. Кто не умеет плавать, платил бы меньше, потому что рискует больше. А оставшаяся тысяча пошла бы на краску и на свечи."
       - recap:
@@ -2170,6 +2206,7 @@ lessons:
                   re: "\\b(carec\\w+|carezco) de\\b"
                 - label: "una condición"
                   re: "\\b(si|con tal de que|siempre que|a menos que|a condicion de que|salvo que)\\b"
+                  also: 'si | con tal de* | siempre que | a menos que | a condicion de* | salvo que | siempre y cuando'
               sample: "Mi piso cuenta con dos ventanas y con un vecino que canta. Carece de balcón y de silencio. Lo cambiaría por otro siempre que el vecino se quedara aquí."
               sample_ru: "В моей квартире имеются два окна и поющий сосед. Балкона и тишины нет. Я бы поменял её на другую, при условии, что сосед останется здесь."
       - recap:
@@ -2383,10 +2420,15 @@ lessons:
               checks:
                 - label: "qué comprarías"
                   re: "\\b(\\w+ria|\\w+aba|iba)\\b"
+                  mean: [condicional]
+                  also: 'compr* | {imperfecto}'
                 - label: "una razón"
                   re: "\\b(porque|ya que|asi|para|en cierta manera|por eso)\\b"
-                - label: "una palabra de la lección"
+                  mean: [motivo, fin]
+                  also: 'asi | en cierta manera | me (hace|haria) (falta|ilusion|feliz) | siempre he'
+                - label: 'слово о желании: capricho, ilusión, ganas…'
                   re: "\\b(caprichos?|ilusion\\w+|gana|empeñ\\w+|condicion|cierta manera|conced\\w+|reñ\\w+|riñ\\w+)\\b"
+                  also: 'capricho* | ilusion* | gan(a|as) | empeñ* | condicion | cierta manera | conced* | reñ* | riñ* | me apetec* | soñ* | sueñ* | deseo* | regal* | tonteria* | necesit*'
               sample: "Me compraría una silla para el pasillo. Nadie pone sillas en los pasillos, y en cierta manera es una pena: ahí se cuentan las mejores cosas. No es un capricho. Es mi oficina."
               sample_ru: "Я бы купил стул в коридор. Никто не ставит в коридорах стулья, и в каком-то смысле жаль: там рассказывают самое интересное. Это не каприз. Это мой кабинет."
       - recap:
@@ -2566,14 +2608,21 @@ lessons:
               words: [28, 130]
               sentences: 4
               checks:
-                - label: "si + -ra"
+                - label: 'условие: si tuviera…'
                   re: "\\bsi( \\w+){0,3} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [si_irreal]
+                  also: 'con cuarenta habitaciones | en (su|tu) lugar'
                 - label: "dos verbos en -ría"
                   re: "\\b\\w+ria(s|mos|n)?\\b.*\\b\\w+ria(s|mos|n)?\\b"
+                  mean: [condicional]
+                  times: 2
                 - label: "para quién"
                   re: "\\b(para|gente|amig[oa]s|niños|familia|vecin[oa]s|viajer[oa]s|quien|madre|padre|nadie|perros?|gatos?)\\b"
+                  mean: [fin, persona]
+                  also: 'para | gente | niñ* | vecin* | viajer* | quien* | nadie | {animal}'
                 - label: "qué no harías"
                   re: "\\b(no|nunca|jamas|tampoco)\\b"
+                  also: 'no | nunca | jamas | tampoco | nadie | ningun*'
               sample: "Si tuviera cuarenta habitaciones, invitaría a los treinta y nueve amigos que siempre dicen: «A ver si nos vemos». Les daría una llave a cada uno y una fecha a ninguno. En la habitación que quedara pondría una mesa larga y muchas sillas distintas. No pondría televisión ni reloj, y nunca hablaría de cuándo se van. Bueno, en septiembre, sí."
               sample_ru: "Будь у меня сорок комнат, я бы позвал тех тридцать девять друзей, которые вечно говорят: «Надо бы увидеться». Каждому дал бы ключ и никому — дату. В оставшейся комнате поставил бы длинный стол и много разных стульев. Ни телевизора, ни часов там не было бы, и я бы никогда не заводил речь об отъезде. Ну, в сентябре завёл бы."
       - recap:
@@ -2811,10 +2860,15 @@ lessons:
               checks:
                 - label: "un inconveniente"
                   re: "\\b(inconvenientes?|problema|pero|no (tiene|funciona|anda))\\b"
+                  mean: [problema]
+                  also: 'inconvenient* | pero | desventaj* | lo malo'
                 - label: "algo imprescindible"
                   re: "\\b(imprescindibles?|necesari[oa]s?|hace falta|hay que|necesita)\\b"
+                  mean: [tengo_necesito]
+                  also: 'imprescindible* | hay que | {consejo}'
                 - label: "lo que proporciona"
                   re: "\\b(proporcion\\w+|da|ofrece|garantiza|regalo)\\b"
+                  also: 'proporcion* | da | dan | ofrec* | garanti* | regal* | aport* | permit* | hace | {futuro} | disfrut*'
               sample: "Vendo piano de 1950. Tiene un inconveniente: pesa trescientos kilos y vive en un quinto piso. Es imprescindible traer cuatro amigos, o cinco si son débiles. Proporciona mucha alegría, sobre todo a los vecinos cuando se vaya."
               sample_ru: "Продаю пианино 1950 года. Есть один минус: весит триста кило и живёт на шестом этаже. Обязательно приведите четырёх друзей, а если слабые — пятерых. Даёт много радости, особенно соседям, когда его увезут."
       - recap:
@@ -3203,14 +3257,23 @@ lessons:
               checks:
                 - label: agradeces
                   re: "\\b(gracias|agradezco|agradecemos|agradecid[oa]s?)\\b"
+                  mean: [gracias]
                 - label: "reconoces algo bueno"
                   re: "\\b(favorable|buena|serias?|seri[oa]|interesante|generos[oa]|trabajo|puestos|empleo|amable|razon|entiendo|entendemos)\\b"
-                - label: "imaginas el sí"
+                  mean: [concesion, bueno]
+                  also: 'favorable | seri[oa]s? | interesant* | generos* | trabajo | puestos | empleo | amable* | valor*'
+                - label: 'представить «да»: si vendiera…, sería…'
                   re: "\\bsi( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|semos|sen)\\b"
+                  mean: [si_irreal]
+                  also: '{condicional} | hubier*'
                 - label: "dices que no"
                   re: "\\b(no (puedo|podemos|voy|vamos|esta|vendo|vendemos|vendere|lo|la|quiero|queremos|acept\\w+)|rechaz\\w+|decidido)\\b"
+                  mean: [rechazo]
+                  also: 'no (\w+ ){0,3}(puedo|podemos|voy|vamos|esta|vend* | quier* | quer* | acept*) | rechaz* | decidid[oa] | prefer* | prefier*'
                 - label: despedida
                   re: "\\b(saludo|atentamente|cordial\\w*|abrazo|cafe|invit\\w+|puerta|bienvenido)\\b"
+                  mean: [despedida_formal, despedida]
+                  also: 'invit* | puerta | bienvenid[oa] | cafe'
               sample: "Señor Ferrer: gracias por su oferta. Es seria y muy favorable, y entiendo que el valle necesita trabajo. Si solo mirara los números, firmaría hoy. Pero miro también por la ventana, y el hotel no está en venta. En junio abrimos. Si viniera a cenar, le guardaríamos una mesa con vistas. A la montaña. Un saludo, Nuria Valdés."
               sample_ru: "Сеньор Феррер, спасибо за ваше предложение. Оно серьёзное и очень выгодное, и я понимаю, что долине нужна работа. Если бы я смотрела только на цифры, подписала бы сегодня же. Но я смотрю ещё и в окно, и отель не продаётся. В июне мы открываемся. Если бы вы приехали на ужин, мы придержали бы для вас столик с видом. На горы. С приветом, Нурия Вальдес."
       - recap:
@@ -3283,18 +3346,29 @@ lessons:
               checks:
                 - label: "con qué cuentas"
                   re: "\\b(cuento con|contamos con|cuenta con|tengo|tenemos|disponemos)\\b"
+                  also: 'cuent(o|a) con | contamos con | teng* | tenemos | dispon* | ya hay'
                 - label: "cuánto cuesta"
                   re: "\\b(euros?|mil|inversion|cuesta|costaria|prestamo|ahorros)\\b"
-                - label: "si + -ra"
+                  mean: [dinero]
+                  also: 'mil | inversion | ahorr* | prestamo'
+                - label: 'условие: si tuviera…'
                   re: "\\bsi( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|semos|sen)\\b"
+                  mean: [si_irreal]
+                  also: '{condicional}'
                 - label: "la forma en -ría"
                   re: "\\b\\w+ria(s|mos|n)?\\b"
+                  mean: [condicional]
+                  also: '{futuro}'
                 - label: "un inconveniente"
                   re: "\\b(inconvenientes?|problema|riesgo|imprevistos?|carece\\w*|carezco|dificil|competencia)\\b"
-                - label: "un plazo con habré + participio"
+                  mean: [problema]
+                  also: 'inconvenient* | riesg* | imprevist* | carec* | dificil* | competencia | {contraste}'
+                - label: 'срок: habremos abierto…, en seis meses…'
                   re: "\\b(habre|habra|habremos|habran)\\b \\w+"
+                  also: 'hab(re|ras|ra|remos|reis|ran) (\w+ ){0,3}?{participio} | {futuro} (\w+ ){0,12}(dentro de|en|para|antes de*) | (dentro de|en|para|antes de*) (\w+ ){0,12}{futuro}'
                 - label: despedida
                   re: "\\b(atentamente|un (cordial )?saludo|cordialmente|gracias|agradecid[oa])\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimada directora: Quiero abrir un taller de bicicletas en mi barrio. Cuento con diez años de experiencia, un local y todas las herramientas de mi padre.
                 La inversión total es de veinte mil euros. Ocho mil son ahorros míos; le pido un préstamo de doce mil. Si arreglara cinco bicicletas al día, ganaría unos dos mil euros al mes y lo devolvería en tres años.
@@ -3668,8 +3742,10 @@ lessons:
                 checks:
                   - label: "saludas o agradeces"
                     re: "\\b(buenas|hola|gracias|agradezco|perdone|disculpe|siento)\\b"
+                    mean: [saludo, gracias, perdon]
                   - label: "la has leído"
                     re: "\\b(leid\\w+|carpeta|oferta|propuesta|numeros|cuentas|paginas?)\\b"
+                    also: 'le(i|ido|imos|er) | carpeta | oferta | propuesta | numero* | cuenta* | pagina* | estudi* | pens* | vist[oa]'
                 sample: "Buenas noches, señor Ferrer. Gracias por la oferta. La he leído entera, dos veces, con un lápiz."
                 sample_ru: "Добрый вечер, сеньор Феррер. Спасибо за предложение. Я прочла его целиком, дважды, с карандашом."
             - say: "¿Con lápiz? Entonces es que no. | С карандашом? Значит, нет."
@@ -3687,6 +3763,8 @@ lessons:
                 checks:
                   - label: "una razón"
                     re: "\\b(pueblo|valle|gente|equipo|seis|pilar|martin|piano|hotel|noche|estrellas|tejado|ventana|montañas?|casa|caja|niñ[oa]s|habitacion(es)?)\\b"
+                    mean: [motivo]
+                    also: 'pueblo | valle | gente | equipo | seis | pilar | martin | piano | hotel | noche | estrella* | tejado | ventana* | montaña* | casa | caja | niñ[oa]s | habitacion* | {familia} | recuerdo* | historia | mi \w+ | {trabajo}'
                 sample: "Seis personas que han firmado conmigo, un piano y una caja llena de papeles del pueblo."
                 sample_ru: "Шесть человек, которые подписали со мной договор, рояль и коробка с записками от жителей."
             - say: "Yo también tengo a trescientas personas en mis números, señora Valdés. Hablo en serio. | В моих цифрах тоже триста человек, сеньора Вальдес. Я говорю серьёзно."
@@ -3697,8 +3775,12 @@ lessons:
                 checks:
                   - label: "le das la razón"
                     re: "\\b(lo se|tiene razon|es verdad|entiendo|es cierto|de acuerdo|trabajo|puestos|necesita\\w*)\\b"
+                    mean: [concesion]
+                    also: 'trabajo | puestos | necesit*'
                   - label: "la puerta abierta"
                     re: "\\b(cena\\w*|cafe|venga|viniera|cambiara|hablar\\w*|hablemos|invit\\w+|mesa|junio|apertura|otro dia|llam\\w+)\\b"
+                    mean: [invitar]
+                    also: 'cen* | cafe | veng* | vinier* | cambi* | habl* | mesa | {mes} | apertura | otro dia | llam* | cuando quiera'
                 sample: "Lo sé, y tiene razón: el valle necesita trabajo. Venga a cenar en junio y lo hablamos sin carpetas."
                 sample_ru: "Я знаю, и вы правы: долине нужна работа. Приезжайте в июне на ужин, поговорим без папок."
             - say: "Iré. Y pagaré la cena, a condición de que no me hagan fregar otra vez. | Приеду. И за ужин заплачу, при условии, что меня опять не заставят мыть посуду."
@@ -3824,8 +3906,12 @@ lessons:
                 checks:
                   - label: "das las gracias"
                     re: "\\b(gracias|agradezco|que amable|me alegr\\w+)\\b"
+                    mean: [gracias]
+                    also: 'me alegr* | que amable'
                   - label: "qué harían"
                     re: "\\b(hariais|harian|harias|haria|cambiariais|cambiarian|pasaria|quedaria|pensais hacer|quereis hacer|vais a hacer)\\b"
+                    also: '{condicional} | (vais|van|vas) a hacer | {futuro}'
+                    ask: true
                 sample: "Muchas gracias, Adrián. ¿Y qué haríais con el café? ¿Cambiaríais algo?"
                 sample_ru: "Большое спасибо, Адриан. А что бы вы сделали с кафе? Что-нибудь поменяли бы?"
             - say: "Poca cosa: el nombre, las mesas, el café y el gato. | Да ерунду: название, столики, кофе и кота."
@@ -3840,8 +3926,12 @@ lessons:
                 checks:
                   - label: "algo bueno"
                     re: "\\b(buen[oa]|favorable|mucho dinero|interesante|generos[oa]|tentador\\w*|muy bien|seri[oa])\\b"
-                  - label: "si + -ra"
+                    mean: [bueno]
+                    also: 'favorable | mucho dinero | interesant* | generos* | tentador* | seri[oa] | much*'
+                  - label: 'представить «да»: si vendiera…'
                     re: "\\bsi( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|semos|sen)\\b"
+                    mean: [si_irreal]
+                    also: '{condicional}'
                 sample: "Es una oferta muy buena. Si solo pensara en el dinero, te diría que sí ahora mismo."
                 sample_ru: "Предложение очень хорошее. Если бы я думал только о деньгах, сказал бы «да» прямо сейчас."
             - say: "Pues piensa solo en el dinero. Yo lo hago y duermo de maravilla. | Ну так и думай только о деньгах. Я так делаю и сплю прекрасно."
@@ -3852,8 +3942,12 @@ lessons:
                 checks:
                   - label: "dices que no"
                     re: "\\b(no (puedo|voy|vamos|esta|vendo|vendere|quiero|lo|me|acept\\w+)|rechazo|prefiero)\\b"
+                    mean: [rechazo]
+                    also: 'no (\w+ ){0,3}\w+o | prefier* | gracias pero'
                   - label: "una razón"
                     re: "\\b(porque|gat[oa]|camarero|veinte años|clientes|hermana|mesas|barrio|vecinos|vida|casa|familia|me gusta)\\b"
+                    mean: [motivo]
+                    also: 'gat[oa] | camarer* | años | cliente* | herman* | mesa* | barrio | vecin* | vida | casa | familia | me gusta* | aqui'
                 sample: "Lo siento, pero no está en venta. Mi camarero lleva aquí veinte años, y el gato, no se sabe."
                 sample_ru: "Извини, но оно не продаётся. Мой официант здесь двадцать лет, а кот — никто не знает сколько."
             - say: "¿Y si te diera el doble? ¿Trescientos mil? | А если бы я дал тебе вдвое больше? Триста тысяч?"
@@ -3869,10 +3963,13 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "si vinieras"
+                  - label: 'условие: si vinieras…'
                     re: "\\bsi( \\w+){0,3} (vinieras|vinieses|vienes|pasaras|pasases|pasas|te sentaras|probaras|quieres|quisieras)\\b"
+                    also: '{si_irreal} | si (\w+ ){0,3}(vien* | pas* | quier* | qui* | te sient* | prueb*)'
                   - label: "qué encontraría"
                     re: "\\b(\\w+rias|\\w+ria|te invito|te invitaria|te esperamos|mesa|gato|cafe|silencio)\\b"
+                    mean: [condicional]
+                    also: 'te (invit* | esper* | enseñ*) | mesa | gato | cafe | silencio | {futuro}'
                 sample: "Si vinieras un martes, te sentarías con el gato y lo entenderías. Te invito al café."
                 sample_ru: "Приходи как-нибудь во вторник: посидел бы с котом и всё бы понял. Кофе за мой счёт."
             - say: "Los martes tengo reunión. ¿Y si fuera el miércoles? | По вторникам у меня совещание. А если в среду?"
@@ -3889,12 +3986,18 @@ lessons:
               checks:
                 - label: "qué ofrecían"
                   re: "\\b(ofrec\\w+|oferta|mil|euros?|a plazos|millon)\\b"
+                  mean: [dinero]
+                  also: 'ofrec* | oferta | mil | a plazos | millon* | propon* | propus*'
                 - label: "qué harían"
                   re: "\\b(cambiarian|quitarian|harian|pondrian|tirarian|venderian|seria|quedaria|cambiar)\\b"
+                  mean: [condicional]
+                  also: 'cambi* | iban a | quier* {infinitivo} | {futuro}'
                 - label: "tu no"
                   re: "\\b(no|rechac\\w+|rechaz\\w+)\\b"
+                  also: 'no | rechac* | rechaz* | me niego | he dicho que no'
                 - label: "si + -ra"
                   re: "\\bsi( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|semos|sen)\\b"
+                  mean: [si_irreal]
               sample: "Hermana: siéntate. Hoy he rechazado trescientos mil euros. Nos los ofrecía una empresa con trescientos cafés iguales. Cambiarían el nombre, las mesas y el gato, o sea, todo menos la esquina. He dicho que no por los dos, porque estabas en clase de baile. Si quisieras vender tu parte, lo hablaríamos con calma. Pero tendrías que decírselo tú al gato."
               sample_ru: "Сестра, сядь. Сегодня я отказался от трёхсот тысяч евро. Их нам предлагала фирма, у которой триста одинаковых кафе. Они поменяли бы название, столики и кота, то есть всё, кроме угла. Я отказался за нас обоих, потому что ты была на танцах. Если бы ты захотела продать свою часть, мы бы спокойно всё обсудили. Но коту сообщать пришлось бы тебе."
       - recap:

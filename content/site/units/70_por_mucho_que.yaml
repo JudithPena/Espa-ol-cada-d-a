@@ -483,10 +483,14 @@ lessons:
               checks:
                 - label: "dónde"
                   re: "\\b(en|cerca de|al lado de)\\b"
+                  mean: [lugar]
                 - label: "qué tiempo hacía"
                   re: "\\b(frio|nevaba|nieve|helad\\w*|copos?|viento|grados|hielo|invernal|niebla|nevo|bajo cero)\\b"
+                  mean: [clima]
+                  also: 'hel* | copo* | hielo | invern* | bajo cero | cong*'
                 - label: "qué hiciste"
                   re: "\\b(\\w{2,}(amos|imos|ui|mi|li|vi|ri|ndi|bi|ti|di)|hice|puse|quede|tome|llame|espere|compre|pase|entre|llegue|cogi|lleve|estuve|bañe)\\b"
+                  mean: [pasado, perfecto]
               sample: "Fue en casa de mi abuelo, en enero. Hacía un viento helador y se nos había apagado la estufa. Dormí con el gorro, con los guantes y con el perro. El perro no se quejó."
               sample_ru: "Это было в доме моего деда, в январе. Дул ледяной ветер, и у нас погасла печка. Я спал в шапке, в перчатках и с собакой. Собака не жаловалась."
       - recap:
@@ -805,6 +809,8 @@ lessons:
                   re: "\\baunque\\b"
                 - label: "qué no cambia"
                   re: "\\b(nunca|no|siempre|nadie|nada|sigue|siguen)\\b"
+                  mean: [habito]
+                  also: 'no | nadie | nada | sig(o|ue|uen) | {todavia} | igual'
               sample: "Mi ordenador tiene carácter. Por mucho que le hable con cariño, solo funciona los lunes. Aunque lo apague y lo encienda diez veces, contesta siempre lo mismo: «Error». Por mucha prisa que tenga yo, él no tiene ninguna."
               sample_ru: "У моего компьютера есть характер. Как бы ласково я с ним ни говорил, работает он только по понедельникам. Даже если я выключу и включу его десять раз, он всегда отвечает одно: «Ошибка». Как бы я ни спешил, он не спешит никуда."
       - recap:
@@ -999,12 +1005,18 @@ lessons:
               words: [14, 70]
               sentences: 3
               checks:
-                - label: "mañana, en futuro"
+                - label: 'завтра, в будущем: hará…, lloverá…, va a…'
                   re: "\\b((?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\\b)\\w+(ara|era|ira|aran|eran|iran|dra|dran)|habra|habran|va a|van a)\\b"
+                  mean: [futuro]
+                  also: 'mañana (\w+ ){0,3}(va a|hara|habra|llueve|hace)'
                 - label: "temperatura o precipitaciones"
                   re: "\\b(grados|temperaturas?|precipitaciones|lluvia|nieve|sol|viento|niebla|helada|nublado|frio|calor|tormenta)\\b"
+                  mean: [clima]
+                  also: 'precipitacion* | cifra | {cifra}'
                 - label: "a qué hora o dónde"
                   re: "\\b(por la (mañana|tarde|noche)|en (el|la|mi|toda|todo)|a las|desde|hasta|todo el dia)\\b"
+                  mean: [cuando_sera, lugar]
+                  also: 'en (el|la|mi|toda|todo) | desde | hasta | tod[oa] (el|la)'
               sample: "Mañana las temperaturas oscilarán entre cinco y doce grados. Habrá precipitaciones débiles por la tarde, justo cuando salgas del trabajo. Por la noche se esperan vecinos con fuertes ruidos en el tercer piso."
               sample_ru: "Завтра температура будет колебаться от пяти до двенадцати градусов. Днём пройдут слабые осадки, как раз когда вы выйдете с работы. Ночью на четвёртом этаже ожидаются соседи с сильным шумом."
       - recap:
@@ -1319,10 +1331,15 @@ lessons:
               checks:
                 - label: "quién eres"
                   re: "\\b(soy|llamo|me llamo|somos)\\b"
+                  mean: [presentarse]
+                  also: 'llamo (de|desde) | habla | al habla | le habla'
                 - label: "qué ha pasado"
                   re: "\\b(nieve|avalancha|alud|carretera|tramo|aislad[oa]s?|incomunicad[oa]s?|cerrad[oa]|cortad[oa]|desprendid[oa])\\b"
+                  mean: [problema]
+                  also: 'niev* | nev* | avalancha | alud | carretera* | tramo | aislad* | incomunicad* | cerrad* | cort* | desprend* | bloquead* | atrapad* | accident*'
                 - label: "una pregunta"
                   re: "\\b(cuando|cuanto|cuantos|que|como|donde|puede|pueden|hay)\\b"
+                  ask: true
               sample: "Buenos días, soy Marta Ruiz y llamo del refugio. Estamos aislados porque se ha desprendido nieve sobre el último tramo. ¿Cuándo viene la quitanieves? Se nos ha acabado el café, y eso ya es grave."
               sample_ru: "Добрый день, я Марта Руис, звоню из приюта. Мы отрезаны: на последний участок дороги сошёл снег. Когда приедет снегоуборочная машина? У нас закончился кофе, а это уже серьёзно."
       - recap:
@@ -1502,12 +1519,17 @@ lessons:
               words: [15, 75]
               sentences: 3
               checks:
-                - label: "el aviso: una orden"
+                - label: 'объявление: просьба или запрет'
                   re: "\\b(no \\w+(en|an)|\\w+(en|an) (el|la|los|las|su|sus)|prohibido|hay que|se ruega|por favor|recuerden|usen|cierren|apaguen|dejen)\\b"
+                  mean: [no_usted, orden_usted, consejo]
+                  also: 'prohib* | se (ruega|prohibe|recuerda|pide) | por favor | queda* prohib* | recuerd* | us* | cierr* | apag* | dej*'
                 - label: "el motivo"
                   re: "\\b(porque|para|por|ya que|aunque|si|debido)\\b"
+                  mean: [motivo, fin]
+                  also: 'por | para | aunque | si | debido'
                 - label: "a lápiz"
                   re: "\\b(lapiz|nota)\\b"
+                  also: 'lapiz | nota | margen | abajo | debajo | firmad* | anonim* | pues | ja ja | escrit[oa] a mano'
               sample: "Por favor, cierren la puerta de la nevera, aunque tengan prisa. No dejen comida sin nombre: se tirará los viernes. A lápiz: ayer era jueves y mi tarta ya no estaba. Tenía nombre. El mío."
               sample_ru: "Пожалуйста, закрывайте дверцу холодильника, даже если спешите. Не оставляйте еду без имени: по пятницам её выбрасывают. Карандашом: вчера был четверг, а моего торта уже не было. Имя на нём стояло. Моё."
       - recap:
@@ -1877,10 +1899,15 @@ lessons:
               checks:
                 - label: "de qué te abasteces"
                   re: "\\b(abaste\\w+|compr\\w+|llen\\w+|guard\\w+|necesit\\w+)\\b"
+                  mean: [comprar]
+                  also: 'abaste* | llen* | guard* | necesit* | almacen* | acumul* | tengo | reserv*'
                 - label: "el menú"
                   re: "\\b(sopa|pasta|arroz|huevos?|pan|patatas?|sardinas|latas?|queso|fruta|verduras?|cafe|chocolate|tortilla|galletas|carne|pescado|menu|bocadillos?|ensalada|leche)\\b"
+                  mean: [comida]
+                  also: 'lata* | galleta* | chocolate | {bebida}'
                 - label: "quién te ayuda"
                   re: "\\b(cable|ayud\\w+|vecin\\w+|amig\\w+|herman\\w+|madre|padre|marido|mujer|hij\\w+|abuel\\w+|nadie)\\b"
+                  also: 'cable | ayud* | {persona} | {familia} | vecin* | amig* | nadie | echa* una mano'
               sample: "Me abastezco de pasta, café y chocolate. El primer día como pasta con queso; el segundo, pasta sin queso; el tercero, chocolate. Mi vecina me echa un cable: tiene gallinas y mucha paciencia."
               sample_ru: "Я запасаюсь макаронами, кофе и шоколадом. В первый день ем макароны с сыром, во второй — макароны без сыра, в третий — шоколад. Меня выручает соседка: у неё есть куры и много терпения."
       - recap:
@@ -2079,10 +2106,13 @@ lessons:
                 format: ""
                 words: [5, 40]
                 checks:
-                  - label: "no salir"
+                  - label: 'не выходить: no salga…, quédese…'
                     re: "\\b(no (salga|vaya|baje|se vaya|se le ocurra|puede|debe|lo haga|es buena idea)|quedese|espere|mejor)\\b"
+                    also: '(no|ni|nunca) ((se|lo|le) )*\w+ | quedese | espere | mejor | deberia* | es peligros*'
                   - label: "una razón"
                     re: "\\b(nieve|nieva|alud|avalancha|frio|peligro\\w*|noche|zapatos|porque|carretera|helada|cerrad[oa]|niebla)\\b"
+                    mean: [clima, motivo]
+                    also: 'nieva | alud | avalancha | peligr* | noche | zapatos | carretera* | hel* | cerrad* | oscur* | perder*'
                 sample: "No se le ocurra salir, señor Ferrer. Hay peligro de alud y la carretera está cerrada."
                 sample_ru: "Даже не вздумайте выходить, сеньор Феррер. Есть опасность лавины, и дорога закрыта."
             - say: "¡Pero mi contrato es muy importante! Son dos millones de euros. | Но мой договор очень важен! Это два миллиона евро."
@@ -2091,10 +2121,12 @@ lessons:
                 format: ""
                 words: [5, 40]
                 checks:
-                  - label: "aunque / por muy… que / por mucho… que"
+                  - label: 'уступка: aunque…, por mucho que…'
                     re: "\\b(aunque|por muy \\w+ que|por much(o|a|os|as) (\\w+ )?que)\\b"
+                    also: 'aunque | por (muy|mucho|mucha|muchos|muchas|mas) (\w+ ){0,3}?que | a pesar de* | aun asi | pero | sin embargo | da igual | digan lo que'
                   - label: "sigues con tu idea"
                     re: "\\b(no|puede|esperar?|espere|llame|vida|mañana|mejor|quedese|telefono)\\b"
+                    also: 'no | puede* | esper* | llam* | vida | mañana | mejor | qued* | telefono | sal* | voy'
                 sample: "Por muy importante que sea su contrato, su vida lo es más. Llame por teléfono y explíqueselo."
                 sample_ru: "Каким бы важным ни был ваш договор, ваша жизнь важнее. Позвоните и объясните им."
             - say: "¿Por teléfono? Hay cola en la escalera. | По телефону? Там очередь на лестнице."
@@ -2109,8 +2141,12 @@ lessons:
                 checks:
                   - label: "la cena"
                     re: "\\b(sardinas?|pescado|mar|horno|limon|sal|sopa|menu|especial\\w*)\\b"
+                    mean: [comida]
+                    also: 'sardina* | mar | horno | limon | sal | especial* | lata*'
                   - label: "que suene bien"
                     re: "\\b(ric[oa]s?|fresc[oa]s?|especial\\w*|buen[oa]s?|deliciosa?s?|mejor(es)?|limon|horno|receta|chef|cocinero|calient\\w+|distint[oa]s?|nuev[oa]s?|estrellas?)\\b"
+                    mean: [sabor, bueno]
+                    also: 'especial* | limon | horno | receta* | chef | cociner* | calient* | distint* | nuev* | estrella* | cas[ae]r[oa]'
                 sample: "Pescado del sur, muy fresco, con sal, limón y una receta nueva. Hoy lo servimos de pie."
                 sample_ru: "Рыба с юга, очень свежая, с солью, лимоном и по новому рецепту. Сегодня подаём стоя."
             - say: "Sardinas, ¿verdad? | Сардины, да?"
@@ -2299,6 +2335,7 @@ lessons:
                   re: "\\b(pre(v\\w+|dic\\w+|par\\w+|calent\\w+|histor\\w+|ocup\\w+)|sub(t\\w+|dir\\w+|mar\\w+)|sobre(v\\w+|p\\w+|c\\w+))\\b"
                 - label: "de qué habláis"
                   re: "\\b(habl\\w+|discut\\w+|cont\\w+|charl\\w+|cotille\\w+|tema|temas|pregunt\\w+)\\b"
+                  also: 'habl* | discut* | cont* | charl* | cotille* | tema* | pregunt* | coment* | recordamos | (cosas|todo|temas?|historias|anecdotas) | (de|sobre) (politica|trabajo|futbol|la vida|dinero|recuerdos|comida|cine|musica|libros|todo|nada) | nos reimos'
               sample: "En mi casa la sobremesa dura más que la comida. Mi padre habla de fútbol y hace predicciones. Nunca acierta ninguna, pero sobrevive, porque mi madre ya está hablando de los vecinos."
               sample_ru: "У нас дома разговор за столом длится дольше самого обеда. Отец говорит о футболе и делает прогнозы. Ни один не сбывается, но он выживает: мама уже говорит о соседях."
       - recap:
@@ -2507,12 +2544,18 @@ lessons:
               checks:
                 - label: "la comida"
                   re: "\\b(sardinas?|com(o|emos|imos|ida)|cen\\w+|limon|menu)\\b"
+                  mean: [comida]
+                  also: 'sardina* | com* | cen* | limon | menu | lata*'
                 - label: "quién te molesta"
                   re: "\\b(ferrer|martin|teresa|ignacio|pilar|mateo|nuria|manta|ronca|molesta\\w*|ruido)\\b"
+                  also: 'ferrer | martin | teresa | ignacio | pilar | mateo | nuria | manta | ronc* | molest* | ruido | no (soporto|aguanto) | {sentir}'
                 - label: "qué te sorprende"
                   re: "\\b(sorpre\\w+|extrañ\\w+|nunca|por primera vez|parezca mentira|no me lo creo|raro|rara|increible|curioso)\\b"
-                - label: "aunque, por mucho que, salvo…"
+                  also: 'sorpre* | extrañ* | nunca | por primera vez | parezca mentira | no me lo creo | rar[oa] | increible* | curios[oa] | quien (lo )?(diria|iba a decir) | resulta que | jamas | {excl}'
+                - label: 'связка: aunque, por mucho que, salvo…'
                   re: "\\b(aunque|por mucho que|por muy \\w+ que|salvo|sin embargo|no obstante)\\b"
+                  mean: [contraste]
+                  also: 'por (muy|much[oa]s?|mas) (\w+ ){0,3}?que | salvo | excepto | menos'
               sample: "Cuarto día. He comido una sardina y he soñado con una naranja. Ignacio suspira toda la noche y Teresa me ha quitado la manta de forma muy legal. Aunque parezca mentira, no quiero que venga la quitanieves. Nunca había hablado tanto con gente que no conozco."
               sample_ru: "Четвёртый день. Я съел сардину, а снился мне апельсин. Игнасио вздыхает всю ночь, а Тереса абсолютно законным образом забрала у меня одеяло. Хотите верьте, хотите нет, но я не хочу, чтобы приехала снегоуборочная машина. Я ещё никогда столько не говорил с незнакомыми людьми."
       - recap:
@@ -2849,8 +2892,11 @@ lessons:
               checks:
                 - label: "una orden"
                   re: "\\b(no (salga|salgan|coja|cojan|baje|bajen|intente|intenten|use|usen|vaya|vayan)|quedese|quedense|espere|esperen)\\b"
+                  mean: [no_usted, orden_usted, no_tu, orden_tu]
                 - label: "el motivo"
                   re: "\\b(porque|avalancha|alud|nieve|cerrad[oa]|cortad[oa]|peligro\\w*)\\b"
+                  mean: [motivo]
+                  also: 'avalancha | alud | niev* | cerrad* | cort* | peligr*'
                 - label: aunque
                   re: "\\baunque\\b"
               sample: "No salga: la carretera está cerrada por una avalancha. Aunque vea el pueblo desde la ventana, no intente bajar. Está más lejos de lo que parece."
@@ -2896,18 +2942,27 @@ lessons:
               checks:
                 - label: "qué ha pasado"
                   re: "\\b(avalancha|alud|nieve|nevada|carretera|aislad[oa]s|incomunicad[oa]s|cerrad[oa]|cortad[oa])\\b"
+                  also: 'avalancha* | alud* | niev* | nev* | carretera* | aislad* | incomunicad* | cerrad* | cort* | tormenta'
                 - label: "órdenes en «ustedes»"
                   re: "\\b(no (\\w+ ){0,2}?\\w+(en|an)|cierren|lleven|usen|avisen|tengan|esperen|llamen|coman|hablen|pongan\\w*|duerman|compartan|guarden|quedense)\\b"
-                - label: "no se les ocurra… (o «prohibido»)"
+                  mean: [no_usted, orden_usted]
+                - label: 'строгий запрет: no se les ocurra…, prohibido…'
                   re: "\\b(no se les ocurra|prohibid[oa]|bajo ningun concepto|no intenten|nunca)\\b"
-                - label: aunque
+                  also: 'no se les ocurra | prohibid[oa]s? | bajo ningun concepto | no (\w+ ){0,3}\w+(en|an) | nunca | de ning(un|una) \w+ | en ningun caso | esta* prohib*'
+                - label: 'уступка: aunque…'
                   re: "\\baunque\\b"
-                - label: "por mucho que o por muy… que"
+                  also: 'aunque | a pesar de* | aun asi | si bien'
+                - label: 'уступка: por mucho que…, por muy… que'
                   re: "\\bpor (much(o|a|os|as)|muy) (\\w+ )?que\\b"
+                  also: 'por (muy|much[oa]s?|mas) (\w+ ){0,3}?que | aunque (\w+ ){1,12}aunque'
                 - label: "un motivo"
                   re: "\\b(porque|para que|para|ya que|debido a|es que|si)\\b"
+                  mean: [motivo, fin]
+                  also: 'si'
                 - label: "un final que tranquilice"
                   re: "\\b(tranquil\\w+|no se preocupen|pronto|juntos|gracias|suerte|disfruten|al mal tiempo|un saludo|abierta|abiertos)\\b"
+                  mean: [calma, despedida]
+                  also: 'pront* | junt[oa]s | gracias | suerte | disfrut* | al mal tiempo | abiert[oa]s? | todo'
               sample: |
                 Estimados huéspedes:
                 Una avalancha ha cerrado la carretera. La buena noticia es que nadie puede venir a cobrarles nada.
@@ -3322,8 +3377,11 @@ lessons:
                 checks:
                   - label: "una pregunta"
                     re: "\\b(has|sabes|que|como|cuant[oa]s?|por donde|donde|cual|hay|estas segur[oa]|seguro)\\b"
+                    ask: true
                   - label: "el camino o el tiempo"
                     re: "\\b(camino|tiempo|prediccion|carretera|nieve|nevar|tramo|alud|pronostic\\w+|horas|bajar|bajas|niebla|mapa|aviso)\\b"
+                    mean: [camino, clima]
+                    also: 'prediccion | carretera | tramo | pronostic* | horas | baj* | mapa | aviso* | niebla | alud*'
                 sample: "¿Has mirado la predicción? ¿Y sabes cómo está el camino?"
                 sample_ru: "Ты смотрел прогноз? И знаешь, в каком состоянии дорога?"
             - say: "Dicen que habrá sol hasta las doce. En tres horas estoy abajo. | Говорят, до двенадцати будет солнце. За три часа я спущусь."
@@ -3332,10 +3390,12 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "aunque…"
+                  - label: 'уступка: aunque…, por mucho que…'
                     re: "\\b(aunque|por muy \\w+ que|por much(o|a) (\\w+ )?que)\\b"
+                    also: 'aunque | por (muy|much[oa]s?|mas) (\w+ ){0,3}?que | a pesar de*'
                   - label: "el peligro"
                     re: "\\b(alud|avalancha|peligro\\w*|repentin[oa]s?|brusc[oa]s?|niebla|helada|hielo|desprend\\w+|perder\\w*|noche|frio)\\b"
+                    also: 'alud* | avalancha* | peligr* | repentin[oa]s? | brusc[oa]s? | niebla | hel* | hielo | desprend* | perd* | pierd* | noche | frio | arriesg* | riesgo* | accident* | mat* | muert* | resbal*'
                 sample: "Aunque haga sol, hay peligro de alud. En la montaña los cambios son repentinos."
                 sample_ru: "Даже если солнечно, есть опасность лавины. В горах погода меняется внезапно."
             - say: "Siempre exageras. El año pasado bajé con peor tiempo. | Ты вечно преувеличиваешь. В прошлом году я спускался и в худшую погоду."
@@ -3346,8 +3406,11 @@ lessons:
                 checks:
                   - label: "le das la razón"
                     re: "\\b(puede que|tienes razon|es verdad|no te digo que no|vale|quizas|a lo mejor|de acuerdo|lo se|entiendo)\\b"
+                    mean: [concesion]
+                    also: 'vale | {duda} | puede ser'
                   - label: "pero…"
                     re: "\\b(pero|sin embargo|no obstante|aunque)\\b"
+                    mean: [contraste]
                 sample: "Puede que exagere, pero el año pasado te perdiste y te encontró un perro."
                 sample_ru: "Может, я и преувеличиваю, но в прошлом году ты заблудился, и нашла тебя собака."
             - say: "Era un perro muy bueno. ¿Y mi trabajo, qué? | Это была очень хорошая собака. А моя работа как же?"
@@ -3370,10 +3433,14 @@ lessons:
                 checks:
                   - label: "un plan"
                     re: "\\b(esper\\w+|baj\\w+|sal\\w+|vamos|llam\\w+|propongo|podemos|quedamos)\\b"
+                    also: 'esper* | baj* | sal* | vamos | llam* | propon* | podemos | qued* | {propuesta} | intent* | prob*'
                   - label: "una hora o un día"
                     re: "\\b(a las|hasta|mañana|esta tarde|mediodia|una hora|dos horas|hoy|las \\w+)\\b"
+                    mean: [cuando_sera]
+                    also: 'mediodia | hasta | {hora}'
                   - label: "una condición"
                     re: "\\b(si|siempre que|cuando|condicion|solo)\\b"
+                    also: 'si | siempre que | cuando | condicion* | solo | a menos que | con tal de* | en cuanto | salvo'
                 sample: "Esperamos hasta mañana a las ocho. Si no nieva por la noche, bajamos juntos."
                 sample_ru: "Ждём до завтра, до восьми. Если ночью не будет снега, спускаемся вместе."
             - say: "¿Y si nieva otra vez? No quiero vivir aquí. | А если опять пойдёт снег? Я не хочу тут жить."
@@ -3384,8 +3451,12 @@ lessons:
                 checks:
                   - label: "lo tranquilizas"
                     re: "\\b(tranquil[oa]|no te preocupes|no pasa nada|aunque|tenemos|hay|queda|quedan)\\b"
+                    mean: [calma]
+                    also: 'aunque | tenemos | hay | qued*'
                   - label: "comida, calor o ayuda"
                     re: "\\b(comida|sopa|latas?|sardinas?|pan|cafe|estufa|leña|mantas?|quitanieves|rescate|telefono|llamamos|agua|chocolate|queso)\\b"
+                    mean: [comida, bebida]
+                    also: 'estufa | leña | mant* | quitanieves | rescate | telefono | llam* | ayuda | calor | sardina* | lata*'
                 sample: "Tranquilo: aunque nieve, tenemos sopa, seis latas y una estufa."
                 sample_ru: "Спокойно: даже если пойдёт снег, у нас есть суп, шесть банок и печка."
             - say: "Vale, me has convencido. Pero al jefe le escribes tú. | Ладно, уговорил. Но начальнику пишешь ты."
@@ -3402,12 +3473,18 @@ lessons:
               checks:
                 - label: "qué ha pasado"
                   re: "\\b(nieve|nevad[oa]|nieva|nevando|alud|avalancha|aislad[oa]s|incomunicad[oa]s|refugio)\\b"
-                - label: "aunque…"
+                  also: 'niev* | nev* | alud* | avalancha* | aislad* | incomunicad* | refugio | carretera* | cort* | cerrad*'
+                - label: 'уступка: aunque Javier quiera…, por mucho que…'
                   re: "\\b(aunque|por much(o|a) (\\w+ )?que|por muy \\w+ que)\\b"
+                  also: 'aunque | por (muy|much[oa]s?|mas) (\w+ ){0,3}?que | a pesar de*'
                 - label: "cuándo"
                   re: "\\b(mañana|lunes|martes|miercoles|jueves|viernes|cuando|en cuanto|pasado|hasta)\\b"
+                  mean: [cuando_sera]
+                  also: 'pasado | hasta'
                 - label: "disculpa o propuesta"
                   re: "\\b(siento|sentimos|disculp\\w+|perdon\\w*|lamento|lamentamos|propone\\w*|puede|podria|recuperar\\w*|trabajar\\w*|gracias)\\b"
+                  mean: [perdon, propuesta]
+                  also: 'recuper* | trabaj* | gracias | puede | podria'
               sample: "Buenos días, señor Romero: le escribo porque Javier y yo estamos aislados en un refugio. Ha nevado toda la noche y hay peligro de alud. Aunque él quiere bajar hoy mismo, no se lo permito. Volverá el martes, en cuanto abran el camino. Lamentamos las molestias. Javier propone trabajar el sábado. Yo no he podido disuadirlo. Un saludo."
               sample_ru: "Добрый день, сеньор Ромеро! Пишу вам, потому что мы с Хавьером отрезаны от мира в горном приюте. Всю ночь шёл снег, есть опасность лавины. Хотя он рвётся спуститься сегодня же, я ему не разрешаю. Он вернётся во вторник, как только откроют дорогу. Приносим извинения. Хавьер предлагает поработать в субботу. Отговорить его мне не удалось. Всего доброго."
       - recap:

@@ -256,10 +256,14 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "радость о ней"
+                - label: 'чему рады: me alegro de que…'
                   re: "\\b(alegro|alegra|encanta|contento|contenta)( mucho)?( de)? que\\b"
-                - label: "сожаление о себе"
+                  mean: [que_bien]
+                  also: '(muy |tan |mucho )*(alegr* | encant* | content[oa]s? | feliz | felices | ilusion* | emocion*)'
+                - label: 'о чём жалеете: siento no poder…'
                   re: "\\b(siento|pena|lastima)( mucho)?( me da)? no (poder|estar|ir)\\b"
+                  mean: [que_mal]
+                  also: '(siento|pena|lastima|lament* | rabia | triste* | fastidi* | duele) | no (puedo|podre|voy a|estare|estar|poder) | ojala pudiera'
               sample: "Me alegro mucho de que te cases, y me encanta que sea en primavera. Siento mucho no poder estar con vosotros: ese día trabajo en Lisboa. ¡Que seáis muy felices!"
               sample_ru: "Очень рада, что ты выходишь замуж, и чудесно, что весной. Мне очень жаль, что я не смогу быть с вами: в этот день работаю в Лиссабоне. Будьте очень счастливы!"
 
@@ -634,10 +638,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "модель чувства"
+                - label: 'раздражение: me molesta…, me da rabia…'
                   re: "\\bme (da|dan|pone|ponen|molesta|molestan|preocupa|sorprende|enfada)\\b"
-                - label: "que + subjuntivo"
+                  mean: [sentir]
+                  also: 'odio | no (soporto|aguanto|me gusta*) | irrit* | hart[oa] | me (saca* | pone* | vuelve*) | no puedo con'
+                - label: 'что раздражает: que la gente grite…, el ruido…'
                   re: "\\bque (\\w+ ){0,4}\\w*(e|en|es|a|an|as|emos|amos)\\b"
+                  also: '(me|no) (\w+ ){1,4}(el|la|los|las|que|cuando|tant[oa]s?|un|una|{infinitivo})'
               sample: "Me da rabia que la gente hable por teléfono en el cine. Me pone nervioso que el ordenador se apague solo. Y me molesta mucho que mi gato me mire mientras como."
               sample_ru: "Меня злит, что люди говорят по телефону в кино. Меня нервирует, что компьютер сам выключается. И мне очень мешает, что кот смотрит на меня, пока я ем."
 
@@ -1108,8 +1115,11 @@ lessons:
               checks:
                 - label: "оценка + que"
                   re: "\\bes (normal|importante|una pena|raro|bueno|genial|logico|estupendo|mejor|maravilloso) que\\b"
+                  also: '(es|parece|seria|son) (\w+ ){1,3}(que|{infinitivo}) | me (parece|encanta|alegra|gusta) (\w+ )*(que|{infinitivo}) | que (\w+ )(que|{infinitivo}) | nunca es tarde'
                 - label: "факт"
                   re: "\\b(es verdad que|es seguro que|esta claro que|es cierto que)\\b"
+                  mean: [afirmar_hecho]
+                  also: 'creo que | nunca es tarde | la edad | sesenta | \d+'
               sample: "Es normal que tus hijos se rían: tienen envidia. Es importante que no lo dejes. Y es verdad que con sesenta años se baila mejor, porque ya no te importa lo que dicen."
               sample_ru: "Нормально, что дети смеются: они завидуют. Важно, чтобы ты не бросал. И правда, что в шестьдесят танцуется лучше: уже всё равно, что говорят."
 
@@ -1674,10 +1684,13 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "уже случилось"
+                - label: 'что уже случилось: que hayas ganado…'
                   re: "\\b(haya|hayas|hayan) \\w+(ado|ido|to|cho)\\b"
+                  mean: [perfecto]
+                  also: '(haya|hayas|hayan|has|ha|han) (\w+ ){0,3}{participio} | (te|le) (dieron|han dado) | conseguiste | lograste | ganaste | consigas'
                 - label: "пожелание или радость"
                   re: "\\b(que|alegro|alegra|encanta|enhorabuena|ojala)\\b"
+                  mean: [que_bien, desear]
               sample: "¡Enhorabuena, Marina! Me alegro muchísimo de que te hayan dado la beca. Me emociona que no lo hayas dejado en tres años. ¡Que te lo pases genial en Lisboa!"
               sample_ru: "Поздравляю, Марина! Я ужасно рада, что тебе дали стипендию. Меня трогает, что ты за три года не бросила. Отлично тебе провести время в Лиссабоне!"
 
@@ -2090,12 +2103,20 @@ lessons:
               checks:
                 - label: "сочувствие"
                   re: "\\b(siento|me da pena|me da rabia|es una pena|es una lastima|lamento)( mucho)? que\\b"
+                  mean: [que_mal]
+                  also: 'siento | lament* | pena | rabia | lastima | animo | triste'
                 - label: "это нормально"
                   re: "\\bes (normal|logico) que\\b"
+                  mean: [entender]
+                  also: '(es|parece) (\w+ )?(normal|logico|natural|comprensible|humano) | normal | (a )?(cualquiera|todos)'
                 - label: "факт или вера в него"
                   re: "\\b(es verdad que|esta claro que|es seguro que|se que|estoy segur[oa] de que|creo que|eres)\\b"
+                  mean: [afirmar_hecho, opinion]
+                  also: '(eres|vales|tienes|sabes|puedes|encontraras) | confi(o|a)'
                 - label: "предложение"
                   any: ["llámame", quieres, vamos, podemos, "te invito", quedamos]
+                  mean: [propuesta]
+                  also: 'llam* | ven | te (llamo|espero|ayudo) | si quieres'
               sample: "Hola, Tom: Me ha dicho Ana que no te han dado el trabajo. Siento mucho que haya pasado así, y me da rabia que ni siquiera te hayan llamado. Es normal que estés decepcionado. Pero está claro que eres bueno: nadie explica los números como tú. Me alegra que me lo hayas contado a mí. ¿Quieres venir a cenar el viernes? No hace falta que hables de eso. Podemos ver el partido y sufrir juntos por otra cosa."
               sample_ru: "Привет, Том! Ана сказала, что тебя не взяли на работу. Очень жаль, что так вышло, и злит, что тебе даже не позвонили. Нормально, что ты разочарован. Но ясно, что ты хорош: никто не объясняет числа, как ты. Я рада, что ты рассказал мне. Хочешь прийти в пятницу на ужин? Говорить об этом не обязательно. Можем посмотреть матч и вместе пострадать по другому поводу."
 
@@ -2294,8 +2315,12 @@ lessons:
                 checks:
                   - label: "успокоить"
                     re: "\\b(calmate|tranquilo|no te preocupes|no pasa nada|con calma|esperanza|apoyo)\\b"
+                    mean: [calma]
+                    also: 'animo | esperanza | apoy* | te entiendo | siento'
                   - label: "предложить"
                     any: [ven, vamos, quedamos, voy, cenar, "café", "mañana", ahora, casa]
+                    mean: [propuesta]
+                    also: 'voy | cen* | cafe | te (llamo|ayudo|acompaño|preparo) | mañana | ahora'
                 sample: "Tranquilo. Ven a mi casa ahora y lo hablamos con calma."
                 sample_ru: "Спокойно. Приезжай ко мне, и всё спокойно обсудим."
             - say: "¿Ahora? ¿No te importa? | Сейчас? Ты не против?"
@@ -2317,12 +2342,20 @@ lessons:
               checks:
                 - label: "что злит"
                   re: "\\b(me da rabia|me molesta|me enfada|me da pena|me pone)\\b"
+                  mean: [sentir]
+                  also: 'me (da|pone|molesta|enfada|indigna)n? | enfad* | injust* | no soporto'
                 - label: "уже случилось"
                   re: "\\b(haya|hayan|han|ha) \\w+(ado|ido|to|cho)\\b"
+                  mean: [pasado, perfecto]
+                  also: '(haya|hayan|hayas|hayamos) (\w+ )?{participio}'
                 - label: "хорошее о Томе"
                   any: [orgullo, "me gusta", "me encanta", "me sorprende", "me emociona", valor, "me alegra", "me alegro"]
+                  mean: [bueno, sentir]
+                  also: 'orgull* | valor | valient* | fuert* | seren* | tranquil* | me (gusta|encanta|alegr)*'
                 - label: "просьба"
                   re: "\\b(quiero|pido|necesito|necesita|prefiero|importante) que\\b|\\bapoyo\\b"
+                  mean: [pedir_que]
+                  also: '(quier* | pid* | necesit* | prefier* | importante | esper* | por favor) | apoy* | ayud* | llam* | vamos a'
               sample: "Chicos, a Tom lo han echado de la escuela. Me da rabia que haya sido por su acento: explica mejor que nadie. Está triste, pero me sorprende que ya haga bromas. Anoche dijo que ahora puede dormir hasta las diez. Quiero que lo llaméis esta semana, pero no habléis del trabajo si él no quiere. Lo importante es que note nuestro apoyo. ¿Quedamos todos el sábado?"
               sample_ru: "Ребята, Тома уволили из школы. Меня злит, что из-за акцента: он объясняет лучше всех. Ему грустно, но удивительно, что он уже шутит. Вчера сказал, что теперь может спать до десяти. Хочу, чтобы вы позвонили ему на этой неделе, но не говорите о работе, если он сам не захочет. Главное, чтобы он чувствовал нашу поддержку. Соберёмся все в субботу?"
 

@@ -339,10 +339,14 @@ lessons:
               checks:
                 - label: "qué pasó ayer"
                   re: "\\b(ayer|anoche|en la (fiesta|boda|cena)|el (sabado|viernes|domingo))\\b"
+                  mean: [cuando_paso]
+                  also: 'ayer | anoche | en la \w+'
                 - label: "como si + hubiera…"
                   re: "\\bcomo si (\\w+ ){0,4}hubie(ra|ras|ran|ramos|se|ses|sen|semos) (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'como si (\w+ ){0,6}hub(ier|ies)\w+ (\w+ ){0,3}?{participio}'
                 - label: "como si + -ra"
                   re: "\\bcomo si (?!(\\w+ ){0,4}hubie)(\\w+ ){0,4}(?!para\\b|primera\\b)\\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\\b"
+                  also: 'como si (?!(\w+ ){0,4}hub(ier|ies))(\w+ ){0,8}?{subj_pasado}'
               sample: "Anoche mi primo se subió a la mesa, cantó una ópera entera y se cayó encima de la tarta. Hoy ha bajado a desayunar como si nada hubiera pasado. Unta la tostada como si fuera un cirujano. Me ha preguntado quién ha roto la lámpara, y me ha mirado como si la hubiera roto yo. Todavía tiene nata en la oreja."
               sample_ru: "Вчера вечером мой двоюродный брат влез на стол, спел целую оперу и упал прямо на торт. Сегодня он спустился к завтраку как ни в чём не бывало. Намазывает тост, словно хирург. Спросил меня, кто разбил лампу, и посмотрел так, будто её разбил я. На ухе у него до сих пор крем."
       - recap:
@@ -773,10 +777,16 @@ lessons:
               checks:
                 - label: "las horas"
                   re: "\\b(\\d{1,2}|ocho|nueve|diez|once|doce|una|dos|tres|cuatro|cinco|seis|siete)\\b.*\\b(\\d{1,2}|ocho|nueve|diez|once|doce|una|dos|tres|cuatro|cinco|seis|siete)\\b"
-                - label: "el tiempo, con una palabra de la semana"
+                  also: '{hora} | \d{1,2} | {cifra} | una'
+                  times: 2
+                - label: 'погода: chubasco, tormenta, llovizna…'
                   re: "\\b(chubasco\\w*|revuelt\\w+|temporal|relampago\\w*|llovizna\\w*|aguacero\\w*|granizo\\w*|graniza\\w*|truena|trono|tronaba|tronar|variable\\w*|inestable\\w*|estall\\w+|desbord\\w+|charco\\w*|empapad\\w+)\\b"
+                  mean: [clima]
+                  also: 'chubasc* | revuelt* | temporal* | relampag* | llovizn* | aguacer* | graniz* | truen* | tron* | variabl* | inestabl* | estall* | desbord* | charc* | empapad* | rafag* | rayo* | tempestad*'
                 - label: "quién lo sabe"
                   re: "\\b(gat[oa]|perr[oa]|abuel[oa]|suegr[oa]|rodilla|vecin[oa]|madre|padre|ti[oa]|loro|planta|espalda|pez|cuñad[oa])\\b"
+                  mean: [animal, familia]
+                  also: 'rodill* | vecin* | plant* | espald* | hues* | pez | {persona}'
               sample: |
                 La radio, 8:00. Cielo despejado.
                 El gato, 8:05. Se ha metido en la lavadora y no quiere salir.
@@ -1174,10 +1184,16 @@ lessons:
               checks:
                 - label: "lo que no es verdad"
                   re: "\\b(no (es|hay|ha|hubo|se|fue|ha sido)|nunca|falso|nadie|ningun\\w*)\\b"
+                  mean: [negar_hecho, rechazo]
+                  also: 'no \w+ | nunca | fals* | nadie | ningun*'
                 - label: "lo que sí ha pasado"
                   re: "\\b(se (ha|han) \\w+|llueve|ha (llovido|caido|granizado|tronado)|es verdad que|lo que si|muro|si es (cierto|verdad)|solo)\\b"
+                  mean: [clima, perfecto]
+                  also: 'se (ha|han) (inund* | mojad* | caid* | roto|cortad* | desbord*) | lluev* | verdad | muro | lo que si | ha llovido | cayo* | cayeron'
                 - label: "la palabra justa"
                   re: "\\b(tormenta|temporal|chubasco\\w*|aguacero|llovizna|tempestad|lluvia|escrib\\w+|pong\\w+|ponga|diga)\\b"
+                  mean: [clima, consejo]
+                  also: 'tormenta | temporal | chubasc* | aguacer* | llovizn* | tempestad | lluvi* | escrib* | pong* | dig* | palabr*'
               sample: "Señora: aquí no hay ningún ciclón. Es verdad que llueve mucho y que se ha derrumbado un muro, el del huerto. El hotel sigue en pie y la cena, en el horno. Escriba «temporal»: es más corto que «ciclón devastador» y además es verdad."
               sample_ru: "Сеньора, никакого циклона здесь нет. Правда, что идёт сильный дождь и что рухнула стена — та, что вокруг огорода. Отель стоит на месте, а ужин — в духовке. Пишите «непогода»: это короче, чем «разрушительный циклон», и к тому же правда."
       - recap:
@@ -1379,10 +1395,14 @@ lessons:
               checks:
                 - label: "tres verbos en -ecer"
                   re: "\\b(amanec|amanezc|anochec|anochezc|oscurec|oscurezc|envejec|envejezc|enrojec|enrojezc|palidec|palidezc|enloquec|enloquezc|fortalec|fortalezc|desaparec|permanec|obedec)\\w*.*\\b(amanec|amanezc|anochec|anochezc|oscurec|oscurezc|envejec|envejezc|enrojec|enrojezc|palidec|palidezc|enloquec|enloquezc|fortalec|fortalezc|desaparec|permanec|obedec)\\w*.*\\b(amanec|amanezc|anochec|anochezc|oscurec|oscurezc|envejec|envejezc|enrojec|enrojezc|palidec|palidezc|enloquec|enloquezc|fortalec|fortalezc|desaparec|permanec|obedec)\\w*"
+                  also: '(aman|anoch|oscur|envej|enroj|palid|enloq|fortal|desapar|perman|obed|apar|cre|par|conoc|merec|agrad|ofr|adormec|humed|floreci|entristec|estrem|reapar)\w*(ec|ezc)\w* | (perman|desapar|apar|obed|estrem|cr|par)\w*(ec|ezc)\w*'
+                  times: 3
                 - label: "qué pasó"
                   re: "\\b(oi|oimos|vi|vimos|se (oyo|abrio|apago|cayo|rompio|fue)|llam\\w+|entr\\w+|encontr\\w+|sono|grit\\w+|baj\\w+|sub\\w+|desaparec\\w+)\\b"
+                  mean: [pasado, ruido]
                 - label: "una comparación"
                   re: "\\bcomo (si|un|una|el|la)\\b"
+                  also: 'como (si|un|una|el|la|los|las|\w+) | parec* | igual que | {comparacion}'
               sample: "Anochecía cuando desapareció el gato. Lo buscamos con linternas, como si fuéramos policías. A medianoche sonó un ruido monstruoso en la cocina, y mi hermano palideció. Era la lavadora. Dentro, el gato dormía como un rey sobre las toallas. Al amanecer seguíamos allí los cuatro, sin atrevernos a molestarlo."
               sample_ru: "Темнело, когда пропал кот. Мы искали его с фонарями, словно полицейские. В полночь на кухне раздался чудовищный шум, и брат побледнел. Это была стиральная машина. Внутри, как король, спал на полотенцах кот. На рассвете мы вчетвером всё ещё стояли там и не решались его побеспокоить."
       - recap:
@@ -2045,10 +2065,15 @@ lessons:
               checks:
                 - label: "las dos horas"
                   re: "\\b(2|dos)\\b.*\\b(4|cuatro)\\b"
+                  also: '(2|dos|2 00).*(4|cuatro|4 30)'
                 - label: "quién y qué hace"
                   re: "\\b(lola|lucas|pilar|nuria|martin|daryna|reme|amparo|emilio|ferrer|ignacio|vicente|valeria|fermina|loro|ovejas?|perr\\w+|niñ\\w+|alguien|nadie)\\b"
+                  mean: [persona, animal]
+                  also: '(lola|lucas|pilar|nuria|martin|daryna|reme|amparo|emilio|ferrer|ignacio|vicente|valeria|fermina|mateo|alguien|nadie|laura|raul|adela)'
                 - label: "una comparación o un sonido"
                   re: "\\b(como (si|un|una|el|la)|se oye\\w*|suena\\w*|ruido|silencio|ronca\\w*|truena|canta\\w*)\\b"
+                  mean: [ruido]
+                  also: 'como (si|un|una|el|la|\w+) | parec* | se oy* | truen* | cant*'
               sample: |
                 2:00. Nadie duerme, pero todos roncan. Amparo reparte mantas como si repartiera premios. El loro aprende una palabra de Emilio que no voy a escribir.
                 4:30. Se oye el agua, pero más lejos. Martín calienta la sopa por cuarta vez. Una niña le pregunta si mañana habrá escuela. Él mira a Inés, y ella dice que mañana la escuela es esto.
@@ -2358,8 +2383,12 @@ lessons:
                 checks:
                   - label: "lo que pasa"
                     re: "\\b(agua|rio|sube|subiendo|puente|entra|entrado|inund\\w+|minutos)\\b"
+                    mean: [pasado, problema]
+                    also: 'agua | rio | sub* | puent* | entr* | inund* | minut* | peligr* | {gerundio}'
                   - label: "con respeto"
                     re: "\\b(entiendo|lo se|don|señor|ramon|usted|su casa|mañana|volver\\w*|tiene razon|comprendo)\\b"
+                    mean: [entender, cortesia, calma]
+                    also: 'lo se | don | señor* | ramon | usted | su (casa|\w+) | volv* | razon'
                 sample: "Lo entiendo, señor Ramón. Pero el río ya está en la plaza, y en diez minutos estará en su cocina. La casa lo espera. El agua, no."
                 sample_ru: "Понимаю, сеньор Рамон. Но река уже на площади, а через десять минут будет у вас на кухне. Дом подождёт. А вода — нет."
             - say: "¿Y el televisor? Lo compré en octubre. | А телевизор? Я его в октябре купил."
@@ -2370,8 +2399,12 @@ lessons:
                 checks:
                   - label: "no a la tele"
                     re: "\\b(no (hay|se|lo|la|podemos|puede|da|importa|cabe)|dejelo|deje|que se quede|olvid\\w+|el televisor (se queda|no))\\b"
+                    mean: [no_usted, rechazo]
+                    also: 'no \w+ | dej* | qued* | olvid* | televis*'
                   - label: "una tarea"
                     re: "\\b(coja|lleve|cierre|apague|deme|ayud\\w+|traiga|ponga\\w*|busque|tome|sujete|avise|cuente|saque)\\b"
+                    mean: [orden_usted]
+                    also: 'ayud*'
                 sample: "Déjelo, que el seguro paga televisores. Coja usted el abrigo y las pastillas, y cierre el gas. Yo lo espero en la puerta."
                 sample_ru: "Оставьте, за телевизоры платит страховка. Возьмите пальто и таблетки и перекройте газ. Я жду вас у двери."
             - say: "Está bien. Pero ¿adónde vamos, a oscuras? | Ладно. Но куда мы пойдём в темноте?"
@@ -2382,8 +2415,12 @@ lessons:
                 checks:
                   - label: "adónde"
                     re: "\\b(hotel|arriba|subi\\w+|comedor)\\b"
+                    mean: [lugar]
+                    also: 'hotel | arrib* | sub* | comed*'
                   - label: "quién va con él"
                     re: "\\b(yo|conmigo|martin|daryna|vicente|juntos|del brazo|vamos|vienen?|lo acompañ\\w+|mi mano|la mano)\\b"
+                    mean: [persona]
+                    also: 'yo | conmigo | martin | daryna | vicente | junt* | braz* | vamos | vien* | acompañ* | mano'
                 sample: "Al hotel, por la calle de arriba, que está seca. Usted va conmigo, del brazo. ¿Ve aquella luz, en el segundo piso? Pues allí."
                 sample_ru: "В отель, верхней улицей: там сухо. Вы пойдёте со мной, под руку. Видите свет на третьем этаже? Вот туда."
             - say: "Esa luz la conozco. Llevo toda la vida viéndola. … Vamos, vamos, que se enfría la sopa. | Этот свет я знаю. Всю жизнь на него смотрю. … Идём, идём, а то суп остынет."
@@ -2399,14 +2436,23 @@ lessons:
               checks:
                 - label: "qué pasa"
                   re: "\\b(hay|ha\\w* \\w+(ado|ido|to)|esta\\w* \\w+(ando|iendo)|sube|entra|huele|se (ha|acerca))\\b"
-                - label: "que nadie…"
+                  mean: [problema]
+                  also: 'hay (\w+ )?(agua|fuego|humo|gas|fuga|incendio|peligro|que) | est* (\w+ )?{gerundio} | sub* | entr* | huel* | se (inunda|quema|cae|ha* \w+) | hum* | gas | agua | fueg* | incendi*'
+                - label: 'запрет для всех: que nadie…, no usen…'
                   re: "\\bque nadie \\w+(a|e|an|en)\\b"
+                  also: 'que nadie (\w+ ){0,3}\w+ | nadie (\w+ )?\w+ | {no_usted} | prohib*'
                 - label: "adónde se va"
                   re: "\\b(suban|subamos|bajen|salgan|salimos|vamos|vayan|a la (plaza|calle|azotea)|al (parque|patio|segundo|tercero|hotel|colegio|portal))\\b"
+                  mean: [camino, lugar]
+                  also: 'sub* | baj* | salg* | sal* | vam* | vay* | (a|al|hacia|por) (la|el|las)? ?(plaza|calle|azotea|parque|patio|segundo|tercero|hotel|colegio|portal|escalera|puerta|tejado|salida)*'
                 - label: "una persona, una tarea"
                   re: "\\b(el|la|los|las|señor\\w*|don|doña|[a-z]+) (del|de la|de los)?[^?]*\\b(cuente|coja|lleve|cierre|ayude|apague|avise|abra|acompañe|baje|suba|llame|ayuden|lleven|acompañen)\\b"
+                  mean: [orden_usted]
+                  also: 'ayud* | acompañ* | llev* | cuid* | encarg* | que (\w+ ){1,4}?{subj}'
                 - label: calma
                   re: "\\b(tranquil\\w*|calma|despacio|no pasa nada|no se preocupen?|no te preocupes|no hay prisa|hay tiempo|entiendo|lo se|respiren?|respira|juntos)\\b"
+                  mean: [calma]
+                  also: 'respir* | junt*'
               sample: "Buenas noches. Hay humo en el garaje. La escalera está limpia, y los bomberos ya vienen. Vamos a salir todos a la plaza, por la escalera y sin correr. Que nadie coja el ascensor. Que nadie baje a por el coche. Señora Luisa, del cuarto: ayude a los gemelos. Pablo, usted cierre las puertas al salir. Primero, los mayores. En la plaza nos contamos. Despacio, que hay sitio para todos."
               sample_ru: "Добрый вечер. В гараже дым. На лестнице чисто, и пожарные уже едут. Сейчас мы все выйдем на площадь — по лестнице и не бегом. Пусть никто не садится в лифт. Пусть никто не спускается за машиной. Сеньора Луиса с пятого, помогите близнецам. Пабло, закройте за всеми двери. Сначала — старшие. На площади пересчитаемся. Не спешите: места хватит всем."
       - recap:
@@ -2729,10 +2775,14 @@ lessons:
               checks:
                 - label: "la casualidad"
                   re: "\\b(porque|cuando|por (culpa|casualidad)|perd\\w+|lluv\\w+|llov\\w+|me (dijo|dijeron|encontre|equivoque|perdi)|de repente|iba a|entonces|pero)\\b"
+                  mean: [motivo, giro, pasado]
+                  also: 'por casualidad | cuando'
                 - label: "si hubiera…"
                   re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)"
+                  also: 'si (\w+ ){0,6}hub(ier|ies)\w+ | de (no )?haber* | {si_irreal}'
                 - label: "lo que habría pasado o cómo estarías hoy"
                   re: "\\b(habria\\w*|\\w+(aria|eria|iria|dria|bria|rria)(s|n|mos)?|\\w+ria(s|n|mos)?)\\b"
+                  also: '(habria|hubiera|hubiese)\w* (\w+ ){0,3}?{participio} | {condicional}'
               sample: "Iba a mudarme a Berlín. Tenía el billete, la maleta y un discurso. Aquella mañana llovía tanto que perdí el autobús, y en la parada había una señora que buscaba profesor de piano. Si no hubiera llovido, hoy viviría en Berlín y hablaría alemán con acento. Si ella hubiera llevado paraguas, no habríamos hablado. Llevo seis años con sus hijos. El pequeño toca fatal."
               sample_ru: "Я собирался переехать в Берлин. У меня были билет, чемодан и речь. В то утро так лило, что я опоздал на автобус, а на остановке стояла сеньора, которая искала учителя музыки. Если бы не дождь, я жил бы сейчас в Берлине и говорил по-немецки с акцентом. А если бы у неё был зонт, мы бы не разговорились. Я уже шесть лет занимаюсь с её детьми. Младший играет ужасно."
       - recap:
@@ -3014,12 +3064,17 @@ lessons:
               checks:
                 - label: gracias
                   re: "\\b(gracias|agradec\\w+)\\b"
+                  mean: [gracias]
                 - label: "qué hicieron"
                   re: "\\b(limpi\\w+|sac\\w+|trajisteis|trajeron|quit\\w+|cavasteis|cavaron|levant\\w+|ayud\\w+|llegasteis|llegaron|vinisteis|vinieron|reconstru\\w+|cociner?\\w+|barr\\w+|llev\\w+)\\b"
+                  also: '\w+(isteis|asteis|aron|ieron|eron) | habeis \w+ | han \w+ | (limpi|sac|quit|levant|ayud|reconstru|barr|llev|cocin|trabaj)\w* | vuestr* | su ayuda'
                 - label: "sin vosotros…"
                   re: "\\b(sin (vosotros|vosotras|ustedes|vuestr\\w+|su ayuda)|\\bhabria\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b|si no hubie\\w+|de no haber)\\b"
+                  also: 'sin (vosotr* | ustedes|vuestr* | su|ell[oa]s) | (habria|hubiera)\w* (\w+ ){0,3}?{participio} | si no hub* | de no haber | {condicional} | gracias a (vosotr* | ustedes)'
                 - label: "qué prometes"
                   re: "\\b(os esper\\w+|les esper\\w+|los esper\\w+|volv\\w+|habra|tendr(a|an|eis)|invit\\w+|promet\\w+|siempre|cuando (querais|quieran|volvais|vuelvan)|proxim\\w+)\\b"
+                  mean: [futuro, invitar]
+                  also: '(os|les|los) \w+ | volv* | vuelv* | invit* | promet* | siempre | proxim* | cuando (quer* | quier*)'
               sample: "Queridos cuarenta: gracias por venir sin conocernos y con pala propia. En dos días habéis sacado tanto barro que Fermina ha encontrado un pendiente de 1987. Sin vosotros habríamos pasado aquí la primavera entera. La mesa la hemos hecho larga a propósito: en junio habrá cuarenta platos más. El que no vuelva, que mande la pala."
               sample_ru: "Дорогие сорок! Спасибо, что приехали, не зная нас и со своими лопатами. За два дня вы вынесли столько грязи, что Фермина нашла серёжку 1987 года. Без вас мы бы провозились здесь всю весну. Стол мы нарочно сделали длинным: в июне на нём будет на сорок тарелок больше. Кто не приедет — пусть пришлёт лопату."
       - recap:
@@ -3368,10 +3423,15 @@ lessons:
               checks:
                 - label: "lo de antes"
                   re: "\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b.*\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hab(ia|ian|iamos) (\w+ ){0,3}?{participio}'
+                  times: 2
                 - label: "una comparación con «como si»"
                   re: "(\\bcomo si (\\w+ ){0,4}hubie(ra|ras|ran|ramos|se|ses|sen|semos) (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b|\\bcomo si (?!(\\w+ ){0,4}hubie)(\\w+ ){0,4}(?!para\\b|primera\\b)\\w+(ara|aras|aran|aramos|iera|ieras|ieran|ieramos|era|eras|eran|eramos|ase|ases|asen|iese|iesen|ese|esen)\\b)"
+                  mean: [como_si]
+                  also: 'como si (\w+ ){0,8}?{subj_pasado} | como si nada'
                 - label: "cuándo"
                   re: "\\b(ayer|anoche|esta (mañana|tarde)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo))\\b.*\\b(años|entonces|antes|\\d{4}|de niñ[oa]|aquel\\w*|cuando)\\b"
+                  also: '({cuando_paso}).*(años|entonces|antes|\d{4}|niñ[oa]|aquel\w*|cuando|hacia|abuel\w*)'
               sample: "Ayer se rompió la taza azul. No era bonita, y tenía un pez que parecía un zapato. La había pintado mi hermano a los seis años y la había firmado por debajo, como si fuera Picasso. Mi padre desayunó en ella treinta años. Cuando cayó, nadie dijo nada. Mi padre recogió los trozos, los contó y los pegó uno a uno. Ahora pierde agua. Hoy ha desayunado en ella como si nada hubiera pasado, con un plato debajo."
               sample_ru: "Вчера разбилась голубая чашка. Красивой она не была, а рыбка на ней походила на ботинок. Её расписал мой брат в шесть лет и подписал снизу, будто он Пикассо. Папа завтракал из неё тридцать лет. Когда она упала, никто ничего не сказал. Папа собрал осколки, пересчитал и склеил один за другим. Теперь она протекает. Сегодня он завтракал из неё как ни в чём не бывало, подставив снизу тарелку."
       - recap:
@@ -3568,12 +3628,18 @@ lessons:
               checks:
                 - label: saludo
                   re: "\\b(adela|querida|estimada|señora)\\b"
+                  mean: [saludo]
+                  also: 'adela | querid* | señora'
                 - label: "quién ha bajado"
                   re: "\\b(valeria|su nieta|tu nieta|nieta|alguien|once|diez|ferrer|ovejas|perro)\\b"
+                  mean: [persona, familia]
+                  also: 'valeria | niet* | alguien | once | diez | ferrer | ovej* | perr* | nadie | (ha|han) bajado'
                 - label: "la luz"
                   re: "\\b(luz|lampara|encend\\w+|apag\\w+|segundo piso)\\b"
+                  also: 'luz | lampar* | encend* | apag* | piso | encienda | bombilla | alumbr* | iluminad*'
                 - label: "si hubiera…"
                   re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)"
+                  also: 'si (\w+ ){0,6}hub(ier|ies)\w+ | de (no )?haber*'
               sample: "Querida Adela: su carta ha tardado sesenta y dos años, y no fue culpa del correo. La luz sigue encendida. En estos años han bajado un cura, un cocinero, un señor con una oveja y diez hombres con un perro. En febrero bajó también su nieta. Le dimos de cenar antes de preguntarle nada, y todavía no le hemos preguntado casi nada. Si él hubiera leído esto, habría cogido un avión. O habría mirado al suelo. Aquí está nevando. Nieves tenía razón: parece harina."
               sample_ru: "Дорогая Адела! Ваше письмо шло шестьдесят два года, и почта в этом не виновата. Свет по-прежнему горит. За эти годы сюда спустились священник, повар, сеньор с овцой и десять человек с собакой. А в феврале спустилась и ваша внучка. Мы накормили её ужином, прежде чем о чём-то спрашивать, и до сих пор почти ни о чём не спросили. Если бы он это прочитал, он бы сел в самолёт. Или уставился бы в пол. Здесь идёт снег. Ньевес права: похоже на муку."
       - recap:
@@ -3753,8 +3819,12 @@ lessons:
                 checks:
                   - label: "qué harías"
                     re: "\\b(yo (no )?(lo )?\\w+ria|venderia|guardaria|esperaria|me lo quedaria|en tu lugar)\\b"
+                    mean: [condicional]
+                    also: 'yo | me l[oa] quedari* | en tu lugar | {consejo}'
                   - label: "por qué"
                     re: "\\b(porque|para|asi|ya que|es que|si (lo|la|te|no)|era|abuela|caldera|puente)\\b"
+                    mean: [motivo, fin]
+                    also: 'asi | si | era | abuel* | calder* | puent*'
                 sample: "Yo no lo vendería, porque una caldera se compra en cualquier sitio. Pero el anillo es tuyo, y tu abuela no está aquí para enfadarse."
                 sample_ru: "Я бы не продал: котёл можно купить где угодно. Но кольцо твоё, а бабушки здесь нет, чтобы сердиться."
             - say: "Mi abuela me mintió treinta veces mirándome a los ojos. «Es cristal, niña». | Бабушка тридцать раз врала мне, глядя прямо в глаза. «Это стекло, девочка»."
@@ -3765,8 +3835,12 @@ lessons:
                 checks:
                   - label: "para qué mentía"
                     re: "\\b(para que|porque|queria que|no queria que|asi)\\b"
+                    mean: [motivo, fin]
+                    also: 'quer* que | asi | no quer*'
                   - label: "el anillo o el miedo"
                     re: "\\b(us\\w+|llev\\w+|pusier\\w+|pongas|miedo|cajon|caja|disfrut\\w+|guard\\w+|perder\\w*|cuid\\w+|joya|vida)\\b"
+                    mean: [miedo]
+                    also: 'us* | llev* | pus* | pong* | mied* | cajon* | caja | disfrut* | guard* | perd* | cuid* | joya* | vida | anill* | luzc* | romp*'
                 sample: "Para que lo llevaras. Si te hubiera dicho la verdad, estaría en un cajón, y tú no habrías abierto ni una cerveza."
                 sample_ru: "Чтобы ты его носила. Скажи она правду, оно лежало бы в ящике, и ты не открыла бы им ни одной бутылки."
             - say: "Tiene gracia. … ¿Y a Pilar? ¿Tú crees que ha entendido lo de la sopa? | Забавно. … А Пилар? Думаешь, она поняла про ужин?"
@@ -3777,8 +3851,12 @@ lessons:
                 checks:
                   - label: "tu opinión"
                     re: "\\b(si|claro|creo|seguro|me parece|lo ha entendido|desde luego|por supuesto)\\b"
+                    mean: [opinion, de_acuerdo, entender]
+                    also: 'si | segur* | ha entendid*'
                   - label: "lo que has visto"
                     re: "\\b(cen\\w+|repiti\\w+|plato|sopa|llor\\w+|sonri\\w+|encend\\w+|lampara|luz|mano|canta\\w*|callada|dos veces|servi\\w+|silla|quedo|miro|fregando)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'plat* | sop* | luz | man* | callad* | veces | sill* | freg* | lampar*'
                 sample: "Claro que sí. Ha cenado dos veces y no ha fregado nadie más. Mira arriba: la luz ya está encendida."
                 sample_ru: "Конечно. Она ужинала дважды и никому не дала мыть посуду. Посмотри наверх: свет уже горит."
             - say: "Hoy no la ha encendido ella. … La he encendido yo. | Сегодня её зажгла не она. … Её зажгла я."
@@ -4050,18 +4128,28 @@ lessons:
               checks:
                 - label: "lo que pasó aquella noche"
                   re: "\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fueron|cayeron|hice)\\b.*\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fueron|cayeron|hice)\\b.*\\b((llam|entr|dij|lleg|empez|encontr|mir|contest|pregunt|cerr|baj|apag|pas|qued|sent|tir|sac|busc|pus|quis|pud|tuv|hub|hiz|grit|dej|cay|llor|cant|cort)(o|e|i|aron|ieron|eron)|(volv|cog|encend|sal|sub|abr|romp|perd|respond|escrib|sent|v|d|ped|vist|recog)(io|i|ieron)|fue|fueron|cayeron|hice)\\b"
+                  mean: [pasado]
                 - label: "lo que había pasado antes"
                   re: "\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b.*\\bhabia\\w* (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'hab(ia|ian|iamos) (\w+ ){0,3}?{participio}'
+                  times: 2
                 - label: "cuándo, dos momentos"
                   re: "\\b(ayer|anoche|esta (mañana|tarde|noche)|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|aquella noche|una noche)\\b"
+                  mean: [cuando_paso]
                 - label: "hace mucho"
                   re: "\\b(hac(e|ia) \\w+ (\\w+ )?años|años antes|en (19|20)\\d\\d|entonces|de niñ[oa]|de joven|aquel\\w*)\\b"
+                  mean: [antes, epoca]
+                  also: 'hac(e|ia) (\w+ ){1,4}(años|tiempo) | años (antes|atras) | entonces'
                 - label: "como si + hubiera…"
                   re: "\\bcomo si (\\w+ ){0,4}hubie(ra|ras|ran|ramos|se|ses|sen|semos) (\\w+ )?\\w*(ado|ido|to|cho|sto|rto)\\b"
+                  also: 'como si (\w+ ){0,6}hub(ier|ies)\w+'
                 - label: "si hubiera…"
                   re: "((^|\\b(?!como )\\w+ )si (\\w+ ){0,5}hubie(ra|ras|ran|ramos|se|ses|sen|semos) \\w+|\\bde haber\\w* \\w+)"
+                  also: 'si (\w+ ){0,6}hub(ier|ies)\w+ | de (no )?haber*'
                 - label: "alguien habla"
                   re: "\\b(dij\\w+|contest\\w+|pregunt\\w+|grit\\w+|respond\\w+|murmur\\w+)\\b"
+                  mean: [dijo]
+                  also: 'murmur* | susurr*'
               sample: |
                 **El paraguas rojo**
                 Mi abuelo nunca abría el paraguas rojo. Estaba en la entrada, entre los demás, como si alguien lo hubiera olvidado. Cuando llovía, él cogía el negro y se mojaba igual, porque el negro tenía un agujero.
@@ -4319,8 +4407,11 @@ lessons:
                 checks:
                   - label: "dónde y cuántos"
                     re: "\\b(autobus|carretera|teruel|soria|kilometro)\\b.*\\b(veintitres|23|veinticuatro|24|personas|pasajeros|somos)\\b|\\b(veintitres|23|veinticuatro|24|personas|pasajeros|somos)\\b.*\\b(autobus|carretera|teruel|soria|kilometro)\\b"
+                    also: '(autobus|carretera|teruel|soria|kilometro|entre|cerca).*(veintitres|23|veinticuatro|24|personas|pasajeros|somos|gente) | (veintitres|23|veinticuatro|24|personas|pasajeros|somos|gente).*(autobus|carretera|teruel|soria|kilometro|entre|cerca)'
                   - label: "qué ha pasado"
                     re: "\\b(nieva|nieve|nevando|parad\\w+|atrapad\\w+|tobillo|conductor|no (se ve|podemos|avanza)|torcido|herido)\\b"
+                    mean: [clima, problema]
+                    also: 'niev* | nev* | parad* | atrapad* | tobill* | conduct* | no \w+ | torcid* | herid* | bloquead* | {salud}'
                 sample: "Estamos en un autobús, en la carretera de Teruel a Soria. Somos veintitrés personas. La nieve no nos deja seguir, y el conductor se ha torcido el tobillo."
                 sample_ru: "Мы в автобусе, на дороге из Теруэля в Сорию. Нас двадцать три человека. Из-за снега мы не можем ехать дальше, а водитель подвернул ногу."
             - say: "El equipo de rescate tardará tres horas. Que nadie se aleje del autobús. Pongan el motor diez minutos cada hora, y que la nieve no tape el tubo de escape. | Спасатели будут через три часа. Пусть никто не отходит от автобуса. Включайте мотор на десять минут каждый час и следите, чтобы снег не закрывал выхлопную трубу."
@@ -4331,8 +4422,10 @@ lessons:
                 checks:
                   - label: "las instrucciones"
                     re: "\\b(diez|motor|cada hora|dentro|nadie (sale|salga|se)|no (salir|salimos|saldremos|saldra|alejar\\w*)|tubo|escape|tres horas)\\b"
+                    also: 'diez | motor | hora* | dentr* | nadi* | no (\w+ )?(sal* | alej* | hay que) | tub* | escap* | {entender} | {de_acuerdo}'
                   - label: "una pregunta"
                     re: "\\b(que (hago|hacemos|hay que)|como|y si|puedo|podemos|cuando|llamo|debo|hay que|a quien|donde|cuanto)\\b"
+                    ask: true
                 sample: "De acuerdo: nadie se aleja, y el motor, diez minutos cada hora. ¿Y qué hacemos con el tobillo del conductor?"
                 sample_ru: "Хорошо: никто не отходит, мотор — десять минут каждый час. А что делать с ногой водителя?"
             - say: "La pierna en alto y nieve encima, en una bolsa. ¿Es usted médico? | Ногу повыше и приложить снег в пакете. Вы врач?"
@@ -4359,8 +4452,11 @@ lessons:
                 checks:
                   - label: "qué puede pasar"
                     re: "\\b(perd\\w+|frio|no (se ve|vera)|nieve|caer\\w*|helar\\w*|conge\\w+|anochec\\w+|noche|carretera|oscuro)\\b"
+                    mean: [clima, problema]
+                    also: 'perd* | pierd* | frio | niev* | ca(er|es|iga|ida)* | hel* | cong* | anochec* | noch* | carret* | oscur* | peligr*'
                   - label: "qué sabes"
                     re: "\\b(tres horas|equipo|rescate|vien\\w+|llegar\\w*|112|me han dicho|nadie (salga|sale)|aqui dentro|dentro)\\b"
+                    also: 'hora* | equip* | rescat* | vien* | lleg* | 112 | me han \w+ | nadie | dentr* | {futuro}'
                 sample: "No se ve ni la carretera, señor García. A los cinco minutos se habría perdido. El equipo de rescate viene en tres horas, y aquí dentro estamos calientes."
                 sample_ru: "Даже дороги не видно, сеньор Гарсия. Через пять минут вы бы заблудились. Спасатели приедут через три часа, а здесь, внутри, тепло."
             - say: "¿Y qué quiere, que me quede de brazos cruzados? | И что, мне сидеть сложа руки?"
@@ -4371,8 +4467,12 @@ lessons:
                 checks:
                   - label: "una tarea"
                     re: "\\b(cuente|vigile|mire|reparta|ayude|cuide|limpie|abra|avise|ponga|encargu\\w+|necesito que|me gustaria que|podria|haga|apunte|hable|lleve|quite)\\b"
+                    mean: [orden_usted, peticion]
+                    also: 'encarg* | necesit* que | me gustaria que | podri* | ayud*'
                   - label: "por qué él"
                     re: "\\b(usted|abrigo|botas|fuerte|alto|voz|sabe|experiencia|guantes|nadie mejor|solo)\\b"
+                    mean: [motivo]
+                    also: 'usted | abrig* | bot* | fuert* | alt* | voz | sab* | experienc* | guant* | mejor | solo | tien*'
                 sample: "Al contrario: usted es el único que lleva botas. Vigile el tubo de escape cada hora, sin alejarse de la puerta."
                 sample_ru: "Наоборот: сапоги только у вас. Каждый час проверяйте выхлопную трубу, не отходя от двери."
             - say: "Cada hora. Bien. Pero lo hago por el canario. | Каждый час. Ладно. Но это ради канарейки."
@@ -4390,8 +4490,11 @@ lessons:
                 checks:
                   - label: "los niños"
                     re: "\\b(niñ[oa]s?|cen\\w+|hambre|comid\\w*|tres)\\b"
+                    also: 'niñ* | cen* | hambr* | com* | tres | peque*'
                   - label: "un trato"
                     re: "\\b(si (usted|nos|me|les)|solo|un (piso|trozo)|a cambio|le (pag\\w+|promet\\w+|ayud\\w+|compr\\w+)|entre todos|podriamos|podria|que le parece|la mitad|el de abajo)\\b"
+                    mean: [propuesta, condicional]
+                    also: 'si | a cambio | (le|les) (doy|damos|daria|dare|cambio|pago|dejo|propongo|ofrezco) | entre todos | mitad | abaj*'
                 sample: "Lo entiendo, señora. Pero hay tres niños que no han cenado. ¿Qué le parece si comemos solo el piso de abajo? Entre todos le pagamos otra."
                 sample_ru: "Понимаю вас, сеньора. Но здесь трое детей без ужина. Что, если мы съедим только нижний ярус? Мы вскладчину купим вам другой."
             - say: "… El de abajo es de limón. A mi yerno no le gusta el limón. | … Нижний — лимонный. А зять лимон не любит."
@@ -4402,8 +4505,12 @@ lessons:
                 checks:
                   - label: gracias
                     re: "\\b(gracias|muy amable|agradec\\w+|un (cielo|sol))\\b"
+                    mean: [gracias]
+                    also: 'un (cielo|sol)'
                   - label: "cómo se reparte"
                     re: "\\b(primero|los niños|cada uno|trozo\\w*|veintitres|23|conductor|despues|para todos|a partes iguales|novi[oa])\\b"
+                    mean: [orden_primero, orden_luego]
+                    also: 'niñ* | cada un* | troz* | veintitres | 23 | conduct* | para tod* | partes iguales | novi* | repart*'
                 sample: "Muchas gracias, señora López. Primero los niños, luego el conductor y después un trozo pequeño para cada uno."
                 sample_ru: "Большое спасибо, сеньора Лопес. Сначала дети, потом водитель, а дальше — по маленькому кусочку каждому."
             - say: "Y uno para el canario. Que cante algo mañana en la iglesia. | И один — канарейке. Пусть завтра споёт что-нибудь в церкви."
@@ -4420,12 +4527,20 @@ lessons:
               checks:
                 - label: "dónde y cómo estáis"
                   re: "\\b(estamos (bien|todos|dentro|parad\\w+|en)|autobus|calientes|a salvo)\\b"
+                  mean: [calma, estado]
+                  also: 'estamos \w+ | autobus | calient* | a salvo | tod[oa]s'
                 - label: "qué va a pasar"
-                  re: "\\b(rescate|vien\\w+|llegar\\w+|horas|manana|mañana|nos (sacar\\w+|llevar\\w+|recog\\w+))\\b"
+                  re: '\b(rescate|vien\w+|llegar\w+|horas|mañana|mañana|nos (sacar\w+|llevar\w+|recog\w+))\b'
+                  mean: [futuro]
+                  also: 'rescat* | vien* | lleg* | hor* | mañana | nos \w+'
                 - label: "qué no deben hacer"
                   re: "\\b(no (vengais|cojais|vengan|cojan|llameis|llamen|salgais|salgan|intent\\w+|conduz\\w+|os (movais|preocupeis|acerqueis)|se (muevan|preocupen|acerquen))|que nadie \\w+)\\b"
+                  mean: [no_usted]
+                  also: 'no (\w+ )?\w+(eis|ais|en|an) | que nadie | por favor no'
                 - label: "un detalle"
                   re: "\\b(canario|pavarotti|tarta|limon|canta\\w*|garcia|lopez|botas|boda|novi[oa])\\b"
+                  mean: [comida, fiesta, animal]
+                  also: 'canari* | pavarott* | limon | cant* | garcia | lopez | bot* | novi* | chist* | r(ie|eir|isa)* | abraz*'
               sample: |
                 Buenas noches a las veintitrés familias. Estamos parados en la carretera de Soria, dentro del autobús y todos bien. Un equipo de rescate llegará sobre las nueve. Por favor, que nadie coja el coche para venir: ya hay bastante gente en esta carretera.
                 El conductor tiene un pie en alto y buen humor. Hemos cenado tarta de limón. El señor García vigila la nieve como si la hubiera pagado él, y Pavarotti canta. Os llamaremos desde el primer sitio con café.

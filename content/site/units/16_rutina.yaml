@@ -813,10 +813,12 @@ lessons:
               format: "Me levanto a las ... Luego ... Me acuesto a las ..."
               words: [10, 36]
               checks:
-                - label: "есть возвратный глагол (me levanto / me ducho / me acuesto)"
+                - label: 'есть возвратный глагол (например, me levanto)'
                   any: [levanto, ducho, acuesto, despierto, visto]
-                - label: "есть время (a las...)"
+                  also: 'me \w+o | (me )?(ducharme|levantarme|acostarme|vestirme|lavarme)'
+                - label: 'есть время (например, a las ocho)'
                   any: [las]
+                  mean: [hora]
               sample: "Normalmente me levanto a las siete y me ducho. Desayuno café con leche y voy al trabajo. Por la noche ceno a las nueve y me acuesto a las once."
               sample_ru: "Обычно я встаю в семь и принимаю душ. Завтракаю кофе с молоком и иду на работу. Вечером ужинаю в девять и ложусь в одиннадцать."
     allow: [descanso, paseo, Carlos]

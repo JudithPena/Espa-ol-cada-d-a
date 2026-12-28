@@ -953,10 +953,12 @@ lessons:
               format: "Hoy hace ... Me gusta el/la ... Mi cumpleaños es el ..."
               words: [10, 34]
               checks:
-                - label: "есть погода (hace / llueve / nieva / nubes)"
+                - label: 'какая погода (например, hace sol)'
                   any: [hace, llueve, nieva, nublado, nubes, sol, frío, calor]
+                  mean: [clima]
                 - label: "есть время года или месяц"
                   any: [primavera, verano, otoño, invierno, enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+                  mean: [estacion, mes]
               sample: "Hoy hace sol y buen tiempo. Mi estación favorita es el verano porque me encanta la playa. Mi cumpleaños es el diez de julio."
               sample_ru: "Сегодня солнечно и хорошая погода. Моё любимое время года — лето, потому что я обожаю пляж. Мой день рождения — десятого июля."
     allow: [cambia, bastante, cambio, famosa, favorita, países]

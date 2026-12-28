@@ -142,8 +142,9 @@ lessons:
               format: "Nací en…"
               words: [3, 15]
               checks:
-                - label: "начинается с Nací en…"
+                - label: 'где вы родились: nací en…'
                   starts: [nací en, yo nací en]
+                  also: 'naci | nacid[oa] en | soy de'
               sample: "Nací en Kiev."
               sample_ru: "Я родился в Киеве."
 
@@ -300,8 +301,9 @@ lessons:
               format: "Nací en mil novecientos…"
               words: [4, 14]
               checks:
-                - label: "начинается с Nací en…"
+                - label: 'когда вы родились: nací en…'
                   starts: [nací en, yo nací en]
+                  also: 'naci | nacid[oa] en'
                 - label: "год словами: mil novecientos… или dos mil…"
                   any: [mil novecientos, dos mil]
               sample: "Nací en mil novecientos noventa."
@@ -483,8 +485,10 @@ lessons:
               checks:
                 - label: "событие в прошлом: nació, creció, se casaron, se mudó, vivió…"
                   any: [nació, nacieron, creció, crecieron, se casó, se casaron, se mudó, se mudaron, vivió, vivieron, trabajó, trabajaron, se conocieron, se jubiló, estudió]
-                - label: "когда: en + год или a los … años"
+                  mean: [pasado]
+                - label: 'когда: en + год, a los … años…'
                   re: "(en (19|20)\\d\\d|en mil|en dos mil|a los \\w+( y \\w+)? años|a los \\d+ años)"
+                  mean: [cuando_paso]
               sample: "Mi madre nació en Odesa en 1965. Mis padres se conocieron en la universidad y se casaron en 1988."
               sample_ru: "Моя мама родилась в Одессе в 1965 году. Мои родители познакомились в университете и поженились в 1988 году."
     quiz:
@@ -624,8 +628,10 @@ lessons:
               checks:
                 - label: "есть hace + срок"
                   re: "hace (un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\\w+|\\d+) (dia|dias|semana|semanas|mes|meses|año|años)|hace poco|hace mucho"
+                  also: 'hace (\w+ ){0,4}(dias?|semanas?|mes|meses|años?|tiempo|horas?|siglos?) | hace (muy )?(poco|mucho|nada)'
                 - label: "глагол в прошедшем времени: empecé, fui…"
                   any: [empecé, fui, estuve, vi]
+                  mean: [pasado_yo]
               sample: "Empecé a estudiar español hace un año. Fui al cine hace dos semanas."
               sample_ru: "Я начал учить испанский год назад. В кино я ходил две недели назад."
     quiz:
@@ -892,8 +898,11 @@ lessons:
               checks:
                 - label: "есть no pude + действие"
                   re: "no pude (\\w+(ar|er|ir)|ir)\\b"
-                - label: "причина: porque…"
+                  also: 'no (\w+ )?pud(e|imos) (\w+ )?{infinitivo} | no (\w+ )?(he|hemos) podido (\w+ )?{infinitivo} | no consegui (\w+ )?{infinitivo}'
+                - label: 'есть причина (например, porque…)'
                   any: [porque]
+                  mean: [motivo, excusa]
+                  also: 'estuve | estaba | tuv(e|imos) (que|mucho*|un*) | no (tuve|tenia)'
               sample: "La semana pasada no pude ir a clase porque tuve mucho trabajo."
               sample_ru: "На прошлой неделе я не смог пойти на занятие, потому что у меня было много работы."
     quiz:
@@ -1011,8 +1020,10 @@ lessons:
                   any: [nació, nací]
                 - label: "год или возраст: en 1965, a los veinte años"
                   re: "(en (1|2)\\d\\d\\d|en mil|en dos mil|a los \\w+( y \\w+)? años|a los \\d+ años)"
+                  mean: [cuando_paso]
                 - label: "ещё события: creció, estudió, trabajó, se casó, se mudó, tuvo…"
                   any: [creció, estudió, trabajó, se casó, se casaron, se mudó, se mudaron, tuvo, tuvieron, vivió, empezó, conoció, se jubiló, abrió, fue, pintó, escribió, murió, vino]
+                  mean: [pasado]
               sample: "Mi abuela Olga nació en 1950 en un pueblo de Ucrania. Creció allí y a los dieciocho años se mudó a Kiev para estudiar. Trabajó en una escuela muchos años. Se casó en 1975 y tuvo dos hijos. Se jubiló hace diez años y ahora vive con mi familia."
               sample_ru: "Моя бабушка Ольга родилась в 1950 году в деревне на Украине. Она выросла там, а в восемнадцать лет переехала в Киев учиться. Много лет работала в школе. Вышла замуж в 1975 году, у неё двое детей. Десять лет назад она вышла на пенсию и теперь живёт с моей семьёй."
 
@@ -1067,8 +1078,9 @@ lessons:
                 format: "Nací en…"
                 words: [3, 15]
                 checks:
-                  - label: "есть Nací en…"
+                  - label: 'где вы родились (например, nací en…)'
                     any: [nací en]
+                    also: '(naci|nacimos|nacid[oa]) (\w+ )?(en|cerca de) | (soy|somos|vengo) de | naci'
                 sample: "Nací en Kiev."
                 sample_ru: "Я родился в Киеве."
             - say: "¿Y en qué año? | А в каком году?"
@@ -1080,6 +1092,7 @@ lessons:
                 checks:
                   - label: "назван год — цифрами или словами"
                     re: "(1|2)\\d\\d\\d|mil novecientos|dos mil"
+                    also: 'en el (año )?\w+ | hace'
                 sample: "En mil novecientos noventa."
                 sample_ru: "В тысяча девятьсот девяностом."
             - say: "¿Dónde creciste? | Где ты вырос?"
@@ -1089,8 +1102,9 @@ lessons:
                 format: "Crecí en…"
                 words: [2, 20]
                 checks:
-                  - label: "есть Crecí en… или En…"
+                  - label: 'где вы выросли (например, crecí en…)'
                     any: [crecí en, en]
+                    also: 'creci | vivi* | aqui | alli | tambien'
                 sample: "Crecí en un pueblo cerca de Kiev."
                 sample_ru: "Я вырос в деревне недалеко от Киева."
             - say: "¿Cuándo empezaste a estudiar español? | Когда ты начал учить испанский?"
@@ -1102,6 +1116,7 @@ lessons:
                 checks:
                   - label: "когда: hace… или en + год"
                     any: [hace, en]
+                    mean: [cuando_paso]
                 sample: "Empecé hace un año."
                 sample_ru: "Я начал год назад."
             - say: "¿Y por qué viniste a esta escuela? | А почему ты пришёл в эту школу?"
@@ -1111,8 +1126,10 @@ lessons:
                 format: "Porque… / Para…"
                 words: [2, 25]
                 checks:
-                  - label: "есть porque или para"
+                  - label: 'причина или цель (например, porque… или para…)'
                     any: [porque, para]
+                    mean: [motivo, fin]
+                    also: 'quiero | queria | necesit(o|aba) | (me|nos) gust* | me encant*'
                 sample: "Porque quiero hablar mejor."
                 sample_ru: "Потому что хочу говорить лучше."
             - say: "¡Muy bien! Ahora pregunta tú. | Очень хорошо! Теперь спрашивай ты."
@@ -1139,10 +1156,13 @@ lessons:
                   any: [nací]
                 - label: "год или возраст: en 1990, a los veinte años"
                   re: "(en (1|2)\\d\\d\\d|en mil|en dos mil|a los \\w+( y \\w+)? años|a los \\d+ años)"
-                - label: "сколько времени назад: hace…"
+                  mean: [cuando_paso]
+                - label: 'сколько времени назад или с какого времени: hace…, desde…'
                   any: [hace]
+                  mean: [desde_cuando]
                 - label: "ещё событие: crecí, estudié, empecé, me mudé, me casé, tuve…"
                   any: [crecí, estudié, empecé, terminé, me mudé, me casé, tuve, conocí, trabajé, viví, vine, fui]
+                  mean: [pasado_yo]
               sample: "Nací en Kiev en 1990. Crecí allí y estudié en la universidad. A los veintidós años empecé a trabajar en una oficina. Hace dos años me mudé a Valencia. Ahora estudio español y trabajo en un hotel."
               sample_ru: "Я родился в Киеве в 1990 году. Вырос там и учился в университете. В двадцать два года начал работать в офисе. Два года назад переехал в Валенсию. Сейчас учу испанский и работаю в гостинице."
 

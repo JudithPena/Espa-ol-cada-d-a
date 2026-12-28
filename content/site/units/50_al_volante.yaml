@@ -243,6 +243,7 @@ lessons:
               checks:
                 - label: "запрет"
                   re: "\\bno (te |lo |la |me |le )?\\w+(es|as)\\b"
+                  mean: [no_tu]
               sample: "No corras y no mires el móvil. No te pongas nervioso. No escuches a tu padre. Respira y mira bien a los dos lados."
               sample_ru: "Не гони и не смотри в телефон. Не нервничай. Не слушай отца. Дыши и смотри внимательно в обе стороны."
 
@@ -619,6 +620,7 @@ lessons:
               checks:
                 - label: "запрет на «вы»"
                   re: "\\bno (se |lo |la |le |los |las )?\\w+(en|an)\\b"
+                  mean: [no_usted]
               sample: "Queridos vecinos: No dejen las bicicletas en la entrada. No hagan ruido después de las once. Y, por favor, no den de comer a las palomas: ya son más gordas que mi perro."
               sample_ru: "Дорогие соседи! Не оставляйте велосипеды у входа. Не шумите после одиннадцати. И, пожалуйста, не кормите голубей: они уже толще моей собаки."
 
@@ -1475,6 +1477,7 @@ lessons:
               checks:
                 - label: "запрет с местоимением"
                   re: "\\bno (se|me|te|le|lo|la) (lo |la |los |las )?\\w+(es|as)\\b"
+                  mean: [no_tu]
               sample: "Es un secreto: no se lo digas a Lucía. No la llames hoy, porque te va a preguntar. Si pregunta, no te rías. Y no te comas la tarta: es para ella."
               sample_ru: "Это секрет: не говори Лусии. Не звони ей сегодня, она станет спрашивать. Если спросит, не смейся. И не съешь торт: он для неё."
 
@@ -2113,12 +2116,16 @@ lessons:
               checks:
                 - label: "запреты"
                   re: "\\bno (te |lo |la |me )?\\w+(es|as)\\b"
+                  mean: [no_tu]
                 - label: "пробки или время"
                   any: [atasco, "horas punta", "por la mañana", "por la tarde", "a las"]
+                  mean: [atasco, hora]
                 - label: "штраф, парковка"
                   any: [multa, aparca, aparques, aparcar, sitio, acera]
+                  mean: [aparcar]
                 - label: "внимание"
                   any: ["fíjate", cuidado, ojo, mira, prudente, despacio]
+                  mean: [atencion]
               sample: "Si vienes en coche a mi ciudad, no llegues entre las ocho y las diez: son horas punta y el atasco empieza en el puente. No aparques en el centro, porque te pondrán una multa en cinco minutos. Fíjate en los tranvías: ellos siempre pasan primero. Hay sitio gratis detrás del estadio y desde allí se llega a pie. No hagas caso al navegador: le gustan los callejones sin salida. Y no te preocupes: si te pierdes, llámame."
               sample_ru: "Если приедешь в мой город на машине, не приезжай между восемью и десятью: это часы пик, и пробка начинается на мосту. Не паркуйся в центре: через пять минут выпишут штраф. Обрати внимание на трамваи: они всегда едут первыми. За стадионом есть бесплатные места, оттуда можно дойти пешком. Не слушай навигатор: он любит тупики. И не волнуйся: если заблудишься, звони."
 
@@ -2319,8 +2326,10 @@ lessons:
                 checks:
                   - label: "успокоить"
                     re: "\\bno (te )?(preocupes|pongas|corras|grites|enfades|pares|tengas)\\b"
+                    mean: [no_tu, calma]
                   - label: "путь"
                     any: [calle, gira, izquierda, derecha, metro, "a pie", "callejón", sigue, coge, vamos]
+                    mean: [camino]
                 sample: "No te preocupes, hay otra calle. Gira a la izquierda por el callejón y luego sigue recto."
                 sample_ru: "Не волнуйся, есть другая улица. Поверни налево в переулок и потом прямо."
             - say: "¡La estación! ¿Aparco aquí, en la acera? | Вокзал! Паркуюсь тут, на тротуаре?"
@@ -2342,12 +2351,16 @@ lessons:
               checks:
                 - label: "запреты"
                   re: "\\bno (te |lo |la |me )?\\w+(es|as)\\b"
+                  mean: [no_tu]
                 - label: "пробка"
                   any: [atasco, coches, "horas punta", "tráfico"]
+                  mean: [atasco]
                 - label: "дорога"
                   any: [gira, sigue, coge, ve, izquierda, derecha, recto]
+                  mean: [camino]
                 - label: "стоянка"
                   any: [aparca, aparques, aparcar, aparcamiento, sitio, acera]
+                  mean: [aparcar]
               sample: "Irina, ya hemos llegado. No vengas por la avenida: hay un atasco enorme. Gira en el letrero de la farmacia y sigue recto por el callejón. No corras: en la bajada hay un colegio y una policía muy simpática que pone multas. No aparques en la acera de la estación. Hay sitio detrás del mercado, no tiene pérdida. ¡Y no te preocupes, el tren también llega tarde!"
               sample_ru: "Ирина, мы уже доехали. Не езжай по проспекту: огромная пробка. Поверни у вывески аптеки и прямо по переулку. Не гони: на спуске школа и очень милая полицейская, которая выписывает штрафы. Не паркуйся на тротуаре у вокзала. Место есть за рынком, не заблудишься. И не волнуйся: поезд тоже опаздывает!"
 

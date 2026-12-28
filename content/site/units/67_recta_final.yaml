@@ -275,10 +275,13 @@ lessons:
               checks:
                 - label: "фон"
                   re: "\\b(era|eran|estaba|estaban|hacia|llovia|habia|tenia|dormia|iba|queria)\\b"
+                  mean: [imperfecto]
                 - label: "событие"
                   re: "\\b(llego|llegue|llamo|llame|vi|oi|encontre|perdi|sali|entre|abri|cai|paso|empezo|me desperte|dije|dijo|fui|fue|vino|conoci)\\b"
+                  mean: [pasado]
                 - label: "ещё раньше"
                   re: "\\b(habia|habias|habiamos|habian) (\\w+(ado|ido|to|cho|so)|\\w+do)\\b"
+                  mean: [pluscuam]
               sample: "Una noche de abril hacía mucho viento. Me desperté y oí un ruido en la cocina. Había dejado la ventana abierta y había entrado un gato. Estaba sentado en mi silla y parecía esperar la cena. Se quedó tres meses."
               sample_ru: "Одной апрельской ночью дул сильный ветер. Я проснулся и услышал шум на кухне. Я оставил окно открытым, и вошёл кот. Он сидел на моём стуле и, казалось, ждал ужина. Он остался на три месяца."
 
@@ -493,10 +496,13 @@ lessons:
               checks:
                 - label: "будущее"
                   re: "\\b\\w{2,}(are|aras|ara|aremos|aran|ere|eras|era|eremos|eran|ire|iras|ira|iremos|iran|dre|dras|dra|dremos|dran|hare|haras|hara)\\b"
+                  mean: [futuro]
                 - label: "догадка"
                   re: "\\b(estaras|seras|tendras|habras|viviras|estara|sera|sabras|querras|podras|hablaras|llevaras)\\b"
+                  mean: [futuro, duda]
                 - label: "совет"
                   re: "\\b(yo en tu lugar|deberias|te aconsejo|no te olvides|no olvides|no dejes|llama|come|duerme|no vendas|cuida|escribe|sigue|no pierdas|recuerda)\\b"
+                  mean: [consejo, orden_tu, no_tu]
               sample: "Hola, Tom. Dentro de veinte años leerás esto con gafas. Tendrás menos pelo y más plantas. Vivirás cerca del mar, y una paloma te conocerá. Yo, en tu lugar, llamaría a mamá ahora mismo."
               sample_ru: "Привет, Том. Через двадцать лет ты прочтёшь это в очках. У тебя, наверное, меньше волос и больше растений. Ты живёшь у моря, и тебя знает один голубь. На твоём месте я бы прямо сейчас позвонил маме."
 
@@ -669,10 +675,15 @@ lessons:
               checks:
                 - label: "чувство"
                   re: "\\b(me alegro de que|me alegra que|me gusta que|me encanta que|es una pena que|me da pena que|me molesta que)\\b"
+                  mean: [sentir]
+                  also: 'me (alegr* | gust* | encant* | da|dan|molest* | preocup*) | gracias'
                 - label: "желание"
                   re: "\\b(quiero que|espero que|ojala|os pido que|que (tengais|seais|durmais|encontreis|esteis|haya))\\b"
+                  mean: [desear, pedir_que]
+                  also: 'quer* | quier* | esper* | me gustaria'
                 - label: "запрет"
                   re: "\\bno (os |lo |la |me )?\\w+(eis|ais)\\b|\\bno quiero que\\b"
+                  also: '(no|nunca|ni) ((os|lo|la|los|las|se|me|nos) )*\w+(eis|ais) | no (quiero|quisiera|me gustaria|hagais) | {prohibido}'
               sample: "Queridos vecinos: Me alegro de que las paredes sean finas, porque así nunca ceno solo. Espero que la caja no se moje. Quiero que alguien riegue el piano. Y no cambiéis la bombilla del portal: así nos saludamos con la mano."
               sample_ru: "Дорогие соседи! Я рад, что стены тонкие: так я никогда не ужинаю в одиночестве. Надеюсь, коробка не промокнет. Хочу, чтобы кто-нибудь поливал пианино. И не меняйте лампочку в подъезде: так мы здороваемся за руку."
 
@@ -895,12 +906,18 @@ lessons:
               words: [20, 80]
               sentences: 3
               checks:
-                - label: "cuando, hasta que"
+                - label: 'когда пользоваться: cuando…, hasta que…'
                   re: "\\b(cuando|hasta que|en cuanto) (\\w+ ){0,2}\\w+(a|e|as|es|an|en|ais|eis|amos|emos)\\b"
-                - label: "para que"
+                  mean: [cuando_subj]
+                  also: '(si|cuando|al|hasta|antes|despues) (de )?\w+'
+                - label: 'зачем: para que…, sirve para…'
                   re: "\\bpara que\\b"
+                  mean: [fin]
+                  also: 'sirve* | es (util|bueno|para)'
                 - label: "просьба или запрет"
                   re: "\\b(no (lo|la|los|las|os)? ?\\w+(ais|eis|as|es)|\\w+(ad|ed|id|adlo|edlo|idlo|adla|edla|idla))\\b"
+                  mean: [imperativo, no_tu]
+                  also: 'no (l[oa]s? |os )?\w+(ais|eis) | hay que | teneis que | podeis'
               sample: "Cuando encontréis esta llave, no la tiréis. No sé qué puerta abre. La guardo para que alguien la busque por mí. Probad en todas las casas viejas hasta que una se abra. Si dentro hay café, bebedlo: es mío."
               sample_ru: "Когда найдёте этот ключ, не выбрасывайте его. Я не знаю, какую дверь он открывает. Храню его, чтобы кто-нибудь поискал её вместо меня. Пробуйте во всех старых домах, пока одна не откроется. Если внутри есть кофе — пейте: это мой."
 
@@ -1012,10 +1029,13 @@ lessons:
               checks:
                 - label: "слова"
                   re: "\\b(dije|dijo|conteste|contesto|dijeron|explico|explique) que\\b"
+                  mean: [dijo_que]
                 - label: "вопрос"
                   re: "\\b(pregunto|pregunte|preguntaron)( \\w+)? ?(si|que|donde|cuando|como|por que|quien|cuanto)\\b"
+                  mean: [pregunto]
                 - label: "просьба"
                   re: "\\b(pidio|pedi|dijo|dije|pidieron) que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
+                  also: '(pid* | ped* | dij* | rog* | rogue|exigi* | supli*) (\w+ ){0,3}(que|{infinitivo}|por favor) | por favor'
               sample: "Le dije a mi vecino que su perro cantaba por la noche. Me preguntó qué cantaba. Le contesté que no conocía la canción. Entonces me pidió que la grabara, porque a él nunca le había cantado."
               sample_ru: "Я сказал соседу, что его собака поёт по ночам. Он спросил, что она поёт. Я ответил, что песню не знаю. Тогда он попросил меня её записать: ему она никогда не пела."
 
@@ -1265,10 +1285,16 @@ lessons:
               checks:
                 - label: "кто вы"
                   re: "\\b(soy|me llamo|vivo|trabajo|compre|he comprado)\\b"
+                  mean: [presentarse, vivir_en]
+                  also: 'trabajo | compre | he comprado | soy'
                 - label: "просьбы"
                   any: ["árbol", tercero, "pregunté", "regué", regado, "he regado", "subí", "he subido", vecino, vecina, vecinos]
+                  mean: [pasado_yo, perfecto_yo]
+                  also: 'arbol* | tercer[oa] | regu* | regad[oa] | sub* | vecin[oa]s?'
                 - label: "что изменилось"
                   re: "\\b(ahora|ya no|todavia|sigue|siguen|cada vez|se ha|se han|hay)\\b"
+                  mean: [ahora, cambio]
+                  also: 'ya no | cada vez | (se )?(ha|han) \w+ | cambi* | hay'
               sample: "Querida doña Paquita: Soy la nueva vecina del segundo. Encontré la caja buscando la humedad. He regado el árbol, aunque ya es más alto que la casa. Subí al tercero y pregunté si alguien necesitaba algo. Me dijeron que no. Mañana vuelvo. El piano sigue dando tomates; los hemos cenado todos juntos."
               sample_ru: "Дорогая донья Пакита! Я новая соседка с третьего этажа. Нашла коробку, когда искала сырость. Дерево полила, хотя оно уже выше дома. Поднялась на четвёртый и спросила, не нужно ли кому чего. Мне сказали «нет». Завтра приду снова. Пианино всё ещё даёт помидоры; мы съели их все вместе."
 
@@ -1370,6 +1396,7 @@ lessons:
                 checks:
                   - label: "описание"
                     re: "\\b(era|tenia|vivia|trabajaba|estudiaba|estaba|llevaba|me gustaba|queria)\\b"
+                    mean: [imperfecto]
                 sample: "Era bastante despistado. Vivía en un cuarto piso sin ascensor y estudiaba español por las noches."
                 sample_ru: "Я был довольно рассеянным. Жил на пятом этаже без лифта и по ночам учил испанский."
             - say: "¿Y qué fue lo mejor de aquel año? | А что было лучшим в том году?"
@@ -1380,6 +1407,8 @@ lessons:
                 checks:
                   - label: "событие"
                     re: "\\blo mejor\\b|\\b(fue|fui|conoci|encontre|viaje|aprendi|nacio|empece|compre|gane|cambie|termine)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'lo mejor'
                 sample: "Lo mejor fue que conocí a mis vecinos."
                 sample_ru: "Лучшим было то, что я познакомился с соседями."
             - say: "Aquí dice que alguien le dio un consejo. ¿Qué le dijo? | Тут написано, что кто-то дал вам совет. Что он вам сказал?"
@@ -1390,6 +1419,8 @@ lessons:
                 checks:
                   - label: "пересказ"
                     re: "\\b(me dijo|me pidio|me aconsejo|me explico|me dijeron) que\\b"
+                    mean: [dijo_que]
+                    also: 'me (aconsej* | pid* | recomend* | pregunt*) | (me|nos) (dij* | explic*)'
                 sample: "Me dijo que no tuviera prisa y que comiera sentado."
                 sample_ru: "Он сказал, чтобы я не спешил и ел сидя."
             - say: "¿Y qué esperaba del futuro? | А чего вы ждали от будущего?"
@@ -1400,6 +1431,8 @@ lessons:
                 checks:
                   - label: "желание"
                     re: "\\b(ojala|esperaba|queria|quiero que|espero|cuando|me gustaria|pensaba)\\b"
+                    mean: [deseo, desear]
+                    also: 'cuando | pensaba | {futuro}'
                 sample: "Quería que mi hija aprendiera a nadar y que lloviera menos."
                 sample_ru: "Я хотел, чтобы дочка научилась плавать и чтобы дождей было поменьше."
             - say: "Gracias. Escríbalo todo: lo pondré encima. | Спасибо. Запишите всё: я положу сверху."
@@ -1415,16 +1448,25 @@ lessons:
               checks:
                 - label: "фон"
                   re: "\\b(era|estaba|tenia|vivia|trabajaba|llovia|hacia|habia|sabia|queria)\\b"
+                  mean: [imperfecto]
                 - label: "событие"
                   re: "\\b(llego|llegue|llamo|llame|encontre|perdi|sali|abri|paso|empece|empezo|conoci|decidi|compre|fui|me cai|vi|oi)\\b"
+                  mean: [pasado]
                 - label: "перемена"
                   re: "\\b(me he vuelto|me volvi|me he hecho|me hice|me quede|me he quedado|me puse|me he acostumbrado|he aprendido|he cambiado|ya no|deje de|he dejado de|cada vez)\\b"
+                  mean: [cambio]
+                  also: 'he (aprendido|cambiado|dejado) | ya no | {dejar} | cada vez | acostumbr* | aprendi | cambi* | ahora'
                 - label: "чужие слова"
                   re: "\\b(dijo|dijeron|pregunto|preguntaron|pidio|pidieron|explico|aconsejo) (que|si|donde|como|cuando|por que)\\b"
+                  mean: [dijo_que, pregunto]
+                  also: '(pid* | aconsej* | recomend*) (\w+ ){0,3}\w+ | (me|nos) (dij* | decia*)'
                 - label: "будущее"
                   re: "\\b(cuando|\\w{2,}(are|aremos|ere|eremos|ire|iremos|dre|dremos)|hare|voy a|vamos a)\\b"
+                  mean: [futuro, cuando_subj]
+                  also: 'quiero | me gustaria | espero | pienso'
                 - label: "пожелание"
                   re: "\\b(ojala|espero que|quiero que|te deseo|que (tengas|seas|encuentres|te vaya|duermas|nunca|no te))\\b"
+                  mean: [desear]
               sample: "Hace un año yo no sabía nadar y no se lo había dicho a nadie. En verano, mis amigos querían que fuéramos al mar. Yo siempre tenía un compromiso. Un sábado, mientras todos se bañaban, una niña de seis años se sentó a mi lado y me preguntó si el agua me había hecho algo. Le dije que no. «Entonces ven», dijo. Fui. Me quedé donde el agua me llegaba a las rodillas y me puse muy orgulloso. En septiembre me apunté a clases con cuatro señoras mayores. Me he vuelto más valiente, o quizá solo más mojado. La profesora me dijo que no luchara con el agua, que ella siempre gana. Todavía nado como una silla. Cuando llegue el verano, cruzaré la piscina entera. Es pequeña. A quien lea esto: espero que tengas a tu lado a alguien de seis años que te haga la pregunta correcta."
               sample_ru: "Год назад я не умел плавать и никому об этом не говорил. Летом друзья хотели, чтобы мы поехали на море. У меня всегда была назначена какая-нибудь встреча. В одну субботу, пока все купались, рядом со мной села девочка шести лет и спросила, не сделала ли мне вода чего-нибудь плохого. Я сказал, что нет. «Тогда пойдём», — сказала она. Я пошёл. Остался там, где вода была по колено, и очень собой гордился. В сентябре записался на занятия с четырьмя пожилыми сеньорами. Я стал смелее, а может, просто мокрее. Преподавательница сказала, чтобы я не боролся с водой: она всегда побеждает. Я пока плаваю как стул. Когда придёт лето, я переплыву весь бассейн. Он маленький. Тому, кто это прочтёт: надеюсь, рядом с тобой есть кто-нибудь шести лет, кто задаст правильный вопрос."
 

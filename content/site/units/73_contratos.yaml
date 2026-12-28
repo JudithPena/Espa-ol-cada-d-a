@@ -275,10 +275,14 @@ lessons:
               checks:
                 - label: "con tal de que / siempre que / a condición de que"
                   re: "\\b(con tal de que|siempre que|a condicion de que)\\b.*\\b(con tal de que|siempre que|a condicion de que)\\b"
-                - label: "tres situaciones"
+                - label: 'жизненные ситуации: trabajo…, me levanto…, perdono…'
                   re: "\\b(sabados?|cinco|madrug\\w+|levanto|trabajo|vecin\\w+|perdon\\w+|jef\\w+|domingos?|viernes)\\b.*\\b(sabados?|cinco|madrug\\w+|levanto|trabajo|vecin\\w+|perdon\\w+|jef\\w+|domingos?|viernes)\\b"
+                  also: '{dia_semana} | cinco | madrug* | levant* | trabaj* | vecin* | perdon* | jef* | {hora} | casa | llam* | cen* | ayud* | dej* | prest* | acept* | voy | hago'
+                  times: 2
                 - label: "algo de la vida real"
                   re: "\\b(cafe|mar|avion|paguen|dinero|musica|silencio|libre|dormir|comida|playa|guitarra|piano|perro|tarta|croquetas|vacaciones|tren|sol|pida|deje|toque|venda)\\b"
+                  mean: [comida, bebida, dinero, animal, ropa]
+                  also: 'mar | avion | musica | silencio | libre | dorm* | playa | guitarra | piano | vacaciones | tren | sol | pid* | dej* | toque | vend* | descans* | ruido | {objeto} | me (deje* | llame* | traiga* | ayude* | escriba* | quiera* | diga* | invite*)'
               sample: "Trabajo los sábados con tal de que me den el lunes, el martes y el miércoles. Me levanto a las cinco siempre que haya un avión y una playa. Perdono a mi vecino a condición de que venda el piano."
               sample_ru: "Готов работать по субботам, лишь бы мне давали понедельник, вторник и среду. Встану в пять при условии, что меня ждут самолёт и пляж. Прощу соседа с условием, что он продаст пианино."
       - recap:
@@ -493,10 +497,15 @@ lessons:
               checks:
                 - label: "una palabra del sueldo"
                   re: "\\b(nomina|sueldo|net[oa]|brut[oa]|pagas? extras?|horas? extras?|comision(es)?|cobr\\w+)\\b"
+                  mean: [dinero]
+                  also: 'nomina | net[oa] | brut[oa] | paga* extra* | hora* extra* | comision* | cobr*'
                 - label: "qué se va"
                   re: "\\b(alquiler|luz|agua|comida|facturas?|coche|banco|impuestos|internet|gato|colegio|se va\\w*|pag\\w+|gast\\w+)\\b"
+                  mean: [casa, comida]
+                  also: 'alquiler | factura* | coche | banco | impuesto* | internet | colegio | se (va|van|me va|me van)* | pag* | gast* | deuda*'
                 - label: "qué queda"
                   re: "\\b(queda\\w*|nada|solo|poco|euros?|mitad|hasta|fin de mes|luego|despues|entonces)\\b"
+                  also: 'qued* | nada | solo | poco | euro* | mitad | hasta | fin de mes | luego | despues | entonces | sobr* | ahorr* | casi'
               sample: "El día uno llega la nómina y me siento rica. El día dos pasan el alquiler, la luz y el veterinario del gato. El día tres solo quedan el gato y cuarenta euros. Él no aporta nada."
               sample_ru: "Первого числа приходит зарплата, и я чувствую себя богатой. Второго уходят квартира, свет и кошачий ветеринар. Третьего остаются только кот и сорок евро. Кот ничего не вносит."
       - recap:
@@ -822,10 +831,15 @@ lessons:
               checks:
                 - label: "a menos que / salvo que / a no ser que"
                   re: "\\b(a menos que|salvo que|a no ser que)\\b.*\\b(a menos que|salvo que|a no ser que)\\b"
+                  also: 'a menos que | salvo (que|si) | a no ser que | excepto (que|si|cuando) | menos (si|cuando)'
+                  times: 2
                 - label: "una regla"
                   re: "\\b(nunca|siempre|jamas|todos los|todas las|no \\w+)\\b"
+                  mean: [habito]
+                  also: 'no \w+'
                 - label: "algo de tu vida"
                   re: "\\b(telefono|cama|cafe|carne|dulces|dinero|baile|bailo|canto|cocino|madre|gato|perro|domingos?|noche|taxi|trabajo|deporte|corro|leche|libros?|llego|duermo|como|ceno|contesto|presto|discuto)\\b"
+                  also: '{comida} | {bebida} | {animal} | {familia} | {dia_semana} | {casa} | {transporte} | telefono | dinero | bail* | cant* | cocin* | noche | trabaj* | deport* | corr* | libr* | lleg* | duerm* | contest* | prest* | discut* | sal* | levant* | llam* | voy | me \w+o | (como|bebo|hago|salgo|leo|escribo|juego|compro|limpio|friego|tengo|veo|digo|cojo|lavo|paseo|estudio|uso|gasto)'
               sample: "Nunca bailo, a menos que nadie mire. Siempre contesto a mi madre, salvo que esté en la ducha; entonces llama a los vecinos. No discuto con mi gato a no ser que tenga razón yo. O sea, nunca."
               sample_ru: "Я никогда не танцую, если только никто не смотрит. Маме отвечаю всегда, если только я не в душе; тогда она звонит соседям. С котом не спорю, если только не прав я. То есть никогда."
       - recap:
@@ -1040,10 +1054,13 @@ lessons:
               checks:
                 - label: "el horario o el sitio"
                   re: "\\b(horario|flexible|teletrabajo|oficina|casa|horas|mañanas?|tardes?|playa|montaña|plantilla|dias|semana)\\b"
+                  mean: [trabajo, habito, lugar]
+                  also: 'horari* | flexib* | teletrabaj* | oficina | casa | horas | plantilla | dias | semana | playa | montaña'
                 - label: "con tal de que / siempre que"
                   re: "\\b(con tal de|siempre que|a condicion de que|a menos que|salvo que)\\b"
                 - label: "qué harías o qué haces"
                   re: "\\b(quiero|me gustaria|seria|trabajar\\w*|trabajo|acepto|busco|prefiero|haria|soy)\\b"
+                  also: 'quiero | {condicional} | {futuro} | trabaj* | acept* | busc* | prefier* | soy | hago'
               sample: "Me gustaría trabajar tres horas al día, con horario flexible y un perro en la oficina. Acepto un sueldo pequeño siempre que el perro sea grande. Período de prueba: el del jefe."
               sample_ru: "Хотелось бы работать три часа в день, с гибким графиком и собакой в офисе. Согласен на маленькую зарплату, при условии, что собака большая. Испытательный срок — для начальника."
       - recap:
@@ -1314,10 +1331,15 @@ lessons:
               checks:
                 - label: "la cláusula nueva"
                   re: "\\b(trabajador|empresa|clausula|horas|descanso|sueldo|pagas?|dia libre|dias libres|contrato|plato)\\b"
+                  mean: [trabajo]
+                  also: 'clausula* | horas | descanso | sueldo | pag* | dias? libres? | plato | {dinero}'
                 - label: "una condición"
                   re: "\\b(con tal de que|siempre que|a menos que|salvo que|a condicion de que|en caso de que|si)\\b"
+                  also: 'con tal de* | siempre que | a menos que | salvo que | a condicion de* | en caso de* | si | a no ser que | cuando'
                 - label: "por qué"
                   re: "\\b(porque|asi|antes|ahora|he cambiado|de esta manera|para que|ya que)\\b"
+                  mean: [motivo, fin]
+                  also: 'asi | antes | ahora | he (cambiado|quitado|añadido|puesto) | cambi*'
               sample: "Descanso: dos días libres por semana, siempre que el trabajador los elija con tiempo. En caso de que la empresa lo llame esos días, pagará el doble. He cambiado quién decide, porque un descanso con permiso no es un descanso."
               sample_ru: "Отдых: два выходных в неделю, при условии, что работник выбирает их заранее. Если фирма вызовет его в эти дни, она платит вдвойне. Я поменял того, кто решает: отдых по разрешению — это не отдых."
       - recap:
@@ -1554,8 +1576,11 @@ lessons:
                   re: "\\b(manitas|enchufad[oa]|pelota|trepa|madera de|hombro|pilas|curr\\w+)\\b.*\\b(manitas|enchufad[oa]|pelota|trepa|madera de|hombro|pilas|curr\\w+)\\b"
                 - label: "quién es"
                   re: "\\b(compañer[oa]|jef[ea]|amig[oa]|mi|un|una|el|la)\\b"
+                  mean: [persona]
+                  also: 'mi | un | una | el | la | es'
                 - label: "qué hace"
                   re: "\\b\\w+(a|e|ia|aba|an|en)\\b"
+                  also: '\w+(a|e|ia|aba|an|en)'
               sample: "Mi compañera Raquel es una manitas: arregla el ordenador con una cuchara. Mi compañero Hugo le hace la pelota al jefe desde 2019 y todavía no se ha hecho fijo. El ordenador, sí."
               sample_ru: "Моя коллега Ракель — мастер на все руки: чинит компьютер ложкой. Коллега Уго подлизывается к начальнику с 2019 года, а в штат его всё не берут. В отличие от компьютера."
       - recap:
@@ -1712,8 +1737,11 @@ lessons:
                   re: "\\ben (el )?caso de\\b"
                 - label: "otra condición"
                   re: "\\b(siempre que|a menos que|salvo que|con tal de que|a no ser que)\\b"
+                  also: 'siempre que | a menos que | salvo (que|si) | con tal de* | a no ser que | a condicion de* | si | cuando'
                 - label: "cosas de la casa"
                   re: "\\b(llaves?|gato|perro|plantas?|vecin[oa]s?|agua|luz|puerta|nevera|ducha|cocina|grifo|ventana|ascensor|calefaccion|lavadora|tele)\\b"
+                  mean: [casa, objeto, animal, mueble]
+                  also: 'planta* | ducha | grifo* | calefaccion | puerta* | gas'
               sample: "En caso de que llore el gato, no le creas: ya ha cenado. Puedes usar todo, siempre que lo dejes donde estaba. No abras a la vecina a menos que traiga tarta. Si trae tarta, ábrele y no me lo cuentes."
               sample_ru: "Если кот будет плакать, не верь: он уже ужинал. Пользуйся всем, при условии, что вернёшь на место. Соседке не открывай, если только она не с пирогом. Если с пирогом — открой, а мне не рассказывай."
       - recap:
@@ -1959,8 +1987,12 @@ lessons:
                 checks:
                   - label: "el horario"
                     re: "\\b(horas|horario|lunes|viernes|mañana|tarde|dias|semana|de ocho|a las)\\b"
+                    mean: [hora]
+                    also: 'hor* | {dia_semana} | mañana | tarde | dias | semana | jornada | turno*'
                   - label: "el sueldo"
                     re: "\\b(euros|cobra\\w*|sueldo|pag\\w+|dinero|mes)\\b"
+                    mean: [dinero]
+                    also: 'mes | mensual*'
                 sample: "Pone que trabaja de ocho a tres, de lunes a viernes, y que cobra mil quinientos euros al mes."
                 sample_ru: "Написано, что вы работаете с восьми до трёх, с понедельника по пятницу, и получаете полторы тысячи евро в месяц."
             - say: "¿Y si me caigo del tejado? | А если я упаду с крыши?"
@@ -1973,6 +2005,8 @@ lessons:
                     re: "\\ben (el )?caso de\\b"
                   - label: "qué pasa entonces"
                     re: "\\b(medic[oa]|hospital|seguro|cobr\\w+|pag\\w+|baja|ayud\\w+|empresa|hotel|gratis|cuidar\\w*|sopa)\\b"
+                    mean: [medico, dinero]
+                    also: 'seguro | cobr* | pag* | ayud* | empresa | hotel | gratis | cuid* | sopa | {futuro} | cubr*'
                 sample: "En caso de que se caiga, el seguro paga el hospital y usted sigue cobrando."
                 sample_ru: "Если вы упадёте, больницу оплатит страховка, а вам продолжат платить."
             - say: "¿Y si nieva? | А если снег?"
@@ -1987,8 +2021,11 @@ lessons:
                 checks:
                   - label: "lo malo"
                     re: "\\b(malo|frio|humedad|pequeño|poco|pronto|temprano|ruido|sardinas|escaleras?|lejos|calefaccion|vacaciones|paciencia|agosto|nieve)\\b"
+                    mean: [malo, clima]
+                    also: 'poco | pronto | temprano | sardina* | escalera* | calefaccion | vacaciones | paciencia | agosto | niev* | no hay | sin | {contraste}'
                   - label: "le preguntas"
                     re: "\\b(de acuerdo|le parece|firma\\w*|quiere|claro|acepta)\\b"
+                    ask: true
                 sample: "Lo malo es el frío, y que Martín cocina sardinas casi todos los días. ¿Le parece bien? ¿Firma?"
                 sample_ru: "Плохо то, что холодно и что Мартин почти каждый день готовит сардины. Вас это устраивает? Подпишете?"
             - say: "Eso ya lo sabía. Entonces no me engaña. ¿Tiene un bolígrafo? | Это я и так знал. Значит, не обманываете. Ручка есть?"
@@ -2120,8 +2157,12 @@ lessons:
                   re: "\\b(horas? extras?|pagas? extras?|contratos? basura)\\b"
                 - label: "qué trabajo es"
                   re: "\\b(busc\\w+|se busca|camarer[oa]|cociner[oa]|vendedor[ae]?|empleado|empleada|dependient[ea]|ayudante|persona|gente|puesto)\\b"
+                  mean: [profesion, trabajo]
+                  also: 'busc* | se (busca|necesita|ofrece) | vended* | persona | gente | ayudante | necesit*'
                 - label: "lo malo, sin mentir"
                   re: "\\b(no|sin|nunca|poco|malo|mal|mucho|muchas|frio|solo)\\b"
+                  mean: [malo]
+                  also: 'no | sin | nunca | poc* | much* | solo | frio | hasta'
               sample: "Se busca camarero sin vida privada. Contrato basura, pero con flores en la primera página. Las horas extra son muchas, y las pagas extra, ninguna. A cambio, el jefe no viene nunca. Eso es lo bueno."
               sample_ru: "Требуется официант без личной жизни. Договор кабальный, зато с цветочками на первой странице. Сверхурочных много, дополнительных зарплат ни одной. Взамен начальник никогда не приходит. Это и есть плюс."
       - recap:
@@ -2283,12 +2324,18 @@ lessons:
               checks:
                 - label: "qué trabajo era"
                   re: "\\b(trabaj\\w+|vendia|cuidaba|repartia|limpiaba|servia|era|fui|currab\\w+|ayudaba|daba clases?)\\b"
+                  mean: [profesion, trabajo, imperfecto]
                 - label: "el dinero"
                   re: "\\b(cobr\\w+|pag\\w+|euros?|dinero|sueldo|duro|negro|gratis|propinas?|sobre|nomina|rublos|horas extra)\\b"
+                  mean: [dinero]
+                  also: 'dur[oa] | negro | propina* | sobre | rublo* | horas? extras?'
                 - label: "algo que pasó"
                   re: "\\b(un dia|una (vez|tarde|noche|mañana)|el primer|la primera|al final|de repente|entonces)\\b"
+                  mean: [cuando_paso, giro]
+                  also: 'el primer | la primera | al final'
                 - label: "qué aprendiste"
                   re: "\\b(aprendi\\w*|desde entonces|ahora|todavia|hoy|entendi|supe)\\b"
+                  also: 'aprend* | desde entonces | ahora | todavia | hoy | entend* | supe | comprend* | me di cuenta | enseñ* | descubri*'
               sample: "Cuidaba el gato de una vecina, con doce años y contrato de palabra: un euro al día. El primer día el gato se escondió encima del armario y no bajó hasta el domingo. Le leía cuentos desde abajo. Cuando volvió la vecina, me pagó siete euros y me preguntó por qué el gato ya no quería estar con ella. Aprendí que la paciencia también se cobra."
               sample_ru: "В двенадцать лет я присматривала за соседским котом, договор был устный: евро в день. В первый же день кот спрятался на шкафу и не слезал до воскресенья. Я читала ему снизу сказки. Когда соседка вернулась, она заплатила мне семь евро и спросила, почему кот больше не хочет быть с ней. Я поняла, что терпение тоже оплачивается."
       - recap:
@@ -2639,14 +2686,22 @@ lessons:
               checks:
                 - label: "agradece o saluda bien"
                   re: "\\b(gracias|agradezco|me alegro|me gusta|contento|estimada|querida|hola)\\b"
+                  mean: [gracias, saludo]
+                  also: 'me (alegro|gusta|encanta) | content[oa]'
                 - label: "pide de buena manera"
                   re: "\\b(me gustaria|preferiria|seria posible|estaria bien|te importaria|agradeceria)\\b"
+                  mean: [peticion, condicional]
                 - label: "ofrece algo a cambio"
                   re: "\\b(a cambio|puedo|ofrezco|siempre que|con tal de que|acepto|tambien)\\b"
+                  also: 'a cambio | puedo | ofrec* | ofrezco | siempre que | con tal de* | acept* | tambien | {futuro} | promet* | por mi parte | {ayuda}'
                 - label: "una razón o un hecho"
                   re: "\\b(porque|ya que|maletas?|estudi\\w+|examen|semanas?|escalera|desde|clientes)\\b"
+                  mean: [motivo]
+                  also: 'maleta* | estudi* | exam* | semana* | escalera* | desde | cliente* | {duracion}'
                 - label: "deja la puerta abierta"
                   re: "\\b(que te parece|cuando (quieras|puedas)|hablamos|podemos hablar|lo hablamos|espero|dime|un saludo)\\b"
+                  also: 'que (te|le) parece | cuando (quier* | pued*) | habl* | esper* | dime | un (saludo|abrazo) | gracias | {despedida} | si (te parece|quieres|puedes)'
+                  ask: true
               sample: "Hola, Nuria: Gracias por el contrato; mi abuela lo ha puesto al lado de la tele. Me gusta el trabajo, y en tres semanas solo se me ha caído una maleta. Me gustaría que habláramos del sueldo. A cambio, puedo quedarme los sábados hasta las ocho, siempre que tenga libres las mañanas: estudio para un examen. ¿Qué te parece? Cuando puedas, lo hablamos. Un saludo, Mateo."
               sample_ru: "Привет, Нурия! Спасибо за договор: бабушка поставила его рядом с телевизором. Работа мне нравится, за три недели я уронил всего один чемодан. Хотелось бы поговорить о зарплате. Взамен могу по субботам оставаться до восьми, при условии, что утро у меня свободно: я готовлюсь к экзамену. Как тебе? Поговорим, когда сможешь. Всего доброго, Матео."
       - recap:
@@ -2713,18 +2768,29 @@ lessons:
               checks:
                 - label: "das las gracias"
                   re: "\\b(gracias|agradezco|me alegr\\w+)\\b"
+                  mean: [gracias]
+                  also: 'me alegr*'
                 - label: "aceptas algo"
                   re: "\\b(acepto|me parece\\w*|me interesa|de acuerdo|estoy segur[oa]|puedo)\\b"
-                - label: "dos condiciones"
+                  mean: [de_acuerdo]
+                  also: 'me interes* | estoy (segur[oa]|de acuerdo) | puedo | me parece* | acept*'
+                - label: 'два условия: siempre que…, con tal de que…, si…'
                   re: "\\b(siempre que|con tal de que|a condicion de que)\\b.*\\b(siempre que|con tal de que|a condicion de que|en caso de que)\\b"
-                - label: "una excepción"
+                  also: 'siempre que | con tal de* | a condicion de* | en caso de* | siempre y cuando | si | a menos que | salvo que'
+                  times: 2
+                - label: 'исключение: a menos que…, salvo que…'
                   re: "\\b(a menos que|salvo que|a no ser que|salvo)\\b"
+                  also: 'a menos que | salvo (que|si) | a no ser que | salvo | excepto | menos'
                 - label: "el dinero o el horario"
                   re: "\\b(sueldo|brut[oa]s?|net[oa]s?|horas extras?|pagas extras?|horario|turnos?|vacaciones|teletrabajo|dias? libres?|contrato)\\b"
+                  mean: [dinero, trabajo]
+                  also: 'brut[oa]s? | net[oa]s? | horas? extras? | pagas? extras? | horario | turno* | vacaciones | teletrabajo | dias? libres?'
                 - label: "algo a cambio"
                   re: "\\b(a cambio|ofrezco|puedo|aportar|me comprometo|por mi parte)\\b"
+                  also: 'a cambio | ofrec* | ofrezco | puedo | aport* | me compromet* | por mi parte | {futuro} | prometo'
                 - label: despedida
                   re: "\\b(atentamente|un saludo|saludos|cordial\\w*)\\b"
+                  mean: [despedida_formal]
               sample: |
                 Estimado señor Romero:
                 Le agradezco la oferta. Es la primera que recibo en la que la palabra «vacaciones» aparece antes que la palabra «pasión».
@@ -3174,8 +3240,12 @@ lessons:
                 checks:
                   - label: "das las gracias"
                     re: "\\b(gracias|me alegr\\w+|que bien|me encanta|encantad[oa])\\b"
+                    mean: [gracias]
+                    also: 'me alegr* | que bien | encantad[oa] | me encanta'
                   - label: "preguntas por el sueldo"
                     re: "\\b(sueldo|cobr\\w+|pag\\w+|cuanto|condiciones|contrato)\\b"
+                    mean: [dinero]
+                    also: 'condicion* | contrato | cuanto'
                 sample: "Gracias, me alegro mucho. Antes de contestar, ¿podemos hablar del sueldo y del contrato?"
                 sample_ru: "Спасибо, я очень рад. Прежде чем ответить: можем поговорить о зарплате и договоре?"
             - say: "Mil trescientos. ¡Y todo el café que quieras! | Тысяча триста. И кофе сколько хочешь!"
@@ -3186,8 +3256,10 @@ lessons:
                 checks:
                   - label: "bruto o neto"
                     re: "\\b(brut[oa]s?|net[oa]s?|limpio)\\b"
+                    also: 'brut[oa]s? | net[oa]s? | limpi[oa]s? | antes de impuestos | impuestos | en mano'
                   - label: "las horas"
                     re: "\\b(horas|horario|jornada|dias|semana)\\b"
+                    also: 'hor* | jornada | dias? | semana | turno*'
                 sample: "¿Son brutos o netos? ¿Y por cuántas horas a la semana?"
                 sample_ru: "Это до вычетов или на руки? И за сколько часов в неделю?"
             - say: "Brutos. Cuarenta horas, más o menos. Sobre todo, más. | До вычетов. Сорок часов, плюс-минус. В основном плюс."
@@ -3202,10 +3274,13 @@ lessons:
                 checks:
                   - label: "dices que no"
                     re: "\\b(no|mi casero|alquiler|estanterias?|preferiria|casera|panader[oa])\\b"
+                    also: 'no | mi caser[oa] | alquiler | estanteria* | preferiria | panader[oa] | poco | imposible | me gustaria | {contraste}'
                   - label: "pides mil quinientos"
                     re: "\\b(mil quinientos|1500|1\\.500|1 500)\\b"
                   - label: "una razón"
                     re: "\\b(porque|otras? librerias?|alquiler|casero|casera|experiencia|en otr[oa]s?|come|comer|vale)\\b"
+                    mean: [motivo]
+                    also: 'otr[oa]s? | libreria* | alquiler | caser[oa] | experiencia | com(e|er|o) | vale | {trabajo} | {se_hacer}'
                 sample: "Me gustan los libros, pero mi casero no lee. En otras librerías pagan mil quinientos. Me gustaría que fuera lo mismo."
                 sample_ru: "Я люблю книги, но мой хозяин квартиры не читает. В других книжных платят полторы тысячи. Мне бы хотелось столько же."
             - say: "Mil quinientos es mucho. Puedo subir a mil cuatrocientos. | Полторы тысячи — это много. Могу поднять до тысячи четырёхсот."
@@ -3216,8 +3291,10 @@ lessons:
                 checks:
                   - label: "una condición"
                     re: "\\b(siempre que|con tal de que|a condicion de que|a menos que|si|a cambio)\\b"
+                    also: 'siempre que | con tal de* | a condicion de* | a menos que | si | a cambio | siempre y cuando | cuando | acepto | pero'
                   - label: "otra cosa que pides u ofreces"
                     re: "\\b(libre|lunes|sabados?|domingos?|vacaciones|teletrabajo|horario|idiomas|web|clases?|taller|cafe|seis meses|contrato|fij[oa]|dias?|cuentos|niños|ruso|ingles)\\b"
+                    also: '{dia_semana} | libre* | vacaciones | teletrabajo | horario | idioma* | web | clase* | taller* | cafe | seis meses | contrato | fij[oa] | dias? | cuento* | niñ[oa]s | {idiomas} | {trabajo} | descuento | {comida} | libro*'
                 sample: "Acepto mil cuatrocientos siempre que tenga libres los lunes. Y a cambio puedo organizar cuentos para niños los sábados."
                 sample_ru: "Согласен на тысячу четыреста, при условии, что по понедельникам я свободен. А взамен могу по субботам устраивать сказки для детей."
             - say: "Me gusta. ¿Entonces firmamos hoy? El papel lo hacemos otro día. | Мне нравится. Так что, договорились сегодня? А бумагу составим как-нибудь потом."
@@ -3236,8 +3313,10 @@ lessons:
                 checks:
                   - label: "es mejor para los dos"
                     re: "\\b(los dos|ambos|tranquil[oa]s?|claro|tambien (para|a) (ti|usted)|mejor|por escrito|nos)\\b"
+                    also: 'los dos | las dos | ambos | tranquil* | claro | tambien (para|a) | mejor | por escrito | nos | todos | seguridad | {motivo}'
                   - label: "cierras el acuerdo"
                     re: "\\b(lunes|mañana|firm\\w+|empiezo|empezar|de acuerdo|trato|hecho|traigo)\\b"
+                    also: '{dia_semana} | mañana | firm* | empiez* | empez* | de acuerdo | trato | hecho | traigo | {de_acuerdo} | {gracias}'
                 sample: "Con un papel estamos más tranquilos los dos. Mañana lo firmamos y el lunes… el martes empiezo."
                 sample_ru: "С бумагой нам обоим спокойнее. Завтра подпишем, и в понедельник… во вторник я начинаю."
             - say: "Trato hecho. Oye, ¿tú no podrías hablar con mi casero? | По рукам. Слушай, а ты не мог бы поговорить с моим арендодателем?"
@@ -3254,10 +3333,13 @@ lessons:
               checks:
                 - label: "el sueldo"
                   re: "\\b(mil|sueldo|euros?|brut[oa]s?)\\b"
+                  mean: [dinero]
+                  also: 'mil | sueldo | brut[oa]s? | {cifra}'
                 - label: "horas extra"
                   re: "\\bhoras extras?\\b"
-                - label: "una condición"
+                - label: 'условие: siempre que…, con tal de que…'
                   re: "\\b(siempre que|con tal de que|a condicion de que|a menos que|salvo que)\\b"
+                  also: 'siempre que | con tal de* | a condicion de* | a menos que | salvo que | a no ser que | si | siempre y cuando'
                 - label: "en caso de que"
                   re: "\\ben (el )?caso de\\b"
               sample: "Enrique: te escribo el acuerdo, así nadie tiene que acordarse de nada. Mil cuatrocientos euros brutos, cuarenta horas a la semana y los lunes libres. Las horas extra se pagan aparte, con dinero, salvo que yo pida un libro. Los sábados cuento cuentos, siempre que haya niños. En caso de que cambie algo, lo escribimos antes de discutir. El café, de acuerdo: todo el que quiera."

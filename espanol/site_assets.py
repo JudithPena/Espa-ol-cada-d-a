@@ -189,11 +189,12 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
     common = {'words': [lesson['words'] for lesson in shell['lessons']],
               'avatars': shell.get('avatars', {}), 'audio': shell.get('audio', {}),
               # Формы слов нужны только внутри урока: в оболочке они занимали бы сотни килобайт.
-              'forms': shell.get('forms', {})}
+              # Там же списки равнозначных выражений для проверки письма (meanings.yaml).
+              'forms': shell.get('forms', {}), 'meanings': shell.get('meanings', {})}
     shell['resources'] = {'common': resources.json('d/common', common, 'common'),
                           'books': resources.json('d/books-catalog', shell['books'], 'books'), 'levels': {}}
     shell['books'] = []
-    shell['avatars'], shell['audio'], shell['forms'] = {}, {}, {}
+    shell['avatars'], shell['audio'], shell['forms'], shell['meanings'] = {}, {}, {}, {}
     by_unit = {}
     units = {unit['number']: unit['level'] for unit in shell['units']}
     for lesson in shell['lessons']:

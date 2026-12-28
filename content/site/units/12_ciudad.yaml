@@ -1014,10 +1014,12 @@ lessons:
               format: "En mi barrio hay ... Voy al ... en ..."
               words: [8, 32]
               checks:
-                - label: "есть hay"
+                - label: 'какие места есть (например, hay…)'
                   any: [hay]
-                - label: "есть voy или vamos"
+                  also: 'tenemos | tiene | estan? | tengo'
+                - label: 'куда вы ходите (например, voy a…)'
                   any: [voy, vamos]
+                  also: 'va | van | ir | camino | paseo | salgo | viajo | suelo'
               sample: "En mi barrio hay una cafetería, una farmacia y un parque grande. Voy al trabajo en metro y hoy voy a la librería a pie."
               sample_ru: "В моём районе есть кофейня, аптека и большой парк. Я езжу на работу на метро, а сегодня иду в книжный магазин пешком."
     allow: [lunes, viernes, por]

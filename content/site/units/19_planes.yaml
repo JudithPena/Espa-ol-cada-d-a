@@ -1103,10 +1103,12 @@ lessons:
               format: "Mañana voy a ... El sábado tengo que ..."
               words: [10, 34]
               checks:
-                - label: "есть voy a / vamos a"
+                - label: 'что собираетесь делать (например, voy a…)'
                   any: [voy, vamos]
-                - label: "есть tengo que / hay que"
+                  mean: [plan]
+                - label: 'что нужно сделать (например, tengo que…)'
                   any: [que]
+                  also: 'necesit(o|amos) | deb(o|emos)'
               sample: "Mañana voy a estudiar español y completar las frases. El sábado tengo que limpiar mi casa, pero por la tarde voy a ir al cine con amigos."
               sample_ru: "Завтра я буду учить испанский и выполнять задания. В субботу мне нужно убрать дома, но вечером я пойду в кино с друзьями."
     allow: [curso, además]

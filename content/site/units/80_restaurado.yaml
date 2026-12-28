@@ -324,10 +324,14 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "ser + participio, dos veces"
+                - label: 'официальный безличный тон, два раза: ha sido encontrado…, se produjo…'
                   re: "\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b.*\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
+                  also: '(sido|fue|fueron|sera|seran|era|eran|resulto|quedo|quedaron) (\w+ ){0,3}?{participio} | se (ha|han|habia|produjo|registro|observo|\w+o|\w+aron|\w+ieron) \w* | hallad* | encontrad*'
+                  times: 2
                 - label: "una hora o un momento"
                   re: "\\ba las? \\w+\\b|\\b(esta (mañana|tarde|noche)|ayer|hoy|lunes|martes|miercoles|jueves|viernes|sabado|domingo|dia)\\b"
+                  mean: [hora, cuando_paso, dia_semana]
+                  also: 'dia'
               sample: "A las 8:05 ha sido encontrado un calcetín en la cafetera. A las 8:07 han sido interrogados dos niños y un perro. El perro ha mirado al suelo. El café ha sido servido de todas formas. A las 9:00 la madre ha sido vista en la calle, sola, desayunando en un bar."
               sample_ru: "В 8:05 в кофеварке обнаружен носок. В 8:07 допрошены двое детей и собака. Собака смотрела в пол. Кофе всё равно был подан. В 9:00 мать видели на улице: она одна завтракала в баре."
       - recap:
@@ -534,10 +538,13 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras de la obra"
+                - label: 'три слова о ремонте: mármol, azulejos, moqueta…'
                   re: "\\b(roble|marmol|moqueta\\w*|azulejo\\w*|andamio\\w*|brocha\\w*|trapo\\w*|licencia)\\b.*\\b(roble|marmol|moqueta\\w*|azulejo\\w*|andamio\\w*|brocha\\w*|trapo\\w*|licencia)\\b.*\\b(roble|marmol|moqueta\\w*|azulejo\\w*|andamio\\w*|brocha\\w*|trapo\\w*|licencia)\\b"
-                - label: "ha sido + participio"
+                  also: '(roble|marmol|moqueta|azulejo|andamio|brocha|trapo|licencia|baldosa|parque|madera|ladrillo|cemento|yeso|pintura|suelo|grifo|tuberia|ducha|bañera|escalon|barandilla|alfombra|pared|techo|obra|albañil)\w*'
+                  times: 3
+                - label: 'что уже поменяли: ha sido cambiado…, han puesto…'
                   re: "\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
+                  also: '(sido|fue|fueron|sera|seran|esta|estan) (\w+ ){0,3}?{participio} | (ha|han|hemos) (\w+ )?{participio}'
               sample: "La casa tiene un suelo de roble precioso, pero nadie lo sabía: estaba debajo de una moqueta naranja. La moqueta ha sido regalada a mi suegra. En el baño quedan los azulejos antiguos, con peces. La escalera es de mármol hasta el primer piso; después, de imaginación."
               sample_ru: "В доме прекрасный дубовый пол, но никто об этом не знал: он лежал под оранжевым ковролином. Ковролин подарили моей тёще. В ванной осталась старая плитка, с рыбками. Лестница до второго этажа мраморная, а дальше — воображаемая."
       - recap:
@@ -868,10 +875,13 @@ lessons:
               checks:
                 - label: "como en un periódico"
                   re: "\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
+                  also: '(sido|fue|fueron|sera|seran) (\w+ ){0,3}?{participio}'
                 - label: "como a un amigo"
                   re: "\\b(oye|mira|pues|sabes|tio|tia|me han|le han|nos han|han \\w+do|se (ha|han) \\w+|se lo|se la|te lo|te juro|imaginate|resulta)\\b"
+                  also: 'oye | mira | pues | sab* | tio | tia | (me|le|les|nos|te) (ha|han) \w+ | te l[oa] | te juro | imagin* | result* | {excl} | (me|nos|le) {pasado}'
                 - label: "dos partes: periódico y amigo"
                   re: "\\b(periodico|noticia|diario)\\b.*\\b(amig[oa]|calle|bar|casa)\\b"
+                  also: '(periodic|notici|diari|prensa|primero|version|oficial|asi|1|uno).*(amig|calle|bar|casa|despues|segund|luego|oye|2|dos)\w* | {contraste} | oye | a un amigo | a mi amig[oa]'
               sample: |
                 En el periódico: «Un loro ha sido detenido en Cádiz. El animal fue encontrado en un balcón, donde insultaba a los turistas en tres idiomas».
                 A un amigo: Oye, que han detenido al loro de mi vecina. Se lo han llevado en un taxi. Y ha insultado también al taxista.
@@ -1220,12 +1230,15 @@ lessons:
               words: [22, 110]
               sentences: 4
               checks:
-                - label: "una frase oficial"
+                - label: 'официальная фраза: ha sido encontrado…'
                   re: "\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
-                - label: "una palabra de informe"
+                  also: '(sido|fue|fueron|sera|seran) (\w+ ){0,3}?{participio} | se (ha|han|procedio|efectuo|produjo|constato|informa|comunica|ruega|observo|detecto|registro) \w*'
+                - label: 'слово из отчёта: mediante, consta, informe…'
                   re: "\\b(efectu\\w+|mediante|const(a|aba|an) de|por encargo de\\w*|hall\\w+|informe)\\b"
+                  also: '(efectu|mediante|const|encarg|hall|inform|proced|present|registr|comunic|incident|hech|debido|respons|observ|comprob|detect|produj)\w* | por encargo de* | a las \w+ | con fecha'
                 - label: "la nota"
                   re: "\\bnota\\b"
+                  also: 'nota* | lapiz | margen | en realidad | {verdad} | pd | posdata'
               sample: |
                 Informe: esta mañana ha sido efectuada una limpieza completa de la nevera. Han sido hallados cuatro yogures de 2023 y un objeto verde. El objeto será estudiado.
                 Nota a lápiz: era pan. Lo compré yo. Me saludó.
@@ -1387,10 +1400,14 @@ lessons:
               checks:
                 - label: "dónde y cómo estaba"
                   re: "\\b(estaba|estaban|habia)\\b"
-                - label: "estaba + participio"
+                  mean: [lugar, imperfecto]
+                - label: 'в каком состоянии: estaba cerrada, estaba roto…'
                   re: "\\b(estaba|estaban) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
+                  mean: [en_estado]
+                  also: '(estaba|estaban) (\w+ ){0,5}?{participio} | (estaba|estaban) (\w+ )?(llen|vaci|suci|limpi|rot|nuev|sol|viej|intact|abiert)[oa]s?'
                 - label: "qué haces"
                   re: "\\b(abr\\w+|le\\w+|devolv\\w+|devuelv\\w+|dej\\w+|llev\\w+|llam\\w+|guard\\w+|entreg\\w+|busc\\w+|sigo|sali|esper\\w+)\\b"
+                  also: '(abr|le|devolv|devuelv|dej|llev|llam|guard|entreg|entregu|busc|busqu|sig|sal|esper|pregunt|avis|mir|cog|coj|pon|pus|public|escrib|qued)\w* | {pasado_yo} | {perfecto_yo} | {futuro}'
               sample: "En el autobús había una maleta pequeña. Estaba cerrada, pero tenía una nota pegada: «No es de nadie». Me senté al lado tres paradas. En la cuarta la llevé al conductor. «Otra vez», dijo. La maleta llevaba dos años dando vueltas. Todos la devolvían."
               sample_ru: "В автобусе стоял маленький чемодан. Он был закрыт, но на нём висела записка: «Ничей». Я просидел рядом с ним три остановки. На четвёртой отнёс водителю. «Опять», — сказал он. Чемодан катался по кругу уже два года. Его все возвращали."
       - recap:
@@ -1602,10 +1619,14 @@ lessons:
               words: [18, 95]
               sentences: 3
               checks:
-                - label: "tres palabras de la lección"
+                - label: 'три слова о номере: equipamiento, se atasca, se filtra…'
                   re: "\\b(atasc\\w+|rejilla\\w*|filtr\\w+|ensanch\\w+|ampli\\w+|modernizad\\w+|manejo|equipamiento)\\b.*\\b(atasc\\w+|rejilla\\w*|filtr\\w+|ensanch\\w+|ampli\\w+|modernizad\\w+|manejo|equipamiento)\\b.*\\b(atasc\\w+|rejilla\\w*|filtr\\w+|ensanch\\w+|ampli\\w+|modernizad\\w+|manejo|equipamiento)\\b"
+                  also: '(atasc|atasqu|rejill|filtr|ensanch|ampli|moderniz|manej|equip|goter|got|grif|cisterna|calefacc|televis|ducha|bañer|lavabo|minibar|wifi|cama|ventan|puert|calentador|enchuf|cerradur|persian|techo|tuber|averi|funcion|humed|ruid|dispon|cuent|aire|nevera|armario|balcon)\w*'
+                  times: 3
                 - label: "algo bueno, a pesar de todo"
                   re: "\\b(pero|vista\\w*|bonit\\w+|tranquil\\w+|gratis|silencio\\w*|barat\\w+|bien|encant\\w+|amable\\w*)\\b"
+                  mean: [bueno, contraste]
+                  also: 'vista* | silenci* | gratis | tranquil* | barat* | encant* | amabl*'
               sample: "Habitación con equipamiento modernizado en 1994. La ventana se atasca, así que siempre hay aire fresco. El agua del vecino se filtra por el techo, pero solo los martes. Lámpara de fácil manejo: se apaga cuando quiere. Muy buenas vistas a otra habitación, que es la que usted quería."
               sample_ru: "Номер с оборудованием, модернизированным в 1994 году. Окно заедает, поэтому воздух всегда свежий. Вода от соседа просачивается через потолок, но только по вторникам. Лампа проста в управлении: гаснет, когда захочет. Прекрасный вид на другой номер — тот, который вы и хотели."
       - recap:
@@ -1884,8 +1905,11 @@ lessons:
               checks:
                 - label: "uno o una + verbo, dos veces"
                   re: "\\b(uno|una) (no |ya |nunca |siempre |tambien |solo )?(se |le |lo |te )?\\w+(a|e|i|o)\\b.*\\b(uno|una) (no |ya |nunca |siempre |tambien |solo )?(se |le |lo |te )?\\w+(a|e|i|o)\\b"
-                - label: "uno se…"
+                  also: '(uno|una) ((no|ya|nunca|siempre|tambien|solo|se|le|lo|te|la|al|final|cuando|a|veces) )*\w+(a|e|i|o) | (se|la gente|todos) \w+ | {entender} | (aprend|sab|entend|descubr|deja|empiez)\w* (\w+ ){0,3}(que|a|de)'
+                  times: 2
+                - label: 'обобщение: uno se acostumbra…, uno aprende…'
                   re: "\\b(uno|una) (no |ya |nunca |siempre |tambien |solo )?se \\w+"
+                  also: '(uno|una) ((no|ya|nunca|siempre|tambien|solo|al|final|cuando) )*(se \w+|\w+) | se \w+'
               sample: "Con los años uno se da cuenta de que las llaves siempre están en el otro bolsillo. Uno aprende a decir que no, sobre todo por teléfono. Y un día se sienta, hace un ruido al sentarse, y entiende a su padre. A partir de ahí, uno ya no se levanta sin un buen motivo."
               sample_ru: "С годами замечаешь, что ключи всегда в другом кармане. Учишься говорить «нет», особенно по телефону. А однажды садишься, издаёшь при этом звук — и понимаешь своего отца. С этого дня без веской причины уже не встаёшь."
       - recap:
@@ -2111,12 +2135,20 @@ lessons:
               checks:
                 - label: "qué había"
                   re: "\\b(habia|estaba|estaban|aparecio|aparecieron|encontr\\w+|hall\\w+)\\b"
-                - label: "ser + participio o se + verbo"
+                  mean: [imperfecto, objeto]
+                  also: 'hab(ia|ian) | est(aba|aban|uvo) | aparec* | encontr* | hall* | descubr*'
+                - label: 'как это туда попало: fue escondido…, se guardó…'
                   re: "\\b(sido|fue|fueron|estaba|estaban) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b|\\bse (sabe|cree|vei?a|veian|dice|escondio|guardo|ha encontrado|encontr\\w+)\\b"
+                  mean: [pasivo]
+                  also: '(estaba|estaban) (\w+ ){0,3}?{participio} | se \w+ | l[oa]s? (escond* | guard* | dej* | pus*)'
                 - label: "quién lo escondió"
                   re: "\\b(quien|nadie|alguien|mi (abuel[oa]|ti[oa]|padre|madre|suegr[oa])|el dueño|la dueña|los dueños|un vecino|una vecina)\\b"
+                  mean: [persona, familia]
+                  also: 'quien | nadie | alguien | dueñ* | vecin* | {profesion}'
                 - label: "qué has hecho"
                   re: "\\b(he|hemos|lo|la|los|las) (\\w+do|llev\\w+|guard\\w+|dej\\w+|devolv\\w+|regal\\w+|puse|vendi|entregu\\w+)\\b"
+                  mean: [perfecto_yo, pasado_yo]
+                  also: 'l[oa]s? {pasado_yo}'
               sample: "Detrás de la pared de la cocina había una habitación muy pequeña. Dentro estaba mi tío Andrés, que había desaparecido en la cena de Navidad de 2009. Estaba sentado, tenía un libro y muy buena cara. «¿Ya se han ido?», preguntó. Le dije que no. Hemos vuelto a levantar la pared. Le he dejado una lámpara y un trozo de tarta."
               sample_ru: "За стеной кухни оказалась совсем маленькая комната. Там сидел мой дядя Андрес, пропавший на рождественском ужине 2009 года. Он сидел с книгой и выглядел прекрасно. «Уже ушли?» — спросил он. Я сказал, что нет. Стену мы сложили обратно. Я оставил ему лампу и кусок торта."
       - recap:
@@ -2319,10 +2351,13 @@ lessons:
               checks:
                 - label: "qué predomina"
                   re: "\\b(predomin\\w+|sobre todo)\\b"
+                  also: 'predomin* | sobre todo | lo que mas | principal* | destac* | abund* | en general | domin* | mas que nada | casi todo | lleno de | mayoria'
                 - label: "dónde está cada cosa"
                   re: "\\b(arriba|abajo|delante|detras|al fondo|a la (izquierda|derecha)|en (el centro|medio|una esquina|la esquina)|al lado|debajo|encima)\\b"
+                  mean: [lugar]
                 - label: "el estilo o la clase"
                   re: "\\b(naturaleza muerta|realismo|realista|contemporane\\w+|modernista\\w*|retrato|paisaje|tapiz|cuadro|foto|dibujo)\\b"
+                  also: 'naturaleza muerta | realis* | contemporane* | modern* | retrat* | paisaj* | tapiz | cuadr* | fot* | dibuj* | estil* | abstract* | clasic* | impresionis* | pintur* | color* | minimalis* | caos | oleo | acuarela | never*'
               sample: "Es una naturaleza muerta, o casi. Arriba, a la izquierda, hay medio limón que mira la puerta. En el centro, un yogur solo. Abajo, algo envuelto en papel que nadie quiere abrir. Predominan el blanco y el silencio. Al fondo se ve una luz: es la de la nevera."
               sample_ru: "Это натюрморт, или почти. Вверху слева пол-лимона, который смотрит на дверцу. В центре одинокий йогурт. Внизу что-то завёрнутое в бумагу, и никто не хочет это открывать. Преобладают белый цвет и тишина. В глубине виден свет: это лампочка холодильника."
       - recap:
@@ -2743,10 +2778,13 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "ha sido + participio"
+                  - label: 'что произошло: ha sido hallada…, se ha encontrado…'
                     re: "\\b(ha|han) sido \\w+(ad|id|t)(o|a|os|as)\\b"
+                    also: '(ha|han|habia|habian) sido (\w+ ){0,3}?{participio} | se (ha|han) (\w+ ){0,2}?{participio} | hemos {participio} | han {participio}'
                   - label: "dónde"
                     re: "\\b(hotel|valdeniebla|pared|muro|universo|recepcion)\\b"
+                    mean: [lugar]
+                    also: 'hotel | pared | muro | universo | recepcion'
                 sample: "Un mural y veintiuna cartas han sido encontrados en una pared del Hotel Universo."
                 sample_ru: "В стене отеля «Универсо» обнаружены роспись и двадцать одно письмо."
             - say: "¿Cartas de amor? Dígame que sí. | Любовные? Скажите, что да."
@@ -2757,8 +2795,12 @@ lessons:
                 checks:
                   - label: "no se sabe"
                     re: "\\bno (lo |se |las? )?(sabe\\w*|se|hemos|han|puedo)\\b"
+                    mean: [no_se]
+                    also: 'no (lo |se |l[oa]s? )*(sab* | se|hemos|han|puedo|abr* | le*) | todavia'
                   - label: "por qué"
                     re: "\\b(abiert[oa]s?|leid[oa]s?|leido|abierto|cerrad[oa]s?|nuestras?|para nosotros)\\b"
+                    mean: [motivo]
+                    also: 'abiert* | leid* | cerrad* | nuestr* | para nosotros | son de | privad* | ajen* | derecho | respet*'
                 sample: "No se sabe: están cerradas y no han sido leídas."
                 sample_ru: "Неизвестно: они запечатаны, их никто не читал."
             - say: "Lástima. ¿Y quién pintó la pared? | Жаль. А кто расписал стену?"
@@ -2769,8 +2811,12 @@ lessons:
                 checks:
                   - label: "según o se cree"
                     re: "\\b(segun|se cree|cree que|dice que|piensa que)\\b"
+                    mean: [duda, dijo]
+                    also: 'segun | se cree | cre* que | piensa que'
                   - label: "cuándo o cómo"
                     re: "\\b(noche|brocha|deprisa|1944|años cuarenta|guerra|sin luz)\\b"
+                    mean: [cuando_paso, cifra]
+                    also: 'noche | brocha | deprisa | guerra | sin luz | rapid* | hace'
                 sample: "No se sabe quién. Según la experta, fue pintada de noche, con una brocha."
                 sample_ru: "Кто — неизвестно. По словам специалиста, её расписали ночью, малярной кистью."
             - say: "¿Y el albañil? ¿Me da su teléfono? | А каменщик? Дадите его телефон?"
@@ -2781,8 +2827,12 @@ lessons:
                 checks:
                   - label: "no quiere"
                     re: "\\bno (quiere|da|habla|concede|le gusta\\w*)\\b"
+                    mean: [rechazo]
+                    also: 'no (\w+ ){0,2}\w+ | prefier* | rechaz*'
                   - label: "una frase"
                     re: "\\b(uno|dice|ha dicho|dijo|frase|pared|años)\\b"
+                    mean: [dijo]
+                    also: 'uno | frase | pared | años | solo'
                 sample: "No quiere entrevistas. Pero ha dicho esto: «Uno tira una pared y le caen encima ochenta años»."
                 sample_ru: "Он не даёт интервью. Но сказал вот что: «Сносишь стену — а на тебя падают восемьдесят лет»."
             - say: "Con eso tengo el titular. ¿Cómo se escribe Valdeniebla? | Вот и заголовок. Как пишется «Вальденьебла»?"
@@ -2833,18 +2883,27 @@ lessons:
               words: [80, 170]
               sentences: 6
               checks:
-                - label: "el titular con participio"
-                  re: "^\\W*(hallad\\w+|encontrad\\w+|descubiert\\w+|aparec\\w+|robad\\w+|abiert\\w+|detenid\\w+|devuelt\\w+|recuperad\\w+)\\b"
-                - label: "ser + participio, dos veces"
+                - label: 'заголовок новости: Hallada…, Encuentran…, Aparece…'
+                  re: '^\W*(\w+ ){0,3}?(hallad|encontrad|descubiert|aparec|robad|abiert|detenid|devuelt|recuperad|localizad|rescatad|perdid|hall|encuentr|descubr|sorpres|insolit|misteri|extrañ|un |una |el |la )\w*'
+                - label: 'страдательный оборот, два раза: ha sido hallada…, fue entregado…'
                   re: "\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b.*\\b(sido|fue|fueron|sera|seran) \\w+(ad|id|t|ch|st)(o|a|os|as)\\b"
+                  also: '(sido|fue|fueron|sera|seran|era|eran) (\w+ ){0,3}?{participio} | se (ha|han) (\w+ )?{participio} | {participio} (por|en|a|con|dentro|bajo|detras)'
+                  times: 2
                 - label: "dónde o cuándo"
                   re: "\\b(semana|ayer|lunes|martes|miercoles|jueves|viernes|sabado|domingo|dia|mes|mañana|tarde|noche)\\b"
+                  mean: [cuando_paso, dia_semana]
+                  also: 'dia | mes | noche'
                 - label: "lo que no se sabe"
                   re: "\\b(no se sabe|se cree|segun|no sabe\\w*|quizas?|parece que)\\b"
+                  mean: [duda, no_se]
+                  also: 'no se sabe | se cree | segun | se desconoce | desconoc* | misteri*'
                 - label: "una voz"
                   re: "\\b(declarad\\w+|declaracion\\w*|dijo|ha dicho|dice\\w*|explic\\w+|contad\\w+|cont\\w+)\\b"
+                  mean: [dijo]
+                  also: 'declar* | segun | explic* | cont* | dic*'
                 - label: "qué pasará"
                   re: "\\b(sera|seran|(?!(?:para|cara|clara|rara|compara|prepara|separa|repara|dispara|mascara|camara|era|eran|primera|tercera|entera|madera|manera|escalera|cartera|nevera|cafetera|pulsera|acera|bandera|carretera|frontera|fuera|cualquiera|quisiera|pudiera|tuviera|hubiera|soltera|verdadera|espera|esperan|mira|miran|tira|tiran|gira|giran|mentira|respira|retira|piedra)\\b)\\w+(ara|era|ira|aran|eran|iran|dra|dran)|habra|habran|va a|van a)\\b"
+                  mean: [futuro]
               sample: |
                 Hallada una máquina de coser dentro de un piano
                 Una máquina de coser ha sido hallada esta semana dentro de un piano, en un colegio de Soria. Fue descubierta por la profesora de música, que llevaba veinte años quejándose del sonido.
@@ -3093,8 +3152,10 @@ lessons:
                 checks:
                   - label: revisar
                     re: "\\b(revis\\w+|ver|vemos|veamos|mir\\w+|prob\\w+|comprob\\w+)\\b"
+                    also: 'revis* | ver | vem* | ve(a|amos) | mir* | prob* | comprob* | comprueb* | inspecc* | ech* un vistazo'
                   - label: "antes o juntos"
                     re: "\\b(antes|primero|junt[oa]s|con usted)\\b"
+                    also: 'antes | primero | junt* | con usted | ahora | despues (\w+ )?pag* | usted y yo | acompañ*'
                 sample: "Muy bien. ¿La revisamos juntos antes de pagar?"
                 sample_ru: "Отлично. Осмотрим вместе, прежде чем платить?"
             - say: "Mire: agua, agua caliente, agua fría. ¿Qué más quiere? | Смотрите: вода, горячая вода, холодная вода. Чего ещё?"
@@ -3107,6 +3168,8 @@ lessons:
                     re: "\\brejilla\\b"
                   - label: falta
                     re: "\\b(falta|no esta|no la veo|sin|no hay|donde)\\b"
+                    mean: [no_hay]
+                    also: 'falt* | no (esta|la veo|hay|veo|aparece) | sin | donde'
                 sample: "El agua, perfecta. Pero falta la rejilla, y está en la factura."
                 sample_ru: "Вода отличная. Но нет решётки, а в счёте она есть."
             - say: "¡Anda! La llevo en el bolsillo. Ya está. ¿Todo bien? | Вот те на! Она у меня в кармане. Готово. Теперь всё?"
@@ -3117,8 +3180,11 @@ lessons:
                 checks:
                   - label: "lo que sobra"
                     re: "\\b(viaje|mural|mirar|sesenta|noventa|60|90|150)\\b"
+                    mean: [dinero]
+                    also: 'viaj* | mural* | mir* | sesenta | noventa | {cifra} | sobr*'
                   - label: "no estaba acordado"
                     re: "\\b(no (estaba|estaban|aparec\\w+|lo acordamos|acordamos|quedamos)|presupuesto)\\b"
+                    also: 'no (\w+ ){0,3}(estab* | aparec* | acord* | qued* | hablamos|figura* | pedi|pact*) | presupuest* | nadie | {sin_igual}'
                 sample: "Casi. El viaje y los noventa euros por mirar el mural no estaban en el presupuesto."
                 sample_ru: "Почти. Дороги и девяноста евро за осмотр росписи в смете не было."
             - say: "Es que lo miré muy bien. Media hora. | Так я его очень внимательно смотрел. Полчаса."
@@ -3129,8 +3195,12 @@ lessons:
                 checks:
                   - label: "600"
                     re: "\\b(600|seiscientos|presupuesto)\\b"
+                    mean: [dinero]
+                    also: 'seiscient* | presupuest*'
                   - label: "una propuesta amable"
                     re: "\\b(entiendo|quitamos|quite|le (pago|invito|regalo|dejo)|hacemos|que le parece|magdalena\\w*|de acuerdo|gracias)\\b"
+                    mean: [propuesta, concesion, gracias, de_acuerdo]
+                    also: 'quit* | (le|te) (pago|invito|regalo|dejo) | hac* | magdalen* | podemos'
                 sample: "Lo entiendo: es muy bonito. ¿Quitamos eso, le pago seiscientos y le invito a otra magdalena?"
                 sample_ru: "Понимаю: он очень красивый. Уберём это, я плачу шестьсот и угощаю вас ещё одной магдаленой?"
             - say: "Dos. Y me vuelve a enseñar a la de la ceja. | Двумя. И ещё раз покажите мне ту, с бровью."
@@ -3458,6 +3528,8 @@ lessons:
                     re: "\\breconocido\\b"
                   - label: "la felicitas"
                     re: "\\b(enhorabuena|felicidades|felicit\\w+|me alegr\\w+|por fin)\\b"
+                    mean: [que_bien]
+                    also: 'por fin | orgull*'
                 sample: "Su título ha sido reconocido. ¡Enhorabuena, Daryna!"
                 sample_ru: "Ваш диплом признан. Поздравляю, Дарина!"
             - say: "Dieciocho años en un museo. Cuatro, en un cajón de Madrid. Desde hoy, según los papeles, sé coser un botón. | Восемнадцать лет в музее. Четыре — в мадридском ящике. С сегодняшнего дня, судя по бумагам, я умею пришить пуговицу."
@@ -3468,8 +3540,11 @@ lessons:
                 checks:
                   - label: "la oferta"
                     re: "\\b(museo|oferta|huesca)\\b"
+                    also: 'muse* | ofert* | huesca | trabaj* | puesto* | propuest*'
                   - label: "qué va a hacer"
                     re: "\\b(que (va a|vas a|hara|piensa|quiere)|se va|ira|aceptar\\w*|se queda)\\b"
+                    also: 'va a | vas a | har* | pens* | piens* | quier* | se (va|queda) | ira | acept*'
+                    ask: true
                 sample: "La oferta del museo sigue en pie. ¿Qué va a hacer?"
                 sample_ru: "Предложение музея в силе. Что будете делать?"
             - say: "Terminar la cortina. Yo he esperado cuatro años; el museo puede esperar una semana. | Дошью штору. Я ждала четыре года, музей подождёт неделю."
@@ -3482,6 +3557,8 @@ lessons:
                     re: "\\bmartin\\b"
                   - label: celebrarlo
                     re: "\\b(celebr\\w+|brind\\w+|cen\\w+|fiesta|copa|vino|invit\\w+|comer|tarta)\\b"
+                    mean: [fiesta, invitar, propuesta]
+                    also: 'celebr* | brind* | cen* | cop* | vin* | com* | tarta'
                 sample: "Martín está detrás de la puerta. ¿Lo celebramos esta noche con una cena?"
                 sample_ru: "Мартин стоит за дверью. Отметим сегодня за ужином?"
             - say: "Ya lo sé. Lleva media hora removiendo una sopa que no existe. | Я знаю. Он уже полчаса мешает суп, которого нет."
@@ -3661,8 +3738,10 @@ lessons:
                 checks:
                   - label: "algo bueno"
                     re: "\\b(bonit\\w+|precios\\w+|bien|gracias|gusta|buen\\w*|encant\\w+)\\b"
+                    mean: [bueno, gracias]
                   - label: "revisar antes"
                     re: "\\b(antes|primero|revis\\w+|ver|vemos|mir\\w+)\\b"
+                    also: 'antes | primero | revis* | ver | vem* | mir* | comprob* | pero'
                 sample: "Ha quedado muy bonita, gracias. ¿La revisamos juntos antes de pagar?"
                 sample_ru: "Вышло очень красиво, спасибо. Осмотрим вместе, прежде чем платить?"
             - say: "Mire qué azulejos. De Sevilla. Uno los mira y quiere freír algo. | Глядите, какая плитка. Из Севильи. Смотришь — и хочется что-нибудь пожарить."
@@ -3673,10 +3752,13 @@ lessons:
                 checks:
                   - label: "hasta la mitad"
                     re: "\\b(mitad|medi[oa]|faltan?)\\b"
+                    also: 'mitad | medi[oa]s? | falt* | a medias | sin (terminar|acabar)'
                   - label: "hasta el techo"
                     re: "\\btecho\\b"
                   - label: "el presupuesto"
                     re: "\\b(presupuesto|quedamos|acordamos|habiamos)\\b"
+                    mean: [dinero]
+                    also: 'presupuest* | qued* | acord* | habl* | contrat* | habia*'
                 sample: "Son preciosos, pero llegan a la mitad. En el presupuesto llegaban hasta el techo."
                 sample_ru: "Плитка чудесная, но доходит до середины. А по смете — до потолка."
             - say: "Es el estilo contemporáneo. La pared respira. | Это современный стиль. Стена дышит."
@@ -3687,8 +3769,12 @@ lessons:
                 checks:
                   - label: "que los pongan"
                     re: "\\b(pong\\w+|pon\\w+|termin\\w+|falt\\w+|acab\\w+)\\b"
+                    also: '(pong|pon|termin|falt|acab|coloc|complet|remat|arregl)\w*'
                   - label: "cuándo"
                     re: "\\b(cuando|que dia|para el|fecha|mañana|esta semana)\\b"
+                    mean: [cuando_sera]
+                    also: 'cuando | que dia | fecha'
+                    ask: true
                 sample: "Que respire en otra casa. ¿Cuándo ponen los que faltan?"
                 sample_ru: "Пусть дышит в другом доме. Когда положите остальную?"
             - say: "El jueves. Pero me lo paga todo hoy, ¿no? | В четверг. Но заплатите всё сегодня, да?"
@@ -3699,8 +3785,12 @@ lessons:
                 checks:
                   - label: "una parte"
                     re: "\\b(mitad|parte|setecientos|700|\\d+|quinientos|mil|cuatrocientos|ochocientos)\\b"
+                    mean: [partes, cifra]
+                    also: 'parte'
                   - label: "cuando esté terminado"
                     re: "\\bcuando( \\w+){0,3} (termin\\w+|este\\w*|acab\\w+|pong\\w+|llegu\\w+|lleguen)\\b|\\b(jueves)\\b"
+                    mean: [cuando_subj]
+                    also: 'cuando (\w+ ){0,5}\w+ | {dia_semana} | al (final|terminar|acabar) | (el )?resto | despues | hasta que'
                 sample: "Hoy le pago setecientos, y los otros setecientos, cuando esté terminado."
                 sample_ru: "Сегодня заплачу семьсот, а остальные семьсот — когда всё будет готово."
             - say: "Uno ya no puede trabajar tranquilo. Vale. ¿Tiene un trapo? | Никакого покоя рабочему человеку. Ладно. Тряпка есть?"
@@ -3718,8 +3808,12 @@ lessons:
                 checks:
                   - label: "el presupuesto"
                     re: "\\b(presupuesto|2 ?400|dos mil cuatrocientos)\\b"
+                    mean: [dinero]
+                    also: 'presupuest* | 2 ?400 | dos mil cuatrocientos'
                   - label: "la diferencia"
                     re: "\\b(400|cuatrocientos|diferencia|por que|de donde|que son|mas)\\b"
+                    also: '400 | cuatrocientos | diferenci* | por que | de donde | que son | mas | extra*'
+                    ask: true
                 sample: "El presupuesto era de 2.400. ¿De dónde salen los otros cuatrocientos?"
                 sample_ru: "По смете было 2400. Откуда взялись ещё четыреста?"
             - say: "Trescientos, por mover la nevera. Y cien, por consejos. | Триста — за перенос холодильника. И сто — за советы."
@@ -3739,8 +3833,10 @@ lessons:
                 checks:
                   - label: "no estaban acordados"
                     re: "\\b(no (estaba|estaban|aparec\\w+|los acordamos|acordamos|los pedi|pedi)|presupuesto|nadie)\\b"
+                    also: 'no (\w+ ){0,3}(estab* | aparec* | acord* | pedi* | qued* | habl* | figur*) | presupuest* | nadie | sin (\w+ )?(permiso|avisar|consultar\w*|preguntar\w*)'
                   - label: "que los quite"
                     re: "\\b(quit\\w+|elimin\\w+|sin ellos|no los (pago|voy|quiero))\\b"
+                    also: 'quit* | quite* | elimin* | sin ellos | no (\w+ ){0,2}(pag* | voy|quier*) | retir* | devolv* | descuent*'
                 sample: "No estaban en el presupuesto y no los pedí. ¿Los puede quitar, por favor?"
                 sample_ru: "В смете их не было, и я их не просил. Можете убрать?"
             - say: "Quitados. Dos mil cuatrocientos. ¿Eran buenos, por lo menos? | Убрала. Две тысячи четыреста. Они хоть хорошие были?"
@@ -3757,12 +3853,16 @@ lessons:
               checks:
                 - label: "lo que está terminado"
                   re: "\\b(terminad\\w+|esta\\w* (list|bien|puest)\\w*|ha\\w* sido \\w+|perfect\\w+)\\b"
+                  also: 'terminad* | acabad* | list[oa]s? | est* (\w+ )?(bien|puest\w*|hech\w*) | (ha|han) (sido )?{participio} | perfect* | ya'
                 - label: "lo que falta y cuándo"
                   re: "\\b(falta\\w*|quedan?)\\b.*\\bjueves\\b|\\bjueves\\b.*\\b(falta\\w*|quedan?)\\b"
                 - label: "el dinero"
                   re: "\\b(euros|pagad\\w+|pago|pague|pagar\\w*)\\b"
+                  mean: [dinero]
                 - label: "el resto, al final"
                   re: "\\b(resto|ultim\\w+|otros|cuando( \\w+){0,3} (este\\w*|termin\\w+|pong\\w+|lleguen))\\b"
+                  mean: [cuando_subj]
+                  also: 'rest* | ultim* | otr[oa]s | cuando | al (final|terminar|acabar) | qued*'
               sample: "Paco: gracias por el trabajo. Las puertas, el suelo y el horno están terminados y han sido revisados. Faltan los azulejos hasta el techo; quedamos en que los ponéis el jueves. El precio es el del presupuesto: 2.400 euros. He pagado mil antes y setecientos hoy. Los otros setecientos, cuando esté puesto el último azulejo. Mi cuñado manda saludos a la nevera."
               sample_ru: "Пако, спасибо за работу. Дверцы, пол и духовка готовы, мы всё осмотрели. Не хватает плитки до потолка; договорились, что вы положите её в четверг. Цена — по смете: 2400 евро. Тысячу я заплатил раньше, семьсот сегодня. Остальные семьсот — когда будет положена последняя плитка. Мой шурин передаёт привет холодильнику."
       - recap:

@@ -275,10 +275,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "сравнение: más, menos, mayor, menor, mejor, peor"
+                - label: 'сравнение: más, menos, mayor, mejor…'
                   any: [más, menos, mayor, menor, mejor, peor]
-                - label: "с кем: … que yo, que mi hermano…"
+                  mean: [comparacion]
+                - label: 'с кем: … que yo, que mi hermano…'
                   any: [que]
+                  also: 'como | de (los|las|nosotros) \w+ | l[oa]s (dos|tres) | yo | mi (herman|amig|prim)[oa]'
               sample: "Mi hermana es mayor que yo, pero yo soy más alto. Ella cocina mejor que yo, y yo hablo más idiomas."
               sample_ru: "Моя сестра старше меня, но я выше. Она готовит лучше меня, а я знаю больше языков."
     quiz:
@@ -579,8 +581,11 @@ lessons:
               checks:
                 - label: "каким был: era…"
                   any: [era]
+                  mean: [descripcion_antes]
                 - label: "как выглядел: tenía… или llevaba…"
                   any: [tenía, llevaba]
+                  mean: [aspecto]
+                  also: 'tenia | llevaba | vestia | usaba'
               sample: "Mi profesora de inglés era joven y muy simpática. Tenía el pelo rubio y rizado, y siempre llevaba vestidos de colores."
               sample_ru: "Моя учительница английского была молодой и очень приветливой. У неё были светлые кудрявые волосы, и она всегда носила яркие платья."
     quiz:
@@ -792,8 +797,10 @@ lessons:
               checks:
                 - label: "как было: era, tenía, había…"
                   any: [era, eran, tenía, tenían, duraba, había]
-                - label: "сравнение: más, menos, tan, tanto, mejor, peor"
+                  mean: [imperfecto]
+                - label: 'сравнение: más, menos, mejor…'
                   any: [más, menos, tan, tanto, mejor, peor]
+                  mean: [comparacion]
               sample: "Mi primer móvil era pequeño y no tenía cámara. Los de ahora son más rápidos y tienen una pantalla grande, pero la batería no dura tanto."
               sample_ru: "Мой первый мобильный был маленьким, без камеры. Нынешние быстрее и с большим экраном, но батарея держит не так долго."
 
@@ -967,10 +974,13 @@ lessons:
               checks:
                 - label: "что нравится больше: me gusta más…, prefiero…"
                   any: [me gusta más, me gustan más, prefiero, mejor]
-                - label: "почему: porque…"
+                  mean: [preferencia]
+                - label: 'почему: porque…, es más…'
                   any: [porque]
+                  mean: [motivo, motivo_descripcion]
                 - label: "сравнение: más / menos … que, tan … como"
                   any: [más, menos, tan, tanto, tanta, tantos, tantas]
+                  mean: [comparacion]
               sample: "Hola, Li: a mí me gustan más las ciudades pequeñas, porque son más tranquilas y más baratas. Pero en las ciudades grandes hay más trabajo y más cosas que hacer."
               sample_ru: "Привет, Ли! Мне больше нравятся маленькие города: они спокойнее и дешевле. Но в больших городах больше работы и больше чем заняться."
 
@@ -1024,6 +1034,7 @@ lessons:
                 checks:
                   - label: "как было: era…, había…, tenía…"
                     any: [era, había, tenía]
+                    mean: [imperfecto]
                 sample: "Era más pequeña y más tranquila. Había muchos parques."
                 sample_ru: "Он был меньше и спокойнее. Там было много парков."
             - say: "¿Y ahora? ¿Ha cambiado mucho? | А сейчас? Сильно изменился?"
@@ -1035,6 +1046,7 @@ lessons:
                 checks:
                   - label: "сравнение: más, menos, tan, tanto…"
                     any: [más, menos, tan, tanto, tanta, tantos, tantas, mejor, peor]
+                    mean: [comparacion]
                 sample: "Sí, ahora es más grande y hay más tráfico."
                 sample_ru: "Да, теперь он больше, и машин больше."
             - say: "¿Y es tan grande como Madrid? | А он такой же большой, как Мадрид?"
@@ -1055,6 +1067,7 @@ lessons:
                 checks:
                   - label: "выбор: prefiero…, me gusta más…"
                     any: [prefiero, me gusta más, mejor]
+                    mean: [preferencia]
                 sample: "Prefiero vivir aquí, porque hay más trabajo."
                 sample_ru: "Мне больше нравится жить здесь: тут больше работы."
             - say: "¡Yo prefiero mi pueblo! En México la comida es mejor. | А мне больше нравится мой посёлок! В Мексике еда лучше."
@@ -1076,10 +1089,13 @@ lessons:
               checks:
                 - label: "как было: era, había, tenía…"
                   any: [era, había, tenía, eran, tenían]
-                - label: "сравнение: más / menos … que или tan … como"
+                  mean: [imperfecto]
+                - label: 'сравнение: más, menos, tan, mejor…'
                   re: "\\b(más|menos)\\b.*\\bque\\b|\\b(tan|tanto|tanta|tantos|tantas)\\b.*\\bcomo\\b|\\b(mejor|peor|mayor|menor)\\b"
+                  mean: [comparacion]
                 - label: "как сейчас: ahora…"
                   any: [ahora, hoy]
+                  mean: [ahora]
               sample: "Cuando yo era pequeño, mi ciudad era más pequeña y más tranquila que ahora. Había muchos parques y pocos coches, y no había centros comerciales. Ahora es una ciudad moderna: hay edificios altos, metro y mucho tráfico. La vida es más cómoda, pero también más cara. Para mí, antes era mejor, pero todavía me gusta mucho mi ciudad."
               sample_ru: "Когда я был маленьким, мой город был меньше и спокойнее, чем сейчас. Было много парков и мало машин, а торговых центров не было. Теперь это современный город: высокие дома, метро и много машин. Жить удобнее, но и дороже. По-моему, раньше было лучше, но я всё ещё очень люблю свой город."
 

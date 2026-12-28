@@ -662,12 +662,15 @@ lessons:
               words: [7, 40]
               sentences: 2
               checks:
-                - label: "куда: voy a… / voy al…"
+                - label: 'куда или как вы едете: voy a…'
                   any: [voy a, voy al, vamos a, vamos al]
-                - label: "на чём: en metro, en coche… или a pie"
+                  also: 'voy | vamos | ir | suelo | viajo | me muevo | llego | trabajo (en|desde) casa'
+                - label: 'на чём: en metro, en coche, a pie…'
                   any: [en metro, en autobús, en coche, en tren, en bici, a pie, en taxi]
-                - label: "откуда или через что: salgo de… / paso por…"
+                  mean: [transporte]
+                - label: 'откуда или через что: salgo de…, paso por…'
                   any: [salgo de, paso por, salimos de, pasamos por]
+                  also: 'salgo | salimos | paso | pasamos | cruzo | cruzamos | camino | vengo | desde | atravieso | por (el|la|un|una) \w+'
               sample: "Voy al trabajo en metro. Salgo de casa a las ocho y paso por el centro."
               sample_ru: "Я езжу на работу на метро. Выхожу из дома в восемь и проезжаю через центр."
     quiz:
@@ -1035,10 +1038,15 @@ lessons:
               checks:
                 - label: "сколько были: estuve / estuvimos … noches (días)"
                   any: [estuve, estuvimos]
+                  mean: [duracion]
+                  also: 'estuv* | pas(e|amos) | (me|nos) (quede|quedamos|aloje|alojamos) | (una|dos|tres|cuatro|cinco|\d+) (noche|noches|dias)'
                 - label: "какое место: limpio, tranquilo, pequeño, ruido, amable…"
                   any: [limpio, limpia, sucio, sucia, tranquilo, tranquila, ruido, amable, cómodo, cómoda, bonito, bonita, pequeño, pequeña, grande, caro, barato]
+                  mean: [bueno, malo]
+                  also: 'grandes? | modern[oa] | antigu[oa] | centric[oa] | luminos[oa] | ampli[oa]'
                 - label: "итог: lo recomiendo, me gustó…"
                   any: [lo recomiendo, la recomiendo, no lo recomiendo, me gustó, nos gustó, no me gustó, voy a volver]
+                  mean: [recomendar, pasarlo]
               sample: "Estuve dos noches en el Hotel Sol de Sevilla. La habitación es pequeña, pero limpia y tranquila. El desayuno está incluido. La recepcionista es muy amable. Lo recomiendo."
               sample_ru: "Я провёл две ночи в отеле «Соль» в Севилье. Номер маленький, но чистый и тихий. Завтрак включён. Администратор очень любезная. Рекомендую."
 
@@ -1147,8 +1155,9 @@ lessons:
                 format: "¿Hay…? / ¿Dónde está…? / ¿A qué hora…?"
                 words: [2, 15]
                 checks:
-                  - label: "вопрос начинается с Hay, Dónde, A qué hora, Puedo, Cuánto или Tiene"
+                  - label: 'есть вопрос (например, ¿A qué hora…? или ¿Hay…?)'
                     starts: [hay, dónde, a qué hora, puedo, cuánto, tiene, tienen, cuál, cómo, el, la, está]
+                    ask: true
                 sample: "¿Hay ascensor?"
                 sample_ru: "Есть лифт?"
             - say: "Claro. ¡Buenas noches! | Конечно. Доброй ночи!"

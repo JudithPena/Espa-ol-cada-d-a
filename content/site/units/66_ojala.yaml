@@ -268,10 +268,13 @@ lessons:
               words: [8, 50]
               sentences: 3
               checks:
-                - label: "просьба в прошлом"
+                - label: 'просьба в прошлом: me pedían que…'
                   re: "\\b(pidi\\w+|pedia\\w*|queria\\w*|dijo|decia\\w*|quiso) que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
-                - label: "ещё одна"
+                  also: '(pid* | ped* | quer* | dij* | dec* | quis* | mand* | insist* | rog* | oblig* | prohib* | esperaba*) (\w+ ){0,3}(que|{infinitivo}) (\w+ ){0,3}?\w+'
+                - label: 'о чём просили: que comiera…, que no gritara…'
                   re: "que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b(.|\\n)*que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
+                  also: '(que (\w+ ){0,5}?\w{2,}(ara|era|ase|ese)(s|n|mos)?|{infinitivo})'
+                  times: 2
               sample: "Mi abuela me pedía que comiera más. Mi madre quería que tocara el piano. El vecino solo quería que no lo tocara."
               sample_ru: "Бабушка просила, чтобы я ел побольше. Мама хотела, чтобы я играл на пианино. А сосед хотел только, чтобы я на нём не играл."
 
@@ -978,10 +981,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "несбыточное"
+                - label: 'несбыточное: ojalá pudiera…'
                   re: "\\bojala (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
-                - label: "три раза ojalá"
+                  also: 'ojala (\w+ ){0,5}?\w{2,}(ara|era|ase|ese)(s|n|mos)? | (me gustaria|quisiera|me encantaria|desearia) (\w+ ){0,3}\w+ | si (\w+ ){0,3}\w{2,}(ara|era|ase|ese)(s|n|mos)?'
+                - label: 'три желания: ojalá…, me gustaría…, quiero…'
                   re: "\\bojala\\b(.|\\n)*\\bojala\\b(.|\\n)*\\bojala\\b"
+                  mean: [desear, deseo]
+                  times: 3
               sample: "Ojalá los gatos pudieran hablar. Ojalá el mío no pudiera, porque sabe demasiado. Y ojalá mañana haga sol."
               sample_ru: "Вот бы кошки умели говорить. Вот бы моя не умела: она слишком много знает. И хоть бы завтра было солнце."
 
@@ -1638,10 +1644,12 @@ lessons:
               words: [10, 55]
               sentences: 3
               checks:
-                - label: "quisiera или me gustaría"
+                - label: 'вежливая просьба: quisiera…, me gustaría…'
                   re: "\\b(quisiera|quisieramos|me gustaria|nos gustaria)\\b"
-                - label: "que + форма на -ra"
+                  mean: [peticion, condicional]
+                - label: 'о чём просите: que no tocaran…, ¿podrían…?'
                   re: "\\bque (\\w+ ){0,4}\\w{2,}(ara|era|ase|ese)(s|n|mos|is)?\\b"
+                  also: 'que (\w+ ){0,6}?\w{2,}(ara|era|ase|ese)(s|n|mos|is)? | (podria* | podrian|podriais|serian|seria) (\w+ ){0,3}{infinitivo} | no {infinitivo} | si (\w+ ){0,3}\w{2,}(ara|era|ase|ese)(n|is|mos)? | {infinitivo}'
               sample: "Queridos vecinos: Tocan ustedes la trompeta muy bien. Quisiera pedirles un pequeño favor. Me gustaría que tocaran por la tarde, cuando yo toco el tambor."
               sample_ru: "Дорогие соседи! Вы прекрасно играете на трубе. Я хотел бы попросить о маленьком одолжении. Мне бы хотелось, чтобы вы играли днём, когда я играю на барабане."
 
@@ -2207,16 +2215,26 @@ lessons:
               checks:
                 - label: "приглашение"
                   re: "\\b(ven|venid|te invito|os invito|te espero|os espero|os esperamos|me gustaria que|vienes|venis)\\b"
+                  mean: [invitar]
                 - label: "праздник или игра"
                   any: [fiesta, celebra, celebramos, "cumpleaños", feria, carrera, concurso, "competición", partido, tablero, santo, "máscara"]
+                  mean: [fiesta]
+                  also: 'celebr* | feria* | carrera* | concurso* | competicion* | partid[oa]* | tablero | mascara* | cena* | inauguracion | concierto | {fiesta} | picnic | barbacoa'
                 - label: "когда"
                   any: ["sábado", domingo, viernes, lunes, martes, "miércoles", jueves, "mañana", noche, tarde]
+                  mean: [cuando_sera]
+                  also: '{dia_semana} | {hora}'
                 - label: "отказ"
                   re: "\\b(ojala pudiera|me encantaria|me gustaria ir|no puedo|no podre|compromiso)\\b"
-                - label: "форма на -ra"
+                  mean: [rechazo]
+                  also: 'pudiera | encantaria | gustaria | no (puedo|podre|voy a poder|podria) | compromiso'
+                - label: 'вежливая форма: quisiera…, si pudiera…, me gustaría…'
                   re: "\\b(ojala|que|si) (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b|\\bquisiera\\b"
+                  also: '(ojala|que|si|como si) (\w+ ){0,5}?\w{2,}(ara|era|ase|ese)(s|n|mos)? | quisiera* | pudiera* | {condicional}'
                 - label: "другое предложение"
                   re: "\\b(otro dia|y si|la semana que viene|la proxima vez|el mes que viene|quedamos|podemos|podriamos)\\b"
+                  mean: [propuesta]
+                  also: 'otro (dia|fin de semana|momento) | otra vez | la proxima | (la semana|el mes|el año) que viene | quiza* | mas adelante | {cuando_sera}'
               sample: "¡Hola! El sábado se celebra en mi casa el concurso mundial de tortillas. Empieza a las ocho, al aire libre si no llueve. Trae huevos y una máscara: el jurado no puede saber quién cocina. Me gustaría que vinieras, porque el año pasado fui solo y quedé segundo. — Querida Carmen: Gracias por invitarme a tu fiesta de disfraces. ¡Qué guay! Ojalá pudiera ir, pero ese día tengo un compromiso con el dentista. No es broma, ojalá lo fuera. ¿Y si quedamos la semana que viene? Llevaré tortilla. Tengo mucha."
               sample_ru: "Привет! В субботу у меня дома проходит чемпионат мира по тортильям. Начало в восемь, на свежем воздухе, если не будет дождя. Захвати яйца и маску: жюри не должно знать, кто готовит. Мне бы хотелось, чтобы ты пришёл: в прошлом году я участвовал один и занял второе место. — Дорогая Кармен! Спасибо, что позвала меня на маскарад. Как здорово! Рад бы прийти, но в этот день у меня встреча с зубным. Это не шутка, хотел бы я, чтобы была шутка. А что если встретимся на следующей неделе? Я принесу тортилью. У меня её много."
 
@@ -2449,8 +2467,11 @@ lessons:
                 checks:
                   - label: "приглашение"
                     re: "\\b(ven|te invito|me gustaria que|quieres venir|vienes|quisiera invitarte|quisiera que|te espero|puedes venir)\\b"
+                    mean: [invitar]
+                    also: 'gustaria | quisiera'
                   - label: "когда или где"
                     any: [noche, casa, patio, ocho, nueve, diez, once, doce, hoy, "sábado"]
+                    mean: [cuando_sera, lugar]
                 sample: "Me gustaría que vinieras a mi casa esta noche. Celebramos el año nuevo a las diez."
                 sample_ru: "Мне бы хотелось, чтобы ты пришёл сегодня ко мне. Встречаем Новый год в десять."
             - say: "Es que tengo un compromiso. | Дело в том, что у меня встреча."
@@ -2474,6 +2495,8 @@ lessons:
                 checks:
                   - label: "просьба"
                     re: "\\b(trae|traete|me gustaria que|quisiera que|puedes traer|podrias traer|necesito|necesitamos)\\b"
+                    mean: [peticion]
+                    also: 'tra(e|er|es|igas|jeras|ete|emos) | necesit* | falta*'
                 sample: "Trae doce uvas para ti y unos patines para mi tía."
                 sample_ru: "Принеси двенадцать виноградин себе и коньки для моей тёти."
             - say: "No voy a preguntar. ¡Hasta luego! | Спрашивать не буду. До встречи!"
@@ -2490,14 +2513,22 @@ lessons:
               checks:
                 - label: "просьба дяди"
                   re: "\\b(pediste|pedias|querias|dijiste) que (\\w+ ){0,3}\\w{2,}(ara|era|ase|ese)(s|n|mos)?\\b"
+                  also: '(ped* | quer* | dij* | propus* | invit* | querias|sugeriste|gustaba) (\w+ ){0,3}\w+ | tu (invitacion|propuesta)'
                 - label: "мягкий отказ"
                   re: "\\b(ojala (pudiera|pudiese)|me encantaria|no puedo|no podre|lo siento)\\b"
+                  mean: [rechazo]
+                  also: 'pudiera | pudiese | encantaria | gustaria | no (puedo|podre|voy a poder|podria) | siento | lastima | pena'
                 - label: "причина"
                   any: [compromiso, porque, trabajo, fiesta, "frío", invitado, invitados, invitada, "prometí"]
+                  mean: [excusa, motivo]
+                  also: 'compromiso* | fiesta | frio | invitad[oa]s? | promet*'
                 - label: "пожелание"
                   re: "\\b(ojala|que) (\\w+ ){0,3}(pesques|tengas|pases|sea|vaya|haga|encuentres|te lo pases|te diviertas|cojas|disfrutes|estuviera|estuvieras|fuera|pudiera|estuviese|estuvieses|fuese|pudiese)\\b"
+                  mean: [desear]
                 - label: "другой день"
                   re: "\\b(otro dia|y si|en enero|en verano|en primavera|la semana que viene|el mes que viene|la proxima vez|quedamos|podemos|podriamos)\\b"
+                  mean: [propuesta]
+                  also: 'otro (dia|fin de semana) | en (enero|verano|primavera|febrero|otoño) | (la semana|el mes|el año) que viene | la proxima | quiza* | mas adelante'
               sample: "Querido tío Manuel: Gracias por pensar en mí. Me pediste que fuera contigo de pesca esta noche y que llevara la sopa. Ojalá pudiera, pero tengo un compromiso: he invitado a doce personas y a un piano. Además, a seis grados bajo cero los peces también se quedan en casa. Que tengas mucha suerte y que no se te congele el bigote. ¿Y si quedamos en verano? Llevaré la sopa. Y una silla para la tía."
               sample_ru: "Дорогой дядя Мануэль! Спасибо, что подумал обо мне. Ты просил, чтобы я поехал с тобой сегодня ночью на рыбалку и захватил суп. Рад бы, но у меня встреча: я пригласил двенадцать человек и пианино. К тому же при минус шести рыбы тоже сидят дома. Удачи тебе, и пусть у тебя не замёрзнут усы. А что если встретимся летом? Суп захвачу. И стул для тёти."
 

@@ -236,10 +236,12 @@ lessons:
               words: [8, 45]
               sentences: 2
               checks:
-                - label: "al + инфинитив"
+                - label: 'что делаете, проснувшись: al…, después de…'
                   re: "\\bal (\\w+(ar|er|ir)(me|se)?)\\b"
-                - label: "antes de / sin + инфинитив"
+                  also: 'al {infinitivo} | (cuando|despues de|nada mas|tras|recien|en cuanto|tan pronto como|lo primero|primero) \w+'
+                - label: 'что делаете перед выходом: antes de…, sin…'
                   re: "\\b(antes de|sin|despues de) \\w+(ar|er|ir)\\w*\\b"
+                  also: '(antes|sin|despues|hasta) (de )?(que )?\w+'
               sample: "Al despertarme, miro el móvil sin levantarme. Antes de salir de casa, tomo un café."
               sample_ru: "Проснувшись, я смотрю в телефон, не вставая. Перед выходом пью кофе."
 
@@ -629,10 +631,12 @@ lessons:
               words: [10, 55]
               sentences: 2
               checks:
-                - label: "чуть не: estuve a punto de"
+                - label: 'чуть не: estuve a punto de…, casi…'
                   any: ["a punto de"]
+                  also: 'casi | por (muy )?poco | a punto (de)? | por un (pelo|segundo|minuto) | falto poco'
                 - label: "чем кончилось"
                   re: "\\b(acabe|acabamos|me puse|llegue|pude|fui|nos pusimos)\\b"
+                  mean: [pasado, final]
               sample: "Un día estuve a punto de perder el avión: me había dormido en el aeropuerto. Me desperté y me puse a correr."
               sample_ru: "Однажды я чуть не упустил самолёт: я заснул в аэропорту. Я проснулся и бросился бежать."
 
@@ -1421,8 +1425,10 @@ lessons:
               checks:
                 - label: "кто пришёл"
                   any: [era, fue, "llamó"]
+                  mean: [pasado, imperfecto]
                 - label: "ваша развязка в прошедшем"
                   re: "\\b(resulto|habia|queria|escribio|dijo|sabia|estaba)\\b"
+                  mean: [pasado, imperfecto]
               sample: "Era el cartero. Resultó que la nota era para otro vecino y quería pedirle perdón."
               sample_ru: "Это был почтальон. Оказалось, записка предназначалась другому соседу, и он хотел извиниться."
       - reading:
@@ -1610,12 +1616,18 @@ lessons:
               checks:
                 - label: "поворот"
                   any: ["de repente", entonces, "en ese instante", "en ese momento"]
-                - label: "al, sin, antes de + инфинитив"
+                  mean: [giro]
+                - label: 'связь событий: al salir…, antes de…, cuando…'
                   re: "\\b(al|sin|antes de|despues de) \\w+(ar|er|ir)\\w*\\b"
-                - label: "начал, чуть не, в итоге"
+                  also: '(al|sin|antes de|despues de|tras|hasta|para) {infinitivo} | cuando | mientras | antes | despues | {gerundio}'
+                - label: 'начало или итог действия: me puse a…, estuve a punto de…, acabé…'
                   re: "\\b(se puso a|me puse a|nos pusimos a|a punto de|acab\\w+ \\w+ndo)\\b"
+                  mean: [final]
+                  also: '(empec|empez|comenc|comenz)\w* a? | casi | por poco | (se|me|nos) (puso|puse|pusimos|pusieron) | a punto de | de repente'
                 - label: "конец"
                   any: ["al final", "nunca más", "desde entonces", "por suerte"]
+                  mean: [final]
+                  also: 'nunca mas'
               sample: "Una vez fui a una boda en un pueblo. Hacía mucho calor y yo no conocía a nadie. Al entrar en el restaurante, me senté en la primera mesa libre y me puse a comer. De repente una señora me preguntó: «¿Tú eres amigo del novio?». Le dije que sí. Entonces entraron los novios… ¡y no eran mis amigos! Estuve a punto de salir a toda prisa, pero la señora se murió de risa. Al final acabé bailando con ella."
               sample_ru: "Однажды я поехал на свадьбу в деревню. Было очень жарко, и я никого не знал. Войдя в ресторан, я сел за первый свободный стол и принялся есть. Вдруг одна дама спросила: «Ты друг жениха?» Я сказал, что да. И тут вошли молодожёны… и это были не мои друзья! Я чуть не сбежал, но дама умирала со смеху. В итоге я с ней танцевал."
 
@@ -1795,6 +1807,8 @@ lessons:
                 checks:
                   - label: "начал или в итоге"
                     re: "\\b(me puse a|acab\\w+|estuve a punto|al final)\\b"
+                    mean: [final]
+                    also: '(empec|empez|comenc|comenz)\w* | casi | por poco | (se|me|nos) (puso|puse|pusimos) | a punto de'
                 sample: "Me puse a reír, comí una pizza enorme y acabé pasando el fin de semana en Roma."
                 sample_ru: "Я расхохотался, съел огромную пиццу и в итоге провёл выходные в Риме."
             - say: "¡Has ganado! La mía es una tontería al lado de la tuya. | Победа твоя! Моя история — ерунда рядом с твоей."
@@ -1811,10 +1825,13 @@ lessons:
               checks:
                 - label: "завязка: когда и где"
                   any: ["una vez", "un día", ayer, "el año pasado", hace]
-                - label: "al, sin, antes de + инфинитив"
+                  mean: [cuando_paso]
+                - label: 'связь событий: al salir…, sin saber…, cuando…'
                   re: "\\b(al|sin|antes de|despues de) \\w+(ar|er|ir)\\w*\\b"
+                  also: '(al|sin|antes de|despues de|tras|hasta|para) {infinitivo} | cuando | mientras | antes | despues | {gerundio}'
                 - label: "поворот или конец"
                   any: ["de repente", entonces, "al final", "y encima", "al cabo de", "resultó"]
+                  mean: [giro, final]
               sample: "No os lo vais a creer: una vez Carlos se encerró en el baño de un tren. Al entrar, cerró la puerta y se rompió la llave. Se puso a gritar, pero nadie lo oía. Y encima, su maleta estaba en otro vagón. Al cabo de tres horas, una niña de seis años abrió la puerta sin decir nada. Carlos acabó comprándole un helado."
               sample_ru: "Вы не поверите: однажды Карлос заперся в туалете поезда. Войдя, он закрыл дверь, и ключ сломался. Он принялся кричать, но никто его не слышал. И вдобавок чемодан был в другом вагоне. Через три часа девочка шести лет молча открыла дверь. В итоге Карлос купил ей мороженое."
 

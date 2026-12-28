@@ -234,6 +234,8 @@ lessons:
               checks:
                 - label: "глагол в будущем"
                   re: "\\b\\w+(are|ere|ire|dre|bre|ara|era|ira|dra|bra|aremos|eremos|iremos|dremos|bremos|aran|eran|iran|dran|bran|hare|hara|haremos|dire|dira)\\b"
+                  mean: [futuro]
+                  also: '(quiero|espero|pienso) {infinitivo}'
               sample: "Dentro de diez años viviré cerca del mar. Tendré un perro enorme. Hablaré español de maravilla."
               sample_ru: "Через десять лет я буду жить у моря. У меня будет огромная собака. Я буду прекрасно говорить по-испански."
 
@@ -593,6 +595,8 @@ lessons:
                   any: [si]
                 - label: "глагол в будущем"
                   re: "\\b\\w+(are|ere|ire|dre|bre|aremos|eremos|iremos|dremos|bremos|hare|haremos)\\b"
+                  mean: [futuro, plan]
+                  also: 'podemos | nos quedamos | vamos | quedamos | vemos'
               sample: "Si hace buen tiempo, iré al campo con mis amigos. Si llueve, me quedaré en casa y veré una serie."
               sample_ru: "Если будет хорошая погода, поеду с друзьями за город. Если пойдёт дождь, останусь дома и посмотрю сериал."
 
@@ -837,10 +841,12 @@ lessons:
               words: [6, 40]
               sentences: 2
               checks:
-                - label: hubo
+                - label: 'что вчера случилось: hubo…'
                   any: [hubo]
-                - label: "habrá"
+                  mean: [pasado]
+                - label: 'что будет завтра: habrá…'
                   any: ["habrá"]
+                  mean: [futuro]
               sample: "Ayer hubo un concierto en el parque y mucha gente bailó. Mañana habrá un mercado de libros en la plaza."
               sample_ru: "Вчера в парке был концерт, и многие танцевали. Завтра на площади будет книжный рынок."
 
@@ -1026,10 +1032,15 @@ lessons:
               checks:
                 - label: "глаголы в будущем"
                   re: "\\b(hara|habra|estara|sera|tendremos|llovera|nevara|soplara|subira|bajara|brillara)\\b"
+                  mean: [futuro]
                 - label: "температура"
                   any: [grados, calor, "frío", temperatura, temperaturas]
-                - label: "совет с si или императив"
+                  mean: [cifra]
+                  also: 'grados? | calid[oa] | fresc[oa] | hel* | cero | maxima* | minima* | calor | frio | templad[oa]'
+                - label: 'совет слушателям: coja…, si…'
                   re: "\\b(si|coja|lleve|no olvide|ponganse|cojan|lleven|coge|lleva)\\b"
+                  mean: [consejo, imperativo]
+                  also: 'paraguas | abrigo'
               sample: "Mañana en Odesa el cielo estará cubierto por la mañana, pero por la tarde se despejará. Estaremos a diez grados. El viento soplará del mar. Si salen de casa, lleven un paraguas."
               sample_ru: "Завтра в Одессе утром небо будет затянуто, но после обеда расчистится. Температура десять градусов. Ветер с моря. Если выходите из дома, возьмите зонт."
 
@@ -1823,12 +1834,16 @@ lessons:
               checks:
                 - label: "погода в будущем"
                   re: "\\b(hara|habra|llovera|nevara|estara|tendremos|sera|soplara)\\b"
+                  mean: [futuro]
                 - label: "условие с si"
                   any: [si]
                 - label: "что взять"
                   any: [traed, coged, traer, paraguas, abrigo, jersey, "bañador", botas]
-                - label: "обещание"
+                  mean: [ropa]
+                  also: 'tra(e|ed|er|igan|eros|igais) | coge* | llev* | comida | agua | crema | (no )?(os )?olvid*'
+                - label: 'где встретите: os esperaré…'
                   re: "\\b(os|te) (esperare|llamare|recogere|buscare|escribire|esperaremos)\\b"
+                  also: '(os|te|nos) (\w+(are|ere|ire|dre|aremos|eremos|iremos|dremos)|espero|esperamos|recojo|busco|llamo|llevo|vemos|encontramos) | estare | estaremos | quedamos | en la (estacion|plaza|entrada|puerta|parada)'
               sample: "¡Hola, chicos! El sábado hará frío y habrá niebla por la mañana, pero por la tarde el cielo se despejará. El domingo tendremos sol. Si hace buen tiempo, iremos al lago y comeremos allí. Si llueve, visitaremos el museo y por la noche haremos una tortilla enorme. Traed un jersey y botas. Os esperaré en la estación a las once. ¡Lo pasaremos muy bien!"
               sample_ru: "Привет, ребята! В субботу утром будет холодно и туманно, но после обеда небо расчистится. В воскресенье нас ждёт солнце. Если погода будет хорошая, поедем на озеро и поедим там. Если пойдёт дождь, сходим в музей, а вечером сделаем огромную тортилью. Возьмите свитер и ботинки. Буду ждать вас на вокзале в одиннадцать. Отлично проведём время!"
 
@@ -2040,6 +2055,8 @@ lessons:
                     any: [si]
                   - label: "глагол в будущем"
                     re: "\\b\\w+(are|ere|ire|dre|aremos|eremos|iremos|dremos|bremos|hare|haremos)\\b"
+                    mean: [futuro, plan]
+                    also: 'nos quedamos | vamos | podemos'
                 sample: "Sí, vamos. Si salimos a las ocho, volveremos antes de las tres."
                 sample_ru: "Едем. Если выйдем в восемь, вернёмся до трёх."
             - say: "Me parece bien. ¿Qué llevo? | Хорошо. Что мне взять?"
@@ -2065,12 +2082,17 @@ lessons:
               checks:
                 - label: "погода"
                   re: "\\b(hara|habra|estara|llovera|soplara|helara)\\b"
+                  mean: [futuro, clima]
                 - label: "встреча"
                   any: [quedamos, "nos vemos", "estación", "a las"]
+                  mean: [propuesta, hora]
+                  also: '(os|te) espero | esperamos | en la \w+'
                 - label: "условие с si"
                   any: [si]
                 - label: "что взять"
                   any: [traed, llevad, abrigo, chaqueta, botas, agua, comida]
+                  mean: [ropa, comida, bebida]
+                  also: 'tra(e|ed|er|igan) | llev(a|ad|ar|emos) | coged | crema'
               sample: "¡Hola a todos! El domingo por la mañana el cielo estará despejado, pero hará frío: ocho grados. Quedamos a las ocho en la estación. Llevad botas, una chaqueta y agua. Por la tarde habrá una tormenta, así que volveremos antes de las tres. Si el tiempo cambia antes, comeremos en el pueblo y cogeremos el primer tren."
               sample_ru: "Всем привет! В воскресенье утром небо будет ясным, но будет холодно: восемь градусов. Встречаемся в восемь на вокзале. Возьмите ботинки, куртку и воду. После обеда будет гроза, поэтому вернёмся до трёх. Если погода испортится раньше, поедим в посёлке и сядем на первый поезд."
 

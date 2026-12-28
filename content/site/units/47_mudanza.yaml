@@ -248,6 +248,8 @@ lessons:
               checks:
                 - label: "повтор la / lo / las / los"
                   re: "\\b(la|el|las|los) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+                  mean: [opuesto_antes]
+                  also: '(la|el|las|los|mi|mis|un|una|este|esta) (\w+ ){1,6}(la|lo|las|los) (pong* | quier* | dej* | coloc* | coloqu* | pondr* | voy a|vamos a|meto|cuelg* | prefier* )'
               sample: "La cama la pongo debajo de la ventana. El escritorio lo quiero cerca de la puerta. Las plantas las dejo en el balcón."
               sample_ru: "Кровать поставлю под окном. Письменный стол хочу у двери. Цветы оставлю на балконе."
 
@@ -610,10 +612,12 @@ lessons:
               words: [6, 45]
               sentences: 2
               checks:
-                - label: vaya
+                - label: 'восклицание: ¡Vaya…!, ¡Qué…!'
                   any: [vaya]
+                  mean: [excl]
                 - label: "qué … tan / más"
                   re: "\\bque \\w+ (tan|mas) \\w+"
+                  mean: [excl]
               sample: "¡Vaya terraza! ¡Qué cocina tan amplia! ¡Qué silencio! Se oyen los pájaros y no hay vecinos encima."
               sample_ru: "Вот это терраса! Какая просторная кухня! Какая тишина! Слышно птиц, и сверху нет соседей."
 
@@ -924,8 +928,11 @@ lessons:
               checks:
                 - label: "выбор"
                   any: ["ático", piso, casa, primero, segundo, tercera, tercero, prefiero, elijo]
+                  mean: [preferencia]
+                  also: 'elegir* | escog* | (el|la) (primer|segund|tercer)[oa]? | me interesa | alquilar* | cogeria | \w+ria'
                 - label: "причина или минус"
                   any: [porque, pero, aunque]
+                  mean: [motivo, contraste, motivo_descripcion]
               sample: "Prefiero el ático, porque me gusta la luz y no tengo perro. Es verdad que no hay ascensor, pero así haré deporte todos los días."
               sample_ru: "Я предпочитаю мансарду, потому что люблю свет и у меня нет собаки. Правда, там нет лифта, зато буду каждый день заниматься спортом."
 
@@ -2077,12 +2084,18 @@ lessons:
               checks:
                 - label: "какая квартира"
                   any: [espaciosa, espacioso, amplia, amplio, acogedor, acogedora, iluminada, iluminado, exterior, confortable, tranquila, tranquilo]
+                  mean: [vivienda]
                 - label: "куда выходит или где находится"
                   any: ["da a", "da al", cerca, centro, "al lado", "ubicación"]
+                  mean: [lugar]
+                  also: '(da|dan) a* | cerca | centro | centric[oa] | barrio | ubicacion | calle | vistas? | patio | jardin | metro'
                 - label: "что есть"
                   any: [hay, tiene, terraza, lavadora, chimenea, muebles]
+                  mean: [casa, mueble]
+                  also: 'cuenta con | dispone de | incluye | incluid[oa]s? | con \w+ | wifi | equipad[oa]'
                 - label: "цена"
                   any: [euros, mes, gratis]
+                  mean: [dinero]
               sample: "Se alquila habitación en un ático del centro. Es pequeña, pero muy acogedora y está bien iluminada: da a una plaza con árboles. Tiene una cama, un armario con cinco cajones y una mesilla. La cocina y la terraza las compartimos. No hay ascensor, pero las vistas son increíbles. El vecino de arriba da clases de salsa los jueves: son gratis. Son 400 euros al mes, agua incluida. Llámame por la tarde. Pablo."
               sample_ru: "Сдаётся комната в мансарде в центре. Она маленькая, но очень уютная и светлая: выходит на площадь с деревьями. В ней кровать, шкаф с пятью ящиками и столик. Кухня и терраса общие. Лифта нет, зато виды потрясающие. Сосед сверху по четвергам даёт уроки сальсы, бесплатно. 400 евро в месяц, вода включена. Звони после обеда. Пабло."
 
@@ -2268,6 +2281,8 @@ lessons:
                 checks:
                   - label: "предмет впереди с повтором"
                     re: "\\b(la|el|las|los|mi|mis) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+                    mean: [opuesto_antes]
+                    also: '(la|el|las|los|mi|mis|un|una|este|esta) (\w+ ){1,6}(la|lo|las|los) (pong* | quier* | dej* | coloc* | coloqu* | pondr* | voy a|vamos a|meto|cuelg* | prefier* | teng* | hemos|he|compr* )'
                 sample: "Tengo un escritorio muy grande. El escritorio lo pongo debajo de la ventana."
                 sample_ru: "У меня очень большой письменный стол. Стол поставлю под окном."
             - say: "Ahí cabe perfectamente. ¿Tiene más preguntas? | Там он отлично поместится. Ещё вопросы?"
@@ -2289,12 +2304,16 @@ lessons:
               checks:
                 - label: "какая квартира"
                   any: [espacioso, amplio, acogedor, iluminado, tranquilo, exterior, "pequeño", grande]
+                  mean: [vivienda]
                 - label: "минус"
                   any: [pero, ruido, bar, caro, sin]
-                - label: "предмет впереди"
+                  mean: [contraste, malo]
+                - label: 'куда поставите вещи: la mesa la pondré…'
                   re: "\\b(la|el|las|los|mi|mis) (\\w+ ){1,3}(la|lo|las|los) \\w+"
+                  also: 'pond(re|ria|remos) | pongo | (voy a|quiero|puedo|pienso) (poner|colocar|dejar|ponerl[oa]s?|meter) | colocar(e|ia)? | dejar(e|ia) | (la|el|las|los|mi|mis|un|una) (\w+ ){1,8}(la|lo|las|los) \w+ | (estara|ira|iran|estaran)'
                 - label: "решение"
                   any: ["lo alquilo", "lo cojo", "no lo", "me lo quedo", "voy a alquilar", "lo voy a alquilar"]
+                  also: 'alquil* | (l[oa] )?(cojo|coger|tomo|quiero|firmo|firme|acept*) | me (l[oa] )?qued* | no me (interesa|convence|gusta) | decid* | busc* | seguir* | firm*'
               sample: "Acabo de ver un piso en el centro. El salón es muy espacioso y está bien iluminado. El dormitorio da al patio, pero abajo hay un bar que cierra a las doce. El escritorio lo pongo debajo de la ventana y la cama la pongo en el rincón. Son setecientos euros, agua incluida. Creo que lo cojo: duermo como una piedra y me gusta el bar. ¿Me echas una mano con la mudanza?"
               sample_ru: "Я только что смотрел квартиру в центре. Гостиная очень просторная и светлая. Спальня выходит во двор, но внизу бар до двенадцати. Письменный стол поставлю под окном, а кровать — в угол. Семьсот евро, вода включена. Думаю, возьму: сплю я как камень, и бар мне нравится. Поможешь с переездом?"
 

@@ -485,10 +485,15 @@ lessons:
               checks:
                 - label: "el mueble"
                   re: "\\b(divan|sofa|mecedora|taburete|aparador|mesa|silla|sillon|cama|armario|estanteria|escritorio|lampara|espejo|mueble)\\b"
+                  mean: [mueble]
                 - label: "cómo es"
                   re: "\\b(plegable|oval|viej[oa]|antigu[oa]|nuev[oa]|grande|pequeñ[oa]|comod[oa]|incomod[oa]|de madera|roj[oa]|verde|azul|blanc[oa]|negr[oa]|marron|rot[oa]|fe[oa]|bonit[oa])\\b"
+                  mean: [adj_forma, vivienda, color]
+                  also: 'plegable | oval | viej[oa] | (es|son) de \w+ | rot[oa] | {tejido} | incomod[oa] | fe[oa] | antiquisim[oa] | es muy \w+ | {bueno} | {malo}'
                 - label: "su historia"
                   re: "\\b(era|fue|compr\\w+|encontr\\w+|hered\\w+|regal\\w+|trajo|traje|lleva|tiene|tenia|desde)\\b"
+                  mean: [pasado, descripcion_antes]
+                  also: 'desde | hered* | llev* | {duracion}'
               sample: "En mi cocina hay un taburete rojo de tres patas. Lo encontré en la calle el día que me mudé. Mis amigos se caen, pero yo ya sé cómo sentarme."
               sample_ru: "У меня на кухне стоит красный табурет на трёх ножках. Я нашёл его на улице в день переезда. Друзья с него падают, а я уже знаю, как на нём сидеть."
       - recap:
@@ -765,6 +770,7 @@ lessons:
                   re: "\\bpor poco\\b"
                 - label: "cuándo o dónde"
                   re: "\\b(ayer|anoche|hoy|un dia|una vez|el \\w+|esta mañana|en (la|el|mi|casa)|por la)\\b"
+                  mean: [cuando_paso, lugar]
               sample: "Ayer se me olvidó el paraguas y, claro, llovió. En el metro se me rompió la bolsa y las naranjas salieron corriendo. Por poco pierdo una reunión importante. Llegué justo, con dos naranjas en la mano."
               sample_ru: "Вчера у меня забылся зонт, и, конечно, пошёл дождь. В метро порвался пакет, и апельсины разбежались. Чуть не пропала важная встреча. Но всё обошлось: в последнюю минуту и с двумя апельсинами в руке."
       - recap:
@@ -981,10 +987,15 @@ lessons:
               checks:
                 - label: "un ruido"
                   re: "\\b(cruj\\w+|ruidos?|oig\\w+|oye|oyen|suena\\w*|ronda\\w*|golpe|puerta|musica|pasos|ladr\\w+|nevera|lluvia|viento|roncar?|ronca)\\b"
+                  mean: [ruido]
                 - label: "cuándo o dónde"
                   re: "\\b(noche|noches|madrugada|a las|arriba|abajo|cocina|pasillo|escalera|habitacion|calle|casa|piso)\\b"
+                  mean: [lugar, casa]
+                  also: 'noche* | madrugada | a las | arriba | abajo | {hora}'
                 - label: "quién lo hace"
                   re: "\\b(vecin\\w+|gat\\w+|perr\\w+|nadie|alguien|marido|mujer|hij\\w+|herman\\w+|yo|nevera|ascensor|viento|abuel\\w+|coches?)\\b"
+                  mean: [persona, familia, animal]
+                  also: 'vecin* | nadie | alguien | marido | mujer | yo | nevera | ascensor | viento | coche* | lluvia | bebe | niñ[oa]s? | tuberia* | {profesion}'
               sample: "Mi nevera habla sola a las tres de la mañana. Arriba, el vecino ronda por el pasillo y el suelo cruje. Yo doy un golpe en el techo y, en esto, contesta la nevera."
               sample_ru: "Мой холодильник разговаривает сам с собой в три часа ночи. Наверху сосед бродит по коридору, и пол скрипит. Я стучу в потолок, и тут отвечает холодильник."
       - recap:
@@ -1192,10 +1203,14 @@ lessons:
               checks:
                 - label: "cosas y números"
                   re: "\\b(un|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|muchos|muchas|varios|varias|\\d+)\\b"
+                  mean: [numero]
                 - label: muebles
                   re: "\\b(mesa|silla|sillas|cama|armario|estanteria|lampara|sofa|divan|aparador|taburetes?|mecedora|escritorio|espejo|cortinas|ventana|puerta|sillon)\\b"
+                  mean: [mueble]
                 - label: "una cosa rara: algo falta, sobra o no funciona"
                   re: "\\b(falta\\w*|sobra\\w*|no (funciona|esta|hay|tiene|se)|sol[oa]|rot[oa]|rar[oa]|nadie|se (me|le) \\w+|cruje|perdi\\w+)\\b"
+                  mean: [problema]
+                  also: 'sobr* | rar[oa] | sol[oa] | nadie | cruj* | extrañ[oa] | misterios[oa] | incluye | muert[oa] | {sin_igual}'
               sample: "Una mesa con tres libros y seis tazas. Una silla que cruje cuando nadie la toca. Dos ventanas y una sola cortina: la otra se me cayó en mayo. Falta el gato."
               sample_ru: "Стол, на нём три книги и шесть чашек. Стул, который скрипит, когда его никто не трогает. Два окна и всего одна занавеска: вторая упала у меня в мае. Кота на месте нет."
       - recap:
@@ -1387,10 +1402,16 @@ lessons:
               checks:
                 - label: "dónde está"
                   re: "\\b(trastero|armario|cocina|casa|debajo|encima|caja|garaje|pared|balcon|cuarto|habitacion|salon|estanteria|hueco)\\b"
+                  mean: [lugar, casa]
+                  also: 'caja* | garaje | hueco'
                 - label: "por qué no la tiras"
                   re: "\\b(porque|por si|es que|por eso|ya que|visto que)\\b"
+                  mean: [motivo]
+                  also: 'por si | me (recuerda|gusta|da pena|encanta|trae) | {recuerdo} | no (puedo|quiero)'
                 - label: "cómo está"
                   re: "\\b(viej[oa]|rot[oa]|trastos?|no funciona|antigu[oa]|sin|nuev[oa]|falta\\w*|inutil|fe[oa])\\b"
+                  mean: [malo, vivienda]
+                  also: 'viej[oa] | rot* | trast* | antigu[oa] | falta* | inutil* | sin \w+ | polv* | {en_estado}'
               sample: "En el trastero guardo una radio vieja que no funciona. Es un trasto, pero era de mi abuelo. No la tiro, por si las moscas: a lo mejor un día empieza a hablar."
               sample_ru: "В кладовке у меня лежит старое радио, которое не работает. Это рухлядь, но оно дедушкино. Я его не выбрасываю, на всякий случай: вдруг однажды заговорит."
       - recap:
@@ -1738,10 +1759,15 @@ lessons:
               checks:
                 - label: "qué te daba miedo"
                   re: "\\b(miedo|asustaba|horror|terror|panico)\\b"
+                  mean: [miedo]
                 - label: "qué sentías"
                   re: "\\b(escalofrios?|pelos de punta|inquietud|temblaba|gritaba|lloraba|corria|sentia|escondia|frio|sombri[oa])\\b"
+                  mean: [sentir, imperfecto]
+                  also: 'escalofri* | pelos de punta | inquiet* | tembl* | corazon | frio | sudor*'
                 - label: "cuándo"
                   re: "\\b(cuando|de pequeñ[oa]|de niñ[oa]|noche|noches|siempre|cada)\\b"
+                  mean: [antes, habito]
+                  also: 'cuando | noche* | oscuridad | de (niñ|pequeñ)[oa]'
               sample: "De pequeña me daba miedo el armario de mi abuela, porque crujía solo. Se me ponían los pelos de punta. Ahora lo tengo yo, y sigue crujiendo, pero ya nos conocemos."
               sample_ru: "В детстве я боялась бабушкиного шкафа, потому что он сам скрипел. Волосы вставали дыбом. Теперь он стоит у меня и по-прежнему скрипит, но мы уже знакомы."
       - recap:
@@ -1966,8 +1992,11 @@ lessons:
                 checks:
                   - label: "entiendes su miedo"
                     re: "\\b(entiendo|comprendo|es normal|tranquil\\w+|no se preocupe|no tenga miedo)\\b"
+                    mean: [calma, entender]
+                    also: 'no (tenga|tengas) miedo'
                   - label: "por qué no es un ladrón"
                     re: "\\b(ladron\\w*|robar|robado|perdon|porque|educad\\w+|dinero|falta\\w*|nadie|nada)\\b"
+                    also: 'ladron* | rob* | perdon | porque | educ* | dinero | falt* | nadie | nada | no (es|parece|hay|creo|se) \w+ | {duda} | huesped | gato'
                 sample: "Entiendo que tenga miedo, pero un ladrón no pide perdón. Además, aquí no hay nada que robar."
                 sample_ru: "Понимаю, что вам страшно, но вор не извиняется. К тому же красть здесь нечего."
             - say: "A mí se me han caído las gafas. Sin gafas no subo. | У меня упали очки. Без очков не поднимусь."
@@ -1978,8 +2007,10 @@ lessons:
                 checks:
                   - label: "tú haces algo"
                     re: "\\b(yo|voy|busco|llevo|subo|puedo|le (doy|dejo|ayudo)|vamos|miro)\\b"
+                    also: 'yo | voy | busco | llevo | subo | puedo | vamos | miro | (le|te|os) (doy|dejo|ayudo|acompaño|traigo|espero|llevo) | tengo | {ayuda}'
                   - label: "la solución"
                     re: "\\b(gafas|linterna|mano|brazo|detras|delante|escoba|junt[oa]s|luz|vela)\\b"
+                    also: 'gafas | lintern* | mano* | brazo | detras | delante | escoba | junt[oa]s | luz | vela* | conmigo | movil | telefono | despacio | con cuidado | acompañ*'
                 sample: "No se preocupe: yo busco sus gafas y voy delante con la linterna. Usted me da la mano."
                 sample_ru: "Не волнуйтесь: я поищу ваши очки и пойду впереди с фонариком. А вы держите меня за руку."
             - say: "¿Ha oído eso? ¡Ha tosido! | Слышали? Кашлянул!"
@@ -1994,8 +2025,11 @@ lessons:
                 checks:
                   - label: preguntas
                     re: "\\b(que|cual|dig\\w+)\\b"
-                  - label: prometes
+                    also: 'dig* | cuent*'
+                    ask: true
+                  - label: 'обещание: prometo…, te aviso…'
                     re: "\\b(prometo|promet\\w+|bajamos|bajo|si pasa|si hay|claro|vale|de acuerdo)\\b"
+                    also: 'promet* | baj* | si (pasa|hay|oigo|necesit* | veo) | claro | vale | de acuerdo | llam* | avis* | te lo juro | tranquil* | palabra'
                 sample: "Dígame qué quiere. Le prometo que, si pasa algo raro, bajamos enseguida."
                 sample_ru: "Скажите, чего вы хотите. Обещаю: если случится что-то странное, мы сразу спустимся."
             - say: "Que no se enfade usted con él. Con el gato, quiero decir. | Чтобы вы на него не сердились. На кота, я имею в виду."
@@ -2193,10 +2227,15 @@ lessons:
               checks:
                 - label: "tu decisión"
                   re: "\\b(contaria|diria|se lo (cuento|digo|contare|dire)|no (contaria|diria)|guardaria|guardo|hablaria|callaria|me callo)\\b"
+                  also: '{condicional} | {futuro} | (se )?(lo |la )?(cuento|digo|guardo|callo) | me callo | no (le )?(digo|cuento|diria) | {decide_otro} | guardar'
                 - label: "por qué"
                   re: "\\b(porque|ya que|visto que|es que|por eso|como)\\b"
+                  mean: [motivo]
+                  also: 'como | {motivo_descripcion}'
                 - label: "un «pero» o una condición"
                   re: "\\b(pero|no obstante|sin embargo|si|aunque|con una condicion|antes|primero)\\b"
+                  mean: [contraste]
+                  also: 'si | con una condicion | antes | primero | siempre que | solo | a menos que'
               sample: "No se lo contaría, porque Pilar ya lo sabe todo: hay tres platos en la mesa. Pero hablaría con Mateo. Estudiar de noche y con linterna es malo para los ojos. Primero, que coma la sopa."
               sample_ru: "Я бы не рассказывал: Пилар и так всё знает, на столе ведь три тарелки. Но с Матео я бы поговорил. Заниматься ночью с фонариком вредно для глаз. А сначала пусть съест суп."
       - recap:
@@ -2520,12 +2559,18 @@ lessons:
               checks:
                 - label: "la hora o el tiempo"
                   re: "\\b(eran? las?|a las|noche|madrugada|invierno|enero|febrero|nevaba|llovia|hacia (frio|viento)|oscuras|luna)\\b"
+                  mean: [hora, duracion, cuando_paso]
+                  also: 'madrugada | {estacion} | nev* | llov* | {clima} | oscur* | luna'
                 - label: "un ruido"
                   re: "\\b(cruj\\w+|ruido|golpe|oi|ruidos|sono|pasos|puerta)\\b"
+                  mean: [ruido]
                 - label: "el miedo"
                   re: "\\b(miedo|escalofrio|pelos de punta|por poco|corazon|temblaba|grite|inquietud)\\b"
+                  mean: [miedo]
+                  also: 'por poco | corazon | tembl* | grit* | escalofrio* | pelos de punta'
                 - label: "en esto, de golpe, de repente…"
                   re: "\\b(en esto|en eso|de golpe|de repente|al final|por fin|luego|primero|desde entonces)\\b"
+                  mean: [giro, final, orden_luego]
               sample: "Era una noche de invierno y la casa estaba a oscuras. Yo leía en la cocina. En esto oí crujir la escalera. Se me pusieron los pelos de punta y por poco se me cae la taza. Subí con una escoba. Arriba, en mi cama, dormía el gato del vecino."
               sample_ru: "Была зимняя ночь, в доме было темно. Я читал на кухне. И тут скрипнула лестница. У меня волосы встали дыбом, и чашка чуть не выпала из рук. Я поднялся с метлой. Наверху, на моей кровати, спал соседский кот."
       - recap:
@@ -2572,18 +2617,28 @@ lessons:
               checks:
                 - label: "lugar y hora"
                   re: "\\b(eran? las?|a las|noche|madrugada|invierno|verano|casa|hotel|bosque|pueblo)\\b"
-                - label: "un ruido: oí o sentí + infinitivo"
+                  mean: [hora, lugar, estacion]
+                  also: 'noche | madrugada | casa | hotel | bosque | pueblo | medianoche'
+                - label: 'шум: oí crujir…, se oyó un golpe…'
                   re: "\\b(oi|oimos|senti|sentimos|vi|vimos)\\b (\\w+ ){0,1}?\\w+(ar|er|ir|irse|arse|erse)\\b"
-                - label: "se me…: sin querer"
+                  also: '(oi|oimos|senti|sentimos|vi|vimos|oia|escuche|escuchamos|note) (\w+ ){0,7}?({infinitivo}|{gerundio}) | {ruido}'
+                - label: 'что вышло нечаянно: se me cayó…'
                   re: "\\bse (me|le|nos|les) (ha |han |habia |habian )?\\w+"
-                - label: "por poco"
+                  also: 'se (me|le|nos|les|te|os) \w+ | sin querer'
+                - label: 'чуть не: por poco…, casi…'
                   re: "\\bpor poco\\b"
+                  also: 'por (muy )?poco | casi | estuve a punto | a punto de | menos mal'
                 - label: "el miedo"
                   re: "\\b(miedo|escalofrios?|pelos de punta|inquietud|sombri[oa]|temblaba\\w*|corazon|susto)\\b"
-                - label: "en esto, de golpe, de repente…"
+                  mean: [miedo]
+                  also: 'escalofrio* | pelos de punta | inquiet* | sombri[oa] | tembl* | corazon | sust*'
+                - label: 'поворот: en esto, de golpe, de repente…'
                   re: "\\b(en esto|en eso|de golpe|de repente)\\b"
+                  mean: [giro]
                 - label: "la sorpresa o el final"
                   re: "\\b(era|eran|al final|por fin|desde entonces|resulto)\\b"
+                  mean: [final]
+                  also: 'era | eran | result* | desde entonces | sorpresa'
               sample: |
                 Aquella noche dormía sola en la casa de mi tía, en un pueblo donde solo viven ocho personas y un caballo.
                 A las dos me desperté. En la cocina, alguien rondaba. Oí caer un plato y, después, oí mover una silla. Se me pusieron los pelos de punta. Cogí la linterna, pero se me cayó y se apagó de golpe.
@@ -3005,8 +3060,11 @@ lessons:
                 checks:
                   - label: "una pregunta"
                     re: "\\b(que|como|donde|cuando|a que hora|estas segura|segura)\\b"
+                    ask: true
                   - label: "lo que ha oído"
                     re: "\\b(oido|oiste|ruido|era|fue|sonaba|pasado|paso|voz|pasos)\\b"
+                    mean: [ruido]
+                    also: 'oido | oiste | era | fue | pas(o|ado) | voz'
                 sample: "¿Qué has oído exactamente? ¿Ha sido en la cocina o en la escalera?"
                 sample_ru: "Что именно ты слышала? Это было на кухне или на лестнице?"
             - say: "Un golpe. Y luego, unos pasos. ¡Se me han puesto los pelos de punta! | Удар. А потом шаги. У меня волосы дыбом встали!"
@@ -3017,8 +3075,12 @@ lessons:
                 checks:
                   - label: "la entiendes"
                     re: "\\b(entiendo|normal|tranquil\\w+|no te preocupes|no pasa nada|no te asustes|calma)\\b"
+                    mean: [calma, entender]
+                    also: '{que_mal}'
                   - label: "una explicación"
                     re: "\\b(sera|seran|puede que|quiza|quizas|a lo mejor|seguro que|es posible|viento|gato|madera|puerta|raton|habra)\\b"
+                    mean: [duda, futuro]
+                    also: 'viento | gat[oa] | mader* | puerta | raton* | {motivo}'
                 sample: "Tranquila, es normal que te asustes. Será el viento, o la madera, que cruje con el frío."
                 sample_ru: "Спокойно, испугаться — это нормально. Наверное, это ветер или дерево: оно скрипит на морозе."
             - say: "¡El viento no tose! Yo no me quedo aquí sola. | Ветер не кашляет! Одна я тут не останусь."
@@ -3029,8 +3091,11 @@ lessons:
                 checks:
                   - label: juntos
                     re: "\\b(vamos|junt[oa]s|los dos|las dos|conmigo|contigo|bajamos|ven)\\b"
+                    also: 'vamos | junt[oa]s | (los|las|nosotr[oa]s) dos | conmigo | contigo | bajamos | ven | voy (contigo|yo) | te acompaño | no te dejo sol[oa] | ambos'
                   - label: "qué lleváis"
                     re: "\\b(linterna|vela|velas|escoba|movil|telefono|zapato|paraguas|manta|botas|llaves?|por si)\\b"
+                    mean: [objeto]
+                    also: 'lintern* | vela* | escoba | movil | telefono | zapato | paraguas | mant* | botas | llave* | por si | palo | bate | abrigo'
                 sample: "Pues vamos juntos. Yo llevo la linterna, y tú, la escoba, por si las moscas."
                 sample_ru: "Тогда идём вместе. Я возьму фонарик, а ты — метлу, на всякий случай."
             - say: "¿Y la linterna? ¿No la tenías tú? | А фонарик? Он разве не у тебя был?"
@@ -3051,10 +3116,13 @@ lessons:
                 format: ""
                 words: [4, 35]
                 checks:
-                  - label: "oigo o veo + infinitivo"
+                  - label: 'что слышите или видите: oigo abrir…, veo a alguien…'
                     re: "\\b(oigo|veo|he oido|he visto|oi|vi|oimos|vemos)\\b (\\w+ ){0,2}?\\w+(ar|er|ir|arse|erse|irse)\\b"
+                    also: '(oigo|veo|he oido|he visto|oi|vi|oimos|vemos|siento|escucho|parece) (\w+ ){0,7}?({infinitivo}|{gerundio}|que|a|un|una)'
                   - label: "dónde o quién"
                     re: "\\b(cocina|puerta|alguien|algo|hombre|mujer|gato|ventana|mesa|nevera|luz|persona|señora?)\\b"
+                    mean: [lugar, persona, casa]
+                    also: 'alguien | algo | hombre | mujer | gato | sombra | figura | señor(a)?'
                 sample: "Oigo abrir la nevera. Y veo moverse a alguien detrás de la puerta."
                 sample_ru: "Я слышу, как открывают холодильник. И вижу, как кто-то движется за дверью."
             - say: "¡Es la tía Rosa! ¡En camisón! | Это тётя Роса! В ночной рубашке!"
@@ -3065,8 +3133,11 @@ lessons:
                 checks:
                   - label: "saludas o te disculpas"
                     re: "\\b(buenas noches|hola|perdon\\w*|lo sentimos|lo siento|disculp\\w+|buenas)\\b"
+                    mean: [saludo, perdon]
                   - label: "por qué"
                     re: "\\b(porque|es que|oimos|hemos oido|ruidos?|creiamos|pensabamos|miedo|asustado|asustada|ladron)\\b"
+                    mean: [motivo]
+                    also: 'oimos | hemos oido | oi | ruido* | crei* | pens* | mied* | asust* | ladron* | {presentir}'
                 sample: "Buenas noches, perdone. Es que hemos oído un golpe y creíamos que era un ladrón."
                 sample_ru: "Добрый вечер, извините. Просто мы услышали удар и подумали, что это вор."
             - say: "Dice que tenía hambre y que se le olvidó avisarnos de que venía. | Она говорит, что проголодалась и забыла предупредить нас, что приедет."
@@ -3077,8 +3148,12 @@ lessons:
                 checks:
                   - label: "una propuesta"
                     re: "\\b(vamos a|podemos|por que no|y si|cenamos|comemos|desayunamos|tomamos|sentemonos|dormir|hay|quieres?|quiere)\\b"
+                    mean: [propuesta, invitar]
+                    also: 'sent* | dorm* | hay | quieres? | le apetece | puede'
                   - label: "comida, cama o calma"
                     re: "\\b(cen\\w+|com\\w+|desayun\\w+|chocolate|te|cafe|sopa|pan|cama|dormir|hambre|tarta|leche|galletas)\\b"
+                    mean: [comida, bebida]
+                    also: 'dorm* | hambre | tarta | galleta* | descans* | manta | {calma} | {cama}'
                 sample: "Bueno, los fantasmas también cenan. ¿Y si tomamos los tres un chocolate caliente?"
                 sample_ru: "Ну что ж, призраки тоже ужинают. А не выпить ли нам втроём горячего шоколада?"
             - say: "Buena idea. Pero la escoba no la suelto. | Отличная идея. Но метлу я не выпущу."
@@ -3095,12 +3170,17 @@ lessons:
               checks:
                 - label: "qué oísteis"
                   re: "\\b(oimos|oi|hemos oido|ruidos?|golpe|pasos|cruj\\w+)\\b"
+                  mean: [ruido]
                 - label: "quién era"
                   re: "\\b(era|tia|rosa|resulto)\\b"
-                - label: "sin querer: se nos, se me, se le…"
+                  also: 'era | tia | rosa | result* | fue | vino | habia (entrado|venido)'
+                - label: 'что сломалось нечаянно: se nos cayó…'
                   re: "\\bse (me|nos|le|les) (ha |han |habia )?\\w+"
+                  also: 'se (me|nos|le|les|te|os) \w+ | sin querer | romp* | (se )?cay* | rot[oa]'
                 - label: "qué hay que arreglar"
                   re: "\\b(hay que|arreglar|cambiar|comprar|falta\\w*|luz|escalon|necesita\\w*|pagar|pagamos)\\b"
+                  mean: [solucion]
+                  also: 'hay que | falta* | luz | escalon* | necesit* | habria que'
               sample: "Buenos días, señora López: anoche oímos un golpe en la cocina y bajamos con una escoba. Por suerte, era la tía Rosa, que tenía hambre. Con el susto se nos cayeron dos platos y, por poco, la tía. Los platos los pagamos nosotros. También hay que arreglar un escalón: falta. Un saludo."
               sample_ru: "Доброе утро, сеньора Лопес! Вчера ночью мы услышали на кухне удар и спустились с метлой. К счастью, это была проголодавшаяся тётя Роса. От испуга у нас упали две тарелки и чуть не упала тётя. За тарелки мы заплатим. Ещё нужно починить ступеньку: её нет. Всего доброго!"
       - recap:

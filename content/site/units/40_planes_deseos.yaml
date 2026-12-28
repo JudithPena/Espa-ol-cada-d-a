@@ -225,6 +225,7 @@ lessons:
               checks:
                 - label: "si + настоящее: si tengo, si hace…"
                   re: "\\bsi (tengo|tenemos|hace|llueve|puedo|podemos|encuentro|hay|estoy|vienes|tienes|quieres)\\b"
+                  also: 'si (no |me |te |se |nos |lo |la |le |el |mi |mis |un |mañana |hoy |yo |este |esta |tiempo )*(?!(gracias|claro|que|muy|porque|pero|por|quiero)( |$))\w*(o|oy|ay|amos|emos|imos|as|es|a|e|an|en)'
               sample: "Si tengo tiempo el sábado, voy a visitar a mis padres. Si hace buen tiempo, vamos a comer en el campo."
               sample_ru: "Если в субботу будет время, съезжу к родителям. Если будет хорошая погода, пообедаем на природе."
     quiz:
@@ -364,6 +365,7 @@ lessons:
               checks:
                 - label: "мечта или желание: sueño con, me gustaría, quiero, espero…"
                   any: [sueño con, me gustaría, quiero, espero, tengo ganas de]
+                  mean: [deseo]
               sample: "Sueño con tener una casa pequeña cerca del mar. Algún día me gustaría hablar español muy bien. Este año espero aprobar el examen."
               sample_ru: "Мечтаю о маленьком доме у моря. Когда-нибудь хотел бы очень хорошо говорить по-испански. В этом году надеюсь сдать экзамен."
     quiz:
@@ -514,6 +516,7 @@ lessons:
               checks:
                 - label: "праздник: celebramos, la Navidad, la Nochevieja, el cumpleaños…"
                   any: [celebramos, celebro, celebran, navidad, nochevieja, año nuevo, cumpleaños, fiesta]
+                  mean: [fiesta]
               sample: "En Ucrania celebramos el Año Nuevo con toda la familia. Cenamos muchos platos y a las doce abrimos una botella. Este año pienso celebrar la Nochevieja en Madrid con mis amigos."
               sample_ru: "В Украине мы встречаем Новый год всей семьёй. Готовим много блюд, а в полночь открываем бутылку. В этом году собираюсь встречать его в Мадриде с друзьями."
 
@@ -639,6 +642,8 @@ lessons:
               checks:
                 - label: "традиция: en Nochevieja, en Navidad, la gente…"
                   any: [nochevieja, navidad, año nuevo, la gente, tradición, celebramos]
+                  mean: [fiesta, se_impersonal]
+                  also: 'tradicion* | costumbre* | (la|mi) gente'
                 - label: "si + настоящее"
                   re: "\\bsi \\w+"
               sample: "En mi país, en Nochevieja la gente cena mucho y a las doce todos abren los regalos. Si llevas ropa nueva esa noche, vas a tener un buen año."
@@ -768,6 +773,7 @@ lessons:
                 checks:
                   - label: "планы: pienso, me gustaría, tengo ganas de, quiero…"
                     any: [pienso, me gustaría, tengo ganas de, quiero, voy a]
+                    mean: [plan, deseo]
                 sample: "Pienso nadar mucho y me gustaría visitar Palma."
                 sample_ru: "Собираюсь много плавать и хотела бы посмотреть Пальму."
             - say: "¡Yo tengo muchas ganas de ir! | Мне очень хочется поехать!"
@@ -789,8 +795,11 @@ lessons:
               checks:
                 - label: "куда и когда: pienso ir a…, voy a ir…"
                   any: [pienso ir, voy a ir, me gustaría ir, vamos a ir, pensamos ir]
+                  mean: [plan, futuro]
+                  also: 'ir(e|emos)? a | viaj* | quer(emos|ria|riamos) | quiero ir'
                 - label: "желание: tengo ganas de, me gustaría…"
                   any: [tengo ganas de, me gustaría, sueño con, espero]
+                  mean: [deseo]
                 - label: "условие: si…"
                   re: "\\bsi \\w+"
               sample: "Este verano pienso ir a Mallorca con mi amiga Olga, del diez al diecisiete de julio. Ya hemos reservado un hotel cerca de la playa. Tengo muchas ganas de nadar en el mar y de comer pescado fresco. También me gustaría visitar Palma y su catedral. Si llueve, vamos a ir a los museos o a un café del centro."

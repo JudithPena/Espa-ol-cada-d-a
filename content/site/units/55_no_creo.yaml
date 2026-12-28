@@ -263,8 +263,11 @@ lessons:
               checks:
                 - label: "сомнение"
                   re: "\\b(no creo que|no pienso que|no me parece que|dudo que|puede que|quizas|tal vez)\\b"
+                  mean: [dudar]
                 - label: "ещё одно, другим словом"
                   re: "\\b(no creo que|dudo que|puede que|quizas|tal vez|no me parece que)\\b(.|\\n)*\\b(no creo que|dudo que|puede que|quizas|tal vez|no me parece que)\\b"
+                  mean: [dudar, opinion]
+                  times: 2
               sample: "No creo que el café sea malo: mi abuela tiene noventa años y bebe tres al día. Dudo que la Tierra se enfríe esta semana. Y puede que mi vecino sea espía, porque nunca saluda."
               sample_ru: "Не думаю, что кофе вреден: бабушке девяносто, и она пьёт по три чашки в день. Сомневаюсь, что Земля остынет на этой неделе. А сосед, может, и шпион: он никогда не здоровается."
 
@@ -623,10 +626,12 @@ lessons:
               words: [8, 50]
               sentences: 2
               checks:
-                - label: "не…, а…"
+                - label: 'поправка: no… sino…'
                   re: "\\bno\\b(.|\\n)*\\bsino\\b"
+                  mean: [sino]
                 - label: "факт"
                   re: "\\b(fines? de semana|sabado|sabados|domingo|domingos|paquita|vecina|gratis|nadie)\\b"
+                  also: 'fin(es)? de semana | sabados? | domingos? | paquita | vecin[oa]s? | gratis | gratuit[oa] | nadie | no (hay que|tendremos que|tenemos que|vamos a) pagar'
               sample: "No cierran la calle para siempre, sino solo los fines de semana. No lo pensó un ministro, sino la señora Paquita. Y no hay que pagar: es gratis."
               sample_ru: "Улицу закрывают не навсегда, а только на выходные. Придумал это не министр, а сеньора Пакита. И платить не надо: это бесплатно."
 
@@ -1117,8 +1122,11 @@ lessons:
               checks:
                 - label: "подтвердить"
                   re: "(^|[.,;:!?¡¿(]\\s*|\\by )(es (verdad|cierto|obvio) que|esta claro que)"
-                - label: "опровергнуть"
+                  mean: [afirmar_hecho]
+                  also: 'tengo diez gatos | (era|fui) espia | no duermo'
+                - label: 'опровергнуть: no es verdad que…'
                   re: "\\bno es (verdad|cierto) que\\b"
+                  mean: [negar_hecho]
               sample: "No es verdad que tenga diez gatos: tengo once. No es cierto que haya sido espía; de hecho, no sé guardar secretos. Y es verdad que no duermo por la noche: los gatos quieren jugar."
               sample_ru: "Неправда, что у меня десять котов: их одиннадцать. Неправда, что я был шпионом; собственно, я и секретов-то хранить не умею. А вот что не сплю по ночам — правда: коты хотят играть."
 
@@ -1588,12 +1596,15 @@ lessons:
               words: [15, 65]
               sentences: 3
               checks:
-                - label: "начать"
+                - label: 'начать: en primer lugar…, para empezar…'
                   any: ["en primer lugar", primero, "para empezar"]
+                  also: 'primer[oa]? | para (empezar|comenzar) | ante todo | (en|por) (principio|un lado|una parte) | lo primero | creo | en mi opinion | (estoy )?(a favor|en contra)'
                 - label: "противопоставить или добавить"
                   any: ["en cambio", "a pesar", "además", "por otro lado", "sin embargo"]
+                  mean: [contraste, adicion]
                 - label: "вывод"
                   any: ["por lo tanto", "por eso", "así que", "es decir", "o sea"]
+                  mean: [conclusion]
               sample: "En primer lugar, la calle es estrecha y los coches no caben. Además, los niños no tienen dónde jugar. Los clientes del bar, en cambio, seguirán viniendo: vienen por el café, no por el aparcamiento. Por lo tanto, voto que sí."
               sample_ru: "Во-первых, улица узкая, и машины не помещаются. К тому же детям негде играть. А вот посетители бара так и будут приходить: их привлекает кофе, а не парковка. Поэтому я голосую «за»."
 
@@ -1881,8 +1892,12 @@ lessons:
               checks:
                 - label: "согласие или нет"
                   re: "\\b(de acuerdo|en contra|a favor|no creo que|creo que)\\b"
+                  mean: [postura]
+                  also: 'no (creo|estoy) | (si|no) | tienes razon'
                 - label: "оговорка или усиление"
                   re: "\\b(eso si|al menos|de todas formas|en cualquier caso|\\w+mente)\\b"
+                  mean: [contraste]
+                  also: 'eso si | al menos | (de todas|en cualquier|en todo|de todos) \w+ | \w+mente | siempre que | si | solo | con (la|una) condicion | depende'
               sample: "Estoy totalmente de acuerdo: un perro en casa te saca a pasear. Eso sí, alguien tiene que levantarse a las siete. Al menos en mi casa, ese alguien soy siempre yo."
               sample_ru: "Полностью согласен: собака дома заставляет гулять. Но кому-то приходится вставать в семь. По крайней мере, у меня дома этот кто-то — всегда я."
 
@@ -2478,14 +2493,22 @@ lessons:
               checks:
                 - label: "позиция"
                   any: ["a favor", "en contra", "de acuerdo", apoyo, opino, considero]
+                  mean: [postura]
                 - label: "сомнение или опровержение"
                   re: "\\b(no creo que|dudo que|no es verdad que|no es cierto que|no me parece que|puede que)\\b"
+                  mean: [dudar]
+                  also: 'no (es|me|estoy) \w+'
                 - label: "связки"
                   re: "\\b(en primer lugar|ademas|en cambio|a pesar de|es decir|sin embargo|por otro lado)\\b(.|\\n)*\\b(en primer lugar|ademas|en cambio|a pesar de|es decir|sin embargo|por otro lado|por lo tanto|por eso|en segundo lugar)\\b"
+                  mean: [conector]
+                  times: 2
                 - label: "уступка"
                   re: "\\b(es cierto que|es verdad que|entiendo|eso si|ventaja|ventajas)\\b"
+                  mean: [defender]
                 - label: "вывод"
                   any: ["por lo tanto", "por eso", "así que", preferible, propongo, sugiero, pido]
+                  mean: [conclusion]
+                  also: 'preferible | prop(ongo|onemos) | sug(iero|erimos) | pido | pedimos | deberi* | mejor | habria que | hay que'
               sample: "Señor director: En mi ciudad quieren cerrar la biblioteca pequeña y abrir una grande en las afueras. Estoy en contra. En primer lugar, no creo que los mayores vayan hasta allí en autobús. Además, la biblioteca no es solo un lugar para leer, sino también para hablar y calentarse en invierno. Es cierto que la nueva tendrá más libros; en cambio, la vieja tiene a doña Pilar, que los ha leído todos. Por lo tanto, propongo que haya dos: una para los libros y otra para la gente."
               sample_ru: "Уважаемый редактор! В моём городе хотят закрыть маленькую библиотеку и открыть большую на окраине. Я против. Во-первых, не думаю, что пожилые поедут туда на автобусе. К тому же библиотека — это место не только чтобы читать, но и чтобы поговорить и согреться зимой. Правда, в новой будет больше книг; зато в старой есть донья Пилар, которая прочла их все. Поэтому предлагаю две: одну для книг, другую для людей."
 
@@ -2698,8 +2721,11 @@ lessons:
                 checks:
                   - label: "позиция"
                     any: ["a favor", "en contra", "de acuerdo"]
+                    mean: [postura]
                   - label: "довод"
                     any: [porque, "en primer lugar", "además", ventaja, desventaja, creo, considero]
+                    mean: [motivo, adicion]
+                    also: 'en primer lugar | ventaj* | desventaj* | creo | considero | (es|son|hay|sera) \w+'
                 sample: "Estoy a favor. En primer lugar, los niños no saben de dónde vienen los tomates."
                 sample_ru: "Я «за». Во-первых, дети не знают, откуда берутся помидоры."
             - say: "¡Pero nadie va a trabajar en el huerto! | Но никто же не будет работать на огороде!"
@@ -2734,12 +2760,18 @@ lessons:
               checks:
                 - label: "за и против"
                   re: "\\b(a favor|en contra|ventaja|ventajas|desventaja|desventajas|argumento|argumentos)\\b"
+                  mean: [defender]
+                  also: '(a|en) (favor|contra) | unos \w+ | otros \w+ | algunos \w+ | ventaj* | desventaj* | argument*'
                 - label: "связки"
                   re: "\\b(en primer lugar|ademas|en cambio|a pesar de|por lo tanto|sin embargo|es decir|o sea|al menos)\\b"
+                  mean: [conector]
                 - label: "опровергнуть слух"
                   re: "\\bno es (verdad|cierto) que\\b"
+                  mean: [negar_hecho]
+                  also: 'no (es|van a|vamos a|habra|cerraran|se va a) \w+ | rumor* | {sino}'
                 - label: "решение"
                   any: ["votación", votamos, "hemos votado", votado, acuerdo, "mayoría", decidido]
+                  mean: [cita_votar]
               sample: "Vecinos: Hoy hemos votado el huerto de la escuela. A favor: sesenta. En contra: once. La mayoría considera que los niños aprenderán mucho. Algunos, en cambio, temen perder el aparcamiento. A pesar de las dudas, nos hemos puesto de acuerdo: empezamos en septiembre. No es verdad que haya que trabajar todos los domingos; es decir, solo uno al mes. Nos vemos el día tres a las ocho. Traed guantes. ¡Y que nadie cuelgue fotos de gatos, por favor!"
               sample_ru: "Соседи! Сегодня мы голосовали за школьный огород. За: шестьдесят. Против: одиннадцать. Большинство считает, что дети многому научатся. Некоторые же боятся лишиться парковки. Несмотря на сомнения, мы договорились: начинаем в сентябре. Неправда, что придётся работать каждое воскресенье, — то есть всего одно в месяц. Встречаемся третьего в восемь. Возьмите перчатки. И, пожалуйста, без фотографий котов!"
 

@@ -321,12 +321,17 @@ lessons:
               checks:
                 - label: "lista, sin «un»"
                   re: "\\b(es|son|era) (muy )?list[oa]\\b"
+                  also: '(es|son|era) (muy |tan |bastante |la mas |realmente )?list[oa]'
                 - label: "un listo, con «un»"
                   re: "\\b(un|una) list[oa]\\b"
+                  also: '(un|una) (\w+ )?list[oa]'
                 - label: "una santa o un santo"
                   re: "\\b(un|una) sant[oa]\\b"
+                  also: '(un|una) (\w+ )?sant[oa]'
                 - label: "por qué"
                   re: "\\b(porque|siempre|nunca|cuando|como|si|cada|por eso|ayer|un dia)\\b"
+                  mean: [motivo, habito]
+                  also: 'cuando | ayer | un dia | {persona}'
               sample: "Mi sobrina es lista: aprendió a leer con el menú de un restaurante. Mi cuñado es un listo, porque siempre va al baño cuando llega la cuenta. Y mi hermana es una santa: se casó con él y todavía le guarda el postre."
               sample_ru: "Моя племянница умная: читать она научилась по ресторанному меню. Мой зять — хитрец: всегда уходит в туалет, когда приносят счёт. А моя сестра — святая: она за него вышла и до сих пор оставляет ему десерт."
       - recap:
@@ -1753,8 +1758,11 @@ lessons:
               checks:
                 - label: "tres comparaciones"
                   re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b).*(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b).*(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                  also: '(mas|menos) (\w+ ){1,3}que | como (un|una|el|la|si|unos|unas|los|las) | tan \w+ como | parec* | {como_si} | igual que'
+                  times: 3
                 - label: "hablas de personas"
                   re: "\\b(mi|mis|el|la) (padre|madre|abuel[oa]|herman[oa]|ti[oa]|prim[oa]|cuñad[oa]|suegr[oa]|vecin[oa]|hij[oa]|marido|mujer|novi[oa]|sobrin[oa]|del|de)\\b"
+                  mean: [familia, persona, caracter]
               sample: "Mi abuelo es más terco que una mula y conduce como un caracol. Mi hermana duerme como un lirón. Mi suegro es más silencioso que una nevera desenchufada. Y mi tía está más contenta que un perro en una carnicería: se casa por cuarta vez."
               sample_ru: "Мой дедушка упрям, как мул, и ездит, как улитка. Сестра спит как сурок. Тесть тише холодильника, который выключили из розетки. А тётя счастливее пса в мясной лавке: выходит замуж в четвёртый раз."
       - recap:
@@ -2221,10 +2229,14 @@ lessons:
               checks:
                 - label: "una situación"
                   re: "\\b(llega|queda|hay|vecino|piscina|ascensor|cena|desayuno|toalla\\w*|ruido|noche|luz|recepcion|huesped|huespedes|wifi|agua|playa|restaurante|cuando|si)\\b"
+                  also: 'lleg* | qued* | vecin* | piscin* | {casa} | huesped* | {hora} | playa | restaurant* | {ruido}'
                 - label: "las tres respuestas"
                   re: "\\ba\\b.*\\bb\\b.*\\bc\\b"
+                  also: 'a .*b .*c | 1 .*2 .*3'
                 - label: "acciones en presente"
                   re: "\\b(se|lo|la|le|les|los|las)? ?(pide|exige|lleva|deja|coge|dice|pregunta|llama|espera|ayuda|regala|paga|vende|sube|baja|invita|presta|busca|hace|mete|guarda|devuelve|limpia|abre|cierra|quiere)\\b"
+                  mean: [presente]
+                  also: 'se \w+'
               sample: "6. Se queda parado el ascensor, con cuatro personas dentro. A) Vende el único asiento, que es su maleta. B) Pide perdón al ascensor. C) Exige que lo suban a él primero, solo."
               sample_ru: "6. Застрял лифт, внутри четыре человека. А) Продаёт единственное сидячее место — свой чемодан. Б) Извиняется перед лифтом. В) Требует, чтобы сначала подняли его, одного."
       - recap:
@@ -2332,8 +2344,12 @@ lessons:
                 checks:
                   - label: "reconoces algo"
                     re: "\\b(un poco|un pelin|a veces|quiza\\w*|la verdad|puede que|exager\\w+|fanfarron|si)\\b"
+                    mean: [concesion, duda]
+                    also: 'un (poco|pelin) | a veces | la verdad | exager* | fanfarr* | si | {caracter}'
                   - label: "algo bueno"
                     re: "\\b(pero|simpatic\\w+|divertid\\w+|buena gente|bien|gust\\w+|encant\\w+|gracios\\w+|historias?|un sol|alegr\\w+|interesante\\w*)\\b"
+                    mean: [bueno, contraste, caracter]
+                    also: 'buena gente | un sol | histori*'
                 sample: "Un pelín, sí. Pero cuenta las historias tan bien que nadie quiere que se acaben."
                 sample_ru: "Чуточку да. Но вы так здорово рассказываете, что никто не хочет, чтобы истории кончались."
             - say: "¿Y los de la mesa seis? ¿Qué dicen de mí? | А те, за шестым столом? Что они обо мне говорят?"
@@ -2344,6 +2360,8 @@ lessons:
                 checks:
                   - label: "la salida"
                     re: "\\b(pregunt\\w+|sient\\w+|sent\\w+|mesa|acompañ\\w+|ven\\w*|cuent\\w+|hable\\w*|no se|mejor|por que no|presente\\w*|invit\\w+)\\b"
+                    mean: [propuesta, consejo, orden_tu, orden_usted]
+                    also: 'pregunt* | sient* | sent* | mesa | acompañ* | ven* | cuent* | habl* | present* | invit*'
                 sample: "¿Por qué no se lo pregunta usted? Siéntese con ellos: les falta alguien que hable."
                 sample_ru: "А почему бы вам самим не спросить? Садитесь к ним: им как раз не хватает рассказчика."
             - say: "Hoy me ha llamado alguien desde la cocina. Dijo que era un embajador. De verdad. | Сегодня мне кто-то позвонил из кухни. Представился послом. Настоящим."
@@ -2780,10 +2798,12 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "la etiqueta"
+                  - label: 'меткое слово о человеке: un borde, un listo, un pesado…'
                     re: "\\b(un|una) (borde|impresentable|chulo|pijo|listo|fresco|fanfarron|pesado|desastre|maleducado|prepotente|gracioso|arisco)\\b|\\b(borde|chulo|prepotente|maleducado|arisco|insoportable|pijo)\\b"
+                    also: '(un|una|es|muy|que|tan) (\w+ )?(bord|impresent|chul|pij|list|fresc|fanfarr|pesad|desastr|maleduc|prepot|gracios|arisc|creid|cotill|pelot|tacañ|vag|antipat|insoport|egoist|presum|sant|santo|sos|quejic|terc|cabezot|raro|rar|pay|sab)\w* | {caracter}'
                   - label: "la comparación"
                     re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                    also: '(mas|menos) (\w+ ){1,3}que | como (un|una|el|la|si) | tan \w+ como | parec* | {como_si}'
                 sample: "El de la 21, un pijo prepotente. ¡Es más borde que una puerta cerrada!"
                 sample_ru: "Который из двадцать первого, высокомерный мажор. Он приветлив, как закрытая дверь!"
             - say: "¡Qué morro! ¿Y qué le dijiste? | Вот наглец! И что ты ему сказала?"
@@ -2794,8 +2814,11 @@ lessons:
                 checks:
                   - label: "tu respuesta"
                     re: "\\b(dije|conteste|le dije que|viento|person\\w+|llam\\w+|perro|silb\\w+)\\b"
+                    mean: [dijo]
+                    also: 'contest* | es (que|el|la|un*) | viento | person* | llam* | perr* | silb*'
                   - label: "cómo se quedó"
                     re: "\\b(se quedo|roj[oa]|callad[oa]|sin (palabras|voz)|perdon|cara|pidio|pan|nada|rio|serio)\\b"
+                    also: 'qued* | roj* | callad* | sin (palabras|voz) | perdon* | cara | pid* | nada | r(io|eir\w*) | seri[oa] | {estado} | se \w+'
                 sample: "Le dije que aquí solo silba el viento. Se quedó rojo y luego pidió perdón. Y pan."
                 sample_ru: "Я сказала, что здесь свистит только ветер. Он покраснел, а потом извинился. И попросил хлеба."
             - say: "¡Me encanta! ¿Y tu jefa lo sabe? | Обожаю! А начальница знает?"
@@ -2813,8 +2836,12 @@ lessons:
                 checks:
                   - label: "el hecho"
                     re: "\\b(silb\\w+|llamo|llamarme)\\b"
+                    mean: [pasado, perfecto]
+                    also: 'silb* | llam*'
                   - label: "cuándo o dónde"
                     re: "\\b(ayer|viernes|comida|comedor|mediodia|una|dos|desayuno|terraza|almuerzo|hoy|mesa|esta mañana)\\b"
+                    mean: [cuando_paso, lugar]
+                    also: 'comid* | comedor | mediodia | desayun* | terraza | almuerz* | mesa | {hora}'
                   - label: "ni una etiqueta"
                     re: "^(?!.*\\b(borde|impresentable|pij[oa]|chul[oa]|morro|prepotente|imbecil|idiota|niñato|capullo|pirado|maleducado|fresco)\\b)"
                 sample: "El viernes, a la hora de la comida, el cliente de la 21 me llamó silbando desde su mesa."
@@ -2827,6 +2854,8 @@ lessons:
                 checks:
                   - label: "la medida"
                     re: "\\b(propongo|podriamos|podemos|si le parece|me gustaria|prefiero|prefiriria|preferiria|hablar|hable|atender\\w*|atienda|explic\\w+|cartel|timbre|campanilla|mesa)\\b"
+                    mean: [propuesta, peticion, condicional, solucion]
+                    also: 'prefier* | preferir* | habl* | atend* | atiend* | explic* | cartel* | timbre | campanill* | mesa'
                 sample: "Podríamos poner un timbre en cada mesa y hablar con él sin enfadarnos."
                 sample_ru: "Мы могли бы поставить на каждый стол звонок и спокойно с ним поговорить."
             - say: "¿Es verdad lo del hueso? | А про кость — правда?"
@@ -2942,16 +2971,22 @@ lessons:
               words: [60, 190]
               sentences: 6
               checks:
-                - label: "una etiqueta con «un» o «una»"
+                - label: 'меткое слово о человеке: un borde, un listo…'
                   re: "\\b(es|era|eres|soy|son|fue|parece) (toda |todo )?(un|una|unos|unas) \\w+"
+                  also: '(es|era|eres|soy|son|fue|parece) (\w+ )?(un|una|unos|unas) \w+ | {caracter}'
                 - label: "una comparación"
                   re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                  also: '(mas|menos) (\w+ ){1,3}que | como (un|una|el|la|si) | tan \w+ como | parec* | {como_si}'
                 - label: "una escena"
                   re: "\\b(un dia|una vez|ayer|el (lunes|martes|miercoles|jueves|viernes|sabado|domingo)|el año pasado|la semana pasada|en navidad|cuando|el otro dia|anoche)\\b"
+                  mean: [cuando_paso]
                 - label: "lo que hace siempre"
                   re: "\\b(siempre|nunca|cada|todos los|todas las|suele|a veces|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos))\\b"
+                  mean: [habito]
                 - label: "una luz al final"
                   re: "\\b(pero|aunque|sin embargo|en el fondo|eso si|a pesar de|menos mal|buena gente|buen corazon|un sol|legal|generos[oa]|ayud\\w+|quier\\w+|echo de menos|echaria de menos)\\b"
+                  mean: [contraste, bueno]
+                  also: 'en el fondo | menos mal | gente | corazon | un sol | legal | generos* | ayud* | quier* | ech* de menos'
                 - label: "sin ofender"
                   re: "^(?!.*(\\b(capull\\w+|niñat\\w+|pirad[oa]s?|idiota\\w*|imbecil\\w*|gilipoll\\w+|mierda|cabron\\w*|impresentable\\w*|estupid[oa]s?|asqueros[oa]s?)\\b|\\b(gord[oa]s?|fe[oa]s?|fracasad[oa]s?)\\b))"
               sample: |
@@ -2986,12 +3021,18 @@ lessons:
               checks:
                 - label: "el apodo"
                   re: "\\b(habitacion|apodo|el (señor|don|rey)|la (señora|reina)|don|doña|el|la|los)\\b"
+                  also: 'habitacion | apod* | mote* | (el|la|los) (de|señor|señora|don|rey|reina|hombre|mujer|chico|chica) | don | doña | el | la'
                 - label: "un defecto"
                   re: "\\b(un poco|demasiad[oa]|siempre|nunca|miedos[oa]|irritable|cursi|arisc[oa]|pesad[oa]|terc[oa]|desastre|fanfarr\\w+|inmadur[oa]|ingenu[oa]|desordenad[oa]|tarde|no sabe|pierde|olvida)\\b"
+                  mean: [malo, caracter, habito]
+                  also: 'un poco | demasiad* | desastr* | fanfarr* | inmadur* | ingenu* | cursi | irritabl* | arisc* | tard* | no (sabe|puede|quiere|escucha|ayuda|friega|contesta|paga|llega|calla|para) | {defecto} | pierd* | olvid*'
                 - label: "una comparación"
                   re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                  also: '(mas|menos) (\w+ ){1,3}que | como (un|una|el|la|si) | tan \w+ como | parec* | {como_si}'
                 - label: "una luz"
                   re: "(\\b(pero|aunque|sin embargo|en el fondo|eso si|a pesar de|menos mal|buena gente|buen corazon|un sol|legal|generos[oa]|ayud\\w+|quier\\w+|echo de menos|echaria de menos)\\b|\\b(volvera|vuelva|que vuelva|simpatic[oa]|gust\\w+|bien)\\b)"
+                  mean: [contraste, bueno, volver]
+                  also: 'en el fondo | menos mal | corazon | legal | generos* | ayud* | quier* | ech* de menos'
               sample: "Habitación 12. «El Mapas». Es un desastre con las direcciones: tres días buscando la piscina. No tenemos piscina. Más perdido que un pulpo en un garaje, y tan contento. Pide perdón a las puertas. Pero ayudó a Martín a pelar cien patatas sin preguntar por qué. Que vuelva, si encuentra el camino."
               sample_ru: "Номер 12. «Картограф». С дорогой беда: три дня искал бассейн. Бассейна у нас нет. Растерян, как осьминог в гараже, и при этом доволен. Извиняется перед дверями. Зато помог Мартину почистить сто картофелин и не спросил зачем. Пусть приезжает ещё, если найдёт дорогу."
       - recap:
@@ -3306,8 +3347,12 @@ lessons:
                 checks:
                   - label: "el defecto"
                     re: "\\b(un poco|un pelin|a veces|no es muy|no tiene muchas luces|desastre|desordenad[oa]|pesad[oa]|terc[oa]|irritable|arisc[oa]|callad[oa]|miedos[oa]|en la parra|tarde|ronca)\\b"
+                    mean: [malo, caracter]
+                    also: 'un (poco|pelin) | a veces | no (sabe|puede|para|escucha|contesta|ayuda) | {defecto} | desastr* | en la parra | tard* | ronc* | irritabl* | arisc*'
                   - label: "la virtud"
                     re: "\\b(pero|legal|buena gente|un sol|buena mano|cocina|limpi[oa]|pag[ao]|generos[oa]|simpatic[oa]|educad[oa]|puntual)\\b"
+                    mean: [contraste, bueno, caracter]
+                    also: 'legal | buen* (gente|mano) | cocin* | pag* | educad*'
                 sample: "Es un pelín desordenado, pero es legal: paga siempre y tiene buena mano con la cocina."
                 sample_ru: "Он чуточку неряшливый, но надёжный: всегда платит и умеет готовить."
             - say: "¿Y por las mañanas? | А по утрам?"
@@ -3318,6 +3363,7 @@ lessons:
                 checks:
                   - label: "la comparación"
                     re: "(\\b(mas|menos) \\w+ que (un|una|unos|unas|el|la|los|las|mi|tu|su)\\b|\\bcomo (un|una|el|la|si)\\b|\\btan \\w+ como\\b)"
+                    also: '(mas|menos) (\w+ ){1,3}que | como (un|una|el|la|si) | tan \w+ como | parec* | {como_si} | igual que'
                 sample: "Por las mañanas es más callado que una tumba. A partir del café, persona."
                 sample_ru: "По утрам он молчит как могила. После кофе — человек."
             - say: "¿Y es verdad que toca la batería? | А правда, что он играет на барабанах?"
@@ -3328,8 +3374,11 @@ lessons:
                 checks:
                   - label: "la verdad"
                     re: "\\b(si|bueno|toca|tocaba|bateria|es verdad|la verdad)\\b"
+                    mean: [si_no]
+                    also: 'toc* | bateri* | verdad'
                   - label: "lo suavizas"
                     re: "\\b(solo|un poco|un pelin|a veces|pero|casi|bien|de vez en cuando|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|bajito|cascos|poco)\\b"
+                    also: 'solo | un (poco|pelin|poquito|rat\w*) | a veces | pero | casi | bien | de vez en cuando | {dia_semana} | bajit[oa] | casc* | poc[oa]s? | {bueno} | nunca de noche'
                 sample: "Sí, pero solo los sábados y con cascos. Y toca de miedo."
                 sample_ru: "Да, но только по субботам и в наушниках. И играет потрясающе."
             - say: "Vale. Que venga el domingo. Con los cascos puestos. | Ладно. Пусть приходит в воскресенье. В наушниках."
@@ -3512,8 +3561,12 @@ lessons:
                 checks:
                   - label: "cómo es ella"
                     re: "\\b(timid[oa]|callad[oa]|buena gente|escuch\\w+|no es (antipatic[oa]|arisc[oa]|borde)|cansad[oa]|legal|tranquil[oa]|un sol|inteligente|list[oa]|reservad[oa]|amable|lee|leer|le gusta)\\b"
+                    mean: [caracter]
+                    also: 'buena gente | escuch* | no es \w+ | cansad[oa] | legal | un sol | lee* | le gust*'
                   - label: "con calma"
                     re: "\\b(creo que|en el fondo|quiza\\w*|la verdad|debe de|solo|pero|entiendo|le aseguro|ya vera|a lo mejor|no es)\\b"
+                    mean: [opinion, duda, contraste]
+                    also: 'en el fondo | debe de | solo | entiend* | ya ver* | le asegur* | no es'
                 sample: "Le entiendo, pero no es antipática, es tímida. Y en el fondo escucha mejor que nadie."
                 sample_ru: "Я вас понимаю, но она не вредная, она застенчивая. И на самом деле слушает лучше всех."
             - say: "Tímida… A mí me pareció más fría que el mármol. ¿Y de qué hablo yo con ella? | Застенчивая… По-моему, холоднее мрамора. И о чём мне с ней говорить?"
@@ -3524,8 +3577,11 @@ lessons:
                 checks:
                   - label: "el consejo"
                     re: "\\b(pregunt\\w+|puede|podria|hable\\w*|hablele|cuente\\w*|escuch\\w+|deje\\w*|por que no|y si|pruebe)\\b"
+                    mean: [consejo, propuesta, orden_tu, orden_usted]
+                    also: 'pregunt* | habl* | cuent* | escuch* | dej* | prueb*'
                   - label: "el tema"
                     re: "\\b(libro\\w*|lee|leyendo|viaj\\w+|trabaj\\w+|musica|perr\\w+|gat\\w+|comida|cena|autor\\w*|novela\\w*|escrib\\w+|final)\\b"
+                    also: 'libro* | le* | viaj* | trabaj* | music* | {animal} | {comida} | autor* | novel* | escrib* | final | {familia} | cine | pelicul* | tiempo | {gustos}'
                 sample: "Pregúntele qué está leyendo, y luego déjela contestar. Dos minutos."
                 sample_ru: "Спросите, что она читает, а потом дайте ей ответить. Две минуты."
             - say: "¿Dos minutos callado? Eso no lo hice ni con el rey. | Две минуты молчать? Я и при короле столько не молчал."
@@ -3543,8 +3599,12 @@ lessons:
                 checks:
                   - label: "reconoces el defecto"
                     re: "\\b(habla\\w*|un poco|un pelin|es verdad|tiene razon|la entiendo|le entiendo|fanfarron|pesado|si|entiendo)\\b"
+                    mean: [concesion, entender]
+                    also: 'habl* | un (poco|pelin) | fanfarr* | pesad* | si | {caracter}'
                   - label: "lo bueno"
                     re: "\\b(pero|en el fondo|buena gente|divertid\\w+|gracios\\w+|sol[oa]|historias?|generos\\w+|amable|legal|corazon|un sol)\\b"
+                    mean: [contraste, bueno, caracter]
+                    also: 'en el fondo | gente | sol[oa] | histori* | corazon | un sol | legal'
                 sample: "La entiendo: habla mucho. Pero es buena gente, y creo que está muy solo."
                 sample_ru: "Понимаю вас: говорит он много. Но он хороший человек и, мне кажется, очень одинок."
             - say: "¿Solo? Pero si conoce a tres reyes… | Одинок? Да он же знаком с тремя королями…"
@@ -3553,10 +3613,13 @@ lessons:
                 format: ""
                 words: [6, 45]
                 checks:
-                  - label: "la suposición"
+                  - label: 'догадка: debe de…'
                     re: "\\bdeb(e|en|ia|ian) de\\b"
+                    mean: [duda]
                   - label: "la petición"
                     re: "\\b(qued\\w+|postre|espere|por favor|un rato|media hora|deme|dele|prueb\\w+|pruebe|quince minutos)\\b"
+                    mean: [peticion, propuesta, orden_usted]
+                    also: 'qued* | postr* | esper* | rat* | minut* | prueb*'
                 sample: "Debe de inventárselos porque cena solo. Quédese hasta el postre, por favor: invita la casa."
                 sample_ru: "Он, наверное, выдумывает их, потому что ужинает один. Останьтесь до десерта, пожалуйста: за счёт заведения."
             - say: "Bueno. Hasta el postre. ¿Cuál es el más rápido? | Ладно. До десерта. Какой у вас самый быстрый?"
@@ -3582,10 +3645,16 @@ lessons:
               checks:
                 - label: "los dos clientes"
                   re: "\\b(clientes?|don rodrigo|emma|señora?|los dos)\\b"
+                  mean: [persona]
+                  also: 'client* | rodrig* | emma | señor* | los dos'
                 - label: "lo que hiciste"
                   re: "\\b(les? (dije|pedi|ofreci|propuse|sente)|los sente|hable|explique|convenci|puse|les conte)\\b"
+                  mean: [pasado_yo]
+                  also: '(les?|los|las?) {pasado_yo} | {perfecto_yo}'
                 - label: "cómo acabó"
                   re: "\\b(al final|se quedaron|postre|se fueron|acab\\w+|termin\\w+|cerr\\w+|juntos|ultimos)\\b"
+                  mean: [final]
+                  also: 'qued* | postr* | se fuer* | cerr* | junt* | ultim*'
                 - label: "sin etiquetas feas"
                   re: "^(?!.*(\\b(capull\\w+|niñat\\w+|pirad[oa]s?|idiota\\w*|imbecil\\w*|gilipoll\\w+|mierda|cabron\\w*|impresentable\\w*|estupid[oa]s?|asqueros[oa]s?)\\b|\\b(borde|pesad[oa]|fanfarron|loc[oa])\\b))"
               sample: "Buenas noches: Solo quedaba una mesa y la compartieron dos clientes que no querían verse. Hablé con cada uno por separado: a él le pedí dos minutos de silencio y a ella, media hora de paciencia. Se quedaron hasta el postre. Después pidieron otro, y luego la cuenta, a medias. Han sido los últimos en salir. Ella se ha llevado una historia y él, un libro. Hasta mañana."

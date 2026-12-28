@@ -314,10 +314,15 @@ lessons:
               checks:
                 - label: "como si, dos veces"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b.*\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  also: '{como_si}'
+                  times: 2
                 - label: "quién es"
                   re: "\\b(mi|un|una|el|la)\\b"
+                  mean: [persona, familia, animal]
+                  also: 'mi | un | una | el | la'
                 - label: "qué hace"
                   re: "\\b(and\\w+|com[eí]\\w*|mira\\w*|habla\\w*|entra\\w*|duerm\\w+|escuch\\w+|conduc\\w+|baila\\w*|trabaj\\w+)\\b"
+                  also: '(and|com|mir|habl|entr|duerm|dorm|escuch|conduc|bail|trabaj|camin|corr|beb|ri|sonri|le|cant|toc)\w*'
               sample: "Mi tía Rosa anda como si llegara tarde a su propia boda. Come como si alguien fuera a quitarle el plato. Pero te mira como si no hubiera nadie más en la calle, y por eso todos la perdonamos."
               sample_ru: "Тётя Роса ходит так, будто опаздывает на собственную свадьбу. Ест так, словно у неё вот-вот отнимут тарелку. Зато смотрит на тебя так, будто на улице больше никого нет, и поэтому мы все ей прощаем."
       - recap:
@@ -521,8 +526,12 @@ lessons:
                   re: "\\b(lino|paño|ante|cuero|nailon|nilon|algodon|lana|seda|piel|paja|plastico)\\b.*\\b(lino|paño|ante|cuero|nailon|nilon|algodon|lana|seda|piel|paja|plastico)\\b"
                 - label: "cómo son"
                   re: "\\b(suave|fin[oa]s?|fresc[oa]s?|calient\\w+|pincha\\w*|dur[oa]s?|buen\\w*|viej[oa]s?|apretad[oa]s?|elegante\\w*|cómod\\w+|comod\\w+|gris\\w*|negr\\w+|azul\\w*)\\b"
+                  mean: [adj_forma, color, bueno]
+                  also: 'suave* | fresc* | calient* | pinch* | aspero* | comod* | pic* | apret*'
                 - label: "un problema"
                   re: "\\b(pero|arrug\\w+|no|absorb\\w+|agujero|mancha\\w*|pequeñ[oa]s?|grande\\w*|demasiado)\\b"
+                  mean: [problema]
+                  also: 'pero | arrug* | no | absorb* | agujer* | manch* | pequeñ* | grande* | demasiad* | encog* | da calor | {malo}'
               sample: "Llevo un jersey de lana de mi hermano. Es suave por fuera y pincha por dentro, como él. Los pantalones son de lino y ya se han arrugado: son las ocho y cinco."
               sample_ru: "На мне шерстяной свитер брата. Снаружи мягкий, а изнутри колется, как и сам брат. Брюки льняные и уже помялись: сейчас пять минут девятого."
       - recap:
@@ -868,12 +877,16 @@ lessons:
               checks:
                 - label: "el objeto"
                   re: "\\b(abanico|boina|broche|cadenita|sortija|pañuelo|guante\\w*|sombrero|bufanda|reloj|zapato\\w*|bolso|corbata|llave|libro|gafas|anillo|baston|paraguas|gorro|carta|foto|maleta|muñeca|guitarra)\\b"
+                  mean: [objeto, ropa]
                 - label: "habitación o año"
                   re: "\\b(habitacion|19\\d\\d|\\d+)\\b"
+                  also: 'habitacion | \d+ | cuarto | año | mil novecientos'
                 - label: "qué hacía el cliente"
                   re: "\\b\\w+(aba|aban|ia|ian)\\b"
+                  mean: [imperfecto]
                 - label: "como si + -ra"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [como_si]
               sample: "N.º 41. Reloj de bolsillo parado. Habitación 14, 1962. El señor lo miraba cada cinco minutos como si funcionara. Cenaba siempre a las ocho y diez, porque en su reloj eran siempre las ocho y diez. No lo olvidó: lo dejó. Volverá. A las ocho y diez."
               sample_ru: "№ 41. Карманные часы, стоят. Комната 14, 1962 год. Постоялец каждые пять минут смотрел на них так, будто они идут. Ужинал всегда в десять минут девятого: на его часах всегда было столько. Он их не забыл — он их оставил. Вернётся. В десять минут девятого."
       - recap:
@@ -1038,8 +1051,11 @@ lessons:
                   re: "\\bcomo (un|una|el|la|dos|los|las|pez|\\w+)\\b.*\\bcomo (un|una|el|la|dos|los|las|pez|\\w+)\\b"
                 - label: "como si + -ra"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [como_si]
                 - label: "dos personas"
                   re: "\\b(mi|mis) (padre|madre|herman[oa]s?|abuel[oa]s?|ti[oa]s?|prim[oa]s?|hij[oa]s?|marido|mujer|suegr[oa]|padres|sobrin[oa]s?|cuñad[oa])\\b"
+                  also: '(mi|mis|nuestr\w+) (\w+ )?\w+'
+                  times: 2
               sample: "Mi hermana y yo somos como dos gotas de agua, pero nos llevamos como el perro y el gato. Ella duerme como un tronco; yo oigo hasta la nevera. Cuando discutimos, mi madre sube la música como si no nos oyera."
               sample_ru: "Мы с сестрой похожи как две капли воды, но живём как кошка с собакой. Она спит как убитая, а я слышу даже холодильник. Когда мы ругаемся, мама делает музыку громче, будто не слышит нас."
       - recap:
@@ -1346,10 +1362,15 @@ lessons:
               checks:
                 - label: "cómo es"
                   re: "\\b(llamativ\\w+|vistos\\w+|sofisticad\\w+|bordad\\w+|enorme\\w*|dorad\\w+|hortera\\w*|elegante\\w*|bonit\\w+|fe[oa]s?)\\b"
+                  mean: [color, adj_forma, bueno, malo]
+                  also: 'llamativ* | vistos* | sofisticad* | bordad* | enorme* | horter* | chillon* | brillante*'
                 - label: "qué es"
                   re: "\\b(aros|brazalete|pulsera|anillo|sortija|broche|collar|corbata|camisa|jersey|vestido|bolso|sombrero|bufanda|pendientes|abrigo|zapatos|gorro|reloj|calcetines|camiseta)\\b"
+                  mean: [ropa, objeto]
                 - label: "dónde está ahora"
                   re: "\\b(ahora|esta|cajon|armario|caja|debajo|lleva\\w*|luce|guard\\w+|regal\\w+|vend\\w+)\\b"
+                  mean: [ahora, lugar]
+                  also: 'esta | cajon* | armario | caja | debajo | llev* | luce | guard* | regal* | vend* | dej* | perd* | tir*'
               sample: "Mi suegra me regaló unos aros dorados tan vistosos que los pájaros se acercaban. Me los puse una vez. Ahora los luce mi hija de cinco años, que dice que es una reina y no recoge la mesa."
               sample_ru: "Свекровь подарила мне золотистые серьги-кольца, такие нарядные, что слетались птицы. Я надела их один раз. Теперь в них блистает моя пятилетняя дочь: она говорит, что она королева, и не убирает со стола."
       - recap:
@@ -1502,10 +1523,14 @@ lessons:
               checks:
                 - label: "la prenda"
                   re: "\\b(chaqueta|camisa|pantalon\\w*|abrigo|delantal|sombrero|falda|vestido|jersey|gorro|zapat\\w+|botas|corbata|bata|pijama|boina|camiseta|zapatillas)\\b"
+                  mean: [ropa]
                 - label: "tejido o color"
                   re: "\\b(lino|paño|lana|algodon|cuero|nailon|seda|ante|azul\\w*|gris\\w*|roj\\w+|negr\\w+|blanc\\w+|verde\\w*|granate\\w*|beis|color|marron\\w*|amarill\\w+)\\b"
+                  mean: [tejido, color]
                 - label: "para qué sirve"
                   re: "\\b(para|porque|asi|bolsillo\\w*|sirve\\w*)\\b"
+                  mean: [fin, motivo]
+                  also: 'asi | bolsillo* | sirv* | proteg* | permit*'
               sample: "En mi oficina, el uniforme sería un pijama de algodón gris con una chaqueta azul marino. La chaqueta, para la cámara; el pijama, para la verdad. Y un bolsillo grande, para esconder el móvil."
               sample_ru: "У нас в офисе униформой была бы серая хлопковая пижама с тёмно-синим пиджаком. Пиджак — для видеозвонков, пижама — для правды. И большой карман, чтобы прятать телефон."
       - recap:
@@ -1731,8 +1756,10 @@ lessons:
                 checks:
                   - label: "como si"
                     re: "\\bcomo si\\b"
+                    also: 'como si | {duda} (\w+ ){0,3}como si'
                   - label: "está tranquila"
                     re: "\\b(nada|tranquil\\w+|cos\\w+|cant\\w+|contenta|no (esta|parece)|normal|trabaj\\w+|tal cosa)\\b"
+                    also: 'nada | tranquil* | cos* | cant* | content[oa] | no (esta|parece|se) | normal* | trabaj* | tal cosa | son(rio|reia|rie) | igual | {calma}'
                 sample: "No, tranquilo: está cosiendo como si nada."
                 sample_ru: "Нет, спокойно: шьёт как ни в чём не бывало."
             - say: "Es que son tres mil alfileres. Y uno lo ha encontrado Ignacio. Con el pie. | Просто там три тысячи булавок. И одну нашёл Игнасио. Ногой."
@@ -1750,8 +1777,12 @@ lessons:
                 checks:
                   - label: "un consejo"
                     re: "\\b(pid\\w+|perdon\\w*|recog\\w+|ayud\\w+|di\\w*|busca\\w*|compr\\w+|habla\\w*)\\b"
+                    mean: [orden_tu, orden_usted, consejo]
+                    also: 'pid* | perdon* | recog* | ayud* | di* | busc* | compr* | habl*'
                   - label: "no fingir"
                     re: "\\b(como si|no (te vayas|finjas|hagas|digas)|verdad|en serio)\\b"
+                    mean: [no_tu, no_usted]
+                    also: 'como si | verdad | en serio | sincer* | honest*'
                 sample: "No hagas como si no pasara nada: pide perdón y ayúdala a recoger. Con zapatos."
                 sample_ru: "Не делай вид, что ничего не случилось: попроси прощения и помоги ей собрать. В обуви."
             - say: "Vale. Voy. Pero primero barro. Ignacio anda como si bailara. | Ладно. Иду. Но сначала подмету. Игнасио ходит, будто танцует."
@@ -1960,8 +1991,11 @@ lessons:
                   re: "\\b(cruzada|una fila|traje de calle|traje pantalon|parka|abrigo de pieles|boina|abanico|chaqueta|delantal|broche|aros|sombrero)\\b.*\\b(cruzada|una fila|traje de calle|traje pantalon|parka|abrigo de pieles|boina|abanico|chaqueta|delantal|broche|aros|sombrero)\\b"
                 - label: "para quién"
                   re: "\\b(a|para) (mi|la|el|un|una|\\w+)\\b"
+                  also: '(para|al) \w+ | a (mi|la|el|un|una|tu|su|mis|los|las) \w+ | (le|les|se lo) (regal* | llev* | doy | compr*) | {persona} | {familia}'
                 - label: "por qué"
                   re: "\\b(porque|asi|como si|siempre|nunca|para que|cuando|que)\\b"
+                  mean: [motivo, fin]
+                  also: 'asi | como si | siempre | nunca | cuando | que | {caracter}'
               sample: "A mi jefe, el abrigo de pieles, para que ocupe dos sillas también fuera de las reuniones. A mi abuela, el traje pantalón: manda como si fuera ministra. Y a mi primo, la parka, que vive como si siempre estuviera a punto de irse."
               sample_ru: "Начальнику — шубу, чтобы он и вне совещаний занимал два стула. Бабушке — брючный костюм: она командует, будто министр. А двоюродному брату — парку: он живёт так, словно вот-вот уедет."
       - recap:
@@ -2257,10 +2291,15 @@ lessons:
               checks:
                 - label: "qué pasa"
                   re: "\\b(liquidacion|saldos?|cerramos|jubil\\w+|rebajas|ultim\\w+|fin de temporada)\\b"
+                  also: 'liquid* | saldo* | cerr* | cierr* | jubil* | rebaj* | ultim* | fin de temporada | descuento* | traspas* | oferta* | nos vamos'
                 - label: "qué vende"
                   re: "\\b(confeccion|zapat\\w+|telas?|manteles|camis\\w+|abrig\\w+|trajes?|ropa|libros|muebles|lamparas|joyas|sombreros|textil|paraguas|relojes|juguetes|pantalon\\w*)\\b"
+                  mean: [ropa, mueble, objeto, comida]
+                  also: 'confeccion | tela* | mantel* | textil | juguete* | joya* | libro* | todo'
                 - label: "una frase para entrar"
                   re: "\\b(entr[ea]\\w*|pas[ae]\\w*|venga\\w*|toque\\w*|compr\\w+|llev\\w+|mire\\w*|aproveche\\w*|busc\\w+|gratis|si)\\b"
+                  mean: [invitar, imperativo]
+                  also: 'entr* | toc* | toqu* | compr* | llev* | mir* | aprovech* | busc* | gratis'
               sample: "LIQUIDACIÓN TOTAL. Paraguas de señora, de caballero y de perro. Cerramos porque ya no llueve como antes. Entre sin compromiso: si llueve al salir, le devolvemos el dinero."
               sample_ru: "ПОЛНАЯ РАСПРОДАЖА. Зонты женские, мужские и собачьи. Закрываемся: дождь уже не тот, что раньше. Заходите без обязательств: пойдёт дождь на выходе — вернём деньги."
       - recap:
@@ -2548,10 +2587,14 @@ lessons:
               checks:
                 - label: "como si + -ra"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [como_si]
                 - label: "qué se ve"
                   re: "\\b(cada|siempre|todos los|todas las|los (lunes|martes|miercoles|jueves|viernes|sabados|domingos)|a veces|por la (mañana|noche|tarde))\\b"
+                  mean: [habito, cuando_paso]
+                  also: 'se ve* | parec* | desde fuera | sal* | lleg* | {duda}'
                 - label: "lo que no dices"
                   re: "\\b(no (voy a|lo voy|dire|digo|puedo|pregunt\\w+|cuento)|que lo cuente|solo digo|secreto|preguntad\\w*|preguntale\\w*)\\b"
+                  also: 'no (\w+ ){0,3}(voy|dire|digo|puedo|cuento|pregunt* | contare|sabr* | debo) | que lo cuente | solo digo | secret* | pregunt* | guard* | call* | me lo guardo | y (ya )?no digo mas'
               sample: "Mi vecino compra flores todos los jueves y vuelve con las mismas flores. Las pone en agua como si alguien se las regalara a él. Yo solo digo que en la tienda de flores hay una señora muy simpática. Lo demás, que lo cuente él."
               sample_ru: "Мой сосед каждый четверг покупает цветы и с ними же возвращается. Ставит их в воду так, словно их подарили ему. Я скажу только, что в цветочном работает очень милая дама. Остальное пусть расскажет сам."
       - recap:
@@ -2701,12 +2744,18 @@ lessons:
               checks:
                 - label: "qué dijiste"
                   re: "\\b(dij\\w+|conteste|acepte|sonre\\w+|que si|claro)\\b"
+                  mean: [dijo]
+                  also: 'conteste | acept* | sonr* | que si | claro | si'
                 - label: "qué querías de verdad"
                   re: "\\b(queria|pensaba|en realidad|no me (gusta\\w*|apetec\\w+)|odi\\w+|preferia|queriamos)\\b"
+                  also: 'quer* | pens* | en realidad | no me (gust* | apetec*) | odi* | prefer* | la verdad | {deseo}'
                 - label: "como si + -ra"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [como_si]
                 - label: "cómo terminó"
                   re: "\\b(al final|desde entonces|ahora|todavia|termin\\w+|por fin|un dia|años)\\b"
+                  mean: [final]
+                  also: 'ahora | todavia | un dia | años'
               sample: "Mi vecina me trajo un pastel de pescado. Yo odio el pescado. Dije que estaba buenísimo y me lo comí como si fuera chocolate. Al día siguiente trajo otro. Durante tres años tuve pescado los martes. Al final me mudé, y ella lloró. En la caja de la mudanza encontré una nota: «Por fin dejo de cocinar pescado. Yo también lo odio»."
               sample_ru: "Соседка принесла мне пирог с рыбой. Я ненавижу рыбу. Я сказал, что он чудесный, и съел его, будто это шоколад. Назавтра она принесла ещё один. Три года у меня по вторникам была рыба. В конце концов я переехал, и она плакала. В коробке с вещами я нашёл записку: «Наконец-то не буду готовить рыбу. Я тоже её ненавижу»."
       - recap:
@@ -2858,10 +2907,15 @@ lessons:
               checks:
                 - label: "quién y qué"
                   re: "\\b(tej\\w+|punto|hizo|hecho|hecha|hice|cos\\w+|pint\\w+|bord\\w+|constru\\w+)\\b"
+                  also: 'tej* | punto | hizo | hecho | hecha | hice | cos* | pint* | bord* | constru* | tall* | mont* | fabric* | horn* | dibuj* | a mano | {tejido}'
                 - label: "qué ha salido mal"
                   re: "\\b(pero|defecto|tres|mas (largo|larga|corto|corta|grande|pequeñ\\w+)|torcid\\w+|falta|falla|no)\\b"
+                  mean: [problema]
+                  also: 'pero | defect* | mas \w+ | torcid* | no | {malo} | tres'
                 - label: "por qué no lo cambias"
                   re: "\\b(porque|cambiaria|unic[oa]|me recuerda|siempre|jamas|nunca|encanta|quiero)\\b"
+                  mean: [motivo, recuerdo, sin_igual]
+                  also: 'cambiari* | siempre | jamas | nunca | encant* | quiero | es mi*'
               sample: "Mi padre me hizo una silla. Tiene cuatro patas, pero solo tres llegan al suelo. Los invitados se mueven como si estuvieran en un barco. No la cambiaría por nada: es única, y en ella nadie se queda dormido."
               sample_ru: "Отец сделал мне стул. У него четыре ножки, но до пола достают только три. Гости качаются, будто на корабле. Я бы ни на что его не поменял: он единственный в своём роде, и на нём никто не засыпает."
       - recap:
@@ -3077,6 +3131,7 @@ lessons:
                 checks:
                   - label: "una pregunta sobre el problema"
                     re: "\\b(que|donde|como|cuanto\\w*|cual)\\b.*\\b(pasa|queda|aprieta|sobra\\w*|falta\\w*|problema|largo|estrecho|ancho|exactamente)\\b"
+                    ask: true
                 sample: "¿Qué le pasa exactamente? ¿Le aprieta en algún sitio?"
                 sample_ru: "Что именно с ним не так? Где-то жмёт?"
             - say: "Le sobra largo por la derecha y le falta por la izquierda. | Справа длинно, слева коротко."
@@ -3087,6 +3142,7 @@ lessons:
                 checks:
                   - label: "una solución"
                     re: "\\b(acort\\w+|alarg\\w+|cort\\w+|igual\\w*|met\\w+|sac\\w+|retoc\\w+|baj\\w+|sub\\w+)\\b"
+                    also: '(acort|alarg|cort|igual|met|sac|retoc|baj|sub|arregl|cos|ajust|estrech|ensanch|cog|coj|añad|cambi|quit)\w*'
                 sample: "Podemos acortarlo un poco por la derecha y alargarlo por la izquierda."
                 sample_ru: "Можно немного укоротить справа и удлинить слева."
             - say: "¿Y estará para el sábado? La boda es a las doce. | А к субботе успеете? Свадьба в двенадцать."
@@ -3097,8 +3153,11 @@ lessons:
                 checks:
                   - label: "el plazo"
                     re: "\\b(lunes|martes|miercoles|jueves|viernes|sabado|mañana|para el|estara)\\b"
+                    mean: [cuando_sera]
+                    also: '{dia_semana} | para el | estara'
                   - label: "la prueba"
                     re: "\\b(prob\\w+|prueba|venga|vengan|pas\\w+|vuelva\\w*)\\b"
+                    also: 'prob* | prueb* | veng* | pas* | vuelv* | volv*'
                 sample: "Estará para el jueves. Que venga su hija por la tarde a probárselo, por favor."
                 sample_ru: "Будет готово к четвергу. Пусть ваша дочь зайдёт днём на примерку."
             - say: "Perfecto. Vendrá con el novio. Él también está un poco torcido. | Отлично. Она придёт с женихом. Он тоже немного кривой."
@@ -3148,14 +3207,22 @@ lessons:
               checks:
                 - label: "qué es y de qué"
                   re: "\\b(de (lino|paño|ante|cuero|nailon|algodon|lana|seda|piel|paja|oro|plata|cristal|madera|metal|papel|plastico)|bordad\\w+|tejid\\w+|cosid\\w+)\\b"
+                  also: '(de|con|en) {tejido} | bordad* | tejid* | cosid* | hech[oa] | tallad* | {objeto} de \w+'
                 - label: "de quién era"
                   re: "\\b(era de|lo llevaba|la llevaba|lo usaba|la usaba|usaba|llevaba|perteneci\\w+|tenia|mi (abuel[oa]|padre|madre|ti[oa]|herman[oa]|bisabuel[oa]))\\b"
+                  mean: [persona, familia]
+                  also: 'era de | l[oa]s? (llevaba|usaba|guardaba|compro|hizo|tenia) | usaba | llevaba | pertenec* | tenia'
                 - label: "como un… o como si…"
                   re: "\\bcomo (un|una|si|el|la|los|las)\\b"
+                  also: 'como (un|una|si|el|la|los|las|unos|unas) | parec* a? | igual que | {como_si}'
                 - label: "algo roto, gastado o que falta"
                   re: "\\b(rot[oa]|gastad[oa]|mancha\\w*|falta|agujero|se nota|arañaz\\w+|torcid[oa]|huella\\w*|arrugad[oa]|le faltan)\\b"
+                  mean: [en_estado]
+                  also: 'rot[oa] | gastad[oa] | manch* | falt* | agujero* | se nota | araña* | torcid[oa] | huella* | arrugad[oa] | descolorid[oa] | perd* | viej[oa] | oxid* | desgast*'
                 - label: "lo que no sabemos"
                   re: "\\b(no sabemos|no se sabe|nadie sabe|quiza|no se (por que|quien|si|que|cuando|donde)|pregunt\\w+|nunca (dijo|supimos|conto|explico))\\b"
+                  mean: [duda]
+                  also: 'no (sabemos|se sabe|se|sabe|consta|dijo|conto) | nadie (sabe|recuerda|conto) | quiza | pregunt* | nunca (\w+ )?\w+ | misteri*'
               sample: |
                 Objeto: silbato de cartero.
                 Es de metal, pequeño, y está gastado por un lado, como si alguien lo mordiera para no hablar. Era de Tomás, que repartió cartas en este pueblo durante treinta y un años. No lo usaba para llamar a las puertas: silbaba antes de llegar, para que la gente tuviera tiempo de prepararse.
@@ -3463,8 +3530,12 @@ lessons:
                 checks:
                   - label: "cómo es"
                     re: "\\b(gris|paño|seda|cruzad\\w+|lana|botones)\\b"
+                    mean: [color, tejido, adj_forma]
+                    also: 'cruzad* | boton* | raya* | elegante'
                   - label: "cómo está"
                     re: "\\b(nuev[oa]|como si|bien|perfect\\w+|intacto|precios[oa]|bonit[oa]|arrug\\w+)\\b"
+                    mean: [bueno, en_estado]
+                    also: 'nuev[oa] | como (si|nuevo) | perfect* | intact[oa] | arrug* | viej[oa] | usad[oa]'
                 sample: "¡Buenas tardes, Amparo! Aquí está: paño gris, forro de seda y seis botones. Está como si fuera nuevo."
                 sample_ru: "Добрый день, Ампаро! Он здесь: серое сукно, шёлковая подкладка и шесть пуговиц. Как новый."
             - say: "¡Ay, los seis botones! Vicente tardaba media hora en abrochárselos. ¿Y quién lo lleva ahora? | Ох, эти шесть пуговиц! Висенте застёгивал их полчаса. И кто его теперь носит?"
@@ -3475,8 +3546,11 @@ lessons:
                 checks:
                   - label: "quién"
                     re: "\\b(ignacio|el (portero|hombre|señor|chico)|un (compañero|señor|hombre)|nuestro)\\b"
+                    mean: [persona]
+                    also: 'ignacio | (el|un|la|una|nuestro) (del?|que|joven|primer* | nuev* | dependient* | cociner* | camarer* | becari* | encargad* | ayudant* | chaval* | tip[oa])'
                   - label: "como si + -ra"
                     re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                    mean: [como_si]
                 sample: "Lo lleva Ignacio, que se encarga de las obras. Abre la puerta como si fuera un ministro."
                 sample_ru: "Его носит Игнасио, он у нас отвечает за ремонт. Открывает дверь, как министр."
             - say: "Me gustaría verlo. Pero a mi edad, el autobús… | Хотела бы я на это посмотреть. Но в моём возрасте, на автобусе…"
@@ -3658,8 +3732,11 @@ lessons:
                 checks:
                   - label: "la prenda"
                     re: "\\b(traje\\w*|americana|chaqueta|vestido|pantalon\\w*|falda|camisa|abrigo)\\b"
+                    mean: [ropa]
                   - label: "para qué"
                     re: "\\b(boda|amig[oa]|leer|poema|casa|sabado|fiesta)\\b"
+                    mean: [fin, fiesta]
+                    also: 'boda | amig* | leer | poema | casa | {dia_semana} | fiesta'
                 sample: "Necesito un traje a la medida para la boda de una amiga. Tengo que leer un poema delante de cien personas."
                 sample_ru: "Мне нужен костюм по мерке на свадьбу подруги. Я должен прочесть стихотворение перед сотней человек."
             - say: "¿Cien? Entonces que no se arrugue ni se note el sudor. ¿Qué tela y qué color? | Сто? Тогда пусть не мнётся и чтобы пот не был заметен. Какая ткань и какой цвет?"
@@ -3670,10 +3747,13 @@ lessons:
                 checks:
                   - label: "la tela"
                     re: "\\b(lino|paño|lana|seda|algodon|nailon|ante|tejido|tela)\\b"
+                    mean: [tejido]
                   - label: "el color"
                     re: "\\b(gris\\w*|azul\\w*|negr\\w+|granate|beis|verde\\w*|blanc\\w+|color|celeste|lila|marron|burdeos)\\b"
+                    mean: [color]
                   - label: "lo que no quieres"
                     re: "\\b(no|nada|sin|menos)\\b"
+                    also: 'no | nada | sin | menos | ni | odio | prefiero'
                 sample: "De lana fina, azul marino. Nada llamativo: el poema ya es bastante largo."
                 sample_ru: "Из тонкой шерсти, тёмно-синий. Ничего броского: стихотворение и так длинное."
             - say: "Muy bien. Le tomo medidas. No respire. ¿Para cuándo lo quiere? | Очень хорошо. Снимаю мерки. Не дышите. К какому сроку?"
@@ -3684,8 +3764,11 @@ lessons:
                 checks:
                   - label: "el plazo"
                     re: "\\b(jueves|viernes|sabado|miercoles|para el|antes)\\b"
+                    mean: [cuando_sera]
+                    also: '{dia_semana} | para el | antes'
                   - label: "una prueba"
                     re: "\\b(prob\\w+|prueba)\\b"
+                    also: 'prob* | prueb* | ver como (me )?queda'
                 sample: "Lo necesito para el viernes. ¿Podría probármelo el jueves?"
                 sample_ru: "Мне нужно к пятнице. Можно примерить в четверг?"
             - say: "El jueves a las cinco. Y hasta entonces, no coma pan. | В четверг в пять. И до тех пор не ешьте хлеба."
@@ -3703,10 +3786,15 @@ lessons:
                 checks:
                   - label: "algo bueno"
                     re: "\\b(tela|color|bonit\\w+|precios\\w+|encanta|gusta|perfect\\w+|suave|bien)\\b"
+                    mean: [bueno]
+                    also: 'tela | color | encant* | gust* | perfect* | suave'
                   - label: "el problema"
                     re: "\\b(sobra\\w*|falta\\w*|aprieta\\w*|queda\\w*|larg\\w+|cort\\w+|estrech\\w+|anch\\w+)\\b"
+                    mean: [ropa_estado, problema]
+                    also: 'sobr* | falt* | apriet* | qued* | larg* | cort* | estrech* | anch*'
                   - label: "un número"
                     re: "\\b(un|una|dos|tres|cuatro|cinco|seis|diez|\\d+|medio) (centimetros?|dedos?|botones|boton|tallas?|manos?)\\b"
+                    also: '{cifra} (\w+ )?(centimetros?|dedos?|botones|boton|tallas?|manos?|cm) | un (centimetro|dedo|boton|par|poco) | (una|la) (talla|manga|mano) | medio \w+ | dos \w+ | \d+'
                 sample: "La tela es preciosa y el color me encanta, pero me sobran cinco centímetros de manga."
                 sample_ru: "Ткань чудесная, и цвет мне очень нравится, но рукава длиннее на пять сантиметров."
             - say: "Eso es que ha adelgazado usted de brazos. | Это у вас руки похудели."
@@ -3724,8 +3812,11 @@ lessons:
                 checks:
                   - label: "la solución"
                     re: "\\b(acort\\w+|cort\\w+|arregl\\w+|retoc\\w+|sub\\w+)\\b"
+                    also: '(acort|cort|arregl|retoc|sub|met|alarg|cos|ajust|estrech|ensanch|cambi)\w*'
                   - label: "la fecha"
                     re: "\\b(mañana|viernes|sabado|hoy|esta (tarde|noche)|antes)\\b"
+                    mean: [cuando_sera]
+                    also: 'antes | {dia_semana}'
                 sample: "¿Podría acortar las mangas para mañana por la tarde?"
                 sample_ru: "Можете укоротить рукава к завтрашнему вечеру?"
             - say: "Mañana a las seis. Y le regalo el planchado. La otra señora, pobre, ha salido con mangas hasta el codo. | Завтра в шесть. И поглажу бесплатно. А та дама, бедняжка, ушла с рукавами до локтя."
@@ -3742,12 +3833,18 @@ lessons:
               checks:
                 - label: "la ropa"
                   re: "\\b(traje|americana|chaqueta|vestido|pantalon\\w*|lana|azul|gris|falda|camisa)\\b"
+                  mean: [ropa, color, tejido]
                 - label: "qué salió mal"
                   re: "\\b(sobra\\w*|falta\\w*|larg\\w+|cort\\w+|centimetros|mangas?|aprieta|apretaba|estrech\\w+|anch\\w+)\\b"
+                  mean: [problema, ropa_estado]
+                  also: 'sobr* | larg* | cort* | centimetro* | manga* | apret* | estrech* | anch* | {malo}'
                 - label: "la solución"
                   re: "\\b(acort\\w+|cort\\w+|arregl\\w+|retoc\\w+|ya (esta|queda)|perfect\\w+|encaja)\\b"
+                  mean: [solucion]
+                  also: 'acort* | cort* | retoc* | ya (esta|queda) | perfect* | encaj* | ajust* | met* | cos*'
                 - label: "como si + -ra"
                   re: "\\bcomo si( \\w+){0,4} \\w+(ra|ras|ramos|ran|se|ses|semos|sen)\\b"
+                  mean: [como_si]
               sample: "Carlota: tengo traje. Azul marino, de lana fina, a la medida, pero a la medida de otra señora: me sobraban cinco centímetros de manga. La modista lo ha arreglado hoy y ahora encaja perfectamente. Me miro en el espejo y ando como si supiera leer poemas. No llores mañana antes de la tercera página, que me pierdo. Y duerme como un tronco."
               sample_ru: "Карлота, костюм у меня есть. Тёмно-синий, из тонкой шерсти, по мерке, правда по мерке другой дамы: рукава были длиннее на пять сантиметров. Портниха сегодня исправила, и теперь он сидит идеально. Смотрюсь в зеркало и хожу так, будто умею читать стихи. Завтра не плачь раньше третьей страницы, а то я собьюсь. И спи как убитая."
       - recap:

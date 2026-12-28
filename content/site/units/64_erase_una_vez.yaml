@@ -295,10 +295,13 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "пассив"
+                - label: 'как построен (например, fue + причастие)'
                   re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
-                - label: "когда"
-                  re: "\\b(en|siglo|desde|hace) (el )?(siglo|\\d{3,4}|los anos|los años|\\w+ años)\\b"
+                  mean: [pasivo]
+                  also: 'se (constru* | fund* | hizo | abri* | inaugur* | levant*) | (lo|la) (constru* | hizo | hicieron | fund* | abri*) | (constru|fund|abr|dirig)\w*(o|io|yo|yeron|aron|ieron) | construid[oa] | fundad[oa]'
+                - label: 'когда: en 1950, desde los años sesenta…'
+                  re: '\b(en|siglo|desde|hace) (el )?(siglo|\d{3,4}|los años|los años|\w+ años)\b'
+                  mean: [epoca]
               sample: "Mi escuela fue construida en 1936 por un arquitecto que odiaba las ventanas. Fue cerrada dos veces: una por la guerra y otra por las ratas. Ahora es un gimnasio y la gente paga por sufrir donde yo sufría gratis."
               sample_ru: "Моя школа была построена в 1936 году архитектором, который ненавидел окна. Её закрывали дважды: один раз из-за войны, другой — из-за крыс. Теперь это спортзал, и люди платят, чтобы мучиться там, где я мучился бесплатно."
 
@@ -938,12 +941,15 @@ lessons:
               words: [8, 45]
               sentences: 3
               checks:
-                - label: "с какого времени"
+                - label: 'с какого времени: desde…, a partir de…'
                   re: "\\b(desde|a partir de)\\b"
+                  also: '(desde|a partir de|de \d+ a|empec* | naci|en \d+)'
                 - label: "до какого"
                   re: "\\b(hasta|de \\d{4} a \\d{4}|dentro de|para)\\b"
+                  also: 'hasta | de \d{4} a \d{4} | dentro de | para | a \d{4} | termin* | acab*'
                 - label: "примерно или в течение"
                   re: "\\b(hacia|a lo largo de|durante)\\b"
+                  also: 'hacia | a lo largo de* | durante | alrededor de | aproximadamente | mas o menos | sobre | casi | unos | unas | a principios | a finales | a mediados'
               sample: "Desde 1995 tengo miedo a los payasos. Hasta los doce años dormí con la luz encendida. Hacia 2010 me casé con uno; a partir de ese día duermo muy bien."
               sample_ru: "С 1995 года я боюсь клоунов. До двенадцати лет я спала с включённым светом. Году в 2010-м я вышла за одного из них замуж; с этого дня сплю прекрасно."
 
@@ -1853,8 +1859,12 @@ lessons:
               checks:
                 - label: "пересказ"
                   re: "\\b(dijo|explico|conto|comento) que\\b"
+                  mean: [dijo_que]
+                  also: 'segun (el|la) (guia|\w+)'
                 - label: "сдвиг"
                   re: "\\b(habia|habian|era|eran|estaba|vivia|tenia|seria|serian|quedaba|podia|costaba)\\b(.|\\n)*\\b(habia|habian|era|eran|estaba|vivia|tenia|seria|serian|quedaba|podia|costaba)\\b"
+                  mean: [imperfecto, pasado]
+                  times: 2
               sample: "El guía nos contó que en ese castillo había vivido una reina con cuarenta gatos. Dijo que los gatos gobernaban mejor que ella. También explicó que el castillo sería un hotel, pero que nadie quería limpiar."
               sample_ru: "Гид рассказал, что в этом замке жила королева с сорока кошками. Сказал, что кошки правили лучше неё. Ещё он объяснил, что замок станет отелем, но убирать никто не хочет."
 
@@ -2298,16 +2308,23 @@ lessons:
               words: [60, 190]
               sentences: 6
               checks:
-                - label: "пассив"
+                - label: 'кем и когда основан: fue fundada…, la fundaron…'
                   re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
+                  mean: [pasivo]
+                  also: 'se (constru* | fund* | hizo | abri* | dice* | cre*) | (lo|la) (constru* | fund*) | fund* | constru* | dicen que'
                 - label: "сроки"
                   re: "\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|en el siglo|en \\d{4})\\b(.|\\n)*\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|en el siglo|en \\d{4})\\b"
+                  mean: [epoca]
+                  times: 2
                 - label: "эпоха или власть"
                   any: [siglo, rey, reina, reino, guerra, batalla, romanos, medieval, soldados, "ejército", conquista, periodo, campesinos, origen, "civilización"]
+                  also: 'siglo* | rey* | reina* | rein(o|ado) | guerra* | batalla* | roman[oa]s | medieval | edad media | soldado* | ejercito | conquist* | periodo | epoca | campesin[oa]s | origen* | civiliz* | revolucion | imperio | hambre | crisis | peste | incendio | ocupacion | bombarde* | sovietic[oa] | independencia | princip* | zar | cosacos | terremoto | inundacion | bloqueo'
                 - label: "человек"
-                  re: "\\b(un|una) (hombre|mujer|maestro|maestra|cura|medico|medica|marinero|campesin\\w|soldado|capitan|pintor|pintora|zapatero|senor|señor|señora|profesor|profesora|nino|niño|niña|poeta|jud\\w+)\\b"
+                  re: '\b(un|una) (hombre|mujer|maestro|maestra|cura|medico|medica|marinero|campesin\w|soldado|capitan|pintor|pintora|zapatero|señor|señor|señora|profesor|profesora|niño|niño|niña|poeta|jud\w+)\b'
+                  also: '(un|una|el|la) (\w+ )?(hombre|mujer|maestr[oa]|cura|medic[oa]|mariner[oa]|campesin[oa]|soldado|capitan|pintor(a)?|zapater[oa]|señor(a)?|profesor(a)?|niñ[oa]|poeta|jud\w+|arquitect[oa]|escritor(a)?|ingenier[oa]|vecin[oa]|cientific[oa]|enfermer[oa]|princip\w*|princesa|general|alcalde(sa)?|obrer[oa]|cantante|panader[oa]|joven|ancian[oa]|monje|artista|piloto|inventor(a)?) | {profesion} | se llamaba | llamad[oa]'
                 - label: "теперь"
                   any: [actualmente, ahora, hoy, "todavía"]
+                  mean: [ahora]
               sample: "Mi ciudad fue fundada en el siglo dieciocho por unos soldados que esperaban una batalla. La batalla nunca llegó, así que hicieron casas. A partir de 1870 pasó el tren y llegaron los médicos, los ladrones y el primer dentista, que a veces era lo mismo. Durante la guerra fue destruida casi entera. Una maestra escondió la campana de la escuela en su jardín y no se lo dijo a nadie. La encontraron en 1998, debajo de unas patatas. Actualmente suena cada mañana a las ocho. Los niños la odian. Nadie sabe cómo se llamaba la maestra."
               sample_ru: "Мой город был основан в восемнадцатом веке солдатами, которые ждали сражения. Сражение так и не случилось, и они построили дома. С 1870 года пошли поезда, и приехали врачи, воры и первый зубной, что иногда было одно и то же. Во время войны город был разрушен почти полностью. Одна учительница спрятала школьный колокол у себя в саду и никому не сказала. Его нашли в 1998-м под картошкой. Сейчас он звонит каждое утро в восемь. Дети его ненавидят. Как звали учительницу, никто не знает."
 
@@ -2562,8 +2579,11 @@ lessons:
                 checks:
                   - label: "пассив или se"
                     re: "\\b(fue|fueron) \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b|\\bse (construyo|hizo|abrio|fundo)\\b|\\bes (de|del)\\b"
+                    mean: [pasivo]
+                    also: 'se (constru* | hizo | hizo | abri* | fund* | cre* | pint*) | (lo|la) (hizo|hicieron|constru* | pint*) | es (de|del) | (constru|fund|pint|hiz|hac|cre)\w*'
                   - label: "когда"
                     re: "\\b(siglo|en \\d{4}|hacia|desde|hace|antes de)\\b"
+                    mean: [epoca]
                 sample: "Es una torre medieval. Fue construida en el siglo catorce."
                 sample_ru: "Это средневековая башня. Её построили в четырнадцатом веке."
             - say: "¿Y a quién pertenecía? | А кому она принадлежала?"
@@ -2588,6 +2608,8 @@ lessons:
                 checks:
                   - label: "рассказ"
                     re: "\\b(dicen|cuentan|una vez|habia|vivia|era|un dia|se dice|contaban)\\b"
+                    mean: [dijo, imperfecto, pasado]
+                    also: 'dicen | cuentan | una vez | un dia | leyenda'
                 sample: "Dicen que aquí vivía un capitán que nunca había visto el mar. Cada noche preguntaba si ya habían llegado los barcos."
                 sample_ru: "Говорят, тут жил капитан, который никогда не видел моря. Каждый вечер он спрашивал, не пришли ли корабли."
             - say: "¡Me quedo! ¿A qué hora sale el siguiente tren? | Остаюсь! Во сколько следующий поезд?"
@@ -2602,16 +2624,24 @@ lessons:
               words: [45, 155]
               sentences: 5
               checks:
-                - label: "пассив"
+                - label: 'кем и когда создано (например, fue + причастие)'
                   re: "\\bfue(ron)? \\w+(ad|id|t|ch|st|rt)(o|a|os|as)\\b"
+                  mean: [pasivo]
+                  also: 'se (constru* | hizo | abri* | fund* | cre* | pint*) | (lo|la) (hizo|hicieron|constru* | pint*) | (constru|fund|pint|hiz|cre)\w*'
                 - label: "сроки"
                   re: "\\b(desde|hasta|hacia|a partir de|durante|a lo largo de|siglo|en \\d{4})\\b"
+                  mean: [epoca]
                 - label: "событие"
                   re: "\\b(tuvo lugar|vivio|vivia|llego|llegaron|murio|lucharon|encontraron|se retiro|gano|perdio|escondio|cayo|gobernó|goberno|entro|entraron)\\b"
+                  mean: [pasado]
                 - label: "теперь"
                   any: [actualmente, ahora, hoy, "todavía", conserva]
+                  mean: [ahora]
+                  also: 'conserv* | todavia | aun'
                 - label: "обращение"
                   re: "\\b(mire|miren|fijese|suba|toque|escuche|observe|no olvide|no se vaya|acerquese|pase|siga)\\b"
+                  mean: [orden_usted, no_usted]
+                  also: 'mir* | fij* | observ* | puede* | tenga* en cuenta | presten? | imagin*'
               sample: "Delante de usted hay una puerta. No tiene casa: la casa fue destruida en 1812. La puerta fue construida hacia 1600 por un zapatero que quería parecer más rico de lo que era. A lo largo de dos siglos entraron por ella novias, soldados y un burro. En la guerra, el ejército se retiró de la ciudad y se llevó todo, menos la puerta. Actualmente no pertenece a nadie. Mire la llave: todavía está puesta. No se vaya sin abrirla."
               sample_ru: "Перед вами дверь. Дома у неё нет: дом был разрушен в 1812 году. Дверь сделал около 1600 года сапожник, который хотел казаться богаче, чем был. На протяжении двух веков через неё проходили невесты, солдаты и осёл. В войну войско отступило из города и унесло всё, кроме двери. Сейчас она никому не принадлежит. Посмотрите на ключ: он всё ещё в замке. Не уходите, не открыв её."
 

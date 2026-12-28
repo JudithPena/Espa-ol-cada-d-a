@@ -631,7 +631,7 @@ def _compose_item(it) -> dict:
     """Письмо: условия проверяет страница по тексту без регистра, знаков и ударений; «неверно» не бывает."""
     return {"q": _html(it["q"]), "format": it["format"], "words": it["words"], "sentences": it["sentences"],
             "checks": [{"label": _html(c["label"]), **{k: [plain(x) for x in c[k]] for k in ("any", "all", "starts", "if") if c[k]},
-                        **({"re": c["re"]} if c["re"] else {})} for c in it["checks"]],
+                        **({"re": c.get("page_re") or c["re"]} if c["re"] else {}), **({"ask": True} if c.get("ask") else {})} for c in it["checks"]],
             "sample": plain(it["sample"]), "sampleRu": _html(it["sample_ru"]), "explain": _html(it["explain"]),
             **({"simple": plain(it["simple"]), "simpleRu": _html(it["simple_ru"])} if it["simple"] else {}),
             **_task_meta(it.get("meta") or {})}
@@ -1223,6 +1223,7 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         "grammarSections": load_grammar_sections(grammar) if include_library else [],
         "grammarReference": load_reference() if include_library else None,
         "forms": word_forms(course),
+        "meanings": course.meanings,
         "phrases": word_phrases(course),
         "avatars": avatars() if include_library else {},
         # Навыки-конструкции (content/site/skills.yaml): повторение по интервалам и сильные/слабые темы итогов.

@@ -785,12 +785,15 @@ lessons:
               format: "¡Hola! Me llamo ... ¿Cómo te llamas?"
               words: [4, 15]
               checks:
-                - label: "есть приветствие (hola / buenos días)"
+                - label: 'есть приветствие (например, hola)'
                   any: [hola, buenos días, buenas tardes]
-                - label: "есть представление (me llamo / soy)"
+                  mean: [saludo]
+                - label: 'есть представление (например, me llamo)'
                   any: [me llamo, soy]
-                - label: "есть вопрос имени (cómo te llamas / y tú)"
+                  mean: [presentarse]
+                - label: 'есть вопрос имени (например, cómo te llamas)'
                   any: [cómo te llamas, y tú]
+                  also: 'como (te llamas|te llaman|es tu nombre|te puedo llamar) | (cual|que) es tu nombre | tu nombre | quien eres | y el tuyo | y tu'
               sample: "¡Hola! Me llamo Ana. ¿Cómo te llamas?"
               sample_ru: "Привет! Меня зовут Ана. Как тебя зовут?"
       - compose:
@@ -802,10 +805,12 @@ lessons:
               format: "Encantado / Encantada / Mucho gusto. Me llamo ..."
               words: [3, 14]
               checks:
-                - label: "есть «очень приятно» (encantado / encantada / mucho gusto)"
+                - label: 'есть «очень приятно» (например, encantado, encantada)'
                   any: [encantado, encantada, mucho gusto]
-                - label: "есть имя (me llamo / soy)"
+                  also: 'encantad[oa] | gusto | placer | me alegr(o|a) (mucho )?(de )?conocert(e|le) | que bien conocerte'
+                - label: 'есть имя (например, me llamo)'
                   any: [me llamo, soy]
+                  mean: [presentarse]
               sample: "Mucho gusto, Pablo. Me llamo Elena."
               sample_ru: "Очень приятно, Пабло. Меня зовут Елена."
 

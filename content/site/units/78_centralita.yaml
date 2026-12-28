@@ -288,6 +288,7 @@ lessons:
                   re: "\\bfue(ron)? .{1,40}? (quien(es)?|donde|cuando|l[ao]s? que|el que|como)\\b.*\\bfue(ron)? .{1,40}? (quien(es)?|donde|cuando|l[ao]s? que|el que|como)\\b"
                 - label: corriges
                   re: "\\bno\\b"
+                  also: 'no | en realidad | {verdad}'
               sample: "No fue mi tío quien se cayó a la piscina: fue mi padre. Y no fue en la boda, fue en el funeral donde pasó. Fue a mí a quien mandaron a buscar sus gafas. Las encontré antes que a mi padre."
               sample_ru: "В бассейн упал не дядя, а папа. И было это не на свадьбе, а как раз на похоронах. А за его очками послали именно меня. Очки я нашёл раньше, чем папу."
       - recap:
@@ -489,10 +490,15 @@ lessons:
               checks:
                 - label: "lo que percibes"
                   re: "\\b(percib\\w+|oig\\w+|oi\\w*|oye\\w*|se oye|veo|vi|ruido|murmull\\w+|susurr\\w+|murmur\\w+|huele)\\b"
+                  mean: [ruido]
+                  also: 'percib* | veo | vi | vei* | huel* | olia | not(o|e|aba) | sient* | sent*'
                 - label: "tu sospecha"
                   re: "\\b(sospech\\w+|presentimient\\w+|intu\\w+|creia|pensaba|pense|crei|imagin\\w+)\\b"
+                  mean: [presentir, duda]
                 - label: "la verdad"
                   re: "\\b(pero|al final|resulta|en realidad|era|eran|un dia|hasta que|ayer)\\b"
+                  mean: [verdad, final]
+                  also: 'result* | ayer'
               sample: "Cada noche, a las once, percibo un murmullo al otro lado de la pared. Mi sospecha era terrible: un banco, un túnel, un plan. Ayer le pregunté en el ascensor. Lee cuentos a su planta. Dice que con los de miedo crece menos."
               sample_ru: "Каждую ночь в одиннадцать я слышу за стеной шёпот. Подозрения у меня были ужасные: банк, туннель, план. Вчера я спросил его в лифте. Он читает сказки своему цветку. Говорит, от страшных тот растёт хуже."
       - recap:
@@ -868,10 +874,14 @@ lessons:
               checks:
                 - label: "el pretexto"
                   re: "\\b(robles|pretexto|esta|voy a ver|momento)\\b"
+                  also: 'robles | pretexto | esta | voy a ver | moment* | {pregunto} | digame | habitacion* | reserv*'
                 - label: "de qué hablan"
                   re: "\\b(tiempo|llueve|nieva|nieve|tren\\w*|perr[oa]|frio|sol|cafe|estacion|lunes)\\b"
+                  mean: [clima, transporte]
+                  also: 'tiempo | tren* | perr* | cafe | {dia_semana} | {comida} | salud'
                 - label: "lo que no se dicen"
                   re: "\\b(no (le )?(dij\\w+|dic\\w+|pregunt\\w+|cont\\w+)|silencio|call\\w+|ocult\\w+|quer[ií]a decir|pens\\w+|susurr\\w+)\\b"
+                  also: 'no (\w+ ){0,3}(dij* | dic* | pregunt* | cont* | habl* | atrev* | confes*) | silenci* | call* | ocult* | quer* decir | pens* | susurr* | en realidad | ninguno | sin decir*'
               sample: |
                 —Hotel Universo, dígame.
                 —¿Está el señor Robles?
@@ -1034,6 +1044,8 @@ lessons:
                   re: "\\b(fui|fue|fueron|fuimos|es|era|soy) .{1,40}? (quien(es)?|donde|cuando|l[ao]s? que|el que)\\b.*\\b(fui|fue|fueron|fuimos|es|era|soy) .{1,40}? (quien(es)?|donde|cuando|l[ao]s? que|el que)\\b"
                 - label: "por qué o para qué"
                   re: "\\b(porque|por|para)\\b"
+                  mean: [motivo, fin]
+                  also: 'por'
               sample: "Fui yo quien se comió el chocolate de la oficina. Fue por la noche cuando lo hice, porque de día miraban. Y fue al perro del jefe a quien eché la culpa. Desde entonces me mira. Le debo una disculpa."
               sample_ru: "Шоколад в офисе съел я. Сделал я это именно вечером, потому что днём смотрели. А свалил всё на собаку начальника. С тех пор она на меня смотрит. Я должен перед ней извиниться."
       - recap:
@@ -1358,10 +1370,14 @@ lessons:
               checks:
                 - label: "el sobre"
                   re: "\\b(remite(nte)?|destinatari[oa]|certific\\w+|apartado|sello|sobre|direccion)\\b"
+                  also: 'remit* | destinat* | certific* | apartad* | sell* | sobre | direccion | mi nombre | codigo postal | no abrir'
                 - label: "lo que hay dentro"
                   re: "\\b(dentro|foto\\w*|billete\\w*|lista|pregunt\\w+|consejo\\w*|llave\\w*|carta|dinero|dibujo)\\b"
+                  mean: [objeto]
+                  also: 'dentro | foto* | billete* | list* | pregunt* | consej* | llave* | carta | dinero | dibuj*'
                 - label: "los diez años"
                   re: "\\b(diez años|dentro de|futuro|entonces|2036|todavia|ya)\\b"
+                  also: 'diez años | dentro de | futur* | entonces | 2036 | todavia | ya | {futuro} | {ahora}'
               sample: "Destinatario: yo. Remitente: también yo, con más pelo. La mando certificada, porque me conozco: diría que no ha llegado. Dentro hay una foto de mis amigos y una lista de cosas que hoy me dan miedo. Dentro de diez años quiero reírme. Si todavía me dan miedo, hay un billete de tren."
               sample_ru: "Адресат: я. Отправитель: тоже я, только волос побольше. Посылаю заказным, потому что знаю себя: сказал бы, что не пришло. Внутри фотография друзей и список того, что сегодня меня пугает. Через десять лет хочу над ним посмеяться. А если всё ещё страшно, там лежит билет на поезд."
       - recap:
@@ -1545,10 +1561,14 @@ lessons:
               checks:
                 - label: "las normas"
                   re: "\\b(no se|se|esta (prohibido|permitido)|hay que|primero|quien|nadie|si)\\b"
+                  mean: [no_usted, no_tu, prohibido, permitido, consejo, imperativo]
+                  also: 'se (puede* | debe* | permite* | friega | recoge* | paga* | ruega | cierra) | primero | quien | nadie | si (alguien|no)'
                 - label: "el teléfono"
                   re: "\\b(telefono\\w*|movil\\w*|llamad\\w+|llam\\w+|cuelg\\w+|colg\\w+|mensaje\\w*|audio\\w*|contest\\w+)\\b"
+                  also: 'telefon* | movil* | llam* | cuelg* | cuelgu* | colg* | mensaj* | audi* | contest* | tono* | bater* | vide*'
                 - label: "la nota al margen"
                   re: "\\b(margen|nota|lapiz|debajo|firmad\\w+|contest\\w+)\\b"
+                  also: 'margen | nota* | lapiz | debajo | abajo | firmad* | contest* | anonim* | pues | escrit[oa] a mano'
               sample: "Uno. En la mesa no se contesta, aunque llame el rey. Dos. Quien mande audios de cinco minutos los escuchará en voz alta delante de todos. Tres. A partir de las diez, el móvil duerme en la cocina. Nota al margen, con otra letra: «¿Y si llama el rey a las once?»."
               sample_ru: "Первое. За столом не отвечают, даже если звонит король. Второе. Тот, кто шлёт аудио на пять минут, прослушает их вслух при всех. Третье. С десяти вечера телефон спит на кухне. Приписка на полях другим почерком: «А если король позвонит в одиннадцать?»"
       - recap:
@@ -1714,10 +1734,12 @@ lessons:
               words: [14, 85]
               sentences: 2
               checks:
-                - label: "la palabra repetida"
+                - label: 'повтор слова: un amigo amigo, un domingo domingo…'
                   re: "\\b(\\w{3,}) \\1\\b"
+                  also: '(\w{3,}) (y )?(de verdad|autentic[oa]) | (de verdad|autentic[oa]|verdader[oa]) \w+'
                 - label: "cómo es"
                   re: "\\b(es|cuando|donde|que|sin|tiene|hay|no)\\b"
+                  also: 'es | cuando | donde | que | sin | tiene | hay | no | {habito}'
               sample: "Un domingo domingo no tiene planes. Se desayuna a las once, se come a las cinco y no se sabe dónde está el móvil. Alguien dice «habría que salir» y nadie contesta. Llover, llueve. Si suena el timbre, ya es lunes."
               sample_ru: "Настоящее воскресенье — без планов. Завтракают в одиннадцать, обедают в пять, и никто не знает, где телефон. Кто-то говорит: «Надо бы выйти», — и никто не отвечает. Дождь, само собой, идёт. А если звонят в дверь — это уже понедельник."
       - recap:
@@ -1908,10 +1930,16 @@ lessons:
               checks:
                 - label: "lo que ve"
                   re: "\\b(mesa|bolsa|bolso|taza\\w*|papel\\w*|libro\\w*|billete\\w*|llave\\w*|boligrafo\\w*|migas|cafe|movil|gafas|galleta\\w*)\\b"
+                  mean: [objeto, comida, bebida]
+                  also: 'mesa | bols* | papel* | miga* | movil | galleta* | {ropa}'
                 - label: "lo que deduce"
                   re: "\\b(deduc\\w+|deduj\\w+|deduzc\\w+|supo\\w+|intuy\\w+|cree|piensa|dice|segun)\\b"
+                  mean: [presentir, duda, opinion]
+                  also: 'deduc* | deduj* | deduzc* | sup* | sab* | dic* | segun | dij* | concl* | es'
                 - label: "en qué se equivoca"
                   re: "\\b(equivoc\\w+|pero|en realidad|error|no es|no soy|falso)\\b"
+                  mean: [verdad]
+                  also: 'equivoc* | equivoqu* | pero | error* | no (es|soy|tengo|era) | fals*'
               sample: "Ve tres tazas y deduce que somos tres. Ve un libro de cocina francesa y dice que cocino. Por las llaves, intuye que tengo dos casas. Se equivoca en todo: las tazas son mías, el libro es para que no se cierre la puerta y las llaves no sé de dónde son."
               sample_ru: "Он видит три чашки и делает вывод, что нас трое. Видит книгу о французской кухне и говорит, что я готовлю. По ключам чует, что у меня два дома. Ошибся во всём: чашки все мои, книга держит дверь, чтобы не закрывалась, а от чего ключи, я и сам не знаю."
       - recap:
@@ -2317,8 +2345,11 @@ lessons:
                   re: "\\bvaleria\\b"
                 - label: "una duda o una sospecha"
                   re: "\\b(sospech\\w+|intu\\w+|presentimient\\w+|quiza|a lo mejor|deduc\\w+|deduj\\w+|suposicion|pregunt\\w+|debe de|sabe)\\b"
+                  mean: [presentir, duda]
+                  also: 'deduc* | deduj* | supos* | pregunt* | sab* | sup*'
                 - label: "el nombre o el cable"
                   re: "\\b(nombre|adela|cable|abuela|reloj)\\b"
+                  also: 'nombre* | adela | cable* | abuel* | reloj | llam* | telefon* | joaquin'
               sample: "Pilar piensa que cincuenta años son pocos para olvidar un nombre. Se dice que hay muchas Adelas. No se lo cree. Valeria está sentada en la escalera, al lado de la gallina. Ha intuido algo: Pilar no preguntó quién era Adela. Todo el mundo habría preguntado."
               sample_ru: "Пилар думает, что пятидесяти лет мало, чтобы забыть имя. Говорит себе, что Адел на свете много. И не верит. Валерия сидит на лестнице рядом с курицей. Она кое-что почуяла: Пилар не спросила, кто такая Адела. А спросил бы любой."
       - recap:
@@ -2473,10 +2504,15 @@ lessons:
                   re: "\\b(pilar|joaquin|señorita|digame|robles)\\b"
                 - label: "el recuerdo"
                   re: "\\b(via|perra|telegrama|carta|1969|años|lunes|tren\\w*|habitacion)\\b"
+                  mean: [recuerdo]
+                  also: 'via | perr* | telegram* | carta* | 1969 | años | {dia_semana} | tren* | habitacion*'
                 - label: "lo que cambia"
                   re: "\\b(ahora|ya no|esta vez|por primera vez|por fin|verdad|nunca)\\b"
-                - label: "una frase con luz o repetida"
+                  mean: [ahora]
+                  also: 'ya no | esta vez | por primera vez | por fin | verdad | nunca | sin (pretexto|excusa)*'
+                - label: 'выделенная мысль или повтор слова: fue usted quien…, un lunes lunes…'
                   re: "\\b((fue|es|era|fui|soy) .{1,40}? (quien|donde|cuando|l[ao]s? que|el que)|(\\w{4,}) \\4)\\b"
+                  also: '(fue|es|era|fui|soy|fuiste|eras) (\w+ ){1,8}?(quien|donde|cuando|l[ao]s? que|el que|por quien|como) | {conclusion}'
               sample: |
                 —Hotel Universo, dígame.
                 —¿Está Pilar?
@@ -2701,8 +2737,11 @@ lessons:
                 checks:
                   - label: "se oye mal"
                     re: "\\b(se corta|cort\\w+|oig\\w+|oye|ruido|repet\\w+|perdon\\w*)\\b"
+                    also: 'se corta | cort* | oig* | oy* | ruid* | repet* | repit* | perdon* | como dice | mal | entiend* | {pedir_repetir}'
                   - label: "la fecha"
                     re: "\\b(seis|junio|dia|fecha|16|6|dieciseis)\\b"
+                    mean: [mes]
+                    also: 'seis | dia | fecha | cuando | \d+ | dieciseis | diecis* | {cuando_sera}'
                 sample: "Perdone, se corta. ¿Ha dicho el seis o el dieciséis de junio?"
                 sample_ru: "Простите, прерывается. Вы сказали шестого или шестнадцатого июня?"
             - say: "¡El seis! Para mis padres y para los de él. En pisos distintos. | Шестого! Для моих родителей и для его родителей. На разных этажах."
@@ -2713,8 +2752,11 @@ lessons:
                 checks:
                   - label: "el apellido"
                     re: "\\b(apellido|nombre|llama|nombre de quien)\\b"
+                    also: 'apellid* | nombre* | llam* | quien'
                   - label: "que lo deletree"
                     re: "\\b(deletre\\w+|letra\\w*|escrib\\w+)\\b"
+                    mean: [pedir_repetir]
+                    also: 'deletre* | letra* | escrib* | con (b|v|h|ll|y|j|g)'
                 sample: "En pisos distintos, apuntado. ¿Me dice su apellido? ¿Me lo deletrea, por favor?"
                 sample_ru: "На разных этажах, записал. Как ваша фамилия? Продиктуете по буквам?"
             - say: "Vidal: uve, i, de, a, ele. ¡Tengo que irme, cortan la tarta! | Видаль: «вэ», «и», «дэ», «а», «эль». Мне пора, торт режут!"
@@ -2725,6 +2767,7 @@ lessons:
                 checks:
                   - label: "dos habitaciones"
                     re: "\\b(dos)\\b"
+                    also: 'dos | un par'
                   - label: "la fecha"
                     re: "\\b(seis|6)\\b"
                   - label: "los pisos"
@@ -2781,14 +2824,21 @@ lessons:
               checks:
                 - label: "quién era"
                   re: "\\b(mi (abuel[oa]|bisabuel[oa]|ti[oa]|padre|madre|vecin[oa])|se llamaba|un (hombre|señor)|una (mujer|señora)|don|doña)\\b"
+                  mean: [familia, persona, profesion]
+                  also: 'se llamaba | un (hombre|señor) | una (mujer|señora) | don | doña'
                 - label: "qué hacía"
                   re: "\\b\\w+(aba|aban|ia|ian)\\b.*\\b\\w+(aba|aban|ia|ian)\\b"
+                  also: '{imperfecto}'
+                  times: 2
                 - label: "algo que pasó una vez"
                   re: "\\b(una (noche|vez|mañana|tarde)|un (dia|lunes|martes|miercoles|jueves|viernes|sabado|domingo)|aquel(la)?)\\b"
+                  mean: [cuando_paso, giro]
                 - label: "una frase con luz"
                   re: "\\b(fue|era|eran|fueron|es) .{1,45}? (quien(es)?|donde|cuando|l[ao]s? que|el que)\\b"
                 - label: "cómo desapareció"
                   re: "\\b(desapareci\\w+|ya no|hoy|ahora|ultim[oa]|cerr\\w+|jubil\\w+|dej\\w+ de)\\b"
+                  mean: [ahora, final]
+                  also: 'desaparec* | ya no | ultim[oa]s? | cerr* | jubil* | dej* de | sustitu* | nadie'
               sample: |
                 El hombre de las llaves
                 Mi bisabuelo Fermín era sereno en Madrid. Trabajaba de noche, con un bastón y ochenta llaves. Si volvías tarde y no podías entrar, dabas dos palmadas en la calle. A lo lejos, una voz contestaba: «¡Va!». Era él quien abría los portales, y era él quien sabía a qué hora volvía cada vecino. No lo contaba. Se limitaba a dar las buenas noches.
@@ -3065,6 +3115,8 @@ lessons:
                     re: "\\buniverso\\b"
                   - label: "la palabra"
                     re: "\\b(digame|diga|buenas)\\b"
+                    mean: [saludo]
+                    also: 'dig(a|ame) | habla | en que puedo'
                 sample: "Hotel Universo, dígame."
                 sample_ru: "Отель «Универсо», слушаю вас."
             - say: "Perdone. Creo que… ¿Está el señor Robles? | Простите. Мне кажется… Сеньор Роблес у себя?"
@@ -3075,6 +3127,7 @@ lessons:
                 checks:
                   - label: "vas a ver"
                     re: "\\b(voy a ver|un momento|espere|miro|mirar|busc\\w+)\\b"
+                    also: 'voy a \w+ | (un|dame un|deme un) (momento|segundo|minuto) | esper* | mir* | busc* | consult* | comprob* | compruebo | no cuelgue | enseguida | ahora'
                 sample: "Un momento, por favor. Voy a ver."
                 sample_ru: "Минутку, пожалуйста. Сейчас посмотрю."
             - say: "Tarda usted lo mismo que ella. | Вы ищете столько же, сколько она."
@@ -3087,6 +3140,7 @@ lessons:
                     re: "\\b(41|cuarenta y uno|cuarenta y una|habitacion)\\b"
                   - label: "quién la ha escrito"
                     re: "\\b(pilar|ella)\\b"
+                    also: 'pilar | ella | {persona}'
                 sample: "Hay una reserva para el señor Robles: habitación cuarenta y uno. Fue Pilar quien la escribió."
                 sample_ru: "Для сеньора Роблеса есть бронь: номер сорок один. Вписала её именно Пилар."
             - say: "¿La cuarenta y uno? Ese hotel tiene cuarenta. | Сорок первый? В том отеле их сорок."
@@ -3257,8 +3311,10 @@ lessons:
                 checks:
                   - label: "se corta"
                     re: "\\b(cort\\w+|oig\\w+|oye|ruido|entiend\\w+|entendido)\\b"
+                    also: 'cort* | oig* | oy* | ruid* | entiend* | entendid* | escuch* | mal | cobertura'
                   - label: "que lo repita"
                     re: "\\b(repet\\w+|repit\\w+|despacio|otra vez)\\b"
+                    mean: [pedir_repetir]
                 sample: "Señor García, se corta. ¿Me lo puede repetir más despacio?"
                 sample_ru: "Сеньор Гарсия, связь прерывается. Можете повторить помедленнее?"
             - say: "¡Que la cita del jueves no es para el perro! El anillo de mi mujer… ¡tengo otro túnel! | Приём в четверг не для собаки! Кольцо моей жены… сейчас снова туннель!"
@@ -3269,8 +3325,12 @@ lessons:
                 checks:
                   - label: "el animal"
                     re: "\\b(loro|perro|animal|quien)\\b"
+                    mean: [animal]
+                    also: 'quien | que'
                   - label: "la hora"
                     re: "\\b(cinco|siete|hora|17)\\b"
+                    mean: [hora]
+                    also: '17 | hora* | cuando'
                 sample: "Entonces, ¿la cita es para el loro? ¿A las cinco o a las siete?"
                 sample_ru: "Так приём для попугая? В пять или в семь?"
             - say: "¡A las cinco! Fue el loro quien se comió el anillo. El perro solo lo animaba. Dígaselo a la doctora. | В пять! Кольцо съел попугай. Собака его только подбадривала. Скажите доктору."
@@ -3281,8 +3341,11 @@ lessons:
                 checks:
                   - label: "su mujer"
                     re: "\\b(mujer|esposa|señora|ella)\\b"
+                    mean: [persona]
+                    also: 'ella'
                   - label: "qué dices"
                     re: "\\b(dig\\w+|decir\\w*|dic\\w+|contest\\w+|cuent\\w+|hac\\w+)\\b"
+                    also: 'dig* | dec* | dic* | contest* | cuent* | hac* | hag* | respond* | mient* | verdad'
                 sample: "Entendido. ¿Y qué le digo a su mujer si llama?"
                 sample_ru: "Понял. А что сказать вашей жене, если она позвонит?"
             - say: "Límitese a decir que todo va bien. Mi número es el seis, seis, cero… ¡túnel! ¡Ya llamo yo! | Скажите только, что всё хорошо. Мой номер шесть, шесть, ноль… туннель! Я сам перезвоню!"
@@ -3302,8 +3365,11 @@ lessons:
                     re: "\\bgarcia\\b"
                   - label: "la cita"
                     re: "\\b(jueves|cinco|cita)\\b"
+                    mean: [hora, dia_semana]
+                    also: 'cita*'
                   - label: "el cambio"
                     re: "\\b(loro|no es para|cambi\\w+)\\b"
+                    also: 'lor* | no es para | cambi* | en realidad | anillo | {verdad}'
                 sample: "Ha llamado el señor García. La cita del jueves a las cinco no es para el perro: es para el loro."
                 sample_ru: "Звонил сеньор Гарсия. Приём в четверг в пять не для собаки, а для попугая."
             - say: "¿El perro se ha comido otro anillo? | Собака съела ещё одно кольцо?"
@@ -3322,10 +3388,15 @@ lessons:
                 checks:
                   - label: "lo que pide"
                     re: "\\b(pide|ha pedido|quiere|dice)\\b"
+                    mean: [pedir_que]
+                    also: 'pid* | ped* | quier* | dic* | necesit*'
                   - label: "todo bien"
                     re: "\\b(bien|nada)\\b"
+                    mean: [calma]
+                    also: 'bien | nada'
                   - label: "el dato que falta"
                     re: "\\b(numero|telefono|falta|tunel)\\b"
+                    also: 'numer* | telefon* | falt* | tunel | no (dejo|dijo|me dio|tengo|sabemos)'
                 sample: "Pide que le digamos que todo va bien. Me falta su número: se cortó en un túnel. Dice que llama él."
                 sample_ru: "Просит сказать ей, что всё хорошо. Не хватает его номера: связь прервалась в туннеле. Говорит, перезвонит сам."
             - say: "Mentir, no mentimos: el loro está muy bien. Es el anillo el que lo pasa mal. | Врать мы не врём: попугай чувствует себя прекрасно. Плохо сейчас кольцу."
@@ -3348,8 +3419,11 @@ lessons:
                   re: "\\b(loro)\\b.*\\banillo\\b|\\banillo\\b.*\\bloro\\b"
                 - label: "qué pide"
                   re: "\\b(pide|quiere|ha pedido|pidio)\\b"
+                  mean: [pedir_que]
+                  also: 'pid* | ped* | quier* | quer* | necesit*'
                 - label: "qué falta"
                   re: "\\b(falta|numero|telefono|no (sabemos|tengo|tenemos))\\b"
+                  also: 'falt* | numer* | telefon* | no (sabemos|tengo|tenemos|dejo|dio|me \w+)'
               sample: "Nota: ha llamado el señor García, desde un tren. La cita del jueves a las cinco no es para el perro, sino para el loro. Fue el loro quien se comió el anillo de su mujer. Pide que, si llama ella, le digamos solo que todo va bien. Falta su número: se cortó en un túnel. Llamará él. No dejéis más anillos cerca del loro."
               sample_ru: "Записка: звонил сеньор Гарсия, из поезда. Приём в четверг в пять не для собаки, а для попугая. Кольцо его жены съел именно попугай. Он просит: если она позвонит, сказать только, что всё хорошо. Не хватает его номера: связь прервалась в туннеле. Перезвонит сам. Не оставляйте рядом с попугаем других колец."
       - recap:
