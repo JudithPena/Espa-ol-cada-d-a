@@ -88,7 +88,7 @@ def test_dialogue_example_keeps_russian_out_of_spanish():
     """Пример-диалог делится посередине: испанские реплики — в пример, русские — в перевод (просьба автора, 28 декабря 2026)."""
     from espanol.course import split_example
     assert split_example("— ¿Puedo pasar? — Por supuesto. — Можно войти? — Конечно.", "t") == (
-        "— ¿Puedo pasar? — Por supuesto.", "— Можно войти? — Конечно.")
+        "¿Puedo pasar? — Por supuesto.", "Можно войти? — Конечно.")
     assert split_example("¿Qué tal? — Vamos tirando. — Как дела? — Потихоньку.", "t") == (
         "¿Qué tal? — Vamos tirando.", "Как дела? — Потихоньку.")
     assert split_example("«Casa» es un sustantivo. — «Casa» — существительное.", "t") == (

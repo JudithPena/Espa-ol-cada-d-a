@@ -323,8 +323,8 @@ def split_example(text: str, where: str) -> tuple[str, str]:
     half = len(parts) // 2
     if (len(parts) > 2 and len(parts) % 2 == 0 and not any(_CYRILLIC.search(p) for p in parts[:half])
             and all(_CYRILLIC.search(p) for p in parts[half:])):
-        es, ru = " — ".join(parts[:half]), " — ".join(parts[half:])
-        return es, "— " + ru if es.startswith("— ") else ru
+        # Тире первой реплики не нужно: фраза и перевод показываются и строкой «испанский — русский».
+        return " — ".join(parts[:half]).removeprefix("— "), " — ".join(parts[half:])
     return split_pair(text, where)
 
 
