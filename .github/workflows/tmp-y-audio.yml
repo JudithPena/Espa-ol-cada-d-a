@@ -1,0 +1,38 @@
+name: Временная проверка звука «y»
+# Только для рабочей ветки: пробует варианты текста для союза «y» и печатает записи в лог. В основную ветку не попадает.
+on:
+  push:
+    branches: ["claude/audio-conjunction-y-aqzyov"]
+    paths: [".github/workflows/tmp-y-audio.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Записи
+        run: |
+          cat > probe.py <<'PY'
+          import asyncio, base64, json
+          from pathlib import Path
+          from espanol.site_audio import F1, F2, M, _synth
+          texts = {F1: ["y", "y,", "Y,", "i", "i,", "I,", "hi", "í", "i griega", "e", "u", "a", "sí"],
+                   M: ["¿Y", "¿y", "Y", "¡Y", "i", "I", "¿I", "¿i", "¡I", "hi", "í", "i griega", "e", "u", "a", "sí"],
+                   F2: ["«Y", "¿Y?", "i", "«I", "¿I?", "hi", "í", "i griega", "e", "u", "a", "sí"],
+                   M + "@-22Hz": ["¿Y?", "¿I?"], M + "@+11Hz": ["¿Y?", "¿I?"]}
+          async def main():
+              sem = asyncio.Semaphore(4)
+              jobs = [(v, t) for v, ts in texts.items() for t in ts]
+              async def one(n, v, t):
+                  p = Path(f"p{n}.mp3")
+                  ok = await _synth(t, v, p, sem)
+                  print("CLIP " + json.dumps([v, t, base64.b64encode(p.read_bytes()).decode() if ok else None]), flush=True)
+              await asyncio.gather(*(one(n, v, t) for n, (v, t) in enumerate(jobs)))
+          asyncio.run(main())
+          PY
+          PYTHONPATH=. python probe.py
