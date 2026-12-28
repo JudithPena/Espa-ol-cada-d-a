@@ -82,3 +82,21 @@ def test_input_hint_does_not_show_the_answer():
                 shown = f" {words(counting.sub('', hint))} "
                 bad += [f"{lesson.id}: {hint} => {a}" for a in answers if words(a) and f" {words(a)} " in shown]
     assert not bad, "\n".join(bad)
+
+
+def test_dialogue_example_keeps_russian_out_of_spanish():
+    """Пример-диалог делится посередине: испанские реплики — в пример, русские — в перевод (просьба автора, 28 декабря 2026)."""
+    from espanol.course import split_example
+    assert split_example("— ¿Puedo pasar? — Por supuesto. — Можно войти? — Конечно.", "t") == (
+        "— ¿Puedo pasar? — Por supuesto.", "— Можно войти? — Конечно.")
+    assert split_example("¿Qué tal? — Vamos tirando. — Как дела? — Потихоньку.", "t") == (
+        "¿Qué tal? — Vamos tirando.", "Как дела? — Потихоньку.")
+    assert split_example("«Casa» es un sustantivo. — «Casa» — существительное.", "t") == (
+        "«Casa» es un sustantivo.", "«Casa» — существительное.")
+    assert split_example("La nariz es un rasgo de familia. — Нос — семейная черта.", "t") == (
+        "La nariz es un rasgo de familia.", "Нос — семейная черта.")
+    # Во всём курсе перевод примера не начинается с испанской реплики и не прячет её между русскими.
+    quoted, spanish = re.compile("«[^»]*»"), re.compile(r"(?:^|[.?!…]\s|— )[¿¡]?[A-Za-zÁÉÍÓÚÑáéíóúñ][a-záéíóúñ][^А-Яа-яЁё]*[.?!…](?:\s|$)")
+    bad = [f"{lesson.id}: {item.es}: {item.example.ru}" for unit in load_course("content/site").units for lesson in unit.lessons
+           for item in lesson.vocab if item.example and spanish.search(quoted.sub("", item.example.ru))]
+    assert not bad, bad

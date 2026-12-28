@@ -314,6 +314,20 @@ def split_pair(text: str, where: str, sep: str = " — ") -> tuple[str, str]:
     return left.strip(), right.strip()
 
 
+_CYRILLIC = re.compile("[а-яё]", re.I)
+
+
+def split_example(text: str, where: str) -> tuple[str, str]:
+    """«испанский — русский»; у диалога «— ¿Vienes? — Depende. — Придёшь? — Смотря как.» граница посередине."""
+    parts = str(text).strip().split(" — ")
+    half = len(parts) // 2
+    if (len(parts) > 2 and len(parts) % 2 == 0 and not any(_CYRILLIC.search(p) for p in parts[:half])
+            and all(_CYRILLIC.search(p) for p in parts[half:])):
+        es, ru = " — ".join(parts[:half]), " — ".join(parts[half:])
+        return es, "— " + ru if es.startswith("— ") else ru
+    return split_pair(text, where)
+
+
 def _as_list(value: Any) -> list[str]:
     if value is None:
         return []
@@ -400,7 +414,7 @@ def parse_vocab(raw: Any, where: str) -> VocabItem:
     if isinstance(ex, dict):
         example = Example(str(ex["es"]).strip(), str(ex["ru"]).strip())
     elif ex:
-        example = Example(*split_pair(ex, f"{where}, пример к {es!r}"))
+        example = Example(*split_example(ex, f"{where}, пример к {es!r}"))
     return VocabItem(
         es=es,
         ru=ru,
