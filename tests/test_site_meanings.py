@@ -120,5 +120,6 @@ def test_unknown_meaning_and_question_mark(tmp_path):
 def test_page_gets_every_meaning_once(site):
     data = site_data(site, load_cards(ROOT / "content"))
     assert set(data["meanings"]) == set(MEANINGS)
-    used = {n for row in re.findall(r"\{([a-z_]+)\}", json.dumps(data["lessons"], ensure_ascii=False)) for n in [row]}
-    assert used and used <= set(MEANINGS)
+    rules = re.findall(r'"re": "((?:[^"\\]|\\.)*)"', json.dumps(data["lessons"], ensure_ascii=False))
+    used = {name for rule in rules for name in re.findall(r"\{([a-z_]+)\}", rule)}
+    assert len(used) > 100 and used <= set(MEANINGS)
