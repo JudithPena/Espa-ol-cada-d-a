@@ -17,6 +17,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import shutil
 from pathlib import Path
 
@@ -153,6 +154,9 @@ MAX_SPOKEN = 16      # обычный перечень ответов — все
 MANY_SPOKEN = 6      # перечень длиннее MAX_SPOKEN (шаблон) — только первые
 
 
+_LONE_Y = re.compile(r"[\W_]*[yY][\W_]*")   # «y», «Y», «¿Y», «y,», «¿Y?»
+
+
 def _spoken(answers: list) -> list:
     return answers if len(answers) <= MAX_SPOKEN else answers[:MANY_SPOKEN]
 
@@ -163,6 +167,16 @@ def _clean(text) -> str:
 
 def _voice(text: str) -> str:
     return VOICES[int(hashlib.sha1(text.encode()).hexdigest(), 16) % len(VOICES)]
+
+
+def _synth_text(text: str) -> str:
+    """Что отдать синтезатору: одиночное «y» он читает названием буквы («i griega»), а на сайте это союз [i].
+
+    Ключ для страницы остаётся «y». Буква в алфавите записана словами «i griega» и «ye», её это не касается.
+    """
+    if _LONE_Y.fullmatch(text):
+        return text.replace("y", "i").replace("Y", "I")
+    return text
 
 
 def _spanish(text: str) -> bool:
@@ -241,7 +255,7 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
         text = _clean(text)
         # Только то, в чём есть латиница: русская плитка «пиво» из «¿Cómo se dice «пиво»…?» испанским голосом не читается.
         if text and any("a" <= ch.lower() <= "z" or ch in "áéíóúüñÁÉÍÓÚÜÑ" for ch in text):
-            out.setdefault(key or text, (text, voice or _voice(text)))
+            out.setdefault(key or text, (_synth_text(text), voice or _voice(text)))
 
     def cards(items):
         for c in items or []:
