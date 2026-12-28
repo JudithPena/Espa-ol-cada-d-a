@@ -22,7 +22,7 @@ if (manual(chosen[0])) { console.error('карты A0–A1 написаны вр
 const run = context(data);
 run(SIG_CODE);
 
-const strip = s => String(s ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
+const strip = s => String(s ?? '').replace(/ <small class="cmd">.*?<\/small>/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
 const cut = (s, n = 90) => { s = strip(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; };
 const SECONDS = {theory: 30, word: 15, mc: 20, write: 35, build: 30, match: 40, sort: 40, mf: 40, compose: 90, chatlog: 30};
 const KIND = {mc: 'выбор', write: 'ввод', build: 'сборка', compose: 'письмо'};

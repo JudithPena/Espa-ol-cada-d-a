@@ -39,6 +39,8 @@ html[data-theme=dark] :is([data-lesson-view],.result) { --stage:#13294f; }
 [data-lesson-view] .ptop .bar i { display:block; min-width:14px; height:100%; border-radius:0 9px 9px 0; background:var(--accent); }
 
 [data-lesson-view] .kicker { display:block; font-size:15px; font-weight:750; line-height:1.4; letter-spacing:0; text-transform:none; color:var(--accent); }
+/* Перевод рядом с новой испанской командой: «Escucha послушайте» (content/site/commands.yaml). */
+[data-lesson-view] .kicker .cmd { margin-inline-start:4px; font-size:14px; font-weight:500; color:var(--l-soft,var(--muted)); }
 [data-lesson-view] .pbody h2 { font-size:clamp(22px,2.6vw,28px); line-height:1.25; text-wrap:balance; }
 [data-lesson-view] .prompt { gap:14px; }
 [data-lesson-view] .prompt .q { font:750 22px/1.35 var(--body); text-wrap:pretty; }

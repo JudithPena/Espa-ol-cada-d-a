@@ -661,6 +661,28 @@ test('listening step without its own question says what to do', () => {
   assert.doesNotMatch(body(5), /Выберите перевод\./);
 });
 
+test('Spanish commands come in step by step and still say what to do', () => {
+  // Просьба автора (28 декабря 2026): слова темы «Язык занятий» становятся заголовками заданий постепенно, content/site/commands.yaml.
+  const run = context(site, {speech: true});
+  const at = unit => run(`LESSONS.findIndex(L => L.unit === ${unit})`);
+  const texts = unit => J(run, `practiceTexts(${at(unit)})`);
+  assert.equal(texts(8).recall, 'Напишите по-испански');
+  assert.match(texts(16).recall, /^Escribe en español <small class="cmd">напишите по-испански<\/small>$/);
+  assert.equal(texts(17).recall, 'Escribe en español');
+  assert.equal(texts(23).fill, 'Заполните пропуск');
+  assert.equal(texts(25).fill, 'Completa la frase');
+  assert.equal(texts(41).pairs, 'Relaciona las parejas');
+  assert.equal(texts(59).ask, '¿Cómo se dice «{}»?');
+  assert.deepEqual(texts(68), J(run, 'PRACTICE_ES'));
+  const body = (unit, step) => run(`S = newSession({kind: "review", pool: [], steps: [{li: ${at(unit)}, ...${JSON.stringify(step)}}]}); S.state = null; playerView()`);
+  const gap = {type: 'write', q: 'El taxi es ___.', a: ['amarillo'], title: 'Escribe <small class="cmd">напишите</small>', chars: true};
+  assert.match(body(12, gap), /Escribe <small class="cmd">напишите<\/small> · Заполните пропуск/, 'одно слово «Escribe» не говорит, что вставить');
+  assert.doesNotMatch(body(12, {...gap, title: 'Escribe la palabra que falta'}), /Заполните пропуск/);
+  const hear = {type: 'mc', mode: 'choose', say: 'Hola.', plain: ['Привет.', 'Пока.'], options: ['Привет.', 'Пока.'], correct: 0, title: 'Escucha'};
+  assert.match(body(12, hear), /Выберите перевод\./);
+  assert.doesNotMatch(body(35, {...hear, title: 'Escucha y elige la traducción'}), /Выберите перевод\./);
+});
+
 test('the Spanish phrase and its Russian text stand on separate lines', () => {
   const run = context(site);
   const view = (q, explain = '') => run(`taskHTML(${JSON.stringify({q, explain})})`);
@@ -1459,7 +1481,8 @@ test('word recall: a plain instruction, the translation and the picture (or a gr
   const step = (word, level, variant = 0) => J(run, `practicePrompt(${word}, ${variant}, ${at(level)})`);
   assert.equal(step(w, 'A0').title, 'Напишите по-испански с артиклем');
   assert.equal(step(w, 'A0').q, 'кофе; кафе');
-  assert.equal(step(w.replaceAll('el café', 'juntar'), 'B1').title, 'Напишите по-испански');
+  // В первой теме B1 рядом с испанской командой — перевод (content/site/commands.yaml).
+  assert.equal(step(w.replaceAll('el café', 'juntar'), 'B1').title, 'Escribe en español <small class="cmd">напишите по-испански</small>');
   assert.equal(step(w, 'B2').q, '¿Cómo se dice «кофе; кафе»? (con el o la)');
   // Диктант без звука превращается в то же задание.
   const silent = J(run, `altStep(practicePrompt({...${w}, img: "i/x.webp"}, 1, ${at('A0')}))`);
@@ -1901,8 +1924,9 @@ test('A2 project needs destination, date and company; natural sentence orders ar
 
 test('Listening series use independent alternatives with equivalent sound-off tasks',()=>{
   let count=0,series=0;
-  for(const l of site.lessons){
-    const tasks=l.blocks.filter(b=>['Послушайте и выберите перевод','Впишите слово из записи','Узнайте слово на слух'].includes(b.title)).flatMap(b=>b.items);
+  // Тренировки на слух: выбор по записи и пропуск в услышанной фразе (заголовки меняются по расписанию commands.yaml).
+  for(const l of site.lessons.filter(l=>/\/escucha_/.test(l.id))){
+    const tasks=l.blocks.filter(b=>['choose','write'].includes(b.t)&&b.items.every(it=>it.say&&(b.t==='choose'||it.q))).flatMap(b=>b.items);
     if(!tasks.length)continue;
     series++;
     const hist=[];

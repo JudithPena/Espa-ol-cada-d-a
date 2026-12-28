@@ -482,7 +482,12 @@ const PRACTICE_RU = {pairs:"Найдите пары по памяти", gap:"В�
   recall:"Напишите по-испански", recallArticle:"Напишите по-испански с артиклем", ask:"{}", article:"", format:"По-испански", fill:"Заполните пропуск"};
 const PRACTICE_ES = {pairs:"Relaciona de memoria", gap:"Completa con la palabra de la tarjeta", build:"Ordena la expresión", hear:"Escucha y escribe",
   recall:"Escribe de memoria", recallArticle:"Escribe de memoria", ask:"¿Cómo se dice «{}»?", article:" (con el o la)", format:"en español", fill:"Completa la frase"};
-const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES : PRACTICE_RU;
+// До B2 испанские заголовки приходят по расписанию (content/site/commands.yaml): [[с какой темы, {задание: заголовок}], …].
+const CARD_TEXTS = COURSE.cardTexts || [];
+const practiceTexts = li => ["B2","C1"].includes(levelOf(li)) ? PRACTICE_ES
+  : {...PRACTICE_RU, ...CARD_TEXTS.findLast(([unit]) => unit <= LESSONS[li]?.unit)?.[1]};
+// Мелкий перевод рядом с новой командой («Escucha <small>послушайте</small>») — подсказка, а не сам заголовок.
+const bareTitle = title => (title || "").replace(/ <small class="cmd">.*?<\/small>/g, "");
 // Артикль в пропуск не пишем: он стоит в фразе (решение автора), «La ___ es grande», а не «___ es grande».
 const GAP_ARTICLE = /^(?:el|la|los|las|un|una|unos|unas) (?=\S)/i;
 // Карточка-фраза в сборке: из её других верных переводов берём те, что складываются из тех же плиток
@@ -1007,7 +1012,7 @@ const kickerOf = (st, fallback) => st.chat ? `<span class="kicker">💬 ${st.cha
 // не говорит, что делать с записью (просьба автора, 27 декабря 2026). Вариант «Нет возможности слушать» берёт свой вопрос.
 function listenTask(st, fallback) {
   if (!st.say || st.q) return "";
-  const t = (st.chat ? "" : st.title || fallback || "").toLowerCase();
+  const t = (st.chat ? "" : bareTitle(st.title) || fallback || "").toLowerCase();
   let text;
   if (st.type === "write") {
     if (/напишите|запишите|escribe/.test(t)) return "";
@@ -1021,11 +1026,11 @@ function listenTask(st, fallback) {
 }
 // Ввод с пропуском «___»: если заголовок не говорит, что делать, к нему добавляется «Заполните пропуск»
 // (у карточек слов заголовка нет вовсе — тогда это и есть заголовок). Просьба автора, 27 декабря 2026.
-const FILL_VERB = /вставьте|впишите|напишите|запишите|поставьте|дополните|допишите|заполните|восстановите|образуйте|согласуйте|completa|escribe|rellena|\bpon\b/i;
+const FILL_VERB = /вставьте|впишите|напишите|запишите|поставьте|дополните|допишите|заполните|восстановите|образуйте|согласуйте|completa|escribe \p{L}|rellena|\bpon\b/iu;
 function gapTitle(st) {
   if (st.type !== "write" || st.say || !String(st.q || "").includes("___")) return null;
   const shown = st.bare && !st.review && !st.mission ? "" : st.title || "";
-  if (FILL_VERB.test(shown)) return null;
+  if (FILL_VERB.test(bareTitle(shown))) return null;   // одно «Escribe» не говорит, что вставить
   const fill = (st.li != null && LESSONS[st.li] ? practiceTexts(st.li) : PRACTICE_RU).fill;
   return shown ? `${shown} · ${fill}` : fill;
 }

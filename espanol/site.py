@@ -1205,6 +1205,8 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         data["words"] = carried + data["words"]
         carried = []
         lessons.append(data)
+    if course.commands:
+        course.commands.apply(lessons)
     grammar = load_grammar() if include_library else []
     return {
         "title": course.title,
@@ -1225,6 +1227,8 @@ def site_data(course: Course, cards: dict[str, WordCard], units: set[int] | None
         "avatars": avatars() if include_library else {},
         # Навыки-конструкции (content/site/skills.yaml): повторение по интервалам и сильные/слабые темы итогов.
         "skills": {tag: {"title": plain(sk["title"]), "lesson": sk["lesson"]} for tag, sk in course.skills.items()},
+        # Испанские заголовки заданий к карточкам слов по темам (content/site/commands.yaml).
+        "cardTexts": course.commands.card_texts([u.number for u in course.units if u.level < "B2"]) if course.commands else [],
     }
 
 

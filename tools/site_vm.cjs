@@ -27,7 +27,7 @@ d = site_data(load_course("content/site"), load_cards("content"), units=${spec},
 for L in d["lessons"]:
     for w in L["words"]:
         w.pop("img", None)
-print(json.dumps({k: d[k] for k in ("lessons", "units", "skills", "forms") if k in d}, ensure_ascii=False))
+print(json.dumps({k: d[k] for k in ("lessons", "units", "skills", "forms", "cardTexts") if k in d}, ensure_ascii=False))
 `], {cwd: ROOT, maxBuffer: 256 * 1024 * 1024}).toString());
 }
 

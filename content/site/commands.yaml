@@ -1,0 +1,220 @@
+# Расписание испанских заданий: с какой темы вместо русского заголовка упражнения стоит испанский.
+# Решение автора 28 декабря 2026: слова темы A0 «Язык занятий» вводятся в заголовки постепенно, к B2 ученик их уже знает.
+# Правила и как менять — раздел «Испанские заголовки» в docs/site_lessons_guide.md. Применяет espanol/commands.py при сборке:
+# в темах (units/*.yaml) заголовок остаётся русским, на сайте показывается испанский. Числа — номера тем (поле number).
+
+# Перевод рядом с командой: в теме, где она появилась, и в первой теме уровня.
+gloss_units: [9, 24, 43]
+gloss:
+  Traduce: переведите
+  Responde: ответьте
+  "¿Cómo se dice?": как это сказать?
+  Escucha: послушайте
+  Escribe: напишите
+  Escribe en español: напишите по-испански
+  Escucha y escribe: послушайте и напишите
+  Escucha y escribe la palabra: послушайте и напишите слово
+  Lee y responde: прочитайте и ответьте
+  Escucha y responde: послушайте и ответьте
+  Completa la frase: дополните фразу
+  Completa y traduce: дополните и переведите
+  Escribe con artículo: напишите с артиклем
+  Escucha y elige: послушайте и выберите
+  Elige la respuesta: выберите ответ
+  Elige la palabra: выберите слово
+  Ordena la frase: соберите фразу
+  Ordena la expresión: соберите выражение
+  Escucha y elige la traducción: послушайте и выберите перевод
+  Escucha y elige la palabra: послушайте и выберите слово
+  Elige la forma: выберите форму
+  Pon el verbo en la forma correcta: поставьте глагол в нужную форму
+  Relaciona las parejas: соедините пары
+  Escribe la palabra que falta: впишите пропущенное слово
+  Escucha y escribe la palabra que falta: послушайте и впишите пропущенное слово
+  "¿Qué palabra falta?": какого слова не хватает?
+  Recuerda la palabra: вспомните слово
+  Recuerda: вспомните
+  "¿Qué falta?": чего не хватает?
+  Escucha y completa la frase: послушайте и дополните фразу
+  "¿Qué has entendido?": что вы поняли?
+  Elige lo que falta: выберите пропущенное
+  Dilo de otra manera: скажите иначе
+  En una palabra: одним словом
+  Relaciona de memoria: соедините по памяти
+  Completa con la palabra de la tarjeta: вставьте слово из карточки
+  Escribe de memoria: напишите по памяти
+
+# type — вид задания; say: true — все задания на слух; gap: true — во всех есть пропуск «___»;
+# phrase: true — хотя бы один ответ длиннее слова (тогда в заголовке нет «la palabra»); verb: true — в скобках везде инфинитив;
+# source — к чему вопросы (reading — текст, dialogue — разговор). Подходит первое правило с этим заголовком.
+rules:
+  # На слух
+  - type: choose
+    say: true
+    titles: [Послушайте и выберите перевод, Поймите реплику]
+    from: {9: Escucha, 27: Escucha y elige, 31: Escucha y elige la traducción}
+  - type: choose
+    say: true
+    phrase: true
+    titles: [Узнайте слово на слух, Узнайте выражение на слух]
+    from: {9: Escucha, 27: Escucha y elige}
+  - type: choose
+    say: true
+    titles: [Узнайте слово на слух, Узнайте выражение на слух]
+    from: {9: Escucha, 27: Escucha y elige, 31: Escucha y elige la palabra}
+  - type: choose
+    say: true
+    titles: ["", Послушайте, Послушайте и выберите, Проверка на слух, Выберите ответ, Выберите правильный вариант]
+    from: {9: Escucha, 27: Escucha y elige}
+  - type: write
+    say: true
+    gap: true
+    phrase: true
+    titles: [Впишите слово из записи]
+    from: {19: Escucha y completa la frase}
+  - type: write
+    say: true
+    gap: true
+    titles: [Впишите слово из записи]
+    from: {19: Escucha y escribe la palabra, 43: Escucha y escribe la palabra que falta}
+  - type: write
+    say: true
+    titles: ["", Послушайте и напишите, Послушайте и запишите, Диктант]
+    from: {16: Escucha y escribe}
+
+  # Пропуск в фразе
+  - type: write
+    gap: true
+    titles: [Восстановите слово или выражение, Впишите пропуск по русской подсказке]
+    from: {11: Escribe, 24: Completa la frase}
+  - type: write
+    gap: true
+    phrase: true
+    titles: [Впишите слово, Вставьте слово, Вставьте слово или форму, Вставьте выражение, Впишите, "Какое слово?"]
+    from: {24: Completa la frase}
+  - type: write
+    gap: true
+    titles: [Впишите слово, Вставьте слово, Вставьте слово или форму, Вставьте выражение, Впишите, "Какое слово?"]
+    from: {24: Completa la frase, 43: Escribe la palabra que falta}
+  - type: write
+    gap: true
+    titles: [Дополните, Допишите]
+    from: {24: Completa la frase}
+  - type: write
+    titles: [Дополните и переведите]
+    from: {24: Completa y traduce}
+  - type: write
+    gap: true
+    phrase: true
+    titles: [Вспомните слово]
+    from: {47: Recuerda}
+  - type: write
+    gap: true
+    titles: [Вспомните слово]
+    from: {47: Recuerda la palabra}
+  - type: write
+    gap: true
+    verb: true
+    titles: &form [Впишите форму, Вставьте форму, Вставьте форму глагола, Впишите глагол, Вставьте глагол, Поставьте глагол, Поставьте форму,
+                   Поставьте нужную форму]
+    from: {45: Pon el verbo en la forma correcta}
+  - type: write
+    gap: true
+    titles: *form
+    from: {45: Completa la frase}
+  - type: write
+    gap: true
+    titles: [Скажите иначе, По-другому, Другими словами]
+    from: {51: Dilo de otra manera}
+  - type: write
+    gap: true
+    titles: [Одним словом]
+    from: {58: En una palabra}
+
+  # Выбор
+  - type: choose
+    gap: true
+    phrase: true
+    titles: [Выберите слово, Вставьте слово, "Какое слово подходит?", "Какое слово?", "Чего не хватает?"]
+    from: {27: Elige la respuesta, 43: "¿Qué falta?"}
+  - type: choose
+    gap: true
+    titles: [Выберите слово, Вставьте слово, "Какое слово подходит?", "Какое слово?", "Чего не хватает?"]
+    from: {27: Elige la palabra, 43: "¿Qué palabra falta?"}
+  - type: choose
+    gap: true
+    titles: [Выберите форму, Выберите правильную форму, Выберите форму глагола, Выберите точную форму]
+    from: {34: Elige la forma}
+  - type: choose
+    titles: [Выберите форму, Выберите правильную форму, Выберите форму глагола, Выберите точную форму]
+    from: {34: Elige la respuesta}
+  - type: choose
+    gap: true
+    titles: ["", Выберите, Выберите ответ, Выберите вариант, Выберите правильный вариант]
+    from: {27: Elige la respuesta, 51: Elige lo que falta}
+  - type: choose
+    titles: [Выберите, Выберите ответ, Выберите вариант, Выберите правильный вариант]
+    from: {27: Elige la respuesta}
+  - type: choose
+    titles: ["Что ответить?"]
+    from: {4: Responde}
+  - type: choose
+    titles: ["Как сказать?"]
+    from: {4: "¿Cómo se dice?"}
+
+  # Вопросы к тексту и разговору
+  - source: reading
+    titles: ["Поняли?", "Поняли текст?", "Поняли описание?", "Поняли рассказ?", "Поняли письмо?", "Что вы поняли?", "Что сказано?", "Что сказано в тексте?",
+             "Что сказано в письме?", "Что в сообщении?", Ответьте по тексту, Ответьте по письму]
+    from: {13: Lee y responde, 51: "¿Qué has entendido?"}
+  - source: dialogue
+    titles: ["Поняли?", "Что вы поняли?", "Что сказано?", Детали разговора, "Что сказано в разговоре?"]
+    from: {13: Escucha y responde, 51: "¿Qué has entendido?"}
+
+  # Перевод и ответ своими словами
+  - type: write
+    titles: [Переведите на испанский]
+    from: {4: Traduce}
+  - type: write
+    titles: [Ответьте, Ответьте по-испански]
+    from: {4: Responde}
+  - type: write
+    titles: [Напишите по-испански, Скажите по-испански]
+    from: {16: Escribe en español}
+  - type: write
+    titles: [Напишите с артиклем]
+    from: {25: Escribe con artículo}
+
+  # Сборка и пары
+  - type: build
+    titles: ["", Соберите фразу, Соберите фразы]
+    from: {28: Ordena la frase}
+  - type: match
+    titles: [Соедините пары, Проверьте первую группу слов]
+    from: {40: Relaciona las parejas}
+
+# Задания, которые страница сама ставит к карточкам слов (practicePrompt в course_engine.js). fill — пропуск без своей инструкции.
+cards:
+  fill: {24: Completa la frase}
+  gap: {24: Completa la frase, 58: Completa con la palabra de la tarjeta}
+  hear: {16: Escucha y escribe}
+  recall: {16: Escribe en español, 58: Escribe de memoria}
+  recallArticle: {25: Escribe con artículo, 58: Escribe de memoria}
+  build: {28: Ordena la expresión}
+  pairs: {40: Relaciona las parejas, 58: Relaciona de memoria}
+
+# Вопрос над полем и серый текст поля — как в B2.
+card_questions:
+  from: 58
+  ask: "¿Cómo se dice «{}»?"
+  article: " (con el o la)"
+  format: en español
+formats:
+  from: 58
+  texts:
+    одно слово: una palabra
+    два слова: dos palabras
+    1–2 слова: una o dos palabras
+    одно или два слова: una o dos palabras
+    фраза по-испански: una frase en español
+    форма глагола: una forma del verbo

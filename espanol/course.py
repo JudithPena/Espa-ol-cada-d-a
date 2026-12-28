@@ -278,6 +278,8 @@ class Course:
     bot: str = ""  # бот для повторений (без @): ссылка «Повторить слова» в конце уроков
     # Сайт: навыки-конструкции для повторения и итогов (content/site/skills.yaml): тег → {title, lesson}.
     skills: dict[str, dict] = field(default_factory=dict)
+    # Сайт: с какой темы заголовки упражнений испанские (content/site/commands.yaml, espanol/commands.py).
+    commands: Any = None
 
     @property
     def items(self) -> list[VocabItem]:
@@ -1081,7 +1083,7 @@ def _course_dir_signature(content_dir: Path) -> tuple | None:
         if not resolved.is_dir():
             return None
         files = sorted([
-            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml", resolved / "synonyms.yaml") if p.is_file()),
+            *(p for p in (resolved / "course.yaml", resolved / "skills.yaml", resolved / "clues.yaml", resolved / "synonyms.yaml", resolved / "commands.yaml") if p.is_file()),
             *resolved.glob("units/*.yaml"),
         ])
         sig = [(str(p.relative_to(resolved)), p.stat().st_mtime_ns, p.stat().st_size) for p in files]
@@ -1143,6 +1145,7 @@ def load_course(content_dir: str | Path) -> Course:
             raise ContentError(f"clues.yaml: нет такого слова в курсе: {es}")
         by_es[es].clue = _text(clue)
     _load_synonyms(content_dir, by_es)
+    from .commands import load_commands
 
     course = Course(
         title=str(meta.get("title", "Español")),
@@ -1154,6 +1157,7 @@ def load_course(content_dir: str | Path) -> Course:
         settings=settings,
         bot=str(meta.get("bot", "") or "").lstrip("@"),
         skills=load_skills(content_dir),
+        commands=load_commands(content_dir),
     )
     if cache_key is not None:
         _COURSE_CACHE[cache_key] = course
