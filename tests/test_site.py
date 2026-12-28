@@ -214,6 +214,17 @@ def test_audio_texts(course):
     assert file_id("la casa", M) != file_id("la casa", M + "@-14Hz")
 
 
+def test_lone_y_is_recorded_as_conjunction():
+    """Плитка «y» звучит союзом [i], а не «i griega»; ключ на странице прежний, фразы и названия букв не меняются."""
+    from espanol.site_audio import _voice, audio_texts
+
+    tiles = {"y": "i", "Y": "I", "¿Y": "¿I", "¿y": "¿i", "¡Y": "¡I", "«Y": "«I", "y,": "i,", "Y,": "I,"}
+    same = ["i griega", "ye", "Ana y Pablo", "¿Y tú?", "ya", "e", "o"]
+    texts = audio_texts({"lessons": [{"words": [{"say": t} for t in [*tiles, *same]], "blocks": []}]})
+    assert {k: t for k, (t, _) in texts.items()} == {**tiles, **{t: t for t in same}}
+    assert all(v == _voice(k) for k, (_, v) in texts.items())
+
+
 def test_dialogue_cast():
     """У персонажа один голос во всех диалогах сайта, собеседники одного диалога звучат по-разному, мужчины — мужским голосом."""
     from espanol.site_audio import CAST, M, cast
