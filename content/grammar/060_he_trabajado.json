@@ -339,12 +339,16 @@
             "вставать"
           ],
           [
-            "llamar",
-            "звонить"
-          ],
-          [
             "poner",
             "класть, ставить"
+          ],
+          [
+            "salir",
+            "выходить"
+          ],
+          [
+            "trabajar",
+            "работать"
           ],
           [
             "traer",
@@ -366,84 +370,89 @@
         "targetPrefix": "",
         "translation": "Бетти встала в десять."
       },
-      "revision": 2,
+      "revision": 3,
       "questions": [
         {
-          "context": "Расскажи о своём вчерашнем звонке маме.",
-          "prompt": "Anoche ___ a mi madre.",
+          "context": "Вечер. Соседка зовёт гулять, а у тебя нет сил. Объясни почему.",
+          "prompt": "Hoy ___ diez horas.",
           "answers": [
-            "llamé"
+            "he trabajado"
           ],
-          "explain": "Вчерашний вечер закончился, поэтому нужно indefinido. О себе говорят llamé, с ударением на é.",
+          "explain": "О себе говорят he, а trabajado называет само действие. День ещё идёт, поэтому нужен perfecto.",
           "sourceRef": "extra",
           "learningAction": "выбор по контексту",
           "mistakes": {
-            "llamó": {
-              "note": "Llamó — это «он позвонил» или «она позвонила». О себе — llamé."
+            "ha trabajado": {
+              "note": "Ha trabajado — это «он работал» или «она работала». О себе — he trabajado."
             },
-            "llamo": {
-              "note": "Llamo — это «звоню», настоящее время. Вчерашний вечер уже закончился, поэтому llamé."
+            "tengo trabajado": {
+              "note": "Tener — это «иметь» что-то. Прошедшее время строят с haber: he trabajado."
             }
           },
           "options": [
-            "llamé",
-            "llamó",
-            "llamo"
+            "ha trabajado",
+            "he trabajado",
+            "tengo trabajado"
           ],
           "interaction": "gap-choice"
         },
         {
-          "context": "Вчера приезжали дядя с тётей, и не с пустыми руками.",
-          "prompt": "Ayer mis tíos ___ fruta del pueblo.",
+          "context": "Сегодня приезжали дядя с тётей, и не с пустыми руками.",
+          "prompt": "Hoy mis tíos ___ fruta del pueblo.",
           "answers": [
-            "trajeron"
+            "han traído"
           ],
-          "explain": "У traer в indefinido основа traj-, а после j окончание теряет i: trajeron.",
+          "explain": "Дядя и тётя — это «они», поэтому han. В traído над í стоит ударение, как в leído.",
           "sourceRef": "extra",
           "learningAction": "выбор по контексту",
           "mistakes": {
-            "trajieron": {
-              "note": "После j буква i выпадает, поэтому trajeron."
+            "ha traído": {
+              "note": "Ha traído — это один человек. Дядя и тётя вдвоём — han traído."
             },
-            "trajo": {
-              "note": "Trajo — это один человек. Дядя и тётя вдвоём — trajeron."
+            "han traídos": {
+              "note": "После haber причастие не меняется, даже если людей двое: han traído."
             }
           },
           "options": [
-            "trajeron",
-            "trajieron",
-            "trajo"
+            "han traído",
+            "ha traído",
+            "han traídos"
           ],
           "interaction": "gap-choice"
         },
         {
-          "context": "Расскажи, куда вы с Мартой ездили в воскресенье.",
-          "prompt": "El domingo Marta y yo ___ al campo.",
+          "context": "Весь день дождь, и вы с Мартой сидите дома. Расскажи об этом подруге.",
+          "prompt": "Hoy Marta y yo no ___ de casa.",
           "answers": [
-            "fuimos"
+            "hemos salido",
+            "salimos"
           ],
-          "explain": "Marta y yo — это «мы». У ir в indefinido особая форма: fuimos.",
+          "explain": "Marta y yo — это «мы», поэтому hemos. У salir причастие на -ido: salido.",
           "sourceRef": "extra",
           "learningAction": "воспроизведение",
           "mistakes": {
-            "fueron": {
-              "note": "Fueron — это «они поехали». Marta y yo — это «мы», поэтому fuimos."
+            "han salido": {
+              "note": "Han salido — это «они вышли». Marta y yo — это «мы», поэтому hemos salido."
             },
-            "vamos": {
-              "note": "Vamos — это «едем», настоящее время. Воскресенье уже прошло, поэтому fuimos."
+            "he salido": {
+              "note": "He salido говорят только о себе. Вас с Мартой двое, поэтому hemos salido."
             },
-            "fuemos": {
-              "note": "В форме «мы» после u пишется i: fuimos."
+            "hemos salidos": {
+              "note": "После haber причастие не меняется, даже если вас двое: hemos salido."
             }
           },
-          "inputFormat": {
-            "instruction": "Впиши форму indefinido.",
-            "placeholder": "Форма indefinido"
+          "answerWarnings": {
+            "salimos": {
+              "preferred": "hemos salido",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Hoy no salimos de casa — норма во многих странах Америки. В Испании день ещё идёт, поэтому говорят hemos salido.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
           },
           "clues": [
             [
-              "ir",
-              "ехать"
+              "salir",
+              "выходить"
             ]
           ],
           "inputChars": [
