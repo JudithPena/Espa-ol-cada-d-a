@@ -46,7 +46,7 @@ def test_normative_olvidar_variants_and_subjects():
 
 def test_ya_and_todavia_take_both_places_but_never_split_the_verb():
     assert {"ya lo he reservado", "lo he reservado ya"} <= set(by_ref(NUMBER, "61.4.2")["answers"])
-    assert set(by_answer(NUMBER, "todavía no las he sacado")["answers"]) == {"todavía no las he sacado", "no las he sacado todavía"}
+    assert set(green(by_answer(NUMBER, "todavía no las he sacado"))) == {"todavía no las he sacado", "no las he sacado todavía"}
     assert set(by_answer(NUMBER, "por fin lo he encontrado")["answers"]) == {"por fin lo he encontrado", "lo he encontrado por fin"}
     assert {"lo ya he reservado", "lo he ya reservado"} <= set(by_ref(NUMBER, "61.4.2")["mistakes"])
     assert by_ref(NUMBER, "61.4.3")["answers"] == ["Sí, ya lo he pedido."]

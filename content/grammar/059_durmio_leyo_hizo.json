@@ -1112,7 +1112,7 @@
         "translation": "Вчера Ана прочитала статью.",
         "targetPrefix": ""
       },
-      "revision": 2,
+      "revision": 3,
       "questions": [
         {
           "context": "Звук «и» оказался между двумя гласными.",
@@ -1227,6 +1227,14 @@
             "cayó destruyó"
           ],
           "explain": "Дерево — это «оно»: cayó, destruyó. В обоих словах есть y и знак ударения на ó.",
+          "answerWarnings": {
+            "se cayó": {
+              "preferred": "cayó",
+              "message": "Так тоже можно",
+              "explanation": "Se cayó тоже верно: о дереве, которое рухнуло, говорят и caerse. Форма глагола та же: cayó.",
+              "source": "https://www.rae.es/dpd/caer"
+            }
+          },
           "sourceRef": "extra",
           "learningAction": "воспроизведение",
           "mistakes": {
@@ -1396,7 +1404,7 @@
           ]
         },
         {
-          "context": "На следующий день в газете появилась ещё одна строка.",
+          "context": "На следующий день Оскар прочитал новость в газете, а потом поднял голову.",
           "prompt": "___.",
           "answers": [
             "Óscar leyó esta noticia y después miró el techo",
@@ -1725,9 +1733,18 @@
           "context": "Анхель написал тебе вчера в девять вечера.",
           "prompt": "Anoche ___ un incendio en su edificio, pero está bien.",
           "answers": [
-            "hubo"
+            "hubo",
+            "había"
           ],
           "explain": "Прошедшее от hay — всегда hubo: одна форма и для одного, и для многих событий.",
+          "answerWarnings": {
+            "había": {
+              "preferred": "hubo",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Había описывает обстановку: в доме был пожар. Hubo называет само событие: вчера случился пожар.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-simple"
+            }
+          },
           "sourceRef": "59.1.11",
           "learningAction": "преобразование",
           "mistakes": {
@@ -1740,9 +1757,6 @@
             },
             "fue": {
               "note": "Нужно прошедшее время от hay, а не от ser."
-            },
-            "había": {
-              "note": "Пожар — одно событие, которое случилось вчера. Нужно indefinido."
             },
             "ha habido": {
               "note": "Есть слово anoche, вчерашний вечер закончился.",
@@ -1852,7 +1866,8 @@
           "context": "А это прислала Лаура.",
           "prompt": "Se casó el viernes y no ___ nada a nadie.",
           "answers": [
-            "dijo"
+            "dijo",
+            "le dijo"
           ],
           "explain": "Лаура — это «она»: dijo. Основа dij-, окончание -o без знака ударения.",
           "sourceRef": "extra",
@@ -3008,9 +3023,18 @@
           "context": "Прошлым летом у тебя была поездка в Чили.",
           "prompt": "___ a Chile. ¡Por fin!",
           "answers": [
-            "Fui"
+            "Fui",
+            "Me fui"
           ],
           "explain": "Предлог a показывает направление, это ir. О себе — fui, без знака ударения.",
+          "answerWarnings": {
+            "Me fui": {
+              "preferred": "Fui",
+              "message": "Так тоже можно",
+              "explanation": "Irse подчёркивает, что человек уехал. Форма глагола та же: fui.",
+              "source": "https://www.rae.es/dpd/ir"
+            }
+          },
           "sourceRef": "59.3.1a",
           "learningAction": "ответ на реплику",
           "mistakes": {
@@ -3287,7 +3311,8 @@
           "prompt": "¿Y el fin de semana? ¿Adónde ___?",
           "answers": [
             "fuiste",
-            "has ido"
+            "has ido",
+            "te fuiste"
           ],
           "explain": "Adónde спрашивает о направлении, это ir. На «ты» — fuiste, без s на конце.",
           "sourceRef": "59.3.1b",
@@ -3320,6 +3345,12 @@
               "message": "Так тоже можно",
               "explanation": "¿Adónde has ido? спросят в Испании, если выходные только что закончились. С днями, которые уже позади, говорят fuiste.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "te fuiste": {
+              "preferred": "fuiste",
+              "message": "Так тоже можно",
+              "explanation": "Irse подчёркивает, что человек уехал. Форма глагола та же: fuiste.",
+              "source": "https://www.rae.es/dpd/ir"
             }
           },
           "clues": [

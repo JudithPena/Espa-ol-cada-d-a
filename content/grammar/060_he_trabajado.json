@@ -836,23 +836,23 @@
         "targetPrefix": "",
         "translation": "Этим летом мы побывали в Перу."
       },
-      "revision": 3,
+      "revision": 4,
       "questions": [
         {
           "context": "Вечером на кухне тебя ждёт торт с запиской от соседей по квартире.",
           "prompt": "Что следует из записки?",
           "answers": [
-            "Торт купили вместе, сегодня"
+            "Торт купили вместе"
           ],
-          "explain": "Hemos — это «мы», а hemos comprado говорит о сегодняшнем дне.",
+          "explain": "Hemos — это «мы», а hemos comprado говорит, что дело уже сделано: торт на столе.",
           "sourceRef": "extra",
           "learningAction": "распознавание",
           "mistakes": {
-            "Торт купил один человек, сегодня": {
+            "Торт купил один человек": {
               "note": "Один человек написал бы he comprado. А здесь hemos — «мы»."
             },
-            "Торт купили вместе, несколько дней назад": {
-              "note": "О покупке несколько дней назад написали бы compramos. Hemos comprado — это сегодня."
+            "Торт только собираются купить": {
+              "note": "О планах написали бы vamos a comprar. Hemos comprado — уже купили."
             }
           },
           "quotes": [
@@ -861,14 +861,14 @@
             }
           ],
           "options": [
-            "Торт купил один человек, сегодня",
-            "Торт купили вместе, несколько дней назад",
-            "Торт купили вместе, сегодня"
+            "Торт купил один человек",
+            "Торт купили вместе",
+            "Торт только собираются купить"
           ],
           "interaction": "choice"
         },
         {
-          "context": "Соседи по квартире прислали голосовые. Слов «сегодня» и «вчера» в них нет.",
+          "context": "Соседи по квартире прислали голосовые: одни о сегодняшнем дне, другие о прошлой неделе. Слов «сегодня» и «вчера» в них нет.",
           "prompt": "Когда это было? Послушай и разложи сообщения.",
           "answers": [
             "Сегодня · Раньше · Сегодня · Раньше · Раньше · Сегодня"
@@ -1287,7 +1287,10 @@
             "lo he abierto ya",
             "he abierto el paquete",
             "lo abrí",
-            "ya lo abrí"
+            "ya lo abrí",
+            "he abierto tu paquete",
+            "ya he abierto tu paquete",
+            "ya he abierto el paquete"
           ],
           "explain": "Lo заменяет el paquete и стоит перед he. Причастие у abrir особое: abierto.",
           "sourceRef": "extra",
@@ -1346,6 +1349,24 @@
               "message": "Так говорят в Латинской Америке",
               "explanation": "На has abierto в Испании отвечают тем же временем: ya lo he abierto.",
               "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            },
+            "he abierto tu paquete": {
+              "preferred": "lo he abierto",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово paquete мама уже назвала, поэтому в ответе хватает lo: lo he abierto.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "ya he abierto tu paquete": {
+              "preferred": "lo he abierto",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово paquete мама уже назвала, поэтому в ответе хватает lo: lo he abierto.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "ya he abierto el paquete": {
+              "preferred": "lo he abierto",
+              "message": "Верно, но можно короче",
+              "explanation": "Слово paquete мама уже назвала, поэтому в ответе хватает lo: lo he abierto.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
             }
           },
           "inputFormat": {
@@ -1673,9 +1694,8 @@
           "own": {
             "needs": [
               {
-                "label": "Форма perfecto о себе",
-                "tense": "perfecto",
-                "self": true
+                "label": "Форма perfecto",
+                "tense": "perfecto"
               },
               {
                 "label": "Слово no перед haber",

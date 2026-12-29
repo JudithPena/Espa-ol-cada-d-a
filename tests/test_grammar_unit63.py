@@ -85,7 +85,7 @@ def test_narrator_recordings_follow_the_questions():
             else:
                 said = q["prompt"].replace("___", q["answers"][0])
             assert plain(said) == plain(phrase)
-    assert sum(bool(p) for g in manifest["questions"].values() for p in g) == 32
+    assert sum(bool(p) for g in manifest["questions"].values() for p in g) == 31
 
 
 def test_diego_answers_with_voice_and_then_asks():

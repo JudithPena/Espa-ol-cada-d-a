@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from espanol.grammar import GRAMMAR
-from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, questions, raw_unit, unit
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, green, questions, raw_unit, unit
 
 NUMBER = 59
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
@@ -81,7 +81,7 @@ def test_guests_write_about_themselves_and_the_learner_retells():
         slips = next(q for q in group("59.1c") if q["answers"][0] == answer)["mistakes"]
         assert said.lower() in slips, "ответ в лице говорящего объясняется отдельно"
     hubo = by_ref(NUMBER, "59.1.11")
-    assert hubo["answers"] == ["hubo"] and {"hubieron", "hay"} <= set(hubo["mistakes"])
+    assert green(hubo) == ["hubo"] and {"hubieron", "hay"} <= set(hubo["mistakes"])
 
 
 def test_story_about_the_storm_builds_up():
@@ -102,7 +102,7 @@ def test_ser_and_ir_are_told_apart():
         assert (" a " in card["es"]) == (heard["columns"][card["column"]].startswith("ir")), card["es"]
     assert by_answer(NUMBER, "Estuvimos")["sourceParts"][1] == "Fuimos"
     assert [q["answers"][0] for q in group("59.3")[:2]] == ["Fue profesora quince años.", "Fue a una ciudad nueva."]
-    assert by_ref(NUMBER, "59.3.1a")["answers"] == ["Fui"] and by_ref(NUMBER, "59.3.1e")["answers"] == ["fue"]
+    assert green(by_ref(NUMBER, "59.3.1a")) == ["Fui"] and by_ref(NUMBER, "59.3.1e")["answers"] == ["fue"]
     assert by_ref(NUMBER, "59.3.2c")["answers"] == ["Se divirtió"]
 
 

@@ -53,7 +53,7 @@ def test_dates_keep_indefinido_and_reject_perfecto():
         # Вариант Латинской Америки не ошибка, но дата в ответе всё равно требует indefinido.
         assert all(a.split()[-1] == answer.split()[-1] for a in q["answers"])
     for answer in ("trabajé", "hice", "compró", "vinieron", "hicieron"):
-        assert by_answer(NUMBER, answer)["answers"] == [answer]
+        assert green(by_answer(NUMBER, answer)) == [answer]
 
 
 def test_american_norm_is_a_note_not_a_mistake():

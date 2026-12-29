@@ -251,6 +251,17 @@ function gTyped(q, response) {
 }
 
 /* ---------------------------------------------------------------- экран вопроса */
+// Прямое задание под описанием ситуации: описание само не говорит, что делать («Утро маленькой Лоли»).
+// У выбора со своим вопросом, сортировки и свободного ответа задание уже стоит в prompt.
+function gTask(q, response) {
+  if (response.checked || q.sort || q.own) return '';
+  if (q.sourceParts) return q.context?.toLowerCase().includes('исправь') ? '' : 'Исправь выделенное слово';
+  if (q.tiles) return 'Собери фразу';
+  if (q.options && !/[\p{L}]/u.test(q.prompt)) return 'Выбери ответ';
+  if (!q.gapParts && !q.prompt.includes('___')) return '';
+  return (q.gapParts?.length || 2) > 2 ? 'Заполни пропуски' : 'Заполни пропуск';
+}
+const gTaskLine = (q, response) => { const task = gTask(q, response); return task && `<p class="gtask">${esc(task)}</p>`; };
 // Кусок экрана вместо обычного поля ответа; null — вопрос рисует прежний код.
 function gPracticeSentence(q, response, group, mode, options) {
   const prompt = /[\p{L}¿¡]/u.test(q.prompt.replace('___', '')) ? `<p class="gquestion-sentence"${gLang(q.prompt)}>${gBlank(q.prompt)}</p>` : '';

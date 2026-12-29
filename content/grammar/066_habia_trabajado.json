@@ -1061,13 +1061,13 @@
         "targetPrefix": "",
         "translation": "Я ничего не смог купить, потому что забыл кредитную карту."
       },
-      "revision": 2,
+      "revision": 3,
       "questions": [
         {
           "context": "Шесть отговорок одного опоздавшего.",
-          "prompt": "Это случилось ещё дома или было в дороге?",
+          "prompt": "Это случилось раньше или было в ту самую минуту?",
           "answers": [
-            "ещё дома · в дороге · ещё дома · в дороге · ещё дома · в дороге"
+            "случилось раньше · было в ту минуту · случилось раньше · было в ту минуту · случилось раньше · было в ту минуту"
           ],
           "explain": "Había + причастие называет то, что случилось заранее. Простой imperfecto показывает, что было вокруг в ту самую минуту.",
           "sourceRef": "extra",
@@ -1076,8 +1076,8 @@
           "interaction": "sort",
           "sort": {
             "columns": [
-              "ещё дома",
-              "в дороге"
+              "случилось раньше",
+              "было в ту минуту"
             ],
             "cards": [
               {
@@ -1103,7 +1103,7 @@
               {
                 "es": "Llegué tarde porque había olvidado la dirección.",
                 "column": 0,
-                "note": "Había olvidado — адрес забылся ещё до выхода."
+                "note": "Había olvidado — адрес забылся раньше, чем закончился путь."
               },
               {
                 "es": "Llegué tarde porque me dolía una pierna.",
@@ -1818,7 +1818,7 @@
       "inputLabel": "Форма глагола",
       "inputFormat": {
         "instruction": "Впиши ya или todavía no и форму глагола.",
-        "placeholder": "ya / todavía no"
+        "placeholder": "Ответ"
       },
       "vocabulary": {
         "heads": [
@@ -1860,7 +1860,7 @@
         ],
         "answer": "no se había levantado",
         "targetPrefix": "",
-        "translation": "Когда Хавьер пришёл, Фернандо ещё не встал с кровати."
+        "translation": "Фернандо ещё не встал."
       },
       "revision": 2,
       "questions": [
@@ -1872,6 +1872,14 @@
             "habían desayunado desayunaban desayunaron"
           ],
           "explain": "Раньше прихода — habían desayunado, в ту самую минуту — estaban desayunando, после него — desayunaron.",
+          "answerWarnings": {
+            "ya habían desayunado": {
+              "preferred": "habían desayunado",
+              "message": "Так тоже можно",
+              "explanation": "Ya подчёркивает, что к его приходу завтрак закончился. Форма глагола та же: habían desayunado.",
+              "source": "https://www.rae.es/gtg/pretérito-pluscuamperfecto"
+            }
+          },
           "sourceRef": "66.3.5",
           "learningAction": "объяснение различия",
           "mistakes": {
@@ -2012,7 +2020,7 @@
           ],
           "inputFormat": {
             "instruction": "Впиши ya или todavía no и форму глагола.",
-            "placeholder": "ya / todavía no"
+            "placeholder": "Ответ"
           },
           "clues": [
             [

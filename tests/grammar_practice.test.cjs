@@ -241,3 +241,41 @@ test('во всех юнитах верные ответы приняты, ош�
   assert.deepEqual(problems, []);
   assert.deepEqual(practiceUnits.map(u => u.number), [58, 59, 60, 61, 62, 63, 64, 65, 66]);
 });
+
+test('под описанием ситуации стоит прямое задание, а после проверки и у своих вопросов его нет', () => {
+  const task = (question, extra) => start([question], extra).html().match(/<p class="gtask">(.*?)<\/p>/)?.[1] || '';
+  assert.equal(task(ask('Hoy ___ mucho.', ['he comido'])), 'Заполни пропуск');
+  assert.equal(task(door), 'Заполни пропуски');
+  assert.equal(task(ask('___.', ['he ido'], {interaction: 'build', normalize: 'phrase', tiles: ['he', 'ido', 'ha']})), 'Собери фразу');
+  assert.equal(task(ask('___', ['Sí.'], {interaction: 'choice', options: ['Sí.', 'No.']})), 'Выбери ответ');
+  assert.equal(task(ask('Кто пришёл?', ['Ана'], {interaction: 'choice', options: ['Ана', 'Хуан']})), '');
+  const fix = {sourceLabel: 'Фраза с ошибкой', sourceParts: ['Ayer ', 'iba', ' al cine.']};
+  assert.equal(task(ask('Ayer ___ al cine.', ['fui'], fix)), 'Исправь выделенное слово');
+  assert.equal(task(ask('Ayer ___ al cine.', ['fui'], {...fix, context: 'Исправь глагол.'})), '');
+  assert.ok(!start([ask('Hoy ___ mucho.', ['he comido'])]).answer('he comido').includes('class="gtask"'));
+});
+
+test('в юнитах 58–66 нет шага, где непонятно, что делать, и серый текст не перечисляет ответы', () => {
+  for (const u of practiceUnits) for (const g of u.exercises) {
+    const run = context([u]);
+    g.questions.forEach((q, i) => {
+      const task = run(`gTask(COURSE.grammar[0].exercises.find(g => g.id === ${JSON.stringify(g.id)}).questions[${i}], {})`);
+      assert.ok(task || q.own || q.sort || /[а-яё]/i.test(q.prompt) || /исправь/i.test(q.context), `${g.id} №${i + 1}`);
+      assert.ok(!(q.inputFormat || g.inputFormat)?.placeholder?.includes('/'), `${g.id} №${i + 1}: варианты в поле ответа`);
+    });
+  }
+});
+
+test('верные ответы, которые раньше считались ошибкой, приняты', () => {
+  const cases = [['58.1', 2, 'me lavé desayuné le escribí'], ['58.1', 8, 'se acabó me acosté'], ['58.1', 9, 'Arturo y Yolanda vivieron en Argentina hasta 1998'],
+    ['59.1b', 4, 'se cayó destruyó'], ['59.1c', 5, 'había'], ['59.1c', 7, 'le dijo'], ['59.3', 3, 'Me fui'], ['59.3', 8, 'te fuiste'],
+    ['60.3', 3, 'he abierto tu paquete'], ['60.4', 2, 'No me ha dado tiempo a estudiar.'], ['61.2', 3, 'no he estado en Roma'], ['61.4', 1, 'he reservado el hotel'], ['61.4', 3, 'no las he sacado'],
+    ['62.2', 2, 'estuve trabajando'], ['62.2', 6, 'no he tenido problemas'], ['62.5', 1, 'habéis probado el cocido'], ['62.5', 3, 'habéis ido a Sevilla'],
+    ['63.1', 8, 'vivíamos nos íbamos'], ['63.2', 3, 'tomaban'], ['64.1', 1, 'se fue se iba'], ['64.2', 5, 'Se fue encontró llevó'], ['64.3', 3, 'estaban los llamé'], ['64.3', 3, 'estaban les llamé'],
+    ['66.3', 1, 'ya habían desayunado estaban desayunando desayunaron']];
+  for (const [id, n, value] of cases) {
+    const u = practiceUnits.find(u => u.exercises.some(g => g.id === id)), run = context([u]);
+    const result = JSON.parse(run(`(() => { const g = COURSE.grammar[0].exercises.find(g => g.id === ${JSON.stringify(id)}), q = g.questions[${n - 1}]; return JSON.stringify(grammarResult(q, ${JSON.stringify(value)}, g, !q.options && !q.tiles)); })()`));
+    assert.equal(result.good, true, `${id} №${n}: ${value}`);
+  }
+});
