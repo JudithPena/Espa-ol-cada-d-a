@@ -1,5 +1,5 @@
-/* ================================================================ формы прошедших времён в свободном ответе */
-// grammarForms(text) находит в испанском тексте формы пяти прошедших времён и ошибки в них. Нужна для заданий
+/* ================================================================ формы прошедших и будущих времён в свободном ответе */
+// grammarForms(text) находит в испанском тексте формы пяти прошедших времён, futuro simple и ir a + инфинитив, а также ошибки в них. Нужна для заданий
 // «Скажи о себе» и для пояснений к ошибкам ввода (вопросы с `mistakes`). Оцениваются только формы: ошибкой
 // считается то, чего в испанском точно нет (*he escribido, *hació, *comia). Всё спорное функция не замечает.
 // Возвращает {forms: [{tense, text, at, neg, who}], errors: [{text, fix, note}], soft: [{text, note}]};
@@ -18,6 +18,14 @@ const GF_PRESENT = {...GF_DIPHTHONG,querer:'quier',poder:'pued',tener:'tien',ven
 const GF_PARTICIPLES = {hacer:'hecho',ver:'visto',escribir:'escrito',romper:'roto',morir:'muerto',abrir:'abierto',poner:'puesto',volver:'vuelto',decir:'dicho',cubrir:'cubierto',descubrir:'descubierto',resolver:'resuelto',devolver:'devuelto',describir:'descrito',inscribir:'inscrito',proponer:'propuesto'};
 const GF_FALSE_PARTICIPLES = {hacido:'hacer',veído:'ver',veido:'ver',escribido:'escribir',rompido:'romper',morido:'morir',abrido:'abrir',ponido:'poner',volvido:'volver',decido:'decir',dicido:'decir',cubrido:'cubrir',descubrido:'descubrir',resolvido:'resolver',devolvido:'devolver',describido:'describir',inscribido:'inscribir',proponido:'proponer'};
 const GF_FALSE_GERUNDS = {leiendo:['leyendo','leer'],oiendo:['oyendo','oír'],caiendo:['cayendo','caer'],creiendo:['creyendo','creer'],traiendo:['trayendo','traer'],construiendo:['construyendo','construir'],iendo:['yendo','ir'],dormiendo:['durmiendo','dormir'],moriendo:['muriendo','morir'],pediendo:['pidiendo','pedir'],deciendo:['diciendo','decir'],veniendo:['viniendo','venir'],sentiendo:['sintiendo','sentir'],serviendo:['sirviendo','servir'],seguiendo:['siguiendo','seguir'],vestiendo:['vistiendo','vestir'],repetiendo:['repitiendo','repetir'],divertiendo:['divirtiendo','divertir']};
+// Особые основы futuro simple. Остальные глаголы берут целый инфинитив: comer → comeré, oír → oiré.
+const GF_FUTURE = {haber:'habr',poder:'podr',saber:'sabr',querer:'querr',poner:'pondr',salir:'saldr',tener:'tendr',valer:'valdr',venir:'vendr',decir:'dir',hacer:'har',proponer:'propondr',obtener:'obtendr',mantener:'mantendr',deshacer:'deshar'};
+const GF_FUTURE_ENDS = ['é', 'ás', 'á', 'emos', 'éis', 'án'];
+// Формы без знака, которые совпадают с другими словами: «de veras», «la ira», «Irán», «una barrera».
+const GF_NOT_FUTURE = new Set('vera veras ira iras iran barrera barreras solera soleras cosera quera queras podre'.split(' '));
+const GF_IR_A = {voy:[0],vas:[1],va:[2],vamos:[3],vais:[4],van:[5]};
+// Слова на -ar, -er, -ir после «voy a», которые не глаголы: «voy a ayer» никто не скажет, а «voy a Dakar» — да.
+const GF_NOT_INFINITIVE = new Set('ayer bar mar hogar lugar par taller mujer azúcar alquiler altar militar escolar'.split(' '));
 const GF_HABER = {he:[0],has:[1],ha:[2],hemos:[3],habéis:[4],han:[5]};
 const GF_HABIA = {había:[0,2],habías:[1],habíamos:[3],habíais:[4],habían:[5]};
 const GF_ESTABA = {estaba:[0,2],estabas:[1],estábamos:[3],estabais:[4],estaban:[5]};
@@ -57,7 +65,7 @@ const GF_NOTES = {
   iba: 'Imperfecto глагола ir пишется без h и через b.',
   stem: 'В imperfecto гласная в корне не меняется: основа та же, что в инфинитиве.',
   noHaber: 'Перед причастием нужна форма haber.',
-  impersonal: 'Когда haber значит «было», форма одна, даже если предметов много.',
+  impersonal: 'Когда haber говорит, что что-то было или будет, форма одна, даже если предметов много.',
   accentEnding: 'В этой форме ударение падает на окончание, и его нужно отметить на письме.',
   accentStrong: 'Глаголы с особой основой в indefinido пишутся без знака ударения.',
   jota: 'После j в этой форме пишется -eron, без i.',
@@ -72,11 +80,18 @@ const GF_NOTES = {
   tuS: 'В форме tú в indefinido нет -s на конце.',
   classAr: 'У глаголов на -ar в indefinido окончания -é, -aste, -ó, -aron.',
   classEr: 'У глаголов на -er и -ir в indefinido окончания -í, -iste, -ió, -ieron.',
+  futureAccent: 'В futuro simple знак ударения нужен во всех формах, кроме nosotros.',
+  futureEmos: 'В форме nosotros futuro simple пишется без знака ударения.',
+  futureStem: 'В futuro simple гласная в корне не меняется: основой служит инфинитив.',
+  iraA: 'Между формой ir и инфинитивом нужен предлог a.',
+  iraH: 'После формы ir стоит предлог a, без буквы h.',
+  iraClitic: 'Местоимение ставят перед формой ir или присоединяют к инфинитиву, но не между a и инфинитивом.',
+  iraFinite: 'После ir a нужен инфинитив, а не личная форма глагола.',
 };
 let gfTables = null;
 const gfPlain = s => s.replace(/[áéíóú]/g, c => 'aeiou'['áéíóú'.indexOf(c)]);
 function gfBuild() {
-  const ok = new Map(), imperfect = new Map(), wrong = new Map(), who = new Map(), past = {};
+  const ok = new Map(), imperfect = new Map(), future = new Map(), wrong = new Map(), who = new Map(), past = {};
   const good = (form, inf, person) => { if (!ok.has(form)) ok.set(form, inf); (past[inf] ||= [])[person] ||= form; who.set(form, [...new Set([...(who.get(form) || []), person])]); };
   const bad = (form, fix, note) => { if (form !== fix && !wrong.has(form)) wrong.set(form, {fix, note}); };
   const later = [];   // неверные формы добавляем после всех верных: *sentó от sentir — верная форма от sentar
@@ -211,14 +226,36 @@ function gfBuild() {
     Object.entries({havía: 'había', havia: 'había', havían: 'habían', havian: 'habían'}).forEach(([w, fix]) => bad(w, fix, 'Глагол haber пишется через b.'));
     Object.entries({estava: 'estaba', estavas: 'estabas', estavan: 'estaban'}).forEach(([w, fix]) => bad(w, fix, GF_NOTES.aba));
   });
+  // futuro simple
+  const futureOf = inf => GF_FUTURE[inf] || inf.replace(/ír$/, 'ir');
+  for (const inf of new Set([...ok.values(), ...imperfect.values(), 'ser', 'ir', 'valer', 'deshacer'])) {
+    const stem = futureOf(inf), plain = inf.replace(/ír$/, 'ir');
+    GF_FUTURE_ENDS.forEach((e, i) => future.set(stem + e, {inf, person: i}));
+    later.push(() => {
+      const spoiled = [];
+      if (stem !== plain) spoiled.push([plain, `У глагола ${inf} в futuro simple особая основа.`]);
+      if (/ndr$|ldr$/.test(stem)) spoiled.push([stem.replace(/dr$/, 'r'), `У глагола ${inf} в futuro simple появляется d.`]);
+      if (GF_PRESENT[inf]) spoiled.push([GF_PRESENT[inf] + inf.slice(-2), GF_NOTES.futureStem]);
+      GF_FUTURE_ENDS.forEach((e, i) => {
+        const fix = stem + e, bare = stem + gfPlain(e);
+        // Hablara и hablaran — сослагательное наклонение, их не трогаем.
+        if (bare !== fix && !(/ar$/.test(stem) && !GF_FUTURE[inf] && /^a/.test(gfPlain(e))) && !GF_NOT_FUTURE.has(bare)) bad(bare, fix, GF_NOTES.futureAccent);
+        if (i === 3) bad(stem + 'émos', fix, GF_NOTES.futureEmos);
+        for (const [root, note] of spoiled) {
+          if (root + e !== 'queremos' && root + e !== 'queréis') bad(root + e, fix, note);
+          if (e !== 'emos' && !GF_NOT_FUTURE.has(root + gfPlain(e)) && !/^(?:queres|quereis|quiera|quieras|quieran)$/.test(root + gfPlain(e)) && !/ar$/.test(root)) bad(root + gfPlain(e), fix, note);
+        }
+      });
+    });
+  }
   later.forEach(add => add());
-  for (const form of [...wrong.keys()]) if (ok.has(form) || imperfect.has(form) || GF_OTHER_WORDS.has(form)) wrong.delete(form);
+  for (const form of [...wrong.keys()]) if (ok.has(form) || imperfect.has(form) || future.has(form) || GF_OTHER_WORDS.has(form)) wrong.delete(form);
   const verbs = new Set([...ok.values(), ...imperfect.values(), 'ser', 'ir']), irregular = new Map(Object.entries(GF_PARTICIPLES).map(([inf, p]) => [p, inf]));
   // Причастия знакомых глаголов: «yo comido» — пропущен haber, а «yo cuido» и «yo visto» — настоящее время.
   const participles = new Map([...irregular].filter(([p]) => p !== 'visto'));
   Object.entries(arStems).forEach(([s, inf]) => participles.set(s + 'ado', inf));
   Object.entries(iaStems).forEach(([s, inf]) => { const p = s + (/[aeo]$/.test(s) ? 'ído' : 'ido'); if (!GF_PARTICIPLES[inf] && !GF_FALSE_PARTICIPLES[p]) participles.set(p, inf); });
-  return {ok, imperfect, wrong, verbs, who, past, irregular, participles};
+  return {ok, imperfect, future, futureOf, wrong, verbs, who, past, irregular, participles};
 }
 // Причастие: {ok:true} либо {fix, note}; null — это не причастие и не попытка его образовать.
 function gfParticiple(word) {
@@ -236,6 +273,12 @@ function gfParticiple(word) {
 function gfFromInfinitive(inf) {
   return GF_PARTICIPLES[inf] || (/ar$/.test(inf) ? inf.slice(0, -2) + 'ado' : /[aeo][eí]r$/.test(inf) ? inf.slice(0, -2) + 'ído' : inf.slice(0, -2) + 'ido');
 }
+// Инфинитив без местоимений на конце: ducharme → duchar, regalárselo → regalar.
+function gfBareInfinitive(word) {
+  const cut = word.match(/^(\p{L}*?[aeiáéí]r)(?:me|te|se|nos|os|lo|la|los|las|le|les){1,2}$/u)?.[1];
+  if (!cut) return word;
+  return gfTables.verbs.has(cut) ? cut : gfPlain(cut);
+}
 const gfInfinitive = word => gfTables.verbs.has(word.replace(/(?<=r)(?:me|te|se|nos)$/, ''));
 // Герундий: {ok:true}, {fix, note} или null.
 function gfGerund(word) {
@@ -249,7 +292,7 @@ function gfGerund(word) {
 }
 function grammarForms(text) {
   gfTables ||= gfBuild();
-  const {ok, imperfect, wrong, who, past, participles} = gfTables, source = String(text || '').normalize('NFC');
+  const {ok, imperfect, future, futureOf, wrong, who, past, participles} = gfTables, source = String(text || '').normalize('NFC');
   const tokens = [...source.matchAll(/[\p{L}\p{M}]+/gu)].map(m => ({w: m[0].toLocaleLowerCase('es'), raw: m[0], at: m.index, end: m.index + m[0].length}));
   const forms = [], errors = [], soft = [];
   const joined = i => i < tokens.length && i > 0 && /^\s+$/.test(source.slice(tokens[i - 1].end, tokens[i].at));
@@ -268,6 +311,8 @@ function grammarForms(text) {
   };
   const inPerson = (verb, person) => {
     for (const set of [GF_HABER, GF_HABIA, GF_ESTABA]) if (set[verb]) return Object.keys(set).find(f => set[f].includes(person));
+    if (GF_IR_A[verb]) return Object.keys(GF_IR_A)[person];
+    if (future.has(verb)) return futureOf(future.get(verb).inf) + GF_FUTURE_ENDS[person];
     if (past[ok.get(verb)]) return past[ok.get(verb)][person];
     const irregular = [['era', 'eras', 'era', 'éramos', 'erais', 'eran'], ['iba', 'ibas', 'iba', 'íbamos', 'ibais', 'iban']].find(f => f.includes(verb));
     return irregular ? irregular[person] : /aba|ába/.test(verb) ? verb.replace(/(?:aba[sn]?|ábamos|abais)$/, ['aba', 'abas', 'aba', 'ábamos', 'abais', 'aban'][person]) : verb.replace(/ía(?:s|n|mos|is)?$/, ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'][person]);
@@ -283,13 +328,35 @@ function grammarForms(text) {
     } else error(s.k, b, tokens[s.k].raw + middle + inPerson(verb, s.person) + rest, `${tokens[s.k].raw} — это ${GF_MEANS[s.pronoun]}, а форма говорит о другом лице.`);
     return false;
   };
-  const personsOf = w => GF_HABER[w] || GF_HABIA[w] || GF_ESTABA[w] || who.get(w) || (/(?:aba|ía|era|iba)$/.test(w) ? [0, 2] : /s$/.test(w) ? /mos$/.test(w) ? [3] : /is$/.test(w) ? [4] : [1] : [5]);
+  const personsOf = w => GF_HABER[w] || GF_HABIA[w] || GF_ESTABA[w] || GF_IR_A[w] || (future.has(w) && [future.get(w).person]) || who.get(w) || (/(?:aba|ía|era|iba)$/.test(w) ? [0, 2] : /s$/.test(w) ? /mos$/.test(w) ? [3] : /is$/.test(w) ? [4] : [1] : [5]);
   const form = (tense, a, b = a) => {
-    const verb = tokens[a].w, persons = personsOf(verb), last = tokens[b].w, inf = ok.get(verb) || imperfect.get(verb) || participles.get(last);
+    const verb = tokens[a].w, persons = personsOf(verb), last = tokens[b].w, inf = ok.get(verb) || imperfect.get(verb) || future.get(verb)?.inf || participles.get(last);
     if (!(a === b && /^hab/.test(verb)) && !agrees(a, b, verb, persons, inf)) return;
     forms.push({tense, text: slice(a, b), at: tokens[a].at, neg: negated(a), who: persons});
   };
+  // Инфинитив после «voy a»: знакомый глагол или любое слово на -ar, -er, -ir с местоимениями на конце.
+  const toInfinitive = k => {
+    if (!joined(k)) return null;
+    const {w, raw} = tokens[k], bare = gfBareInfinitive(w);
+    return gfTables.verbs.has(bare) || /^\p{L}+(?:ar|er|[ií]r)$/u.test(bare) && raw === w && !GF_NOT_INFINITIVE.has(bare) ? bare : null;
+  };
   for (let i = 0; i < tokens.length; i++) {
+    if (GF_IR_A[tokens[i].w]) {   // voy a comer
+      const verb = tokens[i].w, next = joined(i + 1) ? tokens[i + 1].w : '';
+      if (next === 'a' || next === 'ha' || next === 'á') {
+        let j = i + 2;
+        while (joined(j) && GF_CLITICS.has(tokens[j].w)) j++;
+        if (toInfinitive(j)) {
+          const between = tokens.slice(i + 2, j).map(t => t.w);
+          if (between.length) error(i, j, `${between.join(' ')} ${verb} a ${tokens[j].w}`, GF_NOTES.iraClitic);
+          else if (next !== 'a') error(i, j, `${verb} a ${tokens[j].w}`, GF_NOTES.iraH);
+          else form('ir_a', i, j);
+          i = j; continue;
+        }
+        if (j === i + 2 && joined(j) && future.has(tokens[j].w)) { error(i, j, `${verb} a ${future.get(tokens[j].w).inf}`, GF_NOTES.iraFinite); i = j; continue; }
+      } else if (next && gfTables.verbs.has(gfBareInfinitive(next))) { error(i, i + 1, `${verb} a ${next}`, GF_NOTES.iraA); i++; continue; }
+      continue;
+    }
     const {w} = tokens[i], accentless = {habeis: 'habéis', habia: 'había', habias: 'habías', habiamos: 'habíamos', habian: 'habían', hé: 'he', há: 'ha', hás: 'has', hán: 'han'}[w];
     const aux = accentless || w, haber = GF_HABER[aux] ? 'perfecto' : GF_HABIA[aux] ? 'pluscuamperfecto' : null;
     if (haber) {
@@ -347,6 +414,16 @@ function grammarForms(text) {
       error(i, i + 1, `${{era: 'estaba', eras: 'estabas', éramos: 'estábamos', eran: 'estaban'}[w]} ${tokens[i + 1].w}`, GF_NOTES.eraGerund); i++; continue;
     }
     if (w === 'hubieron') { error(i, i, 'hubo', GF_NOTES.impersonal); continue; }
+    if (future.has(w)) {
+      const target = joined(i + 1) ? tokens[i + 1].w : '';
+      if (/^habr/.test(w) && target && gfParticiple(target)?.ok) { form('futuro', i, i + 1); i++; continue; }   // habrá llegado
+      if (w === 'habrán') { error(i, i, 'habrá', GF_NOTES.impersonal); continue; }
+      form('futuro', i);
+      let k = i - 1;
+      while (k >= 0 && joined(k + 1) && small(tokens[k].w)) k--;
+      if (k >= 0 && joined(k + 1) && tokens[k].w === 'cuando') soft.push({text: slice(k, i), note: 'О будущем после cuando ставят сослагательное наклонение, а не futuro. В вопросе «когда» пишется cuándo.'});
+      continue;
+    }
     const before = i && joined(i) ? tokens[i - 1].w : '';
     if (participles.has(w)) {   // «yo comido», «me levantado», «hoy trabajado»: пропущен haber
       const s = subject(i);

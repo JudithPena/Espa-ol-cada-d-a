@@ -340,7 +340,7 @@ note — почему карточка относится к этому стол
 | Поле | Тип | Обязательно |
 |---|---|---|
 | `label` | строка | да |
-| `tense` | perfecto / indefinido / imperfecto / estaba / pluscuamperfecto | нет |
+| `tense` | perfecto / indefinido / imperfecto / estaba / pluscuamperfecto / futuro / ir_a | нет |
 | `count` | целое число | нет |
 | `self` | логическое | нет |
 | `no` | логическое | нет |

@@ -239,7 +239,7 @@ test('во всех юнитах верные ответы приняты, ош�
     return out;
   })())`));
   assert.deepEqual(problems, []);
-  assert.deepEqual(practiceUnits.map(u => u.number), [58, 59, 60, 61, 62, 63, 64, 65, 66]);
+  assert.deepEqual(practiceUnits.map(u => u.number), [58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]);
 });
 
 test('под описанием ситуации стоит прямое задание, а после проверки и у своих вопросов его нет', () => {
@@ -255,7 +255,7 @@ test('под описанием ситуации стоит прямое зад�
   assert.ok(!start([ask('Hoy ___ mucho.', ['he comido'])]).answer('he comido').includes('class="gtask"'));
 });
 
-test('в юнитах 58–66 нет шага, где непонятно, что делать, и серый текст не перечисляет ответы', () => {
+test('в юнитах 58–70 нет шага, где непонятно, что делать, и серый текст не перечисляет ответы', () => {
   for (const u of practiceUnits) for (const g of u.exercises) {
     const run = context([u]);
     g.questions.forEach((q, i) => {

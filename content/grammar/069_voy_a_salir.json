@@ -194,18 +194,63 @@
   "exercises": [
     {
       "id": "69.1",
-      "title": "69.1 · Скажи, что кто собирается сделать",
-      "instruction": "Прочитай, что делает человек или что он чувствует, и скажи, что он собирается сделать: форма ir, a и инфинитив с карточки. Один раз выбери ответ из кнопок.",
+      "title": "69.1 · Скажи, кто что собирается делать",
+      "instruction": "Пойми, где ir говорит о плане, и построй фразы: форма ir, a и инфинитив.",
       "theorySections": [
         0
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 1,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Собери"
+        }
+      ],
       "inlineAnswer": true,
-      "phraseInput": true,
       "accentPolicy": "strict",
-      "inputLabel": "ir + a + инфинитив",
+      "inputLabel": "Ir a + инфинитив",
       "inputFormat": {
-        "instruction": "Впиши форму ir, предлог a и инфинитив. Местоимение, которое уже стоит во фразе, не повторяй. Знак ударения обязателен.",
-        "placeholder": "ir + a + инфинитив"
+        "instruction": "Впиши форму ir, a и инфинитив.",
+        "placeholder": "Ir a + инфинитив"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "bañarse",
+            "купаться"
+          ],
+          [
+            "pescar",
+            "ловить рыбу"
+          ],
+          [
+            "acostarse",
+            "ложиться спать"
+          ],
+          [
+            "encender",
+            "включать"
+          ],
+          [
+            "la calefacción",
+            "отопление"
+          ],
+          [
+            "ducharse",
+            "принимать душ"
+          ]
+        ]
       },
       "preview": {
         "source": "El coche está sucio. Lo ___.",
@@ -219,15 +264,162 @@
       },
       "questions": [
         {
-          "context": "Два друга идут на пляж с полотенцами. Что они собираются сделать днём?",
+          "context": "Вечер в гостях. Распределите дела.",
+          "prompt": "Yo ___ a cocinar, vosotros ___ a poner la mesa y Ana ___ a descansar.",
+          "answers": [
+            "voy vais va"
+          ],
+          "explain": "О себе говорят voy, к двум друзьям обращаются vais, об Ане говорят va. Дальше у всех одинаково: a + инфинитив.",
+          "sourceRef": "extra",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "vamos": {
+              "note": "Vamos — это «мы». О себе: voy, друзьям: vais, об Ане: va."
+            },
+            "vas": {
+              "note": "Vas говорят одному человеку. Vosotros — двое друзей: vais."
+            },
+            "van": {
+              "note": "Van — это «они». О друзьях, с которыми говоришь: vais, об одной Ане: va."
+            },
+            "iré": {
+              "note": "Iré — futuro simple, a после него не нужно. Здесь: voy."
+            },
+            "iréis": {
+              "note": "Iréis — futuro simple, a после него не нужно. Здесь: vais."
+            },
+            "irá": {
+              "note": "Irá — futuro simple, a после него не нужно. Здесь: va."
+            }
+          },
+          "answerWarnings": {
+            "van": {
+              "preferred": "vais",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "В Латинской Америке к друзьям обращаются на ustedes: van. В Испании друзьям говорят vosotros: vais.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            }
+          },
+          "inputFormat": {
+            "instruction": "Впиши форму ir.",
+            "placeholder": "Форма ir"
+          },
+          "clues": [
+            [
+              "ir",
+              "идти; собираться"
+            ]
+          ],
+          "gapParts": [
+            "Yo ",
+            " a cocinar, vosotros ",
+            " a poner la mesa y Ana ",
+            " a descansar."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Во всех фразах есть глагол ir.",
+          "prompt": "Говорящий сообщает, куда идёт, или рассказывает о плане?",
+          "answers": [
+            "куда идёт · что собирается делать · куда идёт · что собирается делать · что собирается делать · куда идёт"
+          ],
+          "explain": "О плане говорит только ir a с инфинитивом. Если после a стоит место, ir сохраняет обычное значение «идти, ехать».",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "куда идёт",
+              "что собирается делать"
+            ],
+            "cards": [
+              {
+                "es": "Voy a la panadería.",
+                "column": 0,
+                "note": "После a стоит место: la panadería, «булочная»."
+              },
+              {
+                "es": "Voy a comprar pan.",
+                "column": 1,
+                "note": "После a стоит инфинитив comprar."
+              },
+              {
+                "es": "Vamos al museo.",
+                "column": 0,
+                "note": "Al + место: el museo."
+              },
+              {
+                "es": "Vamos a visitar el museo.",
+                "column": 1,
+                "note": "После a стоит инфинитив visitar."
+              },
+              {
+                "es": "Mis tíos van a cenar fuera.",
+                "column": 1,
+                "note": "После a стоит инфинитив cenar."
+              },
+              {
+                "es": "Mis tíos van a un restaurante.",
+                "column": 0,
+                "note": "После a стоит место: un restaurante."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Луис и Андрес идут на пляж с полотенцами.",
           "prompt": "Esta tarde Luis y Andrés ___.",
           "answers": [
             "van a bañarse",
-            "se van a bañar"
+            "se van a bañar",
+            "se bañarán",
+            "se bañan"
           ],
-          "explain": "Luis y Andrés — ellos: van a bañarse. Se можно поставить и перед ir: se van a bañar.",
+          "explain": "Их двое: van. Se стоит перед van или присоединяется к инфинитиву.",
           "sourceRef": "69.1.2",
           "learningAction": "применение данных",
+          "mistakes": {
+            "van a bañar": {
+              "note": "Купаться — bañarse, с местоимением: van a bañarse."
+            },
+            "va a bañarse": {
+              "note": "Их двое: van a bañarse."
+            },
+            "van bañarse": {
+              "note": "Между van и инфинитивом нужен предлог a: van a bañarse."
+            },
+            "van a se bañar": {
+              "note": "Se не стоит между a и инфинитивом: van a bañarse или se van a bañar."
+            }
+          },
+          "answerWarnings": {
+            "se bañarán": {
+              "preferred": "van a bañarse",
+              "message": "Так тоже можно",
+              "explanation": "Se bañarán — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: van a bañarse.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "se bañan": {
+              "preferred": "van a bañarse",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: van a bañarse.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "Сегодня днём Луис и Андрес собираются купаться.",
           "clues": [
             [
@@ -246,47 +438,79 @@
           ]
         },
         {
-          "context": "Пожилой мужчина берёт удочку и идёт к реке.",
-          "prompt": "Por la tarde mi abuelo ___.",
+          "context": "Дедушка взял удочку, а сеньор Руис — садовые ножницы.",
+          "prompt": "Hoy mi abuelo ___ en el río, y el señor Ruiz ___ en el jardín.",
           "answers": [
-            "va a pescar"
+            "va a pescar va a trabajar"
           ],
-          "explain": "Mi abuelo — él: va a pescar.",
-          "sourceRef": "69.1.3",
+          "explain": "Каждый раз действует один человек: va. Второй глагол остаётся в инфинитиве.",
+          "sourceRef": "69.1.3+4",
           "learningAction": "применение данных",
-          "translation": "После обеда мой дедушка собирается порыбачить.",
+          "mistakes": {
+            "va pescar": {
+              "note": "Между va и инфинитивом нужен предлог a: va a pescar."
+            },
+            "va trabajar": {
+              "note": "Между va и инфинитивом нужен предлог a: va a trabajar."
+            },
+            "van a pescar": {
+              "note": "Дедушка один: va a pescar."
+            },
+            "van a trabajar": {
+              "note": "Сеньор Руис один: va a trabajar."
+            },
+            "va a pesca": {
+              "note": "После a нужен инфинитив: va a pescar."
+            },
+            "va a trabaja": {
+              "note": "После a нужен инфинитив: va a trabajar."
+            }
+          },
+          "answerWarnings": {
+            "pescará": {
+              "preferred": "va a pescar",
+              "message": "Так тоже можно",
+              "explanation": "Pescará — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: va a pescar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "trabajará": {
+              "preferred": "va a trabajar",
+              "message": "Так тоже можно",
+              "explanation": "Trabajará — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: va a trabajar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "pesca": {
+              "preferred": "va a pescar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: va a pescar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "trabaja": {
+              "preferred": "va a trabajar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: va a trabajar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "pescar",
               "ловить рыбу"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Сеньор Руис надевает шляпу и берёт садовые ножницы.",
-          "prompt": "Hoy el señor Ruiz ___ en el jardín.",
-          "answers": [
-            "va a trabajar"
-          ],
-          "explain": "El señor Ruiz — él: va a trabajar. En el jardín уже написано во фразе.",
-          "sourceRef": "69.1.4",
-          "learningAction": "применение данных",
-          "translation": "Сегодня сеньор Руис будет работать в саду.",
-          "clues": [
+            ],
             [
               "trabajar",
               "работать"
             ]
           ],
+          "gapParts": [
+            "Hoy mi abuelo ",
+            " en el río, y el señor Ruiz ",
+            " en el jardín."
+          ],
+          "gapWordCounts": [
+            3,
+            3
+          ],
           "inputChars": [
             "á",
             "é",
@@ -298,20 +522,111 @@
           ]
         },
         {
-          "context": "Ты голоден.",
-          "prompt": "Tengo hambre. ___ algo.",
+          "context": "Обед давно прошёл. На столе бутерброд и бутылка воды.",
+          "prompt": "Tengo hambre: ___ un bocadillo. Tengo sed: ___ agua.",
           "answers": [
-            "Voy a comer"
+            "voy a comer voy a beber"
           ],
-          "explain": "Говоришь о себе — yo: voy a comer.",
-          "sourceRef": "69.2.2",
+          "explain": "О себе говорят voy. Решение принято только что, и ir стоит в настоящем времени.",
+          "sourceRef": "69.2.2+4",
           "learningAction": "воспроизведение",
-          "translation": "Я голоден. Съем что-нибудь.",
+          "mistakes": {
+            "voy comer": {
+              "note": "Между voy и инфинитивом нужен предлог a: voy a comer."
+            },
+            "voy beber": {
+              "note": "Между voy и инфинитивом нужен предлог a: voy a beber."
+            },
+            "vamos a comer": {
+              "note": "Vamos — это «мы». О себе: voy a comer."
+            },
+            "vamos a beber": {
+              "note": "Vamos — это «мы». О себе: voy a beber."
+            },
+            "voy a como": {
+              "note": "После a нужен инфинитив: voy a comer."
+            },
+            "voy a bebo": {
+              "note": "После a нужен инфинитив: voy a beber."
+            },
+            "voy a comer": {
+              "note": "Жажда — это желание пить: voy a beber."
+            }
+          },
+          "answerWarnings": {
+            "me voy a comer": {
+              "preferred": "voy a comer",
+              "message": "Так тоже говорят",
+              "explanation": "Comerse un bocadillo — «съесть бутерброд целиком». Так говорят часто. Comer без me короче.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "voy a comerme": {
+              "preferred": "voy a comer",
+              "message": "Так тоже говорят",
+              "explanation": "Comerse un bocadillo — «съесть бутерброд целиком». Так говорят часто. Comer без me короче.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "me como": {
+              "preferred": "voy a comer",
+              "message": "Так тоже говорят",
+              "explanation": "Это тоже верно: comerse un bocadillo — «съесть бутерброд». Здесь отрабатывается ir a + инфинитив: voy a comer.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "me comeré": {
+              "preferred": "voy a comer",
+              "message": "Так тоже говорят",
+              "explanation": "Это тоже верно: comerse un bocadillo — «съесть бутерброд». Здесь отрабатывается ir a + инфинитив: voy a comer.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "me voy a beber": {
+              "preferred": "voy a beber",
+              "message": "Так тоже говорят",
+              "explanation": "Beberse значит «выпить целиком». Просто попить — beber: voy a beber.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "comeré": {
+              "preferred": "voy a comer",
+              "message": "Так тоже можно",
+              "explanation": "Comeré — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a comer.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "beberé": {
+              "preferred": "voy a beber",
+              "message": "Так тоже можно",
+              "explanation": "Beberé — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a beber.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "como": {
+              "preferred": "voy a comer",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a comer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "bebo": {
+              "preferred": "voy a beber",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a beber.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "comer",
               "есть"
+            ],
+            [
+              "beber",
+              "пить"
             ]
+          ],
+          "gapParts": [
+            "Tengo hambre: ",
+            " un bocadillo. Tengo sed: ",
+            " agua."
+          ],
+          "gapWordCounts": [
+            3,
+            3
           ],
           "inputChars": [
             "á",
@@ -324,16 +639,49 @@
           ]
         },
         {
-          "context": "Вы с братом очень устали.",
-          "prompt": "Estamos cansados. ___.",
+          "context": "Вы с братом вернулись из похода. Одиннадцать вечера.",
+          "prompt": "Estamos muy cansados. ___.",
           "answers": [
             "Vamos a acostarnos",
-            "Nos vamos a acostar"
+            "Nos vamos a acostar",
+            "Nos acostaremos",
+            "Nos acostamos"
           ],
-          "explain": "Вы с братом — nosotros: vamos a acostarnos. Nos можно поставить и перед ir: nos vamos a acostar.",
+          "explain": "О себе и брате говорят vamos и nos. Местоимение стоит в конце инфинитива или перед vamos.",
           "sourceRef": "69.2.3",
           "learningAction": "воспроизведение",
-          "translation": "Мы устали. Пойдём спать.",
+          "mistakes": {
+            "Vamos a acostarse": {
+              "note": "Se — это «он», «она» или «они». О себе и брате: vamos a acostarnos."
+            },
+            "Vamos a acostar": {
+              "note": "Ложиться спать — acostarse, с местоимением: vamos a acostarnos."
+            },
+            "Vamos acostarnos": {
+              "note": "Между vamos и инфинитивом нужен предлог a: vamos a acostarnos."
+            },
+            "Me voy a acostar": {
+              "note": "Me voy говорят только о себе. Вас двое: nos vamos a acostar."
+            },
+            "Voy a acostarme": {
+              "note": "Voy говорят только о себе. Вас двое: vamos a acostarnos."
+            }
+          },
+          "answerWarnings": {
+            "Nos acostaremos": {
+              "preferred": "Vamos a acostarnos",
+              "message": "Так тоже можно",
+              "explanation": "Nos acostaremos — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: Vamos a acostarnos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Nos acostamos": {
+              "preferred": "Vamos a acostarnos",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: Vamos a acostarnos.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "translation": "Мы очень устали. Ляжем спать.",
           "clues": [
             [
               "acostarse",
@@ -351,42 +699,49 @@
           ]
         },
         {
-          "context": "Тебе хочется пить.",
-          "prompt": "Tengo sed. ___ algo.",
-          "answers": [
-            "Voy a beber"
-          ],
-          "explain": "Жажду утоляют питьём — beber, и говоришь ты о себе: voy a beber. Vamos — если бы речь шла о нескольких людях.",
-          "sourceRef": "69.2.4",
-          "learningAction": "выбор по контексту",
-          "translation": "Хочу пить. Выпью что-нибудь.",
-          "clues": [
-            [
-              "beber",
-              "пить"
-            ]
-          ],
-          "options": [
-            "Voy a comer",
-            "Vamos a beber",
-            "Voy a beber"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Завтра у вас с подругой экзамен.",
+          "context": "Завтра у вас с подругой экзамен, а учебники ещё закрыты.",
           "prompt": "Mañana tenemos un examen. ___ un poco.",
           "answers": [
-            "Vamos a estudiar"
+            "Vamos a estudiar",
+            "Estudiaremos",
+            "Estudiamos"
           ],
-          "explain": "Вы с подругой — nosotras: vamos a estudiar.",
+          "explain": "Вас двое: vamos. Дальше a и инфинитив.",
           "sourceRef": "69.2.5",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "Voy a estudiar": {
+              "note": "Voy говорят только о себе. Tenemos показывает, что вас двое: vamos a estudiar."
+            },
+            "Vamos estudiar": {
+              "note": "Между vamos и инфинитивом нужен предлог a: vamos a estudiar."
+            },
+            "Van a estudiar": {
+              "note": "Van — это «они». О себе и подруге: vamos a estudiar."
+            },
+            "Vamos a estudiamos": {
+              "note": "После a нужен инфинитив: vamos a estudiar."
+            }
+          },
+          "answerWarnings": {
+            "Estudiaremos": {
+              "preferred": "Vamos a estudiar",
+              "message": "Так тоже можно",
+              "explanation": "Estudiaremos — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: Vamos a estudiar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Estudiamos": {
+              "preferred": "Vamos a estudiar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: Vamos a estudiar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "Завтра у нас экзамен. Немного позанимаемся.",
           "clues": [
             [
               "estudiar",
-              "заниматься, учиться"
+              "заниматься, учить"
             ]
           ],
           "inputChars": [
@@ -400,47 +755,79 @@
           ]
         },
         {
-          "context": "Тебе холодно, и ты решаешь включить отопление.",
-          "prompt": "___ la calefacción. Tengo frío.",
+          "context": "Холодный вечер дома, и по телевизору ничего нет.",
+          "prompt": "¡Qué frío! Ahora mismo ___ la calefacción. ¡Qué aburrimiento! Esta noche ___ una película.",
           "answers": [
-            "Voy a encender"
+            "voy a encender voy a ver"
           ],
-          "explain": "Говоришь о себе: voy a encender.",
-          "sourceRef": "69.2.6",
+          "explain": "О себе говорят voy, а encender и ver остаются в инфинитиве.",
+          "sourceRef": "69.2.6+7",
           "learningAction": "воспроизведение",
-          "translation": "Включу отопление. Мне холодно.",
+          "mistakes": {
+            "voy encender": {
+              "note": "Между voy и инфинитивом нужен предлог a: voy a encender."
+            },
+            "voy ver": {
+              "note": "Между voy и инфинитивом нужен предлог a: voy a ver."
+            },
+            "voy a enciendo": {
+              "note": "После a нужен инфинитив: voy a encender."
+            },
+            "voy a veo": {
+              "note": "После a нужен инфинитив: voy a ver."
+            },
+            "va a encender": {
+              "note": "Va — это «он» или «она». О себе: voy a encender."
+            },
+            "va a ver": {
+              "note": "Va — это «он» или «она». О себе: voy a ver."
+            }
+          },
+          "answerWarnings": {
+            "encenderé": {
+              "preferred": "voy a encender",
+              "message": "Так тоже можно",
+              "explanation": "Encenderé — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a encender.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "veré": {
+              "preferred": "voy a ver",
+              "message": "Так тоже можно",
+              "explanation": "Veré — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a ver.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "enciendo": {
+              "preferred": "voy a encender",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a encender.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "veo": {
+              "preferred": "voy a ver",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a ver.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "encender",
               "включать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Тебе скучно.",
-          "prompt": "Estoy aburrido. ___ una película.",
-          "answers": [
-            "Voy a ver"
-          ],
-          "explain": "Говоришь о себе: voy a ver.",
-          "sourceRef": "69.2.7",
-          "learningAction": "воспроизведение",
-          "translation": "Мне скучно. Посмотрю фильм.",
-          "clues": [
+            ],
             [
               "ver",
               "смотреть"
             ]
           ],
+          "gapParts": [
+            "¡Qué frío! Ahora mismo ",
+            " la calefacción. ¡Qué aburrimiento! Esta noche ",
+            " una película."
+          ],
+          "gapWordCounts": [
+            3,
+            3
+          ],
           "inputChars": [
             "á",
             "é",
@@ -450,23 +837,152 @@
             "ü",
             "ñ"
           ]
+        },
+        {
+          "context": "Ты возвращаешься с пробежки и сразу идёшь в ванную.",
+          "prompt": "Скажи о своём плане.",
+          "answers": [
+            "voy a ducharme",
+            "me voy a duchar"
+          ],
+          "explain": "Верны два порядка: местоимение присоединяют к инфинитиву или ставят перед voy.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "a me": {
+              "note": "Между a и инфинитивом местоимение не ставят: voy a ducharme или me voy a duchar."
+            },
+            "se": {
+              "note": "Se — это «он» или «она». О себе: me."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "voy",
+            "a",
+            "ducharme",
+            "me",
+            "duchar",
+            "se"
+          ]
+        },
+        {
+          "context": "На улице ливень. Ты остаёшься дома.",
+          "prompt": "Ответь Марте.",
+          "answers": [
+            "no voy a salir",
+            "esta noche no voy a salir",
+            "no voy a salir esta noche"
+          ],
+          "explain": "No стоит перед всей конструкцией: no voy a salir.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "va": {
+              "note": "Va — это «он» или «она». О себе: voy."
+            },
+            "voy no": {
+              "note": "No стоит перед voy: no voy a salir."
+            },
+            "voy a no": {
+              "note": "No стоит перед voy: no voy a salir."
+            },
+            "a salgo": {
+              "note": "После a нужен инфинитив: salir."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Марта",
+              "es": "¿Vas a salir esta noche?"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "no",
+            "voy",
+            "a",
+            "salir",
+            "esta",
+            "noche",
+            "va",
+            "salgo"
+          ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "69.2",
-      "title": "69.2 · Обсуди планы в трёх разговорах",
-      "instruction": "Дополни три разговора о планах. Впиши форму ir, a и инфинитив с карточки или выбери её. Кто говорит и к кому обращается, сказано в каждой ситуации.",
+      "title": "69.2 · Договорись о планах на выходные",
+      "instruction": "Сначала разберись, чьи это планы, а потом обсуди с Мартой праздник и воскресенье. О планах говори через ir a + инфинитив.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Проживи"
+        },
+        {
+          "at": 10,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Марта",
+        "note": "Пятница, утро"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
-      "inputLabel": "ir + a + инфинитив",
+      "inputLabel": "Ir a + инфинитив",
       "inputFormat": {
-        "instruction": "Впиши форму ir, предлог a и инфинитив. Местоимение, которое уже стоит во фразе, не повторяй. Знак ударения обязателен.",
-        "placeholder": "ir + a + инфинитив"
+        "instruction": "Впиши форму ir, a и инфинитив.",
+        "placeholder": "Ir a + инфинитив"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "el campamento",
+            "лагерь"
+          ],
+          [
+            "alojarse",
+            "остановиться, поселиться"
+          ],
+          [
+            "compartir",
+            "делить"
+          ],
+          [
+            "la fiesta",
+            "праздник"
+          ],
+          [
+            "arreglar la habitación",
+            "привести комнату в порядок"
+          ],
+          [
+            "estar enfadado",
+            "сердиться"
+          ],
+          [
+            "el regalo",
+            "подарок"
+          ]
+        ]
       },
       "preview": {
         "source": "¿Qué ___ ustedes este verano?",
@@ -480,70 +996,123 @@
       },
       "questions": [
         {
-          "context": "Разговор 1. Сеньора Мендес рассказывает о летних планах семьи: дети поедут в лагерь.",
-          "prompt": "Los niños ___ unos días en un campamento.",
+          "context": "Друзья прислали голосовые о своих планах.",
+          "prompt": "Это план одного человека или нескольких?",
           "answers": [
-            "van a pasar"
+            "одного · нескольких · одного · нескольких · одного"
           ],
-          "explain": "Los niños — ellos: van a pasar.",
+          "explain": "Лицо видно только по форме ir: voy — один человек, vamos — несколько. Инфинитив у всех одинаковый.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "одного",
+              "нескольких"
+            ],
+            "cards": [
+              {
+                "es": "Voy a visitar a mis abuelos.",
+                "voice": true,
+                "column": 0,
+                "note": "Voy — «я». К бабушке с дедушкой едет один человек."
+              },
+              {
+                "es": "Vamos a dar un paseo por el parque.",
+                "voice": true,
+                "column": 1,
+                "note": "Vamos — «мы»."
+              },
+              {
+                "es": "El domingo voy a descansar.",
+                "voice": true,
+                "column": 0,
+                "note": "Voy — «я»."
+              },
+              {
+                "es": "Vamos a compartir una pizza y unas tapas.",
+                "voice": true,
+                "column": 1,
+                "note": "Vamos — «мы»."
+              },
+              {
+                "es": "Voy a cambiarme de ropa antes de la cena.",
+                "voice": true,
+                "column": 0,
+                "note": "Voy и me говорят об одном человеке."
+              }
+            ]
+          },
+          "aside": true
+        },
+        {
+          "context": "Сеньор Мендес рассказывает о лете. Селия — его жена.",
+          "prompt": "Los niños ___ unos días en un campamento, y Celia y yo ___ a Marbella.",
+          "answers": [
+            "van a pasar vamos a ir"
+          ],
+          "explain": "Los niños — «они»: van. Celia y yo — «мы»: vamos.",
           "sourceRef": "69.3.1a",
           "learningAction": "воспроизведение",
-          "translation": "Дети проведут несколько дней в лагере.",
+          "mistakes": {
+            "vamos a pasar": {
+              "note": "Vamos — это «мы». Los niños — «они»: van a pasar."
+            },
+            "va a pasar": {
+              "note": "Детей несколько: van a pasar."
+            },
+            "van a ir": {
+              "note": "Celia y yo включает говорящего: vamos a ir."
+            },
+            "voy a ir": {
+              "note": "Едут двое, Селия и он сам: vamos a ir."
+            }
+          },
+          "answerWarnings": {
+            "pasarán": {
+              "preferred": "van a pasar",
+              "message": "Так тоже можно",
+              "explanation": "Pasarán — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: van a pasar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "iremos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже можно",
+              "explanation": "Iremos — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: vamos a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "pasan": {
+              "preferred": "van a pasar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: van a pasar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "vamos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: vamos a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "aside": true,
           "clues": [
             [
               "pasar",
               "проводить (время)"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Разговор 1. Сеньора Мендес говорит о себе и муже.",
-          "prompt": "Y Celia y yo ___ a Marbella.",
-          "answers": [
-            "vamos a ir"
-          ],
-          "explain": "Celia y yo — nosotros: vamos a ir. Ir a + ir — обычная фраза «поехать».",
-          "sourceRef": "69.3.1b",
-          "learningAction": "выбор по контексту",
-          "translation": "А мы с Селией поедем в Марбелью.",
-          "clues": [
+            ],
             [
               "ir",
               "ехать"
             ]
           ],
-          "options": [
-            "van a ir",
-            "vamos a ir",
-            "voy a ir"
+          "gapParts": [
+            "Los niños ",
+            " unos días en un campamento, y Celia y yo ",
+            " a Marbella."
           ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Разговор 1. Собеседник спрашивает сеньору Мендес и её мужа на ustedes, где они остановятся.",
-          "prompt": "¿Y dónde ___?",
-          "answers": [
-            "se van a alojar",
-            "van a alojarse"
-          ],
-          "explain": "Ustedes — форма van; alojarse сохраняет se: se van a alojar или van a alojarse.",
-          "sourceRef": "69.3.1c",
-          "learningAction": "воспроизведение",
-          "translation": "А где вы остановитесь?",
-          "clues": [
-            [
-              "alojarse",
-              "остановиться, поселиться"
-            ]
+          "gapWordCounts": [
+            3,
+            3
           ],
           "inputChars": [
             "á",
@@ -556,46 +1125,77 @@
           ]
         },
         {
-          "context": "Разговор 1. Сеньора Мендес говорит о себе и муже: шале они разделят с друзьями.",
-          "prompt": "En un chalé alquilado. Lo ___ con unos amigos.",
+          "context": "Коллега спрашивает супругов Мендес о жилье, обращаясь на ustedes.",
+          "prompt": "—¿Y dónde se ___ ustedes? —En un chalé. Lo ___ con unos amigos.",
           "answers": [
-            "vamos a compartir"
+            "van a alojar vamos a compartir"
           ],
-          "explain": "Она говорит за себя и мужа — nosotros: vamos a compartir. Lo уже стоит перед ir.",
-          "sourceRef": "69.3.1d",
-          "learningAction": "воспроизведение",
-          "translation": "В арендованном шале. Мы будем жить в нём вместе с друзьями.",
+          "explain": "Ustedes берёт форму «они»: van. В ответе «мы»: vamos.",
+          "sourceRef": "69.3.1c",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "vais a alojar": {
+              "note": "Vais — это vosotros. С ustedes: van a alojar."
+            },
+            "va a alojar": {
+              "note": "Их двое: van a alojar."
+            },
+            "van a alojarse": {
+              "note": "Se уже стоит во фразе, второй раз его не пишут: van a alojar."
+            },
+            "van a compartir": {
+              "note": "Супруги отвечают о себе: vamos a compartir."
+            },
+            "voy a compartir": {
+              "note": "Супругов двое: vamos a compartir."
+            }
+          },
+          "answerWarnings": {
+            "alojarán": {
+              "preferred": "van a alojar",
+              "message": "Так тоже можно",
+              "explanation": "Alojarán — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: van a alojar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "compartiremos": {
+              "preferred": "vamos a compartir",
+              "message": "Так тоже можно",
+              "explanation": "Compartiremos — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: vamos a compartir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "alojan": {
+              "preferred": "van a alojar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: van a alojar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "compartimos": {
+              "preferred": "vamos a compartir",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: vamos a compartir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "aside": true,
+          "translation": "— А где вы остановитесь? — В шале. Мы поделим его с друзьями.",
           "clues": [
+            [
+              "alojarse",
+              "остановиться"
+            ],
             [
               "compartir",
               "делить"
             ]
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Разговор 2. Мама спрашивает Марту, когда она уберёт комнату.",
-          "prompt": "—¿Cuándo ___ tu habitación, Marta?",
-          "answers": [
-            "vas a arreglar"
+          "gapParts": [
+            "—¿Y dónde se ",
+            " ustedes? —En un chalé. Lo ",
+            " con unos amigos."
           ],
-          "explain": "Мама обращается к Марте — tú: vas a arreglar.",
-          "sourceRef": "69.3.2a",
-          "learningAction": "воспроизведение",
-          "translation": "— Когда ты собираешься привести в порядок свою комнату, Марта?",
-          "clues": [
-            [
-              "arreglar",
-              "приводить в порядок"
-            ]
+          "gapWordCounts": [
+            3,
+            3
           ],
           "inputChars": [
             "á",
@@ -608,15 +1208,66 @@
           ]
         },
         {
-          "context": "Разговор 2. Марта объясняет, что сегодня занята: у Сандры день рождения.",
-          "prompt": "—Hoy no puedo. ___ a la fiesta de Sandra. Es su cumpleaños.",
+          "context": "Сегодня у Сандры день рождения. С тобой придёт брат, но ответь о себе.",
+          "prompt": "Sí, claro. ___ con mi hermano.",
           "answers": [
-            "Voy a ir"
+            "Voy a ir",
+            "Iré",
+            "Voy",
+            "Vamos a ir"
           ],
-          "explain": "Марта говорит о себе: voy a ir.",
+          "explain": "О себе говорят voy. Первый ir сообщает о плане, второй называет действие: «пойти».",
           "sourceRef": "69.3.2b",
-          "learningAction": "воспроизведение",
-          "translation": "— Сегодня я не могу. Я собираюсь пойти на праздник Сандры. У неё день рождения.",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Va a ir": {
+              "note": "Это «он» или «она», а ответ о себе.",
+              "reply": "¿Quién? ¿Solo tu hermano?"
+            },
+            "Vas a ir": {
+              "note": "Это «ты»: выходит, что с твоим братом пойдёт Марта.",
+              "reply": "¿Yo con tu hermano?"
+            },
+            "Voy ir": {
+              "note": "Между двумя глаголами пропущен предлог.",
+              "reply": "¿Cómo? No te entiendo."
+            },
+            "Fui": {
+              "note": "Это прошедшее время, а праздник только вечером.",
+              "reply": "¿Cuándo? ¡Si es hoy!"
+            }
+          },
+          "answerWarnings": {
+            "Iré": {
+              "preferred": "Voy a ir",
+              "message": "Так тоже можно",
+              "explanation": "Iré — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: Voy a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Voy": {
+              "preferred": "Voy a ir",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: Voy a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "Vamos a ir": {
+              "preferred": "Voy a ir",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Vamos a ir говорит о вас обоих с братом. Con mi hermano тогда понимают как «мы с братом». О себе: voy a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "retryHint": "Решение уже есть, и говоришь ты о себе.",
+          "lines": [
+            {
+              "es": "¡Hola! ¿Vas a venir a la fiesta de Sandra?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Genial!"
+            }
+          ],
           "clues": [
             [
               "ir",
@@ -634,38 +1285,111 @@
           ]
         },
         {
-          "context": "Разговор 2. Мама спрашивает Марту о подарке.",
-          "prompt": "—¿Y qué le ___?",
+          "context": "Ты ещё не знаешь, какой подарок выбрала Марта.",
+          "prompt": "¿Y qué le ___?",
           "answers": [
-            "vas a regalar"
+            "vas a regalar",
+            "regalarás",
+            "regalas"
           ],
-          "explain": "Мама говорит с Мартой на tú: vas a regalar. Le — кому подарок, это Сандра.",
+          "explain": "Вопрос к Марте на «ты»: vas. Le показывает, кому подарок.",
           "sourceRef": "69.3.2c",
-          "learningAction": "выбор по контексту",
-          "translation": "— А что ты собираешься ей подарить?",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "va a regalar": {
+              "note": "Так спрашивают о другом человеке, а вопрос к самой Марте.",
+              "reply": "¿Quién?"
+            },
+            "vais a regalar": {
+              "note": "Это вопрос нескольким людям, а Марта одна.",
+              "reply": "¿Quiénes? Voy sola."
+            },
+            "voy a regalar": {
+              "note": "Так говорят о себе, а вопрос к Марте.",
+              "reply": "¿Tú? No lo sé, dímelo tú."
+            }
+          },
+          "answerWarnings": {
+            "regalarás": {
+              "preferred": "vas a regalar",
+              "message": "Так тоже можно",
+              "explanation": "Regalarás — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: vas a regalar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "regalas": {
+              "preferred": "vas a regalar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: vas a regalar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Спроси Марту о ней самой, вы на «ты».",
+          "after": [
+            {
+              "es": "No lo sé. ¿Un libro?"
+            }
+          ],
           "clues": [
             [
               "regalar",
               "дарить"
             ]
           ],
-          "options": [
-            "vas a regalar",
-            "va a regalar",
-            "vais a regalar"
-          ],
-          "interaction": "gap-choice"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Разговор 2. Марта ещё не знает, что подарить, но сейчас что-нибудь купит.",
-          "prompt": "—No lo sé. Ahora le ___ algo.",
+          "context": "У дома есть цветочный магазин.",
+          "prompt": "Buena idea. Yo le ___ unas flores.",
           "answers": [
-            "voy a comprar"
+            "voy a comprar",
+            "compraré",
+            "compro"
           ],
-          "explain": "Марта говорит о себе: voy a comprar. Le уже стоит перед ir.",
+          "explain": "О себе говорят voy. План появился только что, ir a для этого подходит.",
           "sourceRef": "69.3.2d",
-          "learningAction": "воспроизведение",
-          "translation": "— Я не знаю. Сейчас я собираюсь купить ей что-нибудь.",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "va a comprar": {
+              "note": "Это «он» или «она», а Yo показывает, что речь о себе.",
+              "reply": "¿Quién?"
+            },
+            "compré": {
+              "note": "Это прошедшее время, а цветов ещё нет.",
+              "reply": "¿Ya las tienes?"
+            },
+            "voy comprar": {
+              "note": "Между двумя глаголами пропущен предлог.",
+              "reply": "¿Cómo? No te entiendo."
+            }
+          },
+          "answerWarnings": {
+            "compraré": {
+              "preferred": "voy a comprar",
+              "message": "Так тоже можно",
+              "explanation": "Compraré — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a comprar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "compro": {
+              "preferred": "voy a comprar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a comprar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Цветы на тебе: скажи о своём плане.",
+          "after": [
+            {
+              "es": "¡Qué bonito! Bueno, mi madre está enfadada: mi habitación es un desastre."
+            }
+          ],
           "clues": [
             [
               "comprar",
@@ -683,19 +1407,54 @@
           ]
         },
         {
-          "context": "Разговор 3. Ты спрашиваешь подругу, когда она увидится с Лучи.",
-          "prompt": "—¿Cuándo ___ a Luchi?",
+          "context": "Марта всё откладывает уборку. Уточни срок.",
+          "prompt": "¿Y cuándo la ___?",
           "answers": [
-            "vas a ver"
+            "vas a arreglar",
+            "arreglarás",
+            "arreglas"
           ],
-          "explain": "Обращение к подруге — tú: vas a ver. A перед Luchi стоит, потому что это человек.",
-          "sourceRef": "69.3.3a",
-          "learningAction": "воспроизведение",
-          "translation": "— Когда ты собираешься увидеть Лучи?",
+          "explain": "Вопрос к Марте: vas. La заменяет la habitación и уже стоит перед глаголом.",
+          "sourceRef": "69.3.2a",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "va a arreglar": {
+              "note": "Так спрашивают о другом человеке.",
+              "reply": "¿Mi madre? ¡No, la arreglo yo!"
+            },
+            "voy a arreglar": {
+              "note": "Так говорят о себе, а комната Марты.",
+              "reply": "¿Tú? ¡Gracias!"
+            },
+            "arreglaste": {
+              "note": "Это прошедшее время, а комната ещё не убрана.",
+              "reply": "¿Yo? ¡Nunca!"
+            }
+          },
+          "answerWarnings": {
+            "arreglarás": {
+              "preferred": "vas a arreglar",
+              "message": "Так тоже можно",
+              "explanation": "Arreglarás — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: vas a arreglar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "arreglas": {
+              "preferred": "vas a arreglar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: vas a arreglar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Убирать будет Марта, вы на «ты».",
+          "after": [
+            {
+              "es": "Mañana. O pasado mañana…"
+            }
+          ],
           "clues": [
             [
-              "ver",
-              "видеть"
+              "arreglar",
+              "приводить в порядок"
             ]
           ],
           "inputChars": [
@@ -709,70 +1468,228 @@
           ]
         },
         {
-          "context": "Разговор 3. Подруга отвечает за себя и брата: в воскресенье они пойдут гулять с Лучи и Еленой.",
-          "prompt": "—El domingo. ___ con ella y con Elena.",
+          "context": "Вы с Лучи и Еленой договорились поехать за город.",
+          "prompt": "Sí, Luchi, Elena y yo ___ al campo.",
           "answers": [
-            "Vamos a salir"
+            "vamos a ir",
+            "iremos",
+            "vamos",
+            "nos vamos",
+            "nos iremos",
+            "nos vamos a ir"
           ],
-          "explain": "Подруга говорит о себе и брате — nosotros: vamos a salir.",
+          "explain": "Luchi, Elena y yo — «мы»: vamos.",
           "sourceRef": "69.3.3b",
-          "learningAction": "воспроизведение",
-          "translation": "— В воскресенье. Мы собираемся пойти гулять с ней и с Еленой.",
-          "clues": [
-            [
-              "salir",
-              "выходить, гулять"
-            ]
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "van a ir": {
+              "note": "Это «они», а ты едешь с ними.",
+              "reply": "¿Y tú?"
+            },
+            "voy a ir": {
+              "note": "Так говорят только о себе, а вас трое.",
+              "reply": "¿Y ellas?"
+            },
+            "fuimos": {
+              "note": "Это прошедшее время, а воскресенье ещё впереди.",
+              "reply": "¿El domingo pasado?"
+            }
+          },
+          "answerWarnings": {
+            "iremos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже можно",
+              "explanation": "Iremos — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: vamos a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vamos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: vamos a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "nos vamos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже говорят",
+              "explanation": "Irse al campo — «уехать за город», это тоже верно. Здесь отрабатывается ir a + инфинитив: vamos a ir.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "nos iremos": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже говорят",
+              "explanation": "Irse al campo — «уехать за город», это тоже верно. Здесь отрабатывается ir a + инфинитив: vamos a ir.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "nos vamos a ir": {
+              "preferred": "vamos a ir",
+              "message": "Так тоже говорят",
+              "explanation": "Irse al campo — «уехать за город», это тоже верно. Здесь отрабатывается ir a + инфинитив: vamos a ir.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            }
+          },
+          "retryHint": "Посчитай себя вместе с подругами.",
+          "lines": [
+            {
+              "es": "¿Tienes planes para el domingo?"
+            }
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Разговор 3. Ты спрашиваешь подругу и брата на vosotros, куда они пойдут.",
-          "prompt": "—¿Adónde ___?",
-          "answers": [
-            "vais a ir"
+          "after": [
+            {
+              "es": "¡Qué bien!"
+            }
           ],
-          "explain": "Двое друзей на vosotros: vais a ir. Vas — к одному человеку, van — к ustedes или о них.",
-          "sourceRef": "69.3.3c",
-          "learningAction": "выбор по контексту",
-          "translation": "— А куда вы собираетесь пойти?",
           "clues": [
             [
               "ir",
-              "идти"
+              "ехать"
             ]
           ],
-          "options": [
-            "van a ir",
-            "vas a ir",
-            "vais a ir"
-          ],
-          "interaction": "gap-choice"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Разговор 3. Подруга отвечает за себя и брата: они поужинают в ресторане.",
-          "prompt": "—___ fuera.",
+          "context": "После прогулки вас ждёт столик.",
+          "prompt": "Ответь о вас троих.",
           "answers": [
-            "Vamos a cenar"
+            "vamos a cenar en un restaurante",
+            "en un restaurante vamos a cenar"
           ],
-          "explain": "Подруга снова говорит о себе и брате: vamos a cenar.",
+          "explain": "«Мы» — vamos, дальше a и инфинитив cenar.",
           "sourceRef": "69.3.3d",
-          "learningAction": "воспроизведение",
-          "translation": "— Мы собираемся поужинать вне дома.",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "van": {
+              "note": "Это «они», а ужинаешь и ты.",
+              "reply": "¿Quiénes? ¿Sin ti?"
+            },
+            "cenando": {
+              "note": "После предлога нужна начальная форма глагола.",
+              "reply": "¿Cómo? No te entiendo."
+            }
+          },
+          "retryHint": "Марта спрашивает о вас троих.",
+          "lines": [
+            {
+              "es": "¿Y dónde vais a cenar?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué hambre!"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "vamos",
+            "a",
+            "cenar",
+            "en",
+            "un",
+            "restaurante",
+            "van",
+            "cenando"
+          ]
+        },
+        {
+          "context": "На понедельник записан визит к стоматологу.",
+          "prompt": "No, el lunes no ___. Tengo dentista.",
+          "answers": [
+            "voy a poder",
+            "podré",
+            "puedo"
+          ],
+          "explain": "No стоит перед ir, а poder остаётся в инфинитиве: no voy a poder.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "vas a poder": {
+              "note": "Это «ты»: выходит, что не сможет Марта.",
+              "reply": "¿Yo? Yo sí puedo."
+            },
+            "voy a puedo": {
+              "note": "После предлога нужна начальная форма глагола.",
+              "reply": "¿Cómo? No te entiendo."
+            }
+          },
+          "answerWarnings": {
+            "podré": {
+              "preferred": "voy a poder",
+              "message": "Так тоже можно",
+              "explanation": "Podré — это futuro simple, оно тоже верно. О плане, который уже есть, чаще говорят через ir a: voy a poder.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "puedo": {
+              "preferred": "voy a poder",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: voy a poder.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Отказ о себе: слово no уже написано.",
+          "lines": [
+            {
+              "es": "¿Y el lunes? ¿Vienes conmigo al gimnasio?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Ay! ¡Suerte!"
+            }
+          ],
           "clues": [
             [
-              "cenar",
-              "ужинать"
+              "poder",
+              "мочь"
             ]
           ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Завтра суббота. Можно придумать.",
+          "prompt": "Напиши Марте две фразы о своих планах на завтра.",
+          "answers": [
+            "Voy a dormir hasta las diez y por la tarde voy a ver a unos amigos."
+          ],
+          "explain": "О своих планах говорят voy a + инфинитив, о планах с кем-то ещё — vamos a + инфинитив.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿Y mañana? ¿Qué vas a hacer?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Suena genial! ¡Hasta luego!"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Два плана о себе или о «нас»: ir a + инфинитив",
+                "tense": "ir_a",
+                "count": 2,
+                "self": true
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -783,23 +1700,69 @@
             "ñ"
           ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "69.3",
       "title": "69.3 · Скажи, что сейчас произойдёт",
-      "instruction": "Прочитай, что видит человек, и скажи, что сейчас произойдёт: впиши фразу с ir a + инфинитив, выбери её или собери из слов.",
+      "instruction": "По тому, что видно вокруг, скажи, что случится через минуту: ir a + инфинитив.",
       "theorySections": [
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Собери"
+        },
+        {
+          "at": 7,
+          "name": "Скажи о себе"
+        }
+      ],
       "inlineAnswer": true,
-      "phraseInput": true,
       "accentPolicy": "strict",
-      "inputLabel": "ir + a + инфинитив",
+      "inputLabel": "Ir a + инфинитив",
       "inputFormat": {
-        "instruction": "Впиши форму ir, предлог a и инфинитив. Местоимение, которое уже стоит во фразе, не повторяй. Знак ударения обязателен.",
-        "placeholder": "ir + a + инфинитив"
+        "instruction": "Впиши форму ir, a и инфинитив.",
+        "placeholder": "Ir a + инфинитив"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "la obra",
+            "спектакль"
+          ],
+          [
+            "aterrizar",
+            "приземляться"
+          ],
+          [
+            "perder el autobús",
+            "опоздать на автобус"
+          ],
+          [
+            "la tostada",
+            "тост"
+          ],
+          [
+            "quemarse",
+            "подгорать"
+          ],
+          [
+            "el semáforo",
+            "светофор"
+          ]
+        ]
       },
       "preview": {
         "source": "___ un niño.",
@@ -813,14 +1776,122 @@
       },
       "questions": [
         {
-          "context": "В театре гаснет свет, открывается занавес. Ты шепчешь соседу.",
+          "context": "Все фразы построены через ir a + инфинитив.",
+          "prompt": "Это чей-то план или то, что вот-вот случится?",
+          "answers": [
+            "план · вот-вот случится · вот-вот случится · план · вот-вот случится · план"
+          ],
+          "explain": "Форма одна, а опора разная: решение человека или признаки, которые видны прямо сейчас.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "план",
+              "вот-вот случится"
+            ],
+            "cards": [
+              {
+                "es": "Mis padres van a comprar un coche.",
+                "column": 0,
+                "note": "Родители приняли решение."
+              },
+              {
+                "es": "¡Cuidado, el vaso se va a caer!",
+                "column": 1,
+                "note": "Стакан уже на краю: это видно."
+              },
+              {
+                "es": "¡Corre, el semáforo va a cambiar!",
+                "column": 1,
+                "note": "Светофор уже мигает."
+              },
+              {
+                "es": "Este año voy a aprender italiano.",
+                "column": 0,
+                "note": "Voy a aprender — принятое решение."
+              },
+              {
+                "es": "Estás muy pálido. ¡Te vas a marear!",
+                "column": 1,
+                "note": "Pálido — «бледный»: признак виден сейчас."
+              },
+              {
+                "es": "Ana va a estudiar en Granada.",
+                "column": 0,
+                "note": "Ана уже выбрала город."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Друг стоит на шатком стуле и тянется к лампе.",
+          "prompt": "¡Cuidado! ___.",
+          "answers": [
+            "Te vas a caer"
+          ],
+          "explain": "Стул шатается, признаки видны сейчас: te vas a caer.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Te has caído": {
+              "note": "Te has caído — «ты упал». Друг ещё стоит: te vas a caer."
+            },
+            "Te caíste": {
+              "note": "Te caíste — «ты упал». Друг ещё стоит: te vas a caer."
+            }
+          },
+          "translation": "Осторожно! Ты сейчас упадёшь.",
+          "options": [
+            "Te has caído",
+            "Te vas a caer",
+            "Te caíste"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "В театре гаснет свет и открывается занавес.",
           "prompt": "¡Silencio! ___ la obra.",
           "answers": [
-            "Va a empezar"
+            "Va a empezar",
+            "Va a comenzar",
+            "Empieza",
+            "Empezará"
           ],
-          "explain": "Признак виден — гаснет свет: va a empezar. Подлежащее la obra — одна пьеса, поэтому va.",
+          "explain": "Спектакль один: va. Свет погас, и начало видно по признакам.",
           "sourceRef": "69.4.2",
           "learningAction": "применение данных",
+          "mistakes": {
+            "Van a empezar": {
+              "note": "Спектакль один: va a empezar."
+            },
+            "Va empezar": {
+              "note": "Между va и инфинитивом нужен предлог a: va a empezar."
+            },
+            "Va a empieza": {
+              "note": "После a нужен инфинитив: va a empezar."
+            },
+            "Ha empezado": {
+              "note": "Ha empezado — «начался». Занавес только открывается: va a empezar."
+            },
+            "Voy a empezar": {
+              "note": "Voy говорят о себе. Начинается спектакль: va a empezar."
+            }
+          },
+          "answerWarnings": {
+            "Empieza": {
+              "preferred": "Va a empezar",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: Va a empezar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "Empezará": {
+              "preferred": "Va a empezar",
+              "message": "Так тоже можно",
+              "explanation": "Futuro simple тоже говорит о будущем. Когда признаки видны сейчас, обычно выбирают ir a: va a empezar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "translation": "Тише! Сейчас начнётся спектакль.",
           "clues": [
             [
@@ -839,26 +1910,247 @@
           ]
         },
         {
-          "context": "Самолёт снижается над полосой. Ребёнок показывает на него.",
-          "prompt": "Mira. ___.",
+          "context": "Самолёт выпустил шасси и снижается над полосой.",
+          "prompt": "Mira, el avión ___.",
           "answers": [
-            "Va a aterrizar",
-            "El avión va a aterrizar",
-            "Va a aterrizar el avión"
+            "va a aterrizar",
+            "está aterrizando",
+            "aterriza",
+            "aterrizará"
           ],
-          "explain": "Самолёт уже снижается, значит, он вот-вот сядет: va a aterrizar. Слово el avión можно не называть.",
+          "explain": "Самолёт один: va. Он уже над полосой, но ещё в воздухе.",
           "sourceRef": "69.4.3",
           "learningAction": "применение данных",
-          "translation": "Смотри. Сейчас приземлится.",
+          "mistakes": {
+            "van a aterrizar": {
+              "note": "Самолёт один: va a aterrizar."
+            },
+            "va aterrizar": {
+              "note": "Между va и инфинитивом нужен предлог a: va a aterrizar."
+            },
+            "ha aterrizado": {
+              "note": "Ha aterrizado — «приземлился». Самолёт ещё в воздухе: va a aterrizar."
+            },
+            "va a aterriza": {
+              "note": "После a нужен инфинитив: va a aterrizar."
+            }
+          },
+          "answerWarnings": {
+            "está aterrizando": {
+              "preferred": "va a aterrizar",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Está aterrizando — «как раз садится». Что посадка вот-вот случится, говорит va a aterrizar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "aterriza": {
+              "preferred": "va a aterrizar",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Aterriza описывает то, что происходит на глазах. Что посадка вот-вот случится, говорит va a aterrizar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "aterrizará": {
+              "preferred": "va a aterrizar",
+              "message": "Так тоже можно",
+              "explanation": "Futuro simple тоже говорит о будущем. Когда признаки видны сейчас, обычно выбирают ir a: va a aterrizar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "Смотри, самолёт сейчас приземлится.",
           "clues": [
             [
               "aterrizar",
               "приземляться"
             ]
           ],
-          "inputFormat": {
-            "instruction": "Впиши ir, a и инфинитив; слово el avión можно добавить. Точку можно не ставить.",
-            "placeholder": "Фраза"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Вы с братом бежите к остановке, а автобус уже закрывает двери.",
+          "prompt": "¡Corre! ___ el autobús.",
+          "answers": [
+            "Vamos a perder",
+            "Perdemos",
+            "Perderemos"
+          ],
+          "explain": "Опаздываете вы двое: vamos. Двери закрываются, это признак.",
+          "sourceRef": "69.4.4",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "Voy a perder": {
+              "note": "Voy говорят только о себе. Вас двое: vamos a perder."
+            },
+            "Va a perder": {
+              "note": "Опаздывает не автобус, а вы: vamos a perder."
+            },
+            "Vamos perder": {
+              "note": "Между vamos и инфинитивом нужен предлог a: vamos a perder."
+            },
+            "Hemos perdido": {
+              "note": "Hemos perdido — «мы опоздали». Автобус ещё стоит: vamos a perder."
+            }
+          },
+          "answerWarnings": {
+            "Perdemos": {
+              "preferred": "Vamos a perder",
+              "message": "Так тоже можно",
+              "explanation": "О близком плане говорят и в настоящем времени. Здесь отрабатывается ir a + инфинитив: Vamos a perder.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "Perderemos": {
+              "preferred": "Vamos a perder",
+              "message": "Так тоже можно",
+              "explanation": "Futuro simple тоже говорит о будущем. Когда признаки видны сейчас, обычно выбирают ir a: vamos a perder.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "Беги! Мы сейчас опоздаем на автобус.",
+          "clues": [
+            [
+              "perder",
+              "опоздать на"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Стакан один, а смотрят на него в разные моменты.",
+          "prompt": "¡Ay! El vaso se ___. ¡Ay! El vaso se ___.",
+          "answers": [
+            "va a caer ha caído"
+          ],
+          "explain": "На краю стола падение ещё впереди: va a caer. На полу всё уже случилось: ha caído.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "va a caer": {
+              "note": "Va a caer — «сейчас упадёт». Стакан уже на полу: ha caído."
+            },
+            "ha caído": {
+              "note": "Ha caído — «упал». Стакан ещё на столе: va a caer."
+            },
+            "va a caerse": {
+              "note": "Se уже стоит во фразе, второй раз его не пишут: va a caer."
+            },
+            "caerá": {
+              "note": "Стакан уже на краю, это видно сейчас: va a caer."
+            },
+            "caía": {
+              "note": "Caía — «падал» в прошлом. Нужен результат: ha caído."
+            }
+          },
+          "answerWarnings": {
+            "cae": {
+              "preferred": "va a caer",
+              "message": "Так можно, но смысл другой",
+              "explanation": "El vaso se cae — «падает» прямо сейчас. Пока он только на краю: va a caer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "cayó": {
+              "preferred": "ha caído",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "Во многих странах Америки скажут se cayó. В Испании о том, что случилось только что, обычно говорят se ha caído.",
+              "source": "https://www.rae.es/gtg/pretérito-perfecto-compuesto"
+            }
+          },
+          "clues": [
+            [
+              "caerse",
+              "падать"
+            ]
+          ],
+          "situations": [
+            "Стакан стоит на самом краю стола.",
+            "Стакан уже лежит на полу."
+          ],
+          "gapParts": [
+            "¡Ay! El vaso se ",
+            ".\n¡Ay! El vaso se ",
+            "."
+          ],
+          "gapWordCounts": [
+            3,
+            2
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Из тостера тянется дымок.",
+          "prompt": "Предупреди всех на кухне.",
+          "answers": [
+            "se van a quemar las tostadas",
+            "las tostadas se van a quemar",
+            "van a quemarse las tostadas",
+            "las tostadas van a quemarse"
+          ],
+          "explain": "Тостов несколько: van. Se стоит перед van или в конце инфинитива.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "va": {
+              "note": "Тостов несколько: van."
+            },
+            "a se": {
+              "note": "Между a и инфинитивом местоимение не ставят: se van a quemar."
+            },
+            "se van a quemarse": {
+              "note": "Местоимение нужно один раз: se van a quemar или van a quemarse."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "se",
+            "van",
+            "a",
+            "quemar",
+            "las",
+            "tostadas",
+            "va",
+            "quemarse"
+          ]
+        },
+        {
+          "context": "Над городом чёрная туча, а друг выходит из дома без зонта.",
+          "prompt": "Предупреди его и скажи, что сделаешь ты: одна или две фразы.",
+          "answers": [
+            "¡Espera, va a llover! Voy a buscar un paraguas."
+          ],
+          "explain": "Туча видна сейчас: va a llover. Собственное решение: voy a + инфинитив.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две формы ir a + инфинитив",
+                "tense": "ir_a",
+                "count": 2
+              }
+            ]
           },
           "inputChars": [
             "á",
@@ -868,87 +2160,10 @@
             "ú",
             "ü",
             "ñ"
-          ],
-          "normalize": "phrase"
-        },
-        {
-          "context": "Вы с мужем бежите к остановке, а автобус уже закрывает двери.",
-          "prompt": "¡___ el autobús!",
-          "answers": [
-            "Vamos a perder"
-          ],
-          "explain": "Вы оба — nosotros: vamos a perder. Двери закрываются — это признак.",
-          "sourceRef": "69.4.4",
-          "learningAction": "применение данных",
-          "translation": "Мы сейчас опоздаем на автобус!",
-          "clues": [
-            [
-              "perder",
-              "упустить, опоздать на"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
           ]
-        },
-        {
-          "context": "Друг стоит на шатком стуле и тянется к лампе.",
-          "prompt": "¡Cuidado! ___.",
-          "answers": [
-            "Te vas a caer"
-          ],
-          "explain": "Падение ещё не случилось, но признаки видны: te vas a caer. Две другие формы сообщают, что друг уже упал.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Осторожно! Ты сейчас упадёшь.",
-          "options": [
-            "Te has caído",
-            "Te vas a caer",
-            "Te caíste"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Ты смотришь на небо: тучи совсем чёрные. Скажи, что сейчас пойдёт дождь.",
-          "prompt": "Собери фразу из слов.",
-          "answers": [
-            "va a llover"
-          ],
-          "explain": "Llover бывает только в третьем лице единственного числа: va a llover. Llueve говорит, что дождь уже идёт.",
-          "sourceRef": "extra",
-          "learningAction": "построение фразы",
-          "interaction": "build",
-          "normalize": "phrase",
-          "tiles": [
-            "llover",
-            "van",
-            "a",
-            "va",
-            "llueve"
-          ]
-        },
-        {
-          "context": "О чём говорит фраза: о плане людей или о признаках, которые видно сейчас?",
-          "prompt": "Mis padres van a comprar un coche nuevo.",
-          "answers": [
-            "О плане родителей."
-          ],
-          "explain": "Здесь речь о решении родителей, а не о том, что происходит перед глазами: это намерение.",
-          "sourceRef": "extra",
-          "learningAction": "объяснение различия",
-          "options": [
-            "О плане родителей.",
-            "О том, что видно по признакам прямо сейчас."
-          ],
-          "interaction": "choice"
         }
-      ]
+      ],
+      "revision": 2
     }
   ],
   "summary": {

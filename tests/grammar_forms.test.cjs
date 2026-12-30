@@ -1,4 +1,4 @@
-// Проверка форм прошедших времён в свободном ответе. Запуск: node --test tests/grammar_forms.test.cjs
+// Проверка форм прошедших и будущих времён в свободном ответе. Запуск: node --test tests/grammar_forms.test.cjs
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -92,4 +92,34 @@ test('слова ayer и hace dos años с perfecto дают мягкую под
   }
   for (const text of ['Hoy he comido en casa.', 'Ayer comí en casa y hoy he comido en un bar.', 'He trabajado más que la semana pasada.', 'He vivido aquí desde hace dos años.'])
     assert.deepEqual(scan(text).soft, [], text);
+});
+
+test('futuro simple и ir a + инфинитив узнаются вместе с лицом', () => {
+  assert.deepEqual(tenses('Mañana trabajaré y luego comeremos.'), ['futuro', 'futuro']);
+  assert.deepEqual(tenses('Voy a comer. Me voy a duchar. Vamos a verlo. Va a llover.'), ['ir_a', 'ir_a', 'ir_a', 'ir_a']);
+  assert.deepEqual(tenses('Será músico y tendrá un gato. Habrá llegado ya.'), ['futuro', 'futuro', 'futuro']);
+  assert.deepEqual(scan('Diré, harás, pondrá, saldremos, vendréis, querrán. Voy a ir y van a venir.').forms.map(f => f.who.join()), ['0', '1', '2', '3', '4', '5', '0', '5']);
+  assert.equal(scan('No voy a salir.').forms[0].neg, true);
+  assert.deepEqual(tenses('Voy a la playa. Vamos a Dakar. Van al bar.'), []);   // движение, а не план
+});
+
+test('верные фразы о будущем не помечаются ошибками', () => {
+  for (const text of ['Si hablara español, viajaría a Perú. Quería que me esperaras.', 'De veras, la ira no ayuda. La barrera está cerrada.', 'Queremos ir al mar. ¿Queréis venir?', 'Te llamaré cuando llegue.', 'No sé cuándo vendrá ni si lloverá.',
+    'Mis padres y yo iremos a España.', 'Voy a regalárselo. Vamos a acostarnos pronto.', 'En el año 3000 habrá coches que volarán.', 'Oiré la radio y me reiré.', 'Mi primo vive en Irán.'])
+    assert.deepEqual(scan(text).errors, [], text);
+});
+
+test('ошибки в формах будущего находятся, и для каждой есть исправление', () => {
+  const wrong = {'poderé': 'podré', 'mañana teneré tiempo': 'tendré', 'ella veniré': 'vendré', 'haceré': 'haré', 'deciré': 'diré', 'salré': 'saldré', 'ponerán': 'pondrán', 'vuelveré': 'volveré', 'entienderás': 'entenderás', 'comerémos': 'comeremos',
+    'mañana llamare': 'llamaré', 'tendras': 'tendrás', 'sera': 'será', 'habrán muchos robots': 'habrá', 'voy comer': 'voy a comer', 'voy ha comer': 'voy a comer', 'voy a me duchar': 'me voy a duchar', 'voy a comeré': 'voy a comer', 'yo irá': 'yo iré', 'Yo va a comer': 'Yo voy a comer'};
+  for (const [text, fix] of Object.entries(wrong)) {
+    const {errors} = scan(text);
+    assert.equal(errors.length, 1, `${text}: ${JSON.stringify(errors)}`);
+    assert.equal(errors[0].fix, fix, text); assert.ok(errors[0].note.length > 10, text);
+  }
+});
+
+test('futuro после cuando даёт мягкую подсказку', () => {
+  assert.equal(scan('Cuando llegaré a casa, te llamaré.').soft[0].text, 'Cuando llegaré');
+  assert.deepEqual(scan('¿Cuándo llegarás?').soft, []);
 });
