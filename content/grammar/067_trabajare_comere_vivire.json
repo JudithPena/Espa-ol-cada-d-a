@@ -231,17 +231,71 @@
   "exercises": [
     {
       "id": "67.1",
-      "title": "67.1 · Образуй будущее время по лицу",
-      "instruction": "Прочитай реплику и впиши форму futuro simple глагола с карточки. Один раз выбери форму из кнопок, а в последнем задании исправь ошибку.",
+      "title": "67.1 · Узнай лицо и построй форму",
+      "instruction": "По окончанию пойми, о ком речь, а потом построй форму futuro simple от целого инфинитива.",
       "theorySections": [
         0
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Вспомни"
+        },
+        {
+          "at": 3,
+          "name": "Заметь"
+        },
+        {
+          "at": 6,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма futuro simple",
       "inputFormat": {
-        "instruction": "Впиши только форму futuro simple; у возвратного глагола — вместе с местоимением. Знак ударения обязателен.",
-        "placeholder": "Форма futuro simple"
+        "instruction": "Впиши форму futuro simple, у возвратного глагола вместе с местоимением.",
+        "placeholder": "Форма futuro"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "volver",
+            "возвращаться"
+          ],
+          [
+            "devolver",
+            "возвращать (вещь)"
+          ],
+          [
+            "acabar",
+            "заканчивать"
+          ],
+          [
+            "arreglar",
+            "чинить"
+          ],
+          [
+            "mudarse",
+            "переезжать"
+          ],
+          [
+            "entender",
+            "понимать"
+          ],
+          [
+            "levantarse",
+            "вставать"
+          ],
+          [
+            "en cuanto",
+            "как только"
+          ]
+        ]
       },
       "preview": {
         "source": "Este verano ___ en un hotel de la costa.",
@@ -255,40 +309,66 @@
       },
       "questions": [
         {
-          "context": "Друзья говорят, что сегодня улетают в Панаму. Ты спрашиваешь их обоих на vosotros.",
-          "prompt": "—Nos vamos hoy a Panamá. —¿Y cuándo ___?",
+          "context": "Соседка расспрашивает Хавьера и его сестру о переезде.",
+          "prompt": "¿Cuándo os ___ al piso nuevo?",
           "answers": [
-            "volveréis"
+            "mudaréis"
           ],
-          "explain": "Вопрос к двум друзьям — vosotros: volver + éis = volveréis. Корень не меняется, как в настоящем vuelven: в будущем берём весь инфинитив.",
-          "sourceRef": "67.1.2",
-          "learningAction": "воспроизведение",
-          "translation": "— Мы сегодня уезжаем в Панаму. — А когда вы вернётесь?",
-          "clues": [
-            [
-              "volver",
-              "возвращаться"
-            ]
+          "explain": "Os показывает, что соседка говорит с двумя друзьями: «вы», окончание -éis.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "mudaremos": {
+              "note": "Mudaremos — это «мы». Так Хавьер с сестрой ответили бы о себе. В вопросе к ним: mudaréis."
+            },
+            "mudarán": {
+              "note": "Mudarán — это «они». С os сочетается форма «вы»: mudaréis."
+            }
+          },
+          "translation": "Когда вы переедете в новую квартиру?",
+          "options": [
+            "mudaremos",
+            "mudaréis",
+            "mudarán"
           ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
+          "interaction": "gap-choice"
         },
         {
-          "context": "Сегодня я не могу тебе позвонить. Я позвоню тебе в понедельник.",
+          "context": "Сегодня поговорить не получится. Назови другой день.",
           "prompt": "Hoy no te puedo llamar. Te ___ el lunes.",
           "answers": [
-            "llamaré"
+            "llamaré",
+            "voy a llamar",
+            "llamo"
           ],
-          "explain": "Говоришь о себе — yo: llamar + é = llamaré. Знак ударения над é обязателен.",
+          "explain": "О себе говорят с окончанием -é: llamar + é = llamaré.",
           "sourceRef": "67.1.3",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "llamé": {
+              "note": "Llamé — «позвонил» или «позвонила» в прошлом. Понедельник ещё впереди: llamaré."
+            },
+            "llamará": {
+              "note": "Llamará — это «он» или «она». О себе: llamaré."
+            },
+            "llamarás": {
+              "note": "Llamarás — это «ты». О себе: llamaré."
+            }
+          },
+          "answerWarnings": {
+            "voy a llamar": {
+              "preferred": "llamaré",
+              "message": "Так тоже можно",
+              "explanation": "Voy a llamar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: llamaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "llamo": {
+              "preferred": "llamaré",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: llamaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "llamar",
@@ -306,14 +386,41 @@
           ]
         },
         {
-          "context": "Тебя и коллегу спрашивают о переводе. Ты отвечаешь за вас обоих.",
+          "context": "Вы с коллегой ещё не доделали перевод. Ответь за двоих.",
           "prompt": "—¿Habéis acabado la traducción? —No, la ___ la semana que viene.",
           "answers": [
-            "acabaremos"
+            "acabaremos",
+            "vamos a acabar",
+            "acabamos"
           ],
-          "explain": "Ты отвечаешь за себя и коллегу — nosotros: acabar + emos. Это единственное окончание будущего без знака ударения.",
+          "explain": "«Мы» в futuro simple оканчивается на -emos. Только в этой форме нет знака ударения.",
           "sourceRef": "67.1.4",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "acabaré": {
+              "note": "Acabaré говорят только о себе. Вас двое: acabaremos."
+            },
+            "acabaréis": {
+              "note": "Acabaréis — это «вы». Ответ о себе и коллеге: acabaremos."
+            },
+            "acabarán": {
+              "note": "Acabarán — это «они». Ответ о себе и коллеге: acabaremos."
+            }
+          },
+          "answerWarnings": {
+            "vamos a acabar": {
+              "preferred": "acabaremos",
+              "message": "Так тоже можно",
+              "explanation": "Vamos a acabar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: acabaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "acabamos": {
+              "preferred": "acabaremos",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: acabaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "— Вы закончили перевод? — Нет, мы закончим его на следующей неделе.",
           "clues": [
             [
@@ -332,15 +439,220 @@
           ]
         },
         {
-          "context": "Компьютер в мастерской. Ты говоришь о мастерах, которые его чинят.",
+          "context": "Два дневника: в одном записаны прошлые дела, в другом будущие.",
+          "prompt": "Это уже случилось или ещё впереди?",
+          "answers": [
+            "уже случилось · ещё впереди · ещё впереди · уже случилось · уже случилось · ещё впереди"
+          ],
+          "explain": "Futuro simple узнают по целому инфинитиву перед окончанием: compraré, llegará, ayudarán. В прошедшем времени от инфинитива остаётся только основа.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "уже случилось",
+              "ещё впереди"
+            ],
+            "cards": [
+              {
+                "es": "Compré el pan.",
+                "column": 0,
+                "note": "Compré — «я купил» или «я купила»: окончание стоит вместо -ar."
+              },
+              {
+                "es": "Compraré fruta.",
+                "column": 1,
+                "note": "Compraré: инфинитив comprar цел, к нему добавлено -é."
+              },
+              {
+                "es": "Ana llegará a las ocho.",
+                "column": 1,
+                "note": "Llegará: инфинитив llegar цел, к нему добавлено -á."
+              },
+              {
+                "es": "Luis llegó a las ocho.",
+                "column": 0,
+                "note": "Llegó — «пришёл»: от llegar осталось только lleg-."
+              },
+              {
+                "es": "Mis padres nos ayudaron mucho.",
+                "column": 0,
+                "note": "Ayudaron — «помогли»: это прошедшее время."
+              },
+              {
+                "es": "Mis padres nos ayudarán.",
+                "column": 1,
+                "note": "Ayudarán: перед окончанием стоит целый инфинитив ayudar."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Марта оставила тебе записку.",
+          "prompt": "Кто кому позвонит?",
+          "answers": [
+            "Ана с братом позвонят тебе"
+          ],
+          "explain": "Окончание -án говорит о нескольких людях, а te показывает, кому звонят. Те, кто звонит, стоят после глагола.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "Ты позвонишь Ане и её брату": {
+              "note": "Тогда в записке было бы llamarás, «ты позвонишь». А llamarán — это «они»."
+            },
+            "Ана позвонит своему брату": {
+              "note": "Тогда звонил бы один человек: llamará. А llamarán — это «они», и звонят они тебе."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Марта",
+              "es": "Mañana te llamarán Ana y su hermano."
+            }
+          ],
+          "options": [
+            "Ты позвонишь Ане и её брату",
+            "Ана с братом позвонят тебе",
+            "Ана позвонит своему брату"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Вопрос один, а спрашиваешь разных людей.",
+          "prompt": "¿Cuándo ___? ¿Cuándo ___? ¿Cuándo ___?",
+          "answers": [
+            "volveréis volverás volverá"
+          ],
+          "explain": "Лицо меняет только окончание. Корень в futuro simple тот же, что в инфинитиве: volver-.",
+          "sourceRef": "67.1.2",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "volveréis": {
+              "note": "Volveréis — это «вы», вопрос двум друзьям."
+            },
+            "volverás": {
+              "note": "Volverás — это «ты», вопрос одному человеку."
+            },
+            "volverá": {
+              "note": "Volverá — это «он» или «она», вопрос о другом человеке."
+            },
+            "volverán": {
+              "note": "Volverán — это «они», а спрашиваешь ты об одном человеке."
+            },
+            "volveremos": {
+              "note": "Volveremos — это «мы». Ты спрашиваешь других о них самих."
+            }
+          },
+          "answerWarnings": {
+            "volverán": {
+              "preferred": "volveréis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "В Латинской Америке к друзьям обращаются на ustedes: volverán. В Испании друзьям говорят vosotros: volveréis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            },
+            "vais a volver": {
+              "preferred": "volveréis",
+              "message": "Так тоже можно",
+              "explanation": "Vais a volver говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: volveréis.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vas a volver": {
+              "preferred": "volverás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a volver говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: volverás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a volver": {
+              "preferred": "volverá",
+              "message": "Так тоже можно",
+              "explanation": "Va a volver говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: volverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "volvéis": {
+              "preferred": "volveréis",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: volveréis.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "vuelves": {
+              "preferred": "volverás",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: volverás.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "vuelve": {
+              "preferred": "volverá",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: volverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "clues": [
+            [
+              "volver",
+              "возвращаться"
+            ]
+          ],
+          "situations": [
+            "Двое друзей улетают в Панаму. Спроси их обоих.",
+            "Подруга уезжает к бабушке. Спроси её.",
+            "Брат подруги уехал в лагерь. Спроси её о нём."
+          ],
+          "gapParts": [
+            "¿Cuándo ",
+            "?\n¿Cuándo ",
+            "?\n¿Cuándo ",
+            "?"
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Компьютер в мастерской. Речь о мастерах.",
           "prompt": "—¿Han arreglado ya el ordenador? —No, lo ___ en cuanto puedan.",
           "answers": [
-            "arreglarán"
+            "arreglarán",
+            "van a arreglar",
+            "arreglan"
           ],
-          "explain": "Чинят мастера — ellos: arreglar + án = arreglarán. Знак ставим над á.",
+          "explain": "Мастеров несколько, поэтому окончание -án.",
           "sourceRef": "67.1.5",
           "learningAction": "воспроизведение",
-          "translation": "— Они уже починили компьютер? — Нет, они починят его, как только смогут.",
+          "mistakes": {
+            "arreglará": {
+              "note": "Arreglará — это один человек. Puedan говорит о нескольких: arreglarán."
+            },
+            "arreglaron": {
+              "note": "Arreglaron — «починили». Компьютер ещё в мастерской: arreglarán."
+            }
+          },
+          "answerWarnings": {
+            "van a arreglar": {
+              "preferred": "arreglarán",
+              "message": "Так тоже можно",
+              "explanation": "Van a arreglar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: arreglarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "arreglan": {
+              "preferred": "arreglarán",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: arreglarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "translation": "— Компьютер уже починили? — Нет, его починят, как только смогут.",
           "clues": [
             [
               "arreglar",
@@ -358,32 +670,42 @@
           ]
         },
         {
-          "context": "Соседка спрашивает Хавьера и его сестру, когда они переедут в новую квартиру.",
-          "prompt": "¿Cuándo os ___ al piso nuevo?",
-          "answers": [
-            "mudaréis"
-          ],
-          "explain": "Os показывает, что соседка обращается к двоим на vosotros: os mudaréis. Mudaremos ответили бы они сами о себе.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Когда вы переедете в новую квартиру?",
-          "options": [
-            "mudaremos",
-            "mudaréis",
-            "mudarán"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Тебя спрашивают о зубном враче. Ты пока не ходил.",
+          "context": "Стоматолог подождёт: на этой неделе у тебя нет ни минуты.",
           "prompt": "—¿Has ido al dentista? —Todavía no. ___ cuando tenga tiempo.",
           "answers": [
-            "Iré"
+            "Iré",
+            "Voy a ir",
+            "Voy"
           ],
-          "explain": "Говоришь о себе: ir + é = iré. Ir в будущем правильный, основа — сам инфинитив.",
+          "explain": "Глагол ir в futuro simple правильный: ir + é = iré.",
           "sourceRef": "67.1.6",
           "learningAction": "воспроизведение",
-          "translation": "— Ты сходил к стоматологу? — Пока нет. Я схожу, когда у меня будет время.",
+          "mistakes": {
+            "Irás": {
+              "note": "Irás — это «ты». О себе: iré."
+            },
+            "Irá": {
+              "note": "Irá — это «он» или «она». О себе: iré."
+            },
+            "Fui": {
+              "note": "Fui — «я ходил» или «я ходила». Визит ещё впереди: iré."
+            }
+          },
+          "answerWarnings": {
+            "Voy a ir": {
+              "preferred": "Iré",
+              "message": "Так тоже можно",
+              "explanation": "Voy a ir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Iré.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Voy": {
+              "preferred": "Iré",
+              "message": "Так тоже можно",
+              "explanation": "Voy cuando tenga tiempo тоже говорят. Здесь отрабатывается futuro simple: iré.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "translation": "— Ты уже был у стоматолога? — Ещё нет. Схожу, когда будет время.",
           "clues": [
             [
               "ir",
@@ -401,14 +723,84 @@
           ]
         },
         {
-          "context": "Друг просит у тебя велосипед. Ты спрашиваешь его, когда он вернёт велосипед.",
+          "context": "Преподаватель советует учебник. Исправь выделенное слово.",
+          "prompt": "Con este libro ___ mejor la gramática.",
+          "answers": [
+            "entenderás",
+            "vas a entender"
+          ],
+          "explain": "Чередование e — ie бывает только в настоящем времени: entiendes. В futuro simple основой служит инфинитив entender.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "entiendes": {
+              "note": "Entiendes — «понимаешь» сейчас. Нужно futuro simple: entenderás."
+            },
+            "entenderá": {
+              "note": "Entenderá — это «он» или «она». В исправляемой форме окончание «ты»: entenderás."
+            }
+          },
+          "answerWarnings": {
+            "vas a entender": {
+              "preferred": "entenderás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a entender говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: entenderás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "С этим учебником ты лучше поймёшь грамматику.",
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "Con este libro ",
+            "entienderás",
+            " mejor la gramática."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Друг просит велосипед. Он может взять его, но тебе нужен срок.",
           "prompt": "—¿Puedes prestarme tu bicicleta? —Sí, claro, pero ¿cuándo me la ___?",
           "answers": [
-            "devolverás"
+            "devolverás",
+            "vas a devolver",
+            "devuelves"
           ],
-          "explain": "Ты спрашиваешь друга — tú: devolver + ás = devolverás. Как и у volver, корень в будущем не меняется.",
+          "explain": "Вопрос к другу, окончание «ты» -ás. Корень не меняется: devolver + ás.",
           "sourceRef": "67.1.7",
           "learningAction": "воспроизведение",
+          "mistakes": {
+            "devolveré": {
+              "note": "Devolveré говорят о себе. Вопрос к другу: devolverás."
+            },
+            "devolverá": {
+              "note": "Devolverá — это «он» или «она». Вопрос к другу: devolverás."
+            },
+            "volverás": {
+              "note": "Volver — возвращаться самому. Вернуть вещь — devolver: devolverás."
+            }
+          },
+          "answerWarnings": {
+            "vas a devolver": {
+              "preferred": "devolverás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a devolver говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: devolverás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "devuelves": {
+              "preferred": "devolverás",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: devolverás.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "— Можешь одолжить мне велосипед? — Да, конечно, но когда ты мне его вернёшь?",
           "clues": [
             [
@@ -427,47 +819,107 @@
           ]
         },
         {
-          "context": "Преподаватель советует студенту учебник. Исправь выделенную форму глагола.",
-          "prompt": "Con este libro ___ mejor la gramática.",
+          "context": "Завтра вы с Мартой едете в горы. Поезд уходит в шесть утра.",
+          "prompt": "Скажи, что вы встанете рано.",
           "answers": [
-            "entenderás"
+            "mañana nos levantaremos temprano",
+            "nos levantaremos temprano mañana",
+            "nos levantaremos mañana temprano",
+            "mañana temprano nos levantaremos"
           ],
-          "explain": "В будущем времени берём весь инфинитив entender: entenderás. Смена e на ie бывает только в настоящем времени (entiendes).",
+          "explain": "Местоимение стоит перед глаголом: nos levantaremos. О себе и Марте говорят nos и -emos.",
           "sourceRef": "extra",
-          "learningAction": "исправление ошибки",
-          "translation": "С этим учебником ты лучше поймёшь грамматику.",
-          "sourceLabel": "Фраза с ошибкой",
-          "sourceParts": [
-            "Con este libro ",
-            "entienderás",
-            " mejor la gramática."
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "os": {
+              "note": "Os — это «вы». О себе и Марте: nos."
+            },
+            "levantaréis": {
+              "note": "Levantaréis — это «вы». О себе и Марте: levantaremos."
+            },
+            "levantaremos nos": {
+              "note": "Местоимение стоит перед формой глагола: nos levantaremos."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "mañana",
+            "nos",
+            "levantaremos",
+            "temprano",
+            "os",
+            "levantaréis"
           ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "67.2",
-      "title": "67.2 · Скажи, когда это произойдёт",
-      "instruction": "Дополни реплики формой futuro simple. В одном диалоге заполни два поля, в одном вопросе выбери слово о времени, в последнем собери фразу.",
+      "title": "67.2 · Договорись с соседкой",
+      "instruction": "Отвечай Инес в futuro simple и следи, о ком говорит глагол и какой назван срок.",
       "theorySections": [
         0,
         1
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Проживи"
+        },
+        {
+          "at": 9,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Инес",
+        "note": "Соседка по квартире, уезжает на неделю"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма futuro simple",
       "inputFormat": {
-        "instruction": "Впиши только форму futuro simple; у возвратного глагола — вместе с местоимением. Знак ударения обязателен.",
-        "placeholder": "Форма futuro simple"
+        "instruction": "Впиши форму futuro simple, у возвратного глагола вместе с местоимением.",
+        "placeholder": "Форма futuro"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "regar",
+            "поливать"
+          ],
+          [
+            "seco",
+            "сухой"
+          ],
+          [
+            "el examen",
+            "экзамен"
+          ],
+          [
+            "la nevera",
+            "холодильник"
+          ],
+          [
+            "Reyes",
+            "День волхвов, 6 января"
+          ],
+          [
+            "en cuanto podamos",
+            "как только сможем"
+          ]
+        ]
       },
       "preview": {
         "source": "No te preocupes. ___ el informe mañana.",
@@ -481,20 +933,150 @@
       },
       "questions": [
         {
-          "context": "Ты смотришь на засохшие цветы и предупреждаешь соседа по квартире.",
-          "prompt": "Estas plantas están secas. Riégalas o ___.",
+          "context": "Инес отмечает дела в календаре.",
+          "prompt": "Этот срок уже прошёл или ещё впереди?",
+          "answers": [
+            "ещё впереди · уже прошёл · ещё впереди · уже прошёл · ещё впереди · уже прошёл"
+          ],
+          "explain": "Dentro de и que viene ведут вперёд, к futuro simple. Hace, pasado и anoche ведут назад.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "уже прошёл",
+              "ещё впереди"
+            ],
+            "cards": [
+              {
+                "es": "dentro de tres días",
+                "column": 1,
+                "note": "Dentro de + срок отсчитывает время вперёд: «через три дня»."
+              },
+              {
+                "es": "hace tres días",
+                "column": 0,
+                "note": "Hace + срок отсчитывает время назад: «три дня назад»."
+              },
+              {
+                "es": "el mes que viene",
+                "column": 1,
+                "note": "Que viene буквально «который приходит»: «в следующем месяце»."
+              },
+              {
+                "es": "el mes pasado",
+                "column": 0,
+                "note": "Pasado — «прошедший»: «в прошлом месяце»."
+              },
+              {
+                "es": "más tarde",
+                "column": 1,
+                "note": "Más tarde — «позже»."
+              },
+              {
+                "es": "anoche",
+                "column": 0,
+                "note": "Anoche — «вчера вечером»."
+              }
+            ]
+          },
+          "aside": true
+        },
+        {
+          "context": "Инес заняла у тебя деньги и обещает вернуть их через семь дней.",
+          "prompt": "Te devolveré el dinero ___ una semana.",
+          "answers": [
+            "dentro de"
+          ],
+          "explain": "Devolveré говорит о будущем, поэтому «через неделю» — dentro de una semana.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "hace": {
+              "note": "Hace una semana — «неделю назад», а деньги вернутся потом: dentro de."
+            },
+            "desde hace": {
+              "note": "Desde hace una semana — «уже неделю». Срок впереди: dentro de."
+            }
+          },
+          "aside": true,
+          "translation": "Я верну тебе деньги через неделю.",
+          "options": [
+            "hace",
+            "dentro de",
+            "desde hace"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Земля в горшках совсем сухая.",
+          "prompt": "Están secas. Si no las riego hoy, ___.",
           "answers": [
             "se morirán",
-            "morirán"
+            "morirán",
+            "se van a morir",
+            "van a morirse",
+            "se mueren",
+            "van a morir"
           ],
-          "explain": "Растения — ellas, поэтому -án: se morirán. О растениях можно сказать и morirán без se: оба варианта верны.",
+          "explain": "Растений несколько, поэтому окончание -án. О них говорят и morirse, и morir.",
           "sourceRef": "67.1.8",
-          "learningAction": "воспроизведение",
-          "translation": "Эти растения засохли. Полей их, иначе они погибнут.",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "se morirá": {
+              "note": "Так говорят об одном растении, а их несколько.",
+              "reply": "¿Cuál? ¿La grande?"
+            },
+            "se murieron": {
+              "note": "Это прошедшее время, а растения ещё живы.",
+              "reply": "¿Ya? ¡Ay, no!"
+            },
+            "me moriré": {
+              "note": "Me — это о себе, а речь о растениях.",
+              "reply": "¿Tú? ¿Por qué?"
+            }
+          },
+          "answerWarnings": {
+            "se van a morir": {
+              "preferred": "se morirán",
+              "message": "Так тоже можно",
+              "explanation": "Se van a morir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: se morirán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "van a morirse": {
+              "preferred": "se morirán",
+              "message": "Так тоже можно",
+              "explanation": "Местоимение стоит и перед ir, и в конце инфинитива. Здесь отрабатывается futuro simple: se morirán.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "se mueren": {
+              "preferred": "se morirán",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: se morirán.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "van a morir": {
+              "preferred": "morirán",
+              "message": "Так тоже можно",
+              "explanation": "Van a morir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: morirán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "retryHint": "Растений несколько, а случится это потом.",
+          "lines": [
+            {
+              "es": "¡Hola! Ya estoy en el aeropuerto. ¿Cómo están mis plantas?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Riégalas ahora mismo, por favor!"
+            }
+          ],
           "clues": [
             [
               "morirse",
-              "умирать, погибать"
+              "погибать"
             ]
           ],
           "inputChars": [
@@ -508,34 +1090,61 @@
           ]
         },
         {
-          "context": "Ты спрашиваешь друга, сдашь ли ты экзамен, а он отвечает тебе.",
-          "prompt": "—¿Crees que ___? —___ si estudias mucho.",
+          "context": "По-твоему, Инес готова к экзамену.",
+          "prompt": "¡Claro! ___ si estudias en el avión.",
           "answers": [
-            "aprobaré Aprobarás"
+            "Aprobarás",
+            "Vas a aprobar",
+            "Apruebas"
           ],
-          "explain": "Сначала ты говоришь о себе — aprobaré. Друг отвечает тебе — tú: aprobarás.",
+          "explain": "Инес спросила о себе: aprobaré. В ответе ей нужна форма «ты»: aprobarás.",
           "sourceRef": "67.1.9",
           "learningAction": "ответ на реплику",
-          "translation": "— Думаешь, я сдам? — Ты сдашь, если будешь много заниматься.",
+          "mistakes": {
+            "Aprobaré": {
+              "note": "Так Инес говорит о себе. В ответе ей нужно другое лицо.",
+              "reply": "¿Tú? ¡Pero el examen es mío!"
+            },
+            "Aprobará": {
+              "note": "Это «он» или «она», а отвечаешь ты самой Инес.",
+              "reply": "¿Quién?"
+            },
+            "Aprobaste": {
+              "note": "Это прошедшее время, а экзамен только во вторник.",
+              "reply": "¿Ya? ¡Si es el martes!"
+            }
+          },
+          "answerWarnings": {
+            "Vas a aprobar": {
+              "preferred": "Aprobarás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a aprobar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Aprobarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Apruebas": {
+              "preferred": "Aprobarás",
+              "message": "Так тоже можно",
+              "explanation": "Apruebas si estudias тоже говорят. Здесь отрабатывается futuro simple: aprobarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Инес спросила о себе, а ты отвечаешь ей.",
+          "lines": [
+            {
+              "es": "El martes tengo el examen de inglés. ¿Crees que aprobaré?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Gracias! Estudiaré en el avión."
+            }
+          ],
           "clues": [
             [
               "aprobar",
               "сдать (экзамен)"
             ]
           ],
-          "gapParts": [
-            "—¿Crees que ",
-            "? —",
-            " si estudias mucho."
-          ],
-          "gapWordCounts": [
-            1,
-            1
-          ],
-          "inputFormat": {
-            "instruction": "Впиши в каждое поле одну форму futuro simple. Знак ударения обязателен.",
-            "placeholder": "Форма futuro simple"
-          },
           "inputChars": [
             "á",
             "é",
@@ -547,14 +1156,59 @@
           ]
         },
         {
-          "context": "Сейчас мы не голодны. Мы поедим позже.",
-          "prompt": "Ahora no tenemos hambre. ___ más tarde.",
+          "context": "Вы с Мартой пока не голодны.",
+          "prompt": "Todavía no. ___ más tarde.",
           "answers": [
-            "Comeremos"
+            "Comeremos",
+            "Vamos a comer",
+            "Comemos"
           ],
-          "explain": "Вы с сестрой — nosotros: comer + emos = comeremos, без знака ударения. Más tarde показывает, что обед будет позже.",
+          "explain": "Вас двое, поэтому окончание -emos, без знака ударения.",
           "sourceRef": "67.1.10",
-          "learningAction": "воспроизведение",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Comeré": {
+              "note": "Так говорят только о себе.",
+              "reply": "¿Y Marta?"
+            },
+            "Comerán": {
+              "note": "Это «они», а речь о вас с Мартой.",
+              "reply": "¿Quiénes?"
+            },
+            "Comeréis": {
+              "note": "Это «вы», а отвечаешь ты за себя и Марту.",
+              "reply": "¿Nosotros? ¡Yo estoy en el aeropuerto!"
+            },
+            "Comimos": {
+              "note": "Это прошедшее время, а обед ещё впереди.",
+              "reply": "¿Ya? Entonces, ¿tenéis hambre?"
+            }
+          },
+          "answerWarnings": {
+            "Vamos a comer": {
+              "preferred": "Comeremos",
+              "message": "Так тоже можно",
+              "explanation": "Vamos a comer говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Comeremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Comemos": {
+              "preferred": "Comeremos",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: Comeremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Инес спрашивает о вас с Мартой.",
+          "lines": [
+            {
+              "es": "¿Habéis comido ya Marta y tú?"
+            }
+          ],
+          "after": [
+            {
+              "es": "Vale. Hay sopa en la nevera."
+            }
+          ],
           "clues": [
             [
               "comer",
@@ -572,32 +1226,116 @@
           ]
         },
         {
-          "context": "Ты обещаешь вернуть другу деньги, когда пройдёт неделя.",
-          "prompt": "Te devolveré el dinero ___ una semana.",
+          "context": "Теперь спрашиваешь ты: хочется увидеть Лондон хотя бы на фото.",
+          "prompt": "¿Me ___ fotos de Londres?",
           "answers": [
-            "dentro de"
+            "mandarás",
+            "vas a mandar",
+            "mandas"
           ],
-          "explain": "Будущий срок от сегодняшнего дня — dentro de: через неделю. Hace una semana — неделю назад, desde hace — уже неделю.",
+          "explain": "Просьба обращена к Инес: «ты», окончание -ás.",
           "sourceRef": "extra",
-          "learningAction": "объяснение различия",
-          "translation": "Я верну тебе деньги через неделю.",
-          "options": [
-            "hace",
-            "dentro de",
-            "desde hace"
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "mandaré": {
+              "note": "Так говорят о себе, а фото пришлёт Инес.",
+              "reply": "¿Tú a mí? ¡Pero si estás en casa!"
+            },
+            "mandará": {
+              "note": "Это «он» или «она», а вопрос к самой Инес.",
+              "reply": "¿Quién?"
+            },
+            "mandaréis": {
+              "note": "Это «вы», а Инес летит одна.",
+              "reply": "¿Quiénes? Viajo sola."
+            }
+          },
+          "answerWarnings": {
+            "vas a mandar": {
+              "preferred": "mandarás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a mandar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: mandarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "mandas": {
+              "preferred": "mandarás",
+              "message": "Так тоже можно",
+              "explanation": "¿Me mandas fotos? — обычная просьба в настоящем времени. Здесь отрабатывается futuro simple: mandarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "С Инес вы на «ты», и фото пришлёт она.",
+          "after": [
+            {
+              "es": "¡Sí! Os mandaré una cada día."
+            }
           ],
-          "interaction": "gap-choice"
+          "clues": [
+            [
+              "mandar",
+              "присылать"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Сын просит велосипед. Мама отвечает ему от себя.",
-          "prompt": "—Quiero una bici. —Te ___ una para Reyes.",
+          "context": "До Дня волхвов ещё неделя. Пообещай Инес подарок.",
+          "prompt": "Te ___ una para Reyes.",
           "answers": [
-            "regalaré"
+            "regalaré",
+            "voy a regalar",
+            "regalo"
           ],
-          "explain": "Мама говорит о себе — yo: regalaré. Te — кому подарят, это сын.",
+          "explain": "Обещание о себе, окончание -é. Te показывает, кому подарок.",
           "sourceRef": "67.1.11",
-          "learningAction": "воспроизведение",
-          "translation": "— Я хочу велосипед. — Я подарю тебе один на День волхвов (6 января).",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "regalé": {
+              "note": "Это прошедшее время, а праздник ещё впереди.",
+              "reply": "¿Cuándo? ¡Yo no tengo bici!"
+            },
+            "regalarás": {
+              "note": "Это «ты»: выходит, что дарит сама Инес.",
+              "reply": "¿Yo a mí misma?"
+            },
+            "regalará": {
+              "note": "Это «он» или «она», а подарок твой.",
+              "reply": "¿Quién?"
+            }
+          },
+          "answerWarnings": {
+            "voy a regalar": {
+              "preferred": "regalaré",
+              "message": "Так тоже можно",
+              "explanation": "Voy a regalar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: regalaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "regalo": {
+              "preferred": "regalaré",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: regalaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Подарок сделаешь ты, и только в январе.",
+          "lines": [
+            {
+              "es": "¿Sabes qué quiero yo? ¡Una bici! Para ir al trabajo."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Eres genial!"
+            }
+          ],
           "clues": [
             [
               "regalar",
@@ -615,15 +1353,55 @@
           ]
         },
         {
-          "context": "Жена говорит, что хотела бы съездить на Кубу. Муж отвечает за них обоих.",
-          "prompt": "—Me gustaría ir a Cuba. —___ en cuanto podamos.",
+          "context": "Вы с Мартой давно мечтаете о Кубе, но сейчас нет отпуска.",
+          "prompt": "___ en cuanto podamos.",
           "answers": [
-            "Iremos"
+            "Iremos",
+            "Vamos a ir",
+            "Vamos"
           ],
-          "explain": "Муж говорит о себе и жене — nosotros: ir + emos = iremos.",
+          "explain": "Речь о вас с Мартой, поэтому -emos: ir + emos. Podamos тоже форма «мы».",
           "sourceRef": "67.1.12",
-          "learningAction": "воспроизведение",
-          "translation": "— Я бы хотела съездить на Кубу. — Мы поедем, как только сможем.",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Iré": {
+              "note": "Так говорят только о себе.",
+              "reply": "¿Sin Marta?"
+            },
+            "Irán": {
+              "note": "Это «они», а речь о вас с Мартой.",
+              "reply": "¿Quiénes?"
+            },
+            "Fuimos": {
+              "note": "Это прошедшее время, а поездка только в планах.",
+              "reply": "¿Ya? ¿Y no me lo contasteis?"
+            }
+          },
+          "answerWarnings": {
+            "Vamos a ir": {
+              "preferred": "Iremos",
+              "message": "Так тоже можно",
+              "explanation": "Vamos a ir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Iremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Vamos": {
+              "preferred": "Iremos",
+              "message": "Так тоже можно",
+              "explanation": "Vamos en cuanto podamos тоже говорят. Здесь отрабатывается futuro simple: iremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Поедете вы вдвоём с Мартой.",
+          "lines": [
+            {
+              "es": "¿Y Cuba? Marta y tú habláis de ese viaje todos los años."
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Quiero una postal!"
+            }
+          ],
           "clues": [
             [
               "ir",
@@ -641,44 +1419,190 @@
           ]
         },
         {
-          "context": "Скажи коллеге, что закончишь проект в следующий понедельник.",
-          "prompt": "Собери фразу из слов.",
+          "context": "Проект нужно сдать в следующий понедельник.",
+          "prompt": "Ответь, когда работа будет готова.",
           "answers": [
-            "terminaré el proyecto el próximo lunes",
-            "el próximo lunes terminaré el proyecto"
+            "lo terminaré el próximo lunes",
+            "el próximo lunes lo terminaré"
           ],
-          "explain": "Обещание на будущее — terminaré; el próximo lunes — в следующий понедельник. Terminé и pasado говорили бы о прошлом.",
+          "explain": "Срок впереди, поэтому terminaré и próximo. Lo заменяет el proyecto и стоит перед глаголом.",
           "sourceRef": "extra",
           "learningAction": "построение фразы",
+          "mistakes": {
+            "terminé": {
+              "note": "Это прошедшее время, а работа не закончена.",
+              "reply": "¿Ya? ¡Enhorabuena!"
+            },
+            "pasado": {
+              "note": "Pasado — «прошлый», а нужен следующий.",
+              "reply": "¿El lunes pasado? ¿Entonces ya está?"
+            }
+          },
+          "retryHint": "Понедельник ещё впереди.",
+          "lines": [
+            {
+              "es": "¿Y tu proyecto? ¿Ya está?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Ánimo!"
+            }
+          ],
           "interaction": "build",
           "normalize": "phrase",
           "tiles": [
-            "el",
-            "proyecto",
+            "lo",
             "terminaré",
+            "el",
+            "próximo",
             "lunes",
             "terminé",
-            "próximo",
-            "pasado",
-            "el"
+            "pasado"
+          ]
+        },
+        {
+          "context": "Инес пора на посадку. Можно придумать.",
+          "prompt": "Напиши две фразы о том, что вы сделаете на этой неделе.",
+          "answers": [
+            "Mañana limpiaremos la casa y el sábado cocinaré para unos amigos."
+          ],
+          "explain": "О себе говорят с -é, о себе и других — с -emos. Срок подсказывают mañana, luego, la semana que viene.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "Ya sale mi avión. ¿Qué haréis esta semana sin mí?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué bien! ¡Un abrazo!"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две формы futuro simple о себе или о «нас»",
+                "tense": "futuro",
+                "count": 2,
+                "self": true
+              },
+              {
+                "label": "Слово о сроке",
+                "words": [
+                  "mañana",
+                  "luego",
+                  "más tarde",
+                  "pronto",
+                  "el lunes",
+                  "el martes",
+                  "el miércoles",
+                  "el jueves",
+                  "el viernes",
+                  "el sábado",
+                  "el domingo",
+                  "esta semana",
+                  "esta noche",
+                  "esta tarde",
+                  "la semana que viene",
+                  "la próxima semana",
+                  "el fin de semana",
+                  "este fin de semana",
+                  "dentro de",
+                  "hoy",
+                  "el próximo lunes"
+                ]
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
           ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "67.3",
-      "title": "67.3 · Дополни прогноз погоды на выходные",
-      "instruction": "Это прогноз погоды на ближайшие выходные. Впиши или выбери форму futuro simple; проверь, с каким словом согласуется глагол.",
+      "title": "67.3 · Допиши прогноз погоды",
+      "instruction": "Сверься с данными и допиши прогноз в futuro simple. Проверь, с каким словом согласуется глагол.",
       "theorySections": [
         0,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Собери"
+        },
+        {
+          "at": 6,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "story",
+        "name": "El tiempo",
+        "note": "Прогноз на выходные"
+      },
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма futuro simple",
       "inputFormat": {
-        "instruction": "Впиши только форму futuro simple; у возвратного глагола — вместе с местоимением. Знак ударения обязателен.",
-        "placeholder": "Форма futuro simple"
+        "instruction": "Впиши форму futuro simple.",
+        "placeholder": "Форма futuro"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "la temperatura",
+            "температура"
+          ],
+          [
+            "la zona alta",
+            "высокогорный район"
+          ],
+          [
+            "el viento",
+            "ветер"
+          ],
+          [
+            "fuerte",
+            "сильный"
+          ],
+          [
+            "el oeste",
+            "запад"
+          ],
+          [
+            "el norte",
+            "север"
+          ],
+          [
+            "la sierra",
+            "горы"
+          ],
+          [
+            "la costa",
+            "побережье"
+          ]
+        ]
       },
       "preview": {
         "source": "El fin de semana ___ bastante frío.",
@@ -692,38 +1616,142 @@
       },
       "questions": [
         {
-          "context": "Прогноз на субботу: похолодает по всей стране.",
+          "context": "Друзья выбирают, где провести воскресенье, и слушают радио.",
+          "prompt": "Куда ехать в воскресенье, чтобы не промокнуть?",
+          "answers": [
+            "В горы"
+          ],
+          "explain": "Снег в горах обещают в субботу, а в воскресенье дождь пойдёт на побережье: lloverá en la costa.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "На побережье": {
+              "note": "О воскресенье сказано lloverá en la costa: там как раз пойдёт дождь."
+            },
+            "Всё равно: дождь будет везде": {
+              "note": "Дождь обещают только на побережье: lloverá en la costa."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Радио",
+              "es": "El sábado nevará en la sierra y el domingo lloverá en la costa.",
+              "voice": true
+            }
+          ],
+          "aside": true,
+          "options": [
+            "На побережье",
+            "В горы",
+            "Всё равно: дождь будет везде"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Сравни пятницу и субботу и выбери глагол.",
           "prompt": "El sábado ___ las temperaturas en todo el país.",
           "answers": [
-            "bajarán"
+            "bajarán",
+            "van a bajar",
+            "bajan"
           ],
-          "explain": "Подлежащее — las temperaturas, оно стоит после глагола, но требует множественного числа: bajarán.",
+          "explain": "Было двенадцать градусов, станет пять: bajar. Согласуется глагол с las temperaturas, поэтому -án.",
           "sourceRef": "67.2.2",
-          "learningAction": "выбор по контексту",
-          "translation": "В субботу по всей стране понизится температура.",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "bajará": {
+              "note": "Понижаются las temperaturas, это множественное число: bajarán."
+            },
+            "subirán": {
+              "note": "В субботу холоднее, чем в пятницу: bajarán."
+            },
+            "subirá": {
+              "note": "В субботу холоднее, чем в пятницу, а las temperaturas — множественное число: bajarán."
+            },
+            "bajaron": {
+              "note": "Bajaron — «понизились». Это прогноз: bajarán."
+            }
+          },
+          "answerWarnings": {
+            "van a bajar": {
+              "preferred": "bajarán",
+              "message": "Так тоже можно",
+              "explanation": "Van a bajar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: bajarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "bajan": {
+              "preferred": "bajarán",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: bajarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "facts": {
+            "label": "По стране",
+            "items": [
+              [
+                "пятница",
+                "12 °C"
+              ],
+              [
+                "суббота",
+                "5 °C"
+              ]
+            ]
+          },
           "clues": [
             [
               "bajar",
               "понижаться"
+            ],
+            [
+              "subir",
+              "повышаться"
             ]
           ],
-          "options": [
-            "bajará",
-            "bajarán",
-            "bajaremos"
-          ],
-          "interaction": "gap-choice"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Прогноз на субботу: снег в горах на севере.",
+          "context": "В горах обещают снег.",
           "prompt": "Y ___ en zonas altas del norte.",
           "answers": [
-            "nevará"
+            "nevará",
+            "va a nevar",
+            "nieva"
           ],
-          "explain": "Nevar употребляется только в третьем лице единственного числа: nevará.",
+          "explain": "О снеге говорят nevar, и форма всегда одна: nevará. Районов много, но на глагол это не влияет.",
           "sourceRef": "67.2.3",
           "learningAction": "воспроизведение",
-          "translation": "И в высокогорных районах севера пойдёт снег.",
+          "mistakes": {
+            "nevarán": {
+              "note": "Nevar говорит о самом снегопаде, а не о районах, и стоит только в единственном числе: nevará."
+            },
+            "nevó": {
+              "note": "Nevó — «шёл снег». Это прогноз: nevará."
+            }
+          },
+          "answerWarnings": {
+            "va a nevar": {
+              "preferred": "nevará",
+              "message": "Так тоже можно",
+              "explanation": "Va a nevar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: nevará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "nieva": {
+              "preferred": "nevará",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: nevará.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "nevar",
@@ -741,46 +1769,86 @@
           ]
         },
         {
-          "context": "Прогноз на воскресенье: станет немного теплее.",
-          "prompt": "El domingo ___ un poco las temperaturas.",
+          "context": "В воскресенье станет теплее, но ненамного.",
+          "prompt": "El domingo ___ un poco las temperaturas, aunque ___ haciendo frío.",
           "answers": [
-            "subirán"
+            "subirán seguirá"
           ],
-          "explain": "Las temperaturas — множественное число, поэтому subirán, хотя подлежащее стоит после глагола.",
-          "sourceRef": "67.2.4",
-          "learningAction": "воспроизведение",
-          "translation": "В воскресенье температура немного поднимется.",
+          "explain": "Повышаются las temperaturas: subirán. Seguirá haciendo frío — «по-прежнему будет холодно», здесь форма единственного числа.",
+          "sourceRef": "67.2.4+5",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "subirá": {
+              "note": "Повышаются las temperaturas, это множественное число: subirán."
+            },
+            "bajarán": {
+              "note": "В воскресенье теплее, чем в субботу: subirán."
+            },
+            "seguirán": {
+              "note": "О холоде говорят в единственном числе: seguirá haciendo frío."
+            }
+          },
+          "answerWarnings": {
+            "van a subir": {
+              "preferred": "subirán",
+              "message": "Так тоже можно",
+              "explanation": "Van a subir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: subirán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a seguir": {
+              "preferred": "seguirá",
+              "message": "Так тоже можно",
+              "explanation": "Va a seguir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: seguirá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "suben": {
+              "preferred": "subirán",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: subirán.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "sigue": {
+              "preferred": "seguirá",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: seguirá.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "facts": {
+            "label": "По стране",
+            "items": [
+              [
+                "суббота",
+                "5 °C"
+              ],
+              [
+                "воскресенье",
+                "8 °C"
+              ]
+            ]
+          },
           "clues": [
+            [
+              "bajar",
+              "понижаться"
+            ],
             [
               "subir",
               "повышаться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Прогноз на воскресенье: холод не уйдёт.",
-          "prompt": "Aunque ___ haciendo frío.",
-          "answers": [
-            "seguirá"
-          ],
-          "explain": "Seguir haciendo frío — «по-прежнему холодно»; о погоде — третье лицо единственного числа: seguirá.",
-          "sourceRef": "67.2.5",
-          "learningAction": "воспроизведение",
-          "translation": "Хотя по-прежнему будет холодно.",
-          "clues": [
+            ],
             [
               "seguir",
-              "продолжаться"
+              "продолжать(ся)"
             ]
+          ],
+          "gapParts": [
+            "El domingo ",
+            " un poco las temperaturas, aunque ",
+            " haciendo frío."
+          ],
+          "gapWordCounts": [
+            1,
+            1
           ],
           "inputChars": [
             "á",
@@ -793,70 +1861,225 @@
           ]
         },
         {
-          "context": "Прогноз на воскресенье: дождь на западе.",
-          "prompt": "___ en el oeste y suroeste.",
+          "context": "На карте тучи с дождём на западе и стрелки ветра в центре.",
+          "prompt": "___ en el oeste, y en el centro ___ fuertes vientos del norte.",
           "answers": [
-            "Lloverá"
+            "Lloverá soplarán"
           ],
-          "explain": "Llover, как и nevar, бывает только в третьем лице единственного числа: lloverá.",
-          "sourceRef": "67.2.6",
-          "learningAction": "воспроизведение",
-          "translation": "На западе и юго-западе пройдёт дождь.",
+          "explain": "О дожде форма всегда одна: lloverá. Дуют fuertes vientos, их несколько: soplarán.",
+          "sourceRef": "67.2.6+7",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Lloverán": {
+              "note": "Llover в прогнозе погоды стоит только в единственном числе: lloverá."
+            },
+            "soplará": {
+              "note": "Дуют fuertes vientos, это множественное число: soplarán."
+            }
+          },
+          "answerWarnings": {
+            "Va a llover": {
+              "preferred": "Lloverá",
+              "message": "Так тоже можно",
+              "explanation": "Va a llover говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Lloverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "van a soplar": {
+              "preferred": "soplarán",
+              "message": "Так тоже можно",
+              "explanation": "Van a soplar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: soplarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Llueve": {
+              "preferred": "Lloverá",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: Lloverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "soplan": {
+              "preferred": "soplarán",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: soplarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "clues": [
             [
               "llover",
               "идти (о дожде)"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Прогноз на воскресенье: сильный северный ветер в центре.",
-          "prompt": "En el centro ___ fuertes vientos del norte.",
-          "answers": [
-            "soplarán"
-          ],
-          "explain": "Дуют vientos — множественное число, поэтому soplarán. Подлежащее снова стоит после глагола.",
-          "sourceRef": "67.2.7",
-          "learningAction": "выбор по контексту",
-          "translation": "В центре будут дуть сильные северные ветры.",
-          "clues": [
+            ],
             [
               "soplar",
               "дуть"
             ]
           ],
-          "options": [
-            "soplará",
-            "soplaremos",
-            "soplarán"
+          "gapParts": [
+            "",
+            " en el oeste, y en el centro ",
+            " fuertes vientos del norte."
           ],
-          "interaction": "gap-choice"
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ученик написал свой прогноз. Исправь выделенное слово.",
+          "prompt": "El lunes ___ en toda la costa.",
+          "answers": [
+            "lloverá",
+            "va a llover",
+            "llueve"
+          ],
+          "explain": "Глагол llover говорит о самом дожде, поэтому форма всегда одна: lloverá.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "llovió": {
+              "note": "Llovió — «шёл дождь». Это прогноз: lloverá."
+            }
+          },
+          "answerWarnings": {
+            "va a llover": {
+              "preferred": "lloverá",
+              "message": "Так тоже можно",
+              "explanation": "Va a llover говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: lloverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "llueve": {
+              "preferred": "lloverá",
+              "message": "Так тоже можно",
+              "explanation": "О ближайшем будущем говорят и в настоящем времени, если срок понятен. Здесь отрабатывается futuro simple: lloverá.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "aside": true,
+          "translation": "В понедельник по всему побережью пойдёт дождь.",
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "El lunes ",
+            "lloverán",
+            " en toda la costa."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Такой прогноз можно составить и для твоего города.",
+          "prompt": "Напиши одной или двумя фразами, какой будет погода завтра.",
+          "answers": [
+            "Mañana lloverá por la mañana, pero por la tarde subirán las temperaturas."
+          ],
+          "explain": "Дождь и снег — lloverá, nevará. О температуре — subirán или bajarán las temperaturas.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две формы futuro simple",
+                "tense": "futuro",
+                "count": 2
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "67.4",
-      "title": "67.4 · Составь гороскоп на неделю",
-      "instruction": "Это гороскоп на неделю. Астролог обращается к каждому читателю на usted. Впиши или выбери глагол с карточки в futuro simple.",
+      "title": "67.4 · Прочитай и допиши гороскоп",
+      "instruction": "Астролог обращается к читателю на usted. Допиши предсказания в futuro simple, а потом перескажи их друзьям.",
       "theorySections": [
         0,
         2
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Собери"
+        },
+        {
+          "at": 7,
+          "name": "Скажи о себе"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма futuro simple",
       "inputFormat": {
-        "instruction": "Впиши только форму futuro simple; у возвратного глагола — вместе с местоимением. Знак ударения обязателен.",
-        "placeholder": "Форма futuro simple"
+        "instruction": "Впиши формы futuro simple по порядку глаголов.",
+        "placeholder": "Форма futuro"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "Aries",
+            "Овен"
+          ],
+          [
+            "Tauro",
+            "Телец"
+          ],
+          [
+            "Cáncer",
+            "Рак"
+          ],
+          [
+            "Escorpio",
+            "Скорпион"
+          ],
+          [
+            "gastar",
+            "тратить"
+          ],
+          [
+            "la salud",
+            "здоровье"
+          ],
+          [
+            "mejorar",
+            "улучшать(ся)"
+          ],
+          [
+            "desaparecer",
+            "исчезать"
+          ]
+        ]
       },
       "preview": {
         "source": "Virgo: ___ un libro muy interesante.",
@@ -870,73 +2093,112 @@
       },
       "questions": [
         {
-          "context": "Овен. Неделя будет весёлой. Астролог обращается к читателю на usted.",
-          "prompt": "Aries: ___ una semana muy divertida.",
+          "context": "В журнале открыт твой знак зодиака.",
+          "prompt": "К кому обращается астролог?",
           "answers": [
-            "Será"
+            "К читателю, вежливо"
           ],
-          "explain": "Подлежащее — una semana, третье лицо единственного числа: será.",
-          "sourceRef": "67.3.1a",
-          "learningAction": "применение данных",
-          "translation": "Овен: неделя будет очень весёлой.",
+          "explain": "Su и conocerá — форма usted. Глагол совпадает с формой «он» и «она», а смысл подсказывает гороскоп.",
+          "sourceRef": "extra",
+          "learningAction": "распознавание",
+          "mistakes": {
+            "К читателю, на «ты»": {
+              "note": "На «ты» было бы conocerás и tu futuro. Здесь conocerá и su: вежливое обращение на usted."
+            },
+            "К нескольким читателям сразу": {
+              "note": "Нескольким читателям написали бы conocerán. Conocerá — это один человек, usted."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Гороскоп",
+              "es": "Esta semana conocerá a una persona importante para su futuro."
+            }
+          ],
+          "options": [
+            "К читателю, вежливо",
+            "К читателю, на «ты»",
+            "К нескольким читателям сразу"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Овен: неделя пройдёт весело, но утомительно и дорого.",
+          "prompt": "Aries: ___ una semana muy divertida, aunque ___ un poco cansado. ___ más dinero de lo normal.",
+          "answers": [
+            "Será se sentirá Gastará"
+          ],
+          "explain": "Неделя одна: será. Астролог говорит читателю «вы» на usted: se sentirá, gastará.",
+          "sourceRef": "67.3.1",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "sentirá": {
+              "note": "Чувствовать себя — sentirse, с местоимением: se sentirá."
+            },
+            "te sentirás": {
+              "note": "Te sentirás — это «ты». Астролог говорит на usted: se sentirá."
+            },
+            "Gastarás": {
+              "note": "Gastarás — это «ты». Астролог говорит на usted: gastará."
+            },
+            "me sentiré": {
+              "note": "Me sentiré говорят о себе. Астролог говорит о читателе: se sentirá."
+            },
+            "Serán": {
+              "note": "Неделя одна: será."
+            }
+          },
+          "answerWarnings": {
+            "Va a ser": {
+              "preferred": "Será",
+              "message": "Так тоже можно",
+              "explanation": "Va a ser говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Será.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "se va a sentir": {
+              "preferred": "se sentirá",
+              "message": "Так тоже можно",
+              "explanation": "Se va a sentir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: se sentirá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a sentirse": {
+              "preferred": "se sentirá",
+              "message": "Так тоже можно",
+              "explanation": "Местоимение стоит и перед ir, и в конце инфинитива. Здесь отрабатывается futuro simple: se sentirá.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "Va a gastar": {
+              "preferred": "Gastará",
+              "message": "Так тоже можно",
+              "explanation": "Va a gastar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Gastará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "clues": [
             [
               "ser",
               "быть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Овен. Читатель немного устанет. Астролог обращается к читателю на usted.",
-          "prompt": "Aries: aunque ___ un poco cansado.",
-          "answers": [
-            "se sentirá"
-          ],
-          "explain": "Usted — третье лицо: sentirse → se sentirá. Местоимение se стоит перед формой.",
-          "sourceRef": "67.3.1b",
-          "learningAction": "применение данных",
-          "translation": "Овен: хотя вы будете чувствовать себя немного уставшим.",
-          "clues": [
+            ],
             [
               "sentirse",
               "чувствовать себя"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Овен. Расходы вырастут. Астролог обращается к читателю на usted.",
-          "prompt": "Aries: ___ más dinero de lo normal.",
-          "answers": [
-            "gastará"
-          ],
-          "explain": "Usted — gastar + á = gastará.",
-          "sourceRef": "67.3.1c",
-          "learningAction": "применение данных",
-          "translation": "Овен: вы потратите больше денег, чем обычно.",
-          "clues": [
+            ],
             [
               "gastar",
               "тратить"
             ]
           ],
+          "gapParts": [
+            "Aries: ",
+            " una semana muy divertida, aunque ",
+            " un poco cansado. ",
+            " más dinero de lo normal."
+          ],
+          "gapWordCounts": [
+            1,
+            2,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -948,67 +2210,141 @@
           ]
         },
         {
-          "context": "Телец. У читателя будут неприятности. Астролог обращается к читателю на usted.",
-          "prompt": "Tauro: ___ envuelto en problemas.",
+          "context": "Подруга просит прочитать её гороскоп. Перескажи ей на «ты».",
+          "prompt": "___ una buena noticia y ___ mucho.",
           "answers": [
-            "Se verá"
+            "Recibirás viajarás"
           ],
-          "explain": "Обращение на usted — третье лицо единственного числа: se verá. Verse envuelto — «оказаться втянутым».",
-          "sourceRef": "67.3.2a",
-          "learningAction": "выбор по контексту",
-          "translation": "Телец: вы окажетесь втянуты в неприятности.",
-          "clues": [
-            [
-              "verse",
-              "оказаться"
-            ]
+          "explain": "Вежливому usted соответствует форма «он», а подруге говорят «ты»: окончание -ás.",
+          "sourceRef": "extra",
+          "learningAction": "преобразование",
+          "mistakes": {
+            "Recibirá": {
+              "note": "Recibirá — это обращение на usted. Подруге на «ты»: recibirás."
+            },
+            "viajará": {
+              "note": "Viajará — это обращение на usted. Подруге на «ты»: viajarás."
+            },
+            "Recibiré": {
+              "note": "Recibiré говорят о себе. Подруге: recibirás."
+            },
+            "viajaré": {
+              "note": "Viajaré говорят о себе. Подруге: viajarás."
+            }
+          },
+          "answerWarnings": {
+            "Vas a recibir": {
+              "preferred": "Recibirás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a recibir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Recibirás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vas a viajar": {
+              "preferred": "viajarás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a viajar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: viajarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "quotes": [
+            {
+              "who": "Гороскоп",
+              "es": "Recibirá una buena noticia y viajará mucho."
+            }
           ],
-          "options": [
-            "Se verá",
-            "Me veré",
-            "Se verán"
+          "gapParts": [
+            "",
+            " una buena noticia y ",
+            " mucho."
           ],
-          "interaction": "gap-choice"
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "Телец. Друзья помогут читателю. Астролог обращается к читателю на usted.",
-          "prompt": "Tauro: aunque sus amigos le ___.",
+          "context": "Телец: впереди неприятности, но друзья рядом.",
+          "prompt": "Tauro: ___ envuelto en problemas, aunque sus amigos le ___. Su salud ___ excelente.",
           "answers": [
-            "ayudarán"
+            "Se verá ayudarán será"
           ],
-          "explain": "Помогают sus amigos — они: ayudarán. Le — кому помогут, это читатель.",
-          "sourceRef": "67.3.2b",
-          "learningAction": "выбор по контексту",
-          "translation": "Телец: хотя друзья вам помогут.",
+          "explain": "Читатель — usted: se verá. Помогают sus amigos, их несколько: ayudarán. Su salud — единственное число: será.",
+          "sourceRef": "67.3.2",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Verá": {
+              "note": "Оказаться — verse, с местоимением: se verá."
+            },
+            "Te verás": {
+              "note": "Te verás — это «ты». Астролог говорит на usted: se verá."
+            },
+            "ayudará": {
+              "note": "Помогают sus amigos, их несколько: ayudarán."
+            },
+            "serán": {
+              "note": "Su salud — единственное число: será."
+            }
+          },
+          "answerWarnings": {
+            "Se va a ver": {
+              "preferred": "Se verá",
+              "message": "Так тоже можно",
+              "explanation": "Se va a ver говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Se verá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Va a verse": {
+              "preferred": "Se verá",
+              "message": "Так тоже можно",
+              "explanation": "Местоимение стоит и перед ir, и в конце инфинитива. Здесь отрабатывается futuro simple: se verá.",
+              "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "van a ayudar": {
+              "preferred": "ayudarán",
+              "message": "Так тоже можно",
+              "explanation": "Van a ayudar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: ayudarán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a ser": {
+              "preferred": "será",
+              "message": "Так тоже можно",
+              "explanation": "Va a ser говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: será.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "clues": [
+            [
+              "verse envuelto en",
+              "оказаться втянутым в"
+            ],
             [
               "ayudar",
               "помогать"
-            ]
-          ],
-          "options": [
-            "ayudará",
-            "ayudarán",
-            "ayudaréis"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Телец. Со здоровьем всё будет хорошо. Астролог обращается к читателю на usted.",
-          "prompt": "Tauro: su salud ___ excelente.",
-          "answers": [
-            "será"
-          ],
-          "explain": "Подлежащее — su salud, третье лицо единственного числа: será.",
-          "sourceRef": "67.3.2c",
-          "learningAction": "применение данных",
-          "translation": "Телец: здоровье у вас будет отличным.",
-          "clues": [
+            ],
             [
               "ser",
               "быть"
             ]
           ],
+          "gapParts": [
+            "Tauro: ",
+            " envuelto en problemas, aunque sus amigos le ",
+            ". Su salud ",
+            " excelente."
+          ],
+          "gapWordCounts": [
+            2,
+            1,
+            1
+          ],
           "inputChars": [
             "á",
             "é",
@@ -1020,72 +2356,156 @@
           ]
         },
         {
-          "context": "Рак. Предстоит дальняя поездка. Астролог обращается к читателю на usted.",
-          "prompt": "Cáncer: ___ a algún país lejano.",
+          "context": "Предсказание одно, а читают его разные люди.",
+          "prompt": "En enero ___ mucho dinero. En enero ___ mucho dinero. En enero ___ mucho dinero.",
           "answers": [
-            "Viajará"
+            "ganará ganarás ganaréis"
           ],
-          "explain": "Usted — viajar + á = viajará.",
-          "sourceRef": "67.3.3a",
-          "learningAction": "применение данных",
-          "translation": "Рак: вы поедете в какую-нибудь далёкую страну.",
+          "explain": "Usted берёт форму «он», «ты» — -ás, двое друзей на vosotros — -éis.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "ganará": {
+              "note": "Ganará — это usted. Подруге: ganarás, двум друзьям: ganaréis."
+            },
+            "ganarás": {
+              "note": "Ganarás говорят одному человеку на «ты»."
+            },
+            "ganaréis": {
+              "note": "Ganaréis говорят нескольким друзьям."
+            },
+            "ganaré": {
+              "note": "Ganaré говорят о себе."
+            },
+            "ganaremos": {
+              "note": "Ganaremos — это «мы»."
+            }
+          },
+          "answerWarnings": {
+            "ganarán": {
+              "preferred": "ganaréis",
+              "message": "Так говорят в Латинской Америке",
+              "explanation": "В Латинской Америке к друзьям обращаются на ustedes: ganarán. В Испании друзьям говорят vosotros: ganaréis.",
+              "source": "https://www.rae.es/dpd/vosotros"
+            },
+            "va a ganar": {
+              "preferred": "ganará",
+              "message": "Так тоже можно",
+              "explanation": "Va a ganar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: ganará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vas a ganar": {
+              "preferred": "ganarás",
+              "message": "Так тоже можно",
+              "explanation": "Vas a ganar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: ganarás.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vais a ganar": {
+              "preferred": "ganaréis",
+              "message": "Так тоже можно",
+              "explanation": "Vais a ganar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: ganaréis.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "clues": [
+            [
+              "ganar",
+              "зарабатывать, выигрывать"
+            ]
+          ],
+          "situations": [
+            "Астролог обращается к читателю на usted.",
+            "Ты читаешь гороскоп подруге.",
+            "Ты читаешь гороскоп двум друзьям."
+          ],
+          "gapParts": [
+            "En enero ",
+            " mucho dinero.\nEn enero ",
+            " mucho dinero.\nEn enero ",
+            " mucho dinero."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Рак: дальняя поездка, важная встреча и деньги.",
+          "prompt": "Cáncer: ___ a algún país lejano y ___ a alguien importante. ___ su situación económica.",
+          "answers": [
+            "Viajará conocerá Mejorará"
+          ],
+          "explain": "Все три глагола говорят о читателе на usted, поэтому окончание одно: -á.",
+          "sourceRef": "67.3.3",
+          "learningAction": "воспроизведение",
+          "mistakes": {
+            "Viajarás": {
+              "note": "Viajarás — это «ты». Астролог говорит на usted: viajará."
+            },
+            "conocerás": {
+              "note": "Conocerás — это «ты». Астролог говорит на usted: conocerá."
+            },
+            "Mejorarás": {
+              "note": "Mejorarás — это «ты». Астролог говорит на usted: mejorará."
+            },
+            "conozcerá": {
+              "note": "Буква z есть только в настоящем времени: conozco. Основа futuro — инфинитив: conocerá."
+            }
+          },
+          "answerWarnings": {
+            "Va a viajar": {
+              "preferred": "Viajará",
+              "message": "Так тоже можно",
+              "explanation": "Va a viajar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Viajará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a conocer": {
+              "preferred": "conocerá",
+              "message": "Так тоже можно",
+              "explanation": "Va a conocer говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: conocerá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Va a mejorar": {
+              "preferred": "Mejorará",
+              "message": "Так тоже можно",
+              "explanation": "Va a mejorar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Mejorará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "clues": [
             [
               "viajar",
               "путешествовать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Рак. Предстоит важное знакомство. Астролог обращается к читателю на usted.",
-          "prompt": "Cáncer: ___ a alguien importante.",
-          "answers": [
-            "conocerá"
-          ],
-          "explain": "Usted — conocer + á = conocerá. A стоит перед словом о человеке.",
-          "sourceRef": "67.3.3b",
-          "learningAction": "применение данных",
-          "translation": "Рак: вы познакомитесь с кем-то важным.",
-          "clues": [
+            ],
             [
               "conocer",
               "познакомиться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Рак. Деньги: всё станет лучше. Астролог обращается к читателю на usted.",
-          "prompt": "Cáncer: ___ su situación económica.",
-          "answers": [
-            "Mejorará"
-          ],
-          "explain": "Улучшит своё положение читатель — usted: mejorará.",
-          "sourceRef": "67.3.3c",
-          "learningAction": "применение данных",
-          "translation": "Рак: вы улучшите своё финансовое положение.",
-          "clues": [
+            ],
             [
               "mejorar",
-              "улучшать"
+              "улучшить"
             ]
+          ],
+          "gapParts": [
+            "Cáncer: ",
+            " a algún país lejano y ",
+            " a alguien importante. ",
+            " su situación económica."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
           ],
           "inputChars": [
             "á",
@@ -1098,70 +2518,105 @@
           ]
         },
         {
-          "context": "Скорпион. Проблемы исчезнут. Астролог обращается к читателю на usted.",
-          "prompt": "Escorpio: ___ todos sus problemas.",
+          "context": "Скорпион: неделя без забот.",
+          "prompt": "Escorpio: ___ todos sus problemas. ___ unos días muy felices con su familia y ___ una sorpresa agradable.",
           "answers": [
-            "Desaparecerán"
+            "Desaparecerán Pasará recibirá"
           ],
-          "explain": "Исчезнут problemas — множественное число: desaparecerán. Подлежащее стоит после глагола.",
-          "sourceRef": "67.3.4a",
+          "explain": "Исчезают sus problemas, их несколько: desaparecerán. Остальное о читателе на usted: pasará, recibirá.",
+          "sourceRef": "67.3.4",
           "learningAction": "выбор по контексту",
-          "translation": "Скорпион: исчезнут все ваши проблемы.",
+          "mistakes": {
+            "Desaparecerá": {
+              "note": "Исчезают todos sus problemas, это множественное число: desaparecerán."
+            },
+            "Pasarán": {
+              "note": "Дни проводит один читатель: pasará."
+            },
+            "Pasarás": {
+              "note": "Pasarás — это «ты». Астролог говорит на usted: pasará."
+            },
+            "recibirás": {
+              "note": "Recibirás — это «ты». Астролог говорит на usted: recibirá."
+            },
+            "recibirán": {
+              "note": "Сюрприз получит один читатель: recibirá."
+            }
+          },
+          "answerWarnings": {
+            "Van a desaparecer": {
+              "preferred": "Desaparecerán",
+              "message": "Так тоже можно",
+              "explanation": "Van a desaparecer говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Desaparecerán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "Va a pasar": {
+              "preferred": "Pasará",
+              "message": "Так тоже можно",
+              "explanation": "Va a pasar говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: Pasará.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a recibir": {
+              "preferred": "recibirá",
+              "message": "Так тоже можно",
+              "explanation": "Va a recibir говорит о решении или плане, который уже есть. Здесь отрабатывается futuro simple: recibirá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "clues": [
             [
               "desaparecer",
               "исчезать"
-            ]
-          ],
-          "options": [
-            "Desaparecerá",
-            "Desaparecerán",
-            "Desapareceremos"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Скорпион. Счастливые дни с семьёй. Астролог обращается к читателю на usted.",
-          "prompt": "Escorpio: ___ unos días muy felices con familia y amigos.",
-          "answers": [
-            "Pasará"
-          ],
-          "explain": "Проведёт дни читатель — usted: pasará. Días — дополнение, на форму глагола оно не влияет.",
-          "sourceRef": "67.3.4b",
-          "learningAction": "применение данных",
-          "translation": "Скорпион: вы проведёте очень счастливые дни с семьёй и друзьями.",
-          "clues": [
+            ],
             [
               "pasar",
               "проводить (время)"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Скорпион. Приятный сюрприз. Астролог обращается к читателю на usted.",
-          "prompt": "Escorpio: y ___ una sorpresa agradable.",
-          "answers": [
-            "recibirá"
-          ],
-          "explain": "Usted — recibir + á = recibirá.",
-          "sourceRef": "67.3.4c",
-          "learningAction": "применение данных",
-          "translation": "Скорпион: и вы получите приятный сюрприз.",
-          "clues": [
+            ],
             [
               "recibir",
               "получать"
             ]
           ],
+          "gapParts": [
+            "Escorpio: ",
+            " todos sus problemas. ",
+            " unos días muy felices con su familia y ",
+            " una sorpresa agradable."
+          ],
+          "gapWordCounts": [
+            1,
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Друг не верит в гороскопы, но любит хорошие новости.",
+          "prompt": "Придумай ему предсказание на неделю: одна или две фразы на «ты».",
+          "answers": [
+            "Esta semana conocerás a gente interesante y recibirás una sorpresa."
+          ],
+          "explain": "Другу говорят «ты», окончание -ás: conocerás, recibirás.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "Две формы futuro simple",
+                "tense": "futuro",
+                "count": 2
+              }
+            ]
+          },
           "inputChars": [
             "á",
             "é",
@@ -1172,7 +2627,8 @@
             "ñ"
           ]
         }
-      ]
+      ],
+      "revision": 2
     }
   ],
   "summary": {

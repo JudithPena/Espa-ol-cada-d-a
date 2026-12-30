@@ -239,7 +239,7 @@ test('во всех юнитах верные ответы приняты, ош�
     return out;
   })())`));
   assert.deepEqual(problems, []);
-  assert.deepEqual(practiceUnits.map(u => u.number), [58, 59, 60, 61, 62, 63, 64, 65, 66]);
+  assert.deepEqual(practiceUnits.map(u => u.number), [58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70]);
 });
 
 test('под описанием ситуации стоит прямое задание, а после проверки и у своих вопросов его нет', () => {
@@ -255,7 +255,7 @@ test('под описанием ситуации стоит прямое зад�
   assert.ok(!start([ask('Hoy ___ mucho.', ['he comido'])]).answer('he comido').includes('class="gtask"'));
 });
 
-test('в юнитах 58–66 нет шага, где непонятно, что делать, и серый текст не перечисляет ответы', () => {
+test('в юнитах 58–70 нет шага, где непонятно, что делать, и серый текст не перечисляет ответы', () => {
   for (const u of practiceUnits) for (const g of u.exercises) {
     const run = context([u]);
     g.questions.forEach((q, i) => {
@@ -279,5 +279,16 @@ test('верные ответы, которые раньше считались 
     const u = practiceUnits.find(u => u.exercises.some(g => g.id === id)), run = context([u]);
     const result = JSON.parse(run(`(() => { const g = COURSE.grammar[0].exercises.find(g => g.id === ${JSON.stringify(id)}), q = g.questions[${n - 1}]; return JSON.stringify(grammarResult(q, ${JSON.stringify(value)}, g, !q.options && !q.tiles)); })()`));
     assert.equal(result.good, true, `${id} №${n}: ${value}`);
+  }
+});
+
+test('в своём ответе о будущем соседняя форма засчитывается с пояснением', () => {
+  const cases = [['67.4', 8, 'Vas a ganar mucho dinero.', 'futuro simple'], ['68.2', 9, 'Voy a vivir en España y voy a tener un perro.', 'futuro simple'], ['69.2', 11, 'Mañana iré al gimnasio y luego veré una serie.', 'ir a + инфинитив']];
+  for (const [id, n, value, trained] of cases) {
+    const run = context([practiceUnits.find(u => u.exercises.some(g => g.id === id))]);
+    const own = text => JSON.parse(run(`JSON.stringify(grammarOwnResult(COURSE.grammar[0].exercises.find(g => g.id === ${JSON.stringify(id)}).questions[${n - 1}], ${JSON.stringify(text)}))`));
+    assert.equal(own(value).status, 'almost', value);
+    assert.ok(own(value).warning.explanation.endsWith(`тренирует ${trained}.`));
+    assert.equal(own('Hola, buenos días.').status, 'wrong');
   }
 });

@@ -1,21 +1,14 @@
 """Юнит 67: покрытие источника, контракт данных, сохранность предыдущих юнитов."""
 import hashlib
 import json
-import re
 from pathlib import Path
 
-from espanol.grammar import GRAMMAR, load_grammar
+from espanol.grammar import GRAMMAR
+from grammar_practice_contract import by_answer, by_ref, check_contract, check_source, green, unit
 
 NUMBER = 67
 # Сколько пунктов в каждом упражнении страницы-источника: NN.1, NN.2, …
 SOURCE_ITEMS = [12, 7, 4]
-# Пункты источника, которые не стали вопросами: причина из реестра в отчёте юнита.
-NOT_TRANSFERRED = {"67.1.1": "Заполненный образец (Iré) совпадает с ответами 67.1.6 и 67.1.12, поэтому на вступительном экране показан другой образец.", "67.2.1": "Заполненный образец источника сохранён в preview упражнения 67.3."}
-PLAIN_TEXT = ("prompt", "context", "explain", "translation", "answerHint")
-
-
-def unit():
-    return next(u for u in load_grammar() if u["number"] == NUMBER)
 
 
 def test_previous_units_are_untouched():
@@ -27,63 +20,49 @@ def test_previous_units_are_untouched():
 
 
 def test_every_source_item_is_accounted_for():
-    refs = [q["sourceRef"] for g in unit()["exercises"] for q in g["questions"]]
-    assert all(refs), "у каждого вопроса упражнения есть sourceRef"
-    used = [r for r in refs if r != "extra"]
-    assert len(used) == len(set(used)), "один пункт источника не переносится дважды"
-    covered = {re.sub(r"[a-z]$", "", r) for r in used}
-    expected = {f"{NUMBER}.{g}.{i}" for g, count in enumerate(SOURCE_ITEMS, 1) for i in range(1, count + 1)}
-    assert not covered & set(NOT_TRANSFERRED)
-    assert covered | set(NOT_TRANSFERRED) == expected
-    assert all(len(reason) >= 15 for reason in NOT_TRANSFERRED.values())
+    check_source(NUMBER, SOURCE_ITEMS)
 
 
 def test_unit_contract():
-    u = unit()
-    assert u["id"] == next(GRAMMAR.glob(f"{NUMBER:03d}_*.json")).stem
-    assert u["learningOrder"][-1] == "summary"
-    assert all("check" not in section for section in u["sections"])
-    for group in u["exercises"]:
-        for q in group["questions"]:
-            assert q.get("context") and q.get("learningAction")
-            for field in PLAIN_TEXT:
-                assert "`" not in q.get(field, "") and "**" not in q.get(field, ""), (group["id"], field)
-            if q.get("options"):
-                assert 2 <= len(q["options"]) <= 6
-            typed = not q.get("options") and not q.get("tiles") and not q.get("guidedGaps")
-            if typed:
-                fmt = q.get("inputFormat") or group.get("inputFormat")
-                assert fmt and fmt["instruction"] and fmt["placeholder"], group["id"]
-                assert "".join(q["inputChars"]) == "áéíóúüñ"
-                assert q.get("accentPolicy") or group.get("accentPolicy"), "режим ударений задан явно"
-    for group in u["exercises"]:
-        assert group["theorySections"] and 3 <= len(group["questions"]) <= 15
-        assert group["title"].startswith(group["id"] + " · ")
+    check_contract(NUMBER)
 
 
-def test_report_exists():
-    assert Path(f"docs/grammar_units/{NUMBER:02d}.md").exists()
-
-def by_ref(ref):
-    return next(q for g in unit()["exercises"] for q in g["questions"] if q["sourceRef"] == ref)
+def group(number):
+    return unit(NUMBER)["exercises"][number - 1]
 
 
-def test_regular_future_keeps_infinitive_and_agreement():
-    assert by_ref("67.1.2")["answers"] == ["volveréis"]
-    assert by_ref("67.1.4")["answers"] == ["acabaremos"]
-    assert by_ref("67.1.8")["answers"] == ["se morirán", "morirán"]
-    assert by_ref("67.2.2")["answers"] == ["bajarán"] and "bajará" in by_ref("67.2.2")["options"]
-    assert by_ref("67.2.6")["answers"] == ["Lloverá"]
+def test_regular_future_keeps_the_infinitive():
+    assert green(by_ref(NUMBER, "67.1.4")) == ["acabaremos"]
+    assert green(by_ref(NUMBER, "67.1.8")) == ["se morirán", "morirán"]
+    assert by_answer(NUMBER, "entenderás")["sourceParts"][1] == "entienderás"
 
 
-def test_dependent_pair_and_horoscope_clues():
-    q = by_ref("67.1.9")
-    assert q["answers"] == ["aprobaré Aprobarás"] and q["gapWordCounts"] == [1, 1]
-    horoscope = [q for q in unit()["exercises"][3]["questions"]]
-    assert len(horoscope) == 12 and all(q.get("clues") for q in horoscope)
+def test_plan_and_present_are_accepted_with_a_note():
+    # «Voy a llamar» и «llamo» — верный испанский: ответ принят, но пояснение возвращает к теме юнита.
+    for ref, right, others in (("67.1.3", "llamaré", ["voy a llamar", "llamo"]), ("67.1.10", "Comeremos", ["Vamos a comer", "Comemos"])):
+        q = by_ref(NUMBER, ref)
+        assert green(q) == [right] and set(others) <= set(q["answers"]) & set(q["answerWarnings"])
 
 
-def test_strict_accents_everywhere():
-    assert all(g.get("accentPolicy") == "strict" for g in unit()["exercises"])
-    qs = [q for g in unit()["exercises"] for q in g["questions"]]
-    assert len(qs) == 33 and len({q["learningAction"] for q in qs}) >= 3
+def test_one_question_three_addressees():
+    for answer in ("volveréis volverás volverá", "ganará ganarás ganaréis"):
+        rows = "…".join(by_answer(NUMBER, answer)["gapParts"]).split("\n")
+        assert len(rows) == 3 and len(set(rows)) == 1
+
+
+def test_forecast_is_solved_by_the_data():
+    colder, warmer = by_ref(NUMBER, "67.2.2"), by_ref(NUMBER, "67.2.4+5")
+    assert colder["answers"][0] == "bajarán" and warmer["answers"] == ["subirán seguirá"]
+    assert all({c[0] for c in q["clues"]} >= {"bajar", "subir"} and q["facts"] for q in (colder, warmer))
+
+
+def test_horoscope_speaks_to_usted_and_is_retold_to_a_friend():
+    assert [by_ref(NUMBER, f"67.3.{i}")["answers"] for i in range(1, 5)] == [
+        ["Será se sentirá Gastará"], ["Se verá ayudarán será"], ["Viajará conocerá Mejorará"], ["Desaparecerán Pasará recibirá"]]
+    assert by_answer(NUMBER, "Recibirás viajarás")["learningAction"] == "преобразование"
+
+
+def test_flatmate_chat():
+    assert group(2)["thread"]["kind"] == "chat"
+    needs = group(2)["questions"][-1]["own"]["needs"]
+    assert (needs[0]["tense"], needs[0]["count"], needs[0]["self"]) == ("futuro", 2, True)

@@ -164,18 +164,60 @@
   "exercises": [
     {
       "id": "70.1",
-      "title": "70.1 · План, обещание или прогноз",
-      "instruction": "Впиши глагол с карточки в futuro simple или в форме ir a + инфинитив — что подходит по смыслу. Где по-испански естественны обе формы, засчитываются обе. Один раз выбери, что значит ответ.",
+      "title": "70.1 · Различи план, обещание и прогноз",
+      "instruction": "Пойми, на что опирается говорящий, и выбери futuro simple или ir a + инфинитив.",
       "theorySections": [
         0,
         1
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только глагольную форму: futuro simple или ir a + инфинитив. Местоимения, которые уже стоят во фразе, не повторяй. Знак ударения обязателен.",
+        "instruction": "Впиши futuro simple или ir a + инфинитив.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "ordenar",
+            "наводить порядок"
+          ],
+          [
+            "pintar",
+            "красить"
+          ],
+          [
+            "el jarrón",
+            "ваза"
+          ],
+          [
+            "la valla",
+            "забор"
+          ],
+          [
+            "preocuparse",
+            "волноваться"
+          ],
+          [
+            "tener prisa",
+            "торопиться"
+          ]
+        ]
       },
       "preview": {
         "source": "—¿Cuándo vas a arreglar la habitación? —No sé. La ___ cuando tenga tiempo.",
@@ -189,16 +231,301 @@
       },
       "questions": [
         {
-          "context": "Ты спрашиваешь двух знакомых на ustedes, какие у них планы на воскресенье.",
-          "prompt": "¿Qué ___ el domingo?",
+          "context": "Соседи по дому говорят о своих делах.",
+          "prompt": "План уже есть или это обещание без срока?",
+          "answers": [
+            "когда-нибудь · план уже есть · план уже есть · когда-нибудь · план уже есть · когда-нибудь"
+          ],
+          "explain": "Ir a показывает, что решение уже принято. Ya перед futuro simple значит «когда-нибудь», а не «уже».",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "план уже есть",
+              "когда-нибудь"
+            ],
+            "cards": [
+              {
+                "es": "Ya ordenaré los libros.",
+                "column": 1,
+                "note": "Ya + futuro — «когда-нибудь разберу»: срока нет."
+              },
+              {
+                "es": "Voy a ordenar los libros esta tarde.",
+                "column": 0,
+                "note": "Voy a ordenar — решение принято, назван и день."
+              },
+              {
+                "es": "Vamos a pintar la cocina en mayo.",
+                "column": 0,
+                "note": "Vamos a pintar — решение принято, назван месяц."
+              },
+              {
+                "es": "Ya te llamaré.",
+                "column": 1,
+                "note": "Ya te llamaré — «как-нибудь позвоню»."
+              },
+              {
+                "es": "Te voy a llamar a las seis.",
+                "column": 0,
+                "note": "Te voy a llamar — решение принято, назван час."
+              },
+              {
+                "es": "Ya veremos esa película.",
+                "column": 1,
+                "note": "Ya veremos — «когда-нибудь посмотрим»."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Фраза одна, а знают о будущем из разных источников.",
+          "prompt": "Este jarrón se ___. Este jarrón se ___.",
+          "answers": [
+            "va a romper romperá"
+          ],
+          "explain": "Ваза качается у всех на глазах: признаки видны, нужен ir a. Гадалка просто предсказывает: futuro simple.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "romperá": {
+              "note": "Se romperá — «когда-нибудь разобьётся». Ваза качается прямо сейчас: va a romper."
+            },
+            "ha roto": {
+              "note": "Ha roto — «разбилась». Ваза ещё цела."
+            },
+            "rompió": {
+              "note": "Rompió — «разбилась» в прошлом. Речь о будущем."
+            },
+            "rompe": {
+              "note": "Se rompe — «разбивается». Ваза ещё цела: сначала скажи, что будет."
+            }
+          },
+          "answerWarnings": {
+            "va a romper": {
+              "preferred": "romperá",
+              "message": "Так тоже можно",
+              "explanation": "Предсказать можно и через ir a. Futuro simple обычнее, когда признаков ещё нет: romperá.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "clues": [
+            [
+              "romperse",
+              "разбиться"
+            ]
+          ],
+          "situations": [
+            "Ваза качается на краю полки.",
+            "Гадалка смотрит в хрустальный шар и предсказывает."
+          ],
+          "gapParts": [
+            "Este jarrón se ",
+            ".\nEste jarrón se ",
+            "."
+          ],
+          "gapWordCounts": [
+            3,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Машина несётся по мокрой дороге прямо на забор.",
+          "prompt": "¡Mira ese coche! ___ contra la valla.",
+          "answers": [
+            "Va a chocar"
+          ],
+          "explain": "Машина уже летит на забор, это видно: ir a + инфинитив.",
+          "sourceRef": "extra",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Chocará": {
+              "note": "Chocará — предсказание без видимых признаков. Машина уже несётся на забор: va a chocar."
+            },
+            "Ha chocado": {
+              "note": "Ha chocado — «врезалась». Удара ещё не было: va a chocar."
+            }
+          },
+          "translation": "Смотри на эту машину! Сейчас врежется в забор.",
+          "options": [
+            "Chocará",
+            "Va a chocar",
+            "Ha chocado"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Тучи расходятся, и край неба светлеет.",
+          "prompt": "¡Mira! ___ el sol.",
+          "answers": [
+            "Va a salir",
+            "Sale",
+            "Está saliendo"
+          ],
+          "explain": "Небо светлеет на глазах, поэтому ir a: солнце сейчас покажется.",
+          "sourceRef": "70.1.4",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Saldrá": {
+              "note": "Saldrá — прогноз на потом. Небо светлеет прямо сейчас: va a salir."
+            },
+            "Ha salido": {
+              "note": "Ha salido — «показалось». Солнце ещё за тучами: va a salir."
+            },
+            "Van a salir": {
+              "note": "Солнце одно: va a salir."
+            }
+          },
+          "answerWarnings": {
+            "Sale": {
+              "preferred": "Va a salir",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Sale el sol — «солнце выходит» прямо сейчас. Пока светлеет только край неба: va a salir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "Está saliendo": {
+              "preferred": "Va a salir",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Está saliendo — «солнце как раз выходит». Пока светлеет только край неба: va a salir.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "Смотри! Сейчас выглянет солнце.",
+          "clues": [
+            [
+              "salir",
+              "выходить, показываться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Гадалка говорит с молодой парой на ustedes.",
+          "prompt": "No se preocupen. ___ ustedes muy felices y ___ muchos hijos.",
+          "answers": [
+            "Serán tendrán"
+          ],
+          "explain": "Гадалка предсказывает, признаков нет: futuro simple. Ustedes берёт форму «они».",
+          "sourceRef": "70.2.3",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Seréis": {
+              "note": "Seréis — это vosotros. С ustedes: serán."
+            },
+            "tendréis": {
+              "note": "Tendréis — это vosotros. С ustedes: tendrán."
+            },
+            "Son": {
+              "note": "Son — факт о настоящем. Гадалка говорит о будущем: serán."
+            },
+            "tienen": {
+              "note": "Tienen — факт о настоящем. Гадалка говорит о будущем: tendrán."
+            },
+            "Será": {
+              "note": "Их двое: serán."
+            },
+            "tendrá": {
+              "note": "Их двое: tendrán."
+            }
+          },
+          "answerWarnings": {
+            "Van a ser": {
+              "preferred": "Serán",
+              "message": "Так тоже можно",
+              "explanation": "Предсказывать можно и через ir a. Futuro simple обычнее для предсказаний без видимых признаков: serán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "van a tener": {
+              "preferred": "tendrán",
+              "message": "Так тоже можно",
+              "explanation": "Предсказывать можно и через ir a. Futuro simple обычнее для предсказаний без видимых признаков: tendrán.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ],
+            [
+              "tener",
+              "иметь"
+            ]
+          ],
+          "gapParts": [
+            "No se preocupen. ",
+            " ustedes muy felices y ",
+            " muchos hijos."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ты спрашиваешь знакомых супругов, что они запланировали на воскресенье. Вы на ustedes.",
+          "prompt": "¿Qué ___ ustedes el domingo?",
           "answers": [
             "van a hacer",
-            "harán"
+            "harán",
+            "hacen"
           ],
-          "explain": "Вопрос о планах обычно задают с ir a: van a hacer. Harán тоже правильно: так спрашивают, что они будут делать.",
+          "explain": "Ты спрашиваешь о планах, которые уже есть: ir a. Ustedes берёт форму van.",
           "sourceRef": "70.2.2",
           "learningAction": "выбор по контексту",
-          "translation": "Что вы будете делать в воскресенье?",
+          "mistakes": {
+            "vais a hacer": {
+              "note": "Vais — это vosotros. С ustedes: van a hacer."
+            },
+            "va a hacer": {
+              "note": "Их двое: van a hacer."
+            },
+            "hicieron": {
+              "note": "Hicieron — прошедшее время. Воскресенье ещё впереди: van a hacer."
+            }
+          },
+          "answerWarnings": {
+            "harán": {
+              "preferred": "van a hacer",
+              "message": "Так тоже можно",
+              "explanation": "Harán спрашивает, что произойдёт в воскресенье. О готовом плане обычно спрашивают через ir a: van a hacer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "hacen": {
+              "preferred": "van a hacer",
+              "message": "Так тоже можно",
+              "explanation": "Hacen el domingo тоже вопрос о планах: со сроком подходит и настоящее время. Ir a подчёркивает намерение: van a hacer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "translation": "Что вы собираетесь делать в воскресенье?",
           "clues": [
             [
               "hacer",
@@ -216,70 +543,42 @@
           ]
         },
         {
-          "context": "Гадалка предсказывает молодой паре счастье.",
-          "prompt": "No se preocupen. ___ ustedes muy felices.",
-          "answers": [
-            "Serán",
-            "Van a ser"
-          ],
-          "explain": "Предсказание без признаков обычно звучит в futuro: serán. Van a ser в разговоре тоже правильно.",
-          "sourceRef": "70.2.3a",
-          "learningAction": "выбор по контексту",
-          "translation": "Не волнуйтесь. Вы будете очень счастливы.",
-          "clues": [
-            [
-              "ser",
-              "быть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Гадалка продолжает предсказание для пары.",
-          "prompt": "Y ___ muchos hijos.",
-          "answers": [
-            "tendrán",
-            "van a tener"
-          ],
-          "explain": "Предсказание — tendrán, у tener основа tendr-. Van a tener в разговоре тоже правильно.",
-          "sourceRef": "70.2.3b",
-          "learningAction": "выбор по контексту",
-          "translation": "И у вас будет много детей.",
-          "clues": [
-            [
-              "tener",
-              "иметь"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Ты обещаешь маме позвонить, когда доберёшься до Сантьяго.",
-          "prompt": "Te ___ cuando llegue a Santiago.",
+          "context": "Ты уезжаешь и обещаешь маме, что она не будет волноваться зря.",
+          "prompt": "No te preocupes, te ___ cuando llegue a Santiago.",
           "answers": [
             "llamaré",
-            "voy a llamar"
+            "voy a llamar",
+            "llamo"
           ],
-          "explain": "Обещание обычно звучит в futuro: te llamaré. Te voy a llamar тоже правильно. После cuando будущего времени нет: llegue.",
+          "explain": "Это обещание на потом: futuro simple. Точного времени ты не называешь.",
           "sourceRef": "70.2.4",
           "learningAction": "выбор по контексту",
-          "translation": "Я тебе позвоню, когда доберусь до Сантьяго.",
+          "mistakes": {
+            "llamará": {
+              "note": "Llamará — это «он» или «она». О себе: llamaré."
+            },
+            "llamé": {
+              "note": "Llamé — прошедшее время. Дорога ещё впереди: llamaré."
+            },
+            "llamarás": {
+              "note": "Llamarás — это «ты». О себе: llamaré."
+            }
+          },
+          "answerWarnings": {
+            "voy a llamar": {
+              "preferred": "llamaré",
+              "message": "Так тоже можно",
+              "explanation": "Voy a llamar передаёт намерение. Обещание обычно звучит в futuro simple: llamaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "llamo": {
+              "preferred": "llamaré",
+              "message": "Так тоже можно",
+              "explanation": "Te llamo cuando llegue тоже говорят в обещаниях. Futuro simple звучит увереннее: llamaré.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "translation": "Не волнуйся, я позвоню тебе, когда доберусь до Сантьяго.",
           "clues": [
             [
               "llamar",
@@ -297,31 +596,41 @@
           ]
         },
         {
-          "context": "Что значит ответ сына?",
-          "prompt": "—¿Cuándo vas a ordenar el garaje? —No sé, ya lo ordenaré.",
-          "answers": [
-            "Когда-нибудь потом, срок не назначен."
-          ],
-          "explain": "No sé и ya с futuro показывают, что срока нет: гараж уберут когда-нибудь.",
-          "sourceRef": "extra",
-          "learningAction": "объяснение различия",
-          "options": [
-            "Прямо сейчас пойдёт убирать.",
-            "Когда-нибудь потом, срок не назначен.",
-            "Он уже убрал гараж."
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Вечером тебе позвонит Освальдо — вы так договорились.",
+          "context": "Друзья зовут гулять, но вечером у тебя назначен разговор с Освальдо.",
           "prompt": "Esta noche no puedo salir. Me ___ Osvaldo.",
           "answers": [
             "va a llamar",
-            "llamará"
+            "llamará",
+            "llama"
           ],
-          "explain": "Звонок уже договорён — естественно va a llamar. Llamará тоже правильно, но звучит как простое ожидание.",
+          "explain": "Разговор уже назначен, план есть: ir a + инфинитив.",
           "sourceRef": "70.2.5",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "voy a llamar": {
+              "note": "Me показывает, что звонят тебе. Звонит Освальдо: va a llamar."
+            },
+            "ha llamado": {
+              "note": "Ha llamado — «позвонил». Вечер ещё впереди: va a llamar."
+            },
+            "van a llamar": {
+              "note": "Освальдо один: va a llamar."
+            }
+          },
+          "answerWarnings": {
+            "llamará": {
+              "preferred": "va a llamar",
+              "message": "Так тоже можно",
+              "explanation": "Llamará просто сообщает, что звонок будет. О том, что уже назначено, чаще говорят через ir a: va a llamar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "llama": {
+              "preferred": "va a llamar",
+              "message": "Так тоже можно",
+              "explanation": "О назначенном говорят и в настоящем времени: esta noche me llama Osvaldo. Ir a подчёркивает план: va a llamar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "Сегодня вечером я не могу выйти. Мне позвонит Освальдо.",
           "clues": [
             [
@@ -340,15 +649,38 @@
           ]
         },
         {
-          "context": "Ты спрашиваешь пару знакомых на ustedes об их планах на лето.",
-          "prompt": "¿Adónde ___ este verano?",
+          "context": "Знакомая пара листает каталог отелей. Вы на ustedes.",
+          "prompt": "¿Adónde ___ ustedes este verano?",
           "answers": [
             "van a ir",
-            "irán"
+            "irán",
+            "van"
           ],
-          "explain": "Вопрос о планах — van a ir. Irán тоже правильно.",
+          "explain": "Пара уже выбирает отель, план есть: van a ir. Первый ir говорит о плане, второй — о поездке.",
           "sourceRef": "70.2.6",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "vais a ir": {
+              "note": "Vais — это vosotros. С ustedes: van a ir."
+            },
+            "fueron": {
+              "note": "Fueron — прошедшее время. Лето ещё впереди: van a ir."
+            }
+          },
+          "answerWarnings": {
+            "irán": {
+              "preferred": "van a ir",
+              "message": "Так тоже можно",
+              "explanation": "Irán просто спрашивает о будущем. О готовом плане чаще спрашивают через ir a: van a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "van": {
+              "preferred": "van a ir",
+              "message": "Так тоже можно",
+              "explanation": "¿Adónde van este verano? тоже вопрос о планах. Ir a подчёркивает намерение: van a ir.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "Куда вы поедете этим летом?",
           "clues": [
             [
@@ -367,15 +699,35 @@
           ]
         },
         {
-          "context": "Друзья спрашивают вас с мужем, когда вы покрасите кухню. Вы не торопитесь и срок не назначали.",
+          "context": "Вы с соседом по квартире третий год собираетесь покрасить кухню и никуда не спешите.",
           "prompt": "—¿Cuándo vais a pintar la cocina? —No tenemos prisa. Ya la ___.",
           "answers": [
-            "pintaremos"
+            "pintaremos",
+            "vamos a pintar"
           ],
-          "explain": "Срока нет, событие когда-нибудь наступит — ya + futuro: ya la pintaremos. Ya la vamos a pintar прозвучало бы как «уже вот-вот начнём красить».",
+          "explain": "Срока нет: ya + futuro simple значит «когда-нибудь покрасим».",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "— Когда вы собираетесь покрасить кухню? — Мы не торопимся. Мы её ещё покрасим.",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "pintaré": {
+              "note": "Pintaré говорят только о себе. Tenemos говорит о двоих: pintaremos."
+            },
+            "hemos pintado": {
+              "note": "Hemos pintado — «мы покрасили». Кухня ещё старая: pintaremos."
+            },
+            "pintamos": {
+              "note": "Ya la pintamos значит «мы её уже покрасили». Кухня ещё старая: pintaremos."
+            }
+          },
+          "answerWarnings": {
+            "vamos a pintar": {
+              "preferred": "pintaremos",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Vamos a pintar показывает, что решение принято. Обещание без срока передаёт ya + futuro simple: pintaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "— Когда вы собираетесь покрасить кухню? — Мы не торопимся. Когда-нибудь покрасим.",
           "clues": [
             [
               "pintar",
@@ -391,77 +743,63 @@
             "ü",
             "ñ"
           ]
-        },
-        {
-          "context": "Машина несётся по мокрой дороге прямо на забор.",
-          "prompt": "¡Mira ese coche! ___ contra la valla.",
-          "answers": [
-            "Va a chocar"
-          ],
-          "explain": "Признаки видны прямо сейчас — ir a: va a chocar. Chocará прозвучало бы как предсказание без признаков.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Смотри на эту машину! Сейчас врежется в забор.",
-          "clues": [
-            [
-              "chocar",
-              "врезаться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Ты видишь, как ваза качается на краю полки.",
-          "prompt": "¡Cuidado! El jarrón ___.",
-          "answers": [
-            "se va a caer",
-            "va a caerse"
-          ],
-          "explain": "Признак виден прямо сейчас — нужно ir a: se va a caer или va a caerse. Futuro здесь прозвучало бы как далёкое предсказание.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Осторожно! Ваза сейчас упадёт.",
-          "clues": [
-            [
-              "caerse",
-              "падать"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "70.2",
-      "title": "70.2 · Расписание или намерение",
-      "instruction": "Впиши глагол с карточки в presente или в форме ir a + инфинитив. Где по-испански естественны обе формы, засчитываются обе. В двух вопросах выбери, что сообщает фраза.",
+      "title": "70.2 · Отличи расписание от намерения",
+      "instruction": "О том, что назначено, говори в presente, о намерении — через ir a, а если срок неизвестен, выбирай futuro simple.",
       "theorySections": [
         0,
         1,
         2
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 2,
+          "name": "Собери"
+        }
+      ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только глагольную форму: presente или ir a + инфинитив. Знак ударения обязателен.",
+        "instruction": "Впиши форму глагола или ir a + инфинитив.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "el vuelo",
+            "рейс"
+          ],
+          [
+            "irse",
+            "уезжать"
+          ],
+          [
+            "darse prisa",
+            "торопиться"
+          ],
+          [
+            "acabar",
+            "заканчивать(ся)"
+          ],
+          [
+            "el cuadro",
+            "картина"
+          ]
+        ]
       },
       "preview": {
         "source": "—¿Cuándo ___ las clases? —El lunes que viene.",
@@ -475,20 +813,147 @@
       },
       "questions": [
         {
-          "context": "Почти полночь, официанты убирают столы. Ты торопишь друзей.",
-          "prompt": "Daos prisa; es muy tarde. ___ los restaurantes.",
+          "context": "Планы разных людей.",
+          "prompt": "Это уже назначено или срок неизвестен?",
           "answers": [
-            "Van a cerrar",
-            "Cierran"
+            "назначено · срок неизвестен · назначено · срок неизвестен · срок неизвестен · назначено"
           ],
-          "explain": "Признаки видны — van a cerrar. Cierran тоже естественно: так говорят о часах работы.",
-          "sourceRef": "70.4.2",
-          "learningAction": "выбор по контексту",
-          "translation": "Поторопитесь, уже очень поздно. Рестораны сейчас закроются.",
+          "explain": "О том, что назначено, говорят в настоящем времени, и рядом стоит срок. Если срок неизвестен, выбирают futuro simple.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "interaction": "sort",
+          "sort": {
+            "columns": [
+              "назначено",
+              "срок неизвестен"
+            ],
+            "cards": [
+              {
+                "es": "El lunes tengo dentista.",
+                "column": 0,
+                "note": "Настоящее время: визит записан на понедельник."
+              },
+              {
+                "es": "Algún día tendré un perro.",
+                "column": 1,
+                "note": "Algún día — «когда-нибудь», поэтому tendré."
+              },
+              {
+                "es": "El tren sale a las siete.",
+                "column": 0,
+                "note": "Настоящее время: час отправления стоит в расписании."
+              },
+              {
+                "es": "No sé cuándo llegará el paquete.",
+                "column": 1,
+                "note": "No sé cuándo — срок неизвестен, поэтому llegará."
+              },
+              {
+                "es": "Seguramente venderemos la casa.",
+                "column": 1,
+                "note": "Seguramente — «скорее всего», решения ещё нет."
+              },
+              {
+                "es": "Mi hermana se casa en junio.",
+                "column": 0,
+                "note": "Настоящее время: свадьба назначена на июнь."
+              }
+            ]
+          }
+        },
+        {
+          "context": "Аэропорт, стойка информации. Самолёт ещё в воздухе.",
+          "prompt": "Почему здесь настоящее время?",
+          "answers": [
+            "Время прилёта стоит в расписании"
+          ],
+          "explain": "Расписание известно заранее, поэтому о будущем рейсе говорят в настоящем времени: llega.",
+          "sourceRef": "70.1.6",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Самолёт уже прилетел": {
+              "note": "О прилетевшем самолёте спросили бы в прошедшем времени: ¿A qué hora ha llegado?"
+            },
+            "Говорящий не уверен, что самолёт прилетит": {
+              "note": "Сомнение передало бы futuro simple: ¿Llegará? А llega опирается на расписание."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Встречающий",
+              "es": "¿A qué hora llega el vuelo de La Habana?"
+            }
+          ],
+          "options": [
+            "Самолёт уже прилетел",
+            "Время прилёта стоит в расписании",
+            "Говорящий не уверен, что самолёт прилетит"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "На столе у соседа лежит билет. Скажи, когда он уезжает.",
+          "prompt": "El vecino ___ el sábado a las diez y cuarto.",
+          "answers": [
+            "se va",
+            "se irá",
+            "se va a ir",
+            "va a irse"
+          ],
+          "explain": "День и час уже стоят в билете, поэтому настоящее время. Уезжать — irse, о соседе: se va.",
+          "sourceRef": "70.1.5",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "va": {
+              "note": "Уезжать — irse, с местоимением: se va."
+            },
+            "me voy": {
+              "note": "Me voy говорят о себе. О соседе: se va."
+            },
+            "se fue": {
+              "note": "Se fue — «уехал». Суббота ещё впереди: se va."
+            },
+            "se van": {
+              "note": "Сосед один: se va."
+            }
+          },
+          "answerWarnings": {
+            "se irá": {
+              "preferred": "se va",
+              "message": "Так тоже можно",
+              "explanation": "Se irá тоже верно. Когда день и час известны из билета, чаще говорят в настоящем времени: se va.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "se va a ir": {
+              "preferred": "se va",
+              "message": "Так тоже можно",
+              "explanation": "Se va a ir говорит о плане. Когда день и час известны из билета, чаще хватает настоящего времени: se va.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "va a irse": {
+              "preferred": "se va",
+              "message": "Так тоже можно",
+              "explanation": "Va a irse говорит о плане. Когда день и час известны из билета, чаще хватает настоящего времени: se va.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "facts": {
+            "label": "Билет соседа",
+            "items": [
+              [
+                "рейс",
+                "Мадрид — Вена"
+              ],
+              [
+                "суббота",
+                "10:15"
+              ]
+            ]
+          },
           "clues": [
             [
-              "cerrar",
-              "закрывать"
+              "irse",
+              "уезжать"
             ]
           ],
           "inputChars": [
@@ -502,15 +967,101 @@
           ]
         },
         {
-          "context": "Вы с Игнасио решили этим летом подработать в ресторане.",
+          "context": "Почти полночь, официанты уже убирают столы.",
+          "prompt": "Daos prisa: ___ los restaurantes.",
+          "answers": [
+            "van a cerrar",
+            "están cerrando",
+            "cierran",
+            "cerrarán"
+          ],
+          "explain": "Столы убирают на глазах, поэтому ir a: рестораны вот-вот закроются.",
+          "sourceRef": "70.4.2",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "va a cerrar": {
+              "note": "Ресторанов несколько: van a cerrar."
+            },
+            "han cerrado": {
+              "note": "Han cerrado — «закрылись». Они ещё работают: van a cerrar."
+            },
+            "vais a cerrar": {
+              "note": "Закрываются рестораны, а не друзья: van a cerrar."
+            }
+          },
+          "answerWarnings": {
+            "están cerrando": {
+              "preferred": "van a cerrar",
+              "message": "Так можно, но смысл другой",
+              "explanation": "Están cerrando — «как раз закрываются». Что рестораны вот-вот закроются, говорит van a cerrar.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "cierran": {
+              "preferred": "van a cerrar",
+              "message": "Так тоже можно",
+              "explanation": "Cierran подходит, если час закрытия известен. Что рестораны вот-вот закроются, показывает van a cerrar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "cerrarán": {
+              "preferred": "van a cerrar",
+              "message": "Так тоже можно",
+              "explanation": "Futuro simple тоже говорит о будущем. Когда признаки видны сейчас, обычно выбирают ir a: van a cerrar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            }
+          },
+          "translation": "Поторопитесь: рестораны сейчас закроются.",
+          "clues": [
+            [
+              "cerrar",
+              "закрывать(ся)"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Вы с Игнасио нашли подработку и рассказываете о своём решении.",
           "prompt": "Ignacio y yo ___ en un restaurante este verano.",
           "answers": [
             "vamos a trabajar",
-            "trabajamos"
+            "trabajamos",
+            "trabajaremos"
           ],
-          "explain": "Это ваш план — vamos a trabajar. Если работа уже договорена, можно сказать и trabajamos.",
+          "explain": "Решение уже принято: ir a. Ignacio y yo — «мы»: vamos.",
           "sourceRef": "70.4.3",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "van a trabajar": {
+              "note": "Ignacio y yo включает говорящего: vamos a trabajar."
+            },
+            "voy a trabajar": {
+              "note": "Вас двое: vamos a trabajar."
+            },
+            "hemos trabajado": {
+              "note": "Hemos trabajado — «мы работали». Лето ещё впереди: vamos a trabajar."
+            }
+          },
+          "answerWarnings": {
+            "trabajamos": {
+              "preferred": "vamos a trabajar",
+              "message": "Так тоже можно",
+              "explanation": "Trabajamos este verano подчёркивает, что всё договорено. Ir a говорит о решении: vamos a trabajar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "trabajaremos": {
+              "preferred": "vamos a trabajar",
+              "message": "Так тоже можно",
+              "explanation": "Trabajaremos сообщает, что так будет. О собственном решении чаще говорят через ir a: vamos a trabajar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            }
+          },
           "translation": "Этим летом мы с Игнасио будем работать в ресторане.",
           "clues": [
             [
@@ -529,63 +1080,138 @@
           ]
         },
         {
-          "context": "Что сообщает es в этом диалоге?",
-          "prompt": "—¿Cuándo es el examen? —El día doce.",
+          "context": "Дата уже висит на доске объявлений.",
+          "prompt": "—¿Cuándo ___ el examen? —El día doce.",
           "answers": [
-            "Дата экзамена уже назначена."
+            "es",
+            "será",
+            "va a ser"
           ],
-          "explain": "Es + дата — назначенное событие в будущем, поэтому хватает presente. Можно сказать и va a ser, но дата от этого не становится менее точной.",
+          "explain": "Дата назначена, поэтому настоящее время. Когда проходит событие, говорит ser: es.",
           "sourceRef": "70.4.4",
-          "learningAction": "объяснение различия",
-          "options": [
-            "Экзамен уже прошёл двенадцатого.",
-            "Дата экзамена уже назначена.",
-            "Говорящий гадает, будет ли экзамен вообще."
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "está": {
+              "note": "О времени и месте события говорит ser: es."
+            },
+            "fue": {
+              "note": "Fue — «был». Экзамен ещё впереди: es."
+            },
+            "son": {
+              "note": "Экзамен один: es."
+            }
+          },
+          "answerWarnings": {
+            "será": {
+              "preferred": "es",
+              "message": "Так тоже можно",
+              "explanation": "Será тоже верно. Когда дата назначена, чаще спрашивают в настоящем времени: es.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "va a ser": {
+              "preferred": "es",
+              "message": "Так тоже можно",
+              "explanation": "Va a ser тоже верно. Когда дата назначена, чаще спрашивают в настоящем времени: es.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "translation": "— Когда экзамен? — Двенадцатого.",
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
           ],
-          "interaction": "choice"
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         },
         {
-          "context": "У друга завтра рейс. Ты спрашиваешь время вылета.",
-          "prompt": "¿A qué hora ___ tu avión mañana?",
+          "context": "Сверь время на билетах друга.",
+          "prompt": "Tu avión ___ mañana a las siete y el concierto ___ a la una. ¡No vas a dormir nada!",
           "answers": [
-            "sale",
-            "va a salir"
+            "sale acaba"
           ],
-          "explain": "Время вылета стоит в расписании — sale. Va a salir тоже правильно.",
-          "sourceRef": "70.4.5",
-          "learningAction": "выбор по контексту",
-          "translation": "Во сколько завтра вылетает твой самолёт?",
+          "explain": "Самолёт и концерт идут по расписанию, поэтому настоящее время в обеих частях.",
+          "sourceRef": "70.4.5+7",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "sales": {
+              "note": "О времени вылета говорит el avión: sale."
+            },
+            "salió": {
+              "note": "Salió — «вылетел». Рейс только завтра: sale."
+            },
+            "acabas": {
+              "note": "Заканчивается концерт: acaba."
+            },
+            "acabó": {
+              "note": "Acabó — «закончился». Концерт ещё впереди: acaba."
+            }
+          },
+          "answerWarnings": {
+            "saldrá": {
+              "preferred": "sale",
+              "message": "Так тоже можно",
+              "explanation": "Saldrá тоже верно. О рейсе по расписанию чаще говорят в настоящем времени: sale.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "va a salir": {
+              "preferred": "sale",
+              "message": "Так тоже можно",
+              "explanation": "Va a salir тоже верно. О рейсе по расписанию чаще говорят в настоящем времени: sale.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "acabará": {
+              "preferred": "acaba",
+              "message": "Так тоже можно",
+              "explanation": "Acabará тоже верно. Когда час указан в программе, чаще говорят в настоящем времени: acaba.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "va a acabar": {
+              "preferred": "acaba",
+              "message": "Так тоже можно",
+              "explanation": "Va a acabar тоже верно. Когда час указан в программе, чаще говорят в настоящем времени: acaba.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "facts": {
+            "label": "Билеты друга",
+            "items": [
+              [
+                "концерт сегодня",
+                "22:00–1:00"
+              ],
+              [
+                "самолёт завтра",
+                "7:00"
+              ]
+            ]
+          },
           "clues": [
             [
               "salir",
-              "вылетать, отправляться"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Собака рычит и скалит зубы на соседа, который тянет к ней руку.",
-          "prompt": "¡Cuidado con el perro! Te ___.",
-          "answers": [
-            "va a morder"
-          ],
-          "explain": "Признаки видны прямо сейчас — ir a: te va a morder. Te muerde звучало бы как «он кусается» вообще, а не как то, что вот-вот случится.",
-          "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "Осторожно с собакой! Сейчас тебя укусит.",
-          "clues": [
+              "вылетать"
+            ],
             [
-              "morder",
-              "кусать"
+              "acabar",
+              "заканчиваться"
             ]
+          ],
+          "gapParts": [
+            "Tu avión ",
+            " mañana a las siete y el concierto ",
+            " a la una. ¡No vas a dormir nada!"
+          ],
+          "gapWordCounts": [
+            1,
+            1
           ],
           "inputChars": [
             "á",
@@ -598,16 +1224,42 @@
           ]
         },
         {
-          "context": "Ты спрашиваешь друга о планах на завтра. У него их нет.",
+          "context": "Ты хочешь узнать, чем друг собирается заняться завтра.",
           "prompt": "—¿Qué ___ mañana? —No sé. No tengo planes.",
           "answers": [
             "vas a hacer",
-            "haces"
+            "haces",
+            "harás"
           ],
-          "explain": "Вопрос о планах — vas a hacer. Haces в таком вопросе тоже обычен.",
+          "explain": "Вопрос о намерении: ir a. С другом на «ты»: vas.",
           "sourceRef": "70.4.6",
           "learningAction": "выбор по контексту",
-          "translation": "— Что ты собираешься делать завтра? — Я не знаю. У меня нет планов.",
+          "mistakes": {
+            "va a hacer": {
+              "note": "Va — это «он», «она» или вежливое «вы». С другом на «ты»: vas a hacer."
+            },
+            "has hecho": {
+              "note": "Has hecho — «ты сделал». Завтра ещё впереди: vas a hacer."
+            },
+            "voy a hacer": {
+              "note": "Voy говорят о себе. Вопрос к другу: vas a hacer."
+            }
+          },
+          "answerWarnings": {
+            "haces": {
+              "preferred": "vas a hacer",
+              "message": "Так тоже можно",
+              "explanation": "¿Qué haces mañana? — обычный вопрос о планах. Ir a подчёркивает намерение: vas a hacer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "harás": {
+              "preferred": "vas a hacer",
+              "message": "Так тоже можно",
+              "explanation": "Harás просто спрашивает о будущем. О намерении чаще спрашивают через ir a: vas a hacer.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            }
+          },
+          "translation": "— Что ты собираешься делать завтра? — Не знаю. У меня нет планов.",
           "clues": [
             [
               "hacer",
@@ -625,31 +1277,41 @@
           ]
         },
         {
-          "context": "Почему здесь естественно настоящее время?",
-          "prompt": "Perdone, ¿cuándo acaba el concierto?",
-          "answers": [
-            "Конец концерта стоит в программе."
-          ],
-          "explain": "Время окончания известно по программе — это как расписание, поэтому presente: acaba. Va a acabar тоже возможно.",
-          "sourceRef": "70.4.7",
-          "learningAction": "объяснение различия",
-          "options": [
-            "Концерт уже закончился.",
-            "Конец концерта стоит в программе.",
-            "Спрашивающий гадает, закончится ли концерт вообще."
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "Ты спрашиваешь художника Мигеля о его картине. Срока у него нет.",
+          "context": "Художник Мигель давно работает над картиной и срока не называет.",
           "prompt": "—¿Cuándo ___ el cuadro, Miguel? —No sé. Pronto.",
           "answers": [
             "vas a acabar",
+            "acabarás",
             "acabas"
           ],
-          "explain": "Расписания нет, речь о намерении Мигеля — vas a acabar. Acabas тоже правильно в разговоре.",
+          "explain": "Ты спрашиваешь Мигеля о его намерении: ir a, на «ты» — vas.",
           "sourceRef": "70.4.8",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "va a acabar": {
+              "note": "Va — это «он» или «она». Мигеля ты спрашиваешь на «ты»: vas a acabar."
+            },
+            "has acabado": {
+              "note": "Has acabado — «ты закончил». Картина ещё не готова: vas a acabar."
+            },
+            "acabaste": {
+              "note": "Acabaste — «ты закончил». Картина ещё не готова: vas a acabar."
+            }
+          },
+          "answerWarnings": {
+            "acabarás": {
+              "preferred": "vas a acabar",
+              "message": "Так тоже можно",
+              "explanation": "Acabarás тоже верно: срок неизвестен. Ir a спрашивает о намерении Мигеля: vas a acabar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "acabas": {
+              "preferred": "vas a acabar",
+              "message": "Так тоже можно",
+              "explanation": "Acabas спрашивает о назначенном сроке. Мигель срока не знает, поэтому точнее ir a: vas a acabar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
           "translation": "— Когда ты закончишь картину, Мигель? — Не знаю. Скоро.",
           "clues": [
             [
@@ -666,23 +1328,90 @@
             "ü",
             "ñ"
           ]
+        },
+        {
+          "context": "Гилье завтра улетает в Перу. Обратного билета у него нет.",
+          "prompt": "Собери ответ на вопрос о его возвращении.",
+          "answers": [
+            "no sé cuándo volverá"
+          ],
+          "explain": "Срок неизвестен, поэтому futuro simple: volverá. В вопросе «когда» внутри фразы пишется cuándo.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "volvió": {
+              "note": "Volvió — «вернулся». Гилье ещё не улетел: volverá."
+            },
+            "cuando": {
+              "note": "Внутри фразы спрятан вопрос «когда?», поэтому cuándo со знаком ударения."
+            }
+          },
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "no",
+            "sé",
+            "cuándo",
+            "volverá",
+            "volvió",
+            "cuando"
+          ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "70.3",
-      "title": "70.3 · Факт или догадка",
-      "instruction": "Впиши глагол с карточки в presente или в futuro simple. Реши, знает ли говорящий ответ или только догадывается. Один раз выбери форму из кнопок.",
+      "title": "70.3 · Реши, факт это или догадка",
+      "instruction": "Если говорящий знает ответ, нужен presente. Если догадывается, нужен futuro simple.",
       "theorySections": [
         2,
         3
+      ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 3,
+          "name": "Собери"
+        }
       ],
       "inlineAnswer": true,
       "accentPolicy": "strict",
       "inputLabel": "Форма глагола",
       "inputFormat": {
-        "instruction": "Впиши только глагольную форму: presente или futuro simple; у возвратного глагола — с местоимением. Знак ударения обязателен.",
+        "instruction": "Впиши presente или futuro simple.",
         "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "el cartero",
+            "почтальон"
+          ],
+          [
+            "ni idea",
+            "понятия не имею"
+          ],
+          [
+            "el novio",
+            "парень, жених"
+          ],
+          [
+            "la nevera",
+            "холодильник"
+          ],
+          [
+            "regresar",
+            "возвращаться"
+          ]
+        ]
       },
       "preview": {
         "source": "Estoy un poco nervioso. Me ___ mañana.",
@@ -696,14 +1425,333 @@
       },
       "questions": [
         {
-          "context": "Ты рассуждаешь о людях вообще, включая себя.",
+          "context": "В дверь звонят. Вопрос и ответ одни и те же, а знаешь ты разное.",
+          "prompt": "¿Quién es? ___ el cartero. ¿Quién es? ___ el cartero.",
+          "answers": [
+            "Será Es"
+          ],
+          "explain": "За закрытой дверью ты догадываешься: será. Когда почтальона видно, это факт: es.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Es": {
+              "note": "Es сказал бы тот, кто видит гостя. Ты только догадываешься: será."
+            },
+            "Será": {
+              "note": "Será — догадка. Почтальона видно в окно: es."
+            },
+            "Va a ser": {
+              "note": "Va a ser говорит о том, что будет потом. Речь о том, кто за дверью сейчас."
+            },
+            "Está": {
+              "note": "Кто это, говорит ser, а не estar."
+            },
+            "Serán": {
+              "note": "Почтальон один."
+            }
+          },
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
+          "situations": [
+            "Ты никого не ждёшь и не видишь, кто там.",
+            "Ты видишь почтальона в окно."
+          ],
+          "gapParts": [
+            "¿Quién es? ",
+            " el cartero.\n¿Quién es? ",
+            " el cartero."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "У Паолы итальянский акцент, но откуда она, тебе не говорили.",
+          "prompt": "—¿De dónde es Paola? —No sé. ___ italiana.",
+          "answers": [
+            "Será"
+          ],
+          "explain": "No sé показывает, что это догадка по акценту: será.",
+          "sourceRef": "70.1.2",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Es": {
+              "note": "Es сообщает факт, а перед этим сказано no sé: será."
+            },
+            "Fue": {
+              "note": "Fue — прошедшее время. Паола и сейчас итальянка: será."
+            }
+          },
+          "translation": "— Откуда Паола? — Не знаю. Наверное, итальянка.",
+          "options": [
+            "Es",
+            "Será",
+            "Fue"
+          ],
+          "interaction": "gap-choice"
+        },
+        {
+          "context": "Подруга вспомнила общую знакомую.",
+          "prompt": "Что она хочет сказать?",
+          "answers": [
+            "Интересно, где Сесилия сейчас работает"
+          ],
+          "explain": "Futuro simple в вопросе о настоящем — это мысль вслух: «интересно, где…». Ответа подруга не знает.",
+          "sourceRef": "70.1.7",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Сесилия скоро сменит работу": {
+              "note": "Me gustaría saberlo — «хотелось бы знать»: подруга гадает о том, что есть сейчас."
+            },
+            "Подруга знает, где работает Сесилия": {
+              "note": "Me gustaría saberlo — «хотелось бы знать»: ответа у неё нет."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Подруга",
+              "es": "¿Dónde trabajará Cecilia? Me gustaría saberlo."
+            }
+          ],
+          "options": [
+            "Интересно, где Сесилия сейчас работает",
+            "Сесилия скоро сменит работу",
+            "Подруга знает, где работает Сесилия"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Лолу ты знаешь с детства, а парня рядом с ней видишь впервые.",
+          "prompt": "Lola ___ una amiga de mi hermana. ¿Y ese chico? No sé, ___ su novio.",
+          "answers": [
+            "es será"
+          ],
+          "explain": "О Лоле ты сообщаешь факт: es. О незнакомом парне догадываешься: será.",
+          "sourceRef": "70.3.3+4",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "será": {
+              "note": "Лолу ты знаешь с детства, это факт: es."
+            },
+            "es": {
+              "note": "После no sé нужна догадка: será."
+            },
+            "está": {
+              "note": "Кем человек приходится другим, говорит ser: será."
+            },
+            "va a ser": {
+              "note": "Va a ser говорит о том, что будет потом. Догадку о настоящем передаёт será."
+            },
+            "era": {
+              "note": "Era — «была». Лола и сейчас подруга сестры: es."
+            }
+          },
+          "translation": "Лола — подруга моей сестры. А кто этот парень рядом с ней? Не знаю. Наверное, её жених.",
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
+          "gapParts": [
+            "Lola ",
+            " una amiga de mi hermana. ¿Y ese chico? No sé, ",
+            " su novio."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ты ищешь адрес Педро. Подруга точно не знает, но предполагает.",
+          "prompt": "—¿Sabes dónde ___ Pedro? —Ni idea. ___ con sus padres, supongo.",
+          "answers": [
+            "vive Vivirá"
+          ],
+          "explain": "Вопрос о факте стоит в настоящем времени: vive. После ni idea идёт догадка: vivirá.",
+          "sourceRef": "70.3.5",
+          "learningAction": "выбор по контексту",
+          "mistakes": {
+            "Vive": {
+              "note": "После ni idea и рядом с supongo нужна догадка: vivirá."
+            },
+            "vives": {
+              "note": "Vives — это «ты». Вопрос о Педро: vive."
+            },
+            "Vivirán": {
+              "note": "Речь об одном Педро: vivirá."
+            },
+            "Va a vivir": {
+              "note": "Va a vivir говорит о том, что будет потом. Догадку о настоящем передаёт vivirá."
+            }
+          },
+          "answerWarnings": {
+            "vivirá": {
+              "preferred": "vive",
+              "message": "Так можно, но смысл другой",
+              "explanation": "¿Dónde vivirá Pedro? — мысль вслух: «интересно, где он живёт». После ¿sabes…? спрашивают о факте: vive.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            }
+          },
+          "translation": "— Ты знаешь, где живёт Педро? — Понятия не имею. Наверное, с родителями.",
+          "clues": [
+            [
+              "vivir",
+              "жить"
+            ]
+          ],
+          "gapParts": [
+            "—¿Sabes dónde ",
+            " Pedro? —Ni idea. ",
+            " con sus padres, supongo."
+          ],
+          "gapWordCounts": [
+            1,
+            1
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Молоко закончилось, но холодильник ты с утра не открываешь.",
+          "prompt": "—¿Hay algo para cenar? —No sé. ___ algo en la nevera.",
+          "answers": [
+            "Habrá"
+          ],
+          "explain": "No sé показывает догадку. Будущее время от hay не меняется по числам: habrá.",
+          "sourceRef": "70.3.8",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Hay": {
+              "note": "Hay сообщает факт, а перед этим сказано no sé: habrá."
+            },
+            "Habrán": {
+              "note": "Habrá не меняется по числам."
+            },
+            "Va a haber": {
+              "note": "Va a haber говорит о том, что будет потом. Догадку о настоящем передаёт habrá."
+            },
+            "Había": {
+              "note": "Había — «было». Вопрос о том, что есть сейчас: habrá."
+            }
+          },
+          "translation": "— Есть что-нибудь на ужин? — Не знаю. Наверное, что-нибудь в холодильнике есть.",
+          "clues": [
+            [
+              "haber (hay)",
+              "быть, иметься"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Подруга предполагает, где Хорхе. Исправь выделенное слово.",
+          "prompt": "—¿Dónde está Jorge? —Ni idea. ___ en clase.",
+          "answers": [
+            "Estará"
+          ],
+          "explain": "Ni idea и está спорят друг с другом: кто не знает, тот догадывается. Догадка — estará.",
+          "sourceRef": "extra",
+          "learningAction": "исправление ошибки",
+          "mistakes": {
+            "Va a estar": {
+              "note": "Va a estar говорит о том, что будет потом. Догадку о настоящем передаёт estará."
+            },
+            "Estarán": {
+              "note": "Хорхе один: estará."
+            },
+            "Será": {
+              "note": "Где кто-то находится, говорит estar: estará."
+            },
+            "Estaba": {
+              "note": "Estaba — «был». Вопрос о том, где он сейчас: estará."
+            }
+          },
+          "translation": "— Где Хорхе? — Понятия не имею. Наверное, на занятиях.",
+          "sourceLabel": "Фраза с ошибкой",
+          "sourceParts": [
+            "—¿Dónde está Jorge? —Ni idea. ",
+            "Está",
+            " en clase."
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ты рассуждаешь о людях вообще и считаешь среди них себя.",
           "prompt": "En el futuro ___ viajar por el espacio.",
           "answers": [
-            "podremos"
+            "podremos",
+            "vamos a poder"
           ],
-          "explain": "Прогноз о будущем — futuro; мы, люди — nosotros: podremos.",
+          "explain": "Это прогноз: futuro simple. О себе и других людях — «мы»: podremos.",
           "sourceRef": "70.3.2",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "podemos": {
+              "note": "Podemos — «можем» уже сейчас. En el futuro требует futuro simple: podremos."
+            },
+            "podré": {
+              "note": "Podré говорят только о себе. О всех людях вместе с собой: podremos."
+            },
+            "podrán": {
+              "note": "Podrán — это «они». Ты считаешь и себя: podremos."
+            }
+          },
+          "answerWarnings": {
+            "vamos a poder": {
+              "preferred": "podremos",
+              "message": "Так тоже можно",
+              "explanation": "Предсказывать можно и через ir a. Futuro simple обычнее для далёких прогнозов: podremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "translation": "В будущем мы сможем путешествовать в космосе.",
           "clues": [
             [
@@ -722,115 +1770,41 @@
           ]
         },
         {
-          "context": "Ты хорошо знаешь Лолу: она подруга твоей сестры.",
-          "prompt": "—¿Conoces a Lola? —Sí, ___ una amiga de mi hermana.",
-          "answers": [
-            "es"
-          ],
-          "explain": "Ты знаешь Лолу, это факт: es. Será было бы догадкой.",
-          "sourceRef": "70.3.3",
-          "learningAction": "выбор по контексту",
-          "translation": "— Ты знаешь Лолу? — Да, она подруга моей сестры.",
-          "clues": [
-            [
-              "ser",
-              "быть"
-            ]
-          ],
-          "options": [
-            "será",
-            "es"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Ты не знаешь парня рядом с Мартой, но догадываешься.",
-          "prompt": "—¿Quién es el chico que está con Marta? —No sé. ___ un amigo suyo.",
-          "answers": [
-            "Será"
-          ],
-          "explain": "No sé — догадка о настоящем: será.",
-          "sourceRef": "70.3.4",
-          "learningAction": "выбор по контексту",
-          "translation": "— Кто этот парень с Мартой? — Не знаю. Наверное, её друг.",
-          "clues": [
-            [
-              "ser",
-              "быть"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Ты прямо спрашиваешь подругу, где живёт Педро.",
-          "prompt": "—¿Sabes dónde ___ Pedro?",
-          "answers": [
-            "vive"
-          ],
-          "explain": "Вопрос о настоящем факте — presente: vive.",
-          "sourceRef": "70.3.5a",
-          "learningAction": "выбор по контексту",
-          "translation": "Ты знаешь, где живёт Педро?",
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Подруга не знает, где живёт Педро, и предполагает.",
-          "prompt": "—Ni idea. ___ con sus padres, supongo.",
-          "answers": [
-            "Vivirá"
-          ],
-          "explain": "Ni idea и supongo показывают догадку: vivirá.",
-          "sourceRef": "70.3.5b",
-          "learningAction": "выбор по контексту",
-          "translation": "— Понятия не имею. Он, наверное, живёт со своими родителями.",
-          "clues": [
-            [
-              "vivir",
-              "жить"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Пато уже купил билет и летит в Чили на следующей неделе.",
+          "context": "Билет Пато уже куплен, вылет через несколько дней.",
           "prompt": "—¿Cuándo ___ a Chile, Pato? —La semana que viene.",
           "answers": [
             "regresas",
-            "regresarás"
+            "regresarás",
+            "vas a regresar"
           ],
-          "explain": "Поездка назначена — естественно presente: regresas. Regresarás тоже правильно.",
+          "explain": "Билет куплен, дата известна: настоящее время. С Пато на «ты»: regresas.",
           "sourceRef": "70.3.6",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "regresa": {
+              "note": "Regresa — это «он», «она» или вежливое «вы». С Пато на «ты»: regresas."
+            },
+            "regresaste": {
+              "note": "Regresaste — «ты вернулся». Вылет ещё впереди: regresas."
+            },
+            "regresé": {
+              "note": "Regresé говорят о себе. Вопрос к Пато: regresas."
+            }
+          },
+          "answerWarnings": {
+            "regresarás": {
+              "preferred": "regresas",
+              "message": "Так тоже можно",
+              "explanation": "Regresarás тоже верно. Когда билет уже куплен, чаще говорят в настоящем времени: regresas.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "vas a regresar": {
+              "preferred": "regresas",
+              "message": "Так тоже можно",
+              "explanation": "Vas a regresar спрашивает о намерении. Когда билет уже куплен, чаще говорят в настоящем времени: regresas.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
           "translation": "— Когда ты возвращаешься в Чили, Пато? — На следующей неделе.",
           "clues": [
             [
@@ -849,46 +1823,60 @@
           ]
         },
         {
-          "context": "Ты рассказываешь о своих планах с Трини, но дата не назначена.",
+          "context": "Вы с Трини говорите о свадьбе, но даты пока нет.",
           "prompt": "Seguramente Trini y yo ___ el año que viene.",
           "answers": [
             "nos casaremos",
-            "nos casamos"
+            "nos casamos",
+            "nos vamos a casar",
+            "vamos a casarnos",
+            "nos casemos"
           ],
-          "explain": "Seguramente — предположение, поэтому обычно futuro: nos casaremos. В разговоре встречается и nos casamos.",
+          "explain": "Seguramente — «скорее всего», дата не назначена: futuro simple. Trini y yo — «мы»: nos.",
           "sourceRef": "70.3.7",
           "learningAction": "выбор по контексту",
+          "mistakes": {
+            "casaremos": {
+              "note": "Вступать в брак — casarse, с местоимением: nos casaremos."
+            },
+            "se casarán": {
+              "note": "Se casarán — это «они». Trini y yo включает говорящего: nos casaremos."
+            },
+            "me casaré": {
+              "note": "Me casaré говорят только о себе. Trini y yo — «мы»: nos casaremos."
+            }
+          },
+          "answerWarnings": {
+            "nos casamos": {
+              "preferred": "nos casaremos",
+              "message": "Так тоже можно",
+              "explanation": "Nos casamos el año que viene звучит как решённое дело. Seguramente оставляет сомнение, поэтому точнее nos casaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "nos vamos a casar": {
+              "preferred": "nos casaremos",
+              "message": "Так тоже можно",
+              "explanation": "Nos vamos a casar говорит о принятом решении. Seguramente оставляет сомнение, поэтому точнее nos casaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vamos a casarnos": {
+              "preferred": "nos casaremos",
+              "message": "Так тоже можно",
+              "explanation": "Vamos a casarnos говорит о принятом решении. Seguramente оставляет сомнение, поэтому точнее nos casaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "nos casemos": {
+              "preferred": "nos casaremos",
+              "message": "Так тоже можно",
+              "explanation": "После seguramente встречается и сослагательное наклонение: nos casemos. Здесь отрабатывается futuro simple: nos casaremos.",
+              "source": "https://www.rae.es/gramática/sintaxis/elección-del-modo-con-preposiciones-adverbios-e-interjecciones"
+            }
+          },
           "translation": "Скорее всего, мы с Трини поженимся в следующем году.",
           "clues": [
             [
               "casarse",
-              "жениться, выходить замуж"
-            ]
-          ],
-          "inputChars": [
-            "á",
-            "é",
-            "í",
-            "ó",
-            "ú",
-            "ü",
-            "ñ"
-          ]
-        },
-        {
-          "context": "Ты не знаешь, есть ли молоко, но что-нибудь в холодильнике должно быть.",
-          "prompt": "—¿Hay leche? —No sé. ___ algo en la nevera.",
-          "answers": [
-            "Habrá"
-          ],
-          "explain": "No sé — догадка о настоящем: habrá, будущее от hay.",
-          "sourceRef": "70.3.8",
-          "learningAction": "выбор по контексту",
-          "translation": "— Молоко есть? — Не знаю. Наверное, что-нибудь в холодильнике есть.",
-          "clues": [
-            [
-              "haber",
-              "быть, иметься"
+              "вступать в брак"
             ]
           ],
           "inputChars": [
@@ -901,132 +1889,584 @@
             "ñ"
           ]
         }
-      ]
+      ],
+      "revision": 2
     },
     {
       "id": "70.4",
-      "title": "70.4 · Выбери способ сказать о будущем",
-      "instruction": "Выбери форму, которая подходит к ситуации, или объясни, что сообщает фраза.",
+      "title": "70.4 · Помоги Лусии с переездом",
+      "instruction": "Лусия переезжает. Отвечай ей и Дани: выбирай форму по тому, что ты знаешь, видишь или только предполагаешь.",
       "theorySections": [
         0,
         1,
         2,
         3
       ],
+      "stages": [
+        {
+          "at": 0,
+          "name": "Заметь"
+        },
+        {
+          "at": 1,
+          "name": "Проживи"
+        },
+        {
+          "at": 9,
+          "name": "Скажи о себе"
+        }
+      ],
+      "thread": {
+        "kind": "chat",
+        "name": "Лусия",
+        "note": "Сегодня переезд, в чате ещё Дани"
+      },
+      "inlineAnswer": true,
+      "accentPolicy": "strict",
+      "inputLabel": "Форма глагола",
+      "inputFormat": {
+        "instruction": "Впиши presente, futuro simple или ir a + инфинитив.",
+        "placeholder": "Форма глагола"
+      },
+      "vocabulary": {
+        "heads": [
+          "Слово",
+          "Значение"
+        ],
+        "rows": [
+          [
+            "mudarse",
+            "переезжать"
+          ],
+          [
+            "el camión",
+            "грузовик"
+          ],
+          [
+            "la caja",
+            "коробка"
+          ],
+          [
+            "el borde",
+            "край"
+          ],
+          [
+            "pesar",
+            "весить"
+          ],
+          [
+            "la piedra",
+            "камень"
+          ],
+          [
+            "un trozo de tarta",
+            "кусок торта"
+          ]
+        ]
+      },
       "questions": [
         {
-          "context": "Ты не знаешь, откуда Паола, но по акценту догадываешься.",
-          "prompt": "—¿De dónde es Paola? —No sé. ___ italiana.",
+          "context": "Утро переезда.",
+          "prompt": "Кого можно точно ждать к десяти?",
           "answers": [
-            "Será"
+            "Грузовик"
           ],
-          "explain": "No sé показывает догадку: será. Es звучало бы как точное знание.",
-          "sourceRef": "70.1.2",
-          "learningAction": "выбор по контексту",
-          "translation": "— Откуда Паола? — Не знаю. Наверное, итальянка.",
-          "options": [
-            "Es",
-            "Será"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Что сообщает настоящее время?",
-          "prompt": "Me voy de vacaciones mañana.",
-          "answers": [
-            "Отпуск уже решён и назначен на завтра."
-          ],
-          "explain": "Me voy + mañana — договорённость о будущем, поэтому хватает presente.",
-          "sourceRef": "70.1.5",
+          "explain": "Llega a las diez — о времени договорились. Ya vendrá значит «когда-нибудь придёт»: срока нет.",
+          "sourceRef": "extra",
           "learningAction": "объяснение различия",
+          "mistakes": {
+            "Дани": {
+              "note": "О Дани сказано ya vendrá: «когда-нибудь придёт», без срока. К десяти назначен грузовик."
+            },
+            "Грузовик и Дани": {
+              "note": "К десяти назначен только грузовик. О Дани сказано ya vendrá, без срока."
+            }
+          },
+          "quotes": [
+            {
+              "who": "Лусия",
+              "es": "¡Hoy me mudo! El camión llega a las diez. Dani ya vendrá…"
+            }
+          ],
+          "aside": true,
           "options": [
-            "Говорящий сейчас в отпуске.",
-            "Говорящий только предполагает, что, может быть, уедет.",
-            "Отпуск уже решён и назначен на завтра."
+            "Дани",
+            "Грузовик",
+            "Грузовик и Дани"
           ],
           "interaction": "choice"
         },
         {
-          "context": "Ты видишь, что подруга оступилась на лестнице.",
-          "prompt": "¡Cuidado! Te ___.",
+          "context": "Где Дани, тебе неизвестно. Но поспать он любит.",
+          "prompt": "Ni idea. ___ dormido.",
           "answers": [
-            "vas a caer"
+            "Estará"
           ],
-          "explain": "Признак виден прямо сейчас — ir a: te vas a caer. Caerás звучит как предсказание о далёком будущем.",
+          "explain": "Ты предполагаешь, что происходит сейчас: estará.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Está": {
+              "note": "Так говорит тот, кто видит Дани. А ты только предполагаешь.",
+              "reply": "¿Estás en su casa?"
+            },
+            "Va a estar": {
+              "note": "Это о том, что будет потом. А вопрос о том, где он сейчас.",
+              "reply": "¿Cuándo? ¿Esta noche?"
+            },
+            "Estaba": {
+              "note": "Это прошедшее время, а вопрос о том, где он сейчас.",
+              "reply": "¿Cuándo? ¿Ayer?"
+            },
+            "Será": {
+              "note": "Состояние «спит» передаёт другой глагол.",
+              "reply": "¿Cómo? No te entiendo."
+            }
+          },
+          "retryHint": "Ты этого не знаешь, а только предполагаешь.",
+          "lines": [
+            {
+              "es": "¡Hola! El camión ya está aquí. ¿Y Dani?"
+            }
+          ],
+          "after": [
+            {
+              "who": "Дани",
+              "es": "¡No estoy dormido! Voy en el metro."
+            }
+          ],
+          "clues": [
+            [
+              "estar",
+              "быть, находиться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "На фото верхняя коробка уже накренилась.",
+          "prompt": "___",
+          "answers": [
+            "¡Cuidado! La caja roja se va a caer."
+          ],
+          "explain": "Коробка кренится, и это видно на фото: se va a caer.",
           "sourceRef": "70.1.3",
           "learningAction": "выбор по контексту",
-          "translation": "Осторожно! Ты сейчас упадёшь.",
-          "options": [
-            "caerás",
-            "vas a caer"
+          "mistakes": {
+            "¡Cuidado! La caja roja se caerá.": {
+              "note": "Так звучит предсказание на когда-нибудь. А спасать коробку нужно сейчас.",
+              "reply": "¿Algún día? ¡Uf, qué susto!"
+            },
+            "¡Cuidado! La caja roja se ha caído.": {
+              "note": "Так говорят, когда всё уже случилось. А коробка пока стоит.",
+              "reply": "¿Ya? ¡Pero si está aquí!"
+            }
+          },
+          "retryHint": "Признаки видны прямо сейчас, но коробка пока стоит.",
+          "lines": [
+            {
+              "es": "Mira qué torre de cajas. La roja está en el borde."
+            }
           ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Почему здесь подходит llega, хотя самолёт ещё в пути?",
-          "prompt": "¿A qué hora llega el vuelo de La Habana?",
-          "answers": [
-            "Время прилёта стоит в расписании."
+          "after": [
+            {
+              "es": "¡Uf, gracias! Ahí están los platos de mi abuela."
+            }
           ],
-          "explain": "Расписание — известный факт, поэтому presente: llega. Llegará тоже возможно, но не обязательно.",
-          "sourceRef": "70.1.6",
-          "learningAction": "объяснение различия",
           "options": [
-            "Самолёт уже прилетел.",
-            "Время прилёта стоит в расписании.",
-            "Говорящий гадает, прилетит ли самолёт вообще."
+            "¡Cuidado! La caja roja se caerá.",
+            "¡Cuidado! La caja roja se va a caer.",
+            "¡Cuidado! La caja roja se ha caído."
           ],
           "interaction": "choice"
         },
         {
-          "context": "Тучи расходятся, из-за горы показывается край солнца.",
-          "prompt": "¡Mira! ___ el sol.",
+          "context": "Что внутри зелёной коробки, ты не знаешь. Но она тяжёлая и ровная.",
+          "prompt": "No sé. ___ libros.",
           "answers": [
-            "Va a salir"
+            "Serán",
+            "Habrá"
           ],
-          "explain": "Признак виден прямо сейчас — va a salir. Saldrá звучало бы как прогноз без признаков.",
-          "sourceRef": "70.1.4",
-          "learningAction": "выбор по контексту",
-          "translation": "Смотри! Сейчас выглянет солнце.",
-          "options": [
-            "Saldrá",
-            "Va a salir"
-          ],
-          "interaction": "gap-choice"
-        },
-        {
-          "context": "Что выражает trabajará в этом вопросе?",
-          "prompt": "¿Dónde trabajará Cecilia? Me gustaría saberlo.",
-          "answers": [
-            "Говорящий размышляет вслух, где Сесилия работает сейчас."
-          ],
-          "explain": "Вопрос в futuro и me gustaría saberlo показывают догадку о настоящем: «интересно, где она работает».",
-          "sourceRef": "70.1.7",
-          "learningAction": "объяснение различия",
-          "options": [
-            "Говорящий размышляет вслух, где Сесилия работает сейчас.",
-            "Говорящий точно знает, где работает Сесилия.",
-            "Говорящий рассказывает, где Сесилия работала раньше."
-          ],
-          "interaction": "choice"
-        },
-        {
-          "context": "На площади часы бьют полдень. Прохожий спрашивает время.",
-          "prompt": "—¿Qué hora es? —Escucha el reloj: ___ las doce.",
-          "answers": [
-            "son"
-          ],
-          "explain": "Ты слышишь бой часов и знаешь время точно: son. Serán было бы догадкой.",
+          "explain": "Это догадка, а книг много: serán. Верно и habrá libros: «наверное, там книги».",
           "sourceRef": "extra",
-          "learningAction": "выбор по контексту",
-          "translation": "— Который час? — Слышите часы? Двенадцать.",
-          "options": [
-            "serán",
-            "son"
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "Son": {
+              "note": "Так говорит тот, кто заглянул внутрь. А ты только догадываешься.",
+              "reply": "¿Los has visto?"
+            },
+            "Será": {
+              "note": "Догадка верная, но предмет не один.",
+              "reply": "¿Será qué? ¿Un libro solo?"
+            },
+            "Van a ser": {
+              "note": "Это о том, что будет потом. А коробка уже собрана.",
+              "reply": "¿Van a ser? ¿Y ahora qué son?"
+            }
+          },
+          "retryHint": "Ты догадываешься, а книг в коробке много.",
+          "lines": [
+            {
+              "who": "Дани",
+              "es": "Ya estoy aquí. ¿Qué hay en la caja verde? Pesa muchísimo."
+            }
           ],
-          "interaction": "gap-choice"
+          "after": [
+            {
+              "who": "Дани",
+              "es": "La he abierto. ¡Son piedras!"
+            },
+            {
+              "who": "Лусия",
+              "es": "¡Es mi colección!"
+            }
+          ],
+          "clues": [
+            [
+              "ser",
+              "быть"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Дани открыл коробку.",
+          "prompt": "Почему Дани пишет son, а не serán?",
+          "answers": [
+            "Он видит камни своими глазами"
+          ],
+          "explain": "Дани больше не гадает: коробка открыта, и это факт. Поэтому настоящее время.",
+          "sourceRef": "extra",
+          "learningAction": "объяснение различия",
+          "mistakes": {
+            "Он продолжает гадать": {
+              "note": "Догадку передало бы serán. Son сообщает факт: коробка открыта."
+            },
+            "Камни привезут позже": {
+              "note": "О том, что привезут потом, сказали бы в futuro. Son говорит о том, что лежит в коробке сейчас."
+            }
+          },
+          "aside": true,
+          "options": [
+            "Он видит камни своими глазами",
+            "Он продолжает гадать",
+            "Камни привезут позже"
+          ],
+          "interaction": "choice"
+        },
+        {
+          "context": "Лампа Лусии у тебя с осени. Точного дня ты пока не называешь.",
+          "prompt": "Пообещай вернуть её когда-нибудь.",
+          "answers": [
+            "ya te la devolveré"
+          ],
+          "explain": "Ya + futuro simple — обещание без даты. La заменяет la lámpara, te стоит перед la.",
+          "sourceRef": "extra",
+          "learningAction": "построение фразы",
+          "mistakes": {
+            "lo": {
+              "note": "Lámpara — женский род.",
+              "reply": "¿Lo? ¿Qué me vas a devolver?"
+            },
+            "devolví": {
+              "note": "Это прошедшее время, а лампа ещё у тебя.",
+              "reply": "¿Cuándo? ¡Yo no la tengo!"
+            }
+          },
+          "retryHint": "Дня ты не называешь. Начни со слова, которое обычно значит «уже».",
+          "lines": [
+            {
+              "es": "Oye, ¿y mi lámpara? ¿Cuándo me la vas a devolver?"
+            }
+          ],
+          "after": [
+            {
+              "es": "Ya, ya… ¡Me lo imaginaba!"
+            }
+          ],
+          "interaction": "build",
+          "normalize": "phrase",
+          "tiles": [
+            "ya",
+            "te",
+            "la",
+            "devolveré",
+            "lo",
+            "devolví"
+          ]
+        },
+        {
+          "context": "Вечером у тебя поезд. Сверься с билетом.",
+          "prompt": "No puedo. Mi tren ___ a las ocho y media.",
+          "answers": [
+            "sale",
+            "saldrá",
+            "va a salir"
+          ],
+          "explain": "Время стоит в билете, поэтому настоящее время: sale.",
+          "sourceRef": "extra",
+          "learningAction": "применение данных",
+          "mistakes": {
+            "salgo": {
+              "note": "Так говорят о себе, а по расписанию отправляется поезд.",
+              "reply": "¿Tú o el tren?"
+            },
+            "salió": {
+              "note": "Это прошедшее время, а вечер ещё впереди.",
+              "reply": "¿Ya? Entonces, ¡cena con nosotros!"
+            },
+            "salen": {
+              "note": "Поезд один.",
+              "reply": "¿Cuántos trenes?"
+            }
+          },
+          "answerWarnings": {
+            "saldrá": {
+              "preferred": "sale",
+              "message": "Так тоже можно",
+              "explanation": "Saldrá тоже верно. О поезде по расписанию чаще говорят в настоящем времени: sale.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "va a salir": {
+              "preferred": "sale",
+              "message": "Так тоже можно",
+              "explanation": "Va a salir тоже верно. О поезде по расписанию чаще говорят в настоящем времени: sale.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            }
+          },
+          "retryHint": "Время отправления известно из расписания.",
+          "lines": [
+            {
+              "es": "¿Cenamos hoy los tres?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Qué pena! Te guardaremos un trozo de tarta."
+            }
+          ],
+          "facts": {
+            "label": "Твой билет",
+            "items": [
+              [
+                "сегодня",
+                "20:30"
+              ]
+            ]
+          },
+          "clues": [
+            [
+              "salir",
+              "отправляться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Обратного билета ещё нет, но, скорее всего, это будет четверг.",
+          "prompt": "Todavía no lo sé. Seguramente ___ el jueves.",
+          "answers": [
+            "volveré",
+            "vuelvo",
+            "voy a volver",
+            "vuelva"
+          ],
+          "explain": "Билета нет, и seguramente показывает предположение: futuro simple.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "volverá": {
+              "note": "Это «он» или «она», а Дани спрашивает о тебе.",
+              "reply": "¿Quién?"
+            },
+            "volví": {
+              "note": "Это прошедшее время, а четверг ещё впереди.",
+              "reply": "¿Ya has vuelto?"
+            },
+            "volveremos": {
+              "note": "Это «мы», а едешь ты без попутчиков.",
+              "reply": "¿Con quién vas?"
+            }
+          },
+          "answerWarnings": {
+            "vuelvo": {
+              "preferred": "volveré",
+              "message": "Так тоже можно",
+              "explanation": "Vuelvo el jueves звучит как решённое дело. Билета ещё нет, поэтому точнее volveré.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            },
+            "voy a volver": {
+              "preferred": "volveré",
+              "message": "Так тоже можно",
+              "explanation": "Voy a volver говорит о принятом решении. Билета ещё нет, поэтому точнее volveré.",
+              "source": "https://www.rae.es/gramática/sintaxis/perífrasis-de-infinitivo-iii-perífrasis-temporales-y-aspectuales-el-verbo-ir"
+            },
+            "vuelva": {
+              "preferred": "volveré",
+              "message": "Так тоже можно",
+              "explanation": "После seguramente встречается и сослагательное наклонение: vuelva. Здесь отрабатывается futuro simple: volveré.",
+              "source": "https://www.rae.es/gramática/sintaxis/elección-del-modo-con-preposiciones-adverbios-e-interjecciones"
+            }
+          },
+          "retryHint": "Это предположение о себе, дата ещё не точная.",
+          "lines": [
+            {
+              "who": "Дани",
+              "es": "¿Y cuándo vuelves?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Pues el sábado hago una fiesta en la casa nueva!"
+            }
+          ],
+          "clues": [
+            [
+              "volver",
+              "возвращаться"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Ты хорошо печёшь и уже знаешь, что принесёшь на новоселье.",
+          "prompt": "¡Genial! Yo ___ una tarta.",
+          "answers": [
+            "voy a llevar",
+            "llevaré",
+            "llevo"
+          ],
+          "explain": "Решение принято: ir a. О себе: voy a llevar.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "mistakes": {
+            "va a llevar": {
+              "note": "Это «он» или «она», а Yo показывает, что речь о себе.",
+              "reply": "¿Quién?"
+            },
+            "voy llevar": {
+              "note": "Между двумя глаголами пропущен предлог.",
+              "reply": "¿Cómo? No te entiendo."
+            },
+            "llevé": {
+              "note": "Это прошедшее время, а праздник в субботу.",
+              "reply": "¿Cuándo? ¡La fiesta es el sábado!"
+            }
+          },
+          "answerWarnings": {
+            "llevaré": {
+              "preferred": "voy a llevar",
+              "message": "Так тоже можно",
+              "explanation": "Llevaré звучит как обещание и тоже верно. О готовом плане чаще говорят через ir a: voy a llevar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-futuro-simple-cantaré-futuros-sintéticos-y-analíticos"
+            },
+            "llevo": {
+              "preferred": "voy a llevar",
+              "message": "Так тоже можно",
+              "explanation": "Yo llevo una tarta — так тоже договариваются. Ir a подчёркивает план: voy a llevar.",
+              "source": "https://www.rae.es/gramática/sintaxis/el-presente-canto-ii-presentes-retrospectivos-y-prospectivos-otros-usos-del-presente"
+            }
+          },
+          "retryHint": "Решение о себе уже принято.",
+          "after": [
+            {
+              "es": "¡Qué bien! ¡De chocolate, por favor!"
+            }
+          ],
+          "clues": [
+            [
+              "llevar",
+              "приносить"
+            ]
+          ],
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
+        },
+        {
+          "context": "Лусия составляет список гостей и дел. Можно придумать.",
+          "prompt": "Ответь двумя или тремя фразами: твой план на праздник и догадка или прогноз.",
+          "answers": [
+            "Voy a llegar a las siete. Dani llegará tarde, seguro. A las ocho cortamos la tarta."
+          ],
+          "explain": "План — ir a + инфинитив, прогноз или догадка — futuro simple. О том, что назначено на час, можно сказать и в настоящем времени.",
+          "sourceRef": "extra",
+          "learningAction": "ответ на реплику",
+          "lines": [
+            {
+              "es": "¿A qué hora vas a venir? ¿Y quién más vendrá?"
+            }
+          ],
+          "after": [
+            {
+              "es": "¡Perfecto! ¡Nos vemos el sábado!"
+            }
+          ],
+          "interaction": "own",
+          "own": {
+            "needs": [
+              {
+                "label": "План: ir a + инфинитив",
+                "tense": "ir_a",
+                "count": 1
+              },
+              {
+                "label": "Прогноз или догадка: futuro simple",
+                "tense": "futuro",
+                "count": 1
+              }
+            ]
+          },
+          "inputChars": [
+            "á",
+            "é",
+            "í",
+            "ó",
+            "ú",
+            "ü",
+            "ñ"
+          ]
         }
-      ]
+      ],
+      "revision": 2
     }
   ],
   "summary": {

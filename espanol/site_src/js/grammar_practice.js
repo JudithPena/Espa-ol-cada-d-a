@@ -229,8 +229,13 @@ function gOwnNeeds(q, text, scan = grammarForms(text)) {
 function grammarOwnResult(q, value) {
   const scan = grammarForms(value), needs = gOwnNeeds(q, value, scan), tenses = needs.filter(n => n.tense), left = needs.filter(n => !n.done), soft = scan.soft[0];
   if (scan.errors.length) return {status: 'wrong', good: false, reason: 'own-errors'};
-  if (tenses.length && tenses.every(n => !n.have)) return {status: 'wrong', good: false, reason: 'own-none'};
   const almost = (reason, message, explanation) => ({status: 'almost', good: true, reason, warning: {message, explanation}});
+  if (tenses.length && tenses.every(n => !n.have)) {
+    // О будущем верно говорят обе формы: comeré и voy a comer. Соседняя форма не ошибка, но задание тренирует другую.
+    const future = {futuro: 'futuro simple', ir_a: 'ir a + инфинитив'}, twin = tenses.length === 1 && {futuro: 'ir_a', ir_a: 'futuro'}[tenses[0].tense];
+    if (twin && scan.forms.some(f => f.tense === twin)) return almost('own-twin', 'Так тоже говорят', `Фразы верные, в них ${future[twin]}. Это задание тренирует ${future[tenses[0].tense]}.`);
+    return {status: 'wrong', good: false, reason: 'own-none'};
+  }
   if (left.length) return almost('own-left', 'Формы верные, но выполнено не всё', `Не хватает: ${left.map(n => gLower(n.label)).join('; ')}.`);
   if (soft) return almost('own-soft', 'Почти правильно!', `«${soft.text}»: ${gLower(soft.note)}`);
   return {status: 'correct', good: true};

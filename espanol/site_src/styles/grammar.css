@@ -1087,3 +1087,7 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 @media (max-width:380px) {
   .gsort-pick { font-size:15px; padding-inline:4px; }
 }
+/* Самые узкие экраны (320 px): таблица теории в три колонки с длинными словами не должна выходить за край. */
+@media (max-width:340px) {
+  .gplayer[data-gdesign="bc"] .gtheory .tbl :is(td,th) { padding:8px 5px; font-size:13px; }
+}
