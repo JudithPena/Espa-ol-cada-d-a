@@ -281,3 +281,14 @@ test('верные ответы, которые раньше считались 
     assert.equal(result.good, true, `${id} №${n}: ${value}`);
   }
 });
+
+test('в своём ответе о будущем соседняя форма засчитывается с пояснением', () => {
+  const cases = [['67.4', 8, 'Vas a ganar mucho dinero.', 'futuro simple'], ['68.2', 9, 'Voy a vivir en España y voy a tener un perro.', 'futuro simple'], ['69.2', 11, 'Mañana iré al gimnasio y luego veré una serie.', 'ir a + инфинитив']];
+  for (const [id, n, value, trained] of cases) {
+    const run = context([practiceUnits.find(u => u.exercises.some(g => g.id === id))]);
+    const own = text => JSON.parse(run(`JSON.stringify(grammarOwnResult(COURSE.grammar[0].exercises.find(g => g.id === ${JSON.stringify(id)}).questions[${n - 1}], ${JSON.stringify(text)}))`));
+    assert.equal(own(value).status, 'almost', value);
+    assert.ok(own(value).warning.explanation.endsWith(`тренирует ${trained}.`));
+    assert.equal(own('Hola, buenos días.').status, 'wrong');
+  }
+});
