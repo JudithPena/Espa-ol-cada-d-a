@@ -10,7 +10,7 @@ from grammar_practice_contract import questions, registry, source_items, unit
 
 BASELINE = json.loads(Path('tests/data/grammar60_61_source_baseline.json').read_text(encoding='utf8'))
 # revision групп до последней правки состава: новый состав вопросов обязан её повысить, иначе старая попытка не перестроится.
-PUBLISHED = {'60.1': 2, '60.2': 3, '61.3': 3, '61.4': 2}
+PUBLISHED = {'60.1': 2, '60.2': 3, '61.3': 3, '61.4': 3}
 REWORKED = [60, 61]
 
 

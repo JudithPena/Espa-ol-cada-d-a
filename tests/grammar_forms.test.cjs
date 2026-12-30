@@ -54,7 +54,7 @@ test('типичные ошибки находятся, и для каждой �
   const wrong = {
     // perfecto
     'he escribido': 'he escrito', 'hemos hacido': 'hemos hecho', 'ha ponido': 'ha puesto', 'has volvido': 'has vuelto', 'ha morido': 'ha muerto', 'he visto': null,
-    'he me levantado': 'me he levantado', 'he no comido': 'no he comido', 'he ya comido': 'ya he comido', 'hemos comprada': 'hemos comprado', 'ha hecha': 'ha hecho',
+    'he me levantado': 'me he levantado', 'he no comido': 'no he comido', 'he siempre comido': 'siempre he comido', 'he ya escribido': 'he escrito', 'hemos comprada': 'hemos comprado', 'ha hecha': 'ha hecho',
     'he comer': 'he comido', 'hemos hacer': 'hemos hecho', 'he comí': 'he comido', 'habeis cerrado': 'habéis cerrado', 'he leido': 'he leído', 'hemos trabajando': 'hemos + причастие', 'han habido': 'ha habido',
     'he inscribido': 'he inscrito',
     // indefinido
@@ -89,6 +89,12 @@ test('слова ayer и hace dos años с perfecto дают мягкую под
     const r = scan(text);
     assert.deepEqual(r.errors, [], text);
     assert.equal(r.soft.length, 1, text);
+  }
+  for (const text of ['He ya comido.', 'Rosa se había ya duchado.']) {   // порядок редкий, но верный (RAE, NGLE 23.1k)
+    const r = scan(text);
+    assert.deepEqual(r.errors, [], text);
+    assert.equal(r.soft.length, 1, text);
+    assert.equal(r.forms.length, 1, text);
   }
   for (const text of ['Hoy he comido en casa.', 'Ayer comí en casa y hoy he comido en un bar.', 'He trabajado más que la semana pasada.', 'He vivido aquí desde hace dos años.'])
     assert.deepEqual(scan(text).soft, [], text);

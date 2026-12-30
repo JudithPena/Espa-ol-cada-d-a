@@ -47,7 +47,8 @@ const GF_NOTES = {
   accentAux: 'В этой форме haber нужен знак ударения.',
   clitic: 'Местоимение ставят перед формой haber, а не между ней и причастием.',
   no: 'No ставят перед формой haber, а не внутри пары.',
-  inside: 'Между формой haber и причастием другие слова не ставят.',
+  inside: 'Между формой haber и причастием другие слова обычно не ставят.',
+  ya: 'Ya обычно ставят перед формой haber или после причастия.',
   agree: 'После haber причастие не меняется: оно всегда оканчивается на -o.',
   infinitive: 'После haber нужно причастие, а не инфинитив.',
   finite: 'После haber нужно причастие, а не личная форма глагола.',
@@ -367,13 +368,17 @@ function grammarForms(text) {
       const things = participle?.note === GF_NOTES.agree && ['había', 'habían'].includes(aux) && !between.length;   // había comida — «была еда»
       if (participle && !things && (participle.ok || between.length === 0 || between.every(t => t.w !== 'la' && t.w !== 'las' && t.w !== 'los'))) {
         const right = participle.fix || target;
-        if (between.length) {
-          const words = between.map(t => t.w), note = words.every(x => GF_CLITICS.has(x)) ? 'clitic' : words.every(x => x === 'no') ? 'no' : 'inside';
+        const words = between.map(t => t.w), ya = words.join() === 'ya';   // he ya comido — редкий, но верный порядок
+        if (between.length && !ya) {
+          const note = words.every(x => GF_CLITICS.has(x)) ? 'clitic' : words.every(x => x === 'no') ? 'no' : 'inside';
           error(i, j, `${words.join(' ')} ${aux} ${right}`, GF_NOTES[note]);
         } else if (participle.fix) error(i, j, `${aux} ${right}`, participle.note);
         else if (accentless) error(i, j, `${aux} ${right}`, /^h[éá]/.test(w) ? 'Эта форма haber односложная и пишется без знака ударения.' : GF_NOTES.accentAux);
         else if (target === 'habido' && ['han', 'habían'].includes(aux)) error(i, j, `${aux.slice(0, -1)} habido`, GF_NOTES.impersonal);
-        else form(haber, i, j);
+        else {
+          form(haber, i, j);
+          if (ya) soft.push({text: slice(i, j), note: GF_NOTES.ya});
+        }
         i = j; continue;
       }
       if (!between.length && target && target !== 'de') {

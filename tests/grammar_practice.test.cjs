@@ -270,6 +270,8 @@ test('верные ответы, которые раньше считались 
   const cases = [['58.1', 2, 'me lavé desayuné le escribí'], ['58.1', 8, 'se acabó me acosté'], ['58.1', 9, 'Arturo y Yolanda vivieron en Argentina hasta 1998'],
     ['59.1b', 4, 'se cayó destruyó'], ['59.1c', 5, 'había'], ['59.1c', 7, 'le dijo'], ['59.3', 3, 'Me fui'], ['59.3', 8, 'te fuiste'],
     ['60.3', 3, 'he abierto tu paquete'], ['60.4', 2, 'No me ha dado tiempo a estudiar.'], ['61.2', 3, 'no he estado en Roma'], ['61.4', 1, 'he reservado el hotel'], ['61.4', 3, 'no las he sacado'],
+    ['60.3', 3, 'lo he ya abierto'], ['61.4', 1, 'lo he ya reservado'], ['62.5', 1, 'habéis ya probado el cocido'], ['62.5', 3, 'habéis ya ido a Sevilla'],
+    ['66.3', 2, 'había ya abierto todavía no había abierto'], ['66.3', 4, 'había ya hecho'], ['66.3', 6, 'se había ya duchado'],
     ['62.2', 2, 'estuve trabajando'], ['62.2', 6, 'no he tenido problemas'], ['62.5', 1, 'habéis probado el cocido'], ['62.5', 3, 'habéis ido a Sevilla'],
     ['63.1', 8, 'vivíamos nos íbamos'], ['63.2', 3, 'tomaban'], ['64.1', 1, 'se fue se iba'], ['64.2', 5, 'Se fue encontró llevó'], ['64.3', 3, 'estaban los llamé'], ['64.3', 3, 'estaban les llamé'],
     ['66.3', 1, 'ya habían desayunado estaban desayunando desayunaron']];
