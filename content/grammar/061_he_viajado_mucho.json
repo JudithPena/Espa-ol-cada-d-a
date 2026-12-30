@@ -135,7 +135,7 @@
       "presentation": "comparison",
       "paragraphs": [
         "Перед поездкой чемодан уже собран, а сумка ещё пуста: `Ya he preparado la maleta, pero todavía no he preparado el bolso`. Чтобы сказать, сделано ли что-то к настоящему моменту, **perfecto** сочетают со словами **ya**, **todavía no** и **por fin**.",
-        "**Ya** («уже») ставят **перед haber** (`Ya he terminado el cuadro`) или **после причастия** (`He terminado ya`, `¿Has acabado ya el curso?`). Между `haber` и причастием `ya` не вставляют (не «He ya terminado»). **Por fin** («наконец-то») показывает, что этого момента ждали: `Por fin han acabado las clases`.",
+        "**Ya** («уже») ставят **перед haber** (`Ya he terminado el cuadro`) или **после причастия** (`He terminado ya`, `¿Has acabado ya el curso?`). Между `haber` и причастием `ya` обычно не ставят, хотя порядок `He ya terminado` тоже встречается. **Por fin** («наконец-то») показывает, что этого момента ждали: `Por fin han acabado las clases`.",
         "Для **todavía no** («ещё не») тоже есть два порядка слов: оба слова в начале (`Todavía no he leído el libro`) или `no` перед глаголом, а `todavía` в конце (`No he leído el libro todavía`).",
         "В диалоге существительное обычно не повторяют, а заменяют местоимением (`el libro → lo`, `la maleta → la`, `los billetes → los`, `las fotos → las`). Местоимение стоит **прямо перед haber**, после `ya` или `no`: `Ya lo he leído` или `Lo he leído ya` («Я её уже прочитал»); `Todavía no las he visto` или `No las he visto todavía` («Я их ещё не видел», не «No he las visto»)."
       ],
@@ -1445,7 +1445,7 @@
         "instruction": "Впиши haber и причастие, а у возвратного глагола ещё и местоимение.",
         "placeholder": "Форма perfecto"
       },
-      "revision": 3,
+      "revision": 4,
       "questions": [
         {
           "context": "С гостиницей всё в порядке. Ответь, не повторяя слово hotel.",
@@ -1460,7 +1460,8 @@
             "lo reservé ya",
             "he reservado el hotel",
             "he reservado ya el hotel",
-            "he reservado el hotel ya"
+            "he reservado el hotel ya",
+            "lo he ya reservado"
           ],
           "explain": "Lo заменяет el hotel и стоит перед he. Ya ставят в начале или в конце: ya lo he reservado, lo he reservado ya.",
           "sourceRef": "61.4.2",
@@ -1472,9 +1473,6 @@
             },
             "lo ya he reservado": {
               "note": "Между местоимением и haber ничего не вставляют."
-            },
-            "lo he ya reservado": {
-              "note": "Между haber и причастием ya не вставляют."
             },
             "ya he lo reservado": {
               "note": "Местоимение не может стоять внутри пары haber и причастия."
@@ -1536,6 +1534,12 @@
               "message": "Верно, но можно короче",
               "explanation": "Слово hotel Лаура уже назвала, поэтому в ответе хватает lo: ya lo he reservado.",
               "source": "https://www.rae.es/dpd/pronombres%20personales%20átonos"
+            },
+            "lo he ya reservado": {
+              "preferred": "ya lo he reservado",
+              "message": "Так тоже можно, но обычно ya стоит не здесь",
+              "explanation": "Между he и причастием ya встречается, но чаще его ставят в начале или в конце: ya lo he reservado, lo he reservado ya.",
+              "source": "https://www.rae.es/gram%C3%A1tica/sintaxis/introducci%C3%B3n-el-concepto-de-tiempo-verbal-clasificaci%C3%B3n-de-los-tiempos"
             }
           },
           "inputFormat": {
@@ -1564,7 +1568,7 @@
           "answers": [
             "Sí, ya lo he pedido."
           ],
-          "explain": "Ya стоит перед местоимением или в самом конце. Внутрь lo he pedido оно не заходит.",
+          "explain": "Местоимение lo стоит прямо перед he, а ya — перед lo или в самом конце: ya lo he pedido, lo he pedido ya.",
           "sourceRef": "61.4.3",
           "learningAction": "ответ на реплику",
           "mistakes": {
@@ -1572,12 +1576,12 @@
               "note": "Слово ya разорвало lo и he. Оно уходит в начало или в конец.",
               "reply": "¿Cómo? No te entiendo bien."
             },
-            "Sí, lo he ya pedido.": {
-              "note": "Слово ya разорвало he и pedido. Оно уходит в начало или в конец.",
+            "Sí, ya he lo pedido.": {
+              "note": "Местоимение не может стоять внутри пары haber и причастия.",
               "reply": "¿Cómo? No te entiendo bien."
             }
           },
-          "retryHint": "Местоимение, haber и причастие держатся вместе, внутрь ничего не вставляют.",
+          "retryHint": "Местоимение стоит прямо перед haber, между ними ничего не вставляют.",
           "lines": [
             {
               "es": "¡Genial! ¿Y has pedido el visado?"
@@ -1592,7 +1596,7 @@
           "options": [
             "Sí, ya lo he pedido.",
             "Sí, lo ya he pedido.",
-            "Sí, lo he ya pedido."
+            "Sí, ya he lo pedido."
           ],
           "interaction": "choice"
         },

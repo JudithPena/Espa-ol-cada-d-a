@@ -44,11 +44,13 @@ def test_normative_olvidar_variants_and_subjects():
     assert set(by_ref(NUMBER, "61.2.3")["answers"]) == {"me he enamorado", "me enamoré"}
 
 
-def test_ya_and_todavia_take_both_places_but_never_split_the_verb():
+def test_ya_and_todavia_take_both_places_and_pronouns_never_split_the_verb():
     assert {"ya lo he reservado", "lo he reservado ya"} <= set(by_ref(NUMBER, "61.4.2")["answers"])
     assert set(green(by_answer(NUMBER, "todavía no las he sacado"))) == {"todavía no las he sacado", "no las he sacado todavía"}
     assert set(by_answer(NUMBER, "por fin lo he encontrado")["answers"]) == {"por fin lo he encontrado", "lo he encontrado por fin"}
-    assert {"lo ya he reservado", "lo he ya reservado"} <= set(by_ref(NUMBER, "61.4.2")["mistakes"])
+    assert {"lo ya he reservado", "ya he lo reservado"} <= set(by_ref(NUMBER, "61.4.2")["mistakes"])
+    # RAE, NGLE 23.1k: наречие между haber и причастием встречается, поэтому ответ жёлтый.
+    assert by_ref(NUMBER, "61.4.2")["answerWarnings"]["lo he ya reservado"]["preferred"] == "ya lo he reservado"
     assert by_ref(NUMBER, "61.4.3")["answers"] == ["Sí, ya lo he pedido."]
     assert "no lo he cambiado" in by_ref(NUMBER, "61.4.4")["answers"]
 
