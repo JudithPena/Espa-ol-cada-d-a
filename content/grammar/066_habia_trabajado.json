@@ -192,7 +192,7 @@
       "presentation": "comparison",
       "paragraphs": [
         "В юните 61 ты говорил, что сделано к настоящему моменту: `ya` и `todavía no` + `perfecto`. Чтобы сказать, что было или ещё не было сделано **к моменту в прошлом**, используй **ya** / **todavía no** + **pluscuamperfecto**.",
-        "**Ya** («уже к тому моменту») стоит перед `había` или после причастия: `Cuando llegaron los invitados, yo ya había preparado la mesa` или `yo había preparado ya la mesa`. Между `había` и причастием его не вставляют (не «había ya preparado»). Если есть местоимение, `ya` стоит перед ним: `El tren ya se había ido`.",
+        "**Ya** («уже к тому моменту») стоит перед `había` или после причастия: `Cuando llegaron los invitados, yo ya había preparado la mesa` или `yo había preparado ya la mesa`. Между `había` и причастием `ya` обычно не ставят, хотя порядок `había ya preparado` тоже встречается. Если есть местоимение, `ya` стоит перед ним: `El tren ya se había ido`.",
         "Для **todavía no** («к тому моменту ещё нет») возможны те же два порядка слов, что и в юните 61: оба слова в начале (`Cuando llegaron los invitados, todavía no había preparado la mesa`) или `todavía` в конце (`No había preparado la mesa todavía`).",
         "Если глагол возвратный (`vestirse`, `despertarse`, `levantarse`), местоимение стоит прямо **перед `había`**, сразу после `no`: `A las ocho, todavía no se habían despertado` или `No se habían despertado todavía` (не «todavía se no habían despertado» и не «habían se despertado»)."
       ],
@@ -2065,7 +2065,7 @@
               "note": "Одежда на полу: комната ещё не убрана, todavía no había recogido."
             },
             "había todavía no recogido": {
-              "note": "Между había и причастием ничего не ставят: todavía no había recogido."
+              "note": "Todavía no стоит перед había: todavía no había recogido."
             },
             "todavía no recogió": {
               "note": "К восьми дело ещё не было сделано: todavía no había recogido."
@@ -2218,17 +2218,15 @@
           "prompt": "A las ocho y media Rosa ___.",
           "answers": [
             "ya se había duchado",
-            "se había duchado ya"
+            "se había duchado ya",
+            "se había ya duchado"
           ],
-          "explain": "Между había и причастием ничего не ставят, а se стоит перед había: ya se había duchado.",
+          "explain": "Se стоит перед había, а ya — перед se или в конце: ya se había duchado, se había duchado ya.",
           "sourceRef": "extra",
           "learningAction": "исправление ошибки",
           "mistakes": {
             "se ya había duchado": {
               "note": "Se стоит вплотную перед había: ya se había duchado."
-            },
-            "se había ya duchado": {
-              "note": "Между había и причастием ничего не ставят: ya se había duchado."
             },
             "ya había se duchado": {
               "note": "Se стоит перед había: ya se había duchado."
@@ -2255,7 +2253,15 @@
             "ú",
             "ü",
             "ñ"
-          ]
+          ],
+          "answerWarnings": {
+            "se había ya duchado": {
+              "preferred": "ya se había duchado",
+              "message": "Так тоже можно, но обычно ya стоит не здесь",
+              "explanation": "Между había и причастием ya встречается, но чаще его ставят в начале или в конце: ya se había duchado, se había duchado ya.",
+              "source": "https://www.rae.es/gram%C3%A1tica/sintaxis/introducci%C3%B3n-el-concepto-de-tiempo-verbal-clasificaci%C3%B3n-de-los-tiempos"
+            }
+          }
         },
         {
           "context": "Еды в дорогу нет, и Хавьер сердится.",
