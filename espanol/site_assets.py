@@ -222,7 +222,7 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
     grammar_audio = Path(__file__).resolve().parent.parent / 'content' / 'grammar' / 'audio'
     if reference_audio:   # странице до загрузки урока достаточно знать, что записи есть
         shell['resources']['recorded'] = True
-    from .site_audio import grammar_voices
+    from .site_audio import grammar_voices, theory_voices
     lesson_audio, audio = dict(reference_audio), site.get('audio') or {}
     any_voice = {}   # та же фраза у любого персонажа курса: ключ «@голос|текст» → текст
     for key, clip in lesson_audio.items():
@@ -254,7 +254,9 @@ def split_site(site: dict, output: Path, *, books_only: bool = False, video_less
             reference_audio.update(recordings)
         # Голосовые реплики упражнений: сначала готовая запись живого голоса из курса, потом нейроголос.
         # Имя кириллицей не привязано к голосу, поэтому подойдёт запись любого персонажа.
-        clips = {text: clip for text, (key, _) in grammar_voices(unit).items()
+        # Теория и шпаргалка без записей дикторов звучат так же.
+        spoken = {**theory_voices(unit), **grammar_voices(unit)}
+        clips = {text: clip for text, (key, *_) in spoken.items()
                  if (clip := lesson_audio.get(key) or lesson_audio.get(text) or (key == text and any_voice.get(text)) or audio.get(key))}
         if clips:
             unit['voiceAudio'] = clips

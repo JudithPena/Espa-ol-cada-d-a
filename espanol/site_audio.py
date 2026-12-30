@@ -25,6 +25,9 @@ log = logging.getLogger(__name__)
 
 VOICES = ["es-ES-ElviraNeural", "es-ES-AlvaroNeural", "es-ES-XimenaNeural"]
 F1, F2, M = "es-ES-ElviraNeural", "es-ES-XimenaNeural", "es-ES-AlvaroNeural"
+ROOT = Path(__file__).resolve().parent.parent
+GRAMMAR_TASKS = ROOT / "docs/voice/gramatica/index.json"
+THEORY_VOICES = {"d1": F1, "d2": M}   # вместо дикторов Lydia и Emilio
 # Персонаж → (пол, голос@тон, аватар). Один и тот же персонаж во всех диалогах звучит и выглядит одинаково,
 # а собеседники одного диалога — всегда по-разному (проверяет tests/test_site.py). Аватар — файл
 # content/art/avatars/<аватар>.webp (иллюстрация из нейросети, см. docs/avatars_guide.md); пока файла нет,
@@ -176,7 +179,7 @@ def _synth_text(text: str) -> str:
     """
     if _LONE_Y.fullmatch(text):
         return text.replace("y", "i").replace("Y", "I")
-    return text
+    return re.sub(r"\bsiglo X\b", "siglo diez", text)   # одиночную римскую X можно прочитать буквой
 
 
 def _spanish(text: str) -> bool:
@@ -245,6 +248,22 @@ def grammar_voices(unit: dict) -> dict[str, tuple[str, str]]:
         voice = cast([who])[who]["v"] if who else _voice(text)
         out[text] = (f"@{voice}|{text}" if who else text, voice)
     return out
+
+
+def theory_voices(unit: dict) -> dict[str, tuple[str, str, str]]:
+    """Теория и шпаргалка юнита, пока у него нет записей дикторов: фраза на экране → (ключ записи, голос, что читать).
+
+    Фразы и голоса берём из задания для ElevenLabs (`docs/voice/gramatica/index.json`): d1 — Elvira, d2 — Alvaro.
+    Когда записи дикторов появятся в `content/grammar/audio/<юнит>`, временные голоса отключатся сами.
+    """
+    unit_id = unit.get("id")
+    if not unit_id or (ROOT / "content/grammar/audio" / unit_id / "index.json").exists() or not GRAMMAR_TASKS.exists():
+        return {}
+    tasks = json.loads(GRAMMAR_TASKS.read_text(encoding="utf-8"))
+    lines = [(key, say, entry["voice"]) for entry in tasks.get(unit_id, [])
+             for key, say in zip(entry["keys"], entry["prompt"].split("\n\n"), strict=True)]
+    lines += [(key, key, "d1") for key in tasks.get("reuse", {}).get(unit_id, {})]
+    return {key: (f"@{THEORY_VOICES[who]}|{key}", THEORY_VOICES[who], say) for key, say, who in lines}
 
 
 def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
@@ -359,6 +378,8 @@ def audio_texts(data: dict) -> dict[str, tuple[str, str]]:
     for unit in data.get("grammar") or []:
         for text, (key, voice) in grammar_voices(unit).items():
             add(text, voice, key=key)
+        for key, voice, say in theory_voices(unit).values():
+            add(say, voice, key=key)
     from .grammar_reference import reference_audio_texts
     for text in sorted(reference_audio_texts(data.get("grammarReference"))):
         if _spanish(text):

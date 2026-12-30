@@ -992,7 +992,7 @@ function gKeepEndings(html) {
 }
 function gTheoryText(text) {
   return gKeepEndings(esc(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, (_, token) => {
-    const recordings = gUnit()?.recordedAudio;
+    const recordings = gUnit()?.recordedAudio || gUnit()?.voiceAudio;
     const phrase = recordings?.[token] ? token : recordings?.[token + "."] ? token + "." : null;
     return `<code lang="es"${token.includes(" ") ? ' class="is-phrase"' : ""}>${token}</code>${phrase ? playBtn(phrase) : ""}`;
   }));

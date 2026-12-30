@@ -299,3 +299,30 @@ def test_grammar_voice_messages_prefer_a_live_recording(deployed, tmp_path):
     for quote in unit['exercises'][1]['questions'][1]['quotes']:
         quote['who'] = 'Подруга'
     assert clips({'@es-MX|' + pablo: 'stranger'}) == {pablo: 'stranger'}, 'имя кириллицей не привязано к голосу'
+
+
+@pytest.mark.parametrize('number', [59, 61])
+def test_theory_without_studio_recordings_speaks_with_free_voices(deployed, tmp_path, number):
+    """Пока нет записей дикторов, каждую фразу теории и шпаргалки 59 и 61 читают Elvira и Alvaro."""
+    import sys
+    sys.path.insert(0, 'tools')
+    from voice_gramatica import phrases
+
+    from espanol.site_audio import THEORY_VOICES, audio_texts, file_id, theory_voices
+    sample = copy.deepcopy(deployed[2])
+    unit = next(u for u in sample['grammar'] if u['number'] == number)
+    voices, texts = theory_voices(unit), audio_texts(sample)
+    shown = phrases(unit)[0]
+    assert set(shown) <= set(voices)
+    assert {voice for _, voice, _ in voices.values()} == set(THEORY_VOICES.values())
+    for phrase, (_, say, _) in shown.items():
+        key, voice, spoken = voices[phrase]
+        assert spoken == say and texts[key] == (say.replace('siglo X', 'siglo diez'), voice)
+    sample['audio'] = {key: file_id(*value) for key, value in texts.items()}
+    meta = next(u for u in split_site(sample, tmp_path)['grammar'] if u['number'] == number)
+    assert set(shown) <= set(read(tmp_path, meta['_data'])['voiceAudio'])
+
+
+def test_studio_recordings_switch_the_free_voices_off(deployed):
+    from espanol.site_audio import theory_voices
+    assert theory_voices(next(u for u in deployed[2]['grammar'] if u['number'] == 60)) == {}
