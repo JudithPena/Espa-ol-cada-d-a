@@ -2988,6 +2988,10 @@ main > .wrap:has(> .groute) { max-width: 720px; }
 @media (max-width:380px) {
   .gsort-pick { font-size:15px; padding-inline:4px; }
 }
+/* Самые узкие экраны (320 px): таблица теории в три колонки с длинными словами не должна выходить за край. */
+@media (max-width:340px) {
+  .gplayer[data-gdesign="bc"] .gtheory .tbl :is(td,th) { padding:8px 5px; font-size:13px; }
+}
 /* Справочник грамматики: темы, сравнения и страницы глаголов. Прогресс уроков сюда не относится. */
 main > .wrap:has(.ref-page) { max-width: 1192px; min-width: 0; }
 .ref-page { --ref-special: #8f4c00; --ref-t4: color-mix(in srgb, #ee7b3c 24%, var(--surface)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
