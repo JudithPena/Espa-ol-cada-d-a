@@ -68,6 +68,12 @@ def render_video(video, lexicon, renderer):
     return VideoRenderer(renderer, lexicon).render_video(video)
 
 
+def render_especial(settings, course, lexicon, renderer, ref):
+    from .especiales import EspecialRenderer, load_especial
+
+    return EspecialRenderer(renderer).render_especial(load_especial(settings.content_dir, course, ref))
+
+
 def validate(course, lexicon, renderer, content_dir=None, *, scopes: set[str] | None = None) -> list[str]:
     run_channel = scopes is None or "channel" in scopes
     run_videos = scopes is None or "videos" in scopes
@@ -198,12 +204,15 @@ def cmd_stats(args, settings) -> int:
 
 
 def cmd_preview(args, settings) -> int:
+    from .especiales import is_especial_ref
     from .publisher import describe
     from .videos import is_video_ref
 
     course, lexicon, renderer = build(settings)
     if is_video_ref(args.ref):
         messages = render_video(load_video(settings, course, args.ref), lexicon, renderer)
+    elif is_especial_ref(args.ref):
+        messages = render_especial(settings, course, lexicon, renderer, args.ref)
     else:
         publisher = make_publisher(settings, course, renderer, need_api=False)
         messages = publisher.render(publisher.lesson(args.ref), rich=args.rich)
@@ -303,6 +312,7 @@ def cmd_send(args, settings) -> int:
         except Exception as exc:
             print("Bonus review stopped:", type(exc).__name__, flush=True)
             return 1
+    from .especiales import is_especial_ref
     from .telegram import TelegramError
     from .videos import is_video_ref
 
@@ -331,6 +341,13 @@ def cmd_send(args, settings) -> int:
         video = load_video(settings, course, args.ref)
         publisher.send(render_video(video, lexicon, renderer), chat)
         print(f"Отправлен {video.label} ({video.id}) в {where}")
+        return 0
+    if is_especial_ref(args.ref):  # праздничный пост: прогресс курса не меняется
+        if args.edit:
+            print("Праздничный пост так не исправить: --edit работает только для уроков")
+            return 1
+        publisher.send(render_especial(settings, course, lexicon, renderer, args.ref), chat)
+        print(f"Отправлен праздничный пост {args.ref} в {where}")
         return 0
     lesson = publisher.lesson(args.ref)
     if args.edit:
